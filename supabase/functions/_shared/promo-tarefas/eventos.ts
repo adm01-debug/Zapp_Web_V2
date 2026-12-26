@@ -8,9 +8,10 @@
  */
 import { z, type ZodError } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { cabecalhosAssinados } from './assinatura.ts';
-import { validarContrato } from './contrato.ts';
+import { registroDo, tiposRegistrados, validarContrato } from './contrato.ts';
 import {
   CABECALHO_CONTRATO,
+  camposDaFaltaV2,
   chaveNomeada,
   conferirEnvelopeV2,
   correlacaoDe,
@@ -21,6 +22,15 @@ import {
 } from './envelope.ts';
 import type { ModoAssinatura } from './assinatura.ts';
 import { json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe, UUID } from './http.ts';
+import { campo, camposDoZod, type CampoInvalido, respostaDeValidacao } from './validacao.ts';
+import type { Registro } from './contratos.gerado.ts';
+import {
+  type AvisoDeDescontinuacao,
+  avisoDoContrato,
+  avisoDoEnvelopeV1,
+  CABECALHO_DESCONTINUADO,
+  comAvisos,
+} from './versionamento.ts';
 
 export interface Envelope {
   evento_id: string;
@@ -44,8 +54,8 @@ const NOME_ID = /^[a-z][a-z0-9]*(_[a-z0-9]+)*_id$/;
  * devolvido tem sempre os mesmos sete campos.
  */
 export const EnvelopeSchema = z.object({
-  evento_id: z.string().regex(UUID),
-  tipo: z.string().regex(TIPO),
+  evento_id: z.string().min(1).regex(UUID),
+  tipo: z.string().min(1).regex(TIPO),
   dados: z.unknown()
     .transform((v) => v ?? {})
     .pipe(z.record(z.unknown())),
@@ -54,13 +64,13 @@ export const EnvelopeSchema = z.object({
     .pipe(
       z.record(z.string()).superRefine((ids, ctx) => {
         for (const chave of Object.keys(ids)) {
-          if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave });
+          if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave, path: [chave] });
         }
       }),
     ),
   ocorrido_em: z.unknown()
     .transform((v) => v ?? null)
-    .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])),
+    .pipe(z.string().refine((s) => !Number.isNaN(Date.parse(s))).nullable()),
   versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)),
   origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)),
   correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)),
@@ -82,11 +92,21 @@ function codigoDoErro(erro: ZodError): string {
   return 'envelope_invalido';
 }
 
-/** Valida o corpo recebido e devolve o envelope, ou o motivo da recusa. */
-export function lerEnvelope(corpo: Record<string, unknown>): { envelope: Envelope } | { erro: string } {
+/**
+ * Valida o corpo recebido e devolve o envelope, ou o motivo da recusa (código
+ * + campos no formato único de validacao.ts; a edge responde 422).
+ */
+export function lerEnvelope(
+  corpo: Record<string, unknown>,
+): { envelope: Envelope } | { erro: string; campos: CampoInvalido[] } {
   const validado = EnvelopeSchema.safeParse(corpo);
-  if (!validado.success) return { erro: codigoDoErro(validado.error) };
+  if (!validado.success) return { erro: codigoDoErro(validado.error), campos: camposDoZod(validado.error, corpo) };
   return { envelope: validado.data };
+}
+
+/** O 422 do envelope recusado, no formato único. */
+export function recusaDoEnvelope(r: { erro: string; campos: CampoInvalido[] }): Response {
+  return respostaDeValidacao(r.erro, r.campos);
 }
 
 // -----------------------------------------------------------------------------
@@ -112,16 +132,20 @@ export interface ResumoDespacho {
   entregues: number;
   falhas: number;
   mortos: number;
-  detalhes: Array<{ evento_id: string; destino: string; status: string | null; erro?: string }>;
+  /** `descontinuado`: o destino aceitou (2xx) mas avisou que a versão vai sair (versionamento.ts). */
+  detalhes: Array<{ evento_id: string; destino: string; status: string | null; erro?: string; descontinuado?: string }>;
 }
 
 /**
  * Entrega um lote: POST assinado do envelope para a URL de cada destino.
  * 2xx = entregue; qualquer outra coisa (inclusive rede/timeout) volta para a fila.
  */
+/** Segredo de destino pelo NOME (evento_destinos.segredo_env): env var ou Vault. */
+export type SegredoDe = (nomeEnv: string) => string | undefined | Promise<string | undefined>;
+
 export async function despacharLote(opts: {
   fila: FilaDeSaida;
-  segredoDe: (nomeEnv: string) => string | undefined;
+  segredoDe: SegredoDe;
   fetch?: typeof fetch;
   limite?: number;
   timeoutMs?: number;
@@ -130,10 +154,22 @@ export async function despacharLote(opts: {
   const enviar = opts.fetch ?? fetch;
   const lote = await opts.fila.reservarLote(opts.limite ?? 25);
   const resumo: ResumoDespacho = { entregues: 0, falhas: 0, mortos: 0, detalhes: [] };
+  // Uma consulta por segredo por lote (o do Vault é uma ida ao banco). Falha na
+  // leitura = sem segredo: a entrega volta para a fila com `sem_segredo`.
+  const cache = new Map<string, Promise<string | undefined>>();
+  const segredo$ = (nome: string) => {
+    let p = cache.get(nome);
+    if (!p) {
+      p = Promise.resolve().then(() => opts.segredoDe(nome)).catch(() => undefined);
+      cache.set(nome, p);
+    }
+    return p;
+  };
   for (const e of lote) {
     let ok = false;
     let erro: string | null = null;
-    const chaves = lerChaves(opts.segredoDe(e.segredo_env));
+    let descontinuado: string | null = null;
+    const chaves = lerChaves(await segredo$(e.segredo_env));
     const segredo = chaveNomeada(chaves, e.nome_chave);
     if (Object.keys(chaves).length === 0) {
       erro = `sem_segredo:${e.segredo_env}`;
@@ -155,12 +191,15 @@ export async function despacharLote(opts: {
         });
         ok = res.status >= 200 && res.status < 300;
         if (ok) {
+          descontinuado = res.headers.get(CABECALHO_DESCONTINUADO);
           await res.body?.cancel();
         } else {
           // O CORPO da resposta é o motivo (ex.: {"erro":"assinatura_invalida"}).
           // Sem ele a fila para e o porquê fica só no log da edge, que ninguém lê.
+          // Até 980: cabe inteiro nos 1000 de `ultimo_erro` com o prefixo, e a recusa
+          // 422 no formato único (campos + detalhes) chega legível como JSON.
           const resposta = (await res.text().catch(() => '')).replace(/\s+/g, ' ').trim();
-          erro = resposta ? `http_${res.status}:${resposta.slice(0, 500)}` : `http_${res.status}`;
+          erro = resposta ? `http_${res.status}:${resposta.slice(0, 980)}` : `http_${res.status}`;
         }
       } catch (falha) {
         erro = `rede:${(falha as Error)?.message ?? String(falha)}`;
@@ -170,7 +209,13 @@ export async function despacharLote(opts: {
     if (ok) resumo.entregues++;
     else if (status === 'morto') resumo.mortos++;
     else resumo.falhas++;
-    resumo.detalhes.push({ evento_id: e.evento_id, destino: e.destino, status, ...(erro ? { erro } : {}) });
+    resumo.detalhes.push({
+      evento_id: e.evento_id,
+      destino: e.destino,
+      status,
+      ...(erro ? { erro } : {}),
+      ...(descontinuado ? { descontinuado } : {}),
+    });
   }
   return resumo;
 }
@@ -182,18 +227,29 @@ function iguais(a: string, b: string): boolean {
   return d === 0;
 }
 
-/** Handler do despachante (chamado pelo cron com `x-cron-secret`). */
+/**
+ * Handler do despachante (chamado pelo cron com `x-cron-secret`).
+ * O segredo do cron vale se bater com `segredoCron` (env var da edge) OU se
+ * `validarCron` disser que vale — o banco confere no Vault
+ * (`eventos_cron_valido`), e o segredo fica num lugar só, o mesmo que o job do
+ * pg_cron lê. Sem nenhum dos dois configurado: 500 `sem_segredo`.
+ */
 export function criarHandlerDespachante(opts: {
   segredoCron: string | undefined;
+  validarCron?: (token: string) => Promise<boolean>;
   fila: FilaDeSaida;
-  segredoDe: (nomeEnv: string) => string | undefined;
+  segredoDe: SegredoDe;
   fetch?: typeof fetch;
   logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
     if (req.method !== 'POST') return json({ erro: 'metodo_nao_permitido' }, 405);
-    if (!opts.segredoCron) return json({ erro: 'sem_segredo' }, 500);
-    if (!iguais(req.headers.get('x-cron-secret') ?? '', opts.segredoCron)) return json({ erro: 'nao_autorizado' }, 401);
+    if (!opts.segredoCron && !opts.validarCron) return json({ erro: 'sem_segredo' }, 500);
+    const token = req.headers.get('x-cron-secret') ?? '';
+    const valeNaEnv = !!opts.segredoCron && iguais(token, opts.segredoCron);
+    const valeNoBanco = !valeNaEnv && token !== '' && !!opts.validarCron &&
+      (await opts.validarCron(token).catch(() => false));
+    if (!valeNaEnv && !valeNoBanco) return json({ erro: 'nao_autorizado' }, 401);
     try {
       return json({ ok: true, ...(await despacharLote({ fila: opts.fila, segredoDe: opts.segredoDe, fetch: opts.fetch })) });
     } catch (erro) {
@@ -222,6 +278,77 @@ export function lerModoContrato(valor: string | undefined): ModoContrato {
   return valor === 'avisar' || valor === 'exigir' ? valor : 'off';
 }
 
+/**
+ * Confere o corpo do evento contra o contrato registrado de `tipo@versao`,
+ * no modo pedido. `null` = segue; Response = recusa 422 no formato único.
+ * `rotulo` é o nome da edge no log. Usada por `eventos-inbox` e `tarefas-inbox`.
+ */
+export function conferirContratoDoEnvelope(opts: {
+  envelope: Envelope;
+  modo: ModoContrato;
+  log: LogErro;
+  rotulo: string;
+}): Response | null {
+  const { envelope: e, modo, log, rotulo } = opts;
+  if (modo === 'off') return null;
+  const versao = e.versao ?? 1;
+  let conferencia: { ok: boolean; erros: string[]; falhas: CampoInvalido[] } | null = null;
+  try {
+    // A correlação é metadado do envelope, não id de negócio: fica fora da conferência.
+    conferencia = validarContrato(e.tipo, versao, { ids: idsSemCorrelacao(e.ids), dados: e.dados });
+  } catch {
+    // Tipo (ou versao) que ninguem registrou: em `exigir` nao entra calado.
+    if (modo === 'exigir') {
+      // O tipo existe com outra versao -> o campo errado e `versao`; senao e `tipo`.
+      const culpado = tiposRegistrados().includes(e.tipo) && !registroDo(e.tipo, versao)
+        ? campo('versao', 'valor_invalido', 'versao sem contrato registrado para este tipo')
+        : campo('tipo', 'valor_invalido', 'tipo sem contrato registrado');
+      return respostaDeValidacao('contrato_nao_registrado', [culpado], { tipo: e.tipo, versao });
+    }
+    log(`${rotulo}: contrato_nao_registrado`, e.tipo, versao, e.evento_id);
+    return null;
+  }
+  if (conferencia.ok) return null;
+  if (modo === 'exigir') {
+    // `detalhes` (texto) fica ao lado de `campos`: quem ja lia o texto nao muda nada.
+    return respostaDeValidacao('contrato_invalido', conferencia.falhas, { tipo: e.tipo, versao, detalhes: conferencia.erros });
+  }
+  log(`${rotulo}: contrato_invalido`, e.tipo, e.evento_id, conferencia.erros.join(' | '));
+  return null;
+}
+
+/**
+ * Versão do envelope (v1/v2/transicao) e aviso de versão descontinuada — a
+ * mesma regra no `eventos-inbox` e no `tarefas-inbox`. `envelope.ids` já vem
+ * com os apelidos trocados. Recusa só no modo `v2`; o resto vira aviso.
+ */
+export function conferirVersaoDoEnvelope(opts: {
+  corpo: Record<string, unknown>;
+  envelope: Envelope;
+  modo: ModoEnvelope;
+  /** Data (AAAA-MM-DD) prometida para o fim do envelope v1, no modo `transicao`. */
+  sunsetV1?: string;
+  registro?: Registro;
+}): { recusa: Response } | { avisos: AvisoDeDescontinuacao[] } {
+  const avisos: AvisoDeDescontinuacao[] = [];
+  if (opts.modo !== 'v1') {
+    const correlacao = correlacaoDe(opts.envelope);
+    const falta = conferirEnvelopeV2({ corpo: opts.corpo, ids: opts.envelope.ids, correlacao_id: correlacao });
+    if (falta && opts.modo === 'v2') {
+      return { recusa: respostaDeValidacao(falta, camposDaFaltaV2(falta, opts.corpo, correlacao)) };
+    }
+    if (falta) avisos.push(avisoDoEnvelopeV1(falta, opts.sunsetV1));
+  }
+  const doContrato = avisoDoContrato(opts.envelope.tipo, opts.envelope.versao ?? 1, opts.registro);
+  if (doContrato) avisos.push(doContrato);
+  return { avisos };
+}
+
+/** Registra cada aviso (o remetente vê no cabeçalho; o dono do sistema, no log). */
+export function registrarAvisos(log: LogErro, rotulo: string, avisos: AvisoDeDescontinuacao[], evento_id: string): void {
+  for (const a of avisos) log(`${rotulo}: descontinuado`, a.alvo, evento_id, a.motivo ?? '');
+}
+
 export function criarHandlerRecebedor(opts: {
   segredos: string[];
   caixa: CaixaDeEntrada;
@@ -229,6 +356,10 @@ export function criarHandlerRecebedor(opts: {
   modoEnvelope?: ModoEnvelope;
   /** 'transicao' aceita também quem assina só o corpo, sem carimbo; padrão 'estrito'. */
   modoAssinatura?: ModoAssinatura;
+  /** Fim prometido do envelope v1 (AAAA-MM-DD) no modo `transicao`: vira `Sunset`. */
+  sunsetEnvelopeV1?: string;
+  /** Só para teste: registro com versões marcadas `descontinuado`. Padrão: o gerado. */
+  registro?: Registro;
   agoraMs?: () => number;
   logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
@@ -236,41 +367,34 @@ export function criarHandlerRecebedor(opts: {
     const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.(), opts.modoAssinatura);
     if ('resposta' in lido) return lido.resposta;
     const r = lerEnvelope(lido.corpo);
-    if ('erro' in r) return json({ erro: r.erro }, 400);
+    if ('erro' in r) return recusaDoEnvelope(r);
     // Apelidos: aceita o nome curto do contrato antigo e grava o universal.
     r.envelope.ids = normalizarIds(r.envelope.ids);
     const correlacao = correlacaoDe(r.envelope);
-    if ((opts.modoEnvelope ?? 'v1') === 'v2') {
-      const falta = conferirEnvelopeV2({ corpo: lido.corpo, ids: r.envelope.ids, correlacao_id: correlacao });
-      if (falta) return json({ erro: falta }, 422);
-    }
-    // A correlação é metadado do envelope, não id de negócio: fica fora da
-    // conferência do contrato e entra em `ids` só na hora de gravar.
-    const modo = opts.modoContrato ?? 'off';
-    if (modo !== 'off') {
-      const log = registradorDe(opts.logErro);
-      const e = r.envelope;
-      let conferencia: { ok: boolean; erros: string[] } | null = null;
-      try {
-        conferencia = validarContrato(e.tipo, e.versao ?? 1, { ids: idsSemCorrelacao(e.ids), dados: e.dados });
-      } catch {
-        // Tipo (ou versao) que ninguem registrou: em `exigir` nao entra calado.
-        if (modo === 'exigir') return json({ erro: 'contrato_nao_registrado', tipo: e.tipo, versao: e.versao ?? 1 }, 422);
-        log('eventos-inbox: contrato_nao_registrado', e.tipo, e.versao ?? 1, e.evento_id);
-      }
-      if (conferencia && !conferencia.ok) {
-        if (modo === 'exigir') {
-          return json({ erro: 'contrato_invalido', tipo: e.tipo, versao: e.versao ?? 1, detalhes: conferencia.erros }, 422);
-        }
-        log('eventos-inbox: contrato_invalido', e.tipo, e.evento_id, conferencia.erros.join(' | '));
-      }
-    }
+    const log = registradorDe(opts.logErro);
+    const versao = conferirVersaoDoEnvelope({
+      corpo: lido.corpo,
+      envelope: r.envelope,
+      modo: opts.modoEnvelope ?? 'v1',
+      sunsetV1: opts.sunsetEnvelopeV1,
+      registro: opts.registro,
+    });
+    if ('recusa' in versao) return versao.recusa;
+    const { avisos } = versao;
+    registrarAvisos(log, 'eventos-inbox', avisos, r.envelope.evento_id);
+    const recusa = conferirContratoDoEnvelope({
+      envelope: r.envelope,
+      modo: opts.modoContrato ?? 'off',
+      log,
+      rotulo: 'eventos-inbox',
+    });
+    if (recusa) return comAvisos(recusa, avisos);
     if (correlacao) r.envelope.ids = { ...r.envelope.ids, correlacao_id: correlacao };
     try {
       const novo = await opts.caixa.receber(r.envelope);
-      return json({ ok: true, repetido: !novo });
+      return comAvisos(json({ ok: true, repetido: !novo }), avisos);
     } catch (erro) {
-      registradorDe(opts.logErro)('eventos-inbox: falha', r.envelope.tipo, r.envelope.evento_id, motivoDoErro(erro));
+      log('eventos-inbox: falha', r.envelope.tipo, r.envelope.evento_id, motivoDoErro(erro));
       return json({ erro: 'falha_ao_receber' }, 500);
     }
   };
@@ -280,8 +404,7 @@ export function criarHandlerRecebedor(opts: {
 // Sobre o supabase-js do sistema (service_role, só na edge)
 // -----------------------------------------------------------------------------
 export interface ClienteRpcEventos {
-  // deno-lint-ignore no-explicit-any
-  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: any; error: any }>;
+  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: unknown }>;
 }
 
 export function criarFilaSupabase(cliente: ClienteRpcEventos): FilaDeSaida {

@@ -14,6 +14,7 @@
  * dessa lista, entao nenhum esquema promete algo que este validador ignora.
  */
 import { ESQUEMAS, REGISTRO, type EventoRegistrado } from './contratos.gerado.ts';
+import type { CampoInvalido, MotivoDoCampo } from './validacao.ts';
 
 export type { EventoRegistrado };
 
@@ -43,6 +44,22 @@ export interface ResultadoContrato {
   ok: boolean;
   /** Vazio quando ok. Cada erro e `<caminho>: <motivo>`. */
   erros: string[];
+  /**
+   * Os mesmos erros, um por item, no formato de campo da recusa 422
+   * (validacao.ts): caminho sem o prefixo `payload.` (`dados.valor_total`).
+   */
+  falhas: CampoInvalido[];
+}
+
+/** Junta o texto de sempre (`erros`) e o campo estruturado (`falhas`). */
+interface Coletor {
+  erros: string[];
+  falhas: CampoInvalido[];
+}
+
+function falhar(c: Coletor, caminho: string, motivo: MotivoDoCampo, texto: string): void {
+  c.erros.push(`${caminho}: ${texto}`);
+  c.falhas.push({ campo: caminho.replace(/^payload\.?/, '') || '(corpo)', motivo, mensagem: texto });
 }
 
 type Esquema = Record<string, unknown>;
@@ -60,7 +77,7 @@ function tipoCombina(esperado: string, achado: string): boolean {
   return esperado === 'number' && achado === 'integer';
 }
 
-function conferir(esquema: Esquema, valor: unknown, caminho: string, erros: string[]): void {
+function conferir(esquema: Esquema, valor: unknown, caminho: string, c: Coletor): void {
   const tipos = esquema.type === undefined
     ? []
     : Array.isArray(esquema.type)
@@ -68,23 +85,23 @@ function conferir(esquema: Esquema, valor: unknown, caminho: string, erros: stri
       : [esquema.type as string];
   const achado = tipoDeValor(valor);
   if (tipos.length > 0 && !tipos.some((t) => tipoCombina(t, achado))) {
-    erros.push(`${caminho}: esperava ${tipos.join('|')}, veio ${achado}`);
+    falhar(c, caminho, 'tipo_invalido', `esperava ${tipos.join('|')}, veio ${achado}`);
     return; // sem o tipo certo, as outras checagens nao dizem nada util
   }
 
   if (Array.isArray(esquema.enum) && !esquema.enum.includes(valor as never)) {
-    erros.push(`${caminho}: valor fora do enum (${(esquema.enum as unknown[]).join(', ')})`);
+    falhar(c, caminho, 'valor_invalido', `valor fora do enum (${(esquema.enum as unknown[]).join(', ')})`);
   }
   if (typeof esquema.minLength === 'number' && typeof valor === 'string' && valor.length < esquema.minLength) {
-    erros.push(`${caminho}: texto vazio ou curto demais`);
+    falhar(c, caminho, valor.length === 0 ? 'vazio' : 'menor_que_minimo', 'texto vazio ou curto demais');
   }
   if (typeof esquema.minimum === 'number' && typeof valor === 'number' && valor < esquema.minimum) {
-    erros.push(`${caminho}: menor que o minimo ${esquema.minimum}`);
+    falhar(c, caminho, 'menor_que_minimo', `menor que o minimo ${esquema.minimum}`);
   }
   if (typeof esquema.format === 'string' && typeof valor === 'string') {
-    if (esquema.format === 'uuid' && !UUID.test(valor)) erros.push(`${caminho}: nao e uuid`);
-    if (esquema.format === 'date-time' && Number.isNaN(Date.parse(valor))) erros.push(`${caminho}: nao e data/hora`);
-    if (esquema.format === 'date' && !ehDataDeCalendario(valor)) erros.push(`${caminho}: nao e data (AAAA-MM-DD)`);
+    if (esquema.format === 'uuid' && !UUID.test(valor)) falhar(c, caminho, 'formato_invalido', 'nao e uuid');
+    if (esquema.format === 'date-time' && Number.isNaN(Date.parse(valor))) falhar(c, caminho, 'formato_invalido', 'nao e data/hora');
+    if (esquema.format === 'date' && !ehDataDeCalendario(valor)) falhar(c, caminho, 'formato_invalido', 'nao e data (AAAA-MM-DD)');
   }
 
   if (achado === 'object') {
@@ -93,26 +110,26 @@ function conferir(esquema: Esquema, valor: unknown, caminho: string, erros: stri
     for (const nome of (esquema.required ?? []) as string[]) {
       // `null` nao satisfaz campo obrigatorio: e exatamente o buraco que o
       // contrato existe para fechar (custo_incorrido: 0 vale, null nao).
-      if (obj[nome] === undefined || obj[nome] === null) erros.push(`${caminho}.${nome}: obrigatorio e ausente`);
+      if (obj[nome] === undefined || obj[nome] === null) falhar(c, `${caminho}.${nome}`, 'obrigatorio', 'obrigatorio e ausente');
     }
     if (esquema.additionalProperties === false) {
       for (const nome of Object.keys(obj)) {
-        if (!(nome in props)) erros.push(`${caminho}.${nome}: campo nao previsto no contrato`);
+        if (!(nome in props)) falhar(c, `${caminho}.${nome}`, 'nao_previsto', 'campo nao previsto no contrato');
       }
     }
     for (const [nome, sub] of Object.entries(props)) {
       if (obj[nome] === undefined || obj[nome] === null) continue;
-      conferir(sub, obj[nome], `${caminho}.${nome}`, erros);
+      conferir(sub, obj[nome], `${caminho}.${nome}`, c);
     }
   }
 
   if (achado === 'array') {
     const lista = valor as unknown[];
     if (typeof esquema.minItems === 'number' && lista.length < esquema.minItems) {
-      erros.push(`${caminho}: lista com menos de ${esquema.minItems} item(ns)`);
+      falhar(c, caminho, lista.length === 0 ? 'vazio' : 'menor_que_minimo', `lista com menos de ${esquema.minItems} item(ns)`);
     }
     const sub = esquema.items as Esquema | undefined;
-    if (sub) lista.forEach((item, i) => conferir(sub, item, `${caminho}[${i}]`, erros));
+    if (sub) lista.forEach((item, i) => conferir(sub, item, `${caminho}[${i}]`, c));
   }
 }
 
@@ -138,9 +155,9 @@ export function tiposRegistrados(): string[] {
 export function validarContrato(tipo: string, versao: number, payload: unknown): ResultadoContrato {
   const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined;
   if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`);
-  const erros: string[] = [];
-  conferir(esquema, payload, 'payload', erros);
-  return { ok: erros.length === 0, erros };
+  const c: Coletor = { erros: [], falhas: [] };
+  conferir(esquema, payload, 'payload', c);
+  return { ok: c.erros.length === 0, erros: c.erros, falhas: c.falhas };
 }
 
 /** Nome do plano de 100 etapas (E013) para a mesma funcao. */
