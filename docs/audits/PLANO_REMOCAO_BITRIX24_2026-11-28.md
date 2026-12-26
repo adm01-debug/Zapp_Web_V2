@@ -310,4 +310,25 @@ O crítico de completude encontrou 9 lacunas concretas. Duas quebram coisas de v
   - a `bitrix-api` responde 400 a qualquer chamada real, ou seja, a integração já está morta em produção;
   - a `get-sip-password` usa os valores padrão do Bitrix (`index.ts:13-15`) e, sem `SIP_PASSWORD`, sempre devolve 503.
 - **Efeito na Onda 3:** a remoção de `BITRIX_WEBHOOK_URL` e `SIP_*` das edges não tem trabalho. Na Vercel, a conferência de `VITE_BITRIX_*` segue NÃO VERIFICADA, porque o conector não lista o projeto.
-- **Auditoria geral da mesma data:** `docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-12-25.md` (substituiu a de 28/11, que está no histórico do git).
+- **Auditoria geral da mesma data:** `docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md`.
+
+---
+
+## 7. Estado da execução — conferido em 23/12/2026
+
+Conferência direta na `main` (`origin/main`), arquivo por arquivo. Nenhuma linha abaixo é repetição do plano: é o que existe hoje no repositório.
+
+| Item | Estado | Evidência |
+|---|---|---|
+| Onda 0 — card Integrações, 410 nas edges, manifest | **feito** | #4320 e #4349 |
+| Onda 1 — telas, hooks, edges, docs | **feito** | `BitrixIntegrationView.tsx`, `useBitrixApi.ts`, `supabase/functions/bitrix-api/` e `sync-call-records/` não existem mais |
+| D2 — player e `get-call-recording` mantidos | **feito** | `src/hooks/calls/useCallRecording.ts:5` registra a decisão no código |
+| D3 — webhook de conversão aceita venda de sistema externo | **feito** | `talkx-link/index.ts:26` — sem `source`, assume `deal` |
+| D5 — edges publicadas como órfãs respondendo 410 | **feito** | `supabase/deployment-manifest.json:15` lista `bitrix-api` e `sync-call-records` em `orphan_allowlist` |
+| Telefonia sem servidor Bitrix | **feito** | `get-sip-password/index.ts:5-7` — `SIP_SERVER`/`SIP_USER` próprios, sem padrão do Bitrix |
+| D4 — IDs `bitrix_contact_id`/`bitrix_company_id` no Contact 360 | **mantido por decisão** | `src/types/contact360.ts:77,98` e `src/types/externalDB.ts:25,50` — o plano manda manter como chave histórica |
+| **D0 — telefone da empresa roda na central do Bitrix?** | **NÃO VERIFICADO** | não é código deste repositório; precisa ser confirmado na conta do Bitrix antes do corte do contrato |
+| **D1 — telefonia dentro do Zapp: religar ou desligar?** | **em aberto (produto)** | o item `voip` continua visível (`src/services/navigation.service.ts:62`) e o login tenta provisionar SIP; sem `SIP_PASSWORD` isso gera 503 e toast para todo usuário |
+| **D6 — CRM externo e N8N** | **fora deste repositório** | 4 edges de Bitrix no CRM externo e workflows no N8N; quem cuida deles desliga |
+
+**O que resta neste repositório:** só a decisão D1. Enquanto ela não for tomada, o único efeito visível é o login tentando provisionar a linha SIP. Nada mais no Zapp depende do Bitrix24.
