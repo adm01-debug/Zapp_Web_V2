@@ -43,6 +43,9 @@ Deno.test("o motivo vem do corpo da recusa, não só do código", () => {
   assertEquals(classificarRecusa("openrouter", 401, '{"error":{"message":"User not found.","code":401}}'), "chave", "resposta real de 21/12");
   assertEquals(classificarRecusa("openrouter", 403, '{"error":{"message":"Key limit exceeded (monthly limit)","code":403}}'), "credito");
   assertEquals(classificarRecusa("openrouter", 403, '{"error":{"message":"Your input was flagged by moderation","code":403}}'), "conteudo");
+  for (const m of ["Request blocked by content filter", "Prompt injection detected by guardrail"]) {
+    assertEquals(classificarRecusa("openrouter", 403, JSON.stringify({ error: { message: m, code: 403 } })), "conteudo", m);
+  }
   assertEquals(classificarRecusa("openrouter", 403, '{"error":{"message":"This model is not available in your region"}}'), "acesso");
   assertEquals(classificarRecusa("deepseek", 402, "Insufficient Balance"), "credito");
   assertEquals(classificarRecusa("deepseek", 401, ""), "chave");
