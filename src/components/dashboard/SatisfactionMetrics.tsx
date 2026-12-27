@@ -329,7 +329,7 @@ export function SatisfactionMetrics() {
                   <p className="text-sm font-bold text-[hsl(var(--primary-text))]">Dica</p>
                   <p className="text-[13px] text-muted-foreground mt-0.5 leading-snug">Incentive seus clientes a avaliarem os atendimentos. A satisfação do cliente ajuda a identificar pontos de melhoria e reconhecer sua equipe.</p>
                 </div>
-                <button onClick={() => setTipDismissed(true)} className="shrink-0 w-7 h-7 rounded-md flex items-center justify-center hover:bg-muted/60"><X className="w-4 h-4 text-muted-foreground" /></button>
+                <button aria-label="Fechar dica" onClick={() => setTipDismissed(true)} className="shrink-0 w-7 h-7 rounded-md flex items-center justify-center hover:bg-muted/60"><X className="w-4 h-4 text-muted-foreground" /></button>
               </div>
             </DashboardCard>
           )}

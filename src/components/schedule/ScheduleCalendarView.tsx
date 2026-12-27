@@ -162,13 +162,13 @@ export function ScheduleCalendarView({ onSelectMessage }: ScheduleCalendarViewPr
       />
       <Card className="overflow-hidden">
         <CardHeader className="border-b border-border/50">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5 text-primary" />
               <Badge variant="secondary">{pendingMessages.length} pendentes</Badge>
             </div>
             
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {/* Agent filter */}
               <Select value={selectedAgent} onValueChange={setSelectedAgent}>
                 <SelectTrigger className="w-[180px]" aria-label="Filtrar por agente">

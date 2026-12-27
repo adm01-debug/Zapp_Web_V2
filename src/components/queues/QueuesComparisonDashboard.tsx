@@ -38,7 +38,7 @@ export function QueuesComparisonDashboard() {
     return { from, to: now };
   });
 
-  const { queuesPerformance, loading } = useQueuesComparison(dateRange);
+  const { queuesPerformance, loading, error, refetch } = useQueuesComparison(dateRange);
 
   const handlePeriodChange = (newPeriod: PeriodOption, newRange: { from: Date; to: Date }) => {
     setPeriod(newPeriod);
@@ -98,6 +98,15 @@ export function QueuesComparisonDashboard() {
           ))}
         </div>
         <Skeleton className="h-96" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div role="alert" className="p-6 space-y-3 text-center w-full min-w-0">
+        <h1 className="text-lg font-semibold text-foreground">Não foi possível carregar a comparação de filas</h1>
+        <Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button>
       </div>
     );
   }
