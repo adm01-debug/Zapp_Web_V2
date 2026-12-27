@@ -2911,6 +2911,8 @@ export type Database = {
           contact_id: string
           content: string
           created_at: string
+          deleted_at: string | null
+          deleted_by: string | null
           due_date: string | null
           id: string
           is_done: boolean
@@ -2926,6 +2928,8 @@ export type Database = {
           contact_id: string
           content: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           due_date?: string | null
           id?: string
           is_done?: boolean
@@ -2941,6 +2945,8 @@ export type Database = {
           contact_id?: string
           content?: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           due_date?: string | null
           id?: string
           is_done?: boolean
