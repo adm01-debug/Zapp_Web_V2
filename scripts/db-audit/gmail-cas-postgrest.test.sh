@@ -199,6 +199,13 @@ for migration in "${chain[@]}"; do
 done
 pass "cadeia Gmail aplicada (${#chain[@]} estágios de migrations reais)"
 
+# Colunas do lote que arquiva em vez de apagar (20261227110000, parte EMAIL): a sincronização
+# passa a ler só o que não está arquivado.
+grep -E '^ALTER TABLE public\.email_(threads|messages) ADD COLUMN IF NOT EXISTS arquivado_em' \
+  "$migrations_dir/20261227110000_lote_nada_se_apaga.sql" > "$run_dir/arquivado.sql"
+[[ "$(wc -l < "$run_dir/arquivado.sql")" -eq 2 ]] || fail 'colunas arquivado_em não encontradas no lote'
+psql_script < "$run_dir/arquivado.sql" >/dev/null
+
 # A fixture não cria contas Gmail: os dois arquivos reais são donos delas.
 psql_script >/dev/null <<'SQL'
 INSERT INTO auth.users (id) VALUES ('20000000-0000-4000-8000-0000000000b1');
