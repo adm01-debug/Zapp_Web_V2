@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3b2f551057aee749d0ce067ea8dcfe81ad90228a",
+  "commit": "04fcf6432abea75bba45e7cf8cd0d3ac12fcadb0",
   "branch": "main",
-  "data_commit": "2026-12-27T22:03:17Z",
+  "data_commit": "2026-12-27T22:33:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "04fcf643",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): portão obrigatório reprova em rascunho sem testes e build (#4672)"
+   },
+   {
+    "sha": "73f6d3f0",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): endereço da V3 retirado de propósito não é falha (#4670)"
+   },
    {
     "sha": "3b2f5510",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "8c4211cd",
     "data": "2026-12-27",
     "assunto": "fix(ci): destrava a main (teste do anexo e 80 KB a menos no pacote) (#4644)"
-   },
-   {
-    "sha": "9975e74a",
-    "data": "2026-12-27",
-    "assunto": "infra(ci): verificação pesada só quando a mudança a alcança (#4632)"
-   },
-   {
-    "sha": "f08e0707",
-    "data": "2026-12-27",
-    "assunto": "feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)"
    }
   ],
-  "arquivos_mudados_7d": 788,
+  "arquivos_mudados_7d": 793,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 402
+    "mudancas": 400
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -188,12 +188,12 @@
     "mudancas": 155
    },
    {
-    "pasta": "src/components/settings",
-    "mudancas": 138
-   },
-   {
     "pasta": "src/lib/__tests__",
     "mudancas": 137
+   },
+   {
+    "pasta": "src/components/settings",
+    "mudancas": 136
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,12 +206,12 @@
     "mudancas": 27
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -234,11 +234,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
+    "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
+    "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     "mudancas": 6
    },
    {
@@ -255,10 +255,6 @@
    },
    {
     "arquivo": "docs/agentes/funcoes-orfas-superadas.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 5
    },
    {
@@ -286,26 +282,30 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/settings/SettingsView.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/settings/__tests__/SettingsView.test.tsx",
+    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 5
    },
    {
     "arquivo": "src/components/talkx/useCampaignEditor.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 293
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15712,
   "arquivos_codigo": 5777,
-  "linhas_codigo": 1061912,
+  "linhas_codigo": 1061987,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -660,7 +660,7 @@
   },
   "scripts/ci": {
    "arquivos": 241,
-   "linhas": 51860
+   "linhas": 51913
   },
   "scripts/db": {
    "arquivos": 2,
@@ -752,7 +752,7 @@
   },
   "scripts/vercel": {
    "arquivos": 2,
-   "linhas": 362
+   "linhas": 384
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -971,7 +971,7 @@
  ],
  "qualidade": {
   "any": 435,
-  "console_log": 523,
+  "console_log": 524,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3b2f551057aee749d0ce067ea8dcfe81ad90228a",
+  "sha": "04fcf6432abea75bba45e7cf8cd0d3ac12fcadb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 22:33 UTC",
+  "generated_at": "2026-12-27 22:41 UTC",
   "files_total": 15576,
   "code_files": 8982,
-  "code_lines": 1353442
+  "code_lines": 1353517
  },
  "version": "1.3.2",
- "facts_hash": "5871f84c05ff6dec",
+ "facts_hash": "91e51b496a85867e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93900,7 +93900,7 @@
   {
    "module": "scripts",
    "files": 528,
-   "lines": 111812,
+   "lines": 111887,
    "tables": [
     "a",
     "alem_do_limite",
@@ -347479,7 +347479,7 @@
   },
   "scripts/ci/ci-gate.unit.mjs": {
    "path": "scripts/ci/ci-gate.unit.mjs",
-   "lines": 130,
+   "lines": 131,
    "temporal": [
     "timeout: 3000,"
    ]
@@ -350798,7 +350798,7 @@
   },
   "scripts/ci/verify-release-targets-pausado.unit.mjs": {
    "path": "scripts/ci/verify-release-targets-pausado.unit.mjs",
-   "lines": 66,
+   "lines": 118,
    "errors": [
     "fetch failed",
     "nao deveria esperar"
@@ -356819,7 +356819,7 @@
   },
   "scripts/vercel/verify-release-targets.mjs": {
    "path": "scripts/vercel/verify-release-targets.mjs",
-   "lines": 272,
+   "lines": 294,
    "exports": [
     "const TARGETS",
     "function parseArgs",
@@ -495466,10 +495466,35 @@
   }
  },
  "git": {
-  "sha": "3b2f551057aee749d0ce067ea8dcfe81ad90228a",
+  "sha": "04fcf6432abea75bba45e7cf8cd0d3ac12fcadb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "04fcf643",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): portão obrigatório reprova em rascunho sem testes e build (#4672)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/ci/README.md",
+     "scripts/ci/ci-gate.unit.mjs"
+    ]
+   },
+   {
+    "sha": "73f6d3f0",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): endereço da V3 retirado de propósito não é falha (#4670)",
+    "files": [
+     ".github/workflows/front-release-targets.yml",
+     "docs/agentes/vercel-deploy.md",
+     "docs/ci/README.md",
+     "scripts/ci/verify-release-targets-pausado.unit.mjs",
+     "scripts/vercel/README.md",
+     "scripts/vercel/verify-release-targets.mjs"
+    ]
+   },
    {
     "sha": "3b2f5510",
     "date": "2026-12-27",
@@ -495959,48 +495984,6 @@
      "src/routes/AppRoutes.tsx",
      "src/routes/__tests__/AppRoutes.papeis.test.tsx"
     ]
-   },
-   {
-    "sha": "b4d55496",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(followup): permite cancelar execuções pendentes ou em andamento (#4607)",
-    "files": [
-     "src/components/settings/FollowUpExecutionsHistory.tsx",
-     "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx"
-    ]
-   },
-   {
-    "sha": "d9c2551d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(front): avisa quando a leitura falha em vez de parecer vazio (#4597)",
-    "files": [
-     "ESTADO.md",
-     "src/components/admin/VisibilityGrantsManager.tsx",
-     "src/components/contacts/ContactCRMDialog.tsx",
-     "src/components/inbox/WhisperMode.tsx",
-     "src/components/inbox/__tests__/useChatMediaSending.resolve-e-autosave.test.ts",
-     "src/components/inbox/useChatMediaSending.ts",
-     "src/components/monitoring/hooks/useMonitoringActions.ts",
-     "src/components/settings/CSATAutoConfig.tsx",
-     "src/components/settings/ChatbotL1Config.tsx",
-     "src/components/settings/FollowUpSequences.tsx",
-     "src/components/settings/SkillBasedRoutingSettings.tsx",
-     "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
-     "src/components/settings/sla/SLARuleFormDialog.tsx",
-     "src/components/talkx/useCampaignEditor.ts",
-     "src/components/ui/load-error-notice.tsx",
-     "src/hooks/analytics/useAIStats.ts",
-     "src/hooks/analytics/useAIUsageDashboard.ts",
-     "src/hooks/chat/__tests__/useNewConversation.test.tsx",
-     "src/hooks/chat/useNewConversation.ts",
-     "src/hooks/chat/useScheduledMessages.ts",
-     "src/hooks/sla/useApplicableSLA.ts",
-     "src/hooks/system/__tests__/useGeoBlocking.test.ts",
-     "src/hooks/system/useGeoBlocking.ts",
-     "src/pages/ChatPopup.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -496013,11 +495996,27 @@
     3
    ],
    [
-    "ESTADO.md",
-    3
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "scripts/ci/verify-release-targets-pausado.unit.mjs",
+    2
+   ],
+   [
+    "scripts/vercel/README.md",
+    2
+   ],
+   [
+    "scripts/vercel/verify-release-targets.mjs",
+    2
    ],
    [
     "tests/contracts/edge-validation-coverage.contract.test.ts",
+    2
+   ],
+   [
+    "ESTADO.md",
     2
    ],
    [
@@ -496053,15 +496052,7 @@
     2
    ],
    [
-    "src/components/admin/VisibilityGrantsManager.tsx",
-    2
-   ],
-   [
     "src/components/contacts/BulkActionsBar.tsx",
-    2
-   ],
-   [
-    "src/components/settings/SkillBasedRoutingSettings.tsx",
     2
    ],
    [
@@ -496069,19 +496060,11 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
+    "scripts/ci/README.md",
     1
    ],
    [
-    "scripts/db-audit/ledger-history-limitations.json",
-    1
-   ],
-   [
-    "scripts/db-audit/migration-evidence.json",
-    1
-   ],
-   [
-    "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+    "scripts/ci/ci-gate.unit.mjs",
     1
    ]
   ]

@@ -984,6 +984,8 @@
    "npm_scripts": [],
    "secrets": [],
    "actions": [
+    "actions/cache/restore",
+    "actions/cache/save",
     "actions/checkout",
     "actions/setup-node"
    ]
@@ -2121,6 +2123,10 @@
     "arquivos": 4
    },
    {
+    "host": "app.zappweb.app.br",
+    "arquivos": 4
+   },
+   {
     "host": "evolution.invalid",
     "arquivos": 4
    },
@@ -2158,10 +2164,6 @@
    },
    {
     "host": "x.test",
-    "arquivos": 4
-   },
-   {
-    "host": "zapp-web-v2-rosy.vercel.app",
     "arquivos": 4
    },
    {
@@ -2266,10 +2268,6 @@
    },
    {
     "host": "app.example.invalid",
-    "arquivos": 2
-   },
-   {
-    "host": "app.zappweb.app.br",
     "arquivos": 2
    },
    {
@@ -2402,6 +2400,10 @@
    },
    {
     "host": "zapp-test.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "zapp-web-v2-rosy.vercel.app",
     "arquivos": 2
    },
    {

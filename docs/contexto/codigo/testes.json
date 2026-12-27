@@ -1023,7 +1023,7 @@
   {
    "arquivo": "scripts/ci/ci-gate.unit.mjs",
    "tipo": "unit",
-   "linhas": 130,
+   "linhas": 131,
    "testa": [
     "scripts/ci/workflow-test-support.mjs"
    ],
@@ -2333,11 +2333,11 @@
   {
    "arquivo": "scripts/ci/verify-release-targets-pausado.unit.mjs",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 118,
    "testa": [
     "scripts/vercel/verify-release-targets.mjs"
    ],
-   "casos": 6
+   "casos": 11
   },
   {
    "arquivo": "scripts/ci/verify-release-targets-sucessor.unit.mjs",

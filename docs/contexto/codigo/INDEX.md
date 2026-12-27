@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3b2f551057aee749d0ce067ea8dcfe81ad90228a` (2026-12-27T22:03:17Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `04fcf6432abea75bba45e7cf8cd0d3ac12fcadb0` (2026-12-27T22:33:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15712 |
 | arquivos_codigo | 5777 |
-| linhas_codigo | 1061912 |
+| linhas_codigo | 1061987 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -443,23 +443,23 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106829 nós · 183357 arestas · 9309 comunidades · grafo do commit `3b2f5510`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), TalkXSuppression.tsx (1393), lucide-react (1119), cn (1113), vitest (1066), react (931), ref_node_fs (758), validation.ts (733), @tanstack/react-query (591), ref_https (566), DashboardView.tsx (543), evolution-api/index.ts (455)
+- 106832 nós · 183365 arestas · 9395 comunidades · grafo do commit `04fcf643`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5695), react (1489), TalkXSuppression.tsx (1436), lucide-react (1422), cn (1306), vitest (917), ref_node_fs (716), validation.ts (689), DashboardView.tsx (611), ai-generate.ts (603), ref_https (553), ExternalProductManagement.tsx (530)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (34)
 - ESTADO.md (27)
-- docs/DB-INVENTORY.md (16)
 - scripts/automation.config.json (16)
+- docs/DB-INVENTORY.md (15)
 - .github/workflows/db-guard.yml (9)
 - supabase/config.toml (9)
 - docs/pendencias/_ordem.md (7)
 - src/components/inbox/chat/ChatInputArea.tsx (7)
 - src/integrations/supabase/types.ts (7)
+- docs/agentes/vercel-deploy.md (6)
 - docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md (6)
-- docs/talkx/ESTADOS.md (6)
 - src/components/copilot/RadarPhase8to15Panel.tsx (6)
 - src/components/inbox/ChatPanel.tsx (6)
 - supabase/schema-manifest.json (6)
@@ -589,6 +589,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-27 `04fcf643` fix(ci): portão obrigatório reprova em rascunho sem testes e build (#4672)
+- 2026-12-27 `73f6d3f0` fix(ci): endereço da V3 retirado de propósito não é falha (#4670)
 - 2026-12-27 `3b2f5510` chore(db): arquivos das 9 versões que já estão no banco e regra única de aplicação (#4653)
 - 2026-12-27 `82dcf284` fix(contratos): erro visível na busca do CRM e validação de payload do dreno da outbox de IA (#4652)
 - 2026-12-27 `d937eb03` feat(gmail): tela para criar, renomear e apagar marcadores (#4610)
@@ -602,8 +604,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `676bc853` chore(db): sincronizar artefatos derivados do banco (#4647)
 - 2026-12-27 `49f80015` feat(edge): recusa de payload única em 422 e contratos para as funções (#4587)
 - 2026-12-27 `af94aa45` docs(agentes): registra a decisão sobre as 3 edges sem consumidor (#4646)
-- 2026-12-27 `98c794e4` fix(a11y): botões só com ícone passam a ter nome (#4590)
-- 2026-12-27 `b4280707` fix(front): acentua os textos visíveis escritos sem acento (#4600)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
