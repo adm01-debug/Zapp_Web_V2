@@ -59,7 +59,7 @@ describe('OfflineQueueIndicator (E009)', () => {
     h.listar.mockResolvedValue([]);
     const { container } = render(<OfflineQueueIndicator />);
 
-    const resumo = await screen.findByText(/1 mensagem\(ns\) n/i);
+    const resumo = await screen.findByText(/1 mensagem\(ns\) não enviada/i);
     expect(resumo).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { expanded: false }));
@@ -77,7 +77,9 @@ describe('OfflineQueueIndicator (E009)', () => {
 
     await screen.findByText(/1 mensagem\(ns\) aguardando envio/i);
     await userEvent.click(screen.getByRole('button', { expanded: false }));
-    await userEvent.click(screen.getByRole('button', { name: /Descartar/i }));
+    await userEvent.click(screen.getByRole('button', { name: 'Descartar mensagem da fila' }));
+    expect(h.descartar).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: /Confirmar: descartar/ }));
 
     await waitFor(() => expect(h.descartar).toHaveBeenCalledWith('id-1'));
     expect(h.reenviar).not.toHaveBeenCalled();

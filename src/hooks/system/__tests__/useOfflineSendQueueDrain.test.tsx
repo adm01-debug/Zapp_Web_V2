@@ -112,7 +112,7 @@ describe('useOfflineSendQueueDrain', () => {
     ]);
   });
 
-  it('E009: ao voltar a ficar vis?vel drena de novo sem depender do evento online', async () => {
+  it('E009: ao voltar a ficar visível drena de novo sem depender do evento online', async () => {
     renderHook(() => useOfflineSendQueueDrain());
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(h.invoke).not.toHaveBeenCalled();
@@ -127,7 +127,7 @@ describe('useOfflineSendQueueDrain', () => {
     expect(await offlineSendQueue.list()).toEqual([]);
   });
 
-  it('E009: fila n?o dur?vel com pendente pede confirma??o antes de fechar a aba', async () => {
+  it('E009: fila não durável com pendente pede confirmação antes de fechar a aba', async () => {
     const duravel = offlineSendQueue.isDurable.bind(offlineSendQueue);
     vi.spyOn(offlineSendQueue, 'isDurable').mockReturnValue(false);
     await offlineSendQueue.enqueue(item(1));
@@ -140,7 +140,7 @@ describe('useOfflineSendQueueDrain', () => {
     });
 
     unmount();
-    // Depois de desmontar n?o h? mais aviso.
+    // Depois de desmontar não h? mais aviso.
     const depois = new Event('beforeunload', { cancelable: true });
     expect(window.dispatchEvent(depois)).toBe(true);
 

@@ -72,7 +72,7 @@ export interface OfflineQueueDrainResult {
    * `remaining` já conhecido que alimenta o aviso de pendentes.
    */
   outraAba?: boolean;
-  /** E009: itens marcados como `falhou` nesta drenagem (ficam na fila, para o usu?rio). */
+  /** E009: itens marcados como `falhou` nesta drenagem (ficam na fila, para o usuário). */
   failed?: number;
 }
 
@@ -86,11 +86,11 @@ export interface OfflineQueueDrainOptions {
    */
   shouldDeliver?: (message: OfflineQueuedMessage) => boolean;
   /**
-   * E009: quantas tentativas um item com erro transit?rio suporta antes de virar
-   * `falhou` (padr?o `OFFLINE_QUEUE_MAX_ATTEMPTS`). Erro permanente desiste na hora.
+   * E009: quantas tentativas um item com erro transitório suporta antes de virar
+   * `falhou` (padrão `OFFLINE_QUEUE_MAX_ATTEMPTS`). Erro permanente desiste na hora.
    */
   maxAttempts?: number;
-  /** E009: classifica o erro da entrega; padr?o `isPermanentOfflineQueueError`. */
+  /** E009: classifica o erro da entrega; padrão `isPermanentOfflineQueueError`. */
   isPermanentError?: (error: unknown) => boolean;
 }
 
@@ -101,7 +101,7 @@ export interface OfflineQueue {
   enqueue(input: OfflineQueueInput): Promise<OfflineQueuedMessage>;
   list(): Promise<OfflineQueuedMessage[]>;
   remove(clientMessageId: string): Promise<void>;
-  /** E009: volta um item `falhou` para a drenagem autom?tica, zerando as tentativas. */
+  /** E009: volta um item `falhou` para a drenagem automática, zerando as tentativas. */
   retry(clientMessageId: string): Promise<void>;
   clear(): Promise<void>;
   /** Tamanho da fila como visto pela última operação — alimenta o aviso "N pendentes". */
@@ -109,7 +109,7 @@ export interface OfflineQueue {
   subscribe(listener: () => void): () => void;
   /** E009: `true` quando a fila sobrevive a fechar a aba (IndexedDB). */
   isDurable(): boolean;
-  /** E009: itens da fila do usu?rio atual (leitura para o aviso/retentativa manual). */
+  /** E009: itens da fila do usuário atual (leitura para o aviso/retentativa manual). */
   listForUser(userId: string): Promise<OfflineQueuedMessage[]>;
   drain(deliver: (message: OfflineQueuedMessage) => Promise<void>, options?: OfflineQueueDrainOptions): Promise<OfflineQueueDrainResult>;
 }
@@ -128,7 +128,7 @@ export interface OfflineQueueOptions {
  * E009: quantas tentativas de drenagem um item com erro transitório suporta antes de
  * ser marcado como `falhou` (continua na fila, mas para de atrapalhar os demais).
  */
-export const OFFLINE_QUEUE_MAX_ATTEMPTS = 5;
+export const OFFLINE_QUEUE_MAX_ATTEMPTS = 10;
 /** E009: espera da primeira nova tentativa automática (dobra a cada falha). */
 export const OFFLINE_QUEUE_RETRY_BASE_MS = 2_000;
 /** E009: teto da espera entre novas tentativas automáticas. */
@@ -157,6 +157,18 @@ export function isPermanentOfflineQueueError(error: unknown): boolean {
   const detalhe = error as { status?: unknown; code?: unknown };
   if (typeof detalhe.status === 'number' && PERMANENT_ERROR_STATUS.has(detalhe.status)) return true;
   return typeof detalhe.code === 'string' && PERMANENT_ERROR_CODES.has(detalhe.code);
+}
+
+/**
+ * E009: o servidor chegou a responder? Só resposta de erro gasta a cota de tentativas. Queda de
+ * rede não gasta: a fila existe para ela, e meia hora sem internet não pode virar "não enviada".
+ */
+export function isServerResponseError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const { status, code, context } = error as { status?: unknown; code?: unknown; context?: { status?: unknown } };
+  return (typeof status === 'number' && status > 0)
+    || (typeof code === 'string' && code !== '')
+    || (typeof context?.status === 'number' && context.status > 0);
 }
 
 /**
@@ -280,6 +292,8 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
   const listeners = new Set<() => void>();
   let snapshot = 0;
   let draining: Promise<OfflineQueueDrainResult> | null = null;
+  // Itens do usuário que ainda vão sair sozinhos: é o que decide reagendar.
+  let aguardando = 0;
   // Incrementa em `clear()` (logout): a drenagem em voo confere antes de cada put/remove
   // para não ressuscitar item apagado.
   let generation = 0;
@@ -331,12 +345,15 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
         return { sent: 0, remaining: snapshot };
       }
       commitSnapshot(mine(pending));
+      // Contato com mensagem que ainda vai sair: as seguintes DELE esperam, para o cliente
+      // receber na ordem em que foram escritas. Os outros contatos não esperam.
+      const contatosEmEspera = new Set<string>();
       for (const message of pending) {
         if (drainOptions.shouldDeliver && !drainOptions.shouldDeliver(message)) continue;
         if (generation !== startGeneration) break;
         // E009: item que já desistiu não para a fila nem consome tentativa: ele só
         // volta a andar quando o usuário manda "Reenviar" (`retry`).
-        if (message.failed) continue;
+        if (message.failed || contatosEmEspera.has(message.contactId)) continue;
         try {
           await driver.put({ ...message, attempts: message.attempts + 1 });
           if (generation !== startGeneration) {
@@ -350,7 +367,7 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
           // desiste. Nos dois casos o item que falhou não trava mais os seguintes.
           const tentativas = message.attempts + 1;
           drainOptions.onError?.(error, message);
-          if (isPermanent(error) || tentativas >= maxAttempts) {
+          if (isPermanent(error) || (isServerResponseError(error) && tentativas >= maxAttempts)) {
             try {
               await driver.put({
                 ...message,
@@ -365,6 +382,8 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
               drainOptions.onError?.(erroAoMarcar, message);
               break;
             }
+          } else {
+            contatosEmEspera.add(message.contactId);
           }
           continue;
         }
@@ -385,7 +404,9 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
       }
       let remaining = snapshot;
       try {
-        remaining = mine(await driver.readAll());
+        const restantes = await driver.readAll();
+        remaining = mine(restantes);
+        aguardando = mine(restantes.filter((item) => !item.failed));
       } catch (error) {
         drainOptions.onError?.(error);
       }
@@ -402,6 +423,8 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
     retryDelayMs = Math.min(retryDelayMs * 2, OFFLINE_QUEUE_RETRY_MAX_MS);
     retryTimer = setTimeout(() => {
       retryTimer = null;
+      // Sem rede não adianta tentar: o evento `online` drena quando ela voltar.
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       void drain(deliver, drainOptions);
     }, espera);
   }
@@ -420,6 +443,7 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
     // podem entregar a mesma mensagem duas vezes.
     if (draining) return draining;
     cancelarRetry();
+    aguardando = 0;
     const run = (async (): Promise<OfflineQueueDrainResult> => {
       if (!lock) return executar(deliver, drainOptions);
       const resultado = await lock.runExclusive(() => executar(deliver, drainOptions));
@@ -435,7 +459,7 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
     }
     // E009: sobrou item que NÃO desistiu => a falha foi transitória (ou a trava é
     // de outra aba, que cuida da própria drenagem). Retenta sozinho.
-    if (!resultado.outraAba && resultado.remaining > 0) agendarRetry(deliver, drainOptions);
+    if (!resultado.outraAba && aguardando > 0) agendarRetry(deliver, drainOptions);
     else retryDelayMs = OFFLINE_QUEUE_RETRY_BASE_MS;
     return resultado;
   }
