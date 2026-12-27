@@ -18,6 +18,13 @@ services:
       SIGNATURE_CHECKS: "2"
     networks:
       - traefik
+    # Travou: o Swarm troca o container. A carga das assinaturas leva minutos.
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "-T", "10", "http://localhost:9000/version"]
+      interval: 60s
+      timeout: 15s
+      retries: 5
+      start_period: 600s
     deploy:
       replicas: 1
       resources:

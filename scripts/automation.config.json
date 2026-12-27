@@ -588,6 +588,37 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "ci-freio-atualizacoes",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/freio-atualizacoes.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/freio-atualizacoes.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Executado por .github/workflows/auto-update-pr-branch.yml (o teste roda em .github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "ci-freio-atualizacoes-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/freio-atualizacoes.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/freio-atualizacoes.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Executado por .github/workflows/auto-update-pr-branch.yml (o teste roda em .github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-c463b10071f8e6d6",
       "kind": "legacy",
       "files": [
