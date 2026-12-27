@@ -13,6 +13,7 @@ function chain(result: Record<string, unknown>) {
   obj.order = vi.fn(() => obj);
   obj.select = vi.fn(() => obj);
   obj.single = vi.fn(() => obj);
+  obj.maybeSingle = vi.fn(() => obj);
   obj.then = (resolve: (v: unknown) => void, reject?: (e: unknown) => void) =>
     Promise.resolve(result).then(resolve, reject);
   return obj;
@@ -33,7 +34,7 @@ const writeOrder: string[] = [];
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    auth: { getUser: vi.fn(async () => ({ data: { user: { id: 'user-1' } } })) },
+    auth: { getSession: vi.fn(async () => ({ data: { session: { user: { id: 'user-1' } } }, error: null })) },
     from: vi.fn((table: string) => {
       if (table === 'profiles') {
         return { select: vi.fn(() => chain({ data: { id: PROFILE_ID }, error: null })) };
@@ -76,6 +77,7 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.f
 vi.mock('@/lib/undoToast', () => ({ undoToast: vi.fn() }));
 
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
+import { queryClient } from '@/lib/queryClient';
 import { toast } from 'sonner';
 
 let activeUnmount: (() => void) | null = null;
@@ -89,6 +91,7 @@ async function withProfileReady() {
 
 describe('useConversationActions — gravação do adiamento', () => {
   beforeEach(() => {
+    queryClient.clear();
     vi.clearAllMocks();
     snoozeSelectResult = { data: [], error: null };
     snoozeInsertResult = { data: { id: 'snooze-novo' }, error: null };
