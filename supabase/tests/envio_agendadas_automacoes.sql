@@ -12,7 +12,9 @@
 --   7) mensagem antiga do cliente (histórico) não dispara automação; nova dispara;
 --   8) ACL fechada para anon/authenticated;
 --   9) agendada para contato bloqueado não entra na fila;
---   10) com duas automações de inatividade, cada uma só dispara no próprio tempo.
+--   10) com duas automações de inatividade, cada uma só dispara no próprio tempo;
+--   11) 'send_notification' grava o aviso para o responsável (ou admin/supervisor quando
+--       não há responsável) e o mesmo aviso não se repete.
 --
 -- COMO RODA (banco LOCAL/descartável, nunca produção):
 --   psql -v ON_ERROR_STOP=1 -f supabase/tests/envio_agendadas_automacoes.sql
@@ -255,6 +257,39 @@ BEGIN
          = ARRAY['Já vamos responder'], 'antes da hora';
   ASSERT (SELECT count(*) FROM public.messages
            WHERE contact_id = 'e4000000-0000-0000-0000-0000000000a6' AND sender = 'agent') = 2, 'as duas vencidas';
+END $$;
+
+-- 11) notificação: responsável (profiles.id -> auth.users.id) ou, sem ele, admin/supervisor
+UPDATE public.automations SET is_active = false;
+SET LOCAL session_replication_role = replica;
+INSERT INTO auth.users (id) VALUES ('e1000000-0000-0000-0000-0000000000a2');
+INSERT INTO public.profiles (id, user_id, name, is_active) VALUES
+  ('e2000000-0000-0000-0000-0000000000a2', 'e1000000-0000-0000-0000-0000000000a2', 'Nuno', true);
+INSERT INTO public.contacts (id, name, phone, conversation_status, assigned_to) VALUES
+  ('e4000000-0000-0000-0000-0000000000a7', 'Gil', '5511988880007', 'open', 'e2000000-0000-0000-0000-0000000000a2'),
+  ('e4000000-0000-0000-0000-0000000000a8', 'Hel', '5511988880008', 'open', NULL);
+SET LOCAL session_replication_role = origin;
+INSERT INTO public.automations (id, name, trigger_type, trigger_config, actions, is_active) VALUES
+  ('e7000000-0000-0000-0000-0000000000a3', 'Aviso', 'new_message', '{}',
+   '[{"type":"send_notification","config":{"message":"Cliente escreveu"}}]', true);
+SELECT public.run_automations('new_message', c, 'oi', k) FROM (VALUES
+  ('e4000000-0000-0000-0000-0000000000a7'::uuid, 'aviso:1'),
+  ('e4000000-0000-0000-0000-0000000000a7'::uuid, 'aviso:2'),
+  ('e4000000-0000-0000-0000-0000000000a8'::uuid, 'aviso:3')) AS f(c, k);
+DO $$
+BEGIN
+  ASSERT (SELECT count(*) FROM public.automation_executions
+           WHERE automation_id = 'e7000000-0000-0000-0000-0000000000a3'
+             AND actions_applied = '["send_notification"]' AND actions_skipped = '[]') = 3,
+    (SELECT string_agg(actions_skipped::text, ' ') FROM public.automation_executions
+      WHERE automation_id = 'e7000000-0000-0000-0000-0000000000a3');
+  ASSERT (SELECT array_agg(user_id) FROM public.notifications
+           WHERE metadata ->> 'contact_id' = 'e4000000-0000-0000-0000-0000000000a7')
+         = ARRAY['e1000000-0000-0000-0000-0000000000a2'::uuid], 'só o responsável, uma vez';
+  ASSERT (SELECT count(*) FROM public.notifications
+           WHERE metadata ->> 'contact_id' = 'e4000000-0000-0000-0000-0000000000a8'
+             AND user_id = 'e1000000-0000-0000-0000-0000000000a1'
+             AND title = 'Automacao: Aviso' AND message = 'Cliente escreveu') = 1, 'sem responsável: admin';
 END $$;
 
 -- 8) ACL

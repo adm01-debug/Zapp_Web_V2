@@ -27,6 +27,8 @@
 --      conectada, com dono ativo e não pausada); o resto fica em actions_skipped.
 --      'time_inactive' só dispara a automação cujo tempo já passou: a passagem pela de menor
 --      janela não dispara as demais antes da hora.
+--      'send_notification' passa a gravar o aviso: o ON CONFLICT não casava com o índice
+--      único (parcial, user_id + dedupe_key) e o responsável entrava como profiles.id.
 --   3. Mensagem de cliente com mais de 15 min (sincronização de histórico) não dispara
 --      automação.
 --   4. O job 'dispatch-scheduled-messages' passa a chamar run_outbound_dispatch_tick, que
@@ -583,13 +585,16 @@ BEGIN
                                       'contact_id', p_contact_id),
                    'automation:' || v_automation.id || ':' || p_contact_id || ':' || v_automation.trigger_type
               FROM (
-                SELECT assigned_to AS destino FROM public.contacts WHERE id = p_contact_id AND assigned_to IS NOT NULL
+                -- assigned_to é profiles.id; notifications.user_id é auth.users.id.
+                SELECT p.user_id AS destino
+                  FROM public.contacts c JOIN public.profiles p ON p.id = c.assigned_to
+                 WHERE c.id = p_contact_id
                 UNION
                 SELECT ur.user_id AS destino FROM public.user_roles ur
                  WHERE ur.role IN ('admin', 'supervisor')
                    AND NOT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.assigned_to IS NOT NULL)
               ) alvo
-            ON CONFLICT (dedupe_key) DO NOTHING;
+            ON CONFLICT (user_id, dedupe_key) WHERE dedupe_key IS NOT NULL DO NOTHING;
             v_applied := array_append(v_applied, 'send_notification');
 
           WHEN 'close_conversation' THEN

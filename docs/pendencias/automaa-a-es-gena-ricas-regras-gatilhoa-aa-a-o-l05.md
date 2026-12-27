@@ -111,3 +111,7 @@ apply; substitui a linha `send_message` da tabela acima): grava `sending` com o 
 edge `followup-dispatch` entrega em até 1 minuto. Contato bloqueado, sem consentimento, suprimido ou
 arquivado não recebe; `tag_added` só dispara para a tag configurada; mensagem de cliente com mais de
 15 min não dispara. `new_message` e `business_hours` respondem a cada mensagem recebida.
+
+`send_notification` nunca gravava o aviso (o `ON CONFLICT` não casava com o índice único parcial e o
+responsável entrava como `profiles.id`); corrigido na mesma migration (vale após o apply). Segue
+quebrado: `close_conversation` usa o motivo `automation`, que `close_conversation_atomic` recusa.
