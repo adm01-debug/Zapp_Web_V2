@@ -62,7 +62,7 @@ CREATE FUNCTION public.is_admin(u uuid) RETURNS boolean LANGUAGE sql STABLE SECU
 CREATE FUNCTION public.is_admin_or_supervisor(u uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS \$\$ SELECT public.is_admin(u) \$\$;
 CREATE TABLE public.audit_logs (id bigserial PRIMARY KEY, user_id uuid REFERENCES auth.users(id), action text NOT NULL, entity_type text, entity_id uuid, details jsonb);
 CREATE TABLE public.team_conversations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), type text NOT NULL DEFAULT 'group', name text, department_id uuid, created_by uuid REFERENCES public.profiles(id), updated_at timestamptz DEFAULT now());
-CREATE TABLE public.team_conversation_members (conversation_id uuid REFERENCES public.team_conversations(id) ON DELETE CASCADE, profile_id uuid REFERENCES public.profiles(id), member_role text DEFAULT 'member', is_muted boolean, joined_at timestamptz DEFAULT now(), PRIMARY KEY (conversation_id, profile_id));
+CREATE TABLE public.team_conversation_members (conversation_id uuid REFERENCES public.team_conversations(id) ON DELETE CASCADE, profile_id uuid REFERENCES public.profiles(id), member_role text DEFAULT 'member', is_muted boolean, joined_at timestamptz DEFAULT now(), last_read_at timestamptz, PRIMARY KEY (conversation_id, profile_id));
 CREATE TABLE public.team_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), conversation_id uuid NOT NULL REFERENCES public.team_conversations(id) ON DELETE CASCADE, sender_id uuid NOT NULL REFERENCES public.profiles(id), content text NOT NULL, message_type text NOT NULL DEFAULT 'text', media_url text, media_type text, media_bucket text, media_path text, is_edited boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE public.team_message_receipts (message_id uuid, profile_id uuid, status text);
 CREATE TABLE public.stickers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, image_url text, uploaded_by text);
@@ -128,6 +128,12 @@ eq 'autor apaga mensagem de 5 dias: some o texto, fica a marca, sem "editada"' \
   "$(val "SELECT concat_ws('|', content, message_type, media_path IS NULL, deleted_at IS NOT NULL, is_edited) FROM public.team_messages WHERE id='$m'")" 'Mensagem apagada|text|t|t|f'
 eq 'o original fica guardado inteiro' "$(val "SELECT content||'|'||media_path FROM public.team_messages_apagadas WHERE message_id='$m'")" 'segredo da obra|x/y.png'
 eq 'so administrador le o original' "$(como "$admin" 'SELECT count(*) FROM public.team_messages_apagadas;')|$(como "$ana" 'SELECT count(*) FROM public.team_messages_apagadas;')|$(como "$beto" 'SELECT count(*) FROM public.team_messages_apagadas;')" '1|0|0'
+val "INSERT INTO public.team_messages(conversation_id,sender_id,content) SELECT '$g',id,'entrega dia 10' FROM public.profiles WHERE user_id='$ana'" >/dev/null
+como "$ana" "UPDATE public.team_messages SET content='entrega dia 12' WHERE content='entrega dia 10';" >/dev/null
+eq 'editar no chat interno guarda o que estava escrito' "$(val "SELECT motivo||'|'||content FROM public.team_messages_apagadas WHERE motivo='editada'")" 'editada|entrega dia 10'
+val "ALTER TABLE public.team_messages ALTER COLUMN sender_id DROP NOT NULL; INSERT INTO public.team_messages(id,conversation_id,content) VALUES ('b0000000-0000-0000-0000-000000000001','$g','aviso do sistema')" >/dev/null
+recusa 'aviso sem remetente nao se apaga' "$(como "$ana" "SELECT public.soft_delete_team_message('b0000000-0000-0000-0000-000000000001');")" 'not_found_or_not_author'
+val "DELETE FROM public.team_messages WHERE id='b0000000-0000-0000-0000-000000000001'; DELETE FROM public.team_messages_apagadas WHERE motivo='editada'; DELETE FROM public.team_messages WHERE content='entrega dia 12'" >/dev/null
 recusa 'mensagem apagada nao volta pela API' "$(como "$ana" "UPDATE public.team_messages SET deleted_at=NULL WHERE id='$m';")" 'only_via_rpc'
 val "UPDATE public.team_messages SET created_at=now() WHERE id='$m'" >/dev/null
 recusa 'mensagem apagada nao se edita' "$(como "$ana" "UPDATE public.team_messages SET content='x' WHERE id='$m';")" 'only_via_rpc'
@@ -137,8 +143,10 @@ eq 'repetir nao duplica' "$(como "$ana" "SELECT public.soft_delete_team_message(
 recusa 'membro comum nao arquiva' "$(como "$beto" "SELECT public.archive_team_conversation('$g');")" 'not_authorized'
 recusa 'arquivar direto pela API e recusado' "$(como "$ana" "UPDATE public.team_conversations SET archived_at=now() WHERE id='$g';")" 'only_via_rpc'
 eq 'grupo aparece na lista dos dois' "$(como "$ana" 'SELECT count(*) FROM public.get_team_inbox();')$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '11'
+eq 'grupo ativo com mensagem nova soma no contador' "$(como "$beto" 'SELECT count(*) FROM public.get_team_unread_counts();')" '1'
 como "$ana" "SELECT public.archive_team_conversation('$g');" >/dev/null
 eq 'arquivado sai da lista dos dois' "$(como "$ana" 'SELECT count(*) FROM public.get_team_inbox();')$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '00'
+eq 'grupo arquivado nao soma no contador de nao lidas' "$(como "$beto" 'SELECT count(*) FROM public.get_team_unread_counts();')" '0'
 eq 'as mensagens continuam' "$(val "SELECT count(*) FROM public.team_messages WHERE conversation_id='$g'")" '1'
 como "$admin" "SELECT public.archive_team_conversation('$g', false);" >/dev/null
 eq 'administrador devolve o grupo' "$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '1'
@@ -171,6 +179,8 @@ th="$(val "INSERT INTO public.email_threads(gmail_account_id,subject) VALUES ('$
 val "INSERT INTO public.email_messages(gmail_account_id,thread_id,gmail_message_id) VALUES ('$ct','$th','g1'),('$ct','$th','g2'); INSERT INTO public.email_attachments(email_message_id) SELECT id FROM public.email_messages" >/dev/null
 visivel() { como "$ana" "SELECT (SELECT count(*) FROM public.email_threads)||'|'||(SELECT count(*) FROM public.email_messages);"; }
 servidor "DELETE FROM public.email_messages WHERE gmail_message_id='g1';" >/dev/null
+recusa 'o dono da conta nao reescreve o e-mail' "$(como "$ana" "UPDATE public.email_messages SET is_read=true;")" 'permission denied'
+recusa 'nem a conversa de e-mail' "$(como "$ana" "UPDATE public.email_threads SET subject='x';")" 'permission denied'
 eq 'sincronizacao: o e-mail apagado no Gmail sai da tela e fica no banco' "$(visivel)/$(val "SELECT count(*) FROM public.email_messages")" '1|1/2'
 servidor "DELETE FROM public.email_messages WHERE gmail_message_id='g2';" >/dev/null
 eq 'sem e-mail na tela, a conversa tambem sai, com os anexos guardados' "$(visivel)/$(val "SELECT (SELECT count(*) FROM public.email_threads)||'|'||(SELECT count(*) FROM public.email_attachments)")" '0|0/1|2'
