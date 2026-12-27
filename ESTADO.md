@@ -96,7 +96,7 @@ partir do código e falha quando:
 | `gmail-cron-sync` | C | `supabase/migrations/20260829110000_gmail_incremental_sync_cron.sql:18` · `supabase/config.toml:17` |
 | `gmail-oauth` | A | `src/hooks/integrations/useGmailOAuth.ts:79` |
 | `gmail-send` | A | `src/hooks/integrations/useGmail.ts:496` · `src/hooks/integrations/useGmail.ts:505` · `src/hooks/integrations/useGmail.ts:514` |
-| `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:127` · `src/hooks/integrations/useGmailLabels.ts:175` · `src/hooks/integrations/useGmailLabels.ts:216` |
+| `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:135` · `src/hooks/integrations/useGmailLabels.ts:183` · `src/hooks/integrations/useGmailLabels.ts:224` |
 | `gmail-webhook` | A | `src/components/admin/GmailWebhookMonitor.tsx:230` · `supabase/config.toml:14` |
 | `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
 | `integration-messages` | D | `supabase/config.toml:29` |
