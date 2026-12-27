@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3176,
+ "total": 3178,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2868
+  "unit": 2870
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2397
+   "arquivos": 2399
   },
   {
    "padrao": "outro",
@@ -4260,9 +4260,27 @@
    "casos": 15
   },
   {
+   "arquivo": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 140,
+   "testa": [
+    "src/components/automations/AutomationExecutionsPanel.tsx"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/components/automations/__tests__/AutomationsManager.confirmacaoExclusao.test.tsx",
    "tipo": "unit",
    "linhas": 66,
+   "testa": [
+    "src/components/automations/AutomationsManager.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
    "testa": [
     "src/components/automations/AutomationsManager.tsx"
    ],
@@ -29166,7 +29184,8 @@
   "src/components/auth/SocialProof.tsx": 1,
   "src/components/automations/AutomationCard.tsx": 2,
   "src/components/automations/AutomationEditorDialog.tsx": 1,
-  "src/components/automations/AutomationsManager.tsx": 2,
+  "src/components/automations/AutomationExecutionsPanel.tsx": 1,
+  "src/components/automations/AutomationsManager.tsx": 3,
   "src/components/automations/useAutomations.ts": 4,
   "src/components/calls/ActiveCallBar.tsx": 1,
   "src/components/calls/ActiveCallPanel.tsx": 3,
@@ -30953,6 +30972,7 @@
    "src/hooks/assistant/useDailyBrief.ts",
    "src/hooks/assistant/useReminderOffer.ts",
    "src/hooks/auth/useBackupCodes.ts",
+   "src/hooks/automations/useAutomationExecutions.ts",
    "src/hooks/calls/useFotoDoContato.ts",
    "src/hooks/chat/useGroupsManager.ts",
    "src/hooks/communication/useMicrophoneGuard.ts",

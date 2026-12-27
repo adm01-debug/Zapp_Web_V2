@@ -867,9 +867,9 @@
   },
   {
    "modulo": "components/automations",
-   "arquivos": 5,
-   "testes": 4,
-   "linhas": 690,
+   "arquivos": 6,
+   "testes": 6,
+   "linhas": 831,
    "itens_menu": [
     "Automações"
    ],
@@ -877,9 +877,10 @@
     "automations"
    ],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 4,
    "hooks_locais": [
     "useAuth",
+    "useAutomationExecutions",
     "useAutomations",
     "useMessageUpdateBatcher",
     "useNotificationSettings",
@@ -901,6 +902,7 @@
     "detect-new-device"
    ],
    "tabelas": [
+    "automation_executions",
     "automations",
     "contacts",
     "messages",
@@ -919,6 +921,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "status"
    ],
    "diretos": {
@@ -934,6 +937,7 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks/auth",
+    "hooks/automations",
     "integrations/supabase",
     "lib"
    ],
@@ -3974,6 +3978,7 @@
     "useAuditLogDashboard",
     "useAuth",
     "useAutoCloseConversations",
+    "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
     "useBackupCodes",
@@ -4635,6 +4640,7 @@
     "audio_memes",
     "audit_logs",
     "auto_close_config",
+    "automation_executions",
     "automations",
     "avatars",
     "away_messages",
@@ -10256,6 +10262,48 @@
    ]
   },
   {
+   "modulo": "hooks/automations",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 64,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useAutomationExecutions"
+   ],
+   "hooks_definidos": [
+    "useAutomationExecutions"
+   ],
+   "edges": [],
+   "tabelas": [
+    "automation_executions"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "automation_executions"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/automations"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query"
+   ]
+  },
+  {
    "modulo": "hooks/business",
    "arquivos": 18,
    "testes": 12,
@@ -14014,6 +14062,7 @@
     "useAuth",
     "useAuthForm",
     "useAutoCloseConversations",
+    "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
     "useBackupCodes",
@@ -14773,6 +14822,7 @@
     "audio_memes",
     "audit_logs",
     "auto_close_config",
+    "automation_executions",
     "automations",
     "avatars",
     "away_messages",
@@ -16033,6 +16083,7 @@
     "hooks/analytics",
     "hooks/assistant",
     "hooks/auth",
+    "hooks/automations",
     "hooks/business",
     "hooks/calls",
     "hooks/chat",
@@ -17001,6 +17052,7 @@
     "useAuth",
     "useAuthForm",
     "useAutoCloseConversations",
+    "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
     "useBackupCodes",
@@ -17686,6 +17738,7 @@
     "audio_memes",
     "audit_logs",
     "auto_close_config",
+    "automation_executions",
     "automations",
     "avatars",
     "away_messages",
@@ -18664,6 +18717,7 @@
     "useAuth",
     "useAuthForm",
     "useAutoCloseConversations",
+    "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
     "useBackupCodes",
@@ -19361,6 +19415,7 @@
     "audio_memes",
     "audit_logs",
     "auto_close_config",
+    "automation_executions",
     "automations",
     "avatars",
     "away_messages",

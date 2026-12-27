@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b45166db110badaec3bac7dd0f7ee24c11fc7103",
+  "commit": "a0179ab796729a5464f7ae00105593c0d1a5aa66",
   "branch": "main",
-  "data_commit": "2026-12-27T04:46:58Z",
+  "data_commit": "2026-12-27T05:19:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a0179ab7",
+    "data": "2026-12-27",
+    "assunto": "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)"
+   },
    {
     "sha": "b45166db",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "285abb22",
     "data": "2026-12-26",
     "assunto": "resgate: fix(ci): secdef guard cria as roles de fixture so quando ausentes (#4497)"
-   },
-   {
-    "sha": "dd4dc0f0",
-    "data": "2026-12-26",
-    "assunto": "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)"
    }
   ],
-  "arquivos_mudados_7d": 710,
+  "arquivos_mudados_7d": 715,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -206,12 +206,12 @@
     "mudancas": 26
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 16
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 15
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15682,
-  "arquivos_codigo": 5758,
-  "linhas_codigo": 1058666,
+  "arquivos_total": 15686,
+  "arquivos_codigo": 5762,
+  "linhas_codigo": 1059071,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
-  "modulos": 154,
-  "componentes": 1001,
-  "hooks": 622,
+  "modulos": 155,
+  "componentes": 1002,
+  "hooks": 623,
   "edge_functions": 102,
   "tabelas": 279,
   "migrations": 1311,
   "cron_jobs": 56,
-  "testes": 3176,
+  "testes": 3178,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2540,
-   "linhas": 429108
+   "arquivos": 2543,
+   "linhas": 429449
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1222,
-   "linhas": 193781
+   "arquivos": 1223,
+   "linhas": 193845
   },
   "src/i18n": {
    "arquivos": 2,

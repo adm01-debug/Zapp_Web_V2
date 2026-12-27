@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1001,
+ "total": 1002,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -1110,12 +1110,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/automations/AutomationExecutionsPanel.tsx",
+   "exports": [
+    "AutomationExecutionsPanel"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "dominio": "components/automations",
+   "hooks_locais": [
+    "useAutomationExecutions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/automations/AutomationsManager.tsx",
    "exports": [
     "AutomationsManager"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 164,
    "dominio": "components/automations",
    "hooks_locais": [
     "useAuth",
@@ -14554,7 +14570,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 260,
+   "usado_por": 261,
    "orfao": false
   },
   {
@@ -14591,7 +14607,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 470,
+   "usado_por": 471,
    "orfao": false
   },
   {
@@ -14766,7 +14782,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "orfao": false
   },
   {
@@ -15363,7 +15379,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 77,
+   "usado_por": 78,
    "orfao": false
   },
   {
@@ -15471,7 +15487,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {

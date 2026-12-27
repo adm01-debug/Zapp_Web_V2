@@ -78,6 +78,7 @@
     "useAuditLogDashboard",
     "useAuth",
     "useAutoCloseConversations",
+    "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
     "useBackupCodes",
@@ -788,6 +789,7 @@
     "useAuditLogDashboard",
     "useAuth",
     "useAutoCloseConversations",
+    "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
     "useBackupCodes",
@@ -1404,6 +1406,7 @@
     "audio_memes",
     "audit_logs",
     "auto_close_config",
+    "automation_executions",
     "automations",
     "avatars",
     "away_messages",
@@ -1852,7 +1855,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1854
+   "arquivos_puxados": 1856
   },
   {
    "protegida": false,
@@ -4517,6 +4520,7 @@
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
     "useAuth",
+    "useAutomationExecutions",
     "useAutomations",
     "useCallback",
     "useContext",
@@ -4543,6 +4547,7 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useAutomationExecutions",
     "useAutomations",
     "useMessageUpdateBatcher",
     "useNotificationSettings",
@@ -4557,6 +4562,7 @@
     "useToast"
    ],
    "tabelas": [
+    "automation_executions",
     "automations",
     "contacts",
     "messages",
@@ -4575,9 +4581,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "status"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 65
   },
   {
    "id": "catalog",
@@ -9598,6 +9605,7 @@
     "useAuditLogDashboard",
     "useAuth",
     "useAutoCloseConversations",
+    "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
     "useBackupCodes",
@@ -10273,6 +10281,7 @@
     "useAuditLogDashboard",
     "useAuth",
     "useAutoCloseConversations",
+    "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
     "useBackupCodes",
@@ -10856,6 +10865,7 @@
     "audio_memes",
     "audit_logs",
     "auto_close_config",
+    "automation_executions",
     "automations",
     "avatars",
     "away_messages",
@@ -11295,7 +11305,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1749
+   "arquivos_puxados": 1751
   },
   {
    "id": "team-chat",

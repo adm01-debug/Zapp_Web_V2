@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2675,
- "arestas": 9374,
+ "nos": 2677,
+ "arestas": 9384,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 523
+   "importado_por": 524
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 474
+   "importado_por": 475
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 262
+   "importado_por": 263
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -58,23 +58,23 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 109
+   "importado_por": 110
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 100
+   "importado_por": 101
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
    "importado_por": 81
   },
   {
-   "arquivo": "src/hooks/ui/use-toast.ts",
+   "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 78
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 77
+   "arquivo": "src/hooks/ui/use-toast.ts",
+   "importado_por": 78
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
@@ -145,12 +145,12 @@
    "importado_por": 40
   },
   {
-   "arquivo": "supabase/functions/_shared/ai-usage.ts",
+   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 40
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 39
+   "arquivo": "supabase/functions/_shared/ai-usage.ts",
+   "importado_por": 40
   },
   {
    "arquivo": "scripts/e2e-isolated/runtime-contract.mjs",
@@ -547,7 +547,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 72
+   "importado_por": 73
   },
   {
    "modulo": "pages",

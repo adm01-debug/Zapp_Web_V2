@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b45166db110badaec3bac7dd0f7ee24c11fc7103",
+  "sha": "a0179ab796729a5464f7ae00105593c0d1a5aa66",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 04:52 UTC",
-  "files_total": 15546,
-  "code_files": 8953,
-  "code_lines": 1369043
+  "generated_at": "2026-12-27 05:22 UTC",
+  "files_total": 15550,
+  "code_files": 8957,
+  "code_lines": 1369448
  },
  "version": "1.3.2",
- "facts_hash": "f8455667f0224dd9",
+ "facts_hash": "3ce1a5721b57bdea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,8 +373,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3222,
-   ".tsx": 2758,
-   ".ts": 2329,
+   ".tsx": 2761,
+   ".ts": 2330,
    ".mjs": 517,
    ".py": 125,
    ".cjs": 19,
@@ -90039,7 +90039,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2542,
+  "components_count": 2545,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -90620,6 +90620,10 @@
    {
     "name": "useWebAuthn",
     "file": "src/hooks/auth/useWebAuthn.ts"
+   },
+   {
+    "name": "useAutomationExecutions",
+    "file": "src/hooks/automations/useAutomationExecutions.ts"
    },
    {
     "name": "useAbandonmentRate",
@@ -93909,8 +93913,8 @@
   },
   {
    "module": "src/components",
-   "files": 2540,
-   "lines": 429108,
+   "files": 2543,
+   "lines": 429449,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94260,8 +94264,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1222,
-   "lines": 193781,
+   "files": 1223,
+   "lines": 193845,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94274,6 +94278,7 @@
     "audio_memes",
     "audit_logs",
     "auto_close_config",
+    "automation_executions",
     "away_messages",
     "blocked_countries",
     "business_hours",
@@ -96174,6 +96179,11 @@
     ],
     "update": [
      "src/hooks/inbox/useAutoCloseConversations.ts"
+    ]
+   },
+   "automation_executions": {
+    "select": [
+     "src/hooks/automations/useAutomationExecutions.ts"
     ]
    },
    "automations": {
@@ -98856,6 +98866,19 @@
    "auto_close_config": [
     "id",
     "is_enabled"
+   ],
+   "automation_executions": [
+    "actions_applied",
+    "actions_planned",
+    "actions_skipped",
+    "automation_id",
+    "contact_id",
+    "created_at",
+    "error",
+    "event_key",
+    "id",
+    "matched_keyword",
+    "trigger_type"
    ],
    "automations": [
     "id"
@@ -103428,7 +103451,6 @@
    "ai_usage_incidents",
    "ai_usage_outbox",
    "audio_meme_favorites",
-   "automation_executions",
    "away_message_log",
    "buckets",
    "campaign_ab_variants",
@@ -110728,6 +110750,10 @@
    {
     "file": "src/components/automations/AutomationEditorDialog.tsx",
     "msg": "Nome é obrigatório"
+   },
+   {
+    "file": "src/components/automations/AutomationExecutionsPanel.tsx",
+    "msg": " data-testid="
    },
    {
     "file": "src/components/automations/useAutomations.ts",
@@ -139472,6 +139498,11 @@
     "file": "src/hooks/auth/useBackupCodes.ts",
     "name": "QUANTIDADE_CODIGOS_BACKUP",
     "value": "10"
+   },
+   {
+    "file": "src/hooks/automations/useAutomationExecutions.ts",
+    "name": "AUTOMATION_EXECUTIONS_LIMIT",
+    "value": "50"
    },
    {
     "file": "src/hooks/business/useAbandonmentRate.ts",
@@ -172222,6 +172253,46 @@
     "name": "trocar o gatilho descarta a chave exclusiva do gatilho anterior"
    },
    {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "AutomationExecutionsPanel — os quatro estados"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "carregando: mostra esqueleto antes da resposta"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "vazio: diz que nenhum disparo foi registrado, sem inventar linha"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "vazio com automação nomeada: cita o nome em vez do texto genérico"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "erro: mostra a mensagem do banco e um botão de tentar de novo"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "lista: uma linha por disparo, com aplicadas, puladas e planejadas"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "lista: o erro do disparo aparece e conta no selo de falhas"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "palavra-chave casada aparece no lugar da chave do evento"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "com automationId, filtra a consulta por automation_id"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "name": "sem automationId, nao filtra por automation_id"
+   },
+   {
     "file": "src/components/automations/__tests__/AutomationsManager.confirmacaoExclusao.test.tsx",
     "name": "AutomationsManager — exclusão com confirmação"
    },
@@ -172232,6 +172303,18 @@
    {
     "file": "src/components/automations/__tests__/AutomationsManager.confirmacaoExclusao.test.tsx",
     "name": "confirmar dispara a exclusão da automação certa"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
+    "name": "AutomationsManager — entrada do histórico de disparos"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
+    "name": "o botão Histórico existe no cabeçalho"
+   },
+   {
+    "file": "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
+    "name": "o diálogo só abre no clique, e não antes"
    },
    {
     "file": "src/components/automations/__tests__/AutomationsManager.persistencia.test.tsx",
@@ -359580,9 +359663,19 @@
     "apenas a prop `automation` (o `open` só o esconde). Como os inicializadores de"
    ]
   },
+  "src/components/automations/AutomationExecutionsPanel.tsx": {
+   "path": "src/components/automations/AutomationExecutionsPanel.tsx",
+   "lines": 120,
+   "exports": [
+    "function AutomationExecutionsPanel"
+   ],
+   "errors": [
+    " data-testid="
+   ]
+  },
   "src/components/automations/AutomationsManager.tsx": {
    "path": "src/components/automations/AutomationsManager.tsx",
-   "lines": 143,
+   "lines": 164,
    "exports": [
     "function AutomationsManager"
    ]
@@ -359767,6 +359860,26 @@
     "trocar o gatilho descarta a chave exclusiva do gatilho anterior"
    ]
   },
+  "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx": {
+   "path": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+   "lines": 140,
+   "is_test": true,
+   "errors": [
+    ")).toBeInTheDocument();\n    expect(screen.getByText("
+   ],
+   "tests": [
+    "AutomationExecutionsPanel — os quatro estados",
+    "carregando: mostra esqueleto antes da resposta",
+    "vazio: diz que nenhum disparo foi registrado, sem inventar linha",
+    "vazio com automação nomeada: cita o nome em vez do texto genérico",
+    "erro: mostra a mensagem do banco e um botão de tentar de novo",
+    "lista: uma linha por disparo, com aplicadas, puladas e planejadas",
+    "lista: o erro do disparo aparece e conta no selo de falhas",
+    "palavra-chave casada aparece no lugar da chave do evento",
+    "com automationId, filtra a consulta por automation_id",
+    "sem automationId, nao filtra por automation_id"
+   ]
+  },
   "src/components/automations/__tests__/AutomationsManager.confirmacaoExclusao.test.tsx": {
    "path": "src/components/automations/__tests__/AutomationsManager.confirmacaoExclusao.test.tsx",
    "lines": 66,
@@ -359775,6 +359888,16 @@
     "AutomationsManager — exclusão com confirmação",
     "a lixeira abre a confirmação e NÃO apaga antes de confirmar; cancelar mantém a automação",
     "confirmar dispara a exclusão da automação certa"
+   ]
+  },
+  "src/components/automations/__tests__/AutomationsManager.historico.test.tsx": {
+   "path": "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "AutomationsManager — entrada do histórico de disparos",
+    "o botão Histórico existe no cabeçalho",
+    "o diálogo só abre no clique, e não antes"
    ]
   },
   "src/components/automations/__tests__/AutomationsManager.persistencia.test.tsx": {
@@ -414307,6 +414430,46 @@
     "grava pela RPC e confirma",
     "RPC devolvendo false NÃO vira sucesso",
     "erro da RPC vira aviso, não sucesso"
+   ]
+  },
+  "src/hooks/automations/useAutomationExecutions.ts": {
+   "path": "src/hooks/automations/useAutomationExecutions.ts",
+   "lines": 64,
+   "exports": [
+    "interface AutomationExecutionRow",
+    "const AUTOMATION_EXECUTIONS_LIMIT",
+    "function contarAcoes",
+    "function useAutomationExecutions"
+   ],
+   "tables": [
+    {
+     "table": "automation_executions",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "automation_executions": [
+     "actions_applied",
+     "actions_planned",
+     "actions_skipped",
+     "automation_id",
+     "contact_id",
+     "created_at",
+     "error",
+     "event_key",
+     "id",
+     "matched_keyword",
+     "trigger_type"
+    ]
+   },
+   "params": [
+    {
+     "name": "AUTOMATION_EXECUTIONS_LIMIT",
+     "value": "50"
+    }
+   ],
+   "hooks": [
+    "useAutomationExecutions"
    ]
   },
   "src/hooks/business/index.ts": {
@@ -493438,10 +493601,24 @@
   }
  },
  "git": {
-  "sha": "b45166db110badaec3bac7dd0f7ee24c11fc7103",
+  "sha": "a0179ab796729a5464f7ae00105593c0d1a5aa66",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a0179ab7",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "src/components/automations/AutomationExecutionsPanel.tsx",
+     "src/components/automations/AutomationsManager.tsx",
+     "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+     "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
+     "src/hooks/automations/useAutomationExecutions.ts"
+    ]
+   },
    {
     "sha": "b45166db",
     "date": "2026-12-27",
@@ -493946,16 +494123,6 @@
      "src/lib/deepLinkZapp.ts",
      "src/lib/rascunhoDeepLink.ts"
     ]
-   },
-   {
-    "sha": "924204d8",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(copilot): liga guarda de negociação e urgência honesta do RADAR (CV-084/116) (#3964)",
-    "files": [
-     "src/components/copilot/RadarPhase8to15Panel.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -493973,14 +494140,6 @@
    ],
    [
     "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
-    2
-   ],
-   [
-    "src/components/copilot/RadarPhase8to15Panel.tsx",
-    2
-   ],
-   [
-    "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
     2
    ],
    [
@@ -494032,11 +494191,19 @@
     2
    ],
    [
-    "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+    "docs/DB-INVENTORY.md",
     1
    ],
    [
-    "vite.config.ts",
+    "src/components/automations/AutomationExecutionsPanel.tsx",
+    1
+   ],
+   [
+    "src/components/automations/AutomationsManager.tsx",
+    1
+   ],
+   [
+    "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
     1
    ]
   ]
