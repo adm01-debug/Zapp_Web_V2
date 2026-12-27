@@ -4,7 +4,7 @@ Mapa das Edge Functions do Zapp Web V2: **quem chama cada edge** e o que está l
 de verdade no código da ponta do dia. Complementa `docs/architecture/edge-functions.md`
 (que descreve *o que* cada edge faz); aqui a pergunta é *quem a dispara*.
 
-Base: `dia/2026-12-21`. 101 edges com `index.ts` em `supabase/functions/`.
+Base: `dia/2026-12-21`. 102 edges com `index.ts` em `supabase/functions/`.
 
 ## Como manter
 
@@ -24,9 +24,9 @@ partir do código e falha quando:
 | A | 72 |
 | B | 2 |
 | C | 10 |
-| D | 10 |
+| D | 11 |
 | E | 7 |
-| **total** | **101** |
+| **total** | **102** |
 
 ## Tabela
 
@@ -52,6 +52,7 @@ partir do código e falha quando:
 | `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:174` · `supabase/functions/assistant-gateway/index.ts:40` |
 | `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1661` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:108` |
+| `aviso-sistema` | D | `supabase/config.toml:153` |
 | `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:130` |
 | `approve-password-reset` | A | `src/components/security/PasswordResetRequestsPanel.tsx:32` · `src/components/security/PasswordResetRequestsPanel.tsx:51` · `src/hooks/security/usePasswordResetRequests.ts:51` · `src/hooks/security/usePasswordResetRequests.ts:72` |
 | `auth-login` | A | `src/lib/serverLogin.ts:129` · `supabase/config.toml:42` |
@@ -72,7 +73,7 @@ partir do código e falha quando:
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
 | `elevenlabs-agent-token` | E | — sem chamador no repositório — |
 | `elevenlabs-dialogue` | A | `src/components/voice/ElevenLabsDialogue.tsx:63` |
-| `elevenlabs-scribe-token` | A | `src/components/inbox/RealtimeTranscription.tsx:88` · `src/hooks/communication/useVoiceAgent.ts:307` |
+| `elevenlabs-scribe-token` | A | `src/components/inbox/RealtimeTranscription.tsx:88` · `src/hooks/communication/useVoiceAgent.ts:329` |
 | `elevenlabs-sfx` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:31` |
 | `elevenlabs-sts` | A | `src/components/inbox/VoiceChanger.tsx:81` |
 | `elevenlabs-tts` | A | `src/components/inbox/TextToAudioButton.tsx:85` · `src/components/inbox/VoiceSelector.tsx:113` |
@@ -128,7 +129,7 @@ partir do código e falha quando:
 | `tarefas-inbox` | D | `supabase/config.toml:138` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:246` |
-| `voice-copilot-action` | E | — sem chamador no repositório — |
+| `voice-copilot-action` | A | `src/hooks/voice/acaoDeEscritaDeVoz.ts:115` · `src/hooks/voice/consultaDeConversa.ts:114` · `supabase/functions/_shared/voice-consulta.ts:185` |
 | `webauthn` | A | `src/hooks/auth/useWebAuthn.ts:51` · `src/hooks/auth/useWebAuthn.ts:83` · `src/hooks/auth/useWebAuthn.ts:106` · `src/hooks/auth/useWebAuthn.ts:136` |
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:95` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
@@ -149,4 +150,3 @@ mantém a lista honesta.
 - `multiplix-voices`
 - `send-email`
 - `send-rate-limit-alert`
-- `voice-copilot-action`

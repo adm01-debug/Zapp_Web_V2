@@ -178,6 +178,8 @@ function idsDeViolacao(quantidade: number): string[] {
 describe('useWarRoomAlerts — monitor de SLA (R2-MOD-074)', () => {
   let alertas: LinhaAlerta[];
   let violacoes: string[];
+  /** Contato de cada linha violada. Por padrao 1 linha = 1 conversa. */
+  let contatoDeViolacao: (id: string) => string | null;
   let erroDeLeitura: { code: string; message: string } | null;
   let erroDeLookup: { code: string; message: string } | null;
   let erroDeInsert: { code: string; message: string } | null;
@@ -240,7 +242,9 @@ describe('useWarRoomAlerts — monitor de SLA (R2-MOD-074)', () => {
       }
       if (tabela === 'conversation_sla') {
         const pagina = (de: number, ate: number) => ({
-          data: erroDeLeitura ? null : violacoes.slice(de, ate + 1).map((id) => ({ id })),
+          data: erroDeLeitura
+            ? null
+            : violacoes.slice(de, ate + 1).map((id) => ({ id, contact_id: contatoDeViolacao(id) })),
           error: erroDeLeitura,
         });
         return {
@@ -273,6 +277,7 @@ describe('useWarRoomAlerts — monitor de SLA (R2-MOD-074)', () => {
       created_at: new Date(2026, 9, 6, 11, i).toISOString(),
     }));
     violacoes = idsDeViolacao(60);
+    contatoDeViolacao = (id) => `contato-${id}`;
     erroDeLeitura = null;
     erroDeLookup = null;
     erroDeInsert = null;
@@ -361,6 +366,32 @@ describe('useWarRoomAlerts — monitor de SLA (R2-MOD-074)', () => {
 
     expect(criados[0].title).toBe('1200 SLA(s) Violado(s)');
     expect(criados[0].message).toContain('1200 conversas');
+  });
+
+  it('conta CONVERSAS, não linhas de ciclo, quando o mesmo contato tem vários', async () => {
+    // `conversation_sla` guarda uma linha por ciclo: 1.200 linhas de 3 contatos são
+    // 3 conversas em risco, não 1.200. Medido em produção: 3.453 linhas / 923 conversas.
+    violacoes = idsDeViolacao(1200);
+    contatoDeViolacao = (id) => `contato-${Number(id.slice(-4)) % 3}`;
+
+    renderHook(() => useWarRoomAlerts(), { wrapper: createWrapper() });
+    await waitFor(() => expect(criados).toHaveLength(1));
+
+    expect(criados[0].title).toBe('3 SLA(s) Violado(s)');
+    expect(criados[0].message).toContain('3 conversas');
+    // A identidade do incidente segue sendo o conjunto de IDS DE LINHA (contrato
+    // byte a byte com `public.sla_monitor_check()`), não a contagem de conversas.
+    expect(tentativas[0].dedupe_key).toBe(slaIncidentKey(violacoes));
+  });
+
+  it('linha violada sem contact_id conta como conversa própria', async () => {
+    violacoes = idsDeViolacao(4);
+    contatoDeViolacao = () => null;
+
+    renderHook(() => useWarRoomAlerts(), { wrapper: createWrapper() });
+    await waitFor(() => expect(criados).toHaveLength(1));
+
+    expect(criados[0].title).toBe('4 SLA(s) Violado(s)');
   });
 
   it('falha de leitura das violações não vira alerta', async () => {

@@ -1123,9 +1123,7 @@ export async function handleConnectionHealthCheck(
     }
 
 
-    // Cleanup old health logs
-    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    await supabase.from('connection_health_logs').delete().lt('checked_at', sevenDaysAgo);
+    // O historico de saude das conexoes e guardado (ordem do dono, 25/12/2026): sem expurgo aqui.
 
     log.done(200, { checked: results.length, alerts: newAlerts.length, escalated });
     return jsonResponse({

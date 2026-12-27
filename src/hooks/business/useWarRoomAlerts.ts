@@ -32,27 +32,43 @@ import { SLA_MONITOR_SOURCE, slaIncidentKey } from '@/lib/slaIncidentKey';
 
 const SLA_BREACH_PAGE = 1000; // teto de linhas do PostgREST numa resposta
 
+/** Linha de `conversation_sla` com a 1ª resposta violada. */
+type LinhaViolada = { id: string; contact_id: string | null };
+
 /**
- * Lê TODAS as conversas com SLA violado, página a página: uma resposta truncada no
+ * Lê TODAS as linhas com SLA violado, página a página: uma resposta truncada no
  * teto do PostgREST viraria um conjunto parcial — e conjunto parcial não é sinal de
  * incidente novo, é uma leitura incompleta.
+ *
+ * Traz `contact_id` junto porque `conversation_sla` guarda uma linha por CICLO, e o
+ * mesmo contato aparece em vários: contar linhas e chamar isso de "conversas" infla
+ * o alerta (medido em produção: 3.453 linhas para 923 conversas, e um único contato
+ * respondendo por 129 delas).
  */
-async function fetchBreachedConversationIds(): Promise<string[]> {
-  const ids: string[] = [];
+async function fetchBreachedSlaRows(): Promise<LinhaViolada[]> {
+  const linhas: LinhaViolada[] = [];
   for (let de = 0; ; de += SLA_BREACH_PAGE) {
     const { data, error } = await supabase
       .from('conversation_sla')
-      .select('id')
+      .select('id, contact_id')
       .eq('first_response_breached', true)
       .order('id', { ascending: true })
       .range(de, de + SLA_BREACH_PAGE - 1);
     if (error) throw error;
 
-    const pagina = (data ?? []) as Array<{ id: string }>;
-    ids.push(...pagina.map((linha) => linha.id));
+    const pagina = (data ?? []) as LinhaViolada[];
+    linhas.push(...pagina);
     if (pagina.length < SLA_BREACH_PAGE) break;
   }
-  return ids;
+  return linhas;
+}
+
+/**
+ * Quantas CONVERSAS as linhas violadas representam. Linha sem `contact_id` conta
+ * como conversa própria — é melhor somar de mais do que sumir com um estouro.
+ */
+function contarConversas(linhas: readonly LinhaViolada[]): number {
+  return new Set(linhas.map((linha) => linha.contact_id ?? `linha:${linha.id}`)).size;
 }
 
 export function useWarRoomAlerts(soundEnabled?: boolean) {
@@ -166,18 +182,22 @@ export function useWarRoomAlerts(soundEnabled?: boolean) {
     let encerrado = false;
 
     const checkSLABreaches = async () => {
-      let breachIds: string[];
+      let linhasVioladas: LinhaViolada[];
       try {
-        breachIds = await fetchBreachedConversationIds();
+        linhasVioladas = await fetchBreachedSlaRows();
       } catch (error) {
         // Leitura que falha NÃO é sinal de violação nova: o ciclo é abandonado (nada é
         // gravado a partir de dado parcial) e o próximo intervalo tenta de novo.
         console.error('[useWarRoomAlerts] falha ao ler as violações de SLA', error);
         return;
       }
-      if (encerrado || breachIds.length === 0) return;
+      if (encerrado || linhasVioladas.length === 0) return;
 
-      const dedupeKey = slaIncidentKey(breachIds);
+      // A chave do incidente continua sendo o conjunto de IDS DE LINHA: o formato
+      // bate byte a byte com `public.sla_monitor_check()` (contrato conferido em
+      // `src/lib/__tests__/slaIncidentKey.contract.test.ts`). Só o texto muda.
+      const dedupeKey = slaIncidentKey(linhasVioladas.map((linha) => linha.id));
+      const conversas = contarConversas(linhasVioladas);
       // Evita usar uma violação de unicidade como fluxo normal. Além de poupar o
       // POST, isto não produz um 409 no navegador quando o alerta já existe
       // (inclusive se foi dispensado). A constraint continua sendo a trava final
@@ -195,8 +215,8 @@ export function useWarRoomAlerts(soundEnabled?: boolean) {
 
       const { error } = await supabase.from('warroom_alerts').insert({
         alert_type: 'critical',
-        title: `${breachIds.length} SLA(s) Violado(s)`,
-        message: `Existem ${breachIds.length} conversas com SLA violado que precisam de atenção imediata.`,
+        title: `${conversas} SLA(s) Violado(s)`,
+        message: `Existem ${conversas} conversas com SLA violado que precisam de atenção imediata.`,
         source: SLA_MONITOR_SOURCE,
         dedupe_key: dedupeKey,
       });
