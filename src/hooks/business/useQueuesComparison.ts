@@ -23,6 +23,7 @@ interface DateRange {
 export function useQueuesComparison(dateRange: DateRange) {
   const [queuesPerformance, setQueuesPerformance] = useState<QueuePerformance[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const isMountedRef = useRef(true);
   // Número da consulta em andamento: trocar o período começa outra comparação e só a última
   // pode publicar resultado (ou liberar o carregamento). Sem isso, a resposta de um período
@@ -42,6 +43,7 @@ export function useQueuesComparison(dateRange: DateRange) {
 
     try {
       setLoading(true);
+      setError(false);
 
       // Fetch all queues
       const { data: queues, error: queuesError } = await supabase
@@ -61,15 +63,6 @@ export function useQueuesComparison(dateRange: DateRange) {
         return;
       }
 
-      // Fetch all contacts with queue assignment
-      const { data: contacts, error: contactsError } = await supabase
-        .from('contacts')
-        .select('id, queue_id, assigned_to, created_at')
-        .not('queue_id', 'is', null);
-
-      if (contactsError) throw contactsError;
-
-      // Fetch queue members
       const { data: members, error: membersError } = await supabase
         .from('queue_members')
         .select('queue_id, profile_id')
@@ -77,68 +70,47 @@ export function useQueuesComparison(dateRange: DateRange) {
 
       if (membersError) throw membersError;
 
-      // Get all contact IDs for message counting
-      const contactIds = contacts?.map(c => c.id) || [];
+      // Contagem no banco: baixar contatos e mensagens parava nas primeiras 1.000 linhas e a
+      // comparação saía menor que o real.
+      const performance: QueuePerformance[] = await Promise.all(queues.map(async (queue) => {
+        const [contatos, atribuidos, mensagens] = await Promise.all([
+          supabase
+            .from('contacts')
+            .select('id', { count: 'exact', head: true })
+            .eq('queue_id', queue.id),
+          supabase
+            .from('contacts')
+            .select('id', { count: 'exact', head: true })
+            .eq('queue_id', queue.id)
+            .not('assigned_to', 'is', null),
+          supabase
+            .from('messages')
+            .select('id, contacts!inner(queue_id)', { count: 'exact', head: true })
+            .eq('contacts.queue_id', queue.id)
+            .gte('created_at', dateRange.from.toISOString())
+            .lte('created_at', dateRange.to.toISOString()),
+        ]);
+        const falha = contatos.error ?? atribuidos.error ?? mensagens.error;
+        if (falha) throw falha;
 
-      // Fetch messages in date range
-      let messages: Array<{ contact_id: string }> = [];
-      if (contactIds.length > 0) {
-        const { data: messagesData, error: messagesError } = await supabase
-          .from('messages')
-          .select('contact_id')
-          .in('contact_id', contactIds)
-          .gte('created_at', dateRange.from.toISOString())
-          .lte('created_at', dateRange.to.toISOString());
-
-        if (messagesError) throw messagesError;
-        messages = (messagesData || []) as { contact_id: string; }[];
-      }
-
-      // Count messages per contact
-      const messagesPerContact: Record<string, number> = {};
-      messages.forEach(m => {
-        messagesPerContact[m.contact_id] = (messagesPerContact[m.contact_id] || 0) + 1;
-      });
-
-      // Map contact to queue for message counting
-      const contactToQueue: Record<string, string> = {};
-      contacts?.forEach(c => {
-        if (c.queue_id) {
-          contactToQueue[c.id] = c.queue_id;
-        }
-      });
-
-      // Count messages per queue
-      const messagesPerQueue: Record<string, number> = {};
-      Object.entries(messagesPerContact).forEach(([contactId, count]) => {
-        const queueId = contactToQueue[contactId];
-        if (queueId) {
-          messagesPerQueue[queueId] = (messagesPerQueue[queueId] || 0) + count;
-        }
-      });
-
-      // Build performance data for each queue
-      const performance: QueuePerformance[] = queues.map(queue => {
-        const queueContacts = contacts?.filter(c => c.queue_id === queue.id) || [];
-        const assignedContacts = queueContacts.filter(c => c.assigned_to);
-        const waitingContacts = queueContacts.filter(c => !c.assigned_to);
-        const queueMembers = members?.filter(m => m.queue_id === queue.id) || [];
-        const totalMessages = messagesPerQueue[queue.id] || 0;
+        const totalContacts = contatos.count ?? 0;
+        const assignedContacts = atribuidos.count ?? 0;
+        const totalMessages = mensagens.count ?? 0;
 
         return {
           id: queue.id,
           name: queue.name,
           color: queue.color,
-          totalContacts: queueContacts.length,
-          assignedContacts: assignedContacts.length,
-          waitingContacts: waitingContacts.length,
+          totalContacts,
+          assignedContacts,
+          waitingContacts: totalContacts - assignedContacts,
           totalMessages,
-          avgMessagesPerContact: queueContacts.length > 0 
-            ? Math.round(totalMessages / queueContacts.length * 10) / 10 
+          avgMessagesPerContact: totalContacts > 0
+            ? Math.round(totalMessages / totalContacts * 10) / 10
             : 0,
-          agentsCount: queueMembers.length,
+          agentsCount: members?.filter(m => m.queue_id === queue.id).length ?? 0,
         };
-      });
+      }));
 
       // Sort by total contacts descending
       performance.sort((a, b) => b.totalContacts - a.totalContacts);
@@ -149,6 +121,7 @@ export function useQueuesComparison(dateRange: DateRange) {
       setQueuesPerformance(performance);
     } catch (error) {
       log.error('Error fetching queues comparison:', error);
+      if (isCurrent()) setError(true);
     } finally {
       // Só a consulta mais recente libera o carregamento; uma resposta obsoleta sai sem mexer
       // nele (a consulta que a substituiu é quem o libera).
@@ -166,6 +139,7 @@ export function useQueuesComparison(dateRange: DateRange) {
   return {
     queuesPerformance,
     loading,
+    error,
     refetch: fetchComparison,
   };
 }

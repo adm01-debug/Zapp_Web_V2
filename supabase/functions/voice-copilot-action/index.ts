@@ -1,4 +1,6 @@
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, requireAuth, createAuthedClient, markDegraded } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { readJsonBody, VoiceCopilotActionSchema } from "../_shared/request-contracts.ts";
 import { decideReassignConversation, REASSIGN_DENIED_MESSAGE } from "../_shared/voice-copilot-authz.ts";
 import { escapeOrFilterValue } from "../_shared/postgrest-filters.ts";
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
@@ -116,7 +118,12 @@ export async function handleVoiceCopilotAction(
   const log = new Logger("voice-copilot-action");
 
   try {
-    const { action, params } = await req.json();
+    const parsed = parseOrReject(req, await readJsonBody(req), VoiceCopilotActionSchema);
+    if (parsed.ok === false) return parsed.response;
+    const { action } = parsed.data;
+    // deno-lint-ignore no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const params = (parsed.data.params ?? {}) as Record<string, any>;
 
     const readEnv = deps.env ?? ((key: string) => requireEnv(key));
     const supabaseUrl = readEnv('SUPABASE_URL');

@@ -42,9 +42,9 @@ test('contact enrichment derives phones from RLS-visible canonical contacts', ()
   assert.match(edgeSource, /action === 'contactLookup'/);
   assert.match(edgeSource, /canonicalUser\.from\('contacts'\)/);
   assert.match(edgeSource, /Contact not found or not visible/);
-  assert.match(edgeSource, /isServiceRequest \|\| isCronRequest \|\| !isValidUUID\(body\.contactId\)/);
+  assert.match(edgeSource, /action === 'contactLookup'\) \{\s+if \(isServiceRequest \|\| isCronRequest\) return errorResponse/);
   assert.match(edgeSource, /action === 'contactLookupBatch'/);
-  assert.match(edgeSource, /body\.contactIds\.length > 100/);
+  assert.match(edgeSource, /parseOrReject\(req, body, CrmContactBatchSchema\)/);
   assert.match(edgeSource, /Contact CRM identity requires reverification/);
 });
 
