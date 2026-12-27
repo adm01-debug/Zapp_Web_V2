@@ -377,7 +377,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 358. [IA-101](<governar-etiquetas-ia101.md>) — Governar etiquetas · **P2** · PARCIAL
 359. [IA-102](<roteamento-determina-stico-ia102.md>) — Roteamento determinístico · **P2** · IMPLEMENTADO (01/12/2026)
 360. [IA-109](<evitar-loops-ia109.md>) — Evitar loops · **P2** · IMPLEMENTADO (card, 10/12/2026)
-361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · ✅ JÁ PRONTO (decisão de projeto: cliente é estimativa local)
+361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · ✅ IMPLEMENTADO (22/12/2026: cliente mede pela última mensagem via `get_last_message_dates`)
 362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · ENTREGUE (06/12/2026) — hoje/24h/expediente no mesmo contrato
 363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · ✅ IMPLEMENTADO 04/12/2026 (#3628)
 364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · IMPLEMENTADO (Dedupe) · BLOQUEADO (credencial dos provedores)
@@ -870,9 +870,9 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 848. [T92](<capacidades-contrato-revisados-t92.md>) — CAPACIDADES/CONTRATO revisados · **P3** · PARCIAL
 849. [IA-130](<comandos-realmente-executados-ia130.md>) — Comandos realmente executados · **P3** · IMPLEMENTADO (card, 10/12/2026)
 850. [TC](<funcionalidade-tc.md>) — Funcionalidade · **P3** · PARCIAL
-851. [F09](<vocabula-rio-a-nico-de-auditoria-de-departamento-f09.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
-852. [TC-18](<vocabula-rio-a-nico-de-auditoria-de-departamento-tc18.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
-853. [R5](<vocabula-rio-a-nico-de-auditoria-de-departamento-r5.md>) — Vocabulário único de auditoria de departamento · **P3** · PARCIAL
+851. [F09](<vocabula-rio-a-nico-de-auditoria-de-departamento-f09.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
+852. [TC-18](<vocabula-rio-a-nico-de-auditoria-de-departamento-tc18.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
+853. [R5](<vocabula-rio-a-nico-de-auditoria-de-departamento-r5.md>) — Vocabulário único de auditoria de departamento · **P3** · IMPLEMENTADO
 854. [TC-009](<recibos-e-reaa-a-es-com-conversation-id-fora-ado-tc009.md>) — Recibos e reações com conversation_id forçado · **P3** · PARCIAL
 855. [A7C](<recibos-e-reaa-a-es-com-conversation-id-fora-ado-a7c.md>) — Recibos e reações com conversation_id forçado · **P3** · PARCIAL
 856. [A7A](<a-ndice-keyset-pa-gina-por-cursor-leitura-em-lot-a7a.md>) — Índice keyset, página por cursor, leitura em lote, view de leitura, busca com trecho · **P3** · PARCIAL
