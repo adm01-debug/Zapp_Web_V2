@@ -9,7 +9,7 @@
  * por minuto e ele caiu por 55 minutos.
  */
 import type { BrowserContext, Page, Route } from '@playwright/test';
-import { simularTempoReal, type EscutaTempoReal } from './rede-fechada';
+import { simularTempoReal, type EscutaTempoReal } from './tempo-real-simulado';
 import { FAKE_USER_ID, installFakeSession } from './talkx-demo';
 import { SUPABASE_STORAGE_KEY, SUPABASE_URL } from './supabase-env';
 
