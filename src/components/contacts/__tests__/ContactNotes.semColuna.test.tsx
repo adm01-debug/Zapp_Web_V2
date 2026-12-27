@@ -36,6 +36,8 @@ vi.mock('@/integrations/supabase/client', () => {
       order: () => q,
       range: () => q,
       eq: (c: string, v: unknown) => { f[c] = v; return q; },
+      // Audit ZAPP-18: exclusão/leitura falam de `deleted_at` com `.is()`.
+      is: (c: string, v: unknown) => { f[c] = v; return q; },
       single: () => { single = true; return q; },
       insert: (p: Record<string, unknown>) => { op = 'insert'; h.inserts.push(p); return q; },
       update: (p: Record<string, unknown>) => { op = 'update'; patch = p; return q; },
