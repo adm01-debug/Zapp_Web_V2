@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f92e3aab9` · branch `main` · 2026-12-27 06:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2d318a5a4c` · branch `main` · 2026-12-27 06:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -265,7 +265,7 @@
 | `tarefa_robo_versoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `tarefa_robos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `tarefa_rodizio_posicao` | [RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated. | 3 colunas | migration |
-| `tarefa_times_dp` | De-para OPCIONAL entre departamento do Departamento Pessoal e time do Tarefas (dp_departamento, time_id, atualizado_em). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER, sem EXECUTE para authenticated: quem chama e o service_role do webhook do DP); sem a linha a funcao usa o departamento cru e devolve aviso departamento_sem_de_para, entao a ausencia de mapeamento nao quebra nada. [SEM TELA: intencional] Dois motivos, o segundo decisivo: a UI do Tarefas vive em src/vendor/promo-tarefas/, imutavel aqui pelo guard check-promo-tarefas.mjs; e, mesmo fora do vendor, a tela nao teria o que oferecer — time_id e texto livre sem FK e tarefa_quadros, a fonte dos times, tem 0 linhas em 26/12/2026. Primeiro cadastrar time, depois o de-para. | 3 colunas | migration |
+| `tarefa_times_dp` | De-para OPCIONAL entre o departamento que vem do Departamento Pessoal (dp_departamento)  | 3 colunas | migration |
 | `tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
 | `team_chat_media_acl_r2_db_020_rb` | [RLS-sem-policy: intencional] Tabela de rebuild para ACL de mídia do Team Chat. Só service_role durante scripts de migração. | 5 colunas | migration |
 | `team_conversation_members` | Members of a team conversation with read/mute state | 9 colunas | migration |
@@ -307,7 +307,7 @@
 | `CHAVE_LINK_PREVIEW_CACHE_METRICS` (TS) | 'admin-link-preview-cache-metrics' |  | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | `CHAVE_RETENCAO_LGPD` (TS) | 'admin-retencao-lgpd' |  | `src/components/admin/useRetencaoLgpd.ts` |
 | `CHAVE_TAREFAS_AGENDADAS` (TS) | 'admin-cron-jobs' |  | `src/components/admin/useTarefasAgendadas.ts` |
-| … +541 linhas — lista completa em `context.json` | | | |
+| … +542 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

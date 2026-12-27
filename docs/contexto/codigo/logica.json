@@ -920,7 +920,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 478,
+   "usado_por": 479,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -5225,7 +5225,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",

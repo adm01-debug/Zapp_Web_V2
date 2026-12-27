@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3f92e3aab972a0f65eeab4c7356ea7e9f13094db",
+  "sha": "2d318a5a4ccfaf37a869b0085308d396ffd63da8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 06:15 UTC",
-  "files_total": 15551,
-  "code_files": 8957,
-  "code_lines": 1349844
+  "generated_at": "2026-12-27 06:28 UTC",
+  "files_total": 15556,
+  "code_files": 8962,
+  "code_lines": 1350436
  },
  "version": "1.3.2",
- "facts_hash": "cdafd00bef134493",
+ "facts_hash": "5e2bea6d8d982205",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3222,
-   ".tsx": 2762,
-   ".ts": 2330,
+   ".sql": 3224,
+   ".tsx": 2764,
+   ".ts": 2331,
    ".mjs": 517,
    ".py": 125,
    ".cjs": 19,
@@ -21693,7 +21693,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    "comment": "De-para OPCIONAL entre departamento do Departamento Pessoal e time do Tarefas (dp_departamento, time_id, atualizado_em). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER, sem EXECUTE para authenticated: quem chama e o service_role do webhook do DP); sem a linha a funcao usa o departamento cru e devolve aviso departamento_sem_de_para, entao a ausencia de mapeamento nao quebra nada. [SEM TELA: intencional] Dois motivos, o segundo decisivo: a UI do Tarefas vive em src/vendor/promo-tarefas/, imutavel aqui pelo guard check-promo-tarefas.mjs; e, mesmo fora do vendor, a tela nao teria o que oferecer — time_id e texto livre sem FK e tarefa_quadros, a fonte dos times, tem 0 linhas em 26/12/2026. Primeiro cadastrar time, depois o de-para.",
+    "comment": "De-para OPCIONAL entre o departamento que vem do Departamento Pessoal (dp_departamento) ",
     "origin": "migration"
    },
    "tarefa_config": {
@@ -29881,6 +29881,36 @@
     "using": "",
     "check": "created_by = (select auth.uid())",
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "name": "tarefa_times_dp_admin_inserir",
+    "table": "tarefa_times_dp",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
+    "name": "tarefa_times_dp_admin_atualizar",
+    "table": "tarefa_times_dp",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
+    "name": "tarefa_times_dp_admin_apagar",
+    "table": "tarefa_times_dp",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -58813,6 +58843,8 @@
    "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
    "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+   "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql",
+   "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -78365,6 +78397,14 @@
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
    },
    {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "tarefa_times_dp",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
@@ -86165,7 +86205,7 @@
    "table:tarefa_papeis_vagos": "[RLS-sem-policy: intencional] Papeis sem dono no momento, abertos por tarefas_abrir_papel_vago e fechados por tarefas_fechar_papeis_preenchidos (SECURITY DEFINER). Sem grant a anon/authenticated.",
    "table:tarefa_rodizio_posicao": "[RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated.",
    "table:automation_executions": "Trilha de execucao das automacoes: uma linha por disparo, com trigger_type, event_key, matched_keyword e o que foi planejado, aplicado e pulado (actions_planned/applied/skipped em jsonb) mais o erro, quando houve. Escrita por run_automations (SECURITY DEFINER); leitura so de admin ou supervisor, pela policy \"Authenticated can view automation executions\". [SEM TELA: intencional por ora] O historico tem leitor natural em src/components/automations/AutomationsManager.tsx, mas em 26/12/2026 public.automations tem 0 linhas — sem automacao cadastrada o painel abriria vazio. Rever quando a primeira automacao for cadastrada.",
-   "table:tarefa_times_dp": "De-para OPCIONAL entre departamento do Departamento Pessoal e time do Tarefas (dp_departamento, time_id, atualizado_em). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER, sem EXECUTE para authenticated: quem chama e o service_role do webhook do DP); sem a linha a funcao usa o departamento cru e devolve aviso departamento_sem_de_para, entao a ausencia de mapeamento nao quebra nada. [SEM TELA: intencional] Dois motivos, o segundo decisivo: a UI do Tarefas vive em src/vendor/promo-tarefas/, imutavel aqui pelo guard check-promo-tarefas.mjs; e, mesmo fora do vendor, a tela nao teria o que oferecer — time_id e texto livre sem FK e tarefa_quadros, a fonte dos times, tem 0 linhas em 26/12/2026. Primeiro cadastrar time, depois o de-para.",
+   "table:tarefa_times_dp": "De-para OPCIONAL entre o departamento que vem do Departamento Pessoal (dp_departamento) ",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -90039,7 +90079,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2546,
+  "components_count": 2548,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -90440,6 +90480,10 @@
    {
     "name": "useSupervisorQueueActions",
     "file": "src/hooks/admin/useSupervisorQueueActions.ts"
+   },
+   {
+    "name": "useTarefaTimesDp",
+    "file": "src/hooks/admin/useTarefaTimesDp.ts"
    },
    {
     "name": "useUtilidadeIa",
@@ -93913,8 +93957,8 @@
   },
   {
    "module": "src/components",
-   "files": 2544,
-   "lines": 429524,
+   "files": 2546,
+   "lines": 429864,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94264,9 +94308,10 @@
   },
   {
    "module": "src/hooks",
-   "files": 1223,
-   "lines": 193845,
+   "files": 1224,
+   "lines": 194017,
    "tables": [
+    "acesso_usuario",
     "agent_achievements",
     "agent_stats",
     "ai_alert_thresholds",
@@ -94383,6 +94428,7 @@
     "talkx_template_variants",
     "talkx_template_versions",
     "talkx_templates",
+    "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",
@@ -94417,6 +94463,7 @@
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
     "useSupervisorQueueActions.ts: SupervisorQueueActions, useSupervisorQueueActions",
+    "useTarefaTimesDp.ts: DEPARA_QUERY_KEY, LIMITE_DE_LINHAS, DeParaDeDepartamento, OrigemEmUso, EntradaDeDePara, DeParaDeDepartamentos",
     "useUtilidadeIa.ts: JanelaUtilidadeIa, JANELAS_UTILIDADE_IA, MotivoDeDescarte, SaudeDaUtilidadeIa, mapUtilidadeIa, mensagemDeFalhaDaUtilidade",
     "useVisaoGeralDeDepartamentos.ts: DepartamentoVisaoGeral, ResumoDeDepartamentos, CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS, mapDepartamentos, departamentoPrecisaDeAtencao, resumirDepartamentos",
     "useAgentWorkload.ts: AgentWorkloadRow, AgentWorkloadMap, AGENT_WORKLOAD_KEY, useAgentWorkload",
@@ -94437,8 +94484,7 @@
     "useRealtimeDashboard.ts: RealtimeMetric, RealtimeDashboardState, RealtimeDashboardScope, useRealtimeDashboard",
     "useRecentAnalyses.ts: RecentAnalysis, useRecentAnalyses, InsightPeriod, AIInsights, useAIInsights",
     "useRecentSentimentAlerts.ts: AlertSentiment, RecentSentimentAlert, DepartmentNegativeShare, useRecentSentimentAlerts",
-    "useSentimentSummary.ts: SENTIMENT_SUMMARY_MIN_DAYS, SENTIMENT_SUMMARY_MAX_DAYS, SentimentSummaryBucket, SentimentSummary, mapSentimentSummary, useSentimentSummary",
-    "useSentimentTrend.ts: SentimentTrendDay, SentimentTrendWindow, SentimentTrendResult, useSentimentTrend"
+    "useSentimentSummary.ts: SENTIMENT_SUMMARY_MIN_DAYS, SENTIMENT_SUMMARY_MAX_DAYS, SentimentSummaryBucket, SentimentSummary, mapSentimentSummary, useSentimentSummary"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -95644,8 +95690,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1311,
-   "lines": 143173,
+   "files": 1313,
+   "lines": 143253,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -95988,6 +96034,11 @@
    "a": {
     "insert": [
      "scripts/ai-context/cenarios.mjs"
+    ]
+   },
+   "acesso_usuario": {
+    "select": [
+     "src/hooks/admin/useTarefaTimesDp.ts"
     ]
    },
    "agent_achievements": {
@@ -98395,6 +98446,17 @@
      "supabase/functions/talkx-send/index.ts"
     ]
    },
+   "tarefa_times_dp": {
+    "select": [
+     "src/hooks/admin/useTarefaTimesDp.ts"
+    ],
+    "upsert": [
+     "src/hooks/admin/useTarefaTimesDp.ts"
+    ],
+    "delete": [
+     "src/hooks/admin/useTarefaTimesDp.ts"
+    ]
+   },
    "team_conversation_members": {
     "select": [
      "src/components/inbox/chat/MentionAutocomplete.tsx",
@@ -98776,6 +98838,9 @@
    }
   },
   "table_cols": {
+   "acesso_usuario": [
+    "departamento_id"
+   ],
    "agent_achievements": [
     "achievement_type",
     "profile_id"
@@ -99940,6 +100005,11 @@
    "talkx_test_sends": [
     "connection_id",
     "created_at"
+   ],
+   "tarefa_times_dp": [
+    "atualizado_em",
+    "dp_departamento",
+    "time_id"
    ],
    "team_conversation_members": [
     "conversation_id",
@@ -103440,7 +103510,6 @@
    "_zapp_fn_before",
    "_zapp_mig133_log",
    "acesso_papeis",
-   "acesso_usuario",
    "agent_mini_game_xp_daily",
    "agent_presence",
    "ai_budget_reservations",
@@ -103529,7 +103598,6 @@
    "tarefa_robo_versoes",
    "tarefa_robos",
    "tarefa_rodizio_posicao",
-   "tarefa_times_dp",
    "tarefas",
    "team_chat_media_acl_r2_db_020_rb",
    "team_message_mentions",
@@ -105466,6 +105534,11 @@
     "file": "src/hooks/admin/useSupervisorQueue.ts",
     "name": "OPEN_CONVERSATION_STATUSES",
     "values": "'open', 'waiting', 'pending'"
+   },
+   {
+    "file": "src/hooks/admin/useTarefaTimesDp.ts",
+    "name": "DEPARA_QUERY_KEY",
+    "values": "'admin', 'tarefa-times-dp'"
    },
    {
     "file": "src/hooks/admin/useUtilidadeIa.ts",
@@ -112482,6 +112555,10 @@
     "msg": "Erro ao fazer upload do som"
    },
    {
+    "file": "src/components/settings/TarefaTimesDpPanel.tsx",
+    "msg": ">\n            <p className="
+   },
+   {
     "file": "src/components/settings/TarefasConfigSettings.tsx",
     "msg": ";\nimport { ListChecks, Lock, Plus, RefreshCw, Save, ShieldAlert, X } from "
    },
@@ -113068,6 +113145,14 @@
    {
     "file": "src/hooks/admin/useSearchInsights.ts",
     "msg": "Resposta vazia ou inválida da RPC search_insights."
+   },
+   {
+    "file": "src/hooks/admin/useTarefaTimesDp.ts",
+    "msg": "Informe o departamento do Zapp que passa a valer."
+   },
+   {
+    "file": "src/hooks/admin/useTarefaTimesDp.ts",
+    "msg": "Informe o departamento que vem do DP."
    },
    {
     "file": "src/hooks/admin/useUtilidadeIa.ts",
@@ -139433,6 +139518,11 @@
     "value": "60"
    },
    {
+    "file": "src/hooks/admin/useTarefaTimesDp.ts",
+    "name": "LIMITE_DE_LINHAS",
+    "value": "200"
+   },
+   {
     "file": "src/hooks/analytics/useAIUsageDashboard.ts",
     "name": "LOGS_PER_PAGE",
     "value": "50"
@@ -161759,6 +161849,12 @@
     "name": "invalidar",
     "params": "",
     "body": "clienteDeConsultas.invalidateQueries({ queryKey: ROTAS_QUERY_KEY });"
+   },
+   {
+    "file": "src/hooks/admin/useTarefaTimesDp.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "clienteDeConsultas.invalidateQueries({ queryKey: DEPARA_QUERY_KEY });"
    },
    {
     "file": "src/hooks/admin/useUtilidadeIa.ts",
@@ -204028,6 +204124,14 @@
    },
    {
     "file": "src/components/settings/__tests__/SettingsView.test.tsx",
+    "name": "admin: a aba Tarefas tambem monta o de-para de departamentos do DP"
+   },
+   {
+    "file": "src/components/settings/__tests__/SettingsView.test.tsx",
+    "name": "nao-admin nao ve o de-para de departamentos (a aba inteira e adminOnly)"
+   },
+   {
+    "file": "src/components/settings/__tests__/SettingsView.test.tsx",
     "name": "abas têm min-h-[44px] no celular (max-sm) para toque acessível"
    },
    {
@@ -204181,6 +204285,58 @@
    {
     "file": "src/components/settings/__tests__/SoundCustomizationPanel.test.tsx",
     "name": "10. o Volume geral reflete o teto e o piso do hook (10–100), nunca um estado local"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "montarDePara"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "conta colaboradores por origem e poe o que falta mapear na frente"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "descarta linha sem destino e departamento em branco"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "TarefaTimesDpPanel"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "mostra o carregando antes da resposta"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "mostra o erro com role alert quando a leitura e recusada"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "mostra o vazio quando nenhum departamento veio do DP"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "lista a origem sem de-para com a contagem de colaboradores"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "salva o de-para pelo formulario e limpa os campos"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "avisa quando a gravacao e recusada e nao limpa o que foi digitado"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "remove o de-para de uma origem ja mapeada"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "o botao Mapear leva a origem para o formulario"
+   },
+   {
+    "file": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+    "name": "o Salvar fica desligado sem os dois campos"
    },
    {
     "file": "src/components/settings/__tests__/TarefasConfigSettings.test.tsx",
@@ -276059,6 +276215,36 @@
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
    },
    {
+    "name": "tarefa_times_dp_admin_inserir",
+    "table": "tarefa_times_dp",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
+    "name": "tarefa_times_dp_admin_atualizar",
+    "table": "tarefa_times_dp",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "public.is_admin_or_supervisor(auth.uid())",
+    "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
+    "name": "tarefa_times_dp_admin_apagar",
+    "table": "tarefa_times_dp",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -305435,9 +305621,15 @@
     "SELECT": [
      "authenticated: public.tarefas_meu_colaborador_id() is not null"
     ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "INSERT": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ],
+    "DELETE": [
+     "authenticated: public.is_admin_or_supervisor(auth.uid())"
+    ]
    },
    "tarefas": {
     "rls": "enabled",
@@ -307138,6 +307330,7 @@
    "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
    "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
    "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+   "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -327018,6 +327211,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "tarefa_times_dp",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
    },
    {
     "kind": "revoke",
@@ -392945,7 +393146,7 @@
   },
   "src/components/settings/SettingsView.tsx": {
    "path": "src/components/settings/SettingsView.tsx",
-   "lines": 346,
+   "lines": 348,
    "exports": [
     "function SettingsView"
    ],
@@ -393075,6 +393276,16 @@
      "params": "category: CategoryKey, soundId: SoundTypeOption",
      "body": "const campo = CATEGORY_SOUND_FIELD[category]; const alteracao: Partial<NotificationSettings> = {}; alteracao[campo] = soundId; updateSettings(alteracao);"
     }
+   ]
+  },
+  "src/components/settings/TarefaTimesDpPanel.tsx": {
+   "path": "src/components/settings/TarefaTimesDpPanel.tsx",
+   "lines": 158,
+   "exports": [
+    "function TarefaTimesDpPanel"
+   ],
+   "errors": [
+    ">\n            <p className="
    ]
   },
   "src/components/settings/TarefasConfigSettings.tsx": {
@@ -393721,7 +393932,7 @@
   },
   "src/components/settings/__tests__/SettingsView.test.tsx": {
    "path": "src/components/settings/__tests__/SettingsView.test.tsx",
-   "lines": 275,
+   "lines": 288,
    "is_test": true,
    "tests": [
     "SettingsView — guard das abas staff-only (RBAC)",
@@ -393732,6 +393943,8 @@
     "staff (supervisor): mesmo resultado que admin -- isStaff cobre os dois papeis",
     "supervisor: a aba Tarefas (admin-only) nao aparece nem monta",
     "admin: a aba Tarefas monta o painel de configuracao do modulo",
+    "admin: a aba Tarefas tambem monta o de-para de departamentos do DP",
+    "nao-admin nao ve o de-para de departamentos (a aba inteira e adminOnly)",
     "abas têm min-h-[44px] no celular (max-sm) para toque acessível",
     "SettingsView — agrupamento em dois niveis",
     "staff: barra de categorias mostra os 6 grupos logicos",
@@ -393838,6 +394051,29 @@
     "8. com ",
     "9. o upload guarda o caminho do storage e diz que o arquivo NÃO está aplicado",
     "10. o Volume geral reflete o teto e o piso do hook (10–100), nunca um estado local"
+   ]
+  },
+  "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx": {
+   "path": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+   "lines": 167,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(screen.getByRole("
+   ],
+   "tests": [
+    "montarDePara",
+    "conta colaboradores por origem e poe o que falta mapear na frente",
+    "descarta linha sem destino e departamento em branco",
+    "TarefaTimesDpPanel",
+    "mostra o carregando antes da resposta",
+    "mostra o erro com role alert quando a leitura e recusada",
+    "mostra o vazio quando nenhum departamento veio do DP",
+    "lista a origem sem de-para com a contagem de colaboradores",
+    "salva o de-para pelo formulario e limpa os campos",
+    "avisa quando a gravacao e recusada e nao limpa o que foi digitado",
+    "remove o de-para de uma origem ja mapeada",
+    "o botao Mapear leva a origem para o formulario",
+    "o Salvar fica desligado sem os dois campos"
    ]
   },
   "src/components/settings/__tests__/TarefasConfigSettings.test.tsx": {
@@ -412027,6 +412263,74 @@
    ],
    "hooks": [
     "useSupervisorQueueActions"
+   ]
+  },
+  "src/hooks/admin/useTarefaTimesDp.ts": {
+   "path": "src/hooks/admin/useTarefaTimesDp.ts",
+   "lines": 172,
+   "exports": [
+    "const DEPARA_QUERY_KEY",
+    "const LIMITE_DE_LINHAS",
+    "interface DeParaDeDepartamento",
+    "interface OrigemEmUso",
+    "interface EntradaDeDePara",
+    "interface DeParaDeDepartamentos",
+    "function montarDePara",
+    "function useTarefaTimesDp"
+   ],
+   "tables": [
+    {
+     "table": "tarefa_times_dp",
+     "op": "select"
+    },
+    {
+     "table": "acesso_usuario",
+     "op": "select"
+    },
+    {
+     "table": "tarefa_times_dp",
+     "op": "upsert"
+    },
+    {
+     "table": "tarefa_times_dp",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "tarefa_times_dp": [
+     "atualizado_em",
+     "dp_departamento",
+     "time_id"
+    ],
+    "acesso_usuario": [
+     "departamento_id"
+    ]
+   },
+   "errors": [
+    "Informe o departamento do Zapp que passa a valer.",
+    "Informe o departamento que vem do DP."
+   ],
+   "enums": [
+    {
+     "name": "DEPARA_QUERY_KEY",
+     "values": "'admin', 'tarefa-times-dp'"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_DE_LINHAS",
+     "value": "200"
+    }
+   ],
+   "hooks": [
+    "useTarefaTimesDp"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "clienteDeConsultas.invalidateQueries({ queryKey: DEPARA_QUERY_KEY });"
+    }
    ]
   },
   "src/hooks/admin/useUtilidadeIa.ts": {
@@ -489482,6 +489786,15 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql": {
+   "path": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql",
+   "lines": 43
+  },
+  "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql": {
+   "path": "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
+   "lines": 37,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -493591,10 +493904,26 @@
   }
  },
  "git": {
-  "sha": "3f92e3aab972a0f65eeab4c7356ea7e9f13094db",
+  "sha": "2d318a5a4ccfaf37a869b0085308d396ffd63da8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "2d318a5a",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(settings): tela do de-para de departamentos do DP (#4641)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "src/components/settings/SettingsView.tsx",
+     "src/components/settings/TarefaTimesDpPanel.tsx",
+     "src/components/settings/__tests__/SettingsView.test.tsx",
+     "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+     "src/hooks/admin/useTarefaTimesDp.ts",
+     "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql",
+     "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql"
+    ]
+   },
    {
     "sha": "3f92e3aa",
     "date": "2026-12-27",
@@ -494094,33 +494423,12 @@
      "supabase/functions/_shared/sentry-transport.test.ts",
      "supabase/functions/_shared/sentry-transport.ts"
     ]
-   },
-   {
-    "sha": "7651f16d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)",
-    "files": [
-     "ESTADO.md",
-     "src/components/voice/VoiceSearchOverlayConnected.tsx",
-     "src/components/voice/VoiceWriteConfirm.tsx",
-     "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
-     "src/hooks/communication/useVoiceAgent.ts",
-     "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
-     "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
-     "src/hooks/voice/acaoDeEscritaDeVoz.ts",
-     "src/hooks/voice/consultaDeConversa.ts",
-     "src/hooks/voice/types.ts",
-     "src/lib/conversaEmFoco.ts",
-     "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
-     "supabase/functions/_shared/voice-consulta.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    6
+    5
    ],
    [
     "supabase/deployment-manifest.json",
@@ -494133,6 +494441,10 @@
    [
     "src/components/inbox/useFileUploadLogic.ts",
     3
+   ],
+   [
+    "docs/DB-INVENTORY.md",
+    2
    ],
    [
     "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
@@ -494183,19 +494495,15 @@
     2
    ],
    [
-    "scripts/edge-deploy/allowed-origins.json",
+    "src/components/settings/SettingsView.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/cors-origins.ts",
+    "src/components/settings/TarefaTimesDpPanel.tsx",
     1
    ],
    [
-    "tests/contracts/cors-origins.contract.test.ts",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+    "src/components/settings/__tests__/SettingsView.test.tsx",
     1
    ]
   ]

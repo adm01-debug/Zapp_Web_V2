@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (953)",
+   "src/components (954)",
    "src/pages (40)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (535)",
+   "src/hooks (536)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2400)",
+   "co-localizado (__tests__) (2401)",
    "outro (269)",
    "co-localizado (*.test) (235)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (1002)"
+  ".tsx (1003)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(settings): tela do de-para de departamentos do DP (#4641)",
    "fix(edge): libera no CORS os três endereços em que o app abre (#4586)",
    "feat(chat): segura recarga automatica com texto digitado no compositor (#4372)",
    "chore(db): sincronizar artefatos derivados do banco (#4550)",
-   "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)",
-   "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)"
+   "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

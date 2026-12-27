@@ -4501,6 +4501,7 @@
     "useTalkXTemplateStats",
     "useTalkXTemplates",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -4626,6 +4627,7 @@
     "webhook-replay"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_achievements",
     "agent_skills",
     "agent_stats",
@@ -4763,6 +4765,7 @@
     "talkx_template_variants",
     "talkx_template_versions",
     "talkx_templates",
+    "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",
@@ -6877,6 +6880,7 @@
     "useTalkXSegments",
     "useTalkXServiceStatus",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -6968,6 +6972,7 @@
     "webauthn"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_achievements",
     "agent_skills",
     "agent_stats",
@@ -7072,6 +7077,7 @@
     "stickers",
     "talkx_blacklist",
     "talkx_settings",
+    "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",
@@ -7832,9 +7838,9 @@
   },
   {
    "modulo": "components/settings",
-   "arquivos": 52,
-   "testes": 54,
-   "linhas": 9286,
+   "arquivos": 53,
+   "testes": 55,
+   "linhas": 9446,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -7844,7 +7850,7 @@
     "themes"
    ],
    "rotas_http": [],
-   "componentes": 42,
+   "componentes": 43,
    "hooks_locais": [
     "useAIProviderCredentialAlert",
     "useAIProviders",
@@ -7895,6 +7901,7 @@
     "useSLARulesCounts",
     "useSLAScopeNames",
     "useSecureProfileUpdate",
+    "useTarefaTimesDp",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTheme",
@@ -7922,6 +7929,7 @@
     "revoke-auth-sessions"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_skills",
     "ai_providers",
     "ai_usage_logs",
@@ -7951,6 +7959,7 @@
     "sla_configurations",
     "sla_rules",
     "stickers",
+    "tarefa_times_dp",
     "user_devices",
     "user_roles",
     "user_settings",
@@ -8049,6 +8058,7 @@
     "components/theme",
     "components/ui",
     "components/voice",
+    "hooks/admin",
     "hooks/assistant",
     "hooks/auth",
     "hooks/business",
@@ -9625,9 +9635,9 @@
   },
   {
    "modulo": "hooks/admin",
-   "arquivos": 17,
+   "arquivos": 18,
    "testes": 11,
-   "linhas": 3062,
+   "linhas": 3234,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9662,6 +9672,7 @@
     "useSearchInsights",
     "useSupervisorQueue",
     "useSupervisorQueueActions",
+    "useTarefaTimesDp",
     "useTeamAlertsPreference",
     "useToast",
     "useUtilidadeIa",
@@ -9684,6 +9695,7 @@
     "useSearchInsights",
     "useSupervisorQueue",
     "useSupervisorQueueActions",
+    "useTarefaTimesDp",
     "useUtilidadeIa",
     "useVisaoGeralDeDepartamentos"
    ],
@@ -9696,6 +9708,7 @@
     "status"
    ],
    "tabelas": [
+    "acesso_usuario",
     "ai_alert_thresholds",
     "contacts",
     "entity_versions",
@@ -9706,6 +9719,7 @@
     "playbooks",
     "profiles",
     "queues",
+    "tarefa_times_dp",
     "user_settings",
     "whatsapp_connections"
    ],
@@ -9743,6 +9757,7 @@
      "status"
     ],
     "tabelas": [
+     "acesso_usuario",
      "ai_alert_thresholds",
      "contacts",
      "entity_versions",
@@ -9752,6 +9767,7 @@
      "playbooks",
      "profiles",
      "queues",
+     "tarefa_times_dp",
      "whatsapp_connections"
     ],
     "rpcs": [
@@ -9768,6 +9784,7 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
+    "components/settings",
     "pages/admin-telemetria"
    ],
    "depende_de_modulos": [
@@ -14618,6 +14635,7 @@
     "useTalkXTemplateStats",
     "useTalkXTemplates",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -14807,6 +14825,7 @@
     "webhook-replay"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_achievements",
     "agent_skills",
     "agent_stats",
@@ -14951,6 +14970,7 @@
     "talkx_template_variants",
     "talkx_template_versions",
     "talkx_templates",
+    "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",
@@ -17594,6 +17614,7 @@
     "useTalkXTemplateStats",
     "useTalkXTemplates",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -17724,6 +17745,7 @@
     "webhook-replay"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_achievements",
     "agent_skills",
     "agent_stats",
@@ -17864,6 +17886,7 @@
     "talkx_template_variants",
     "talkx_template_versions",
     "talkx_templates",
+    "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",
@@ -19268,6 +19291,7 @@
     "useTalkXTemplateStats",
     "useTalkXTemplates",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -19400,6 +19424,7 @@
     "webhook-replay"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_achievements",
     "agent_skills",
     "agent_stats",
@@ -19544,6 +19569,7 @@
     "talkx_template_variants",
     "talkx_template_versions",
     "talkx_templates",
+    "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",

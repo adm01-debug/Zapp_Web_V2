@@ -6933,6 +6933,7 @@
    "src/components/settings/ScheduleSettings.tsx",
    "src/components/settings/SkillBasedRoutingSettings.tsx",
    "src/components/settings/SoundCustomizationPanel.tsx",
+   "src/components/settings/TarefaTimesDpPanel.tsx",
    "src/components/settings/TarefasConfigSettings.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
@@ -6974,6 +6975,16 @@
    "src/integrations/supabase/client.ts",
    "src/lib/storage_object_upload.ts",
    "src/utils/notificationSounds.ts"
+  ],
+  "src/components/settings/TarefaTimesDpPanel.tsx": [
+   "src/components/ui/GenericEmptyState.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/admin/useTarefaTimesDp.ts"
   ],
   "src/components/settings/TarefasConfigSettings.tsx": [
    "src/components/ui/alert.tsx",
@@ -8980,6 +8991,10 @@
    "src/hooks/crm/useAgentReassignment.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/admin/useTarefaTimesDp.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/hooks/admin/useUtilidadeIa.ts": [
    "src/integrations/supabase/client.ts",

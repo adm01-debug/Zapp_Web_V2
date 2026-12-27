@@ -662,6 +662,7 @@
     "useTalkXTemplateStats",
     "useTalkXTemplates",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -1325,6 +1326,7 @@
     "useTalkXTemplateStats",
     "useTalkXTemplates",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -1392,6 +1394,7 @@
     "useZenMode"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_achievements",
     "agent_skills",
     "agent_stats",
@@ -1530,6 +1533,7 @@
     "talkx_template_variants",
     "talkx_template_versions",
     "talkx_templates",
+    "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",
@@ -1855,7 +1859,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1856
+   "arquivos_puxados": 1858
   },
   {
    "protegida": false,
@@ -8721,6 +8725,7 @@
     "useSecureProfileUpdate",
     "useState",
     "useSyncExternalStore",
+    "useTarefaTimesDp",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTheme",
@@ -8775,6 +8780,7 @@
     "useReducedMotion",
     "useResolvedStorageUrl",
     "useSecureProfileUpdate",
+    "useTarefaTimesDp",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
     "useTheme",
@@ -8783,6 +8789,7 @@
     "useUserSettings"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_skills",
     "ai_providers",
     "ai_usage_logs",
@@ -8810,6 +8817,7 @@
     "queue_skill_requirements",
     "queues",
     "stickers",
+    "tarefa_times_dp",
     "user_devices",
     "user_roles",
     "user_settings",
@@ -8859,7 +8867,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 188
+   "arquivos_puxados": 191
   },
   {
    "id": "sla",
@@ -10165,6 +10173,7 @@
     "useTalkXTemplateStats",
     "useTalkXTemplates",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -10793,6 +10802,7 @@
     "useTalkXTemplateStats",
     "useTalkXTemplates",
     "useTalkxAi",
+    "useTarefaTimesDp",
     "useTarefasAgendadas",
     "useTarefasConfigAdmin",
     "useTeamAlertsPreference",
@@ -10851,6 +10861,7 @@
     "useWizardAudienceSummary"
    ],
    "tabelas": [
+    "acesso_usuario",
     "agent_achievements",
     "agent_skills",
     "agent_stats",
@@ -10987,6 +10998,7 @@
     "talkx_template_variants",
     "talkx_template_versions",
     "talkx_templates",
+    "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
     "team_message_reactions",
@@ -11305,7 +11317,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1751
+   "arquivos_puxados": 1753
   },
   {
    "id": "team-chat",

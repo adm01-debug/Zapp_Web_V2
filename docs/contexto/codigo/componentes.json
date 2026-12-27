@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1002,
+ "total": 1003,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -11943,7 +11943,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 346,
+   "linhas": 348,
    "dominio": "components/settings",
    "hooks_locais": [
     "useOnboarding",
@@ -12098,6 +12098,22 @@
    "dominio": "components/settings",
    "hooks_locais": [
     "useTarefasConfigAdmin"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/settings/TarefaTimesDpPanel.tsx",
+   "exports": [
+    "TarefaTimesDpPanel"
+   ],
+   "export_default": null,
+   "linhas": 158,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useTarefaTimesDp"
    ],
    "tabelas": [],
    "edges": [],
@@ -14570,7 +14586,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 261,
+   "usado_por": 262,
    "orfao": false
   },
   {
@@ -14607,7 +14623,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 471,
+   "usado_por": 472,
    "orfao": false
   },
   {
@@ -14642,7 +14658,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 235,
+   "usado_por": 236,
    "orfao": false
   },
   {
@@ -15028,7 +15044,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -15073,7 +15089,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 191,
+   "usado_por": 192,
    "orfao": false
   },
   {
@@ -15087,7 +15103,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 122,
+   "usado_por": 123,
    "orfao": false
   },
   {
@@ -15487,7 +15503,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 101,
    "orfao": false
   },
   {

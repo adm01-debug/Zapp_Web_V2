@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 623,
+ "total": 624,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2346,6 +2346,31 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/admin/SupervisorQueueBoard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/admin/useTarefaTimesDp.ts",
+   "hooks_exportados": [
+    "useTarefaTimesDp"
+   ],
+   "linhas": 172,
+   "dominio": "hooks/admin",
+   "tabelas": [
+    "acesso_usuario",
+    "tarefa_times_dp"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/settings/TarefaTimesDpPanel.tsx"
    ],
    "coberto_por_testes": 1
   },
