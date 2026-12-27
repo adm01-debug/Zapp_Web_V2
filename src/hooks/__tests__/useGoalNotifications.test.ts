@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { renderHook } from '@testing-library/react';
 
 const mockFrom = vi.fn();
 
@@ -42,10 +42,12 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useGoalNotifications } from '@/hooks/analytics/useGoalNotifications';
+import { queryClient } from '@/lib/queryClient';
 
 describe('useGoalNotifications', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    queryClient.clear();
     vi.useFakeTimers();
     mockUseAuth.mockReturnValue({ user: { id: 'u1' } });
     const baseResolver = (table: string): { data: unknown; count?: number; error: unknown } => {
@@ -81,7 +83,8 @@ describe('useGoalNotifications', () => {
 
   it('checks goals on mount when user present', async () => {
     renderHook(() => useGoalNotifications());
-    await waitFor(() => expect(mockFrom).toHaveBeenCalledWith('profiles'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(mockFrom).toHaveBeenCalledWith('profiles');
   });
 
   it('sets up interval for periodic checking', () => {

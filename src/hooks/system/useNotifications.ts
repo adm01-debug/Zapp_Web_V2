@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '../auth/useAuth';
 import { log } from '@/lib/logger';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import type { Json } from '@/integrations/supabase/types';
 import { ReminderToast } from '@/components/notifications/ReminderNotification';
 
@@ -108,7 +109,7 @@ export function useNotifications() {
     if (!user) return;
 
     const channel = supabase
-      .channel('notifications-changes')
+      .channel(uniqueRealtimeTopic('notifications-changes'))
       .on(
         'postgres_changes',
         {

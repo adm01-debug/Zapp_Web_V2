@@ -9,6 +9,7 @@
  * por minuto e ele caiu por 55 minutos.
  */
 import type { BrowserContext, Page, Route } from '@playwright/test';
+import { simularTempoReal, type EscutaTempoReal } from './tempo-real-simulado';
 import { FAKE_USER_ID, installFakeSession } from './talkx-demo';
 import { SUPABASE_STORAGE_KEY, SUPABASE_URL } from './supabase-env';
 
@@ -30,6 +31,8 @@ export interface Medicao {
   conexoesTempoReal: number;
   canais: string[];
   errosPagina: string[];
+  /** Quantas vezes o documento carregou (1 = nunca recarregou sozinho). */
+  cargasDaPagina: number;
   inicio: number;
   /** Entrega um evento do banco a todos os canais que escutam a tabela. */
   emitir: (tabela: string, tipo: 'INSERT' | 'UPDATE', novo: Record<string, unknown>, antigo?: Record<string, unknown>) => void;
@@ -77,7 +80,8 @@ export const CONTATOS = Array.from({ length: TOTAL_CONVERSAS }, (_, i) => i + 1)
   neighborhood: null, postal_code: null, latitude: null, longitude: null, consent_status: null, deleted_at: null,
   is_lid_legacy: false, last_seen_at: null, lead_origin: null, lead_score: 10, risk_score: 0, presence_status: null,
   presence_updated_at: null, zapp_ultimo_sinal_em: null, created_at: iso(5000 + n), updated_at: iso(n * 3),
-  conversation_sla: [{ first_message_at: iso(n * 3 + 20), first_response_at: iso(n * 3 + 15), first_response_breached: false }],
+  // 1 em cada 3 ainda espera a 1ª resposta: é quando a linha mostra o relógio de SLA.
+  conversation_sla: [{ first_message_at: iso(n * 3 + 20), first_response_at: n % 3 === 0 ? null : iso(n * 3 + 15), first_response_breached: false }],
 }));
 
 /** 12 mensagens por conversa; a mais recente é do cliente e está sem ler em 1 a cada 3. */
@@ -189,41 +193,13 @@ async function responder(route: Route): Promise<void> {
   return json({});
 }
 
-type Escuta = { enviar: (evento: string, payload: unknown) => void; bindings: { id: number; table?: string }[]; topico: string };
-
-/** Servidor de tempo real: aceita canal, responde batimento e entrega eventos do banco. */
-async function simularTempoReal(page: Page, medicao: Medicao): Promise<void> {
-  const escutas = new Set<Escuta>();
-  let proximoId = 1;
-  await page.routeWebSocket((url) => url.pathname.startsWith('/realtime/v1'), (ws) => {
-    medicao.conexoesTempoReal += 1;
-    const doSocket = new Map<string, Escuta>();
-    ws.onClose(() => { for (const escuta of doSocket.values()) escutas.delete(escuta); });
-    ws.onMessage((bruta) => {
-      if (typeof bruta !== 'string') return;
-      const lida = JSON.parse(bruta) as unknown;
-      const emLista = Array.isArray(lida);
-      const m = emLista
-        ? { join_ref: lida[0], ref: lida[1], topic: String(lida[2]), event: String(lida[3]), payload: lida[4] }
-        : lida as { join_ref?: unknown; ref: unknown; topic: string; event: string; payload: unknown };
-      const mandar = (topic: string, event: string, payload: unknown, ref: unknown = null, joinRef: unknown = null) =>
-        ws.send(JSON.stringify(emLista ? [joinRef, ref, topic, event, payload] : { topic, event, payload, ref, join_ref: joinRef }));
-      let resposta: unknown = {};
-      if (m.event === 'phx_join') {
-        medicao.canais.push(m.topic);
-        const config = (m.payload as { config?: { postgres_changes?: Record<string, unknown>[] } }).config;
-        const bindings = (config?.postgres_changes ?? []).map((b) => ({ ...b, id: proximoId++ }));
-        const escuta: Escuta = { topico: m.topic, bindings, enviar: (evento, payload) => mandar(m.topic, evento, payload) };
-        doSocket.set(m.topic, escuta);
-        escutas.add(escuta);
-        resposta = { postgres_changes: bindings };
-      } else if (m.event === 'phx_leave') {
-        const escuta = doSocket.get(m.topic);
-        if (escuta) { escutas.delete(escuta); doSocket.delete(m.topic); }
-      }
-      mandar(m.topic, 'phx_reply', { status: 'ok', response: resposta }, m.ref, m.join_ref);
-      if (m.event === 'phx_join') mandar(m.topic, 'system', { status: 'ok', extension: 'postgres_changes', message: 'Subscribed to PostgreSQL', channel: m.topic.replace('realtime:', '') });
-    });
+/** Conta conexões e canais e deixa o teste entregar eventos do banco. */
+async function ligarTempoReal(page: Page, medicao: Medicao): Promise<void> {
+  const escutas = new Set<EscutaTempoReal>();
+  await simularTempoReal(page, {
+    aoConectar: () => { medicao.conexoesTempoReal += 1; },
+    aoEntrar: (escuta) => { medicao.canais.push(escuta.topico); escutas.add(escuta); },
+    aoSair: (escuta) => { escutas.delete(escuta); },
   });
   medicao.emitir = (tabela, tipo, novo, antigo = {}) => {
     for (const escuta of escutas) {
@@ -235,22 +211,57 @@ async function simularTempoReal(page: Page, medicao: Medicao): Promise<void> {
   };
 }
 
-export async function prepararMedicao(context: BrowserContext, page: Page): Promise<Medicao> {
-  const medicao: Medicao = {
-    pedidos: [], opcoes: 0, conexoesTempoReal: 0, canais: [], errosPagina: [], inicio: Date.now(), emitir: () => undefined,
+/** O que sai do normal: só a carga inicial falha, banco fora do ar, token recusado (401) ou ninguém logado. */
+export type Falha = 'boot' | 'banco' | 'token-recusado' | 'sem-sessao' | null;
+
+const FALHA_APOS_MS = 1_000;
+
+async function contarOpcoes(context: BrowserContext, page: Page, medicao: Medicao): Promise<void> {
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Network.enable');
+  cdp.on('Network.requestWillBeSent', (evento) => {
+    if (evento.request.method === 'OPTIONS' && evento.request.url.startsWith(SUPABASE_URL)) medicao.opcoes += 1;
+  });
+}
+
+/** `soma`: outra aba da mesma pessoa conta na mesma medição. */
+export async function prepararMedicao(context: BrowserContext, page: Page, falha: Falha = null, soma?: Medicao): Promise<Medicao> {
+  const medicao: Medicao = soma ?? {
+    pedidos: [], opcoes: 0, conexoesTempoReal: 0, canais: [], errosPagina: [], cargasDaPagina: 0, inicio: Date.now(), emitir: () => undefined,
   };
   page.on('pageerror', (erro) => medicao.errosPagina.push(erro.message));
   // Nada além do app sai da máquina (fontes, mapas, telemetria).
   await context.route((url) => !['127.0.0.1', 'localhost'].includes(url.hostname), (route) => route.abort());
-  await context.route((url) => url.origin === SUPABASE_URL, async (route) => {
+  await page.route((url) => url.origin === SUPABASE_URL, async (route) => {
     const pedido = route.request();
     const endereco = enderecoDe(pedido.url());
     // A foto em si (GET da URL assinada) vai ao armazenamento/CDN pelo <img>, sem banco: fica fora da conta.
     const imagem = pedido.method() === 'GET' && endereco.startsWith('storage/v1/object/');
     if (!imagem) medicao.pedidos.push({ t: Date.now() - medicao.inicio, metodo: pedido.method(), endereco, url: pedido.url(), corpo: pedido.postData() });
+    if (falha === 'token-recusado' && endereco !== 'auth/v1/health') {
+      await route.fulfill({
+        status: 401, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
+        body: JSON.stringify({ code: 'PGRST301', message: 'JWT expired', details: null, hint: null }),
+      });
+      return;
+    }
+    const caiu = falha === 'banco' ? endereco.startsWith('rest/') : falha === 'boot' && endereco === 'rest/v1/rpc/app_bootstrap';
+    if (caiu) {
+      await new Promise((r) => setTimeout(r, FALHA_APOS_MS));
+      await route.fulfill({
+        status: 500, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
+        body: JSON.stringify({ code: '57014', message: 'canceling statement due to statement timeout', details: null, hint: null }),
+      }).catch(() => undefined);
+      return;
+    }
     await responder(route);
   });
-  await simularTempoReal(page, medicao);
+  await ligarTempoReal(page, medicao);
+  page.on('domcontentloaded', () => { medicao.cargasDaPagina += 1; });
+  if (falha === 'sem-sessao') {
+    await contarOpcoes(context, page, medicao);
+    return medicao;
+  }
   await installFakeSession(page);
   // `session_id` no token: sem ele o app pula o aviso de dispositivo novo, que existe no login real.
   await page.addInitScript((chave) => {
@@ -260,12 +271,21 @@ export async function prepararMedicao(context: BrowserContext, page: Page): Prom
     partes[1] = btoa(JSON.stringify({ ...claims, session_id: 'sessao-medicao' })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     localStorage.setItem(chave, JSON.stringify({ ...sessao, access_token: partes.join('.') }));
   }, SUPABASE_STORAGE_KEY);
-  const cdp = await context.newCDPSession(page);
-  await cdp.send('Network.enable');
-  cdp.on('Network.requestWillBeSent', (evento) => {
-    if (evento.request.method === 'OPTIONS' && evento.request.url.startsWith(SUPABASE_URL)) medicao.opcoes += 1;
-  });
+  // Aba "Todas": a escolha lembrada do atendente. É a lista mais longa, com as 50 conversas.
+  await page.addInitScript((chave) => { localStorage.setItem(chave, JSON.stringify({ chipTab: 'all' })); }, `zapp.inbox.filters:${FAKE_USER_ID}`);
+  await contarOpcoes(context, page, medicao);
   return medicao;
+}
+
+/** Maior número de pedidos em qualquer janela de 10 segundos. */
+export function picoEm10s(pedidos: Pedido[]): number {
+  const tempos = pedidos.map((p) => p.t).sort((a, b) => a - b);
+  let pico = 0;
+  for (let fim = 0, inicio = 0; fim < tempos.length; fim += 1) {
+    while (tempos[fim] - tempos[inicio] > 10_000) inicio += 1;
+    pico = Math.max(pico, fim - inicio + 1);
+  }
+  return pico;
 }
 
 /** Contagem por endereço, do maior para o menor. */

@@ -1,5 +1,6 @@
 import type { AuthError, User } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
+import { log } from '@/lib/logger';
 import { queryClient } from '@/lib/queryClient';
 import { AuthService } from '@/services/auth.service';
 import type { Profile } from '@/types';
@@ -13,8 +14,14 @@ import type { Profile } from '@/types';
  * importa (troca de senha, 2º fator, reautenticação) continue com `getUser()`.
  */
 export async function obterUsuarioDaSessao(): Promise<{ data: { user: User | null }; error: AuthError | null }> {
-  const { data, error } = await supabase.auth.getSession();
-  return { data: { user: data?.session?.user ?? null }, error: error ?? null };
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    return { data: { user: data?.session?.user ?? null }, error: error ?? null };
+  } catch (falha) {
+    // Quem chama costuma ser efeito de tela, sem quem trate a rejeição: sessão ilegível = sem usuário.
+    log.warn('Sessão local ilegível:', falha);
+    return { data: { user: null }, error: falha as AuthError };
+  }
 }
 
 /** Perfil do usuário logado: uma leitura para o app inteiro (AuthProvider e hooks sem contexto). */
@@ -28,6 +35,8 @@ export function perfilDaSessaoQuery(userId: string) {
       return perfil;
     },
     staleTime: 5 * 60 * 1000,
+    // `AuthService.fetchProfile` já renova a sessão e tenta de novo; quem falhou aqui falha na hora.
+    retry: false,
   };
 }
 

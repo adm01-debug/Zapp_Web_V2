@@ -49,6 +49,7 @@ async function lerGuardado<T>(queryKey: readonly unknown[], ler: () => PromiseLi
       return data;
     },
     staleTime: VALIDADE_MS,
+    retry: false,
   }).catch(() => null);
 }
 

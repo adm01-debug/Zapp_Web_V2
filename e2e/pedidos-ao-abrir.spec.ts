@@ -9,25 +9,54 @@
  * `MEDICAO_SAIDA=<arquivo.json>` grava os pedidos um a um; `MEDICAO_SEM_TETO=1` só mede.
  */
 import { writeFileSync } from 'node:fs';
-import { test, expect } from '@playwright/test';
-import { mensagemNova, porEndereco, prepararMedicao } from './fixtures/pedidos-inbox';
+import { test, expect, type Page } from '@playwright/test';
+import { mensagemNova, picoEm10s, porEndereco, prepararMedicao, type Falha } from './fixtures/pedidos-inbox';
 
 const TETO_AO_ABRIR = 60;
 const JANELA_MS = 60_000;
+/** No CI só os casos com teto (~2 min); a medição completa roda com `MEDICAO_SAIDA`. */
+const COMPLETA = ['parado', 'com-movimento', 'trocando-de-aba', 'cinco-abas', 'recarregando', 'token-recusado', 'boot-falhando', 'banco-fora', 'sem-sessao'] as const;
+type Cenario = (typeof COMPLETA)[number];
+const CENARIOS: readonly Cenario[] = process.env.MEDICAO_SAIDA ? COMPLETA : ['parado', 'boot-falhando', 'sem-sessao'];
+const FALHAS: Record<string, Falha> = {
+  'boot-falhando': 'boot', 'banco-fora': 'banco', 'token-recusado': 'token-recusado', 'sem-sessao': 'sem-sessao',
+};
+
+async function abrirConversa(page: Page): Promise<void> {
+  const lista = page.getByTestId('conversation-item');
+  await expect(lista.first()).toBeVisible({ timeout: 90_000 });
+  await lista.nth(1).click();
+  await expect(page.getByTestId('contact-panel')).toBeVisible({ timeout: 60_000 });
+}
 
 test.describe('Pedidos ao abrir a caixa de entrada', () => {
   test.use({ serviceWorkers: 'block', storageState: { cookies: [], origins: [] } });
   test.setTimeout(240_000);
 
-  for (const cenario of ['parado', 'com-movimento', 'trocando-de-aba'] as const) {
+  for (const cenario of CENARIOS) {
     test(`1 login, 50 conversas, 1 aberta, 1 minuto (${cenario})`, async ({ context, page }) => {
-      const medicao = await prepararMedicao(context, page);
+      const falha = FALHAS[cenario] ?? null;
+      const medicao = await prepararMedicao(context, page, falha);
       await page.goto('/');
-      const lista = page.getByTestId('conversation-item');
-      await expect(lista.first()).toBeVisible({ timeout: 90_000 });
-      await lista.nth(1).click();
-      await expect(page.getByTestId('contact-panel')).toBeVisible({ timeout: 60_000 });
+      // Com o banco falhando não há lista para clicar: só interessa quanto a tela insiste.
+      if (!falha) await abrirConversa(page);
+      else await expect.poll(() => medicao.cargasDaPagina, { timeout: 90_000 }).toBeGreaterThan(0);
 
+      if (cenario === 'cinco-abas') {
+        // A mesma pessoa abre mais 4 abas quase juntas (links do sistema abrem em aba nova).
+        await Promise.all(Array.from({ length: 4 }, async () => {
+          const outra = await context.newPage();
+          await prepararMedicao(context, outra, null, medicao);
+          await outra.goto('/');
+        }));
+      }
+      if (cenario === 'recarregando') {
+        // F5 repetido porque "está lento": 10 vezes, uma a cada 3 s.
+        for (let n = 0; n < 10; n += 1) {
+          await page.waitForTimeout(3_000);
+          await page.reload({ waitUntil: 'commit' });
+        }
+      }
       if (cenario === 'com-movimento') {
         // 20 mensagens de cliente e 40 recibos em ~40 s: o movimento normal de uma equipe.
         for (let n = 0; n < 20; n += 1) {
@@ -60,12 +89,19 @@ test.describe('Pedidos ao abrir a caixa de entrada', () => {
 
       const noMinuto = medicao.pedidos.filter((p) => p.t - primeiro <= JANELA_MS);
       const tabela = porEndereco(noMinuto);
-      const resumo = { cenario, pedidos: noMinuto.length, opcoes: medicao.opcoes, conexoesTempoReal: medicao.conexoesTempoReal, canais: medicao.canais, errosPagina: medicao.errosPagina, porEndereco: tabela };
+      const resumo = { cenario, pedidos: noMinuto.length, picoEm10s: picoEm10s(noMinuto), opcoes: medicao.opcoes, conexoesTempoReal: medicao.conexoesTempoReal, cargasDaPagina: medicao.cargasDaPagina, canais: medicao.canais, errosPagina: medicao.errosPagina, porEndereco: tabela };
       if (process.env.MEDICAO_SAIDA) {
+        await page.screenshot({ path: process.env.MEDICAO_SAIDA.replace('.json', `-${cenario}.png`) });
         writeFileSync(process.env.MEDICAO_SAIDA.replace('.json', `-${cenario}.json`), JSON.stringify({ ...resumo, detalhe: noMinuto }, null, 1));
       }
+      if (process.env.MEDICAO_SEM_TETO) return;
       expect(medicao.errosPagina, 'erro não tratado na página').toEqual([]);
-      if (cenario === 'parado' && !process.env.MEDICAO_SEM_TETO) {
+      if (cenario !== 'recarregando' && cenario !== 'cinco-abas') expect(medicao.cargasDaPagina, 'a página recarregou sozinha').toBe(1);
+      if (cenario === 'sem-sessao') {
+        expect(tabela, 'aba sem login não consulta o banco').toEqual([]);
+        expect(medicao.conexoesTempoReal, 'aba sem login não abre tempo real').toBe(0);
+      }
+      if (cenario === 'parado' || cenario === 'boot-falhando') {
         expect(noMinuto.length, `pedidos no primeiro minuto:\n${tabela.map(([e, n]) => `${n}  ${e}`).join('\n')}`).toBeLessThanOrEqual(TETO_AO_ABRIR);
       }
     });

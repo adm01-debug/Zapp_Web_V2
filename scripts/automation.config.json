@@ -11434,6 +11434,22 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "e2e-rede-fechada",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/e2e-rede-fechada.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/e2e-rede-fechada.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de tela com sessão falsa não alcança a produção. Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
     }
   ],
   "ci": [
