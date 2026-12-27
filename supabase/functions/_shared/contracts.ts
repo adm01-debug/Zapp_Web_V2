@@ -14,8 +14,11 @@ export function getContractVersion(req: Request): ContractVersion {
   return req.headers.get('x-contract-version') === '2' ? 2 : 1;
 }
 
-export function deprecationHeaders(version: ContractVersion): Record<string, string> {
-  if (version === 1 && V1_SUNSET) return { Deprecation: 'true', Sunset: V1_SUNSET };
+export function deprecationHeaders(
+  version: ContractVersion,
+  sunset: string | null = V1_SUNSET,
+): Record<string, string> {
+  if (version === 1 && sunset) return { Deprecation: 'true', Sunset: new Date(sunset).toUTCString() };
   return {};
 }
 

@@ -28,10 +28,12 @@ export function ContactCRMDialog({ open, onOpenChange, onContactSelected, onImpo
             onSelectContact={async (crmContact) => {
               if (!crmContact.phone_primary) return;
               const cleanPhone = crmContact.phone_primary.replace(/\D/g, '');
-              const { data: existing } = await supabase
+              const { data: existing, error: searchError } = await supabase
                 .from('contacts').select('id')
                 .or(`phone.eq.${escapeOrFilterValue(crmContact.phone_primary)},phone.eq.${cleanPhone}`)
                 .limit(1);
+              // Sem saber se o contato já existe, importar criaria um duplicado.
+              if (searchError) { toast.error('Não foi possível verificar se o contato já existe. Tente de novo.'); return; }
               if (existing && existing.length > 0) {
                 onOpenChange(false);
                 onContactSelected(existing[0].id);

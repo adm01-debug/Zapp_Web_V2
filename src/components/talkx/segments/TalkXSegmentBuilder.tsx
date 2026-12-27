@@ -215,8 +215,8 @@ export function TalkXSegmentBuilder({
           {sideListButton}
           <IconTile icon={Bookmark} color="violet" size={48} />
           <div className="min-w-0 flex-1">
-            <Input value={name} onChange={(e) => dispatch({ type: 'name', value: e.target.value })} placeholder="Nome do segmento…" aria-invalid={showErrors && !!errors.name} className="text-lg font-bold border-0 bg-transparent p-0 h-auto focus-visible:ring-0 text-foreground placeholder:text-muted-foreground/50" />
-            <Input value={description} onChange={(e) => dispatch({ type: 'description', value: e.target.value })} placeholder="Adicione uma descrição para este segmento…" aria-invalid={showErrors && !!errors.description} className="text-[13px] border-0 bg-transparent p-0 h-auto mt-0.5 focus-visible:ring-0 text-foreground-secondary placeholder:text-muted-foreground/40" />
+            <Input aria-label="Nome do segmento" value={name} onChange={(e) => dispatch({ type: 'name', value: e.target.value })} placeholder="Nome do segmento…" aria-invalid={showErrors && !!errors.name} className="text-lg font-bold border-0 bg-transparent p-0 h-auto focus-visible:ring-0 text-foreground placeholder:text-muted-foreground/50" />
+            <Input aria-label="Adicione uma descrição para este segmento" value={description} onChange={(e) => dispatch({ type: 'description', value: e.target.value })} placeholder="Adicione uma descrição para este segmento…" aria-invalid={showErrors && !!errors.description} className="text-[13px] border-0 bg-transparent p-0 h-auto mt-0.5 focus-visible:ring-0 text-foreground-secondary placeholder:text-muted-foreground/40" />
             <div className="flex items-center justify-between gap-2">
               {showErrors && errors.name
                 ? <p role="alert" className="text-2xs text-dash-red">{errors.name}</p>

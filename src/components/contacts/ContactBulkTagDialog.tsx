@@ -153,7 +153,7 @@ export function ContactBulkTagDialog({
         {/* Search */}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-          <Input
+          <Input aria-label="Buscar tags"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Buscar tags..."
@@ -191,14 +191,14 @@ export function ContactBulkTagDialog({
         {/* Add New Tag */}
         {mode === 'add' && (
           <div className="flex gap-2">
-            <Input
+            <Input aria-label="Nova tag"
               value={newTag}
               onChange={e => setNewTag(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && addNewTag()}
               placeholder="Nova tag..."
               className="h-8 text-xs flex-1"
             />
-            <Button variant="outline" size="sm" onClick={addNewTag} disabled={!newTag.trim()}>
+            <Button aria-label="Adicionar etiqueta" variant="outline" size="sm" onClick={addNewTag} disabled={!newTag.trim()}>
               <Plus className="w-3.5 h-3.5" />
             </Button>
           </div>

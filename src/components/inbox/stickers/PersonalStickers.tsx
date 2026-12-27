@@ -45,7 +45,7 @@ export function PersonalStickers({ onSend }: PersonalStickersProps) {
       <CardContent className="space-y-3">
         {stickers.length > 0 && (
           <div className="relative"><Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar nas minhas figurinhas..." className="pl-9 h-8 text-sm" /></div>
+            <Input aria-label="Buscar nas minhas figurinhas" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar nas minhas figurinhas..." className="pl-9 h-8 text-sm" /></div>
         )}
 
         {profileError ? (
@@ -78,8 +78,8 @@ export function PersonalStickers({ onSend }: PersonalStickersProps) {
                         <img src={sticker.image_url} alt={sticker.name || 'Figurinha pessoal'} className="w-full h-full object-cover rounded-lg" loading="lazy" />
                         {sticker.is_favorite && <span className="absolute top-0.5 right-0.5"><Star className="w-2.5 h-2.5 fill-primary text-primary" /></span>}
                         <div className={cn('absolute inset-0 bg-background/70 transition-opacity flex items-center justify-center gap-2', hoveredId === sticker.id ? 'opacity-100' : 'opacity-0')}>
-                          <button onClick={(e) => { e.stopPropagation(); toggleFavorite.mutate(sticker); }} className="p-1.5 rounded-lg bg-background/80 hover:bg-background transition-colors"><Star className={cn('w-4 h-4', sticker.is_favorite ? 'fill-primary text-primary' : 'text-muted-foreground')} /></button>
-                          <button onClick={(e) => { e.stopPropagation(); setDeleteTarget(sticker); }} className="p-1.5 rounded-lg bg-background/80 hover:bg-destructive/10 transition-colors"><Trash2 className="w-4 h-4 text-destructive" /></button>
+                          <button aria-label={sticker.is_favorite ? 'Remover dos favoritos' : 'Favoritar'} onClick={(e) => { e.stopPropagation(); toggleFavorite.mutate(sticker); }} className="p-1.5 rounded-lg bg-background/80 hover:bg-background transition-colors"><Star className={cn('w-4 h-4', sticker.is_favorite ? 'fill-primary text-primary' : 'text-muted-foreground')} /></button>
+                          <button aria-label="Excluir figurinha" onClick={(e) => { e.stopPropagation(); setDeleteTarget(sticker); }} className="p-1.5 rounded-lg bg-background/80 hover:bg-destructive/10 transition-colors"><Trash2 className="w-4 h-4 text-destructive" /></button>
                         </div>
                       </motion.button>
                     </TooltipTrigger>

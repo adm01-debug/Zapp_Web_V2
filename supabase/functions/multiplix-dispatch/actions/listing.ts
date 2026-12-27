@@ -30,6 +30,7 @@
  */
 
 import { z } from 'npm:zod@3.23.8';
+import { validationErrorResponse } from '../../_shared/schemas.ts';
 import { errorResponse, jsonResponse } from '../../_shared/validation.ts';
 import { DispatchError, MANAGE_ALL_PERMISSION, type ActionContext } from '../index.ts';
 
@@ -118,10 +119,7 @@ async function resolveOwnerScope(ctx: ActionContext): Promise<OwnerScope> {
  */
 export async function handleDispatchList(ctx: ActionContext): Promise<Response> {
   const parsed = DispatchListSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    const where = parsed.error.issues[0]?.path.join('.') ?? 'payload';
-    return errorResponse(`dispatch.list: payload inválido (${where})`, 400, ctx.req);
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { limit, offset, dispatch_id } = parsed.data;
 
   const scope = await resolveOwnerScope(ctx);
@@ -178,10 +176,7 @@ export async function handleDispatchList(ctx: ActionContext): Promise<Response> 
  */
 export async function handleRecipientsList(ctx: ActionContext): Promise<Response> {
   const parsed = RecipientsListSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    const where = parsed.error.issues[0]?.path.join('.') ?? 'payload';
-    return errorResponse(`recipients.list: payload inválido (${where})`, 400, ctx.req);
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const { dispatch_id, status, limit, offset } = parsed.data;
 
   const notFound = () => errorResponse('multiplix_dispatch_not_found', 404, ctx.req);

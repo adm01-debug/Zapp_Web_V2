@@ -203,3 +203,30 @@ jobs:
               echo "PR #$PR: run $run recusado pelo GITHUB_TOKEN - aprovar na aba Actions"
             fi
           done
+
+  # Rajada medida em 23/12/2026: 165 PRs receberam a main em uma hora, por fora desta fila, e cada uma
+  # refez a bateria inteira. Este job adia o excedente; o merge delas continua bloqueado ate os testes rodarem.
+  freio-atualizacoes:
+    name: Adiar testes de PRs só atualizadas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read # checkout e compare main...head
+      actions: write # adiar e retomar runs
+      pull-requests: read # listar PRs abertas
+    steps:
+      - name: 📥 Checkout (so o freio da main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+          sparse-checkout: |
+            scripts/ci/freio-atualizacoes.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: 🛑 Adiar e retomar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WORKFLOWS: ci.yml db-guard.yml
+          VAGAS: '3'
+        run: node scripts/ci/freio-atualizacoes.mjs

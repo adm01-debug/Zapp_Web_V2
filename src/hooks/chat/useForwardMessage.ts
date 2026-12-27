@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { fetchAllRows } from '@/lib/fetchAllRows';
 import { log } from '@/lib/logger';
 import { toast } from '@/hooks/ui/use-toast';
 import { forwardLimitError } from '@/lib/forward-limits';
@@ -104,18 +105,20 @@ export function useForwardMessage({
   const fetchContacts = useCallback(async () => {
     setIsLoading(true);
     try {
-      const { data, error } = await supabase
+      const { rows, error } = await fetchAllRows((from, to) => supabase
         .from('contacts')
         .select('id, name, phone, avatar_url')
-        .order('name');
+        .order('name')
+        .order('id')
+        .range(from, to));
       if (error) throw error;
-      const fetchedContacts = (data || []) as Contact[];
+      const fetchedContacts = rows as Contact[];
       contactsRef.current = fetchedContacts;
       setContacts(fetchedContacts);
     } catch (error) {
       log.error('Error fetching contacts:', error);
       if (contactsRef.current.length === 0) {
-        toast({ title: 'Nao foi possivel carregar os contatos', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
+        toast({ title: 'Não foi possível carregar os contatos', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
       }
     } finally {
       setIsLoading(false);
@@ -135,7 +138,7 @@ export function useForwardMessage({
     } catch (error) {
       log.error('Error fetching groups:', error);
       if (groupsRef.current.length === 0) {
-        toast({ title: 'Nao foi possivel carregar os grupos', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
+        toast({ title: 'Não foi possível carregar os grupos', description: 'A lista ficou vazia. Tente novamente.', variant: 'destructive' });
       }
     }
   }, []);
