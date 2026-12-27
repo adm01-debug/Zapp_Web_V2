@@ -2265,6 +2265,10 @@
     "arquivos": 2
    },
    {
+    "host": "app.zappweb.app.br",
+    "arquivos": 2
+   },
+   {
     "host": "edge-smoke.invalid",
     "arquivos": 2
    },
@@ -2329,6 +2333,10 @@
     "arquivos": 2
    },
    {
+    "host": "login.zappweb.app.br",
+    "arquivos": 2
+   },
+   {
     "host": "loja.com",
     "arquivos": 2
    },
@@ -2386,6 +2394,10 @@
    },
    {
     "host": "zapp-test.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "zapp-web-v2-rosy.vercel.app",
     "arquivos": 2
    },
    {
@@ -2466,6 +2478,10 @@
    },
    {
     "host": "app.test",
+    "arquivos": 1
+   },
+   {
+    "host": "app.zappweb.app.br.evil.example",
     "arquivos": 1
    },
    {
@@ -2562,6 +2578,10 @@
    },
    {
     "host": "evil2.example",
+    "arquivos": 1
+   },
+   {
+    "host": "evilapp.zappweb.app.br",
     "arquivos": 1
    },
    {

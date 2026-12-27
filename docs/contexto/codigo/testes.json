@@ -28456,11 +28456,11 @@
   {
    "arquivo": "tests/contracts/cors-origins.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 111,
+   "linhas": 126,
    "testa": [
     "supabase/functions/_shared/cors-origins.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "tests/contracts/crm-sentiment-boundary.contract.test.ts",

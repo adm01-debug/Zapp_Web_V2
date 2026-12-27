@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): libera no CORS os três endereços em que o app abre (#4586)",
    "feat(chat): segura recarga automatica com texto digitado no compositor (#4372)",
    "chore(db): sincronizar artefatos derivados do banco (#4550)",
    "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)",
-   "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)",
-   "fix(ci): destrava a main (teste do anexo e 80 KB a menos no pacote) (#4644)"
+   "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

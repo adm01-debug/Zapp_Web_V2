@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e3bf800f263d9dec3ff11c93f1006174bd452ea9",
+  "sha": "3f92e3aab972a0f65eeab4c7356ea7e9f13094db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 05:38 UTC",
+  "generated_at": "2026-12-27 06:15 UTC",
   "files_total": 15551,
   "code_files": 8957,
-  "code_lines": 1349826
+  "code_lines": 1349844
  },
  "version": "1.3.2",
- "facts_hash": "62bebd4ab591ae37",
+ "facts_hash": "cdafd00bef134493",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -95390,7 +95390,7 @@
   {
    "module": "supabase/functions",
    "files": 518,
-   "lines": 154370,
+   "lines": 154373,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95849,7 +95849,7 @@
   {
    "module": "tests",
    "files": 101,
-   "lines": 22134,
+   "lines": 22149,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -267157,6 +267157,10 @@
    {
     "file": "tests/contracts/cors-origins.contract.test.ts",
     "name": "allowed-origins.json contém todos os canônicos (W61)"
+   },
+   {
+    "file": "tests/contracts/cors-origins.contract.test.ts",
+    "name": "aceita o endereço do app %s nas duas listas"
    },
    {
     "file": "tests/contracts/cors-origins.contract.test.ts",
@@ -460030,7 +460034,7 @@
   },
   "supabase/functions/_shared/cors-origins.ts": {
    "path": "supabase/functions/_shared/cors-origins.ts",
-   "lines": 43,
+   "lines": 46,
    "exports": [
     "const EXACT_ALLOWED_ORIGINS",
     "const FALLBACK_ORIGIN",
@@ -492062,7 +492066,7 @@
   },
   "tests/contracts/cors-origins.contract.test.ts": {
    "path": "tests/contracts/cors-origins.contract.test.ts",
-   "lines": 111,
+   "lines": 126,
    "is_test": true,
    "params": [
     {
@@ -492087,6 +492091,7 @@
     "mantém o endereço canônico Vercel na allow-list",
     "mantém o domínio oficial de produção na allow-list (W61)",
     "allowed-origins.json contém todos os canônicos (W61)",
+    "aceita o endereço do app %s nas duas listas",
     "não aceita nenhum host do Lovable na allow-list",
     "usa o Vercel canônico como fallback quando a origem não é permitida",
     "os padrões de origem seguem restritos a este projeto e ao local",
@@ -493586,10 +493591,22 @@
   }
  },
  "git": {
-  "sha": "e3bf800f263d9dec3ff11c93f1006174bd452ea9",
+  "sha": "3f92e3aab972a0f65eeab4c7356ea7e9f13094db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3f92e3aa",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(edge): libera no CORS os três endereços em que o app abre (#4586)",
+    "files": [
+     "scripts/edge-deploy/allowed-origins.json",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/cors-origins.ts",
+     "tests/contracts/cors-origins.contract.test.ts"
+    ]
+   },
    {
     "sha": "e3bf800f",
     "date": "2026-12-27",
@@ -494098,19 +494115,16 @@
      "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
      "supabase/functions/_shared/voice-consulta.ts"
     ]
-   },
-   {
-    "sha": "2f6609c7",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
     6
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    3
    ],
    [
     "src/components/inbox/ChatPanel.tsx",
@@ -494153,10 +494167,6 @@
     2
    ],
    [
-    "supabase/deployment-manifest.json",
-    2
-   ],
-   [
     "supabase/functions/file-security-scanner/index.test.ts",
     2
    ],
@@ -494173,19 +494183,19 @@
     2
    ],
    [
+    "scripts/edge-deploy/allowed-origins.json",
+    1
+   ],
+   [
+    "supabase/functions/_shared/cors-origins.ts",
+    1
+   ],
+   [
+    "tests/contracts/cors-origins.contract.test.ts",
+    1
+   ],
+   [
     "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/useChatInputLogic.ts",
-    1
-   ],
-   [
-    "scripts/db-audit/grants-baseline.json",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     1
    ]
   ]

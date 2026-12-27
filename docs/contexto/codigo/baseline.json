@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e3bf800f263d9dec3ff11c93f1006174bd452ea9",
+  "commit": "3f92e3aab972a0f65eeab4c7356ea7e9f13094db",
   "branch": "main",
-  "data_commit": "2026-12-27T05:37:12Z",
+  "data_commit": "2026-12-27T06:14:06Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3f92e3aa",
+    "data": "2026-12-27",
+    "assunto": "fix(edge): libera no CORS os três endereços em que o app abre (#4586)"
+   },
    {
     "sha": "e3bf800f",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "cfb4e2c0",
     "data": "2026-12-26",
     "assunto": "fix(multiplix): devolve a integracao do autosave F78 na tela (perda da #4083) (#4119)"
-   },
-   {
-    "sha": "5fa7b86f",
-    "data": "2026-12-26",
-    "assunto": "feat(seguranca): antivírus próprio (ClamAV) na varredura de anexos (E019) (#4558)"
    }
   ],
-  "arquivos_mudados_7d": 717,
+  "arquivos_mudados_7d": 720,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 277
+    "mudancas": 278
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15687,
   "arquivos_codigo": 5763,
-  "linhas_codigo": 1059299,
+  "linhas_codigo": 1059317,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -844,7 +844,7 @@
   },
   "supabase/functions": {
    "arquivos": 518,
-   "linhas": 154370
+   "linhas": 154373
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -852,7 +852,7 @@
   },
   "tests/contracts": {
    "arquivos": 101,
-   "linhas": 22134
+   "linhas": 22149
   },
   "vite.config.ts": {
    "arquivos": 1,

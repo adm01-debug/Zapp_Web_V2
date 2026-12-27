@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e3bf800f263d9dec3ff11c93f1006174bd452ea9` (2026-12-27T05:37:12Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3f92e3aab972a0f65eeab4c7356ea7e9f13094db` (2026-12-27T06:14:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15687 |
 | arquivos_codigo | 5763 |
-| linhas_codigo | 1059299 |
+| linhas_codigo | 1059317 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -442,13 +442,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106668 nós · 182724 arestas · 9347 comunidades · grafo do commit `e3bf800f`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), cn (1502), react (1430), lucide-react (1386), TalkXSuppression.tsx (1367), validation.ts (720), vitest (664), ref_node_fs (660), DashboardView.tsx (633), catalogShared.tsx (524), ref_https (477), e2e-isolated-runtime.unit.mjs (472)
+- 106669 nós · 182726 arestas · 9109 comunidades · grafo do commit `3f92e3aa`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5697), react (1382), cn (1245), vitest (1044), lucide-react (933), badge.tsx (848), ref_node_assert (619), schemas.ts (585), validation.ts (583), ContactDetailPanel.tsx (529), ref_node_fs (499), DashboardView.tsx (484)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (33)
+- supabase/deployment-manifest.json (34)
 - ESTADO.md (26)
 - docs/DB-INVENTORY.md (16)
 - scripts/automation.config.json (16)
@@ -588,6 +588,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-27 `3f92e3aa` fix(edge): libera no CORS os três endereços em que o app abre (#4586)
 - 2026-12-27 `e3bf800f` feat(chat): segura recarga automatica com texto digitado no compositor (#4372)
 - 2026-12-27 `e923bdbb` chore(db): sincronizar artefatos derivados do banco (#4550)
 - 2026-12-27 `a0179ab7` feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)
@@ -602,7 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `d9c2551d` fix(front): avisa quando a leitura falha em vez de parecer vazio (#4597)
 - 2026-12-26 `616a57a8` fix(realtime): cada tela abre o próprio canal de atualização (#4592)
 - 2026-12-26 `e949f4bf` feat(seguranca): fila de denúncias de mensagens na Central de Segurança (#4609)
-- 2026-12-26 `ebe526f5` feat(multiplix): permite renomear e excluir público salvo (#4608)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
