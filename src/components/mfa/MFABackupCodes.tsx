@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
 import { downloadFileWithPermission } from '@/lib/downloadFile';
+import { copiarTexto } from '@/lib/clipboard';
 
 interface MFABackupCodesProps {
   codes?: string[];
@@ -58,10 +59,12 @@ export function MFABackupCodes({
 
   const handleCopyAll = () => {
     if (codes.length === 0) return;
-    void navigator.clipboard.writeText(codes.join('\n'));
-    setCopied(true);
-    toast.success('Códigos copiados!');
-    setTimeout(() => setCopied(false), 2000);
+    void copiarTexto(codes.join('\n')).then((ok) => {
+      if (!ok) return;
+      setCopied(true);
+      toast.success('Códigos copiados!');
+      setTimeout(() => setCopied(false), 2000);
+    });
   };
 
   const handleDownload = () => {

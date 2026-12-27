@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useImageAnalysis } from '@/hooks/copilot';
 import { log } from '@/lib/logger';
+import { copiarTexto } from '@/lib/clipboard';
 
 export interface ConversationImage {
   /** URL da imagem no storage da conversa. */
@@ -58,8 +59,9 @@ export function ImageAnalysisPanel({ images, conversationContext }: ImageAnalysi
 
   const copiarResposta = async () => {
     try {
-      await navigator.clipboard.writeText(suggestedReply);
-      toast.success('Resposta sugerida copiada');
+      const ok = await copiarTexto(suggestedReply);
+      if (ok) toast.success('Resposta sugerida copiada');
+      else toast.error('Nao foi possivel copiar');
     } catch (err) {
       log.warn('Nao foi possivel copiar a resposta sugerida', { erro: String(err) });
       toast.error('Nao foi possivel copiar');
