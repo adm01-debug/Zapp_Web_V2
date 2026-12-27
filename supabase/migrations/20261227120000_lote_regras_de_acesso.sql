@@ -1075,3 +1075,41 @@ end
 $pos$;
 
 -- <<< PARTE REGRAS_DE_REDE
+
+-- >>> PARTE ENDERECO_DE_IA
+-- PR #4571: endereco de provedor de IA com nome em formato permitido
+-- (veio de 20261223150000_x360_endpoint_host_formato_permitido.sql)
+-- O endereco do provedor de IA precisa ter nome de dominio em formato permitido, a mesma regra de
+-- validateAiProviderEndpoint nas funcoes de servidor.
+CREATE OR REPLACE FUNCTION public.ai_provider_endpoint_is_safe(endpoint text)
+RETURNS boolean
+LANGUAGE sql
+IMMUTABLE
+AS $$
+  SELECT
+    endpoint IS NULL
+    OR (
+      endpoint ~ '^https://'
+      AND position('@' in endpoint) = 0
+      AND position(chr(92) in endpoint) = 0
+      AND endpoint ~ '^[\x21-\x7E]+$'
+      AND endpoint !~ '^https://#'
+      AND (
+        CASE
+          WHEN split_part(split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1), '#', 1) ~ '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'
+            THEN true
+          WHEN split_part(split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1), '#', 1) ~ '^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]*[a-z0-9])?:443$'
+            THEN true
+          ELSE false
+        END
+      )
+      AND split_part(split_part(split_part(substr(endpoint, 9), '/', 1), '?', 1), '#', 1) !~ '^[0-9]'
+      AND endpoint !~ '^https://\['
+      AND endpoint !~* '^https://([^/]*\.)?(localhost|local|internal|lan|home|corp|intranet)([:/]|$)'
+    );
+$$;
+
+COMMENT ON FUNCTION public.ai_provider_endpoint_is_safe(text) IS
+  'IA-EGRESS-001/E027: endpoint de provedor com host em formato permitido (lista positiva ASCII sobre o texto cru). Espelha validateAiProviderEndpoint em supabase/functions/_shared/ai-provider-egress.ts.';
+
+-- <<< PARTE ENDERECO_DE_IA
