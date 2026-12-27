@@ -106,6 +106,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
          geracaoPerfilRef.current === geracao && identidadeRef.current === userId;
        if (!respostaVigente) return;
        if (data) setProfile(data);
+       // Conta desativada com a aba aberta: encerra a sessão. Só com a resposta que
+       // diz `false`; falha de rede não derruba quem está trabalhando.
+       if (data?.is_active === false) {
+         log.warn('[AUTH] conta desativada; encerrando a sessão');
+         void AuthService.signOut().catch((err: unknown) => {
+           log.error('[AUTH] falha ao encerrar a sessão da conta desativada', err);
+         });
+       }
      } catch (err) {
        log.error('[AuthProvider] Failed to fetch profile:', err);
      } finally {

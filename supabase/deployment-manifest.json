@@ -1111,8 +1111,8 @@
     },
     {
       "path": "supabase/functions/webauthn/index.ts",
-      "bytes": 23988,
-      "sha256": "32788dd7f6c575b56e7606a2e8fd77b65379141b28d4676d78877662a67ded1a"
+      "bytes": 24660,
+      "sha256": "62446529688913fc9112c1be968b4f55d0788576b0a3dde133f9108225e48bf5"
     },
     {
       "path": "supabase/functions/webauthn/verify.ts",
@@ -3576,7 +3576,7 @@
       "name": "webauthn",
       "entrypoint": "supabase/functions/webauthn/index.ts",
       "verify_jwt": true,
-      "source_sha256": "e38169d3b277af591ffa0a56cf4f0ce812999a4170e823c4844878d28209b2dc",
+      "source_sha256": "a5ee50ddcc9cea578f4d872f13c3acacc6d565fe76fb85651b8ad4ba093593cd",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3670,5 +3670,5 @@
       ]
     }
   ],
-  "manifest_sha256": "1b478e6379a21ecc0b81496acc1c24d596697c51314987826162fa714a4e548d"
+  "manifest_sha256": "14bfa4947e6d3bd3d28f447f84b00621f99ab53f3de5449b4674360cbe6c18ba"
 }

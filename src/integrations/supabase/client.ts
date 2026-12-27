@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { LOCAL_SUPABASE, SUPABASE_URL } from '@/config/supabase';
+import { supabaseStorage } from '@/lib/safeStorage';
 
 export { SUPABASE_URL } from '@/config/supabase';
 
@@ -23,7 +24,7 @@ export const GOOGLE_OAUTH_ENABLED = true;
 
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
-    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+    storage: supabaseStorage,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: true,

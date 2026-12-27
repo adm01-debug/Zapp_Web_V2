@@ -62,8 +62,8 @@
                   Recarregar Página
                 </button>
                 <button
-                  onClick={() => {
-                    void AuthService.signOut();
+                  onClick={async () => {
+                    await AuthService.signOut();
                     window.location.href = '/auth';
                   }}
                   className="text-xs px-4 py-2 text-destructive hover:bg-destructive/10 rounded-md transition-colors"
@@ -234,8 +234,8 @@
                 Tentar Novamente
               </button>
               <button
-                onClick={() => {
-                  void AuthService.signOut();
+                onClick={async () => {
+                  await AuthService.signOut();
                   window.location.href = '/auth';
                 }}
                 className="px-4 py-2 text-destructive hover:bg-destructive/10 rounded-md transition-colors"

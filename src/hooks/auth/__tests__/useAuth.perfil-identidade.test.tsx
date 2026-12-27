@@ -185,4 +185,25 @@ describe('AuthProvider — identidade vigente x resposta atrasada de perfil (R2-
 
     expect(result.current.profile).toBeNull();
   });
+
+  it.each([
+    ['conta desativada encerra a sessão aberta', { data: { user_id: 'user-a', is_active: false }, error: null }, 1],
+    ['conta ativa segue trabalhando', { data: { user_id: 'user-a', is_active: true }, error: null }, 0],
+    ['falha ao ler o perfil não derruba ninguém', { data: null, error: { message: 'rede' } }, 0],
+  ])('%s', async (_rotulo, resposta, encerramentos) => {
+    vi.mocked(supabase.auth.signOut).mockResolvedValue({ error: null });
+    vi.mocked(supabase.auth.getSession).mockResolvedValue({
+      data: { session: sessao('user-a') },
+      error: null,
+    } as never);
+
+    renderHook(() => useAuth(), { wrapper });
+    await waitFor(() => expect(harness.consultas.has('user-a')).toBe(true));
+    await act(async () => {
+      harness.consultas.get('user-a')!(resposta);
+      await Promise.resolve();
+    });
+
+    expect(supabase.auth.signOut).toHaveBeenCalledTimes(encerramentos);
+  });
 });
