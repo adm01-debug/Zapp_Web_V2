@@ -52,6 +52,8 @@ export interface AppBootstrapData {
 }
 
 export const APP_BOOTSTRAP_STALE_TIME_MS = 1000 * 60 * 5;
+/** Leitura de acesso que falhou tenta de novo sozinha neste ritmo, nunca a cada componente montado. */
+export const ACESSO_NOVA_TENTATIVA_MS = 60_000;
 
 /** Erro do boot: nem silencio, nem lista vazia disfarcada de "sem papel". */
 export class AppBootstrapError extends Error {
@@ -142,6 +144,11 @@ export function useAppBootstrap() {
     // (leitura direta + checagens nomeadas) assume na hora e o erro fica
     // exposto em `bootstrapError`.
     retry: 0,
+    // Sem isto, cada componente que monta refaz a consulta que falhou: a rota voltava para
+    // "Verificando acesso", desmontava a tela, montava de novo e pedia tudo outra vez — um
+    // laço (197 montagens por minuto) justamente quando o banco está lento.
+    retryOnMount: false,
+    refetchInterval: (consulta) => (consulta.state.status === 'error' ? ACESSO_NOVA_TENTATIVA_MS : false),
   });
 
   const data = query.data ?? null;
@@ -153,8 +160,9 @@ export function useAppBootstrap() {
 
   return {
     data,
-    isLoading: !!userId && query.isLoading,
-    isError: !!userId && query.isError,
+    // Só a PRIMEIRA leitura segura a tela; a nova tentativa depois de falha corre por trás.
+    isLoading: !!userId && query.isLoading && !query.isFetched,
+    isError: !!userId && (query.isError || (query.isPending && query.isFetched)),
     error: (query.error as Error | null) ?? null,
     refetch: query.refetch,
   };
