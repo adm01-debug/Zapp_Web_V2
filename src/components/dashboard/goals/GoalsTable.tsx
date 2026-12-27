@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react';
 import { motion, LayoutGroup, useReducedMotion } from 'framer-motion';
-import { Target, MoreHorizontal } from 'lucide-react';
+import { Target, MoreHorizontal, SlidersHorizontal, RefreshCw, Eye, CheckCheck } from 'lucide-react';
 import { DashboardCard, SectionHeader, Pill } from '../overview/DashboardCard';
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import type { Goal } from '@/hooks/analytics/useGoalsDashboard';
 import { getGoalStatus, getPriorityLabel } from './goalsStatus';
 
@@ -10,6 +14,8 @@ type SubTab = 'active' | 'completed' | 'all';
 interface GoalsTableProps {
   goals: Goal[];
   onConfigure: () => void;
+  /** FASE1: o kebab "Ações" precisa recarregar as contagens do período. */
+  onRefresh?: () => void;
   /** Título do card; acompanha o período escolhido (dia/semana/mês). */
   title?: string;
   subtitle?: string;
@@ -18,6 +24,7 @@ interface GoalsTableProps {
 export function GoalsTable({
   goals,
   onConfigure,
+  onRefresh,
   title = 'Metas do dia',
   subtitle = 'Acompanhe o progresso das suas metas ativas.',
 }: GoalsTableProps) {
@@ -147,9 +154,38 @@ export function GoalsTable({
                       <Pill label={status.label} tone={status.tone === 'success' ? 'success' : status.tone === 'primary' ? 'info' : status.tone === 'warning' ? 'warning' : 'danger'} />
                     </td>
                     <td className="text-right">
-                      <button type="button" onClick={onConfigure} title="Configurar meta" className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-muted-foreground hover:bg-muted/50 hover:text-foreground">
-                        <MoreHorizontal className="w-4 h-4" />
-                      </button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <button
+                            type="button"
+                            title={`Ações de ${goal.label}`}
+                            aria-label={`Ações de ${goal.label}`}
+                            className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                          >
+                            <MoreHorizontal className="w-4 h-4" />
+                          </button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="w-52">
+                          <DropdownMenuLabel className="text-2xs font-medium text-muted-foreground">{goal.label}</DropdownMenuLabel>
+                          <DropdownMenuItem onClick={onConfigure}>
+                            <SlidersHorizontal className="w-4 h-4 mr-2" /> Configurar meta
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => setSubTab('completed')} disabled={!goal.current || goal.current < goal.target}>
+                            <CheckCheck className="w-4 h-4 mr-2" /> Ver só concluídas
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => setSubTab('active')}>
+                            <Eye className="w-4 h-4 mr-2" /> Ver só ativas
+                          </DropdownMenuItem>
+                          {onRefresh && (
+                            <>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem onClick={onRefresh}>
+                                <RefreshCw className="w-4 h-4 mr-2" /> Atualizar progresso
+                              </DropdownMenuItem>
+                            </>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </td>
                   </tr>
                 );
