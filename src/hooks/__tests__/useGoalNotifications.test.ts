@@ -79,8 +79,9 @@ describe('useGoalNotifications', () => {
     expect(mockFrom).not.toHaveBeenCalled();
   });
 
-  it('checks goals on mount when user present', () => {
+  it('checks goals on mount when user present', async () => {
     renderHook(() => useGoalNotifications());
+    await vi.advanceTimersByTimeAsync(0);
     expect(mockFrom).toHaveBeenCalledWith('profiles');
   });
 
