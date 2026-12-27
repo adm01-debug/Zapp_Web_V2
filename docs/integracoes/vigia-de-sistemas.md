@@ -1,6 +1,6 @@
 # Vigia de sistemas — `vigia-sistemas`
 
-De hora em hora (minuto 23) o Zapp pergunta a cada sistema da lista se ele está vivo e avisa o TI
+De hora em hora (minuto 30) o Zapp pergunta a cada sistema da lista se ele está vivo e avisa o TI
 (`ti@promobrindes.com.br`) no chat interno e por e-mail. Hoje a lista só tem o **Finance**.
 
 O sistema vigia as próprias rotinas; aqui se percebe quando ele, ou o vigia dele, para.
