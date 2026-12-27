@@ -125,10 +125,10 @@ export function TranscriptionsHistoryView() {
   return (
     <div className="space-y-6 relative bg-background w-full min-w-0">
       <AuroraBorealis /><FloatingParticles />
-      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between relative z-10">
+      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center justify-between gap-3 relative z-10">
         <div>
           <h1 className="text-2xl font-bold text-foreground neon-underline flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center"><Mic className="w-5 h-5 text-primary-foreground" /></div>
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center"><Mic className="w-5 h-5 text-primary-foreground" /></div>
             Histórico de Transcrições
           </h1>
           <p className="text-muted-foreground mt-1">{filteredTranscriptions.length} transcrições de {Object.keys(groupedByContact).length} contatos</p>

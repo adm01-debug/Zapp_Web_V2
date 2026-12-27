@@ -277,6 +277,7 @@ export function VisibilityGrantsManager() {
                         </div>
                       </div>
                       <Button
+                        aria-label="Remover acesso"
                         variant="ghost"
                         size="sm"
                         onClick={() => handleRemoveGrant(grant.id)}

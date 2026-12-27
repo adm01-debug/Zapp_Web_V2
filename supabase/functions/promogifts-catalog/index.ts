@@ -1,5 +1,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { z } from "npm:zod@3.23.8";
+import { validationErrorResponse } from "../_shared/schemas.ts";
+import { readJsonBody, rejectField } from "../_shared/request-contracts.ts";
 import { getCorsHeaders, handleCors, Logger, markDegraded, degradedCounters } from "../_shared/validation.ts";
 
 const jsonRes = (body: unknown, status = 200, req?: Request) => {
@@ -354,22 +356,17 @@ export async function promogiftsCatalogHandler(
     // só é cobrada em seguida — daí a inversão da ordem antiga, que checava o
     // teto fixo de 60/min antes de saber qual ação estava sendo chamada.
     // Corpo inválido/malformado continua consumindo cota (agora no teto global
-    // RATE_LIMIT, como fallback) e devolve o mesmo 400/500 de antes.
+    // RATE_LIMIT, como fallback) e devolve 422.
     let action: CatalogAction | null = null;
     let params: Record<string, unknown> = {};
     let bodyResponse: Response | null = null;
 
-    try {
-      const bodyParse = ActionSchema.safeParse(await req.json());
-      if (bodyParse.success) {
-        action = bodyParse.data.action;
-        params = bodyParse.data.params;
-      } else {
-        bodyResponse = jsonRes({ error: "Invalid request", details: bodyParse.error.flatten().fieldErrors }, 400, req);
-      }
-    } catch (err) {
-      log.error("Error", { error: err instanceof Error ? err.message : String(err) });
-      bodyResponse = jsonRes({ error: "Internal catalog error", code: "CATALOG_INTERNAL_ERROR" }, 500, req);
+    const bodyParse = ActionSchema.safeParse(await readJsonBody(req));
+    if (bodyParse.success) {
+      action = bodyParse.data.action;
+      params = bodyParse.data.params;
+    } else {
+      bodyResponse = validationErrorResponse(bodyParse.error, req);
     }
 
     if (!(await checkRateLimit(localClient, userData.user.id, action, log))) {
@@ -392,18 +389,17 @@ export async function promogiftsCatalogHandler(
     }
 
     // CT-19 — o corpo já foi lido/validado acima (antes do rate limit, para a
-    // cota ser por ação). Requisição sem ação conhecida: devolve o 400 de
-    // schema ou o 500 de JSON malformado, depois do 503 de configuração, para
-    // não alterar o comportamento de ambiente sem secrets.
+    // cota ser por ação). Requisição sem ação conhecida: devolve o 422 de
+    // schema depois do 503 de configuração, para não alterar o comportamento de ambiente sem secrets.
     if (action === null || bodyResponse) {
-      return bodyResponse ?? jsonRes({ error: "Invalid request" }, 400, req);
+      return bodyResponse ?? rejectField(req, "action", "Invalid action");
     }
     const startTime = performance.now();
 
     if (action === "list_products") {
       const paramsParse = ListProductsSchema.safeParse(params);
       if (!paramsParse.success) {
-        return jsonRes({ error: "Invalid parameters", details: paramsParse.error.flatten().fieldErrors }, 400, req);
+        return validationErrorResponse(paramsParse.error, req);
       }
       const {
         search, category_id, supplier_id, limit, offset, order_by, ascending, only_active, only_in_stock, compact,
@@ -507,7 +503,7 @@ export async function promogiftsCatalogHandler(
     if (action === "get_product") {
       const paramsParse = GetProductSchema.safeParse(params);
       if (!paramsParse.success) {
-        return jsonRes({ error: "Invalid parameters", details: paramsParse.error.flatten().fieldErrors }, 400, req);
+        return validationErrorResponse(paramsParse.error, req);
       }
       const { product_id } = paramsParse.data;
       const { data: product, error: productErr } = await extClient
@@ -596,7 +592,7 @@ export async function promogiftsCatalogHandler(
       return jsonRes({ data: stats, meta: { cached: false } }, 200, req);
     }
 
-    return jsonRes({ error: "Invalid action" }, 400, req);
+    return rejectField(req, "action", "Invalid action");
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     log.error("Error", { error: msg });
