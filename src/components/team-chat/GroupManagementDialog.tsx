@@ -291,14 +291,14 @@ export function GroupManagementDialog({
                     disabled={isDeletePending}
                   >
                     <Trash2 className="w-4 h-4" aria-hidden />
-                    {isDeletePending ? 'Arquivando…' : 'Arquivar grupo'}
+                    {isDeletePending ? 'Excluindo…' : 'Excluir grupo'}
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Arquivar grupo</AlertDialogTitle>
+                    <AlertDialogTitle>Excluir grupo permanentemente</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Arquivar <strong>{conversation.name || 'este grupo'}</strong>? Ele sai da lista de todos os participantes. As mensagens continuam guardadas.
+                      Excluir <strong>{conversation.name || 'este grupo'}</strong>? Todas as mensagens e membros serão removidos. Essa ação não pode ser desfeita.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
@@ -307,7 +307,7 @@ export function GroupManagementDialog({
                       className="bg-destructive hover:bg-destructive/90"
                       onClick={onDelete}
                     >
-                      Arquivar
+                      Excluir permanentemente
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

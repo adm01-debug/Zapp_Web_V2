@@ -58,8 +58,7 @@ export function useDeleteTeamMessage() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ messageId, conversationId }: { messageId: string; conversationId: string }) => {
-      // Nada se apaga: a função guarda o original e deixa "Mensagem apagada" na conversa.
-      const { error } = await supabase.rpc('soft_delete_team_message', { p_message_id: messageId });
+      const { error } = await supabase.from('team_messages').delete().eq('id', messageId);
       if (error) throw error;
       return { conversationId };
     },
@@ -430,20 +429,15 @@ export function useDeleteConversation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ conversationId }: { conversationId: string }) => {
-      // O DELETE levava junto as mensagens de todos. Arquivar tira o grupo da lista e guarda o histórico.
-      const { error } = await supabase.rpc('archive_team_conversation', { p_conversation_id: conversationId });
+      const { error } = await supabase
+        .from('team_conversations')
+        .delete()
+        .eq('id', conversationId);
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
-      toast({ title: 'Grupo arquivado', description: 'As mensagens continuam guardadas.' });
     },
-    onError: (error: unknown) => {
-      const semPermissao = (error as { message?: string } | null)?.message?.includes('not_authorized');
-      toast({
-        title: semPermissao ? 'Só quem criou o grupo, o dono dele ou um administrador pode arquivá-lo.' : 'Erro ao arquivar grupo',
-        variant: 'destructive',
-      });
-    },
+    onError: () => { toast({ title: 'Erro ao excluir grupo', variant: 'destructive' }); },
   });
 }
