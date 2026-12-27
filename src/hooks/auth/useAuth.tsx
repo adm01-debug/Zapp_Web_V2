@@ -10,6 +10,7 @@ import { clearEmailDraftSessions } from '@/lib/emailDraftSession';
 import { clearInboxDraftSessions } from '@/lib/inboxDraftSession';
 import { clearTeamChatDraftSessions } from '@/lib/teamChatDraftSession';
 import { offlineSendQueue } from '@/lib/offlineQueue';
+import { perfilDaSessaoQuery } from '@/lib/sessaoDoUsuario';
 import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 
 interface AuthContextType {
@@ -54,6 +55,16 @@ function limparDadosLocaisDoUsuario(): void {
 function sobreviveTrocaDePapel(query: Query): boolean {
   const raiz = query.queryKey[0];
   return raiz === 'user-roles' || raiz === 'app-bootstrap';
+}
+
+/**
+ * O supabase-js emite SIGNED_IN a cada volta da aba e o repassa às outras abas, com um
+ * objeto novo de mesmo conteúdo. Trocar a referência refaz todo efeito que depende de
+ * `user`: a tela inteira consultava de novo a cada alternância. Conteúdo igual mantém o
+ * objeto anterior.
+ */
+function manterSeIgual<T>(novo: T): (anterior: T) => T {
+  return (anterior) => (JSON.stringify(anterior) === JSON.stringify(novo) ? anterior : novo);
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -101,7 +112,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
      fetchingRef.current = true;
      const geracao = ++geracaoPerfilRef.current;
      try {
-       const data = await AuthService.fetchProfile(userId);
+       // Lido há pouco ou em voo não vai à rede de novo (os eventos de sessão se repetem).
+       const data = await queryClient.fetchQuery(perfilDaSessaoQuery(userId));
        // Descarta resposta de geracao encerrada ou de identidade que mudou
        // enquanto a consulta estava em voo (logout / troca de usuario).
        const respostaVigente =
@@ -113,7 +125,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
      } finally {
        fetchingRef.current = false;
      }
-   }, []);
+   }, [queryClient]);
 
   useEffect(() => {
     let mounted = true;
@@ -134,8 +146,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
         if (!mounted) return;
 
         log.info('[BOOT] Initial session retrieved:', session ? 'User Found' : 'No User');
-        setSession(session);
-        setUser(session?.user ?? null);
+        setSession(manterSeIgual(session));
+        setUser(manterSeIgual(session?.user ?? null));
 
         if (session?.user) {
           definirIdentidade(session.user.id);
@@ -163,8 +175,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
       if (!mounted) return;
       log.info('[BOOT] Auth state change:', event, session ? 'Authenticated' : 'Unauthenticated');
 
-      setSession(session);
-      setUser(session?.user ?? null);
+      setSession(manterSeIgual(session));
+      setUser(manterSeIgual(session?.user ?? null));
 
       if (session?.user) {
         /**
@@ -262,9 +274,12 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
   const refreshProfile = useCallback(async () => {
     if (user) {
       fetchingRef.current = false; // Reset guard to allow re-fetch
+      // Quem chama acabou de gravar: descarta a leitura em voo e a guardada.
+      await queryClient.cancelQueries({ queryKey: perfilDaSessaoQuery(user.id).queryKey });
+      queryClient.removeQueries({ queryKey: perfilDaSessaoQuery(user.id).queryKey });
       await fetchProfile(user.id);
     }
-  }, [user, fetchProfile]);
+  }, [user, fetchProfile, queryClient]);
 
    const signIn = async (email: string, password: string) => AuthService.signIn(email, password);
 
