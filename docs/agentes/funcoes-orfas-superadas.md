@@ -12,6 +12,23 @@ Mudou a decisão → edite este arquivo na mesma PR.
 | `increment_agent_messages` | só `service_role` (recontagem/backfill) | Superada pelo gatilho `trg_gamification_on_message_sent` → `handle_message_gamification()`, que faz o mesmo UPSERT, registra o dia ativo (streak) e concede marcos. Chamar a RPC além do gatilho duplicaria contagem. Leitura já integrada em `useAgentGamification.ts`. |
 | `credit_agent_mini_game_xp` + tabela `agent_mini_game_xp_daily` | infra inerte, **decisão do dono pendente** | Regra desenhada: até 5 partidas/agente/mini-game/dia creditam XP. `TrainingMiniGames.tsx` diz que o cliente não credita XP (D4). A tabela tem RLS sem policy (intencional) e 0 linhas. **Atenção:** no banco vivo a função ainda está executável por `authenticated` (a revogação de 12/10 cobriu só 4 RPCs) — fechar com `REVOKE EXECUTE ... FROM authenticated` é DDL, vai pelo fluxo de `banco.md`. Religar o crédito exige o dono reverter a D4. |
 
+## Edge functions sem consumidor (varredura de 27/12/2026)
+
+As 102 edges de `supabase/functions/` foram varridas nos **quatro** caminhos possíveis de
+chamada: citação em `src/`, chamada edge→edge, `cron.job` com `functions/v1/` no comando, e
+`cron.job` → RPC → edge (o padrão que o `csat-dispatch-tick` usa e que uma varredura só por
+`functions/v1/` perde). Três ficaram sem nenhum chamador. **Nenhuma é defeito**, e só uma
+delas chegaria a ter tela:
+
+| Edge | Por que não tem consumidor | Tela? |
+|---|---|---|
+| `send-rate-limit-alert` | Integração **interna** por desenho: escreve em `security_alerts`, `blocked_ips` e `notifications` com a service role, atrás do gate `INTERNAL_ALERT_SECRET` (R2-API-022 fechou o fail-open de quando o segredo estava ausente). Quem a chama é outra rotina do servidor, nunca o navegador. A única citação em `src/` é texto de documentação (`src/components/docs/featuresSectionsData.ts:379`). Falta o **acionador**, não a tela. | **Não** — server-to-server |
+| `external-db-bridge` | Ponte de leitura para os outros sistemas da casa, com allowlist explícita de tabela e operação (`evolution_contacts`, `evolution_messages`, `evolution_chats`, `clientes`, `promogifts_catalog`, todas só `select`), porque a service role ignora RLS. O consumidor mora **fora deste repositório**. | **Não** — consumidor externo |
+| `elevenlabs-agent-token` | Única das três que é de front: emite o token do agente de voz com rate limit persistente por usuário, porque a cota é paga. Medido em produção: **8.261 chamadas, 0 sucessos, 8.255 com HTTP 401** — sem credencial válida da ElevenLabs a tela só mostraria erro. | **Sim, quando houver credencial** |
+
+Mudou alguma dessas três condições (acionador criado, consumidor externo trazido para cá,
+credencial gravada) → edite esta tabela na mesma PR.
+
 ## Multiplix — fila por destinatário (legado F32) (C7)
 
 As 6 funções `*_multiplix_recipient*` estão `DEPRECATED (F32)` no banco, ACL só `service_role`,
