@@ -30,11 +30,6 @@
  *         "sha256": "<64 hex>" }
  *     ]
  *   }
- *
- * STATUS (15/12/2026): guard pronto, ainda NAO ligado ao CI. Falta gerar
- * `supabase/migrations/ledger.json` a partir de `supabase_migrations` e decidir
- * o passo no workflow — as duas coisas sao regra 8 e vao em PR propria.
- * Enquanto nao houver ledger ele sai com `ledger_ausente` (nao e silencioso).
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -182,7 +177,10 @@ if (process.argv.includes('--registrar')) {
     });
   }
   ledger.migrations = atualizadas;
-  fs.writeFileSync(caminhoLedger, `${JSON.stringify(ledger, null, 2)}\n`);
+  // Escrita atomica: o ledger nunca fica truncado se o processo cair no meio.
+  const temporario = `${caminhoLedger}.tmp`;
+  fs.writeFileSync(temporario, `${JSON.stringify(ledger, null, 2)}\n`);
+  fs.renameSync(temporario, caminhoLedger);
   const sobrou = erros.filter((e) => !e.startsWith('migration_fora_do_ledger'));
   for (const e of sobrou) console.error(`ERRO ${e}`);
   console.log(`check-migrations: ledger regravado com ${atualizadas.length} migration(s)`);

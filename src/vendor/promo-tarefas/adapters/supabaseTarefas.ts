@@ -251,7 +251,8 @@ export function criarFonteTarefas(supabase: ClienteSupabase, opcoes: OpcoesFonte
       let q = supabase
         .from('tarefa_motivos_cancelamento')
         .select('motivo,quadro_id,posicao')
-        .eq('ativo', true);
+        .eq('ativo', true)
+        .limit(1_000);
       q = quadroId ? q.or(`quadro_id.is.null,quadro_id.eq.${quadroId}`) : q.is('quadro_id', null);
       const { data, error } = await q.order('posicao', { ascending: true }).order('motivo', { ascending: true });
       if (error) throw new Error(error.message);

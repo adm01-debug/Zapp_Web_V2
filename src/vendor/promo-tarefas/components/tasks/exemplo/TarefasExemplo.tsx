@@ -167,7 +167,7 @@ export function TarefasExemplo({
         ))}
         <label className="ml-2 text-xs">
           Prioridade{' '}
-          <select value={filtros.prio} onChange={(e) => setFiltros({ ...filtros, prio: e.target.value as TasksFilters['prio'] })}>
+          <select aria-label="Prioridade" value={filtros.prio} onChange={(e) => setFiltros({ ...filtros, prio: e.target.value as TasksFilters['prio'] })}>
             <option value="all">Todas</option><option value="urgent">Urgente</option><option value="high">Alta</option>
             <option value="medium">Média</option><option value="low">Baixa</option>
           </select>
@@ -175,7 +175,7 @@ export function TarefasExemplo({
         {modo === 'quadro' && (
           <label className="text-xs">
             Raias{' '}
-            <select value={raia} onChange={(e) => setRaia(e.target.value as RaiaModo)}>
+            <select aria-label="Raias" value={raia} onChange={(e) => setRaia(e.target.value as RaiaModo)}>
               {(Object.keys(ROTULO_RAIA) as RaiaModo[]).map((r) => <option key={r} value={r}>{ROTULO_RAIA[r]}</option>)}
             </select>
           </label>
@@ -213,7 +213,7 @@ export function TarefasExemplo({
 
       {modo === 'lista' && (
         <table className="w-full text-left text-sm">
-          <thead><tr><th>Tarefa</th><th>Responsável</th><th>Estado</th><th>Prazo (horas úteis)</th><th>Régua</th></tr></thead>
+          <thead><tr><th scope="col">Tarefa</th><th scope="col">Responsável</th><th scope="col">Estado</th><th scope="col">Prazo (horas úteis)</th><th scope="col">Régua</th></tr></thead>
           <tbody>
             {comPrazo.map((i) => {
               const sla = statusSla({ status: i.status, criadaEm: i.created_at, prazo: i.due_date, agora, ...opcoes });
