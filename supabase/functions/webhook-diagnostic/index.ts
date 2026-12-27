@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.87.1';
 import { evoFetch, extractConnectionState } from '../_shared/evolution-send.ts';
 import { getCorsHeaders, handleCors, internalErrorResponse, requireAuth } from '../_shared/validation.ts';
+import { parseOrReject } from '../_shared/contract-kit.ts';
+import { WebhookDiagnosticSchema, readOptionalJsonBody } from '../_shared/request-contracts.ts';
 import { decideControlAuthz } from '../_shared/evolution-control-authz.ts';
 import { resolveInstanceToken } from '../_shared/evolution-instance-token.ts';
 
@@ -66,9 +68,10 @@ export async function handleWebhookDiagnostic(req: Request, _injected?: WebhookD
       return new Response(JSON.stringify({ error: decision.message }), { status: decision.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
-    const body = await req.json().catch(() => ({}));
-    const action = body.action || 'full-diagnostic';
-    const instanceName = body.instanceName;
+    const parsed = parseOrReject(req, await readOptionalJsonBody(req), WebhookDiagnosticSchema);
+    if (parsed.ok === false) return parsed.response;
+    const action = parsed.data.action ?? 'full-diagnostic';
+    const instanceName = parsed.data.instanceName;
 
     // Autoteste ponta a ponta como AÇÃO NO SERVIDOR (T-25a0a972). O painel antes
     // invocava `evolution-webhook` pelo navegador com um `messages.upsert` de
@@ -79,12 +82,9 @@ export async function handleWebhookDiagnostic(req: Request, _injected?: WebhookD
     // escrever nada. O resultado mede o caminho real — rate-limit, gate de
     // credencial da instância e roteamento do webhook — sem tocar dado real.
     if (action === 'selftest') {
-      const target = typeof instanceName === 'string' ? instanceName.trim() : '';
+      const target = (instanceName as string).trim();
       const json = (payload: unknown, status = 200) =>
         new Response(JSON.stringify(payload), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-      if (!target) {
-        return json({ action: 'selftest', ok: false, reason: 'sem-instancia', error: 'instanceName é obrigatório para o autoteste.' }, 400);
-      }
       const instanceToken = await resolveInstanceToken(supabase, target);
       if (!instanceToken) {
         // Sem credencial o webhook responderia 401; não fazemos a chamada e

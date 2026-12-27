@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { SUPABASE_URL } from '@/config/supabase';
 import type { Database, Json } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { edgeErrorText } from '@/lib/invokeEdge';
 import { toast } from 'sonner';
 import { fetchConversionRanking, type TalkXTemplateConversionState } from './useTalkXTemplatesConversion';
 
@@ -356,7 +357,7 @@ export function useTalkXTemplates() {
       body: JSON.stringify({ action: 'test', templateContent, mediaUrl, mediaType, phone, connectionId, customVariables }),
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || !json.success) throw new Error(json.error || `Erro ${res.status}`);
+    if (!res.ok || !json.success) throw new Error(edgeErrorText(json) || `Erro ${res.status}`);
     return json;
   };
 
