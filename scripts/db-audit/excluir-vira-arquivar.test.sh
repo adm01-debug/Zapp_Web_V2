@@ -110,7 +110,9 @@ eq 'autor apaga mensagem de 5 dias: some o texto, fica a marca, sem "editada"' \
   "$(val "SELECT concat_ws('|', content, message_type, media_path IS NULL, deleted_at IS NOT NULL, is_edited) FROM public.team_messages WHERE id='$m'")" 'Mensagem apagada|text|t|t|f'
 eq 'o original fica guardado inteiro' "$(val "SELECT content||'|'||media_path FROM public.team_messages_apagadas WHERE message_id='$m'")" 'segredo da obra|x/y.png'
 eq 'so administrador le o original' "$(como "$admin" 'SELECT count(*) FROM public.team_messages_apagadas;')|$(como "$ana" 'SELECT count(*) FROM public.team_messages_apagadas;')|$(como "$beto" 'SELECT count(*) FROM public.team_messages_apagadas;')" '1|0|0'
-recusa 'mensagem apagada nao volta nem se edita pela API' "$(como "$ana" "UPDATE public.team_messages SET deleted_at=NULL, content='x' WHERE id='$m';")" 'only_via_rpc'
+recusa 'mensagem apagada nao volta pela API' "$(como "$ana" "UPDATE public.team_messages SET deleted_at=NULL WHERE id='$m';")" 'only_via_rpc'
+val "UPDATE public.team_messages SET created_at=now() WHERE id='$m'" >/dev/null
+recusa 'mensagem apagada nao se edita' "$(como "$ana" "UPDATE public.team_messages SET content='x' WHERE id='$m';")" 'only_via_rpc'
 eq 'repetir nao duplica' "$(como "$ana" "SELECT public.soft_delete_team_message('$m')->>'already_deleted';")" 'true'
 
 # Grupo
