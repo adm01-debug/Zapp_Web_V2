@@ -36,13 +36,27 @@ export interface EncryptedMedia {
 /** Motivo curto, sem dado pessoal, que vai para a marca de não guardado. */
 export class LargeMediaError extends Error {}
 
-function decodeBase64(value: unknown): Uint8Array | null {
-  if (typeof value !== "string" || !value) return null;
+/** Bytes nas três formas em que o servidor pode mandar: base64, `{type:"Buffer",data:[…]}` ou `{"0":12,…}`. */
+function readBytes(value: unknown): Uint8Array | null {
   try {
-    return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
+    if (typeof value === "string" && value) return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
   } catch {
     return null;
   }
+  if (!isRecord(value)) return null;
+  const list = Array.isArray(value.data) ? value.data : Object.keys(value).map((_, index) => value[String(index)]);
+  return list.every((byte) => Number.isInteger(byte) && Number(byte) >= 0 && Number(byte) <= 255) ? Uint8Array.from(list as number[]) : null;
+}
+
+/** Tamanho em número, texto ou `{low,high}`, que é como o inteiro de 64 bits às vezes chega. */
+function readLength(value: unknown): number {
+  return isRecord(value) ? Number(value.high) * 2 ** 32 + (Number(value.low) >>> 0) : Number(value);
+}
+
+function mediaUrl(message: Record<string, unknown>): string | null {
+  const url = message.URL ?? message.url;
+  if (typeof url === "string" && url.startsWith("https://")) return url;
+  return typeof message.directPath === "string" && message.directPath.startsWith("/") ? `https://mmg.whatsapp.net${message.directPath}` : null;
 }
 
 /**
@@ -51,11 +65,11 @@ function decodeBase64(value: unknown): Uint8Array | null {
  */
 export function findEncryptedMedia(message: unknown, depth = 0): EncryptedMedia | null {
   if (!isRecord(message) || depth > 6) return null;
-  const url = message.URL ?? message.url;
-  const mediaKey = decodeBase64(message.mediaKey);
-  const sha256 = decodeBase64(message.fileSHA256 ?? message.fileSha256);
-  const bytes = Number(message.fileLength);
-  if (typeof url === "string" && mediaKey?.length === 32 && sha256?.length === 32 && Number.isSafeInteger(bytes) && bytes > 0) {
+  const url = mediaUrl(message);
+  const mediaKey = readBytes(message.mediaKey);
+  const sha256 = readBytes(message.fileSHA256 ?? message.fileSha256);
+  const bytes = readLength(message.fileLength);
+  if (url && mediaKey?.length === 32 && sha256?.length === 32 && Number.isSafeInteger(bytes) && bytes > 0) {
     return { url, mediaKey, sha256, bytes };
   }
   for (const [name, value] of Object.entries(message)) {
@@ -167,7 +181,8 @@ export async function uploadInParts(target: UploadTarget, source: AsyncIterable<
       part.set(chunk.subarray(start, start + take), filled);
       filled += take;
       start += take;
-      if (filled === UPLOAD_PART_BYTES) await send();
+      // A parte que completa o arquivo espera o fim do fluxo, que é quando ele foi conferido.
+      if (filled === UPLOAD_PART_BYTES && offset + filled < target.bytes) await send();
     }
   }
   if (offset + filled !== target.bytes) throw new LargeMediaError("tamanho_nao_confere");

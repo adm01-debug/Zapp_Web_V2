@@ -23,6 +23,8 @@ function cifra(claro: Uint8Array, proposito = "WhatsApp Document Keys"): Uint8Ar
   return tudo;
 }
 const arquivo = (tamanho: number) => { const b = new Uint8Array(tamanho); for (let i = 0; i < tamanho; i += 1) b[i] = (i * 31 + (i >> 8)) & 255; return b; };
+/** Pedaços de tamanhos escolhidos; o último leva o resto. */
+async function* emCortes(bytes: Uint8Array, cortes: number[]) { let i = 0; for (const c of [...cortes, bytes.length]) { if (i < bytes.length) yield bytes.slice(i, i + c); i += c; } }
 async function* emPedacos(bytes: Uint8Array, tamanho: number) { for (let i = 0; i < bytes.length; i += tamanho) yield bytes.slice(i, i + tamanho); }
 const mensagem = (claro: Uint8Array, resto: Record<string, unknown> = {}) => ({
   documentMessage: { URL: "https://mmg.whatsapp.net/v/x.enc", mediaKey: b64(CHAVE), fileSHA256: b64(sha(claro)), fileLength: claro.length, mimetype: "application/pdf", ...resto },
@@ -111,6 +113,35 @@ Deno.test("arquivo alterado, cortado, de outra chave ou de outro tamanho nunca v
     const { estado, deps } = mundo(cifrado);
     assertEquals(await motivo(storeLargeMedia(mensagem(claro, resto), "document", ALVO, deps)), esperado);
     assertEquals(estado.objeto, null);
+  }
+});
+
+Deno.test("arquivo maior que o declarado, com a rede cortando no fim da parte: nem assim vira objeto", async () => {
+  const claro = arquivo(UPLOAD_PART_BYTES + 1_000_000);
+  const cifrado = cifra(claro);
+  const { estado, deps } = mundo(cifrado);
+  deps.egress = { fetcher: () => Promise.resolve(new Response(ReadableStream.from(emCortes(cifrado, [UPLOAD_PART_BYTES + 26])))) };
+  assertEquals(await motivo(storeLargeMedia(mensagem(claro, { fileLength: UPLOAD_PART_BYTES }), "document", ALVO, deps)), "tamanho_nao_confere");
+  assertEquals([estado.partes, estado.objeto], [[], null]);
+});
+
+Deno.test("aceita chave, assinatura e tamanho nas formas em que o servidor pode mandar", () => {
+  const claro = arquivo(10);
+  const indices = (b: Uint8Array) => Object.fromEntries(Array.from(b, (v, i) => [String(i), v]));
+  const buffer = (b: Uint8Array) => ({ type: "Buffer", data: Array.from(b) });
+  const casos: [Record<string, unknown>, number][] = [
+    [{ mediaKey: indices(CHAVE), fileSHA256: undefined, fileSha256: indices(sha(claro)), fileLength: { low: 45678, high: 0, unsigned: true } }, 45678],
+    [{ mediaKey: buffer(CHAVE), fileSHA256: buffer(sha(claro)), fileLength: "45678" }, 45678],
+    [{ fileLength: { low: -1, high: 1, unsigned: true } }, 2 ** 33 - 1],
+    [{ URL: undefined, directPath: "/v/t62/x.enc?ccb=1" }, 10],
+  ];
+  for (const [resto, bytes] of casos) {
+    const achado = findEncryptedMedia(mensagem(claro, resto));
+    assertEquals([achado?.bytes, achado?.mediaKey, achado?.sha256], [bytes, CHAVE, sha(claro)]);
+  }
+  assertEquals(findEncryptedMedia(mensagem(claro, { URL: "http://x", directPath: "/v/a.enc" }))?.url, "https://mmg.whatsapp.net/v/a.enc");
+  for (const ruim of [{ mediaKey: { a: 1 } }, { mediaKey: indices(CHAVE.slice(1)) }, { fileLength: { low: "x" } }, { URL: undefined }]) {
+    assertEquals(findEncryptedMedia(mensagem(claro, ruim)), null);
   }
 });
 

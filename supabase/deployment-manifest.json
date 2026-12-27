@@ -591,8 +591,8 @@
     },
     {
       "path": "supabase/functions/_shared/whatsapp-large-media.ts",
-      "bytes": 8292,
-      "sha256": "5cb105ea65da5b4b6595073234941ffb40e170c9402dd0dc2d74b85579673f0e"
+      "bytes": 9365,
+      "sha256": "3171ce44bf19b9d69cd530fddb277f09fc0ca41531aad92eed5fec1296734ff2"
     },
     {
       "path": "supabase/functions/ai-auto-tag/index.ts",
@@ -2534,7 +2534,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "9598b482b37fc0ec3d7f8a7458b62e4010d8812dcf33ed3355e7bc13c7f39f74",
+      "source_sha256": "59646e4f36dab5f57a546e0153e9d52d53322ad5f5531d2a6c6a5ca3f95f5b80",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2971,7 +2971,7 @@
       "name": "migrate-media-storage",
       "entrypoint": "supabase/functions/migrate-media-storage/index.ts",
       "verify_jwt": true,
-      "source_sha256": "7a6583fd54056c6b76bab80fc773106ab8f22d08a067c6766d8817fa7a323d12",
+      "source_sha256": "4e02faf05a010b88fc61d4a7d7b52cb16be2cd317aa0f2681459b024fc20397a",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3186,7 +3186,7 @@
       "name": "recover-message-media",
       "entrypoint": "supabase/functions/recover-message-media/index.ts",
       "verify_jwt": true,
-      "source_sha256": "7c3a0102c79366c5f4efd50ffd4922baa9c2ab3446122065f9cbeaf6f661a8c1",
+      "source_sha256": "1e47497164bfddca2b1d221dccfd9296e3788b4997f4a519f1d3664cc26586a3",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3726,5 +3726,5 @@
       ]
     }
   ],
-  "manifest_sha256": "e169e0507ba01c050b19d0ca138d7bd4cc229a3c7e5b396a61d821a47edf6cb2"
+  "manifest_sha256": "191f6391b32c889c3f89d8068747aa44a528dd2f6f40a22267061c9df81b824a"
 }
