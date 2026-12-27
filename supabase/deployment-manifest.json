@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "f844158c18a350bf5d2be492d0eafd561d13ad709b29d8dbfc7247d16e84739b"
+    "sha256": "292297ed6a6b9703e8c2666f84944784964c628ee013027c316547dc38b511d2"
   },
   "summary": {
-    "function_count": 102,
-    "source_file_count": 224,
+    "function_count": 103,
+    "source_file_count": 226,
     "verify_jwt_true": 80,
-    "verify_jwt_false": 22
+    "verify_jwt_false": 23
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
   "source_files": [
@@ -1093,6 +1093,16 @@
       "path": "supabase/functions/tarefas-inbox/index.ts",
       "bytes": 1134,
       "sha256": "8bc01d0fcf6d359c038739f7ef579373aacdaca3ea64f6c1e8ea4a7139339468"
+    },
+    {
+      "path": "supabase/functions/vigia-sistemas/index.ts",
+      "bytes": 8609,
+      "sha256": "260043eae9b9938cf8d4c20d5f2ed84727c867100f807e202853bd917a1c210c"
+    },
+    {
+      "path": "supabase/functions/vigia-sistemas/regra.ts",
+      "bytes": 5449,
+      "sha256": "1513497ee83c9fd4531578e47d5fc950fda906f18a6087941a30802676dcfdd0"
     },
     {
       "path": "supabase/functions/voice-agent/index.ts",
@@ -3492,6 +3502,24 @@
       ]
     },
     {
+      "name": "vigia-sistemas",
+      "entrypoint": "supabase/functions/vigia-sistemas/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "106065e2c483c28bd1ef75d112b460fe57786b2e66dec2753e085715c32388c1",
+      "source_files": [
+        "supabase/functions/_shared/client-ip.ts",
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/vigia-sistemas/index.ts",
+        "supabase/functions/vigia-sistemas/regra.ts"
+      ]
+    },
+    {
       "name": "voice-agent",
       "entrypoint": "supabase/functions/voice-agent/index.ts",
       "verify_jwt": true,
@@ -3672,5 +3700,5 @@
       ]
     }
   ],
-  "manifest_sha256": "ade178707ef91857f439fd82420daa89cca5a9a6fb4278fd0a9ddfc8cd0a672c"
+  "manifest_sha256": "2e0af77c3c215148c59dab05814bc93fa73d4e6e6cbfba7087ade8494d0a5fa4"
 }

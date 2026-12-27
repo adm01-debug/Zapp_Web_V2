@@ -23,6 +23,10 @@ verify_jwt = false
 [functions.connection-health-check]
 verify_jwt = false
 
+# De hora em hora pelo pg_cron, com segredo proprio (x-cron-secret).
+[functions.vigia-sistemas]
+verify_jwt = false
+
 [functions.batch-fetch-avatars]
 verify_jwt = false
 
