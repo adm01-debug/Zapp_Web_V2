@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { SUPABASE_URL } from '@/config/supabase';
 import {
   parseSupabaseStorageObjectUrl,
   PRIVATE_MEDIA_BUCKETS,
 } from '@/lib/storage_object_reference';
+import { obterUrlAssinada } from '@/lib/storageSignedUrlBatch';
 import { log } from '@/lib/logger';
 
 const STORAGE_ORIGINS = [new URL(SUPABASE_URL).origin] as const;
@@ -80,15 +80,9 @@ export function useResolvedStorageUrl(
     ? state
     : initialState(source, seedUrl);
 
-  const resolve = useCallback(async (): Promise<string> => {
+  const resolve = useCallback(async (renovar = false): Promise<string> => {
     if (!reference) return source;
-    const { data, error } = await supabase.storage
-      .from(reference.bucket)
-      .createSignedUrl(reference.path, ttlSeconds);
-    if (error || !data?.signedUrl) {
-      throw error || new Error('Failed to sign private storage object');
-    }
-    return data.signedUrl;
+    return obterUrlAssinada({ source, bucket: reference.bucket, path: reference.path, ttlSeconds, renovar });
   }, [reference, source, ttlSeconds]);
 
   const refresh = useCallback(async (): Promise<string | null> => {
@@ -105,7 +99,7 @@ export function useResolvedStorageUrl(
       ? { source, seedUrl, url: current.url, isLoading: true, error: null }
       : current));
     let pending: Promise<string | null> | null = null;
-    pending = resolve()
+    pending = resolve(true)
       .then((url) => {
         setState((current) => (isCurrentRefreshState(current)
           ? { source, seedUrl, url, isLoading: false, error: null }
