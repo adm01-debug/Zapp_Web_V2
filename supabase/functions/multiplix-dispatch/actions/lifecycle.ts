@@ -46,6 +46,7 @@
  */
 
 import { z } from 'npm:zod@3.23.8';
+import { validationErrorResponse } from '../../_shared/schemas.ts';
 import { ensureDispatchTextBlock } from './blocks-ensure.ts';
 import { DispatchError, MANAGE_ALL_PERMISSION, type ActionContext } from '../index.ts';
 import { errorResponse, jsonResponse } from '../../_shared/validation.ts';
@@ -220,13 +221,7 @@ function mapConfirmError(error: { message?: string }, ctx: ActionContext, dispat
 
 export async function handleConfirm(ctx: ActionContext): Promise<Response> {
   const parsed = ConfirmSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    return errorResponse(
-      `confirm: payload invalido (${parsed.error.issues[0]?.path.join('.') ?? 'payload'})`,
-      400,
-      ctx.req,
-    );
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const p = parsed.data;
 
   const dispatch = await loadDispatch(ctx, p.dispatch_id);
@@ -376,9 +371,7 @@ function recipientReply(rows: Row[]): { replied_at: string | null; reply_attribu
 
 export async function handleStatus(ctx: ActionContext): Promise<Response> {
   const parsed = StatusSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    return errorResponse('status: payload invalido (dispatch_id uuid)', 400, ctx.req);
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const p = parsed.data;
 
   const dispatch = await loadDispatch(ctx, p.dispatch_id);

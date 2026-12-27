@@ -27,7 +27,7 @@ export interface GravacaoDaChamada {
 async function authorizationDoUsuario(): Promise<string> {
   const { data, error } = await supabase.auth.getSession();
   const token = data.session?.access_token;
-  if (error || !token) throw new Error('Sessao invalida para buscar a gravacao');
+  if (error || !token) throw new Error('Sessão inválida para buscar a gravação');
   return `Bearer ${token}`;
 }
 
@@ -74,7 +74,7 @@ export function useCallRecording(callId: string | null | undefined, recordingSta
       if (resposta.status === 403 || resposta.status === 404) {
         return { disponivel: false, blob: null };
       }
-      if (!resposta.ok) throw new Error('Falha ao buscar a gravacao da chamada');
+      if (!resposta.ok) throw new Error('Falha ao buscar a gravação da chamada');
 
       // O Blob é montado a partir dos bytes NO CONTEXTO DA PÁGINA: `Response.blob()` devolve o Blob
       // do runtime (undici), que em alguns runtimes não é o `Blob` global do navegador/jsdom

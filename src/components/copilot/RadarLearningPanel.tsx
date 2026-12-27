@@ -4,7 +4,8 @@
  * Reune as quatro frentes de desenvolvimento do vendedor que estavam sem tela:
  * treino (por que a sugestao apareceu), role-play (personas), funil de
  * conversao e melhoria continua. Alimentado pelos hooks de `@/hooks/copilot`;
- * com `VITE_RADAR_MOCK` ativa (padrao) os numeros vem de `radarMockData`.
+ * o backend dessas frentes ainda nao existe, entao o conteudo so aparece com
+ * `VITE_RADAR_MOCK=true` (demonstracao, com aviso de dados simulados).
  */
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -15,6 +16,7 @@ import { useRolePlaySimulator } from '@/hooks/copilot/useRolePlaySimulator';
 import type { RolePlayCharacter } from '@/hooks/copilot/useRolePlaySimulator';
 import { useConversionFunnelAnalysis } from '@/hooks/copilot/useConversionFunnelAnalysis';
 import { useContinuousImprovement } from '@/hooks/copilot/useContinuousImprovement';
+import { radarMockEnabled } from '@/hooks/copilot/radarMockData';
 
 type Aba = 'treino' | 'roleplay' | 'funil' | 'melhoria';
 
@@ -26,7 +28,7 @@ const ABAS: Array<{ id: Aba; rotulo: string; Icone: typeof GraduationCap }> = [
 ];
 
 const PERSONAS: Array<{ id: RolePlayCharacter; rotulo: string }> = [
-  { id: 'hr-budget-constrained', rotulo: 'RH com orcamento apertado' },
+  { id: 'hr-budget-constrained', rotulo: 'RH com orçamento apertado' },
   { id: 'marketing-deadline-pressure', rotulo: 'Marketing com prazo' },
   { id: 'procurement-skeptical', rotulo: 'Compras cetico' },
   { id: 'ceo-time-limited', rotulo: 'CEO sem tempo' },
@@ -65,8 +67,19 @@ export interface RadarLearningPanelProps {
 export function RadarLearningPanel({ vendorId = 'default', className }: RadarLearningPanelProps) {
   const [aba, setAba] = useState<Aba>('treino');
 
+  if (!radarMockEnabled()) {
+    return (
+      <div className={cn('rounded-md border bg-card py-1', className)}>
+        <EstadoVazio texto="O treino, o role-play e o funil do RADAR ainda não estão disponíveis." />
+      </div>
+    );
+  }
+
   return (
     <div className={cn('rounded-md border bg-card', className)}>
+      <p className="border-b bg-warning/10 px-3 py-1.5 text-xs text-foreground">
+        Demonstração: os dados abaixo são simulados.
+      </p>
       <div role="tablist" aria-label="Aprendizado do RADAR" className="flex gap-1 border-b px-2 py-1.5">
         {ABAS.map(({ id, rotulo, Icone }) => (
           <button
@@ -113,7 +126,7 @@ function AbaTreino() {
   return (
     <div className="space-y-2 px-3">
       <label className="flex items-center justify-between gap-2 text-xs">
-        <span className="font-medium">Modo treino — explicar cada sugestao</span>
+        <span className="font-medium">Modo treino — explicar cada sugestão</span>
         <input
           type="checkbox"
           checked={isEnabled}
@@ -124,7 +137,7 @@ function AbaTreino() {
       </label>
 
       {!isEnabled && (
-        <EstadoVazio texto="Ligue o modo treino para ver por que cada sugestao foi gerada." />
+        <EstadoVazio texto="Ligue o modo treino para ver por que cada sugestão foi gerada." />
       )}
 
       {isEnabled && explicacao && (
@@ -217,7 +230,7 @@ function AbaRolePlay({ vendorId }: { vendorId: string }) {
             onClick={() => setTexto('')}
             className="text-xs text-primary underline"
           >
-            Encerrar sessao simulada
+            Encerrar sessão simulada
           </button>
         </div>
       ) : (
@@ -268,12 +281,12 @@ function AbaFunil({ vendorId }: { vendorId: string }) {
   if (error) return <Erro mensagem={error} />;
   if (isFetching && !funnel) return <Carregando />;
   if (!funnel) return <EstadoVazio texto="Sem dados de funil." />;
-  if (funnel.stages.length === 0) return <EstadoVazio texto="Nenhuma conversa no periodo." />;
+  if (funnel.stages.length === 0) return <EstadoVazio texto="Nenhuma conversa no período." />;
 
   return (
     <div className="space-y-2 px-3">
       <p className="text-[11px] text-muted-foreground">
-        Ultimos {funnel.periodDays} dias · conversao total {funnel.overallConversionRate}% · gargalo{' '}
+        Últimos {funnel.periodDays} dias · conversão total {funnel.overallConversionRate}% · gargalo{' '}
         <span className="font-medium text-foreground">{funnel.weakestStage}</span>
       </p>
       <div className="space-y-1">
