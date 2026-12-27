@@ -3,6 +3,12 @@ import { render, screen, fireEvent } from '@testing-library/react';
 
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
 
+// CV-087: o Radar lê o estado do contato (useContactCrmAttributes, React Query)
+// para a estimativa de frete. Dublado para não exigir QueryClientProvider.
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
+
 describe('CV-094/095/096 — follow-up e script de primeira resposta no RADAR fases 8-15', () => {
   it('primeira mensagem do cliente mostra o script de primeira resposta', () => {
     const onInsertText = vi.fn();

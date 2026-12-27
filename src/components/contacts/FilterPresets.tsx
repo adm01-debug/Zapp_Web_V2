@@ -266,7 +266,7 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
               animate={{ opacity: 1 }}
               className="flex items-center gap-1.5"
             >
-              <Input
+              <Input aria-label="Nome do filtro"
                 value={newName}
                 onChange={e => setNewName(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') handleSave(); if (e.key === 'Escape') setSaving(false); }}
