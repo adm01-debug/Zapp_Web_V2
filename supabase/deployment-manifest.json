@@ -76,8 +76,8 @@
     },
     {
       "path": "supabase/functions/_shared/ai-generate.ts",
-      "bytes": 51066,
-      "sha256": "f07b08c6e647e188d93bde2a968174723399adb1903a7c10d4b96e0585ff2d97"
+      "bytes": 51454,
+      "sha256": "f360f944202087d5365bab33c7de56708edac639554e22cf0565dcb0e64b850b"
     },
     {
       "path": "supabase/functions/_shared/ai-guards.ts",
@@ -106,8 +106,8 @@
     },
     {
       "path": "supabase/functions/_shared/ai-provider-egress.ts",
-      "bytes": 19700,
-      "sha256": "920d1647a09f572ba8fd0bdd35f807328b74e6ce6c4cb7f7147e671891746165"
+      "bytes": 21195,
+      "sha256": "d9d96dfca60044e79e91ae57ffac5b9c112bd3e590b123a444794a180d9fc110"
     },
     {
       "path": "supabase/functions/_shared/ai-providers.ts",
@@ -1140,7 +1140,7 @@
       "name": "ai-auto-tag",
       "entrypoint": "supabase/functions/ai-auto-tag/index.ts",
       "verify_jwt": true,
-      "source_sha256": "fd0c2f1ced245525b396d6818c9f694bc60baba6bf00affe48a6ecb99570167b",
+      "source_sha256": "4b6c083bae6d5ff0fff4c3844f27972e46fc6a36ea4337970f8788833968fa73",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1222,7 +1222,7 @@
       "name": "ai-conversation-analysis",
       "entrypoint": "supabase/functions/ai-conversation-analysis/index.ts",
       "verify_jwt": true,
-      "source_sha256": "3503fef833630b2b1e51b680877a390952ef0ef922f0eee544c90e7c588d568c",
+      "source_sha256": "a8c41b380d48338b5df4056fb798c81984bf6f1e6d4be9a0ee5f5ad884a5ec6e",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1258,7 +1258,7 @@
       "name": "ai-conversation-summary",
       "entrypoint": "supabase/functions/ai-conversation-summary/index.ts",
       "verify_jwt": true,
-      "source_sha256": "e4112cc2da12d4361b759b6911ab0a4869aa92cbd7676f539dd43e707cefe70e",
+      "source_sha256": "2630d7deb15e17b38f5b68ad91b4e9182901d0fcfa2c72590a275adae13f1a37",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1295,7 +1295,7 @@
       "name": "ai-deadline-calculator",
       "entrypoint": "supabase/functions/ai-deadline-calculator/index.ts",
       "verify_jwt": true,
-      "source_sha256": "0e5c11f914efc0177bfa26858644be2cf01ae4c723a203f807e19d55ea004bd1",
+      "source_sha256": "048944938fa702ec8b896992aaf7c55797306f42f385416b72ba6c77760d7389",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1328,7 +1328,7 @@
       "name": "ai-enhance-message",
       "entrypoint": "supabase/functions/ai-enhance-message/index.ts",
       "verify_jwt": true,
-      "source_sha256": "e4a380414cd0712dfd3711a994cc39066b95437abbefba06ba1d5f7f18295fb5",
+      "source_sha256": "75f8a2db9e881b0872069e9b1235968a145e5a4b5980a2c4b347700c0ede39fc",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1359,7 +1359,7 @@
       "name": "ai-jobs-worker",
       "entrypoint": "supabase/functions/ai-jobs-worker/index.ts",
       "verify_jwt": true,
-      "source_sha256": "966282fd9608934a6f6465860ecd125954690cd26f73dd7cfddcdd26eb750b99",
+      "source_sha256": "98bcc4c63fccd8f66731acd3f284e815feb49873f4b4805c794f29c78e4d636c",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1418,7 +1418,7 @@
       "name": "ai-lead-temperature",
       "entrypoint": "supabase/functions/ai-lead-temperature/index.ts",
       "verify_jwt": true,
-      "source_sha256": "67c156b6ee3acfc65383e0b0efce94816a80d5e81e82977200469694d1b1da0a",
+      "source_sha256": "3db26585c159c007cab81601d719b0acd7c1466ab82e1a511df89f560d0a07ba",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1451,7 +1451,7 @@
       "name": "ai-loss-risk",
       "entrypoint": "supabase/functions/ai-loss-risk/index.ts",
       "verify_jwt": true,
-      "source_sha256": "6fcc760f65fa46583912d33431f87cf74a31d850e929b4f69c058a9f480d6350",
+      "source_sha256": "85c525903d48e8b3f92193ca5460098ef7986051ce2f13e8bc8ee6adb45f88f9",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1484,7 +1484,7 @@
       "name": "ai-multimodal-analysis",
       "entrypoint": "supabase/functions/ai-multimodal-analysis/index.ts",
       "verify_jwt": true,
-      "source_sha256": "54e9cf0e71f6fceba8e3d96f9f732059599cb161c2f3fc5fce396cd7e5ce1f3d",
+      "source_sha256": "4a7360e239f0ba608ba354bd792b7914a95e88d785d74960eb675445171c921b",
       "source_files": [
         "supabase/functions/_shared/ai-attachment-guard.ts",
         "supabase/functions/_shared/ai-budget.ts",
@@ -1519,7 +1519,7 @@
       "name": "ai-objection-handler",
       "entrypoint": "supabase/functions/ai-objection-handler/index.ts",
       "verify_jwt": true,
-      "source_sha256": "a1f5ec81d3ac6c24ddf4aaf50479545330132168c3b04c3698a8b16ff1bcb117",
+      "source_sha256": "eb07dc0ce6a7c09d19b12bfc39890f06db9c1afeabc34e5bf36c2b444512ed3e",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1552,7 +1552,7 @@
       "name": "ai-price-anchor",
       "entrypoint": "supabase/functions/ai-price-anchor/index.ts",
       "verify_jwt": true,
-      "source_sha256": "3eb10ef03a8837698d9b159236aace05fd627c72d2140a2f549a6bf324b464cb",
+      "source_sha256": "802c280ca0ec27af7d0c88eed3fae5109bf12e59e16c08846e54ad262696c317",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1585,7 +1585,7 @@
       "name": "ai-product-recommendation",
       "entrypoint": "supabase/functions/ai-product-recommendation/index.ts",
       "verify_jwt": true,
-      "source_sha256": "c8cefca479cafa989aad7988b66f6b86e713eb372ad92e810678ff0eb18be361",
+      "source_sha256": "51f1f714d69df6551451e7a5f056350e883834061a53749a1d91a606b04aa3d0",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1618,7 +1618,7 @@
       "name": "ai-proxy",
       "entrypoint": "supabase/functions/ai-proxy/index.ts",
       "verify_jwt": true,
-      "source_sha256": "099bb4d9ff63a2cadaaf5b82b5f4909b5d59d862bed81447df6d3d331995b9cc",
+      "source_sha256": "c8962c6f655d1f21b364e54cc6e07403595b7b1c7c1063b6a72145eba912b772",
       "source_files": [
         "supabase/functions/_shared/ai-capabilities.ts",
         "supabase/functions/_shared/ai-feature-flags.ts",
@@ -1645,7 +1645,7 @@
       "name": "ai-suggest-reply",
       "entrypoint": "supabase/functions/ai-suggest-reply/index.ts",
       "verify_jwt": true,
-      "source_sha256": "aaed67dc2e7ce4d31565ca2b2538d6b312369015f3a355006808c6447c7dbd43",
+      "source_sha256": "409dd4507a312b6b6b5766830931a02eeb8656b3f3ceb4cae07b37913c41213f",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1812,7 +1812,7 @@
       "name": "automation-suggest-reply",
       "entrypoint": "supabase/functions/automation-suggest-reply/index.ts",
       "verify_jwt": true,
-      "source_sha256": "b9ebe4aeb4e5433393e7242767bf9e27e8f95639c0d1a55f348db74fe72ed4fe",
+      "source_sha256": "b230b6b511cf281f8ebecc3fa6054c00f645b682cb6f6a1819eba5d90ec26aa2",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1871,7 +1871,7 @@
       "name": "chatbot-l1",
       "entrypoint": "supabase/functions/chatbot-l1/index.ts",
       "verify_jwt": true,
-      "source_sha256": "49ab4906bfec6a1746d69bed66413d5f1630ffe2a5329b2bfacf8af6ad6dcc8c",
+      "source_sha256": "67e49bf48e49830153d7bc6c57b304e4c4a89b088fcfa4ef1dce9c42bb76c4f1",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1906,7 +1906,7 @@
       "name": "classify-audio-meme",
       "entrypoint": "supabase/functions/classify-audio-meme/index.ts",
       "verify_jwt": true,
-      "source_sha256": "83e5d0c45f715672d8a08af08b253db13a8f48750885f40379cb5b6b3c547a81",
+      "source_sha256": "a50fc17b91eb73640d3b920f9e44e502810af5336fcac73fa7fc871dd80fa376",
       "source_files": [
         "supabase/functions/_shared/ai-attachment-guard.ts",
         "supabase/functions/_shared/ai-audio-input.ts",
@@ -1940,7 +1940,7 @@
       "name": "classify-emoji",
       "entrypoint": "supabase/functions/classify-emoji/index.ts",
       "verify_jwt": true,
-      "source_sha256": "63a7e81ade35af6c7de5ff0cccbea516d16d19149281da0c40c2baa3db049e27",
+      "source_sha256": "db0922a9a7c5927b95ad2a43155f9971225f53960508fc37995cef841d759b22",
       "source_files": [
         "supabase/functions/_shared/ai-attachment-guard.ts",
         "supabase/functions/_shared/ai-auth.ts",
@@ -1973,7 +1973,7 @@
       "name": "classify-sticker",
       "entrypoint": "supabase/functions/classify-sticker/index.ts",
       "verify_jwt": true,
-      "source_sha256": "59e0674adc8b40258d9b30ff7c2397da9aa3d0692f94e55e7e9521c167bb16a5",
+      "source_sha256": "0b53194202c4f7e35ef23069a978cfefb6d52843716d041a79c666a2b341d993",
       "source_files": [
         "supabase/functions/_shared/ai-attachment-guard.ts",
         "supabase/functions/_shared/ai-auth.ts",
@@ -2072,7 +2072,7 @@
       "name": "copilot-live",
       "entrypoint": "supabase/functions/copilot-live/index.ts",
       "verify_jwt": true,
-      "source_sha256": "e3b995b27162581239b570f14f261b3ddae020b4b68816c2af30b1bf49f54427",
+      "source_sha256": "1bff8e90543e881f06541cdd69c8b3de38f46858806888409bdb5703acde9637",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -3493,7 +3493,7 @@
       "name": "voice-agent",
       "entrypoint": "supabase/functions/voice-agent/index.ts",
       "verify_jwt": true,
-      "source_sha256": "5474989349c36c1fd89c592ea3ab012eee9534f11119e46833631409710f7672",
+      "source_sha256": "d6d561768473dbfdc5bbab07369504d5d033831135281c2de19439fa58282ee7",
       "source_files": [
         "supabase/functions/_shared/ai-auth.ts",
         "supabase/functions/_shared/ai-budget.ts",
@@ -3670,5 +3670,5 @@
       ]
     }
   ],
-  "manifest_sha256": "1b478e6379a21ecc0b81496acc1c24d596697c51314987826162fa714a4e548d"
+  "manifest_sha256": "65d6e6f85582520b4ab69c2c9cf7028be7098cdbfca32140c762300645f89ae8"
 }
