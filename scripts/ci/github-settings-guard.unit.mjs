@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assinaturaDe } from './github-settings-guard.mjs';
@@ -26,6 +27,15 @@ const SELECTED_PATTERNS = "['oven-sh/setup-bun','denoland/setup-deno','supabase/
 // Refs mais restritos (@v1, @sha) não são stripped — o guard os detecta como divergência.
 const SELECTED_OK = "send({ patterns_allowed: ['oven-sh/setup-bun@*','denoland/setup-deno@*','supabase/setup-cli@*','peter-evans/create-pull-request@*','gitleaks/gitleaks-action@*','actions/cache@*','actions/checkout@*','actions/github-script@*','actions/setup-go@*','actions/setup-node@*','actions/upload-artifact@*','github/codeql-action/init@*','github/codeql-action/analyze@*','actions/dependency-review-action@*','ossf/scorecard-action@*'], verified_allowed: false, github_owned_allowed: true })";
 const SELECTED_API = SELECTED_OK;
+const BASELINE = JSON.parse(readFileSync(new URL('./github-settings-baseline.json', import.meta.url), 'utf8'));
+/** As regras de protecao no formato da API, iguais ao baseline. */
+const REGRAS_OK = BASELINE.rulesets.map((r, i) => ({
+  id: i + 1,
+  name: r.nome,
+  enforcement: r.situacao,
+  conditions: { ref_name: { include: r.ramos, exclude: [] } },
+  rules: [{ type: 'required_status_checks', parameters: { required_status_checks: r.verificacoes.map((context) => ({ context })) } }],
+}));
 const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 403)";
 
 /**
@@ -48,6 +58,7 @@ const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 
  *   autorMarcador  — quem escreveu o comentario com o marcador (default: o proprio guard)
  *   patchStatus    — status HTTP devolvido a qualquer PATCH (403 = restauracao falha)
  *   selected       — resposta de /actions/permissions/selected-actions (default: SELECTED_OK)
+ *   regras         — regras de protecao existentes (default: as do baseline)
  */
 const GUARD = 'github-actions[bot]';
 function stub(
@@ -60,6 +71,7 @@ function stub(
     autorMarcador = GUARD,
     patchStatus = 200,
     selected = SELECTED_OK,
+    regras = REGRAS_OK,
   } = {},
 ) {
   const prot = {
@@ -126,7 +138,10 @@ function stub(
     "  if (p.endsWith('/actions/permissions/workflow')) return " + workflowPerms + ';',
     "  if (p.endsWith('/actions/permissions/selected-actions')) return " + selected + ';',
     "  if (p.indexOf('/actions/permissions') !== -1) return " + actions + ';',
-    "  if (method === 'GET' && p.endsWith('/rulesets')) return send([]);",
+    `  const regras = ${JSON.stringify(regras)};`,
+    "  if (p.indexOf('/rulesets') !== -1 && method !== 'GET') throw new Error('a guarda nao escreve em regra');",
+    "  if (p.endsWith('/rulesets')) return send(regras.map((r) => ({ id: r.id, name: r.name })));",
+    "  if (p.indexOf('/rulesets/') !== -1) return send(regras.find((r) => p.endsWith('/' + r.id)));",
     "  if (p.indexOf('/environments') !== -1) return " + envs + ';',
     "  if (method === 'GET' && p === '/repos/o/r') return " + repo + ';',
     "  if (method === 'GET') return send({});",
@@ -215,6 +230,25 @@ describe('settings-guard: perimetro conforme o baseline', () => {
     // Sem o bloco de checks o PATCH do sub-recurso nao tem o que atualizar: nao tenta.
     assert.ok(!r.out.includes('Restaurado'), `tentou restaurar sem o bloco de checks:\n${r.out}`);
   });
+});
+
+describe('settings-guard: regra de protecao', () => {
+  const [trava] = REGRAS_OK;
+  const casos = {
+    apagada: [],
+    desligada: [{ ...trava, enforcement: 'disabled' }],
+    'em outro ramo': [{ ...trava, conditions: { ref_name: { include: ['refs/heads/outro'] } } }],
+    'sem a verificacao exigida': [{ ...trava, rules: [] }],
+    'uma a mais': [...REGRAS_OK, { ...trava, id: 99, name: 'nova' }],
+  };
+  for (const [caso, regras] of Object.entries(casos)) {
+    it(`acusa: ${caso}`, () => {
+      const r = rodarGuard('ok', { regras });
+      assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
+      assert.ok(r.out.includes(`divergencia: rulesets.${caso === 'uma a mais' ? 'nova' : trava.name}`), `nao nomeou a regra:\n${r.out}`);
+      assert.ok(!r.out.includes('Restaurado'), `tentou mexer na regra:\n${r.out}`);
+    });
+  }
 });
 
 describe('settings-guard: ponto cego (E95, W04, W05)', () => {

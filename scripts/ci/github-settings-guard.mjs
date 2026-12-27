@@ -297,14 +297,23 @@ async function checarSelectedActions() {
 }
 
 async function checarRulesets() {
-  const rulesets = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/rulesets`);
-  const divergencias = [];
-  const esperado = baseline.rulesets_count ?? 0;
-  const encontrado = (rulesets ?? []).length;
-  if (encontrado !== esperado) {
-    divergencias.push({ campo: 'rulesets.count', esperado, encontrado, restauravel: false });
-  }
-  return divergencias;
+  const lista = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/rulesets`);
+  if (!Array.isArray(lista)) throw new NaoVerificavel('/rulesets', 200, 'resposta nao e uma lista de regras');
+  // Cada regra pelo nome, se esta ligada, em que ramo e o que exige: contar so a quantidade nao
+  // acusaria alguem desligar a regra sem apaga-la. A guarda so compara; nunca escreve em regra.
+  const regras = await Promise.all(lista.map((r) => ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/rulesets/${r.id}`)));
+  const retrato = (r) => `${r.situacao}; ramos ${[...r.ramos].sort(porCodigo).join(', ')}; exige ${[...r.verificacoes].sort(porCodigo).join(', ') || 'nada'}`;
+  const encontradas = new Map(regras.map((r) => [r.name, retrato({
+    situacao: r.enforcement,
+    ramos: r.conditions?.ref_name?.include ?? [],
+    verificacoes: (r.rules ?? []).flatMap((regra) => regra.parameters?.required_status_checks ?? []).map((v) => v.context),
+  })]));
+  const esperadas = new Map((baseline.rulesets ?? []).map((r) => [r.nome, retrato(r)]));
+  return [...new Set([...esperadas.keys(), ...encontradas.keys()])].sort(porCodigo)
+    .filter((nome) => esperadas.get(nome) !== encontradas.get(nome))
+    .map((nome) => ({
+      campo: `rulesets.${nome}`, esperado: esperadas.get(nome) ?? '(regra fora do baseline)', encontrado: encontradas.get(nome) ?? '(ausente)', restauravel: false,
+    }));
 }
 
 async function checarEnvironments() {
