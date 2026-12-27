@@ -11234,21 +11234,6 @@
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     },
     {
-      "id": "legacy-22e5077bb8779455",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/role-oracle.test.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/db-audit/role-oracle.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
-    },
-    {
       "id": "legacy-3b1f0c6d2a7e4895",
       "kind": "legacy",
       "files": [
@@ -11332,6 +11317,21 @@
       "manual": [
         "bash",
         "scripts/db-audit/ai-budget-reserve-reuso.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-22e5077bb8779455",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/role-oracle.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/role-oracle.test.sh"
       ],
       "triggers": [
         "manual"

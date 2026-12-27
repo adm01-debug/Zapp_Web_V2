@@ -9,123 +9,6 @@
 -- politicas, permissoes e gatilhos tocados).
 SET LOCAL lock_timeout = '5s';
 
--- >>> PARTE PAPEL_PROPRIO
--- PR #4569: consulta de papel responde so sobre quem pergunta; e-mail so muda dentro da propria conta
--- (veio de 20261223130000_x358_oraculo_papeis_proprio_usuario.sql)
--- has_role, is_admin e is_admin_or_supervisor respondem sobre quem esta chamando; chamadas internas
--- (sem usuario na sessao) seguem iguais. A regra de alteracao de email_messages passa a valer tambem
--- para a linha nova.
-CREATE OR REPLACE FUNCTION public.role_oracle_internal_ok(p_subject_user_id uuid)
-RETURNS boolean
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path TO 'public', 'pg_temp'
-AS $function$
-  SELECT
-    CASE WHEN auth.uid() IS NULL THEN true
-         ELSE p_subject_user_id = auth.uid()
-    END;
-$function$;
-
-REVOKE ALL ON FUNCTION public.role_oracle_internal_ok(uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.role_oracle_internal_ok(uuid) TO service_role;
-
-COMMENT ON FUNCTION public.role_oracle_internal_ok(uuid) IS
-'x358: decide se o chamador pode consultar o papel do sujeito. Interno (auth.uid() nulo) passa; chamada de aplicacao so sobre o proprio sujeito.';
-
-CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
-RETURNS boolean
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path TO 'public', 'pg_temp'
-AS $function$
-  SELECT EXISTS (
-    SELECT 1 FROM public.user_roles
-    WHERE user_id = _user_id
-      AND role = _role
-      AND public.role_oracle_internal_ok(_user_id)
-  )
-$function$;
-
-CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(_user_id uuid)
-RETURNS boolean
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path TO 'public', 'pg_temp'
-AS $function$
-  SELECT EXISTS (
-    SELECT 1 FROM public.user_roles
-    WHERE user_id = _user_id
-      AND role IN ('admin', 'supervisor')
-      AND public.role_oracle_internal_ok(_user_id)
-  )
-$function$;
-
-CREATE OR REPLACE FUNCTION public.is_admin(_user_id uuid)
-RETURNS boolean
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path TO 'public', 'pg_temp'
-AS $function$
-  SELECT EXISTS (
-    SELECT 1 FROM public.user_roles
-    WHERE user_id = _user_id
-      AND role = 'admin'::public.app_role
-      AND public.role_oracle_internal_ok(_user_id)
-  )
-$function$;
-
-REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated, service_role;
-REVOKE ALL ON FUNCTION public.is_admin_or_supervisor(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.is_admin_or_supervisor(uuid) TO authenticated, service_role;
-REVOKE ALL ON FUNCTION public.is_admin(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO authenticated, service_role;
-
-DROP POLICY IF EXISTS "Users can update messages of own accounts" ON public.email_messages;
-CREATE POLICY "Users can update messages of own accounts"
-  ON public.email_messages FOR UPDATE
-  TO authenticated
-  USING (
-    EXISTS (SELECT 1 FROM public.gmail_accounts ga WHERE ga.id = gmail_account_id AND ga.user_id = auth.uid())
-  )
-  WITH CHECK (
-    EXISTS (SELECT 1 FROM public.gmail_accounts ga WHERE ga.id = gmail_account_id AND ga.user_id = auth.uid())
-  );
-
-DO $guard$
-DECLARE
-  v_missing text[] := ARRAY[]::text[];
-BEGIN
-  IF to_regprocedure('public.role_oracle_internal_ok(uuid)') IS NULL THEN
-    v_missing := v_missing || 'role_oracle_internal_ok';
-  END IF;
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-     WHERE schemaname = 'public' AND tablename = 'email_messages'
-       AND policyname = 'Users can update messages of own accounts'
-       AND cmd = 'UPDATE' AND with_check IS NOT NULL
-  ) THEN
-    v_missing := v_missing || 'email_messages_with_check';
-  END IF;
-  IF has_function_privilege('anon', 'public.role_oracle_internal_ok(uuid)', 'EXECUTE') THEN
-    v_missing := v_missing || 'role_oracle_internal_ok_anon';
-  END IF;
-  IF NOT has_function_privilege('authenticated', 'public.has_role(uuid, public.app_role)', 'EXECUTE') THEN
-    v_missing := v_missing || 'has_role_authenticated';
-  END IF;
-  IF array_length(v_missing, 1) IS NOT NULL THEN
-    RAISE EXCEPTION 'x358_objetos_ausentes: %', array_to_string(v_missing, ', ');
-  END IF;
-END;
-$guard$;
-
--- <<< PARTE PAPEL_PROPRIO
-
 -- >>> PARTE LEITURA_COM_PAPEL
 -- PR #4570: leitura das tabelas de configuracao exige papel no app
 -- (veio de 20261012151545_authenticated_sem_papel_nao_le.sql, 20261223140000_x359_sem_papel_copilot.sql)
@@ -713,6 +596,40 @@ CREATE TRIGGER trg_block_self_profile_email
 REVOKE ALL ON FUNCTION public.trg_ban_auth_user_on_profile_active() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.trg_block_self_profile_email() FROM PUBLIC, anon, authenticated;
 
+-- Ajuste do lote (achado no ensaio sobre a estrutura real): a politica que protege os campos do
+-- perfil consultava a propria tabela profiles, e o Postgres recusa toda alteracao de perfil feita
+-- pelo app com "infinite recursion detected in policy" (trocar a foto, editar pessoa, ativar e
+-- desativar conta). A regra e a mesma; a comparacao passa para uma funcao.
+CREATE OR REPLACE FUNCTION public.perfil_mantem_campos_protegidos(
+  p_role text, p_access_level text, p_permissions jsonb, p_is_active boolean
+)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.profiles p
+     WHERE p.user_id = auth.uid()
+       AND p.role IS NOT DISTINCT FROM p_role
+       AND p.access_level IS NOT DISTINCT FROM p_access_level
+       AND p.permissions IS NOT DISTINCT FROM p_permissions
+       AND p.is_active IS NOT DISTINCT FROM p_is_active
+  );
+$$;
+
+REVOKE ALL ON FUNCTION public.perfil_mantem_campos_protegidos(text, text, jsonb, boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.perfil_mantem_campos_protegidos(text, text, jsonb, boolean) TO authenticated;
+
+DROP POLICY IF EXISTS "Block sensitive field changes by non-admins" ON public.profiles;
+CREATE POLICY "Block sensitive field changes by non-admins" ON public.profiles
+  AS RESTRICTIVE FOR UPDATE TO authenticated
+  WITH CHECK (
+    public.is_admin_or_supervisor((SELECT auth.uid()))
+    OR public.perfil_mantem_campos_protegidos(role, access_level, permissions, is_active)
+  );
+
 -- <<< PARTE CONTA_DESATIVADA
 
 -- >>> PARTE REGRAS_DE_REDE
@@ -1234,3 +1151,65 @@ comment on function public.ai_budget_reserve(text, uuid, text, integer, integer,
   'IA-044/E011: reserva atomica por dono (advisory lock) e idempotente por p_idempotency_key. Reaproveita so reserva VIVA do MESMO dono; chave morta (settled/released/expired/vencida) conta como nova reserva e reativa a linha; chave de outro dono nega.';
 
 -- <<< PARTE RESERVA_DE_IA
+
+-- >>> PARTE PAPEL_PROPRIO
+-- PR #4569: consulta de papel responde sobre quem pergunta
+-- (veio de 20261223130000_x358_oraculo_papeis_proprio_usuario.sql)
+-- has_role, is_admin e is_admin_or_supervisor respondem sobre quem esta chamando; o servidor segue
+-- consultando qualquer pessoa. O banco oficial ja tem exatamente estes corpos (conferidos em
+-- 26/12/2026), mas nenhuma migration do repositorio os trazia: esta parte registra e nao muda nada la.
+CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  SELECT CASE
+    WHEN auth.role() = 'authenticated' AND _user_id IS DISTINCT FROM auth.uid() THEN false
+    ELSE EXISTS (
+      SELECT 1 FROM public.user_roles
+      WHERE user_id = _user_id AND role = _role
+    )
+  END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION public.is_admin(_user_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  SELECT CASE
+    WHEN auth.role() = 'authenticated' AND _user_id IS DISTINCT FROM auth.uid() THEN false
+    ELSE EXISTS (
+      SELECT 1 FROM public.user_roles
+      WHERE user_id = _user_id AND role = 'admin'::public.app_role
+    )
+  END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.is_admin(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(_user_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  SELECT CASE
+    WHEN auth.role() = 'authenticated' AND _user_id IS DISTINCT FROM auth.uid() THEN false
+    ELSE EXISTS (
+      SELECT 1 FROM public.user_roles
+      WHERE user_id = _user_id AND role IN ('admin'::public.app_role, 'supervisor'::public.app_role)
+    )
+  END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.is_admin_or_supervisor(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_admin_or_supervisor(uuid) TO authenticated, service_role;
+
+-- <<< PARTE PAPEL_PROPRIO

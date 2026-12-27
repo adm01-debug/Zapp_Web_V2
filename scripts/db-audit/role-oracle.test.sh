@@ -169,7 +169,7 @@ fi
 # Helper: chama a funcao como um usuario logado (claim sub) e devolve o valor.
 as_user() {
   local uid="$1" sql="$2"
-  psql_val "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.sub='$uid'; SELECT $sql; COMMIT;" | head -1
+  psql_val "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.role='authenticated'; SET LOCAL request.jwt.claim.sub='$uid'; SELECT $sql; COMMIT;" | head -1
 }
 
 u1='20000000-0000-0000-0000-000000000001'
@@ -239,7 +239,7 @@ done
 case_done policies_three_roles
 
 # (7) Agente nao move mensagem de e-mail para conta alheia (WITH CHECK).
-move="$(psql_val "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.sub='$u3'; UPDATE public.email_messages SET gmail_account_id = '30000000-0000-0000-0000-000000000004' WHERE id = '40000000-0000-0000-0000-000000000003'; COMMIT;" 2>&1 | grep -v -e '^BEGIN$' -e '^COMMIT$' | grep -c . || true)"
+move="$(psql_val "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.role='authenticated'; SET LOCAL request.jwt.claim.sub='$u3'; UPDATE public.email_messages SET gmail_account_id = '30000000-0000-0000-0000-000000000004' WHERE id = '40000000-0000-0000-0000-000000000003'; COMMIT;" 2>&1 | grep -v -e '^BEGIN$' -e '^COMMIT$' | grep -c . || true)"
 if [[ -z "$move" ]]; then
   moved="$(psql_val "SELECT count(*) FROM public.email_messages WHERE id = '40000000-0000-0000-0000-000000000003' AND gmail_account_id = '30000000-0000-0000-0000-000000000004'")"
   expect '(7a) agente nao move mensagem para conta alheia' "$moved" '0'
@@ -247,19 +247,19 @@ else
   pass '(7a) agente nao move mensagem para conta alheia (bloqueado pela RLS)'
 fi
 case_done email_move_denied
-own="$(psql_val "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.sub='$u3'; UPDATE public.email_messages SET is_read = true WHERE id = '40000000-0000-0000-0000-000000000003'; COMMIT;" | head -1)"
+own="$(psql_val "BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claim.role='authenticated'; SET LOCAL request.jwt.claim.sub='$u3'; UPDATE public.email_messages SET is_read = true WHERE id = '40000000-0000-0000-0000-000000000003'; COMMIT;" | head -1)"
 read_flag="$(psql_val "SELECT is_read FROM public.email_messages WHERE id = '40000000-0000-0000-0000-000000000003'")"
 expect '(7b) dono continua marcando a propria mensagem' "$read_flag" 't'
 case_done email_own_update_ok
 
-# (8) ACL: a variante interna nao fica exposta ao cliente e os 3 oraculos seguem para authenticated.
+# (8) ACL: visitante nao executa e os 3 oraculos seguem para authenticated.
 acl="$(psql_val "SELECT
-  has_function_privilege('anon', 'public.role_oracle_internal_ok(uuid)', 'EXECUTE')::text || '|' ||
-  has_function_privilege('authenticated', 'public.role_oracle_internal_ok(uuid)', 'EXECUTE')::text || '|' ||
+  has_function_privilege('anon', 'public.has_role(uuid, public.app_role)', 'EXECUTE')::text || '|' ||
+  has_function_privilege('anon', 'public.is_admin(uuid)', 'EXECUTE')::text || '|' ||
   has_function_privilege('authenticated', 'public.has_role(uuid, public.app_role)', 'EXECUTE')::text || '|' ||
   has_function_privilege('authenticated', 'public.is_admin_or_supervisor(uuid)', 'EXECUTE')::text || '|' ||
   has_function_privilege('authenticated', 'public.is_admin(uuid)', 'EXECUTE')::text")"
-expect '(8) ACL: interno fechado ao cliente e oraculos abertos a authenticated' "$acl" 'false|false|true|true|true'
+expect '(8) ACL: visitante fechado e oraculos abertos a authenticated' "$acl" 'false|false|true|true|true'
 case_done acl_guard
 
 if [[ "$RED_MODE" != "1" ]]; then
