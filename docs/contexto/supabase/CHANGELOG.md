@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 22:32 UTC
+
+- **functions** alterado (12): `public.apply_chatbot_engine_cron()`, `public.current_profile_id()`, `public.enqueue_outbound_message(p_contact_id uuid, p_client_message_id uuid, p_content text, p_message_type text, p_media_url text, p_reply_to_id uuid, p_whatsapp_connection_id uuid, p_caption text)`, `public.get_department_whatsapp_mode(p_department_id uuid)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.get_profile_role_for_check(p_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.hold_conversation(p_contact_id uuid, p_minutes integer)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_privileged_contact_caller()`, `public.messages_pausa_bot_quando_humano_responde()`, `public.transfer_team_conversation_department(p_conversation_id uuid, p_to_department_id uuid)`
+
 ## 2026-12-27 07:17 UTC
 
 - **functions** alterado (4): `public.conversation_closure_day(p_created_at timestamp with time zone)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.register_conversation_ownership(p_contact_id uuid, p_connection_id uuid, p_minutes integer)`, `public.tarefas_meu_colaborador_id()`

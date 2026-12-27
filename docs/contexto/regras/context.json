@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "82dcf28449cecf9d2fc51fb84b6372600ee5e909",
+  "sha": "3b2f551057aee749d0ce067ea8dcfe81ad90228a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 19:04 UTC",
-  "files_total": 15567,
-  "code_files": 8973,
-  "code_lines": 1352519
+  "generated_at": "2026-12-27 22:33 UTC",
+  "files_total": 15576,
+  "code_files": 8982,
+  "code_lines": 1353442
  },
  "version": "1.3.2",
- "facts_hash": "b8b950356dcbf6ad",
+ "facts_hash": "5871f84c05ff6dec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3224,
+   ".sql": 3233,
    ".tsx": 2769,
    ".ts": 2336,
    ".mjs": 518,
@@ -5976,6 +5976,13 @@
       "src": "supabase/migrations/20260315151618_8e3fca18-74ac-4877-84f4-d2a02cfaf24f.sql"
      },
      {
+      "name": "whatsapp_connection_id",
+      "type": "UUID REFERENCES public.whatsapp_connections(id) ON DELETE SET NULL",
+      "fk": "whatsapp_connections.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+     },
+     {
       "name": "resume_at",
       "type": "string | null",
       "fk": "",
@@ -5992,13 +5999,6 @@
      {
       "name": "warnings",
       "type": "Json not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "whatsapp_connection_id",
-      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -19713,6 +19713,81 @@
     "comment": "L-39: codigos de backup do 2FA (bcrypt). Acesso somente pelas RPCs mfa_gerar_codigos_backup / mfa_consumir_codigo_backup / mfa_backup_restantes.",
     "origin": "migration"
    },
+   "queue_alert_dismissals": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "queue_id",
+      "type": "uuid not null references public.queues(id) on delete cascade",
+      "fk": "queues.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "alert_type",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "kind",
+      "type": "text not null default 'dismiss'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "severity",
+      "type": "text not null default 'warning'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "metric_value",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "threshold_value",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "profile_id",
+      "type": "uuid not null default auth.uid() references public.profiles(id) on delete cascade",
+      "fk": "profiles.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
+     }
+    ],
+    "constraints": [
+     "constraint queue_alert_dismissals_alert_type_check check (alert_type = any (array['waiting_contacts'::text, 'wait_time'::text, 'messages_pending'::text, 'assignment_rate'::text]))",
+     "constraint queue_alert_dismissals_kind_check check (kind = any (array['dismiss'::text, 'restore'::text]))",
+     "constraint queue_alert_dismissals_severity_check check (severity = any (array['warning'::text, 'critical'::text]))"
+    ],
+    "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "team_message_mentions": {
     "columns": [
      {
@@ -22712,81 +22787,6 @@
     "constraints": [],
     "src": "supabase/migrations/20261219160200_pode_fechar_sinais.sql",
     "comment": "[RLS-sem-policy: intencional] Trilha do sinal \"pode fechar\" detectado no webhook do WhatsApp. Escrita pela edge whatsapp-webhook (supabase/functions/whatsapp-webhook/index.ts:315) via service_role, de proposito fora da transacao da ingestao: falhar aqui nunca pode virar 500 para a Meta, e o desfecho fica registrado em vez de sumir em silencio. Vazia e o estado desejado. Sem grant a anon/authenticated.",
-    "origin": "migration"
-   },
-   "queue_alert_dismissals": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     },
-     {
-      "name": "queue_id",
-      "type": "uuid not null references public.queues(id) on delete cascade",
-      "fk": "queues.id on delete cascade",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     },
-     {
-      "name": "alert_type",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     },
-     {
-      "name": "kind",
-      "type": "text not null default 'dismiss'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     },
-     {
-      "name": "severity",
-      "type": "text not null default 'warning'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     },
-     {
-      "name": "metric_value",
-      "type": "numeric",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     },
-     {
-      "name": "threshold_value",
-      "type": "numeric",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     },
-     {
-      "name": "profile_id",
-      "type": "uuid not null default auth.uid() references public.profiles(id) on delete cascade",
-      "fk": "profiles.id on delete cascade",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql"
-     }
-    ],
-    "constraints": [
-     "constraint queue_alert_dismissals_alert_type_check check (alert_type = any (array['waiting_contacts'::text, 'wait_time'::text, 'messages_pending'::text, 'assignment_rate'::text]))",
-     "constraint queue_alert_dismissals_kind_check check (kind = any (array['dismiss'::text, 'restore'::text]))",
-     "constraint queue_alert_dismissals_severity_check check (severity = any (array['warning'::text, 'critical'::text]))"
-    ],
-    "src": "supabase/migrations/20261219246000_declara_queue_alert_dismissals.sql",
-    "comment": "",
     "origin": "migration"
    },
    "talkx_compra_evento": {
@@ -28913,16 +28913,6 @@
     "src": "supabase/migrations/20261107143000_reconciliar_rls_department_policies.sql"
    },
    {
-    "name": "dept_audit_select_own_dept",
-    "table": "department_audit_logs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = current_profile_id() AND p.department_id = department_audit_logs.department_id AND p.role = ANY (ARRAY['admin'::text, 'supervisor'::text]) )",
-    "check": "",
-    "src": "supabase/migrations/20261107143000_reconciliar_rls_department_policies.sql"
-   },
-   {
     "name": "message_reactions_insert_policy",
     "table": "message_reactions",
     "cmd": "INSERT",
@@ -29653,6 +29643,16 @@
     "src": "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql"
    },
    {
+    "name": "dept_audit_select_own_dept",
+    "table": "department_audit_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = current_profile_id() AND p.department_id = department_audit_logs.department_id ) AND public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
     "name": "copilot_sessions_supervisor_select",
     "table": "copilot_sessions",
     "cmd": "SELECT",
@@ -29721,6 +29721,26 @@
     "using": "seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "queue_alert_dismissals_own_read",
+    "table": "queue_alert_dismissals",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "profile_id = (select auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql"
+   },
+   {
+    "name": "queue_alert_dismissals_own_insert",
+    "table": "queue_alert_dismissals",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "profile_id = (select auth.uid()) and ( public.is_admin_or_supervisor((select auth.uid())) or exists ( select 1 from public.queue_members as m where m.queue_id = queue_alert_dismissals.queue_id and m.profile_id = (select auth.uid()) and m.is_active ) )",
+    "src": "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql"
    },
    {
     "name": "team_message_mentions_membro_ou_mencionado",
@@ -31776,6 +31796,15 @@
     "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql"
    },
    {
+    "name": "trg_messages_pausa_bot_humano",
+    "when": "AFTER INSERT",
+    "table": "messages",
+    "function": "messages_pausa_bot_quando_humano_responde",
+    "condition": "NEW.sender = 'agent' AND NEW.agent_id IS NOT NULL AND NEW.contact_id IS NOT NULL",
+    "each": "row",
+    "src": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql"
+   },
+   {
     "name": "trg_cliente_respondeu_outbox",
     "when": "AFTER INSERT",
     "table": "messages",
@@ -33728,10 +33757,10 @@
     "args": "p_conversation_id uuid, p_to_department_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_profile_id uuid := public.current_profile_id(); v_conv RECORD; v_result jsonb; BEGIN IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = v_profile_id AND p.role IN ('admin', 'supervisor') ) THEN RAISE EXCEPTION 'not_authorized'; END IF; SELECT id, type, department_id, metadata INTO v_conv FROM public.team_conversations WHERE id = p_conversation_id FOR UPDATE; IF v_conv.id IS NULL THEN RAISE EXCEPTION 'conversation_not_found'; END IF; IF v_conv.type <> 'department' THEN RAISE EXCEPTION 'not_a_department_conversation'; END IF; UPDATE public.team_conversations SET department_id = p_to_department_id, met …",
+    "body": "DECLARE v_profile_id uuid := public.current_profile_id(); v_conv RECORD; v_result jsonb; BEGIN IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF; IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RAISE EXCEPTION 'not_authorized'; END IF; SELECT id, type, department_id, metadata INTO v_conv FROM public.team_conversations WHERE id = p_conversation_id FOR UPDATE; IF v_conv.id IS NULL THEN RAISE EXCEPTION 'conversation_not_found'; END IF; IF v_conv.type <> 'department' THEN RAISE EXCEPTION 'not_a_department_conversation'; END IF; UPDATE public.team_conversations SET department_id = p_to_department_id, metadata = COALESCE(v_conv.metadata, '{}'::jsonb) || jsonb_build_obj …",
     "raises": [
      "not_authenticated",
      "not_authorized",
@@ -33739,7 +33768,6 @@
      "not_a_department_conversation"
     ],
     "tables": [
-     "profiles",
      "team_conversations",
      "v_conv",
      "v_result"
@@ -34348,18 +34376,16 @@
     "args": "p_department_id uuid",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261009170000_p1_department_whatsapp_mode.sql",
+    "src": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_profile_id uuid; v_is_admin boolean; v_mode text; BEGIN v_profile_id := public.current_profile_id(); IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT (role IN ('admin','supervisor')) INTO v_is_admin FROM public.profiles WHERE id = v_profile_id; IF v_is_admin IS NOT TRUE THEN RAISE EXCEPTION 'not_authorized' USING ERRCODE = '42501'; END IF; SELECT whatsapp_mode INTO v_mode FROM public.departments WHERE id = p_department_id; RETURN v_mode; END;",
+    "body": "DECLARE v_profile_id uuid; v_mode text; BEGIN v_profile_id := public.current_profile_id(); IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RAISE EXCEPTION 'not_authorized' USING ERRCODE = '42501'; END IF; SELECT whatsapp_mode INTO v_mode FROM public.departments WHERE id = p_department_id; RETURN v_mode; END;",
     "raises": [
      "not_authenticated",
      "not_authorized"
     ],
     "tables": [
      "departments",
-     "profiles",
-     "v_is_admin",
      "v_mode"
     ]
    },
@@ -36399,14 +36425,16 @@
     "args": "search_term text DEFAULT ''::text, contact_type_filter text DEFAULT NULL::text, company_filter text DEFAULT NULL::text, job_title_filter text DEFAULT NULL::text, tag_filter text DEFAULT NULL::text, da …",
     "returns": "TABLE(id uuid, name text, nickname text, surname text, job_title text, company text, phone text, email text, avatar_url text, tags text[], notes text, contact_type text, created_at timestamp with time zone, updated_at timestamp with time zone, latitude double precision, longitude double precision, address text, address_number text, neighborhood text, city text, state text, postal_code text, total_count bigint)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260930450000_contacts_include_legacy_filter.sql",
+    "src": "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_search text; BEGIN v_search := NULLIF(TRIM(search_term), ''); RETURN QUERY SELECT c.id, c.name, c.nickname, c.surname, c.job_title, c.company, c.phone, c.email, c.avatar_url, c.tags, c.notes, c.contact_type, c.created_at, c.updated_at, c.latitude, c.longitude, c.address, c.address_number, c.neighborhood, c.city, c.state, c.postal_code, COUNT(*) OVER () AS total_count FROM public.contacts c WHERE c.deleted_at IS NULL AND (include_legacy OR (c.is_lid_legacy = false AND c.phone ~ '^[0-9]{10,15}$')) AND (v_search IS NULL OR ( c.name ILIKE '%' || v_search || '%' OR c.nickname ILIKE '%' || v_search || '%' OR c.surname ILIKE '%' || v_search || '%' OR c.phone ILIKE '%' || v_search || '%' O …",
+    "body": "DECLARE v_search text; v_is_admin boolean; v_visible_agent_ids uuid[]; v_profile_id uuid; BEGIN v_search := NULLIF(TRIM(search_term), ''); v_is_admin := COALESCE(public.is_admin_or_supervisor(auth.uid()), false); SELECT COALESCE(array_agg(v), ARRAY[]::uuid[]) INTO v_visible_agent_ids FROM public.get_visible_agent_ids(auth.uid()) v; v_profile_id := public.get_profile_id_for_user(auth.uid()); RETURN QUERY SELECT c.id, c.name, c.nickname, c.surname, c.job_title, c.company, c.phone, c.email, c.avatar_url, c.tags, c.notes, c.contact_type, c.created_at, c.updated_at, c.latitude, c.longitude, c.address, c.address_number, c.neighborhood, c.city, c.state, c.postal_code, COUNT(*) OVER () AS total_coun …",
     "raises": [],
     "tables": [
      "contacts",
-     "get_visible_agent_ids"
+     "get_visible_agent_ids",
+     "queue_members",
+     "v_visible_agent_ids"
     ]
    },
    "contacts_count_by_type": {
@@ -41101,7 +41129,7 @@
     "args": "p_limit integer DEFAULT 500",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_now timestamptz := statement_timestamp(); v_days_contacts integer; v_days_messages integer; v_contacts integer := 0; v_messages integer := 0; v_notes integer := 0; v_media integer := 0; BEGIN IF NOT public.is_privileged_contact_caller() THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_limit IS NULL OR p_limit NOT BETWEEN 1 AND 50000 THEN RAISE EXCEPTION 'invalid_lgpd_purge_limit' USING ERRCODE = '22023'; END IF; SELECT (settings.value #>> '{}')::integer INTO v_days_contacts FROM public.talkx_settings AS settings WHERE settings.key = 'retention_days_contacts'; SELECT (settings.value #>> '{}')::integer INTO v_days_messages FROM public.talkx_settings …",
@@ -42809,6 +42837,116 @@
      "conversation_sla"
     ]
    },
+   "bump_chatbot_flow_execution": {
+    "args": "p_flow_id UUID",
+    "returns": "VOID",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF p_flow_id IS NULL THEN RAISE EXCEPTION 'flow_id_obrigatorio' USING ERRCODE = '22023'; END IF; UPDATE public.chatbot_flows SET execution_count = COALESCE(execution_count, 0) + 1, last_executed_at = now() WHERE id = p_flow_id; IF NOT FOUND THEN RAISE EXCEPTION 'fluxo_inexistente' USING ERRCODE = '22023'; END IF; END;",
+    "raises": [
+     "flow_id_obrigatorio",
+     "fluxo_inexistente"
+    ],
+    "tables": [
+     "chatbot_flows"
+    ]
+   },
+   "get_chatbot_engine_cron_secret": {
+    "args": "",
+    "returns": "TEXT",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_secret TEXT; BEGIN SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name = 'chatbot_engine_cron_secret' LIMIT 1; RETURN v_secret; END;",
+    "raises": [],
+    "tables": [
+     "v_secret",
+     "vault"
+    ]
+   },
+   "apply_chatbot_engine_cron": {
+    "args": "",
+    "returns": "VOID",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'chatbot_engine_cron_secret') IS NULL THEN RAISE EXCEPTION 'chatbot_engine_cron_secret_ausente' USING HINT = 'Aplique 20261209130000_l04_motor_de_fluxos_chatbot.sql (ela cria o segredo no Vault).'; END IF; PERFORM cron.unschedule(jobid) FROM cron.job WHERE jobname = 'chatbot-engine-resume'; PERFORM cron.schedule( 'chatbot-engine-resume', '* * * * *', $cmd$ SELECT net.http_post( url := 'https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/chatbot-engine', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'chatbot_engi …",
+    "raises": [
+     "chatbot_engine_cron_secret_ausente"
+    ],
+    "tables": [
+     "cron",
+     "vault"
+    ]
+   },
+   "messages_pausa_bot_quando_humano_responde": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.agent_id IS DISTINCT FROM public.get_profile_id_for_user(v_uid) THEN RETURN NEW; END IF; PERFORM public.hold_conversation(NEW.contact_id, 30); RETURN NEW; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'messages_pausa_bot_quando_humano_responde: posse não registrada (%): %', SQLSTATE, SQLERRM; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "get_profile_id_for_user"
+    ]
+   },
+   "add_department_member": {
+    "args": "p_department_id uuid, p_profile_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_caller uuid := public.current_profile_id(); v_is_gestor boolean; v_nome text; BEGIN IF v_caller IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authenticated'); END IF; SELECT (role IN ('admin', 'supervisor')) INTO v_is_gestor FROM public.profiles WHERE id = v_caller; IF NOT COALESCE(v_is_gestor, false) THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authorized'); END IF; IF NOT EXISTS (SELECT 1 FROM public.departments WHERE id = p_department_id) THEN RETURN jsonb_build_object('ok', false, 'error', 'department_not_found'); END IF; SELECT name INTO v_nome FROM public.profiles WHERE id = p_profile_id; IF NOT FOUND THEN RETURN jsonb_build_object('ok', false …",
+    "raises": [],
+    "tables": [
+     "department_audit_logs",
+     "departments",
+     "profiles",
+     "v_is_gestor",
+     "v_nome"
+    ]
+   },
+   "remove_department_member": {
+    "args": "p_department_id uuid, p_profile_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_caller uuid := public.current_profile_id(); v_is_gestor boolean; v_nome text; v_dept_atual uuid; BEGIN IF v_caller IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authenticated'); END IF; SELECT (role IN ('admin', 'supervisor')) INTO v_is_gestor FROM public.profiles WHERE id = v_caller; IF NOT COALESCE(v_is_gestor, false) THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authorized'); END IF; IF p_profile_id = v_caller THEN RETURN jsonb_build_object('ok', false, 'error', 'cannot_remove_self'); END IF; SELECT name, department_id INTO v_nome, v_dept_atual FROM public.profiles WHERE id = p_profile_id; IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, ' …",
+    "raises": [],
+    "tables": [
+     "department_audit_logs",
+     "p_department_id",
+     "profiles",
+     "v_is_gestor",
+     "v_nome"
+    ]
+   },
+   "delete_department_invite": {
+    "args": "p_invite_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_caller uuid := public.current_profile_id(); v_is_gestor boolean; v_invite public.department_invitations%ROWTYPE; BEGIN IF v_caller IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authenticated'); END IF; SELECT (role IN ('admin', 'supervisor')) INTO v_is_gestor FROM public.profiles WHERE id = v_caller; IF NOT COALESCE(v_is_gestor, false) THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authorized'); END IF; SELECT * INTO v_invite FROM public.department_invitations WHERE id = p_invite_id; IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'error', 'invite_not_found'); END IF; DELETE FROM public.department_invitations WHERE id = p_invite_id; INSERT IN …",
+    "raises": [],
+    "tables": [
+     "department_audit_logs",
+     "department_invitations",
+     "profiles",
+     "v_invite",
+     "v_is_gestor"
+    ]
+   },
    "notify_team_mentions": {
     "args": "p_message_id uuid",
     "returns": "integer",
@@ -42830,6 +42968,23 @@
      "team_messages",
      "v_autor",
      "v_msg"
+    ]
+   },
+   "hold_conversation_from_device": {
+    "args": "p_contact_id uuid, p_connection_id uuid, p_owner_user_id uuid default null, p_minutes integer default 30",
+    "returns": "timestamptz",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_until timestamptz; begin if p_contact_id is null or p_connection_id is null then raise exception 'hold_conversation_from_device: contato e conexao obrigatorios' using errcode = '22023'; end if; if p_minutes is null or p_minutes < 1 or p_minutes > 720 then raise exception 'hold_conversation_from_device: p_minutes fora de 1..720' using errcode = '22023'; end if; v_until := now() + make_interval(mins => p_minutes); insert into public.conversation_ownership (contact_id, whatsapp_connection_id, owner_kind, owner_user_id, held_until, updated_at) values (p_contact_id, p_connection_id, 'agent', p_owner_user_id, v_until, now()) on conflict (contact_id, whatsapp_connection_id) do update set …",
+    "raises": [
+     "hold_conversation_from_device: contato e conexao obrigatorios",
+     "hold_conversation_from_device: p_minutes fora de 1..720"
+    ],
+    "tables": [
+     "conversation_ownership",
+     "set"
     ]
    },
    "contact_trash_purge_after": {
@@ -44822,17 +44977,6 @@
     "raises": [],
     "tables": []
    },
-   "add_department_member": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -44844,29 +44988,7 @@
     "raises": [],
     "tables": []
    },
-   "apply_chatbot_engine_cron": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "auto_pause_instance": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "bump_chatbot_flow_execution": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -44910,29 +45032,7 @@
     "raises": [],
     "tables": []
    },
-   "delete_department_invite": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "fn_capture_csat_replies": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "get_chatbot_engine_cron_secret": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -44955,17 +45055,6 @@
     "tables": []
    },
    "get_voip_profile_credentials": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "hold_conversation_from_device": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -45054,17 +45143,6 @@
     "tables": []
    },
    "register_agent_active_day": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "remove_department_member": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -55119,6 +55197,22 @@
     "src": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql"
    },
    {
+    "name": "idx_chatbot_executions_contato_pausada",
+    "table": "chatbot_executions",
+    "columns": "contact_id, whatsapp_connection_id",
+    "unique": false,
+    "where": "WHERE status = 'paused'",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "name": "idx_chatbot_executions_retomada",
+    "table": "chatbot_executions",
+    "columns": "resume_at",
+    "unique": false,
+    "where": "WHERE status = 'paused' AND resume_at IS NOT NULL",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
     "name": "copilot_help_requests_open_per_conversation",
     "table": "copilot_help_requests",
     "columns": "conversation_id",
@@ -58799,13 +58893,22 @@
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209040000_dash025_myactive_open_restaurar.sql",
    "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
+   "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
    "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
+   "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
+   "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
    "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
    "supabase/migrations/20261209170000_csat_nota_nao_reabre_conversa.sql",
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
+   "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+   "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
+   "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
+   "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+   "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql",
    "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
+   "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
    "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
    "supabase/migrations/20261214120000_external_send_message.sql",
    "supabase/migrations/20261217090000_external_projetos_ecossistema.sql",
@@ -59181,6 +59284,7 @@
    "ops_alert_thresholds": "enabled",
    "talkx_segment_count_history": "enabled",
    "mfa_backup_codes": "enabled",
+   "queue_alert_dismissals": "enabled",
    "team_message_mentions": "enabled",
    "external_collaborators": "enabled",
    "external_groups": "enabled",
@@ -59219,7 +59323,6 @@
    "evento_inbox": "enabled",
    "evento_publicacao_falha": "enabled",
    "pode_fechar_sinais": "enabled",
-   "queue_alert_dismissals": "enabled",
    "talkx_compra_evento": "enabled",
    "ai_suggestion_outcomes": "enabled",
    "chave_mestra_registro": "enabled",
@@ -76543,6 +76646,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "lgpd_purge_por_prazo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lgpd_purge_por_prazo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "notify_sla_violations",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -76571,6 +76690,46 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "bump_chatbot_flow_execution",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "bump_chatbot_flow_execution",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_chatbot_engine_cron_secret",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_chatbot_engine_cron_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_chatbot_engine_cron",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
    },
    {
     "kind": "revoke",
@@ -76637,6 +76796,78 @@
     "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "messages_pausa_bot_quando_humano_responde",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "search_contacts",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "search_contacts",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "add_department_member",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "remove_department_member",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "delete_department_invite",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_department_member",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "remove_department_member",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "delete_department_invite",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "team_message_mentions",
@@ -76667,6 +76898,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hold_conversation_from_device",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "hold_conversation_from_device",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
    },
    {
     "kind": "revoke",
@@ -81445,26 +81692,6 @@
     "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
    },
    {
-    "function": "transfer_team_conversation_department",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
-   },
-   {
-    "function": "transfer_team_conversation_department",
-    "msg": "not_authorized",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
-   },
-   {
-    "function": "transfer_team_conversation_department",
-    "msg": "conversation_not_found",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
-   },
-   {
-    "function": "transfer_team_conversation_department",
-    "msg": "not_a_department_conversation",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
-   },
-   {
     "function": "trg_user_sessions_auth_session_guard",
     "msg": "auth_session_id nao pertence a este usuario",
     "src": "supabase/migrations/20261004181921_revoke_auth_sessions.sql"
@@ -82353,16 +82580,6 @@
     "function": "guard_message_provenance_fields",
     "msg": "message_contact_content_forbidden",
     "src": "supabase/migrations/20261009162228_messages_internal_stamps_guard.sql"
-   },
-   {
-    "function": "get_department_whatsapp_mode",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261009170000_p1_department_whatsapp_mode.sql"
-   },
-   {
-    "function": "get_department_whatsapp_mode",
-    "msg": "not_authorized",
-    "src": "supabase/migrations/20261009170000_p1_department_whatsapp_mode.sql"
    },
    {
     "function": "talkx_engine_alerts",
@@ -84830,16 +85047,6 @@
     "src": "supabase/migrations/20261204150000_ia108b_posse_devolucao_concorrencia.sql"
    },
    {
-    "function": "lgpd_purge_por_prazo",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql"
-   },
-   {
-    "function": "lgpd_purge_por_prazo",
-    "msg": "invalid_lgpd_purge_limit",
-    "src": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql"
-   },
-   {
     "function": "get_crm_sync_health",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
@@ -85380,6 +85587,51 @@
     "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
    },
    {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "invalid_lgpd_purge_limit",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
+   },
+   {
+    "function": "transfer_team_conversation_department",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
+    "function": "transfer_team_conversation_department",
+    "msg": "not_authorized",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
+    "function": "transfer_team_conversation_department",
+    "msg": "conversation_not_found",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
+    "function": "transfer_team_conversation_department",
+    "msg": "not_a_department_conversation",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
+    "function": "bump_chatbot_flow_execution",
+    "msg": "flow_id_obrigatorio",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "function": "bump_chatbot_flow_execution",
+    "msg": "fluxo_inexistente",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "function": "apply_chatbot_engine_cron",
+    "msg": "chatbot_engine_cron_secret_ausente",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
     "function": "delete_contact",
     "msg": "Sem sessao autenticada.",
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
@@ -85400,6 +85652,16 @@
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
+    "function": "get_department_whatsapp_mode",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql"
+   },
+   {
+    "function": "get_department_whatsapp_mode",
+    "msg": "not_authorized",
+    "src": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql"
+   },
+   {
     "function": "notify_team_mentions",
     "msg": "Mensagem % não encontrada",
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
@@ -85408,6 +85670,16 @@
     "function": "notify_team_mentions",
     "msg": "Só o autor da mensagem pode notificar as menções",
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "function": "hold_conversation_from_device",
+    "msg": "hold_conversation_from_device: contato e conexao obrigatorios",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
+   },
+   {
+    "function": "hold_conversation_from_device",
+    "msg": "hold_conversation_from_device: p_minutes fora de 1..720",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
    },
    {
     "function": "restore_contacts",
@@ -86186,6 +86458,10 @@
    "table:entity_versions": "Histórico imutável e numerado por entidade (entity_type + entity_id + version_number). Gravado só por gatilho SECURITY DEFINER (entity_versions_snapshot); hoje versiona playbooks (criar/editar/excluir, 50 versões por entidade). Leitura admin/supervisor; INSERT bloqueado para authenticated.",
    "table:sicoob_contact_mapping": "[Inativa: integração Sicoob desligada pela decisão D2 de 29/09/2026 (20260929380000). Vazia, sem consumidor; mantida sem drop. RLS admin/supervisor.]",
    "column:sla_violations.notified_at": "SLA-ESC: quando a faixa virou alerta em sla_alert_events. NULL = ainda nao avisada.",
+   "column:chatbot_executions.whatsapp_connection_id": "Conexão em que o fluxo rodou. O motor só retoma execução da MESMA conexão do contato.",
+   "column:chatbot_executions.resume_at": "Instante em que um nó Aguardar vence. Preenchido só quando status = paused e o nó é delay.",
+   "column:chatbot_executions.steps": "Nós percorridos nesta execução (guarda contra grafo em laço).",
+   "column:chatbot_executions.warnings": "Avisos do grafo que não interrompem o fluxo (ação desconhecida, resposta inválida).",
    "table:team_message_mentions": "TC-79/F-86: quem foi mencionado em cada mensagem do Team Chat (append-only; a cascata leva consigo a mensagem excluída).",
    "table:external_project_keys": "Chave por sistema para o canal externo do Zapp; so o hash sha256 fica guardado.",
    "column:external_project_keys.api_key_hash": "sha256 hex da chave enviada em x-cron-secret; a chave em claro nao existe no banco.",
@@ -95694,8 +95970,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1313,
-   "lines": 143253,
+   "files": 1322,
+   "lines": 144176,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -103281,8 +103557,8 @@
     "team_message_reactions",
     "agent_mini_game_xp_daily",
     "goals_configuration_history",
-    "team_message_mentions",
     "queue_alert_dismissals",
+    "team_message_mentions",
     "user_sessions",
     "password_reset_requests",
     "saved_filters",
@@ -103324,8 +103600,8 @@
     "team_message_reactions",
     "agent_mini_game_xp_daily",
     "goals_configuration_history",
-    "team_message_mentions",
-    "queue_alert_dismissals"
+    "queue_alert_dismissals",
+    "team_message_mentions"
    ],
    "whatsapp_connections": [
     "client_wallet_rules",
@@ -129345,6 +129621,11 @@
    },
    {
     "table": "chatbot_executions",
+    "column": "whatsapp_connection_id",
+    "rule": "FK → whatsapp_connections.id ON DELETE SET NULL"
+   },
+   {
+    "table": "chatbot_executions",
     "column": "steps",
     "rule": "obrigatório"
    },
@@ -136154,6 +136435,56 @@
     "rule": "default now()"
    },
    {
+    "table": "queue_alert_dismissals",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "queue_id",
+    "rule": "obrigatório; FK → queues.id on delete cascade"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "alert_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "kind",
+    "rule": "default 'dismiss'"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "severity",
+    "rule": "default 'warning'"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "profile_id",
+    "rule": "default auth.uid(); FK → profiles.id on delete cascade"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "(tabela)",
+    "rule": "constraint queue_alert_dismissals_alert_type_check check (alert_type = any (array['waiting_contacts'::text, 'wait_time'::text, 'messages_pending'::text, 'assignment_rate'::text]))"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "(tabela)",
+    "rule": "constraint queue_alert_dismissals_kind_check check (kind = any (array['dismiss'::text, 'restore'::text]))"
+   },
+   {
+    "table": "queue_alert_dismissals",
+    "column": "(tabela)",
+    "rule": "constraint queue_alert_dismissals_severity_check check (severity = any (array['warning'::text, 'critical'::text]))"
+   },
+   {
     "table": "team_message_mentions",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -137577,56 +137908,6 @@
     "table": "pode_fechar_sinais",
     "column": "criado_em",
     "rule": "default now()"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "queue_id",
-    "rule": "obrigatório; FK → queues.id on delete cascade"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "alert_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "kind",
-    "rule": "default 'dismiss'"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "severity",
-    "rule": "default 'warning'"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "profile_id",
-    "rule": "default auth.uid(); FK → profiles.id on delete cascade"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "(tabela)",
-    "rule": "constraint queue_alert_dismissals_alert_type_check check (alert_type = any (array['waiting_contacts'::text, 'wait_time'::text, 'messages_pending'::text, 'assignment_rate'::text]))"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "(tabela)",
-    "rule": "constraint queue_alert_dismissals_kind_check check (kind = any (array['dismiss'::text, 'restore'::text]))"
-   },
-   {
-    "table": "queue_alert_dismissals",
-    "column": "(tabela)",
-    "rule": "constraint queue_alert_dismissals_severity_check check (severity = any (array['warning'::text, 'critical'::text]))"
    },
    {
     "table": "talkx_compra_evento",
@@ -164825,6 +165106,10 @@
    {
     "file": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
     "line": "AND send_at < now() - interval '72 hours';"
+   },
+   {
+    "file": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+    "line": "AND message.created_at < v_now - interval '90 days'"
    },
    {
     "file": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
@@ -270551,6 +270836,10 @@
     "call": "notify"
    },
    {
+    "file": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+    "call": "notify_searchbox_budget"
+   },
+   {
     "file": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
     "call": "notify"
    },
@@ -275781,16 +276070,6 @@
     "src": "supabase/migrations/20261107143000_reconciliar_rls_department_policies.sql"
    },
    {
-    "name": "dept_audit_select_own_dept",
-    "table": "department_audit_logs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = current_profile_id() AND p.department_id = department_audit_logs.department_id AND p.role = ANY (ARRAY['admin'::text, 'supervisor'::text]) )",
-    "check": "",
-    "src": "supabase/migrations/20261107143000_reconciliar_rls_department_policies.sql"
-   },
-   {
     "name": "message_reactions_insert_policy",
     "table": "message_reactions",
     "cmd": "INSERT",
@@ -276521,6 +276800,16 @@
     "src": "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql"
    },
    {
+    "name": "dept_audit_select_own_dept",
+    "table": "department_audit_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = current_profile_id() AND p.department_id = department_audit_logs.department_id ) AND public.is_admin_or_supervisor(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
     "name": "copilot_sessions_supervisor_select",
     "table": "copilot_sessions",
     "cmd": "SELECT",
@@ -276589,6 +276878,26 @@
     "using": "seller_id = auth.uid() OR public.is_admin_or_supervisor(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
+   },
+   {
+    "name": "queue_alert_dismissals_own_read",
+    "table": "queue_alert_dismissals",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "profile_id = (select auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql"
+   },
+   {
+    "name": "queue_alert_dismissals_own_insert",
+    "table": "queue_alert_dismissals",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "profile_id = (select auth.uid()) and ( public.is_admin_or_supervisor((select auth.uid())) or exists ( select 1 from public.queue_members as m where m.queue_id = queue_alert_dismissals.queue_id and m.profile_id = (select auth.uid()) and m.is_active ) )",
+    "src": "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql"
    },
    {
     "name": "team_message_mentions_membro_ou_mencionado",
@@ -278644,6 +278953,15 @@
     "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql"
    },
    {
+    "name": "trg_messages_pausa_bot_humano",
+    "when": "AFTER INSERT",
+    "table": "messages",
+    "function": "messages_pausa_bot_quando_humano_responde",
+    "condition": "NEW.sender = 'agent' AND NEW.agent_id IS NOT NULL AND NEW.contact_id IS NOT NULL",
+    "each": "row",
+    "src": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql"
+   },
+   {
     "name": "trg_cliente_respondeu_outbox",
     "when": "AFTER INSERT",
     "table": "messages",
@@ -280596,10 +280914,10 @@
     "args": "p_conversation_id uuid, p_to_department_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_profile_id uuid := public.current_profile_id(); v_conv RECORD; v_result jsonb; BEGIN IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = v_profile_id AND p.role IN ('admin', 'supervisor') ) THEN RAISE EXCEPTION 'not_authorized'; END IF; SELECT id, type, department_id, metadata INTO v_conv FROM public.team_conversations WHERE id = p_conversation_id FOR UPDATE; IF v_conv.id IS NULL THEN RAISE EXCEPTION 'conversation_not_found'; END IF; IF v_conv.type <> 'department' THEN RAISE EXCEPTION 'not_a_department_conversation'; END IF; UPDATE public.team_conversations SET department_id = p_to_department_id, met …",
+    "body": "DECLARE v_profile_id uuid := public.current_profile_id(); v_conv RECORD; v_result jsonb; BEGIN IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF; IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RAISE EXCEPTION 'not_authorized'; END IF; SELECT id, type, department_id, metadata INTO v_conv FROM public.team_conversations WHERE id = p_conversation_id FOR UPDATE; IF v_conv.id IS NULL THEN RAISE EXCEPTION 'conversation_not_found'; END IF; IF v_conv.type <> 'department' THEN RAISE EXCEPTION 'not_a_department_conversation'; END IF; UPDATE public.team_conversations SET department_id = p_to_department_id, metadata = COALESCE(v_conv.metadata, '{}'::jsonb) || jsonb_build_obj …",
     "raises": [
      "not_authenticated",
      "not_authorized",
@@ -280607,7 +280925,6 @@
      "not_a_department_conversation"
     ],
     "tables": [
-     "profiles",
      "team_conversations",
      "v_conv",
      "v_result"
@@ -281216,18 +281533,16 @@
     "args": "p_department_id uuid",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261009170000_p1_department_whatsapp_mode.sql",
+    "src": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_profile_id uuid; v_is_admin boolean; v_mode text; BEGIN v_profile_id := public.current_profile_id(); IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT (role IN ('admin','supervisor')) INTO v_is_admin FROM public.profiles WHERE id = v_profile_id; IF v_is_admin IS NOT TRUE THEN RAISE EXCEPTION 'not_authorized' USING ERRCODE = '42501'; END IF; SELECT whatsapp_mode INTO v_mode FROM public.departments WHERE id = p_department_id; RETURN v_mode; END;",
+    "body": "DECLARE v_profile_id uuid; v_mode text; BEGIN v_profile_id := public.current_profile_id(); IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RAISE EXCEPTION 'not_authorized' USING ERRCODE = '42501'; END IF; SELECT whatsapp_mode INTO v_mode FROM public.departments WHERE id = p_department_id; RETURN v_mode; END;",
     "raises": [
      "not_authenticated",
      "not_authorized"
     ],
     "tables": [
      "departments",
-     "profiles",
-     "v_is_admin",
      "v_mode"
     ]
    },
@@ -283267,14 +283582,16 @@
     "args": "search_term text DEFAULT ''::text, contact_type_filter text DEFAULT NULL::text, company_filter text DEFAULT NULL::text, job_title_filter text DEFAULT NULL::text, tag_filter text DEFAULT NULL::text, da …",
     "returns": "TABLE(id uuid, name text, nickname text, surname text, job_title text, company text, phone text, email text, avatar_url text, tags text[], notes text, contact_type text, created_at timestamp with time zone, updated_at timestamp with time zone, latitude double precision, longitude double precision, address text, address_number text, neighborhood text, city text, state text, postal_code text, total_count bigint)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260930450000_contacts_include_legacy_filter.sql",
+    "src": "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_search text; BEGIN v_search := NULLIF(TRIM(search_term), ''); RETURN QUERY SELECT c.id, c.name, c.nickname, c.surname, c.job_title, c.company, c.phone, c.email, c.avatar_url, c.tags, c.notes, c.contact_type, c.created_at, c.updated_at, c.latitude, c.longitude, c.address, c.address_number, c.neighborhood, c.city, c.state, c.postal_code, COUNT(*) OVER () AS total_count FROM public.contacts c WHERE c.deleted_at IS NULL AND (include_legacy OR (c.is_lid_legacy = false AND c.phone ~ '^[0-9]{10,15}$')) AND (v_search IS NULL OR ( c.name ILIKE '%' || v_search || '%' OR c.nickname ILIKE '%' || v_search || '%' OR c.surname ILIKE '%' || v_search || '%' OR c.phone ILIKE '%' || v_search || '%' O …",
+    "body": "DECLARE v_search text; v_is_admin boolean; v_visible_agent_ids uuid[]; v_profile_id uuid; BEGIN v_search := NULLIF(TRIM(search_term), ''); v_is_admin := COALESCE(public.is_admin_or_supervisor(auth.uid()), false); SELECT COALESCE(array_agg(v), ARRAY[]::uuid[]) INTO v_visible_agent_ids FROM public.get_visible_agent_ids(auth.uid()) v; v_profile_id := public.get_profile_id_for_user(auth.uid()); RETURN QUERY SELECT c.id, c.name, c.nickname, c.surname, c.job_title, c.company, c.phone, c.email, c.avatar_url, c.tags, c.notes, c.contact_type, c.created_at, c.updated_at, c.latitude, c.longitude, c.address, c.address_number, c.neighborhood, c.city, c.state, c.postal_code, COUNT(*) OVER () AS total_coun …",
     "raises": [],
     "tables": [
      "contacts",
-     "get_visible_agent_ids"
+     "get_visible_agent_ids",
+     "queue_members",
+     "v_visible_agent_ids"
     ]
    },
    "contacts_count_by_type": {
@@ -287969,7 +288286,7 @@
     "args": "p_limit integer DEFAULT 500",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_now timestamptz := statement_timestamp(); v_days_contacts integer; v_days_messages integer; v_contacts integer := 0; v_messages integer := 0; v_notes integer := 0; v_media integer := 0; BEGIN IF NOT public.is_privileged_contact_caller() THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_limit IS NULL OR p_limit NOT BETWEEN 1 AND 50000 THEN RAISE EXCEPTION 'invalid_lgpd_purge_limit' USING ERRCODE = '22023'; END IF; SELECT (settings.value #>> '{}')::integer INTO v_days_contacts FROM public.talkx_settings AS settings WHERE settings.key = 'retention_days_contacts'; SELECT (settings.value #>> '{}')::integer INTO v_days_messages FROM public.talkx_settings …",
@@ -289677,6 +289994,116 @@
      "conversation_sla"
     ]
    },
+   "bump_chatbot_flow_execution": {
+    "args": "p_flow_id UUID",
+    "returns": "VOID",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF p_flow_id IS NULL THEN RAISE EXCEPTION 'flow_id_obrigatorio' USING ERRCODE = '22023'; END IF; UPDATE public.chatbot_flows SET execution_count = COALESCE(execution_count, 0) + 1, last_executed_at = now() WHERE id = p_flow_id; IF NOT FOUND THEN RAISE EXCEPTION 'fluxo_inexistente' USING ERRCODE = '22023'; END IF; END;",
+    "raises": [
+     "flow_id_obrigatorio",
+     "fluxo_inexistente"
+    ],
+    "tables": [
+     "chatbot_flows"
+    ]
+   },
+   "get_chatbot_engine_cron_secret": {
+    "args": "",
+    "returns": "TEXT",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_secret TEXT; BEGIN SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name = 'chatbot_engine_cron_secret' LIMIT 1; RETURN v_secret; END;",
+    "raises": [],
+    "tables": [
+     "v_secret",
+     "vault"
+    ]
+   },
+   "apply_chatbot_engine_cron": {
+    "args": "",
+    "returns": "VOID",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'chatbot_engine_cron_secret') IS NULL THEN RAISE EXCEPTION 'chatbot_engine_cron_secret_ausente' USING HINT = 'Aplique 20261209130000_l04_motor_de_fluxos_chatbot.sql (ela cria o segredo no Vault).'; END IF; PERFORM cron.unschedule(jobid) FROM cron.job WHERE jobname = 'chatbot-engine-resume'; PERFORM cron.schedule( 'chatbot-engine-resume', '* * * * *', $cmd$ SELECT net.http_post( url := 'https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/chatbot-engine', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'chatbot_engi …",
+    "raises": [
+     "chatbot_engine_cron_secret_ausente"
+    ],
+    "tables": [
+     "cron",
+     "vault"
+    ]
+   },
+   "messages_pausa_bot_quando_humano_responde": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.agent_id IS DISTINCT FROM public.get_profile_id_for_user(v_uid) THEN RETURN NEW; END IF; PERFORM public.hold_conversation(NEW.contact_id, 30); RETURN NEW; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'messages_pausa_bot_quando_humano_responde: posse não registrada (%): %', SQLSTATE, SQLERRM; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "get_profile_id_for_user"
+    ]
+   },
+   "add_department_member": {
+    "args": "p_department_id uuid, p_profile_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_caller uuid := public.current_profile_id(); v_is_gestor boolean; v_nome text; BEGIN IF v_caller IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authenticated'); END IF; SELECT (role IN ('admin', 'supervisor')) INTO v_is_gestor FROM public.profiles WHERE id = v_caller; IF NOT COALESCE(v_is_gestor, false) THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authorized'); END IF; IF NOT EXISTS (SELECT 1 FROM public.departments WHERE id = p_department_id) THEN RETURN jsonb_build_object('ok', false, 'error', 'department_not_found'); END IF; SELECT name INTO v_nome FROM public.profiles WHERE id = p_profile_id; IF NOT FOUND THEN RETURN jsonb_build_object('ok', false …",
+    "raises": [],
+    "tables": [
+     "department_audit_logs",
+     "departments",
+     "profiles",
+     "v_is_gestor",
+     "v_nome"
+    ]
+   },
+   "remove_department_member": {
+    "args": "p_department_id uuid, p_profile_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_caller uuid := public.current_profile_id(); v_is_gestor boolean; v_nome text; v_dept_atual uuid; BEGIN IF v_caller IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authenticated'); END IF; SELECT (role IN ('admin', 'supervisor')) INTO v_is_gestor FROM public.profiles WHERE id = v_caller; IF NOT COALESCE(v_is_gestor, false) THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authorized'); END IF; IF p_profile_id = v_caller THEN RETURN jsonb_build_object('ok', false, 'error', 'cannot_remove_self'); END IF; SELECT name, department_id INTO v_nome, v_dept_atual FROM public.profiles WHERE id = p_profile_id; IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, ' …",
+    "raises": [],
+    "tables": [
+     "department_audit_logs",
+     "p_department_id",
+     "profiles",
+     "v_is_gestor",
+     "v_nome"
+    ]
+   },
+   "delete_department_invite": {
+    "args": "p_invite_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_caller uuid := public.current_profile_id(); v_is_gestor boolean; v_invite public.department_invitations%ROWTYPE; BEGIN IF v_caller IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authenticated'); END IF; SELECT (role IN ('admin', 'supervisor')) INTO v_is_gestor FROM public.profiles WHERE id = v_caller; IF NOT COALESCE(v_is_gestor, false) THEN RETURN jsonb_build_object('ok', false, 'error', 'not_authorized'); END IF; SELECT * INTO v_invite FROM public.department_invitations WHERE id = p_invite_id; IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'error', 'invite_not_found'); END IF; DELETE FROM public.department_invitations WHERE id = p_invite_id; INSERT IN …",
+    "raises": [],
+    "tables": [
+     "department_audit_logs",
+     "department_invitations",
+     "profiles",
+     "v_invite",
+     "v_is_gestor"
+    ]
+   },
    "notify_team_mentions": {
     "args": "p_message_id uuid",
     "returns": "integer",
@@ -289698,6 +290125,23 @@
      "team_messages",
      "v_autor",
      "v_msg"
+    ]
+   },
+   "hold_conversation_from_device": {
+    "args": "p_contact_id uuid, p_connection_id uuid, p_owner_user_id uuid default null, p_minutes integer default 30",
+    "returns": "timestamptz",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_until timestamptz; begin if p_contact_id is null or p_connection_id is null then raise exception 'hold_conversation_from_device: contato e conexao obrigatorios' using errcode = '22023'; end if; if p_minutes is null or p_minutes < 1 or p_minutes > 720 then raise exception 'hold_conversation_from_device: p_minutes fora de 1..720' using errcode = '22023'; end if; v_until := now() + make_interval(mins => p_minutes); insert into public.conversation_ownership (contact_id, whatsapp_connection_id, owner_kind, owner_user_id, held_until, updated_at) values (p_contact_id, p_connection_id, 'agent', p_owner_user_id, v_until, now()) on conflict (contact_id, whatsapp_connection_id) do update set …",
+    "raises": [
+     "hold_conversation_from_device: contato e conexao obrigatorios",
+     "hold_conversation_from_device: p_minutes fora de 1..720"
+    ],
+    "tables": [
+     "conversation_ownership",
+     "set"
     ]
    },
    "contact_trash_purge_after": {
@@ -291690,17 +292134,6 @@
     "raises": [],
     "tables": []
    },
-   "add_department_member": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -291712,29 +292145,7 @@
     "raises": [],
     "tables": []
    },
-   "apply_chatbot_engine_cron": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "auto_pause_instance": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "bump_chatbot_flow_execution": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -291778,29 +292189,7 @@
     "raises": [],
     "tables": []
    },
-   "delete_department_invite": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "fn_capture_csat_replies": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "get_chatbot_engine_cron_secret": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -291823,17 +292212,6 @@
     "tables": []
    },
    "get_voip_profile_credentials": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "hold_conversation_from_device": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -291922,17 +292300,6 @@
     "tables": []
    },
    "register_agent_active_day": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "remove_department_member": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -293545,26 +293912,6 @@
     "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
    },
    {
-    "function": "transfer_team_conversation_department",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
-   },
-   {
-    "function": "transfer_team_conversation_department",
-    "msg": "not_authorized",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
-   },
-   {
-    "function": "transfer_team_conversation_department",
-    "msg": "conversation_not_found",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
-   },
-   {
-    "function": "transfer_team_conversation_department",
-    "msg": "not_a_department_conversation",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql"
-   },
-   {
     "function": "trg_user_sessions_auth_session_guard",
     "msg": "auth_session_id nao pertence a este usuario",
     "src": "supabase/migrations/20261004181921_revoke_auth_sessions.sql"
@@ -294453,16 +294800,6 @@
     "function": "guard_message_provenance_fields",
     "msg": "message_contact_content_forbidden",
     "src": "supabase/migrations/20261009162228_messages_internal_stamps_guard.sql"
-   },
-   {
-    "function": "get_department_whatsapp_mode",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261009170000_p1_department_whatsapp_mode.sql"
-   },
-   {
-    "function": "get_department_whatsapp_mode",
-    "msg": "not_authorized",
-    "src": "supabase/migrations/20261009170000_p1_department_whatsapp_mode.sql"
    },
    {
     "function": "talkx_engine_alerts",
@@ -296930,16 +297267,6 @@
     "src": "supabase/migrations/20261204150000_ia108b_posse_devolucao_concorrencia.sql"
    },
    {
-    "function": "lgpd_purge_por_prazo",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql"
-   },
-   {
-    "function": "lgpd_purge_por_prazo",
-    "msg": "invalid_lgpd_purge_limit",
-    "src": "supabase/migrations/20261204160000_lgpd1_guarda_aceita_cron.sql"
-   },
-   {
     "function": "get_crm_sync_health",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20261204170000_crm_sync_health_motor.sql"
@@ -297480,6 +297807,51 @@
     "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
    },
    {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "service_role_required",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "invalid_lgpd_purge_limit",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
+   },
+   {
+    "function": "transfer_team_conversation_department",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
+    "function": "transfer_team_conversation_department",
+    "msg": "not_authorized",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
+    "function": "transfer_team_conversation_department",
+    "msg": "conversation_not_found",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
+    "function": "transfer_team_conversation_department",
+    "msg": "not_a_department_conversation",
+    "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
+   },
+   {
+    "function": "bump_chatbot_flow_execution",
+    "msg": "flow_id_obrigatorio",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "function": "bump_chatbot_flow_execution",
+    "msg": "fluxo_inexistente",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "function": "apply_chatbot_engine_cron",
+    "msg": "chatbot_engine_cron_secret_ausente",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
     "function": "delete_contact",
     "msg": "Sem sessao autenticada.",
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
@@ -297500,6 +297872,16 @@
     "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql"
    },
    {
+    "function": "get_department_whatsapp_mode",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql"
+   },
+   {
+    "function": "get_department_whatsapp_mode",
+    "msg": "not_authorized",
+    "src": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql"
+   },
+   {
     "function": "notify_team_mentions",
     "msg": "Mensagem % não encontrada",
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
@@ -297508,6 +297890,16 @@
     "function": "notify_team_mentions",
     "msg": "Só o autor da mensagem pode notificar as menções",
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "function": "hold_conversation_from_device",
+    "msg": "hold_conversation_from_device: contato e conexao obrigatorios",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
+   },
+   {
+    "function": "hold_conversation_from_device",
+    "msg": "hold_conversation_from_device: p_minutes fora de 1..720",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
    },
    {
     "function": "restore_contacts",
@@ -305169,8 +305561,12 @@
    },
    "queue_alert_dismissals": {
     "rls": "enabled",
-    "SELECT": [],
-    "INSERT": [],
+    "SELECT": [
+     "authenticated: profile_id = (select auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: profile_id = (select auth.uid()) and ( public.is_admin_or_supervisor((select auth.uid())) or exists ( select 1 from public.qu"
+    ],
     "UPDATE": [],
     "DELETE": []
    },
@@ -307840,9 +308236,14 @@
    "supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql",
    "supabase/migrations/20261209033000_revoke_credit_agent_mini_game_xp.sql",
    "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql",
+   "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
    "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
    "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
+   "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
    "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql",
+   "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
+   "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+   "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
    "supabase/migrations/20261214120000_external_send_message.sql",
    "supabase/migrations/20261218090000_crm_outbox_cadastro_pendente.sql",
    "supabase/migrations/20261218120000_external_projects_cadastro.sql",
@@ -307971,6 +308372,7 @@
    "accept_department_invite",
    "add_agent_xp",
    "add_contact_tag",
+   "add_department_member",
    "add_wa_tag_if_not_exists",
    "admin_inbox_silence",
    "admin_list_cron_jobs",
@@ -307995,6 +308397,7 @@
    "ai_usage_snapshot",
    "ai_utility_health",
    "app_bootstrap",
+   "apply_chatbot_engine_cron",
    "apply_client_wallet",
    "apply_pg_cron_escalonamento",
    "apply_zapp_cron_secrets_l5",
@@ -308012,6 +308415,7 @@
    "automation_trigger_matches",
    "backfill_reminders_to_conversation_tasks",
    "backoff_scheduled_report",
+   "bump_chatbot_flow_execution",
    "bump_conversation_updated_at",
    "cadastrar_cliente_respondeu_destino",
    "can_access_realtime_topic",
@@ -308071,6 +308475,7 @@
    "delete_contact",
    "delete_contacts",
    "delete_department",
+   "delete_department_invite",
    "delete_talkx_campaign",
    "delete_talkx_template",
    "delivery_stats",
@@ -308129,6 +308534,7 @@
    "get_avatars_refresh_cron_secret",
    "get_channel_credentials",
    "get_channel_credentials_safe",
+   "get_chatbot_engine_cron_secret",
    "get_cliente_respondeu_outbox_drain_cron_secret",
    "get_cliente_respondeu_secret",
    "get_connection_health_check_cron_secret",
@@ -308174,6 +308580,7 @@
    "heartbeat_ai_job",
    "heartbeat_multiplix_item",
    "hold_conversation",
+   "hold_conversation_from_device",
    "inbox_unread_total",
    "inbox_wait_summary",
    "increment_agent_messages",
@@ -308222,6 +308629,7 @@
    "merge_contacts_atomic",
    "message_pins_force_contact_id",
    "message_sender_atual",
+   "messages_pausa_bot_quando_humano_responde",
    "messages_sla_first_response_trigger",
    "mfa_backup_restantes",
    "mfa_consumir_codigo_backup",
@@ -308300,6 +308708,7 @@
    "release_talkx_recipient_claim",
    "remind_me_about_message",
    "remove_contact_tag",
+   "remove_department_member",
    "remove_team_member",
    "remove_wa_label_from_all_contacts",
    "remove_wa_tag_by_prefix",
@@ -325895,6 +326304,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "lgpd_purge_por_prazo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lgpd_purge_por_prazo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "notify_sla_violations",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -325923,6 +326348,46 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "bump_chatbot_flow_execution",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "bump_chatbot_flow_execution",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_chatbot_engine_cron_secret",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_chatbot_engine_cron_secret",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_chatbot_engine_cron",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql"
    },
    {
     "kind": "revoke",
@@ -325989,6 +326454,78 @@
     "src": "supabase/migrations/20261209180000_sla_autoria_pelo_evento_de_atribuicao.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "messages_pausa_bot_quando_humano_responde",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "search_contacts",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "search_contacts",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "add_department_member",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "remove_department_member",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "delete_department_invite",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_department_member",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "remove_department_member",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "delete_department_invite",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "team_message_mentions",
@@ -326019,6 +326556,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hold_conversation_from_device",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "hold_conversation_from_device",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
    },
    {
     "kind": "revoke",
@@ -330469,6 +331022,9 @@
    "mfa_backup_codes": [
     "created_at"
    ],
+   "queue_alert_dismissals": [
+    "created_at"
+   ],
    "team_message_mentions": [
     "created_at"
    ],
@@ -330575,9 +331131,6 @@
    ],
    "pode_fechar_sinais": [
     "criado_em"
-   ],
-   "queue_alert_dismissals": [
-    "created_at"
    ],
    "talkx_compra_evento": [
     "atualizado_em",
@@ -490407,9 +490960,24 @@
    "lines": 292,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql": {
+   "path": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+   "lines": 160,
+   "temporal": [
+    "AND message.created_at < v_now - interval '90 days'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql": {
    "path": "supabase/migrations/20261209063000_f12_r9_talkx_test_sends_is_admin.sql",
    "lines": 31
+  },
+  "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql": {
+   "path": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+   "lines": 102,
+   "side_effects": [
+    "notify_searchbox_budget"
+   ]
   },
   "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql": {
    "path": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
@@ -490426,6 +490994,11 @@
    "temporal": [
     "AND coalesce(c.conversation_status_changed_at, cs.updated_at) >= now() - interval '90 days';"
    ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql": {
+   "path": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+   "lines": 152,
    "uses_service_role": true
   },
   "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql": {
@@ -490447,12 +491020,39 @@
    "lines": 160,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql": {
+   "path": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+   "lines": 68
+  },
+  "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql": {
+   "path": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
+   "lines": 62
+  },
+  "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql": {
+   "path": "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
+   "lines": 92,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql": {
+   "path": "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+   "lines": 172,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql": {
+   "path": "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql",
+   "lines": 65
+  },
   "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql": {
    "path": "supabase/migrations/20261212090000_tc79_notify_team_mentions.sql",
    "lines": 147,
    "side_effects": [
     "notify_team_mentions"
    ]
+  },
+  "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql": {
+   "path": "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
+   "lines": 50,
+   "uses_service_role": true
   },
   "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql": {
    "path": "supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql",
@@ -494866,10 +495466,31 @@
   }
  },
  "git": {
-  "sha": "82dcf28449cecf9d2fc51fb84b6372600ee5e909",
+  "sha": "3b2f551057aee749d0ce067ea8dcfe81ad90228a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3b2f5510",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(db): arquivos das 9 versões que já estão no banco e regra única de aplicação (#4653)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "docs/agentes/banco.md",
+     "scripts/db-audit/ledger-history-limitations.json",
+     "scripts/db-audit/migration-evidence.json",
+     "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+     "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+     "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+     "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+     "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
+     "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
+     "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
+     "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql",
+     "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
+    ]
+   },
    {
     "sha": "82dcf284",
     "date": "2026-12-27",
@@ -495380,37 +496001,19 @@
      "src/hooks/system/useGeoBlocking.ts",
      "src/pages/ChatPopup.tsx"
     ]
-   },
-   {
-    "sha": "616a57a8",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(realtime): cada tela abre o próprio canal de atualização (#4592)",
-    "files": [
-     "ESTADO.md",
-     "docs/talkx/ESTADOS.md",
-     "src/components/multiplix/MultiplixMonitor.tsx",
-     "src/components/talkx/TalkXCampaignRunning.tsx",
-     "src/hooks/business/useWarRoomAlerts.ts",
-     "src/hooks/calls/useCallsKpi.ts",
-     "src/hooks/calls/useTerminoRemoto.ts",
-     "src/hooks/crm/useAgentPresence.ts",
-     "src/hooks/integrations/__tests__/useGmail.test.ts",
-     "src/hooks/integrations/useGmail.ts",
-     "src/hooks/team-chat/__tests__/contratosModulo.test.ts",
-     "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
-     "src/hooks/team-chat/useTeamConversations.ts",
-     "src/services/realtime.service.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "ESTADO.md",
-    4
+    "docs/DB-INVENTORY.md",
+    3
    ],
    [
     "supabase/deployment-manifest.json",
+    3
+   ],
+   [
+    "ESTADO.md",
     3
    ],
    [
@@ -495466,23 +496069,19 @@
     2
    ],
    [
-    "docs/DB-INVENTORY.md",
-    2
-   ],
-   [
-    "src/components/contacts/AdvancedCRMSearch.tsx",
+    "docs/agentes/banco.md",
     1
    ],
    [
-    "src/hooks/crm/__tests__/useAdvancedContactSearch.error.test.tsx",
+    "scripts/db-audit/ledger-history-limitations.json",
     1
    ],
    [
-    "src/hooks/crm/useAdvancedContactSearch.ts",
+    "scripts/db-audit/migration-evidence.json",
     1
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
+    "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
     1
    ]
   ]

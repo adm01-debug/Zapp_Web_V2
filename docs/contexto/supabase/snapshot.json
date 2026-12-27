@@ -63497,8 +63497,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -67203,7 +67208,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 63,
+          "code_total_files": 66,
           "cron": [],
           "db": [
             "public.accept_department_invite",
@@ -68949,9 +68954,13 @@
             {
               "file": "supabase/migrations/20261113171600_agendadas_conexao_do_contato_caida.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.dispatch_scheduled_messages",
@@ -70943,8 +70952,13 @@
       {
         "args": "p_department_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -71496,7 +71510,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 91,
+          "code_total_files": 93,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -71572,9 +71586,13 @@
             {
               "file": "supabase/migrations/20261009062323_sec_p2_definer_storage.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -72173,7 +72191,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 40,
+          "code_total_files": 41,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -73426,9 +73444,13 @@
             {
               "file": "supabase/migrations/20261204150000_ia108b_posse_devolucao_concorrencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.assume_conversation",
@@ -74139,7 +74161,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 478,
+          "code_total_files": 482,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -74735,9 +74757,13 @@
             {
               "file": "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.lgpd_purge_por_prazo",
@@ -76361,8 +76387,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -90680,9 +90711,13 @@
             {
               "file": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],

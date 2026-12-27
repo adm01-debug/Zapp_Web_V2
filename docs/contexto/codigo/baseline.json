@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "82dcf28449cecf9d2fc51fb84b6372600ee5e909",
+  "commit": "3b2f551057aee749d0ce067ea8dcfe81ad90228a",
   "branch": "main",
-  "data_commit": "2026-12-27T13:34:48-03:00",
+  "data_commit": "2026-12-27T22:03:17Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3b2f5510",
+    "data": "2026-12-27",
+    "assunto": "chore(db): arquivos das 9 versões que já estão no banco e regra única de aplicação (#4653)"
+   },
    {
     "sha": "82dcf284",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "f08e0707",
     "data": "2026-12-27",
     "assunto": "feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)"
-   },
-   {
-    "sha": "6c6e2840",
-    "data": "2026-12-27",
-    "assunto": "fix(email): insere link sem a janela antiga do navegador (#4599)"
    }
   ],
-  "arquivos_mudados_7d": 803,
+  "arquivos_mudados_7d": 788,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -206,12 +206,12 @@
     "mudancas": 27
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 16
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 15
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -234,10 +234,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     "mudancas": 6
    },
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "src/components/inbox/ChatPanel.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 6
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15703,
+  "arquivos_total": 15712,
   "arquivos_codigo": 5777,
   "linhas_codigo": 1061912,
   "rotas": 21,
@@ -326,8 +326,8 @@
   "hooks": 625,
   "edge_functions": 102,
   "tabelas": 279,
-  "migrations": 1313,
-  "cron_jobs": 56,
+  "migrations": 1322,
+  "cron_jobs": 57,
   "testes": 3188,
   "workflows": 26,
   "scripts": 478,
@@ -1353,7 +1353,6 @@
   ],
   "tabelas_com_drift_migration_vs_types": [
    "app_settings",
-   "chatbot_executions",
    "contacts",
    "edge_rate_limits",
    "external_collaborators",
@@ -1363,10 +1362,8 @@
    "talkx_settings"
   ],
   "rpcs_sem_definicao": [
-   "add_department_member",
    "admin_set_role",
    "complete_crm_sync_outbox",
-   "delete_department_invite",
    "get_companies_by_phones_batch",
    "get_contact_360_by_phone",
    "has_role",
@@ -1376,7 +1373,6 @@
    "multiplix_resolve_recipients",
    "multiplix_search_audience",
    "record_incoming_call_event",
-   "remove_department_member",
    "sync_interaction_from_zapp",
    "zapp_catalog_stats"
   ],

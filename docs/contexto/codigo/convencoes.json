@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): arquivos das 9 versões que já estão no banco e regra única de aplicação (#4653)",
    "fix(contratos): erro visível na busca do CRM e validação de payload do dreno da outbox de IA (#4652)",
    "feat(gmail): tela para criar, renomear e apagar marcadores (#4610)",
    "fix(ci): verificação de publicação olha o projeto certo e diz quando está pausado (#4650)",
-   "fix(front): topo de cinco telas cabe no celular (#4602)",
-   "fix(celular): botões do topo deixam de sair da tela (#4594)"
+   "fix(front): topo de cinco telas cabe no celular (#4602)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

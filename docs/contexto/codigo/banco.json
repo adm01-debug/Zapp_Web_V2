@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1313,
+ "migrations": 1322,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -133,6 +133,7 @@
   "accept_department_invite",
   "add_agent_xp",
   "add_contact_tag",
+  "add_department_member",
   "add_wa_tag_if_not_exists",
   "admin_cron_jobs_permitidos",
   "admin_inbox_silence",
@@ -167,6 +168,7 @@
   "ai_usage_summary",
   "ai_utility_health",
   "app_bootstrap",
+  "apply_chatbot_engine_cron",
   "apply_client_wallet",
   "apply_pg_cron_escalonamento",
   "apply_zapp_cron_secrets_l5",
@@ -187,6 +189,7 @@
   "automation_trigger_matches",
   "backfill_reminders_to_conversation_tasks",
   "backoff_scheduled_report",
+  "bump_chatbot_flow_execution",
   "bump_conversation_updated_at",
   "cadastrar_cliente_respondeu_destino",
   "can_access_realtime_topic",
@@ -261,6 +264,7 @@
   "delete_contact",
   "delete_contacts",
   "delete_department",
+  "delete_department_invite",
   "delete_talkx_campaign",
   "delete_talkx_template",
   "delivery_stats",
@@ -328,6 +332,7 @@
   "get_avatars_refresh_cron_secret",
   "get_channel_credentials",
   "get_channel_credentials_safe",
+  "get_chatbot_engine_cron_secret",
   "get_cliente_respondeu_outbox_drain_cron_secret",
   "get_cliente_respondeu_secret",
   "get_connection_health_check_cron_secret",
@@ -389,6 +394,7 @@
   "heartbeat_ai_job",
   "heartbeat_multiplix_item",
   "hold_conversation",
+  "hold_conversation_from_device",
   "inbox_unread_total",
   "inbox_wait_summary",
   "increment_agent_messages",
@@ -445,6 +451,7 @@
   "message_sender_atual",
   "messages_daily_counts",
   "messages_heatmap_day_hour",
+  "messages_pausa_bot_quando_humano_responde",
   "messages_sla_first_response_trigger",
   "mfa_backup_restantes",
   "mfa_consumir_codigo_backup",
@@ -535,6 +542,7 @@
   "release_talkx_recipient_claim",
   "remind_me_about_message",
   "remove_contact_tag",
+  "remove_department_member",
   "remove_team_member",
   "remove_wa_label_from_all_contacts",
   "remove_wa_tag_by_prefix",
@@ -1425,6 +1433,13 @@
    "funcao": "guard_message_provenance_fields"
   },
   {
+   "nome": "trg_messages_pausa_bot_humano",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "messages",
+   "funcao": "messages_pausa_bot_quando_humano_responde"
+  },
+  {
    "nome": "trg_messages_sla_first_response",
    "quando": "after",
    "evento": "insert or update of status",
@@ -2219,6 +2234,12 @@
    "nome": "ce35-ops-alertas",
    "agenda": "*/10 * * * *",
    "migration": "20261205200000_ce35_alertas_operacionais_servidor.sql"
+  },
+  {
+   "nome": "chatbot-engine-resume",
+   "agenda": "* * * * *",
+   "migration": "20261209130000_l04_motor_de_fluxos_chatbot.sql",
+   "chama_edge": "chatbot-engine"
   },
   {
    "nome": "cleanup-edge-rate-limits",
@@ -7984,6 +8005,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "resume_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "started_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -7998,12 +8026,33 @@
      "default": "'running'",
      "ref": null
     },
+    "steps": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "variables": {
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
      "default": "'{}'::jsonb",
      "ref": null
+    },
+    "warnings": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "whatsapp_connection_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "whatsapp_connections"
     }
    },
    "rls": true,
@@ -8028,8 +8077,18 @@
      "unico": false
     },
     {
+     "nome": "idx_chatbot_executions_contato_pausada",
+     "colunas": "contact_id, whatsapp_connection_id",
+     "unico": false
+    },
+    {
      "nome": "idx_chatbot_executions_flow_id",
      "colunas": "flow_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_chatbot_executions_retomada",
+     "colunas": "resume_at",
      "unico": false
     },
     {
@@ -8040,7 +8099,8 @@
    ],
    "fks": [
     "contact_id->contacts",
-    "flow_id->chatbot_flows"
+    "flow_id->chatbot_flows",
+    "whatsapp_connection_id->whatsapp_connections"
    ],
    "criada_em": "20260315151618_8e3fca18-74ac-4877-84f4-d2a02cfaf24f.sql",
    "colunas_types": {
@@ -8061,12 +8121,7 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": [
-     "resume_at",
-     "steps",
-     "warnings",
-     "whatsapp_connection_id"
-    ]
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -19876,6 +19931,7 @@
     "trg_gamification_on_message_sent",
     "trg_guard_message_delivery_internal_fields",
     "trg_guard_message_provenance_fields",
+    "trg_messages_pausa_bot_humano",
     "trg_messages_sla_first_response",
     "trg_messages_stamp_transcribed_at",
     "trg_run_automations_on_inbound",
@@ -24551,7 +24607,7 @@
     "profile_id->profiles",
     "queue_id->queues"
    ],
-   "criada_em": "20261219246000_declara_queue_alert_dismissals.sql",
+   "criada_em": "20261212070000_filaper_dispensa_alerta_de_fila.sql",
    "colunas_types": {
     "alert_type": "string",
     "created_at": "string",
@@ -39723,7 +39779,7 @@
   },
   {
    "nome": "add_department_member",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -40048,7 +40104,7 @@
   },
   {
    "nome": "delete_department_invite",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -40743,7 +40799,7 @@
   },
   {
    "nome": "remove_department_member",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {

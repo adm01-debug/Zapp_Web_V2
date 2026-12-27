@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `82dcf28449` · branch `main` · 2026-12-27 19:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b2f551057` · branch `main` · 2026-12-27 22:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -423,7 +423,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `connection_health_logs` | Admins can insert health logs | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
 | `connection_health_logs` | Admins can delete health logs | DELETE | authenticated | permissive | `is_admin(auth.uid())` |  |
 | `rate_limit_configs` | Admins can manage rate limit configs | ALL | authenticated | permissive | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
-| … +352 linhas — lista completa em `context.json` | | | | | | |
+| … +354 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1874 linhas — lista completa em `context.json` | | |
+| … +1875 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -904,6 +904,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | trg_enqueue_csat_on_closure | AFTER INSERT | `conversation_closures` | `fn_enqueue_csat_on_closure` |  |
 | trg_playbooks_entity_versions | AFTER INSERT OR UPDATE OR DELETE | `playbooks` | `entity_versions_snapshot` |  |
 | trg_sla_desfecho_resolucao | AFTER UPDATE OF CONVERSATION_STATUS | `contacts` | `trg_sla_desfecho_resolucao` |  |
+| trg_messages_pausa_bot_humano | AFTER INSERT | `messages` | `messages_pausa_bot_quando_humano_responde` | `NEW.sender = 'agent' AND NEW.agent_id IS NOT NULL AND NEW.contact_id IS NOT NULL` |
 | trg_cliente_respondeu_outbox | AFTER INSERT | `messages` | `cliente_respondeu_outbox_enfileirar` |  |
 | evento_inbox_colaborador | AFTER INSERT | `evento_inbox` | `evento_inbox_efeito_colaborador` |  |
 | trg_zapp_publica_sinalizou_fechamento | BEFORE UPDATE | `contacts` | `zapp_publicar_sinalizou_fechamento` | `new.conversation_status = 'resolved' and old.conversation_status is distinct from 'resolved'` |
@@ -1222,13 +1223,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `team_messages_edit_guard` | edit window expired (48h) | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `team_messages_validate_reply_to` | reply_to_id must belong to same conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `team_receipts_no_own_sender` | sender cannot create receipt for own message | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `transfer_team_conversation_department` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `transfer_team_conversation_department` | not_authorized | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `transfer_team_conversation_department` | conversation_not_found | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `transfer_team_conversation_department` | not_a_department_conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `trg_user_sessions_auth_session_guard` | auth_session_id nao pertence a este usuario | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `revoke_auth_sessions` | scope invalido | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
-| … +879 linhas — lista completa em `context.json` | | |
+| `revoke_auth_sessions` | scope global exige target_user_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `revoke_auth_sessions` | scope local exige actor_user_id e target_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `revoke_auth_sessions` | scope others exige actor_user_id e preserve_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `set_team_member_role` | invalid role: % | `supabase/migrations/20261004185228_team_membership_bootstrap_owner_grants.sql` |
+| … +884 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4558,7 +4559,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
 | `v_next_day_at := v_day_start + interval '1 day';` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
 | `AND created_at > now() - interval '1 hour';` | `supabase/migrations/20261006221242_recuperacao_anonima_pedido_reset.sql` |
-| … +163 linhas — lista completa em `context.json` | |
+| … +164 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5625,6 +5626,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify` | `supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql` |
 | `messages.create` | `supabase/migrations/20261206233000_dash035_heatmap_dia_hora.sql` |
 | `notify` | `supabase/migrations/20261207010000_par078_cron_rebalance_observabilidade.sql` |
+| `notify_searchbox_budget` | `supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql` |
 | `notify` | `supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql` |
 | `notify_sla_violations` | `supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql` |
 | `notify_team_mentions` | `supabase/migrations/20261212090000_tc79_notify_team_mentions.sql` |
