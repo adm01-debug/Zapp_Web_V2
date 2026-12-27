@@ -116,7 +116,7 @@ interface ChatInputAreaProps {
 export function ChatInputArea(props: ChatInputAreaProps) {
   const {
     inputValue, replyToMessage, editingMessage, isRecordingAudio, showSlashCommands,
-    contactId, contactPhone, contactName, instanceName, onPollSent, onContactSent,
+    contactId, donoId, contactPhone, contactName, instanceName, onPollSent, onContactSent,
     messages, quickReplies, isSending = false,
     onInputChange, onKeyDown, onBlur, onSend, onCancelReply, onCancelEdit,
     onSlashCommand, onCloseSlashCommands, onQuickReply, onRecordToggle,
