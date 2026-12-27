@@ -29,7 +29,7 @@ o baseline e divergência é regressão.
 | Campo | Estado canônico | Verificado por |
 |---|---|---|
 | Branch protection — required checks | **4**: `✅ CI Gate (required check)` · `🏗️ Build` · `🔎 TypeCheck` · `Replay local das migrations` | `settings-guard` ⚠ |
-| Branch protection — `strict` | **`true`** (política vigente; `false` foi **revogado**) | `settings-guard` ⚠ |
+| Branch protection — `strict` | **`false`** desde 26/12/2026, liberado pelo dono: exigir a branch em dia refazia a CI de toda PR a cada merge. Os 4 checks continuam obrigatórios | `settings-guard` ⚠ |
 | Branch protection — `enforce_admins` | `true` | `settings-guard` ⚠ |
 | Branch protection — histórico linear | `true` | `settings-guard` ⚠ |
 | Branch protection — review obrigatório | nenhum (deliberado: vários agentes com auto-merge) | — |
@@ -50,9 +50,11 @@ Fatos do perímetro que já custaram retrabalho:
 - **`✅ CI Gate`** existe porque, com `build` dependendo de `typecheck` e `unit-tests`, um teste
   vermelho fazia o `Build` ficar `skipped` e o merge passava. O gate (`ci.yml`, job `ci-gate`,
   `if: always()`) falha se qualquer job crítico falhar. E2E e mutação do mapa **não** estão no gate.
-- **Sintoma de `strict=true`:** merge retorna 405 "N of N required status checks are expected" com CI
-  verde — a PR ficou `BEHIND`. Atualize a branch; não mexa no `strict`. Antes de qualquer
-  `github_update_branch_protection`, leia o estado com `github_get_branch_protection` (PUT completo sem
+- **Com `strict=false`, PR verde pode entrar sem ter sido testada com a `main` do momento.** Duas PRs
+  que passam sozinhas podem quebrar juntas (#4551 com #4580, 26/12). Quem pega é a CI do push na `main`:
+  confira-a depois do merge. PR que mexe nos mesmos arquivos de outra recém-mergeada: atualize antes.
+- **Não mexa no `strict`** (a política anterior, `strict=true`, foi superada em 26/12/2026). Antes de
+  qualquer `github_update_branch_protection`, leia o estado com `github_get_branch_protection` (PUT completo sem
   mandar todos os campos já regrediu o `strict` três vezes; para um campo só, use
   `github_update_required_status_checks`).
 - **Fila de merge nativa é impossível aqui** — `adm01-debug` é conta `User`; `merge_queue` responde

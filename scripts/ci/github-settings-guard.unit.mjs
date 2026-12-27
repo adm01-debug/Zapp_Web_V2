@@ -15,8 +15,8 @@ const TITULO = '[settings-guard] perimeter regression detected';
 
 const CONTEXTS_OK =
   "['✅ CI Gate (required check)','🏗️ Build','🔎 TypeCheck','Replay local das migrations']";
-const PROT_OK = `send({ required_status_checks: { strict: true, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`;
-const PROT_REGRESSAO = `send({ required_status_checks: { strict: false, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`;
+const PROT_OK = `send({ required_status_checks: { strict: false, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`;
+const PROT_STRICT_LIGADO = `send({ required_status_checks: { strict: true, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`;
 const REPO_OK =
   "send({ allow_auto_merge: true, allow_squash_merge: true, allow_merge_commit: false, allow_rebase_merge: false, delete_branch_on_merge: true, squash_merge_commit_message: 'PR_BODY', squash_merge_commit_title: 'PR_TITLE', security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } } })";
 const ACTIONS_OK = "send({ enabled: true, allowed_actions: 'selected', sha_pinning_required: true })";
@@ -31,7 +31,8 @@ const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 
 /**
  * Stub de `fetch` no mesmo formato do baseline real. `modo` escolhe a resposta:
  *   ok         — tudo conforme o baseline
- *   regressao  — strict=false (a regressão que o guard existe para pegar)
+ *   regressao  — allow_auto_merge=false (divergência que o guard sabe restaurar)
+ *   strictLigado — strict=true na branch protection, diferente do baseline
  *   semChecks  — `required_status_checks: null` (os 6 checks obrigatorios apagados;
  *                e assim que a API DESLIGA os checks — achado do Codex na PR #1920)
  *   semEscopo  — a branch protection responde 403
@@ -64,7 +65,8 @@ function stub(
 ) {
   const prot = {
     ok: PROT_OK,
-    regressao: PROT_REGRESSAO,
+    regressao: PROT_OK,
+    strictLigado: PROT_STRICT_LIGADO,
     semChecks: `send({ required_status_checks: null, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`,
     semEscopo: SEM_ESCOPO,
     tokenReal: SEM_ESCOPO,
@@ -78,6 +80,7 @@ function stub(
   // os ramos diferirem de verdade, que era a intencao. Em injecao o campo repo carrega
   // quebra de linha, o que o guard precisa neutralizar antes de imprimir.
   const repo = {
+    regressao: REPO_OK.replace('allow_auto_merge: true', 'allow_auto_merge: false'),
     injecao:
       "send({ allow_auto_merge: true, allow_squash_merge: 'true\\n::error::forged3', allow_merge_commit: false, allow_rebase_merge: false, delete_branch_on_merge: true, squash_merge_commit_message: 'PR_BODY', squash_merge_commit_title: 'PR_TITLE' })",
     // O GET /repos real com GITHUB_TOKEN: 200, metadados publicos, NENHUM campo de merge.
@@ -162,8 +165,8 @@ const CEGOS_TOKEN_REAL = [
   { nome: 'workflow permissions', campos: ['403'] },
 ];
 const MARCADOR_TOKEN_REAL = `<!-- causa:${assinaturaDe([], CEGOS_TOKEN_REAL)} -->`;
-// Assinatura do caso `regressao`: strict=false lido, nada cego.
-const MARCADOR_REGRESSAO = `<!-- causa:${assinaturaDe([{ campo: 'branch_protection_main.strict', encontrado: false }], [])} -->`;
+// Assinatura do caso `regressao`: allow_auto_merge=false lido, nada cego.
+const MARCADOR_REGRESSAO = `<!-- causa:${assinaturaDe([{ campo: 'merge.allow_auto_merge', encontrado: false }], [])} -->`;
 
 describe('settings-guard: perimetro conforme o baseline', () => {
   it('perimetro OK: nao acusa divergencia e sai 0', () => {
@@ -194,14 +197,21 @@ describe('settings-guard: perimetro conforme o baseline', () => {
     assert.ok(r.out.includes('selected_actions.patterns_allowed'), `nao apontou o campo:\n${r.out}`);
   });
 
-  it('strict=false e detectado como divergencia (a regressao que o guard existe para pegar)', () => {
+  it('allow_auto_merge=false e detectado como divergencia e restaurado', () => {
     const r = rodarGuard('regressao');
     assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
     assert.ok(
-      r.out.includes('branch_protection_main.strict'),
+      r.out.includes('merge.allow_auto_merge'),
       `nao apontou o campo divergente:\n${r.out}`,
     );
     assert.ok(r.out.includes('Restaurado'), `nao tentou restaurar o que sabe restaurar:\n${r.out}`);
+  });
+
+  it('strict diferente do baseline e divergencia, mas o guard nao afrouxa a protecao sozinho', () => {
+    const r = rodarGuard('strictLigado');
+    assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
+    assert.ok(r.out.includes('branch_protection_main.strict'), `nao apontou o campo divergente:\n${r.out}`);
+    assert.ok(!r.out.includes('Restaurado'), `afrouxou a branch protection sozinho:\n${r.out}`);
   });
 
   it('required_status_checks: null e regressao (checks apagados), nunca ponto cego', () => {
