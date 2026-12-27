@@ -6431,14 +6431,42 @@ grant execute on function public.tarefas_regras_ligar(text, text[], boolean) to 
 alter table public.external_collaborators add column if not exists dp_colaborador_id text;
 alter table public.external_collaborators add column if not exists source text;
 alter table public.external_collaborators add column if not exists synced_at timestamptz;
+-- Hora do fato no DP (`dados.atualizado_em`): aviso atrasado nao desfaz o mais novo.
+alter table public.external_collaborators add column if not exists dp_atualizado_em timestamptz;
 
 do $$
+declare
+  v_regra text;
 begin
-  -- Banco no formato antigo exige `project`; a linha que vem do DP nao tem projeto.
+  -- Banco no formato antigo exige `project`; a linha que vem do DP nao tem projeto. A regra
+  -- de producao aceita so quatro nomes: entra o quinto, e os quatro continuam.
   if exists (select 1 from information_schema.columns
               where table_schema = 'public' and table_name = 'external_collaborators'
                 and column_name = 'project') then
-    execute 'alter table public.external_collaborators alter column project set default ''departamento_pessoal''';
+    select pg_catalog.pg_get_constraintdef(c.oid) into v_regra
+      from pg_catalog.pg_constraint c
+     where c.conrelid = 'public.external_collaborators'::regclass
+       and c.conname = 'external_collaborators_project_check';
+    if v_regra is not null and position('departamento_pessoal' in v_regra) = 0 then
+      if (select count(*) from regexp_matches(v_regra, '''[a-z_]+''::text', 'g')) <> 4
+         or v_regra !~ 'promo_gifts' or v_regra !~ 'promo_champions'
+         or v_regra !~ 'promo_zapp' or v_regra !~ 'promo_supply' then
+        raise exception 'external_collaborators_project_check mudou (%): rever a lista antes de trocar', v_regra;
+      end if;
+      alter table public.external_collaborators drop constraint external_collaborators_project_check;
+      alter table public.external_collaborators add constraint external_collaborators_project_check
+        check (project in ('promo_gifts', 'promo_champions', 'promo_zapp', 'promo_supply', 'departamento_pessoal'));
+    end if;
+    alter table public.external_collaborators alter column project set default 'departamento_pessoal';
+    -- E-mail unico so entre os ativos: quem saiu guarda a sua linha, e quem foi recontratado
+    -- (ficha nova no DP, mesmo e-mail) entra com a dele.
+    alter table public.external_collaborators drop constraint if exists external_collaborators_project_email_key;
+    create unique index if not exists external_collaborators_email_ativo_key
+      on public.external_collaborators (project, lower(email)) where active;
+  else
+    drop index if exists public.external_collaborators_email_key;
+    create unique index if not exists external_collaborators_email_ativo_key
+      on public.external_collaborators (lower(email)) where active;
   end if;
   -- Alvo do `on conflict (dp_colaborador_id)`. Nulo pode repetir.
   if not exists (
@@ -6453,6 +6481,106 @@ begin
   end if;
 end;
 $$;
+
+-- E.1b Espelho. `p_active` nulo = o aviso nao disse: fica como esta (linha nova nasce ativa).
+-- Dois ATIVOS com o mesmo e-mail e erro de cadastro e sobe: antes virava aviso no log, o evento
+-- contava como tratado e a pessoa nunca entrava.
+create or replace function public.external_sync_colaborador(
+  p_dp_colaborador_id text, p_email text, p_full_name text, p_phone_e164 text, p_active boolean)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_fone text;
+begin
+  if p_dp_colaborador_id is null or length(btrim(p_dp_colaborador_id)) = 0 then
+    return;
+  end if;
+  if p_email is null or length(btrim(p_email)) = 0 then
+    return;
+  end if;
+
+  -- Regra do dono do dado: sem telefone o destinatario e pulado, nunca inferido
+  -- do e-mail. 10/11 digitos (DDD + numero) recebem o DDI 55; fora de 12..15 fica nulo.
+  v_fone := nullif(regexp_replace(coalesce(p_phone_e164, ''), '[^0-9]', '', 'g'), '');
+  if v_fone is not null and length(v_fone) in (10, 11) then
+    v_fone := '55' || v_fone;
+  end if;
+  if v_fone is not null and v_fone !~ '^[0-9]{12,15}$' then
+    v_fone := null;
+  end if;
+
+  insert into public.external_collaborators as c
+    (dp_colaborador_id, email, full_name, phone_e164, active, source, synced_at, updated_at)
+  values
+    (btrim(p_dp_colaborador_id), lower(btrim(p_email)), p_full_name, v_fone,
+     coalesce(p_active, true), 'departamento_pessoal', now(), now())
+  on conflict (dp_colaborador_id) do update set
+    email      = excluded.email,
+    full_name  = coalesce(excluded.full_name, c.full_name),
+    -- telefone nunca e apagado por evento que veio sem ele
+    phone_e164 = coalesce(excluded.phone_e164, c.phone_e164),
+    active     = coalesce(p_active, c.active),
+    synced_at  = now(),
+    updated_at = now();
+exception when unique_violation then
+  raise exception 'espelho_email_em_uso: outro colaborador ativo tem o mesmo e-mail (dp=%)', btrim(p_dp_colaborador_id)
+    using errcode = '23505';
+end;
+$$;
+revoke all on function public.external_sync_colaborador(text, text, text, text, boolean) from public, anon, authenticated;
+grant execute on function public.external_sync_colaborador(text, text, text, text, boolean) to service_role;
+
+-- O que diz se a pessoa esta ativa e `dados.ativo`, nao o nome do aviso: ficha de desligado
+-- editada depois chega como colaborador.atualizado com ativo = false.
+create or replace function public.eventos_aplicar_efeito_colaborador(p_tipo text, p_ids jsonb, p_dados jsonb)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_ids    jsonb := coalesce(p_ids, '{}'::jsonb);
+  v_dados  jsonb := coalesce(p_dados, '{}'::jsonb);
+  v_dp     text := nullif(btrim(coalesce(v_ids ->> 'dp_colaborador_id', v_dados ->> 'colaborador_id', '')), '');
+  v_email  text := nullif(btrim(coalesce(v_dados ->> 'email_corporativo', '')), '');
+  v_em     timestamptz := nullif(btrim(coalesce(v_dados ->> 'atualizado_em', '')), '')::timestamptz;
+  v_ativo  boolean;
+  v_ultimo timestamptz;
+begin
+  if p_tipo not in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') or v_dp is null then
+    return;
+  end if;
+  v_ativo := case when p_tipo = 'colaborador.desligado' then false else (v_dados ->> 'ativo')::boolean end;
+
+  select c.dp_atualizado_em into v_ultimo
+    from public.external_collaborators c where c.dp_colaborador_id = v_dp for update;
+  if v_em < v_ultimo then
+    return;
+  end if;
+
+  if v_email is null then
+    -- Sem e-mail corporativo nao ha linha nova; quem ja esta no espelho ainda e desligado.
+    update public.external_collaborators
+       set active = coalesce(v_ativo, active), synced_at = now(), updated_at = now()
+     where dp_colaborador_id = v_dp;
+  else
+    perform public.external_sync_colaborador(
+      v_dp, v_email,
+      coalesce(nullif(btrim(coalesce(v_dados ->> 'nome_social', '')), ''),
+               nullif(btrim(coalesce(v_dados ->> 'nome', '')), '')),
+      coalesce(v_dados ->> 'telefone', v_dados ->> 'phone', v_dados ->> 'whatsapp',
+               v_dados ->> 'celular', v_dados ->> 'telefone_celular'),
+      v_ativo);
+  end if;
+  update public.external_collaborators set dp_atualizado_em = v_em
+   where dp_colaborador_id = v_dp and v_em is not null;
+end;
+$$;
+revoke all on function public.eventos_aplicar_efeito_colaborador(text, jsonb, jsonb) from public, anon, authenticated;
+grant execute on function public.eventos_aplicar_efeito_colaborador(text, jsonb, jsonb) to service_role;
 
 -- E.1c Funcoes de acesso: so quem entrou e o servidor executam.
 do $$
@@ -6474,21 +6602,29 @@ end;
 $$;
 
 -- E.1d De-para de departamentos: o bloco C revoga tudo e devolve so leitura. A escrita do
--- administrador (20261227050000, tela em Configuracoes > Tarefas) continua valendo.
+-- administrador (20261227050000, tela em Configuracoes > Tarefas) continua valendo. E ele passa
+-- a LER: a policy do modelo so mostra a quem tem ficha no DP ligada ao login, e sem enxergar a
+-- linha alterar e apagar nao achavam nada e nao davam erro.
 do $$
 begin
   if exists (select 1 from pg_catalog.pg_policies
               where schemaname = 'public' and tablename = 'tarefa_times_dp'
                 and policyname = 'tarefa_times_dp_admin_inserir') then
     grant insert, update, delete on public.tarefa_times_dp to authenticated;
+    drop policy if exists tarefa_times_dp_admin_ler on public.tarefa_times_dp;
+    create policy tarefa_times_dp_admin_ler on public.tarefa_times_dp
+      for select to authenticated using (public.is_admin_or_supervisor((select auth.uid())));
   end if;
 end;
 $$;
 
 -- E.2 Tratador unico da inbox do Zapp (contrato do kit desde a 0.20.4).
--- Faz o que os dois gatilhos faziam (espelho do colaborador e venda do Talk X) e repassa
--- TODO evento ao kit de tarefas. Falha sobe: `evento_inbox_processar` desfaz, grava em
--- `evento_inbox_erros` e o evento fica para reprocessar (antes virava so aviso no log).
+-- Faz o que os dois gatilhos faziam (espelho do colaborador e venda do Talk X) e repassa TODO
+-- evento ao kit de tarefas. Cada efeito em seu bloco: um que falha nao desfaz os outros. A falha
+-- volta em `falhas`; `evento_inbox_processar` (0.23.3) grava em `evento_inbox_erros` e o evento
+-- fica aberto para nova tentativa. Todos os efeitos podem repetir: o espelho grava por pessoa,
+-- a venda por pedido, e o kit responde "repetido".
+-- Ordem: o acesso sai primeiro e nao depende de mais nada.
 create or replace function public.eventos_tratador_do_sistema(p_evento_id uuid)
 returns jsonb
 language plpgsql
@@ -6499,34 +6635,59 @@ declare
   i         public.evento_inbox%rowtype;
   v_ids     jsonb;
   v_dados   jsonb;
-  v_proprio boolean := false;
+  v_falhas  jsonb := '[]'::jsonb;
   v_ret     jsonb;
+  v_pessoa  boolean;
+  v_proprio boolean;
 begin
   select * into i from public.evento_inbox where evento_id = p_evento_id;
   if not found then
     return null;
   end if;
-  v_ids   := coalesce(i.ids, '{}'::jsonb);
-  v_dados := coalesce(i.dados, '{}'::jsonb);
+  v_ids     := coalesce(i.ids, '{}'::jsonb);
+  v_dados   := coalesce(i.dados, '{}'::jsonb);
+  v_pessoa  := i.tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado');
+  v_proprio := v_pessoa or i.tipo = 'pedido.formalizado';
 
-  if i.tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') then
-    perform public.eventos_aplicar_efeito_colaborador(i.tipo, v_ids, v_dados);
-    v_proprio := true;
-  elsif i.tipo = 'pedido.formalizado' then
-    perform public.eventos_aplicar_efeito_pedido_formalizado(
-      i.tipo,
-      v_ids || jsonb_build_object('champions_pedido_id',
-        coalesce(v_ids ->> 'champions_pedido_id', v_dados ->> 'champions_pedido_id')),
-      v_dados || jsonb_build_object('evento_id', i.evento_id::text)
-    );
-    v_proprio := true;
+  if v_pessoa then
+    begin
+      perform public.tarefas_tirar_acesso(i.tipo, i.evento_id, v_ids || v_dados);
+    exception when others then
+      v_falhas := v_falhas || jsonb_build_object('efeito', 'tirar_acesso', 'erro', left(sqlerrm, 500));
+    end;
   end if;
 
-  v_ret := public.tarefas_processar_evento(i.evento_id, i.tipo, i.origem, v_ids || v_dados);
+  if not v_proprio then
+    -- Sem efeito do Zapp para proteger: a falha do kit sobe como sempre (acesso.* e tudo ou nada).
+    return public.tarefas_processar_evento(i.evento_id, i.tipo, i.origem, v_ids || v_dados);
+  end if;
+
+  begin
+    v_ret := public.tarefas_processar_evento(i.evento_id, i.tipo, i.origem, v_ids || v_dados);
+  exception when others then
+    v_falhas := v_falhas || jsonb_build_object('efeito', 'tarefas', 'erro', left(sqlerrm, 500));
+  end;
+
+  begin
+    if v_pessoa then
+      perform public.eventos_aplicar_efeito_colaborador(i.tipo, v_ids, v_dados);
+    else
+      perform public.eventos_aplicar_efeito_pedido_formalizado(
+        i.tipo,
+        v_ids || jsonb_build_object('champions_pedido_id',
+          coalesce(v_ids ->> 'champions_pedido_id', v_dados ->> 'champions_pedido_id')),
+        v_dados || jsonb_build_object('evento_id', i.evento_id::text)
+      );
+    end if;
+  exception when others then
+    v_falhas := v_falhas || jsonb_build_object(
+      'efeito', case when v_pessoa then 'espelho_colaborador' else 'venda_talkx' end, 'erro', left(sqlerrm, 500));
+  end;
 
   -- O Zapp tratou: nao e "sem tratador", mesmo sem regra de tarefa para o tipo.
-  if v_proprio then
-    v_ret := coalesce(v_ret, '{}'::jsonb) - 'sem_tratador';
+  v_ret := coalesce(v_ret, '{}'::jsonb) - 'sem_tratador';
+  if jsonb_array_length(v_falhas) > 0 then
+    v_ret := v_ret || jsonb_build_object('falhas', v_falhas);
   end if;
   return v_ret;
 end;
