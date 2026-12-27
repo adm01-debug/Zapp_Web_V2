@@ -60,7 +60,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `_zapp_fn_before` | Tabela de log de triggers capturados antes de migrações | parcial | `scripts/db-audit/replay-local-harness.test.sh`, `scripts/db-audit/replay-local.sh` |
 | `_zapp_mig133_log` | Log de execução da migration 133 no replay local | parcial | `scripts/db-audit/replay-local.sh` |
 | `acesso_papeis` | Catálogo de papéis do controle de acesso, espelhado do Departamento Pessoal | roadmap | — |
-| `acesso_usuario` | Espelho de quem tem acesso a cada sistema, alimentado pelo Departamento Pessoal | roadmap | — |
+| `acesso_usuario` | Espelho de quem tem acesso a cada sistema, alimentado pelo Departamento Pessoal | ativo | `src/hooks/admin/useTarefaTimesDp.ts` |
 | `agent_achievements` | Conquistas de gamificação do agente (tipo, nome e XP ganho) | ativo | `src/components/gamification/AchievementsSystem.tsx`, `src/components/gamification/__tests__/AchievementToast.test.tsx`, `src/components/gamification/__tests__/AchievementsSystem.test.tsx` … |
 | `cliente_respondeu_endpoints` | Consumidores de cliente.respondeu v1: uma linha por sistema; guarda o nome do item do Vault, nunca o segredo | ativo | `supabase/functions/cliente-respondeu-despachar/index.ts` |
 | `cliente_respondeu_outbox` | Fila durável de cliente.respondeu v1: uma linha por mensagem de cliente e sistema consumidor, só ids e metadados | ativo | `supabase/functions/cliente-respondeu-despachar/index.ts` |
@@ -290,7 +290,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `tarefa_robo_versoes` | Versões publicadas de cada robô | ativo | `src/vendor/promo-tarefas/components/tasks/robos/RobosTarefaView.tsx` |
 | `tarefa_robos` | Robôs de automação do módulo Tarefas | ativo | `src/vendor/promo-tarefas/adapters/__tests__/supabaseRobosTarefa.test.ts`, `src/vendor/promo-tarefas/adapters/supabaseRobosTarefa.ts`, `src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.robos.test.tsx` … |
 | `tarefa_rodizio_posicao` | Posição atual do rodízio de atendimento por time | roadmap | — |
-| `tarefa_times_dp` | Times espelhados do Departamento Pessoal | roadmap | — |
+| `tarefa_times_dp` | De-para: departamento do DP -> departamento do Zapp | ativo | `src/hooks/admin/useTarefaTimesDp.ts`, `src/components/settings/TarefaTimesDpPanel.tsx`, `src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx` |
 | `tarefas` | Registro central das tarefas: prazo, responsável, estado e vínculo com o quadro | ativo | `src/components/CommandPalette.tsx`, `src/components/admin/CronJobsTab.tsx`, `src/components/admin/RetencaoLgpdCard.tsx` … |
 | `team_chat_media_acl_r2_db_020_rb` | Infra de rollback da R2-DB-020 (ACL de mídia do chat interno): guarda o `media_bucket` original; sem policy de propósito, só service_role | parcial | `scripts/db-audit/team-chat-media-acl-r2-db-020.test.sh` |
 | `team_conversation_members` | Participantes das conversas do chat interno, com leitura e silêncio | ativo | `src/components/team-chat/__tests__/useTeamChatPanel.mute.test.tsx`, `src/components/team-chat/useTeamChatPanel.ts`, `src/hooks/__tests__/useTeamChatNotifications.behavior.test.ts` … |
