@@ -224,8 +224,9 @@ async function contarOpcoes(context: BrowserContext, page: Page, medicao: Medica
   });
 }
 
-export async function prepararMedicao(context: BrowserContext, page: Page, falha: Falha = null): Promise<Medicao> {
-  const medicao: Medicao = {
+/** `soma`: outra aba da mesma pessoa conta na mesma medição. */
+export async function prepararMedicao(context: BrowserContext, page: Page, falha: Falha = null, soma?: Medicao): Promise<Medicao> {
+  const medicao: Medicao = soma ?? {
     pedidos: [], opcoes: 0, conexoesTempoReal: 0, canais: [], errosPagina: [], cargasDaPagina: 0, inicio: Date.now(), emitir: () => undefined,
   };
   page.on('pageerror', (erro) => medicao.errosPagina.push(erro.message));
@@ -270,8 +271,21 @@ export async function prepararMedicao(context: BrowserContext, page: Page, falha
     partes[1] = btoa(JSON.stringify({ ...claims, session_id: 'sessao-medicao' })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     localStorage.setItem(chave, JSON.stringify({ ...sessao, access_token: partes.join('.') }));
   }, SUPABASE_STORAGE_KEY);
+  // Aba "Todas": a escolha lembrada do atendente. É a lista mais longa, com as 50 conversas.
+  await page.addInitScript((chave) => { localStorage.setItem(chave, JSON.stringify({ chipTab: 'all' })); }, `zapp.inbox.filters:${FAKE_USER_ID}`);
   await contarOpcoes(context, page, medicao);
   return medicao;
+}
+
+/** Maior número de pedidos em qualquer janela de 10 segundos. */
+export function picoEm10s(pedidos: Pedido[]): number {
+  const tempos = pedidos.map((p) => p.t).sort((a, b) => a - b);
+  let pico = 0;
+  for (let fim = 0, inicio = 0; fim < tempos.length; fim += 1) {
+    while (tempos[fim] - tempos[inicio] > 10_000) inicio += 1;
+    pico = Math.max(pico, fim - inicio + 1);
+  }
+  return pico;
 }
 
 /** Contagem por endereço, do maior para o menor. */

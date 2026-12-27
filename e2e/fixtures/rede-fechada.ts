@@ -12,6 +12,7 @@
  * deles atende para aqui: chamada conhecida do shell recebe resposta vazia; qualquer outra é
  * pedido que escapou e REPROVA o teste, com o endereço na mensagem.
  */
+import { appendFileSync } from 'node:fs';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 import { SUPABASE_URL } from './supabase-env';
 
@@ -76,6 +77,11 @@ const SHELL: Record<string, unknown> = {
   '/rest/v1/rpc/evaluate_feature_flags': [],
 };
 
+/** `REDE_FECHADA_REGISTRO=<arquivo>`: uma linha por pedido que iria à produção (para medir a carga evitada). */
+function registrar(pedido: string): void {
+  if (process.env.REDE_FECHADA_REGISTRO) appendFileSync(process.env.REDE_FECHADA_REGISTRO, `${pedido}\n`);
+}
+
 const contextosFechados = new WeakSet<BrowserContext>();
 
 /** Barra todo pedido a qualquer projeto Supabase que a spec não simulou. Chamada por `installFakeSession`. */
@@ -93,9 +99,10 @@ export async function fecharRedeReal(context: BrowserContext): Promise<void> {
       body: JSON.stringify(conhecido ? SHELL[pathname] : { code: 'PGRST301', message: 'rede real fechada no E2E', details: null, hint: null }),
     }).catch(() => undefined); // página fechada no meio do pedido
     const pedido = `${route.request().method()} ${origin}${pathname}`;
+    registrar(pedido);
     if (conhecido || jaAvisados.has(pedido)) return;
     jaAvisados.add(pedido);
     expect.soft(pedido, `pedido escapou da simulação e foi barrado: ${pedido}. Simule com page.route na spec.`).toBe('simulado');
   });
-  await simularTempoReal(context);
+  await simularTempoReal(context, { aoConectar: () => registrar('WEBSOCKET /realtime/v1') });
 }
