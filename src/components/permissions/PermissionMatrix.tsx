@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Users, Check, X, Loader2, Search } from 'lucide-react';
 import { usePermissions } from '@/hooks/system/usePermissions';
+import { useUserRole } from '@/hooks/system/useUserRole';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -29,6 +30,9 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export function PermissionMatrix() {
+  // A regra do banco para `role_permissions` é só administrador (`is_admin`). Supervisor
+  // consulta a matriz; sem isto a tela oferecia a troca e o banco recusava ao salvar.
+  const { isAdmin } = useUserRole();
   const { permissions, rolePermissions, addPermissionToRole, removePermissionFromRole, loading } = usePermissions();
   const [search, setSearch] = useState('');
   const [updating, setUpdating] = useState<string | null>(null);
@@ -89,7 +93,9 @@ export function PermissionMatrix() {
           <div>
             <CardTitle>Matriz de Permissões</CardTitle>
             <CardDescription>
-              Configure as permissões de cada role
+              {isAdmin
+                ? 'Configure as permissões de cada papel'
+                : 'Só o administrador altera; aqui você consulta'}
             </CardDescription>
           </div>
         </div>
@@ -144,7 +150,7 @@ export function PermissionMatrix() {
                             <Checkbox
                               checked={checked}
                               onCheckedChange={() => handleToggle(role as 'admin' | 'supervisor' | 'agent', perm.id)}
-                              disabled={isUpdating || role === 'admin'}
+                              disabled={isUpdating || role === 'admin' || !isAdmin}
                               className="data-[state=checked]:bg-primary"
                             />
                             <div>

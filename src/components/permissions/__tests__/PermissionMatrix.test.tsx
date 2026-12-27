@@ -10,6 +10,9 @@ vi.mock('@/hooks/system/usePermissions', () => ({
   usePermissions: () => mockUsePermissions(),
 }));
 
+const papel = vi.hoisted(() => ({ isAdmin: true }));
+vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => papel }));
+
 vi.mock('framer-motion', async (importOriginal) => {
   const actual = await importOriginal<typeof import('framer-motion')>();
   const ANIMATION_PROPS = new Set(['initial', 'animate', 'exit', 'whileHover', 'whileTap', 'variants', 'transition', 'layout']);
@@ -120,5 +123,21 @@ describe('PermissionMatrix', () => {
     expect(toast.error).toHaveBeenCalledWith('Erro ao atualizar permissão');
     expect(toast.success).not.toHaveBeenCalled();
     expect(checkbox).toBeChecked();
+  });
+
+  it('quem não é administrador consulta a matriz, sem oferecer a troca que o banco recusa', () => {
+    papel.isAdmin = false;
+    try {
+      const addPermissionToRole = vi.fn(async () => true);
+      const removePermissionFromRole = vi.fn(async () => true);
+      setupHook({ addPermissionToRole, removePermissionFromRole });
+      render(<PermissionMatrix />);
+      expect(screen.getAllByRole('checkbox').every((el) => el.hasAttribute('disabled'))).toBe(true);
+      expect(screen.getByText('Só o administrador altera; aqui você consulta')).toBeInTheDocument();
+      fireEvent.click(checkedAgentCheckbox());
+      expect(removePermissionFromRole).not.toHaveBeenCalled();
+    } finally {
+      papel.isAdmin = true;
+    }
   });
 });
