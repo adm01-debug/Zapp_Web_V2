@@ -12,6 +12,9 @@
 // padrao do projeto (zappwebv2-promo-brindes-2027.vercel.app) nao entra de proposito.
 export const EXACT_ALLOWED_ORIGINS = new Set([
   'https://zapp-web-v2.vercel.app',
+  'https://zapp-web-v2-rosy.vercel.app',
+  'https://app.zappweb.app.br',
+  'https://login.zappweb.app.br',
   'https://zappweb.app.br',
   'https://www.zappweb.app.br',
 ]);

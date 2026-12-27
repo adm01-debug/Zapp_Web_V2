@@ -98,7 +98,7 @@ export function CatalogBulkBar({
         Enviar {count > 1 ? `(${count})` : ''}
       </Button>
 
-      <Button size="sm" variant="ghost" className="h-8 px-2" onClick={onClear}>
+      <Button aria-label="Limpar seleção" size="sm" variant="ghost" className="h-8 px-2" onClick={onClear}>
         <X className="w-4 h-4" />
       </Button>
     </div>

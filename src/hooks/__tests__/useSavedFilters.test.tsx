@@ -27,6 +27,7 @@ vi.mock('sonner', () => ({
   toast: { success: vi.fn(), error: vi.fn() },
 }));
 
+import { toast } from 'sonner';
 import { useSavedFilters } from '@/hooks/chat/useSavedFilters';
 
 /**
@@ -181,5 +182,29 @@ describe('useSavedFilters', () => {
     act(() => authCbs.forEach((cb) => cb('SIGNED_OUT')));
 
     expect(qc.getQueryData(['saved-filters', 'contacts'])).toBeUndefined();
+  });
+
+  it.each(['salvar como padrão', 'definir padrão'])('%s: falha ao limpar o padrão antigo avisa e não grava o novo', async (caso) => {
+    const semPermissao = { message: 'sem permissão' };
+    const insert = vi.fn();
+    const eqFinal = vi.fn().mockResolvedValue({ error: semPermissao });
+    const update = vi.fn(() => ({ eq: vi.fn(() => ({ eq: eqFinal })) }));
+    mockFrom.mockReturnValue({
+      select: vi.fn(() => selectChain({ data: mockFilters, error: null })),
+      insert,
+      update,
+    });
+    const { result } = renderHook(() => useSavedFilters('contacts'), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    act(() => {
+      if (caso === 'definir padrão') result.current.setDefault('f2');
+      else result.current.saveFilter({ name: 'Novo', filters: {}, is_default: true });
+    });
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('sem permissão')));
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(insert).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
   });
 });

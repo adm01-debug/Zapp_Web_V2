@@ -171,14 +171,16 @@ export function useAIStats(selectedPeriod: PeriodOption) {
         positive: data.positive, negative: data.negative, neutral: data.neutral,
       }));
 
-      const { count: currentTranscriptions } = await supabase
+      const { count: currentTranscriptions, error: currentError } = await supabase
         .from('messages').select('*', { count: 'exact', head: true })
         .not('transcription', 'is', null).gte('created_at', periodStart.toISOString());
 
-      const { count: prevTranscriptions } = await supabase
+      const { count: prevTranscriptions, error: prevError } = await supabase
         .from('messages').select('*', { count: 'exact', head: true })
         .not('transcription', 'is', null)
         .gte('created_at', previousPeriodStart.toISOString()).lt('created_at', periodStart.toISOString());
+      if (currentError) throw currentError;
+      if (prevError) throw prevError;
 
       const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       // DASH-073: RPC dedicada (SECURITY DEFINER, guard is_admin_or_supervisor)

@@ -62,7 +62,7 @@ export function ChatSearchBar({ messages, isOpen, onClose, onNavigateToMessage, 
             <div className="flex items-center gap-1.5">
               <div className="relative flex-1 min-w-0 flex items-center gap-2.5 bg-muted rounded-xl px-3.5 h-10 border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-200">
                 <Search className="w-4 h-4 text-muted-foreground shrink-0" />
-                <Input ref={inputRef} value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleKeyDown} placeholder="Buscar na conversa..."
+                <Input aria-label="Buscar na conversa" ref={inputRef} value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleKeyDown} placeholder="Buscar na conversa..."
                   className="h-full text-sm border-none bg-transparent shadow-none focus-visible:ring-0 px-0 min-w-0" />
                 {query && <button aria-label="Limpar busca" onClick={() => setQuery('')} className="p-1 rounded-full hover:bg-background shrink-0"><X className="w-3.5 h-3.5 text-muted-foreground" /></button>}
                 {(debouncedQuery.trim() || filter !== 'all' || hasDateFilter) && (

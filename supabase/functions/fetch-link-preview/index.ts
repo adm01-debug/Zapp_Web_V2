@@ -7,6 +7,8 @@ import {
   requireAuth,
 } from "../_shared/validation.ts";
 import { isServiceRoleRequest } from "../_shared/ai-auth.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { FetchLinkPreviewSchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { fetchPreviewViaSecureEgress } from "../_shared/secure-egress.ts";
 import { isBlockedIpAddress } from "../_shared/ssrf.ts";
 
@@ -365,17 +367,9 @@ export async function handleFetchLinkPreview(req: Request): Promise<Response> {
   }
 
   try {
-    const body = await req.json().catch(() => ({}));
-    const url = typeof body?.url === "string" ? body.url : "";
-    if (!url) {
-      return new Response(
-        JSON.stringify({ error: 'Missing "url" string in body' }),
-        {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
-      );
-    }
+    const parsed = parseOrReject(req, await readJsonBody(req), FetchLinkPreviewSchema);
+    if (parsed.ok === false) return parsed.response;
+    const { url } = parsed.data;
 
     const key = await hashUrl(url);
     const cached = cacheGet(key);
