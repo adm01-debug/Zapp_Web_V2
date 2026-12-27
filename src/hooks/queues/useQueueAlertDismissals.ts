@@ -48,6 +48,11 @@ interface ConsultaCrua extends PromiseLike<RespostaCrua> {
 /** Uma porta só para `queue_alert_dismissals`, ainda ausente do tipo gerado. */
 const bancoDasDispensas = supabase as unknown as { from(tabela: string): ConsultaCrua };
 
+/** Aliases usados pelo `QueuesView` e pelos testes de contrato da tela. */
+export const chaveDoAlerta = (...args: Parameters<typeof chaveDaDispensa>) => chaveDaDispensa(...args);
+
+export const alertaDispensado = (...args: Parameters<typeof silenciaAlerta>) => silenciaAlerta(...args);
+
 export function chaveDaDispensa(queueId: string, alertType: QueueAlertType): string {
   return `${queueId}-${alertType}`;
 }

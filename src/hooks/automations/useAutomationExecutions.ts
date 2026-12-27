@@ -23,13 +23,29 @@ export interface AutomationExecutionRow {
   actions_skipped: Json;
   error: string | null;
   created_at: string;
+  /** Vem do embed de `contacts`; fica `null` quando a RLS esconde o contato. */
+  contact?: { name: string | null; phone: string | null } | null;
 }
 
 /** Teto de linhas por consulta: o histórico é trilha, não relatório. */
 export const AUTOMATION_EXECUTIONS_LIMIT = 50;
 
+/** Nome usado pelo dialogo de historico (mesmo teto do painel). */
+export const LIMITE_DE_EXECUCOES = AUTOMATION_EXECUTIONS_LIMIT;
+
 export function contarAcoes(valor: Json): number {
   return Array.isArray(valor) ? valor.length : 0;
+}
+
+/**
+ * `actions_applied` e `actions_skipped` sao `to_jsonb(text[])` no
+ * `run_automations`: array de strings como `send_message:<id>` ou
+ * `add_tag: tag nao informada`. Qualquer outro formato vira lista vazia em vez
+ * de quebrar a tela.
+ */
+export function listaDeAcoes(valor: Json): string[] {
+  if (!Array.isArray(valor)) return [];
+  return valor.filter((item): item is string => typeof item === 'string');
 }
 
 export function useAutomationExecutions(automationId?: string) {
@@ -51,6 +67,8 @@ export function useAutomationExecutions(automationId?: string) {
   });
 
   return {
+    /** Alias de `execucoes` consumido pelo dialogo de historico. */
+    data,
     execucoes: data,
     isLoading,
     isError,

@@ -8,6 +8,7 @@ import { Copy, Check, Trash2, Plus } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useDepartmentInvites, useCreateDepartmentInvite, useDeleteDepartmentInvite } from '@/hooks/team-chat/useDepartmentManagement';
+import { copiarTexto } from '@/lib/clipboard';
 
 interface Props {
   departmentId: string;
@@ -22,7 +23,8 @@ export function DepartmentInvitesView({ departmentId, currentUserName, isAdmin }
   const deleteMutation = useDeleteDepartmentInvite(departmentId);
 
   const handleCopy = async (code: string, id: string) => {
-    await navigator.clipboard.writeText(code);
+    const ok = await copiarTexto(code);
+    if (!ok) return;
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };
