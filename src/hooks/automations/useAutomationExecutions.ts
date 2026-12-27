@@ -23,10 +23,22 @@ export interface AutomationExecutionRow {
   actions_skipped: Json;
   error: string | null;
   created_at: string;
+  /** Fica `null` quando não há contato no disparo ou a RLS esconde o contato. */
+  contact?: { name: string | null; phone: string | null } | null;
 }
 
 /** Teto de linhas por consulta: o histórico é trilha, não relatório. */
 export const AUTOMATION_EXECUTIONS_LIMIT = 50;
+
+/**
+ * `actions_applied` e `actions_skipped` são `to_jsonb(text[])` no `run_automations`: textos como
+ * `send_message:<id>` ou `add_tag: tag nao informada`. Outro formato vira lista vazia em vez de
+ * quebrar a tela.
+ */
+export function listaDeAcoes(valor: Json): string[] {
+  if (!Array.isArray(valor)) return [];
+  return valor.filter((item): item is string => typeof item === 'string');
+}
 
 export function contarAcoes(valor: Json): number {
   return Array.isArray(valor) ? valor.length : 0;
@@ -38,7 +50,7 @@ export function useAutomationExecutions(automationId?: string) {
     queryFn: async () => {
       let consulta = supabase
         .from('automation_executions')
-        .select('id, automation_id, contact_id, trigger_type, event_key, matched_keyword, actions_planned, actions_applied, actions_skipped, error, created_at')
+        .select('id, automation_id, contact_id, trigger_type, event_key, matched_keyword, actions_planned, actions_applied, actions_skipped, error, created_at, contact:contacts(name, phone)')
         .order('created_at', { ascending: false })
         .limit(AUTOMATION_EXECUTIONS_LIMIT);
 

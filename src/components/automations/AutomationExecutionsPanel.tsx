@@ -4,11 +4,24 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { History, RefreshCw, TriangleAlert } from 'lucide-react';
 import { formatSmartDate } from '@/lib/formatters';
+import { ACTION_TYPES } from './automationConstants';
 import {
   useAutomationExecutions,
   contarAcoes,
+  listaDeAcoes,
   AUTOMATION_EXECUTIONS_LIMIT,
 } from '@/hooks/automations/useAutomationExecutions';
+
+const ROTULO_DA_ACAO = new Map<string, string>(ACTION_TYPES.map((acao) => [acao.type, acao.label]));
+
+/** `send_message:<id>` → "Enviar Mensagem"; `add_tag: tag nao informada` → "Adicionar Tag: tag nao informada". */
+function descreverAcao(acao: string, comMotivo: boolean): string {
+  const corte = acao.indexOf(':');
+  const tipo = corte < 0 ? acao : acao.slice(0, corte);
+  const rotulo = ROTULO_DA_ACAO.get(tipo) ?? tipo;
+  const motivo = corte < 0 ? '' : acao.slice(corte + 1).trim();
+  return comMotivo && motivo ? `${rotulo}: ${motivo}` : rotulo;
+}
 
 interface AutomationExecutionsPanelProps {
   /** Filtra por uma automação; sem ele mostra o histórico de todas. */
@@ -89,6 +102,11 @@ export function AutomationExecutionsPanel({ automationId, automationName }: Auto
                       : execucao.event_key}
                   </p>
                 </div>
+                {(execucao.contact?.name || execucao.contact?.phone) && (
+                  <p className="min-w-0 truncate text-xs" data-testid="execucao-contato">
+                    {execucao.contact.name || execucao.contact.phone}
+                  </p>
+                )}
                 <time
                   className="text-xs text-muted-foreground whitespace-nowrap"
                   dateTime={execucao.created_at}
@@ -107,6 +125,16 @@ export function AutomationExecutionsPanel({ automationId, automationName }: Auto
                   </span>
                 )}
               </div>
+              {listaDeAcoes(execucao.actions_applied).length > 0 && (
+                <p className="mt-2 text-xs text-muted-foreground break-words">
+                  Feito: {listaDeAcoes(execucao.actions_applied).map((acao) => descreverAcao(acao, false)).join(', ')}
+                </p>
+              )}
+              {listaDeAcoes(execucao.actions_skipped).length > 0 && (
+                <p className="mt-1 text-xs text-muted-foreground break-words">
+                  Não feito: {listaDeAcoes(execucao.actions_skipped).map((acao) => descreverAcao(acao, true)).join('; ')}
+                </p>
+              )}
               {execucao.error && (
                 <p className="mt-2 text-xs text-destructive break-words">{execucao.error}</p>
               )}

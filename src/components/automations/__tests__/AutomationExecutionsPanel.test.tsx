@@ -115,6 +115,26 @@ describe('AutomationExecutionsPanel — os quatro estados', () => {
     expect(screen.getByText('2 disparos')).toBeInTheDocument();
   });
 
+  it('mostra de quem foi o disparo, o que foi feito e por que algo não foi', async () => {
+    hoisted.resposta = { data: [execucao({
+      contact: { name: 'Maria', phone: '5511988887777' },
+      actions_applied: ['send_message:3f1c', 'close_conversation'],
+      actions_skipped: ['add_tag: tag nao informada', 'nova_acao: acao desconhecida'],
+    })], error: null };
+    montar();
+    await waitFor(() => expect(screen.getByTestId('execucao-contato')).toHaveTextContent('Maria'));
+    expect(screen.getByText('Feito: Enviar Mensagem, Fechar Conversa')).toBeInTheDocument();
+    expect(screen.getByText('Não feito: Adicionar Tag: tag nao informada; nova_acao: acao desconhecida')).toBeInTheDocument();
+  });
+
+  it('contato escondido pela permissão não quebra a linha', async () => {
+    hoisted.resposta = { data: [execucao({ contact: null })], error: null };
+    montar();
+    await waitFor(() => expect(screen.getByTestId('execucao-item')).toBeInTheDocument());
+    expect(screen.queryByTestId('execucao-contato')).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Feito:/)).not.toBeInTheDocument();
+  });
+
   it('palavra-chave casada aparece no lugar da chave do evento', async () => {
     hoisted.resposta = { data: [execucao({ matched_keyword: 'orçamento' })], error: null };
     montar();
