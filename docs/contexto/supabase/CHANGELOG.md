@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 05:14 UTC
+
+- **functions** alterado (5): `public.is_admin_or_supervisor(_user_id uuid)`, `public.run_automations(p_event text, p_contact_id uuid, p_content text, p_event_key text, p_connection_id uuid, p_agent_id uuid)`, `public.tarefas_aplicar_colaborador(p_tipo text, p_dados jsonb)`, `public.tarefas_meu_colaborador_id()`, `public.trigger_csat_dispatch()`
+
 ## 2026-12-25 18:09 UTC
 
 - **functions** alterado (1): `public.trigger_talkx_engine_tick()`

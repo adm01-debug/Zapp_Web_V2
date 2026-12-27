@@ -74139,7 +74139,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 475,
+          "code_total_files": 476,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -81564,9 +81564,13 @@
             {
               "file": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.run_automation_time_inactive",
@@ -88023,9 +88027,13 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -88683,9 +88691,13 @@
             {
               "file": "supabase/migrations/20261219236000_tarefas_config_admin.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -91325,9 +91337,13 @@
             {
               "file": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
