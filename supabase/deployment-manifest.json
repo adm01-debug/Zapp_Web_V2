@@ -296,8 +296,8 @@
     },
     {
       "path": "supabase/functions/_shared/gmail-helpers.ts",
-      "bytes": 29427,
-      "sha256": "88892526f3d7ccc7e68f4dd750e3d14ddeb67e102ecfa5b1434e6ff22d15522e"
+      "bytes": 29941,
+      "sha256": "29b590ef2a38b44ef31cc7ca92d1402b4acea7c88b8dde08b84ed260726a8440"
     },
     {
       "path": "supabase/functions/_shared/gmail-mime.ts",
@@ -906,8 +906,8 @@
     },
     {
       "path": "supabase/functions/gmail-webhook/index.ts",
-      "bytes": 18303,
-      "sha256": "104d03f7f018c14b3fdccbbddce5da02f843a967ad918f66fcbc891f8d5f3b5a"
+      "bytes": 18510,
+      "sha256": "4991780a34522c10d42ff30d2f4c387abf5713ac9ea9604e81cf5c84f54855f2"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -2714,7 +2714,7 @@
       "name": "gmail-cron-sync",
       "entrypoint": "supabase/functions/gmail-cron-sync/index.ts",
       "verify_jwt": false,
-      "source_sha256": "23c1db7e7a1a1aab1a956401223f5ec2fd7f7b8cbcf39fdd48f8480939ce36f7",
+      "source_sha256": "6e2a61bfe77e9e20321a0ecc196078fdcfd1676cc7adde2cd1c059a10a6f4fc0",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2731,7 +2731,7 @@
       "name": "gmail-oauth",
       "entrypoint": "supabase/functions/gmail-oauth/index.ts",
       "verify_jwt": true,
-      "source_sha256": "705cfd0f14303a7d74ed901c3e508e567bf633be48d1d95678f17c0fe0190ede",
+      "source_sha256": "f55d28cf2f9e64a60bf3cad46eebd8e4e1ea02247c0f236165f7a2a7a5d959f0",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2750,7 +2750,7 @@
       "name": "gmail-send",
       "entrypoint": "supabase/functions/gmail-send/index.ts",
       "verify_jwt": true,
-      "source_sha256": "5e1bd9d2779fe8744a8be3fff05c76c614a2ca6d36e0dcdcdada554eb34ffec1",
+      "source_sha256": "2c3a61f9fc4341177236579b98cbc0ff0721cfb60cddde763257575d4b152c9c",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -2770,7 +2770,7 @@
       "name": "gmail-sync",
       "entrypoint": "supabase/functions/gmail-sync/index.ts",
       "verify_jwt": true,
-      "source_sha256": "ee758757d3a949e6a6b540c543717231533a617d2b1d712a3aa0bf3e8e4d079b",
+      "source_sha256": "28f4d92e72e5ffd232f22d588f7d2e78c3852c4894a94331a9ab1d1f0b07e533",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -2792,7 +2792,7 @@
       "name": "gmail-webhook",
       "entrypoint": "supabase/functions/gmail-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "5a856a9404eb893b2a3ad814459c09cc3788ee3aeec82bc32288c0022b59f013",
+      "source_sha256": "a1722de6afe652198c5e472a2bf89b0399c6b80e6f9e427e9f84bd224a382fee",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3670,5 +3670,5 @@
       ]
     }
   ],
-  "manifest_sha256": "1b478e6379a21ecc0b81496acc1c24d596697c51314987826162fa714a4e548d"
+  "manifest_sha256": "0fbc29342fd64aff63beb0dad6492ad09cea230e18cd596082df9610f1ab0e89"
 }
