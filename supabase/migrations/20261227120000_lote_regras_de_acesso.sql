@@ -1113,3 +1113,124 @@ COMMENT ON FUNCTION public.ai_provider_endpoint_is_safe(text) IS
   'IA-EGRESS-001/E027: endpoint de provedor com host em formato permitido (lista positiva ASCII sobre o texto cru). Espelha validateAiProviderEndpoint em supabase/functions/_shared/ai-provider-egress.ts.';
 
 -- <<< PARTE ENDERECO_DE_IA
+
+-- >>> PARTE RESERVA_DE_IA
+-- PR #4554: reserva do limite de IA so vale viva e do mesmo dono
+-- (veio de 20261224130000_e011_orcamento_ia_reserva_reaproveitavel.sql)
+-- A reserva do limite de uso de IA so e reaproveitada enquanto estiver viva e for da mesma pessoa;
+-- encerrada ou vencida, conta como nova. Mesma assinatura e mesma permissao (so servidor).
+create or replace function public.ai_budget_reserve(
+  p_idempotency_key text,
+  p_user_id uuid,
+  p_function_name text,
+  p_estimated_tokens integer,
+  p_limit_tokens integer,
+  p_ttl_ms integer
+)
+returns table (id uuid, allowed boolean, used_tokens integer, limit_tokens integer)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_id uuid;
+  v_status text;
+  v_expires_at timestamptz;
+  v_owner uuid;
+  v_viva boolean;
+  v_used integer;
+begin
+  if p_idempotency_key is null or btrim(p_idempotency_key) = '' then
+    raise exception 'ai_budget_reserve: p_idempotency_key obrigatorio' using errcode = '22023';
+  end if;
+  if p_function_name is null or btrim(p_function_name) = '' then
+    raise exception 'ai_budget_reserve: p_function_name obrigatorio' using errcode = '22023';
+  end if;
+  if p_estimated_tokens is null or p_estimated_tokens < 0 then
+    raise exception 'ai_budget_reserve: p_estimated_tokens invalido' using errcode = '22023';
+  end if;
+  if p_limit_tokens is null or p_limit_tokens < 0 then
+    raise exception 'ai_budget_reserve: p_limit_tokens invalido' using errcode = '22023';
+  end if;
+  if p_ttl_ms is null or p_ttl_ms <= 0 then
+    raise exception 'ai_budget_reserve: p_ttl_ms invalido' using errcode = '22023';
+  end if;
+
+  perform pg_advisory_xact_lock(hashtext(coalesce(p_user_id::text, 'anon')));
+
+  select r.id, r.status, r.expires_at, r.user_id
+    into v_id, v_status, v_expires_at, v_owner
+    from public.ai_budget_reservations as r
+   where r.idempotency_key = p_idempotency_key;
+
+  if v_id is not null then
+    if v_owner is distinct from p_user_id then
+      select coalesce(sum(r.reserved_tokens), 0) into v_used
+        from public.ai_budget_reservations as r
+       where r.user_id is not distinct from p_user_id
+         and r.status = 'reserved'
+         and r.expires_at > now();
+      return query select null::uuid, false, v_used, p_limit_tokens;
+      return;
+    end if;
+
+    v_viva := v_status = 'reserved' and v_expires_at > now();
+
+    if v_viva then
+      update public.ai_budget_reservations as r
+         set expires_at = now() + make_interval(secs => p_ttl_ms::double precision / 1000.0),
+             function_name = p_function_name,
+             updated_at = now()
+       where r.id = v_id;
+
+      select coalesce(sum(r.reserved_tokens), 0) into v_used
+        from public.ai_budget_reservations as r
+       where r.user_id is not distinct from p_user_id
+         and r.status = 'reserved'
+         and r.expires_at > now();
+      return query select v_id, true, v_used, p_limit_tokens;
+      return;
+    end if;
+  end if;
+
+  select coalesce(sum(r.reserved_tokens), 0) into v_used
+    from public.ai_budget_reservations as r
+   where r.user_id is not distinct from p_user_id
+     and r.status = 'reserved'
+     and r.expires_at > now();
+
+  if v_used + p_estimated_tokens > p_limit_tokens then
+    return query select null::uuid, false, v_used, p_limit_tokens;
+    return;
+  end if;
+
+  if v_id is not null then
+    update public.ai_budget_reservations as r
+       set status = 'reserved',
+           reserved_tokens = p_estimated_tokens,
+           function_name = p_function_name,
+           expires_at = now() + make_interval(secs => p_ttl_ms::double precision / 1000.0),
+           updated_at = now()
+     where r.id = v_id;
+    return query select v_id, true, v_used + p_estimated_tokens, p_limit_tokens;
+    return;
+  end if;
+
+  insert into public.ai_budget_reservations as r
+    (idempotency_key, user_id, function_name, reserved_tokens, status, expires_at)
+  values
+    (p_idempotency_key, p_user_id, p_function_name, p_estimated_tokens, 'reserved',
+     now() + make_interval(secs => p_ttl_ms::double precision / 1000.0))
+  returning r.id into v_id;
+
+  return query select v_id, true, v_used + p_estimated_tokens, p_limit_tokens;
+end;
+$$;
+
+revoke all on function public.ai_budget_reserve(text, uuid, text, integer, integer, integer) from public, anon, authenticated;
+grant execute on function public.ai_budget_reserve(text, uuid, text, integer, integer, integer) to service_role;
+
+comment on function public.ai_budget_reserve(text, uuid, text, integer, integer, integer) is
+  'IA-044/E011: reserva atomica por dono (advisory lock) e idempotente por p_idempotency_key. Reaproveita so reserva VIVA do MESMO dono; chave morta (settled/released/expired/vencida) conta como nova reserva e reativa a linha; chave de outro dono nega.';
+
+-- <<< PARTE RESERVA_DE_IA

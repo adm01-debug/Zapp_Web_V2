@@ -2106,6 +2106,6 @@ jobs:
         env:
           SKIP_DOCKER_SHIM: "1"
         run: |
-          for t in role-oracle authenticated-sem-papel-nao-le gmail-token-columns storage-media-acl conta-desativada e033-regras-de-rede; do
+          for t in role-oracle authenticated-sem-papel-nao-le gmail-token-columns storage-media-acl conta-desativada e033-regras-de-rede ai-budget-reserve-reuso; do
             bash scripts/db-audit/retry-disposable-postgres-test.sh bash "scripts/db-audit/$t.test.sh"
           done
