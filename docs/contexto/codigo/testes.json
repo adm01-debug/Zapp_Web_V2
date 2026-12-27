@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3183,
+ "total": 3184,
  "por_tipo": {
   "contrato": 123,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2873
+  "unit": 2874
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2402
+   "arquivos": 2403
   },
   {
    "padrao": "outro",
@@ -6294,11 +6294,11 @@
   {
    "arquivo": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 66,
    "testa": [
     "src/components/copilot/RadarLearningPanel.tsx"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
@@ -17957,11 +17957,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSavedFilters.test.tsx",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 211,
    "testa": [
     "src/hooks/chat/useSavedFilters.ts"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "src/hooks/__tests__/useScheduledMessages.test.tsx",
@@ -20039,6 +20039,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/hooks/crm/useContactCrm360.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/crm/__tests__/useAgentPresence.test.ts",
    "tipo": "unit",
    "linhas": 190,
@@ -20497,12 +20506,12 @@
   {
    "arquivo": "src/hooks/groups/__tests__/actions.test.ts",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 242,
    "testa": [
     "src/hooks/groups/actions.ts",
     "src/hooks/groups/types.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/inbox/__tests__/chipCounts.test.ts",
@@ -30244,7 +30253,7 @@
   "src/hooks/crm/useAgents.ts": 3,
   "src/hooks/crm/useAgentsLite.ts": 8,
   "src/hooks/crm/useContactConsentHistory.ts": 1,
-  "src/hooks/crm/useContactCrm360.ts": 3,
+  "src/hooks/crm/useContactCrm360.ts": 4,
   "src/hooks/crm/useContactCrmAttributes.ts": 3,
   "src/hooks/crm/useContactCustomFields.ts": 2,
   "src/hooks/crm/useContactEnrichedData.ts": 2,

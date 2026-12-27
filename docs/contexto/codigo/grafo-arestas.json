@@ -2107,6 +2107,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/copilot/RadarLearningPanel.tsx": [
+   "src/hooks/copilot/radarMockData.ts",
    "src/hooks/copilot/useABTest.ts",
    "src/hooks/copilot/useContinuousImprovement.ts",
    "src/hooks/copilot/useConversionFunnelAnalysis.ts",
@@ -9971,7 +9972,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/crm/useContactCrm360.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/crm/useContactCrmAttributes.ts": [
    "src/integrations/supabase/client.ts"

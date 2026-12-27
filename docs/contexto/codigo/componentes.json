@@ -3298,7 +3298,7 @@
     "RadarLearningPanelProps"
    ],
    "export_default": null,
-   "linhas": 357,
+   "linhas": 370,
    "dominio": "components/copilot",
    "hooks_locais": [
     "useABTest",

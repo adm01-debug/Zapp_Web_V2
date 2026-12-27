@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a8f0aa8bd55018fac6cd4c4ab8a327fc8c52fece",
+  "sha": "630b9694d4cd9b6e797b2934000d8d009f7eb51b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 06:56 UTC",
-  "files_total": 15560,
-  "code_files": 8966,
-  "code_lines": 1351375
+  "generated_at": "2026-12-27 06:59 UTC",
+  "files_total": 15561,
+  "code_files": 8967,
+  "code_lines": 1351518
  },
  "version": "1.3.2",
- "facts_hash": "f1c6374183d35451",
+ "facts_hash": "072423b695511a13",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,7 +373,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3224,
-   ".tsx": 2765,
+   ".tsx": 2766,
    ".ts": 2334,
    ".mjs": 517,
    ".py": 125,
@@ -93958,7 +93958,7 @@
   {
    "module": "src/components",
    "files": 2546,
-   "lines": 429926,
+   "lines": 429951,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94308,8 +94308,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1225,
-   "lines": 194066,
+   "files": 1226,
+   "lines": 194184,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -113728,6 +113728,18 @@
    },
    {
     "file": "src/hooks/chat/useSavedFilters.ts",
+    "msg": "Erro ao alterar compartilhamento: ${error.message}"
+   },
+   {
+    "file": "src/hooks/chat/useSavedFilters.ts",
+    "msg": "Erro ao atualizar filtro: ${error.message}"
+   },
+   {
+    "file": "src/hooks/chat/useSavedFilters.ts",
+    "msg": "Erro ao definir filtro padrão: ${error.message}"
+   },
+   {
+    "file": "src/hooks/chat/useSavedFilters.ts",
     "msg": "Erro ao remover: ${error.message}"
    },
    {
@@ -113987,6 +113999,10 @@
     "msg": "Não foi possível registrar o consentimento"
    },
    {
+    "file": "src/hooks/crm/useContactCrm360.ts",
+    "msg": "Etapa alterada, mas o histórico do negócio não foi registrado"
+   },
+   {
     "file": "src/hooks/crm/useContactCustomFields.ts",
     "msg": "Nada foi removido: o campo pode ter sido apagado por outra pessoa ou você não tem permissão."
    },
@@ -114061,6 +114077,10 @@
    {
     "file": "src/hooks/groups/actions.ts",
     "msg": "${sent} grupo(s) na fila, ${failed} falha(s): ${nomesComFalha}"
+   },
+   {
+    "file": "src/hooks/groups/actions.ts",
+    "msg": "Categoria salva no grupo, mas não na conversa. Tente novamente."
    },
    {
     "file": "src/hooks/groups/actions.ts",
@@ -121113,6 +121133,10 @@
    {
     "file": "src/hooks/copilot/index.ts",
     "text": "── Fase 9 (CV-081-090) — Catálogo, Prazo, Orçamento ─────────────────────────"
+   },
+   {
+    "file": "src/hooks/copilot/radarMockData.ts",
+    "text": "* Desligado por padrao: o atendente nao pode ver numero inventado como se fosse"
    },
    {
     "file": "src/hooks/copilot/useAttachmentSuggestion.ts",
@@ -179898,6 +179922,14 @@
    },
    {
     "file": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
+    "name": "sem demonstração ligada (%j) não mostra número simulado"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
+    "name": "avisa que os dados são simulados na demonstração"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
     "name": "abre na aba Treino com o modo treino desligado"
    },
    {
@@ -221481,6 +221513,10 @@
     "name": "limpa o cache de filtros salvos quando o Supabase emite SIGNED_OUT"
    },
    {
+    "file": "src/hooks/__tests__/useSavedFilters.test.tsx",
+    "name": "%s: falha ao limpar o padrão antigo avisa e não grava o novo"
+   },
+   {
     "file": "src/hooks/__tests__/useScheduledMessages.test.tsx",
     "name": "useScheduledMessages"
    },
@@ -229581,6 +229617,18 @@
     "name": "lê string legada e objeto com texto"
    },
    {
+    "file": "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx",
+    "name": "useAdvanceDealStage"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx",
+    "name": "avisa quando a etapa muda mas o histórico não é registrado, sem falhar a mudança"
+   },
+   {
+    "file": "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx",
+    "name": "não avisa quando o histórico é registrado"
+   },
+   {
     "file": "src/hooks/crm/__tests__/useAdvancedContactSearch.filters.test.ts",
     "name": "normalizeSearchFilterValue"
    },
@@ -231319,6 +231367,10 @@
    {
     "file": "src/hooks/groups/__tests__/actions.test.ts",
     "name": "não enfileira nada sem texto ou sem grupo selecionado"
+   },
+   {
+    "file": "src/hooks/groups/__tests__/actions.test.ts",
+    "name": "useGroupActions — categoria do grupo"
    },
    {
     "file": "src/hooks/inbox/useInboxUIState.test.ts",
@@ -367591,7 +367643,7 @@
   },
   "src/components/copilot/RadarLearningPanel.tsx": {
    "path": "src/components/copilot/RadarLearningPanel.tsx",
-   "lines": 357,
+   "lines": 370,
    "exports": [
     "interface RadarLearningPanelProps",
     "function RadarLearningPanel"
@@ -367606,7 +367658,7 @@
    "role_checks": [
     "vendor"
    ],
-   "doc": "CV-125–140 — Painel de aprendizado do RADAR. Reune as quatro frentes de desenvolvimento do vendedor que estavam sem tela: treino (por que a sugestao apareceu), role-play (personas), funil de conversao e melhoria continua. Alimentado pelos hooks de `@/hooks/copilot`; com `VITE_RADAR_MOCK` ativa (padr …"
+   "doc": "CV-125–140 — Painel de aprendizado do RADAR. Reune as quatro frentes de desenvolvimento do vendedor que estavam sem tela: treino (por que a sugestao apareceu), role-play (personas), funil de conversao e melhoria continua. Alimentado pelos hooks de `@/hooks/copilot`; o backend dessas frentes ainda na …"
   },
   "src/components/copilot/RadarPhase10Panel.tsx": {
    "path": "src/components/copilot/RadarPhase10Panel.tsx",
@@ -367821,10 +367873,12 @@
   },
   "src/components/copilot/__tests__/RadarLearningPanel.test.tsx": {
    "path": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
-   "lines": 54,
+   "lines": 66,
    "is_test": true,
    "tests": [
     "RadarLearningPanel",
+    "sem demonstração ligada (%j) não mostra número simulado",
+    "avisa que os dados são simulados na demonstração",
     "abre na aba Treino com o modo treino desligado",
     "liga o modo treino e mostra a explicacao da sugestao",
     "lista as cinco personas na aba role-play",
@@ -411028,7 +411082,7 @@
   },
   "src/hooks/__tests__/useSavedFilters.test.tsx": {
    "path": "src/hooks/__tests__/useSavedFilters.test.tsx",
-   "lines": 186,
+   "lines": 211,
    "is_test": true,
    "rule_comments": [
     "Consultas de leitura montadas (para inspecionar `.eq/.or/.order/.limit`).",
@@ -411048,7 +411102,8 @@
     "handles fetch error gracefully",
     "aplica teto (.limit) e desempate por id na leitura de filtros salvos",
     "não pede filtro compartilhado ao ler presets do Inbox (são só do dono)",
-    "limpa o cache de filtros salvos quando o Supabase emite SIGNED_OUT"
+    "limpa o cache de filtros salvos quando o Supabase emite SIGNED_OUT",
+    "%s: falha ao limpar o padrão antigo avisa e não grava o novo"
    ]
   },
   "src/hooks/__tests__/useScheduledMessages.test.tsx": {
@@ -418444,7 +418499,7 @@
   },
   "src/hooks/chat/useSavedFilters.ts": {
    "path": "src/hooks/chat/useSavedFilters.ts",
-   "lines": 227,
+   "lines": 238,
    "exports": [
     "const SAVED_FILTERS_FETCH_LIMIT",
     "interface SavedFilter",
@@ -418492,6 +418547,9 @@
     ]
    },
    "errors": [
+    "Erro ao alterar compartilhamento: ${error.message}",
+    "Erro ao atualizar filtro: ${error.message}",
+    "Erro ao definir filtro padrão: ${error.message}",
     "Erro ao remover: ${error.message}",
     "Erro ao salvar filtro: ${error.message}",
     "Usuário não autenticado"
@@ -421727,7 +421785,10 @@
    "role_checks": [
     "vendor"
    ],
-   "doc": "Dados simulados do RADAR para as telas de funil, melhoria continua e role-play enquanto o backend dessas frentes nao existe. Ligado por padrao: sem VITE_RADAR_MOCK definida, as telas usam estes dados em vez de chamar uma rota que nao responde. Para apontar ao backend real, defina `VITE_RADAR_MOCK=fa …",
+   "rule_comments": [
+    "* Desligado por padrao: o atendente nao pode ver numero inventado como se fosse"
+   ],
+   "doc": "Dados simulados do RADAR para as telas de funil, melhoria continua e role-play enquanto o backend dessas frentes nao existe. Desligado por padrao: o atendente nao pode ver numero inventado como se fosse real. Para demonstracao, defina `VITE_RADAR_MOCK=true`; o painel avisa que os dados sao simulados …",
    "temporal": [
     "avgTimeInStageMs: 1000 * 60 * 60 * 26,",
     "avgTimeInStageMs: 1000 * 60 * 60 * 40,",
@@ -424212,7 +424273,7 @@
   },
   "src/hooks/crm/useContactCrm360.ts": {
    "path": "src/hooks/crm/useContactCrm360.ts",
-   "lines": 211,
+   "lines": 220,
    "exports": [
     "interface Crm360Deal",
     "interface Crm360Stage",
@@ -424297,6 +424358,9 @@
      "id"
     ]
    },
+   "errors": [
+    "Etapa alterada, mas o histórico do negócio não foi registrado"
+   ],
    "status_values": [
     {
      "field": "status",
@@ -425000,6 +425064,16 @@
     "parseConversationMemory aceita listas mistas (legado + objeto)",
     "memoryItemText",
     "lê string legada e objeto com texto"
+   ]
+  },
+  "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx": {
+   "path": "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "useAdvanceDealStage",
+    "avisa quando a etapa muda mas o histórico não é registrado, sem falhar a mudança",
+    "não avisa quando o histórico é registrado"
    ]
   },
   "src/hooks/crm/__tests__/useAdvancedContactSearch.filters.test.ts": {
@@ -426909,7 +426983,7 @@
   },
   "src/hooks/groups/actions.ts": {
    "path": "src/hooks/groups/actions.ts",
-   "lines": 233,
+   "lines": 239,
    "exports": [
     "const BROADCAST_ACTION_TTL_MS",
     "interface GroupBroadcastResult",
@@ -426953,6 +427027,7 @@
    ],
    "errors": [
     "${sent} grupo(s) na fila, ${failed} falha(s): ${nomesComFalha}",
+    "Categoria salva no grupo, mas não na conversa. Tente novamente.",
     "Digite uma mensagem",
     "Erro ao atualizar categoria",
     "Nenhum grupo entrou na fila (${failed} falha(s)) — mensagem e seleção mantidas",
@@ -427027,7 +427102,7 @@
   },
   "src/hooks/groups/__tests__/actions.test.ts": {
    "path": "src/hooks/groups/__tests__/actions.test.ts",
-   "lines": 222,
+   "lines": 242,
    "is_test": true,
    "params": [
     {
@@ -427046,7 +427121,8 @@
     "reusa o client_message_id no reenvio da MESMA mensagem ao MESMO grupo (a fila não duplica)",
     "gera id NOVO para texto novo e depois do TTL (o reenvio deliberado continua possível)",
     "registra a auditoria sem o texto da mensagem",
-    "não enfileira nada sem texto ou sem grupo selecionado"
+    "não enfileira nada sem texto ou sem grupo selecionado",
+    "useGroupActions — categoria do grupo"
    ]
   },
   "src/hooks/inbox/chipCounts.ts": {
@@ -494569,10 +494645,35 @@
   }
  },
  "git": {
-  "sha": "a8f0aa8bd55018fac6cd4c4ab8a327fc8c52fece",
+  "sha": "630b9694d4cd9b6e797b2934000d8d009f7eb51b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "630b9694",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(copilot): radar não mostra mais números simulados como reais (#4589)",
+    "files": [
+     "src/components/copilot/RadarLearningPanel.tsx",
+     "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
+     "src/hooks/copilot/radarMockData.ts"
+    ]
+   },
+   {
+    "sha": "dfd51cde",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(gravacoes): falha ao salvar deixa de aparecer como sucesso (#4593)",
+    "files": [
+     "src/hooks/__tests__/useSavedFilters.test.tsx",
+     "src/hooks/chat/useSavedFilters.ts",
+     "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx",
+     "src/hooks/crm/useContactCrm360.ts",
+     "src/hooks/groups/__tests__/actions.test.ts",
+     "src/hooks/groups/actions.ts"
+    ]
+   },
    {
     "sha": "a8f0aa8b",
     "date": "2026-12-27",
@@ -495076,35 +495177,6 @@
      "scripts/supabase_snapshot/snapshot.py",
      "scripts/supabase_snapshot/test_snapshot.py"
     ]
-   },
-   {
-    "sha": "96b51fa9",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): falha de agendamento e de anexo nao pode virar sucesso (E008) (#4551)",
-    "files": [
-     "src/components/inbox/ChatPanel.tsx",
-     "src/components/inbox/FileUploader.tsx",
-     "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
-     "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
-     "src/components/inbox/useFileUploadLogic.ts"
-    ]
-   },
-   {
-    "sha": "b4dcc259",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): encaminhar acha qualquer contato, não só os 1.000 primeiros (#4595)",
-    "files": [
-     "src/components/inbox/ForwardMessageDialog.tsx",
-     "src/components/inbox/chat/__tests__/forwardChatTransport.test.tsx",
-     "src/components/inbox/tabs/__tests__/FilesTab.encaminhar-fora-do-filtro.test.tsx",
-     "src/components/inbox/tabs/__tests__/FilesTab.figurinhas.test.tsx",
-     "src/components/inbox/tabs/__tests__/FilesTab.test.tsx",
-     "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
-     "src/hooks/chat/__tests__/useForwardMessage.test.ts",
-     "src/hooks/chat/useForwardMessage.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -495115,6 +495187,18 @@
    [
     "supabase/deployment-manifest.json",
     3
+   ],
+   [
+    "src/components/copilot/RadarLearningPanel.tsx",
+    2
+   ],
+   [
+    "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/copilot/radarMockData.ts",
+    2
    ],
    [
     "supabase/schema-manifest.json",
@@ -495137,14 +495221,6 @@
     2
    ],
    [
-    "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/chat/useForwardMessage.ts",
-    2
-   ],
-   [
     "src/routes/AppRoutes.tsx",
     2
    ],
@@ -495153,16 +495229,28 @@
     2
    ],
    [
-    "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
-    2
+    "src/hooks/__tests__/useSavedFilters.test.tsx",
+    1
    ],
    [
-    "src/components/inbox/ChatPanel.tsx",
-    2
+    "src/hooks/chat/useSavedFilters.ts",
+    1
    ],
    [
-    "src/components/inbox/useFileUploadLogic.ts",
-    2
+    "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/crm/useContactCrm360.ts",
+    1
+   ],
+   [
+    "src/hooks/groups/__tests__/actions.test.ts",
+    1
+   ],
+   [
+    "src/hooks/groups/actions.ts",
+    1
    ],
    [
     "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
@@ -495170,22 +495258,6 @@
    ],
    [
     "src/hooks/ui/useKeyboardNavigation.ts",
-    1
-   ],
-   [
-    "docs/contracts.md",
-    1
-   ],
-   [
-    "scripts/ci/crm-integration-contract.unit.mjs",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
-    1
-   ],
-   [
-    "src/components/admin/useAdminData.ts",
     1
    ]
   ]

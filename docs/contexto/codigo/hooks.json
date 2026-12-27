@@ -5029,7 +5029,7 @@
    "hooks_exportados": [
     "useSavedFilters"
    ],
-   "linhas": 227,
+   "linhas": 238,
    "dominio": "hooks/chat",
    "tabelas": [
     "saved_filters"
@@ -7851,7 +7851,7 @@
     "useContactCrm360",
     "useContactLeadScore"
    ],
-   "linhas": 211,
+   "linhas": 220,
    "dominio": "hooks/crm",
    "tabelas": [
     "contacts",
@@ -7878,7 +7878,7 @@
     "src/components/inbox/tabs/SalesViewTab.tsx",
     "src/hooks/chat/useConversationPanelInvalidation.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/crm/useContactCrmAttributes.ts",
@@ -9030,7 +9030,7 @@
    "hooks_exportados": [
     "useGroupActions"
    ],
-   "linhas": 233,
+   "linhas": 239,
    "dominio": "hooks/groups",
    "tabelas": [
     "contacts",

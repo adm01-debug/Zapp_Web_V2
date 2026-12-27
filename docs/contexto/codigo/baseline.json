@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8f0aa8bd55018fac6cd4c4ab8a327fc8c52fece",
+  "commit": "630b9694d4cd9b6e797b2934000d8d009f7eb51b",
   "branch": "main",
-  "data_commit": "2026-12-27T06:51:36Z",
+  "data_commit": "2026-12-27T06:58:33Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "630b9694",
+    "data": "2026-12-27",
+    "assunto": "fix(copilot): radar não mostra mais números simulados como reais (#4589)"
+   },
+   {
+    "sha": "dfd51cde",
+    "data": "2026-12-27",
+    "assunto": "fix(gravacoes): falha ao salvar deixa de aparecer como sucesso (#4593)"
+   },
    {
     "sha": "a8f0aa8b",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "e949f4bf",
     "data": "2026-12-26",
     "assunto": "feat(seguranca): fila de denúncias de mensagens na Central de Segurança (#4609)"
-   },
-   {
-    "sha": "ebe526f5",
-    "data": "2026-12-26",
-    "assunto": "feat(multiplix): permite renomear e excluir público salvo (#4608)"
-   },
-   {
-    "sha": "311ad0a2",
-    "data": "2026-12-26",
-    "assunto": "feat(chat): navega mensagens pelo teclado (j/k, Home/End, responder e reagir) (#4371)"
    }
   ],
-  "arquivos_mudados_7d": 847,
+  "arquivos_mudados_7d": 853,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 409
+    "mudancas": 402
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -180,12 +180,12 @@
     "mudancas": 164
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 158
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 157
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 156
+    "pasta": "src/components/contacts",
+    "mudancas": 153
    },
    {
     "pasta": "src/components/settings",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -222,10 +222,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 7
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15696,
-  "arquivos_codigo": 5770,
-  "linhas_codigo": 1060768,
+  "arquivos_total": 15697,
+  "arquivos_codigo": 5771,
+  "linhas_codigo": 1060911,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1313,
   "cron_jobs": 56,
-  "testes": 3183,
+  "testes": 3184,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2546,
-   "linhas": 429926
+   "linhas": 429951
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1225,
-   "linhas": 194066
+   "arquivos": 1226,
+   "linhas": 194184
   },
   "src/i18n": {
    "arquivos": 2,
