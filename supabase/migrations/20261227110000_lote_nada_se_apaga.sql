@@ -392,9 +392,18 @@ BEGIN
       RAISE EXCEPTION 'contact note archival requires an author'
         USING ERRCODE = '23502';
     END IF;
-  ELSIF NEW.deleted_at IS NULL AND OLD.deleted_at IS NOT NULL THEN
-    RAISE EXCEPTION 'contact note archival is final'
-      USING ERRCODE = '23514';
+  ELSIF OLD.deleted_at IS NOT NULL THEN
+    -- Nota arquivada fica como estava: nem volta, nem muda de texto, autor ou marca.
+    IF NEW.deleted_at IS NULL
+       OR NEW.content IS DISTINCT FROM OLD.content
+       OR NEW.author_id IS DISTINCT FROM OLD.author_id THEN
+      RAISE EXCEPTION 'contact note archival is final'
+        USING ERRCODE = '23514';
+    END IF;
+    NEW.deleted_at := OLD.deleted_at;
+    NEW.deleted_by := OLD.deleted_by;
+  ELSE
+    NEW.deleted_by := NULL;
   END IF;
   RETURN NEW;
 END;
@@ -585,8 +594,12 @@ SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $function$
 BEGIN
-  IF NEW.removed_at IS NOT NULL AND OLD.removed_at IS NULL THEN
-    NEW.removed_by := COALESCE(NEW.removed_by, auth.uid());
+  IF NEW.removed_at IS NOT NULL THEN
+    IF OLD.removed_at IS NULL THEN
+      NEW.removed_by := COALESCE(NEW.removed_by, auth.uid());
+    END IF;
+    -- Enquanto estiver removida, nada a religa: nem a tela, nem o aviso do provedor
+    -- (service_role). Sem status 'connected' ela tambem nao envia.
     NEW.status := 'disconnected';
     NEW.qr_code := NULL;
     NEW.is_default := false;
@@ -599,6 +612,29 @@ DROP TRIGGER IF EXISTS whatsapp_connections_marca_remocao ON public.whatsapp_con
 CREATE TRIGGER whatsapp_connections_marca_remocao
   BEFORE UPDATE ON public.whatsapp_connections
   FOR EACH ROW EXECUTE FUNCTION public.whatsapp_connections_marca_remocao();
+
+-- O servidor tambem apagava a linha (evolution-api, ao excluir a instancia). Qualquer DELETE vira
+-- remocao: a linha fica, com regras de carteira, horarios e historico.
+CREATE OR REPLACE FUNCTION public.whatsapp_connections_remove_sem_apagar()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $function$
+BEGIN
+  UPDATE public.whatsapp_connections
+     SET removed_at = now(),
+         removed_reason = COALESCE(removed_reason, 'excluida pelo servidor')
+   WHERE id = OLD.id
+     AND removed_at IS NULL;
+  RETURN NULL;
+END;
+$function$;
+REVOKE ALL ON FUNCTION public.whatsapp_connections_remove_sem_apagar() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS whatsapp_connections_remove_sem_apagar ON public.whatsapp_connections;
+CREATE TRIGGER whatsapp_connections_remove_sem_apagar
+  BEFORE DELETE ON public.whatsapp_connections
+  FOR EACH ROW EXECUTE FUNCTION public.whatsapp_connections_remove_sem_apagar();
 
 -- Sem DELETE: as policies criadas em 20260319134839 e endurecidas em
 -- 20261126011000 continuam DROPADAS e o privilegio tambem sai (RLS nao e a
@@ -1292,6 +1328,236 @@ ON CONFLICT (key) DO UPDATE
 
 -- <<< PARTE GUARDA_DO_TALKX
 
+-- >>> PARTE MENSAGEM_DE_ATENDIMENTO
+-- Conferencia do lote: "apagar" no atendimento guarda o original, como no chat interno
+-- Hoje as tres telas que apagam mensagem trocam o texto por "[Mensagem apagada]" e o original se
+-- perde (229 mensagens ate 27/12/2026). O texto, a legenda, a transcricao e o endereco da midia
+-- passam a ir para messages_apagadas, lida so por administrador; na conversa fica a marca. A
+-- versao anterior de mensagem editada tambem fica guardada.
+-- Rollback: DROP TRIGGER trg_messages_guarda_original ON public.messages;
+--           DROP FUNCTION public.messages_guarda_original(); a tabela fica, com o que guardou.
+CREATE TABLE IF NOT EXISTS public.messages_apagadas (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  message_id uuid NOT NULL REFERENCES public.messages(id) ON DELETE RESTRICT,
+  contact_id uuid,
+  sender text,
+  message_type text,
+  content text,
+  caption text,
+  transcription text,
+  media_url text,
+  motivo text NOT NULL CHECK (motivo IN ('apagada', 'editada')),
+  alterada_por uuid,
+  alterada_em timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS messages_apagadas_message_idx
+  ON public.messages_apagadas (message_id, alterada_em DESC);
+COMMENT ON TABLE public.messages_apagadas IS
+  'Original das mensagens de atendimento apagadas ou editadas. So administrador le; so o gatilho trg_messages_guarda_original grava.';
+ALTER TABLE public.messages_apagadas ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.messages_apagadas FROM PUBLIC, anon, authenticated, service_role;
+GRANT SELECT ON TABLE public.messages_apagadas TO authenticated, service_role;
+DROP POLICY IF EXISTS messages_apagadas_admin_le ON public.messages_apagadas;
+CREATE POLICY messages_apagadas_admin_le ON public.messages_apagadas
+  FOR SELECT TO authenticated USING (public.is_admin((SELECT auth.uid())));
+
+CREATE OR REPLACE FUNCTION public.messages_guarda_original()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $f$
+DECLARE
+  v_apagou boolean := NEW.is_deleted IS TRUE AND OLD.is_deleted IS NOT TRUE;
+BEGIN
+  INSERT INTO public.messages_apagadas
+    (message_id, contact_id, sender, message_type, content, caption, transcription, media_url, motivo, alterada_por)
+  VALUES
+    (OLD.id, OLD.contact_id, OLD.sender, OLD.message_type, OLD.content, OLD.caption, OLD.transcription,
+     OLD.media_url, CASE WHEN v_apagou THEN 'apagada' ELSE 'editada' END, auth.uid());
+  IF v_apagou THEN
+    -- Quem participa da conversa deixa de alcancar o que foi apagado, inclusive legenda e midia.
+    NEW.caption := NULL;
+    NEW.transcription := NULL;
+    NEW.media_url := NULL;
+  END IF;
+  RETURN NEW;
+END;
+$f$;
+REVOKE ALL ON FUNCTION public.messages_guarda_original() FROM PUBLIC, anon, authenticated;
+
+-- O nome vem depois das guardas trg_guard_*: elas conferem o que a tela mandou, e so entao o
+-- original e guardado.
+DROP TRIGGER IF EXISTS trg_messages_guarda_original ON public.messages;
+CREATE TRIGGER trg_messages_guarda_original
+  BEFORE UPDATE OF content, caption, transcription, media_url, is_deleted ON public.messages
+  FOR EACH ROW
+  WHEN (
+    OLD.is_deleted IS NOT TRUE
+    AND (
+      NEW.is_deleted IS TRUE
+      OR (coalesce(OLD.content, '') <> '' AND NEW.content IS DISTINCT FROM OLD.content)
+      OR (coalesce(OLD.caption, '') <> '' AND NEW.caption IS DISTINCT FROM OLD.caption)
+      OR (coalesce(OLD.transcription, '') <> '' AND NEW.transcription IS DISTINCT FROM OLD.transcription)
+      OR (OLD.media_url IS NOT NULL AND NEW.media_url IS NULL)
+    )
+  )
+  EXECUTE FUNCTION public.messages_guarda_original();
+
+-- <<< PARTE MENSAGEM_DE_ATENDIMENTO
+
+-- >>> PARTE EMAIL
+-- Conferencia do lote: ninguem apaga conversa de e-mail nem e-mail
+-- Tres portas apagavam: o dono da conta (politica de exclusao), o administrador (limpar dados de
+-- conta desligada) e a sincronizacao (mensagem apagada no Gmail). Qualquer DELETE passa a marcar
+-- arquivado_em e a linha fica; o que esta arquivado sai das telas. Se o Gmail voltar a mandar a
+-- mensagem, ela reaparece. A conta com e-mails tambem nao pode ser apagada.
+-- Rollback: a volta ensaiada fica com o coordenador; depois dela o arquivado reaparece nas telas.
+ALTER TABLE public.email_threads ADD COLUMN IF NOT EXISTS arquivado_em timestamptz;
+ALTER TABLE public.email_messages ADD COLUMN IF NOT EXISTS arquivado_em timestamptz;
+COMMENT ON COLUMN public.email_threads.arquivado_em IS
+  'Quando a conversa de e-mail saiu das telas. Acompanha as mensagens: volta quando uma delas volta.';
+COMMENT ON COLUMN public.email_messages.arquivado_em IS
+  'Quando o e-mail saiu das telas (apagado no Gmail ou conta limpa pelo administrador). A linha nunca e apagada.';
+
+CREATE OR REPLACE FUNCTION public.email_arquiva_sem_apagar()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $f$
+BEGIN
+  IF TG_TABLE_NAME = 'email_messages' THEN
+    UPDATE public.email_messages SET arquivado_em = now()
+     WHERE id = OLD.id AND arquivado_em IS NULL;
+    UPDATE public.email_threads AS t SET arquivado_em = now()
+     WHERE t.id = OLD.thread_id
+       AND t.arquivado_em IS NULL
+       AND NOT EXISTS (SELECT 1 FROM public.email_messages m
+                        WHERE m.thread_id = t.id AND m.arquivado_em IS NULL);
+  ELSIF TG_TABLE_NAME = 'email_threads' THEN
+    UPDATE public.email_messages SET arquivado_em = now()
+     WHERE thread_id = OLD.id AND arquivado_em IS NULL;
+    UPDATE public.email_threads SET arquivado_em = now()
+     WHERE id = OLD.id AND arquivado_em IS NULL;
+  END IF;
+  -- Anexo acompanha o e-mail: fica guardado e some junto com ele.
+  RETURN NULL;
+END;
+$f$;
+REVOKE ALL ON FUNCTION public.email_arquiva_sem_apagar() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS email_arquiva_sem_apagar ON public.email_threads;
+CREATE TRIGGER email_arquiva_sem_apagar BEFORE DELETE ON public.email_threads
+  FOR EACH ROW EXECUTE FUNCTION public.email_arquiva_sem_apagar();
+DROP TRIGGER IF EXISTS email_arquiva_sem_apagar ON public.email_messages;
+CREATE TRIGGER email_arquiva_sem_apagar BEFORE DELETE ON public.email_messages
+  FOR EACH ROW EXECUTE FUNCTION public.email_arquiva_sem_apagar();
+DROP TRIGGER IF EXISTS email_arquiva_sem_apagar ON public.email_attachments;
+CREATE TRIGGER email_arquiva_sem_apagar BEFORE DELETE ON public.email_attachments
+  FOR EACH ROW EXECUTE FUNCTION public.email_arquiva_sem_apagar();
+
+-- A sincronizacao grava com service_role. Se ela regrava um e-mail arquivado, o Gmail ainda o tem.
+CREATE OR REPLACE FUNCTION public.email_volta_se_o_gmail_tem()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $f$
+BEGIN
+  IF current_user = 'service_role' AND NEW.arquivado_em IS NOT DISTINCT FROM OLD.arquivado_em THEN
+    NEW.arquivado_em := NULL;
+  END IF;
+  RETURN NEW;
+END;
+$f$;
+REVOKE ALL ON FUNCTION public.email_volta_se_o_gmail_tem() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS email_volta_se_o_gmail_tem ON public.email_messages;
+CREATE TRIGGER email_volta_se_o_gmail_tem BEFORE UPDATE ON public.email_messages
+  FOR EACH ROW WHEN (OLD.arquivado_em IS NOT NULL)
+  EXECUTE FUNCTION public.email_volta_se_o_gmail_tem();
+
+CREATE OR REPLACE FUNCTION public.email_conversa_acompanha()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $f$
+BEGIN
+  UPDATE public.email_threads SET arquivado_em = NULL
+   WHERE id = NEW.thread_id AND arquivado_em IS NOT NULL;
+  RETURN NULL;
+END;
+$f$;
+REVOKE ALL ON FUNCTION public.email_conversa_acompanha() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS email_conversa_acompanha ON public.email_messages;
+CREATE TRIGGER email_conversa_acompanha AFTER INSERT OR UPDATE ON public.email_messages
+  FOR EACH ROW WHEN (NEW.arquivado_em IS NULL)
+  EXECUTE FUNCTION public.email_conversa_acompanha();
+
+DROP POLICY IF EXISTS "Users can delete threads of own accounts" ON public.email_threads;
+REVOKE DELETE ON public.email_threads, public.email_messages, public.email_attachments FROM authenticated, anon;
+DROP POLICY IF EXISTS "e-mail arquivado sai das telas" ON public.email_threads;
+CREATE POLICY "e-mail arquivado sai das telas" ON public.email_threads
+  AS RESTRICTIVE FOR SELECT TO authenticated USING (arquivado_em IS NULL);
+DROP POLICY IF EXISTS "e-mail arquivado sai das telas" ON public.email_messages;
+CREATE POLICY "e-mail arquivado sai das telas" ON public.email_messages
+  AS RESTRICTIVE FOR SELECT TO authenticated USING (arquivado_em IS NULL);
+
+-- Apagar a conta levava conversas e e-mails por cascata.
+ALTER TABLE public.email_threads
+  DROP CONSTRAINT IF EXISTS email_threads_gmail_account_id_fkey,
+  ADD CONSTRAINT email_threads_gmail_account_id_fkey
+    FOREIGN KEY (gmail_account_id) REFERENCES public.gmail_accounts(id) ON DELETE RESTRICT;
+ALTER TABLE public.email_messages
+  DROP CONSTRAINT IF EXISTS email_messages_gmail_account_id_fkey,
+  ADD CONSTRAINT email_messages_gmail_account_id_fkey
+    FOREIGN KEY (gmail_account_id) REFERENCES public.gmail_accounts(id) ON DELETE RESTRICT;
+
+-- Limpar conta desligada: mesmas exigencias de hoje, mas arquiva. As chaves do retorno sao as que
+-- a tela ja le; rascunho fica como esta.
+CREATE OR REPLACE FUNCTION public.purge_gmail_account_data(p_account_id uuid, p_confirm text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  v_account public.gmail_accounts; v_mask text;
+  v_att bigint:=0; v_msg bigint:=0; v_thr bigint:=0; v_draft bigint:=0; v_details jsonb;
+BEGIN
+  IF public.is_admin(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'admin_required' USING ERRCODE='42501'; END IF;
+  SELECT * INTO v_account FROM public.gmail_accounts WHERE id=p_account_id FOR UPDATE;
+  IF NOT FOUND OR v_account.is_active IS TRUE OR p_confirm IS DISTINCT FROM v_account.email_address THEN RAISE EXCEPTION 'purge_not_allowed' USING ERRCODE='22023'; END IF;
+  SELECT count(*) INTO v_att FROM public.email_attachments a JOIN public.email_messages m ON m.id=a.email_message_id
+   WHERE m.gmail_account_id=p_account_id AND m.arquivado_em IS NULL;
+  UPDATE public.email_messages SET arquivado_em=now() WHERE gmail_account_id=p_account_id AND arquivado_em IS NULL;
+  GET DIAGNOSTICS v_msg=ROW_COUNT;
+  UPDATE public.email_threads SET arquivado_em=now() WHERE gmail_account_id=p_account_id AND arquivado_em IS NULL;
+  GET DIAGNOSTICS v_thr=ROW_COUNT;
+  v_mask:=left(split_part(v_account.email_address,'@',1),1)||'***@***';
+  v_details:=jsonb_build_object('account_id',p_account_id,'email_masked',v_mask,'archived',true,'deleted',jsonb_build_object('email_attachments',v_att,'email_messages',v_msg,'email_threads',v_thr,'email_drafts',v_draft),'total_rows',v_att+v_msg+v_thr+v_draft);
+  INSERT INTO public.audit_logs (user_id,action,entity_type,entity_id,details) VALUES (auth.uid(),'gmail_account_data_purged','gmail_account',p_account_id,v_details);
+  RETURN v_details;
+END;
+$function$;
+REVOKE ALL ON FUNCTION public.purge_gmail_account_data(uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.purge_gmail_account_data(uuid, text) TO authenticated;
+COMMENT ON FUNCTION public.purge_gmail_account_data(uuid, text) IS
+  'Administrador tira das telas os e-mails de uma conta desligada. Arquiva (arquivado_em); nao apaga linha nenhuma. "deleted" no retorno e a contagem do que foi arquivado.';
+
+-- <<< PARTE EMAIL
+
+-- >>> PARTE SUSSURRO_E_MODELO
+-- Conferencia do lote: sussurro nao se apaga, e modelo do Talk X so sai por arquivamento
+-- (delete_talkx_template arquiva desde a 20261227100000). Nenhuma tela usa o DELETE direto.
+-- Rollback: a volta ensaiada fica com o coordenador.
+DROP POLICY IF EXISTS "Users can delete own whisper messages" ON public.whisper_messages;
+REVOKE DELETE ON public.whisper_messages FROM authenticated, anon;
+DROP POLICY IF EXISTS talkx_templates_delete ON public.talkx_templates;
+REVOKE DELETE ON public.talkx_templates FROM authenticated, anon;
+
+-- <<< PARTE SUSSURRO_E_MODELO
+
 -- >>> PARTE ARQUIVO_EM_USO
 -- Completa as PRs #4399, #4398 e #4404: o arquivo do que foi arquivado tambem fica
 -- O arquivo tambem fica: hoje quem usa o app consegue remover do armazenamento um arquivo que uma
@@ -1299,6 +1565,7 @@ ON CONFLICT (key) DO UPDATE
 -- Continua permitido remover arquivo que nenhuma linha cita (envio cancelado antes de salvar).
 -- Uma politica restritiva so, por cima das que existem: nenhuma delas muda.
 -- Rollback: DROP POLICY "arquivo em uso nao se apaga" ON storage.objects;
+--           DROP POLICY "arquivo em uso nao se troca" ON storage.objects;
 --           DROP FUNCTION public.arquivo_em_uso(text, text);
 
 CREATE OR REPLACE FUNCTION public.arquivo_em_uso(p_bucket text, p_nome text)
@@ -1314,7 +1581,8 @@ AS $f$
   )
   SELECT EXISTS (
     SELECT 1 FROM alvo a WHERE
-         EXISTS (SELECT 1 FROM public.messages m WHERE m.media_url IS NOT NULL AND (position(a.cru IN m.media_url) > 0 OR position(a.codificado IN m.media_url) > 0))
+         EXISTS (SELECT 1 FROM public.messages_apagadas m WHERE m.media_url IS NOT NULL AND (position(a.cru IN m.media_url) > 0 OR position(a.codificado IN m.media_url) > 0))
+      OR EXISTS (SELECT 1 FROM public.messages m WHERE m.media_url IS NOT NULL AND (position(a.cru IN m.media_url) > 0 OR position(a.codificado IN m.media_url) > 0))
       OR EXISTS (SELECT 1 FROM public.scheduled_messages s WHERE position(a.cru IN s.media_url) > 0 OR position(a.codificado IN s.media_url) > 0)
       OR EXISTS (SELECT 1 FROM public.whisper_messages w WHERE w.audio_path = p_nome OR position(a.cru IN w.audio_path) > 0)
       OR EXISTS (SELECT 1 FROM public.stickers x WHERE position(a.cru IN x.image_url) > 0 OR position(a.codificado IN x.image_url) > 0)
@@ -1331,11 +1599,20 @@ $f$;
 REVOKE ALL ON FUNCTION public.arquivo_em_uso(text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.arquivo_em_uso(text, text) TO authenticated, service_role;
 COMMENT ON FUNCTION public.arquivo_em_uso(text, text) IS
-  'Diz se alguma linha do app cita o arquivo do armazenamento. Usada pela politica que impede apagar arquivo em uso.';
+  'Diz se alguma linha do app cita o arquivo do armazenamento. Usada pelas politicas que impedem apagar, mover ou sobrescrever arquivo em uso.';
 
 DROP POLICY IF EXISTS "arquivo em uso nao se apaga" ON storage.objects;
 CREATE POLICY "arquivo em uso nao se apaga" ON storage.objects
   AS RESTRICTIVE FOR DELETE TO authenticated
+  USING (
+    bucket_id NOT IN ('whatsapp-media', 'audio-messages', 'team-chat-files', 'stickers', 'audio-memes', 'custom-emojis')
+    OR NOT public.arquivo_em_uso(bucket_id, name)
+  );
+
+-- Mover, renomear ou enviar outro arquivo por cima tambem perde o original.
+DROP POLICY IF EXISTS "arquivo em uso nao se troca" ON storage.objects;
+CREATE POLICY "arquivo em uso nao se troca" ON storage.objects
+  AS RESTRICTIVE FOR UPDATE TO authenticated
   USING (
     bucket_id NOT IN ('whatsapp-media', 'audio-messages', 'team-chat-files', 'stickers', 'audio-memes', 'custom-emojis')
     OR NOT public.arquivo_em_uso(bucket_id, name)

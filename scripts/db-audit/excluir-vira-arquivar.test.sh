@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Partes CHAT_INTERNO, MIDIA, NOTA_DE_CONTATO, BASE_DE_CONHECIMENTO, CONEXAO_WHATSAPP,
-# TENTATIVAS_DE_LOGIN e ARQUIVO_EM_USO do lote que troca excluir por arquivar, em PostgreSQL 17 descartavel e com o
+# TENTATIVAS_DE_LOGIN, MENSAGEM_DE_ATENDIMENTO, EMAIL, SUSSURRO_E_MODELO e ARQUIVO_EM_USO do lote que troca excluir por arquivar, em PostgreSQL 17 descartavel e com o
 # papel de quem usa (SET ROLE authenticated + JWT).
 #   RED    antes do lote, o app apaga de verdade (o teste perde o sentido se nao apagar);
 #   GREEN  depois: nenhuma das tabelas aceita DELETE do app, o item sai da tela, o original fica
@@ -36,7 +36,7 @@ SQL
 }
 recusa() { [[ "$2" == ERRO*"$3"* ]] || fail "$1: esperava recusa com '$3', veio '$2'"; ok "$1"; }
 
-for parte in CHAT_INTERNO MIDIA NOTA_DE_CONTATO BASE_DE_CONHECIMENTO CONEXAO_WHATSAPP TENTATIVAS_DE_LOGIN ARQUIVO_EM_USO; do
+for parte in CHAT_INTERNO MIDIA NOTA_DE_CONTATO BASE_DE_CONHECIMENTO CONEXAO_WHATSAPP TENTATIVAS_DE_LOGIN MENSAGEM_DE_ATENDIMENTO EMAIL SUSSURRO_E_MODELO ARQUIVO_EM_USO; do
   bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote" "$parte"
 done > "$sql_dir/partes.sql"
 
@@ -74,16 +74,23 @@ CREATE TABLE public.knowledge_base_articles (id uuid PRIMARY KEY DEFAULT gen_ran
 CREATE TABLE public.knowledge_base_files (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), file_url text, created_at timestamptz DEFAULT now());
 CREATE TABLE public.whatsapp_connections (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), status text, qr_code text, is_default boolean, created_at timestamptz DEFAULT now());
 CREATE TABLE public.login_attempts (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text UNIQUE, attempt_count integer DEFAULT 1, locked_until timestamptz, updated_at timestamptz DEFAULT now());
-CREATE TABLE public.messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), media_url text);
-CREATE TABLE public.scheduled_messages (media_url text); CREATE TABLE public.whisper_messages (audio_path text);
+CREATE TABLE public.messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, sender text, message_type text, content text, caption text, transcription text, media_url text, status text, is_deleted boolean DEFAULT false);
+CREATE TABLE public.scheduled_messages (media_url text); CREATE TABLE public.whisper_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), audio_path text);
+CREATE TABLE public.talkx_templates (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text);
+CREATE TABLE public.gmail_accounts (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid, email_address text, is_active boolean DEFAULT true);
+CREATE TABLE public.email_threads (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), gmail_account_id uuid CONSTRAINT email_threads_gmail_account_id_fkey REFERENCES public.gmail_accounts(id) ON DELETE CASCADE, subject text);
+CREATE TABLE public.email_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), gmail_account_id uuid CONSTRAINT email_messages_gmail_account_id_fkey REFERENCES public.gmail_accounts(id) ON DELETE CASCADE, thread_id uuid REFERENCES public.email_threads(id) ON DELETE CASCADE, gmail_message_id text UNIQUE, is_read boolean);
+CREATE TABLE public.email_attachments (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email_message_id uuid REFERENCES public.email_messages(id) ON DELETE CASCADE);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.gmail_accounts, public.email_threads, public.email_messages, public.email_attachments, public.whatsapp_connections TO service_role;
 CREATE TABLE public.multiplix_blocks (media_url text); CREATE TABLE public.multiplix_dispatches (media_url text);
 CREATE SCHEMA storage; GRANT USAGE ON SCHEMA storage TO authenticated;
 CREATE TABLE storage.objects (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), bucket_id text, name text);
-ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY; GRANT SELECT, DELETE ON storage.objects TO authenticated;
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY; GRANT SELECT, UPDATE, DELETE ON storage.objects TO authenticated;
 CREATE POLICY ver ON storage.objects FOR SELECT TO authenticated USING (true);
 CREATE POLICY apagar ON storage.objects FOR DELETE TO authenticated USING (true);
+CREATE POLICY trocar ON storage.objects FOR UPDATE TO authenticated USING (true) WITH CHECK (true);
 DO \$\$ DECLARE t text; BEGIN
-  FOREACH t IN ARRAY ARRAY['team_conversations','team_messages','stickers','audio_memes','custom_emojis','contact_notes','knowledge_base_articles','knowledge_base_files','whatsapp_connections','login_attempts'] LOOP
+  FOREACH t IN ARRAY ARRAY['team_conversations','team_messages','stickers','audio_memes','custom_emojis','contact_notes','knowledge_base_articles','knowledge_base_files','whatsapp_connections','login_attempts','messages','whisper_messages','talkx_templates','email_threads','email_messages','email_attachments'] LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO authenticated', t);
     EXECUTE format('CREATE POLICY tudo ON public.%I FOR ALL TO authenticated USING (true) WITH CHECK (true)', t);
@@ -102,11 +109,14 @@ mensagem() { val "INSERT INTO public.team_messages(conversation_id,sender_id,con
 # RED
 g0="$(grupo antes)"; m0="$(mensagem "$g0")"
 como "$ana" "DELETE FROM public.team_conversations WHERE id='$g0';" >/dev/null
+me0="$(val "INSERT INTO public.messages(content) VALUES ('orcamento de ontem') RETURNING id")"
+como "$ana" "UPDATE public.messages SET is_deleted=true, content='[Mensagem apagada]' WHERE id='$me0';" >/dev/null
+eq 'RED: antes, apagar no atendimento perdia o texto' "$(val "SELECT count(*) FROM public.messages WHERE content='orcamento de ontem'")" '0'
 eq 'RED: antes, excluir o grupo apagava a mensagem de todos' "$(val "SELECT count(*) FROM public.team_messages WHERE id='$m0'")" '0'
 
 psql_test < "$sql_dir/partes.sql" >/dev/null 2>"$sql_dir/erro" || fail "o lote nao aplicou: $(cat "$sql_dir/erro")"
 
-for t in team_conversations team_messages stickers audio_memes custom_emojis contact_notes knowledge_base_articles knowledge_base_files whatsapp_connections login_attempts; do
+for t in team_conversations team_messages stickers audio_memes custom_emojis contact_notes knowledge_base_articles knowledge_base_files whatsapp_connections login_attempts whisper_messages talkx_templates email_threads email_messages email_attachments; do
   recusa "o app nao apaga em $t" "$(como "$admin" "DELETE FROM public.$t;")" 'permission denied'
 done
 
@@ -135,6 +145,54 @@ eq 'administrador devolve o grupo' "$(como "$beto" 'SELECT count(*) FROM public.
 como "$beto" "SELECT public.leave_team_group('$g');" >/dev/null; como "$ana" "SELECT public.leave_team_group('$g');" >/dev/null
 eq 'ultimo a sair arquiva o grupo com o historico' "$(val "SELECT (archived_at IS NOT NULL)||'|'||(SELECT count(*) FROM public.team_messages WHERE conversation_id='$g') FROM public.team_conversations WHERE id='$g'")" 'true|1'
 
+# Atendimento: apagar guarda o original, so administrador le
+me="$(val "INSERT INTO public.messages(sender,message_type,content,caption,transcription,media_url) VALUES ('contact','audio','quero 500 canecas','legenda','fala','https://x/storage/v1/object/public/whatsapp-media/c1/audio.ogg') RETURNING id")"
+como "$ana" "UPDATE public.messages SET status='read' WHERE id='$me';" >/dev/null
+eq 'mudar so o status nao guarda versao' "$(val "SELECT count(*) FROM public.messages_apagadas")" '0'
+como "$ana" "UPDATE public.messages SET is_deleted=true, content='[Mensagem apagada]' WHERE id='$me';" >/dev/null
+eq 'apagada: na conversa fica so a marca' "$(val "SELECT concat_ws('|', content, caption, transcription, media_url, is_deleted) FROM public.messages WHERE id='$me'")" '[Mensagem apagada]|t'
+eq 'o original do atendimento fica guardado inteiro' "$(val "SELECT concat_ws('|', motivo, sender, content, caption, transcription, right(media_url,9), alterada_por='$ana') FROM public.messages_apagadas WHERE message_id='$me'")" 'apagada|contact|quero 500 canecas|legenda|fala|audio.ogg|t'
+eq 'so administrador le o original do atendimento' "$(como "$admin" 'SELECT count(*) FROM public.messages_apagadas;')|$(como "$ana" 'SELECT count(*) FROM public.messages_apagadas;')" '1|0'
+recusa 'o app nao grava no guardado' "$(como "$admin" "INSERT INTO public.messages_apagadas(message_id,motivo) VALUES ('$me','apagada');")" 'permission denied'
+me2="$(val "INSERT INTO public.messages(sender,content) VALUES ('agent','R\$ 10') RETURNING id")"
+como "$ana" "UPDATE public.messages SET content='R\$ 12' WHERE id='$me2';" >/dev/null
+eq 'mensagem editada guarda a versao anterior' "$(val "SELECT motivo||'|'||content FROM public.messages_apagadas WHERE message_id='$me2'")" 'editada|R$ 10'
+
+# E-mail: apagar vira arquivar, em qualquer porta
+servidor() { psql_test <<SQL
+BEGIN;
+SET LOCAL ROLE service_role;
+$1
+COMMIT;
+SQL
+}
+ct="$(val "INSERT INTO public.gmail_accounts(user_id,email_address,is_active) VALUES ('$ana','ana@x.y',false) RETURNING id")"
+th="$(val "INSERT INTO public.email_threads(gmail_account_id,subject) VALUES ('$ct','obra') RETURNING id")"
+val "INSERT INTO public.email_messages(gmail_account_id,thread_id,gmail_message_id) VALUES ('$ct','$th','g1'),('$ct','$th','g2'); INSERT INTO public.email_attachments(email_message_id) SELECT id FROM public.email_messages" >/dev/null
+visivel() { como "$ana" "SELECT (SELECT count(*) FROM public.email_threads)||'|'||(SELECT count(*) FROM public.email_messages);"; }
+servidor "DELETE FROM public.email_messages WHERE gmail_message_id='g1';" >/dev/null
+eq 'sincronizacao: o e-mail apagado no Gmail sai da tela e fica no banco' "$(visivel)/$(val "SELECT count(*) FROM public.email_messages")" '1|1/2'
+servidor "DELETE FROM public.email_messages WHERE gmail_message_id='g2';" >/dev/null
+eq 'sem e-mail na tela, a conversa tambem sai, com os anexos guardados' "$(visivel)/$(val "SELECT (SELECT count(*) FROM public.email_threads)||'|'||(SELECT count(*) FROM public.email_attachments)")" '0|0/1|2'
+servidor "INSERT INTO public.email_messages(gmail_account_id,thread_id,gmail_message_id,is_read) VALUES ('$ct','$th','g2',true) ON CONFLICT (gmail_message_id) DO UPDATE SET is_read=excluded.is_read;" >/dev/null
+eq 'se o Gmail manda de novo, e-mail e conversa voltam' "$(visivel)" '1|1'
+recusa 'so administrador limpa conta desligada' "$(como "$ana" "SELECT public.purge_gmail_account_data('$ct','ana@x.y');")" 'admin_required'
+eq 'limpar conta conta o que arquivou' "$(como "$admin" "SELECT public.purge_gmail_account_data('$ct','ana@x.y')->'deleted'->>'email_messages';")" '1'
+eq 'limpar conta nao apaga linha' "$(visivel)/$(val "SELECT (SELECT count(*) FROM public.email_threads)||'|'||(SELECT count(*) FROM public.email_messages)||'|'||(SELECT count(*) FROM public.email_attachments)")" '0|0/1|2|2'
+if servidor "DELETE FROM public.gmail_accounts WHERE id='$ct';" >/dev/null 2>&1; then fail 'a conta com e-mails foi apagada'; fi
+ok 'conta com e-mails nao se apaga'
+
+# Conexao: o servidor apaga e ela fica; removida nao religa
+cx="$(val "INSERT INTO public.whatsapp_connections(status,is_default) VALUES ('connected',true) RETURNING id")"
+servidor "DELETE FROM public.whatsapp_connections WHERE id='$cx'; UPDATE public.whatsapp_connections SET status='connected', is_default=true WHERE id='$cx';" >/dev/null
+eq 'conexao excluida pelo servidor fica, removida e desligada' "$(val "SELECT concat_ws('|', status, is_default, removed_at IS NOT NULL, removed_reason) FROM public.whatsapp_connections WHERE id='$cx'")" 'disconnected|f|t|excluida pelo servidor'
+
+# Nota arquivada fica como estava
+nt="$(val "INSERT INTO public.contact_notes(author_id,content) SELECT id,'prefere boleto' FROM public.profiles WHERE user_id='$ana' RETURNING id")"
+como "$ana" "UPDATE public.contact_notes SET deleted_at=now() WHERE id='$nt';" >/dev/null
+recusa 'nota arquivada nao se reescreve' "$(como "$ana" "UPDATE public.contact_notes SET content='.' WHERE id='$nt';")" 'archival is final'
+recusa 'nota arquivada nao volta pela API' "$(como "$ana" "UPDATE public.contact_notes SET deleted_at=NULL WHERE id='$nt';")" 'archival is final'
+
 # Midia: so quem enviou ou administrador
 f="$(val "INSERT INTO public.stickers(name,uploaded_by) VALUES ('f','$ana') RETURNING id")"
 recusa 'colega nao arquiva figurinha alheia' "$(como "$beto" "SELECT public.archive_media_item('stickers','$f');")" 'not_authorized'
@@ -144,8 +202,10 @@ eq 'quem enviou arquiva e fica registrado' "$(val "SELECT (archived_at IS NOT NU
 # Arquivo: o que uma linha ainda cita nao sai do armazenamento
 val "INSERT INTO storage.objects(bucket_id,name) VALUES ('whatsapp-media','c1/foto da obra.jpg'),('whatsapp-media','c1/cancelada.jpg'),('stickers','u/f.png'),('team-chat-files','x/y.png'),('avatars','u/antigo.png')" >/dev/null
 val "INSERT INTO public.messages(media_url) VALUES ('https://x/storage/v1/object/public/whatsapp-media/c1/foto%20da%20obra.jpg'); UPDATE public.stickers SET image_url='https://x/storage/v1/object/public/stickers/u/f.png' WHERE id='$f'" >/dev/null
+val "INSERT INTO storage.objects(bucket_id,name) VALUES ('whatsapp-media','c1/audio.ogg')" >/dev/null
+eq 'arquivo em uso nao se move nem se sobrescreve; o solto sim' "$(como "$ana" "WITH m AS (UPDATE storage.objects SET name=name||'.x' WHERE bucket_id IN ('whatsapp-media','stickers','team-chat-files') RETURNING name) SELECT string_agg(name, ',') FROM m;")" 'c1/cancelada.jpg.x'
 como "$ana" "DELETE FROM storage.objects;" >/dev/null
-eq 'so sai arquivo que ninguem cita (e avatar trocado)' "$(val "SELECT string_agg(name, ',' ORDER BY name) FROM storage.objects")" 'c1/foto da obra.jpg,u/f.png,x/y.png'
+eq 'so sai arquivo que ninguem cita (e avatar trocado)' "$(val "SELECT string_agg(name, ',' ORDER BY name) FROM storage.objects")" 'c1/audio.ogg,c1/foto da obra.jpg,u/f.png,x/y.png'
 
 # Login: destravar zera e registra
 val "INSERT INTO public.login_attempts(email,attempt_count,locked_until) VALUES ('p@q.r',7,now()+interval '1 hour')" >/dev/null
