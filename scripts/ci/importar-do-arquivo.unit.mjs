@@ -33,13 +33,11 @@ async function cenario(t, quantos = 1, responde = {}) {
       chamadas.push(['PUT', url, Buffer.concat(partes).toString(), opcoes.headers['content-type']]);
       return new Response('{}', { status: responde.envio ?? 200 });
     }
-    const corpo = JSON.parse(opcoes.body);
-    const { action, message_id: id } = corpo;
+    const { action, message_id: id } = JSON.parse(opcoes.body);
     const esperada = createHmac('sha256', SEGREDO).update(`${opcoes.headers['x-timestamp']}.${opcoes.body}`).digest('hex');
     if (opcoes.headers['x-webhook-signature'] !== `sha256=${esperada}`) return json({ status: 'negado' }, 401);
-    chamadas.push(action === 'message' ? [action, corpo] : [action, id]);
+    chamadas.push([action, id]);
     if (responde[action]) return json(...responde[action]);
-    if (action === 'message') return json({ status: 'recuperada', message_id: `novo-${corpo.source_id}` });
     if (guardados.has(id)) return json({ status: 'ja_guardado' });
     if (action === 'prepare') return json({ status: 'enviar', upload_url: `${URL_BASE}/storage/v1/object/upload/sign/${id}?token=t`, content_type: 'application/pdf' });
     guardados.add(id);
@@ -98,27 +96,4 @@ test('não envia para endereço fora do projeto', async (t) => {
   const { ctx, itens, chamadas } = await cenario(t, 1, { prepare: [{ status: 'enviar', upload_url: 'https://outro.exemplo/x', content_type: 'application/pdf' }] });
   assert.deepEqual((await runPlan(ctx, itens)).totals, { endereco_de_envio_estranho: 1 });
   assert.equal(chamadas.some((c) => c[0] === 'PUT'), false);
-});
-
-test('mensagem que o Zapp nunca recebeu entra primeiro e o arquivo é ligado a ela', async (t) => {
-  const { ctx, itens, chamadas } = await cenario(t);
-  const { message_id: _sem, ...comArquivo } = itens[0];
-  const mensagem = { connection_id: 'c', phone: '5511988887777', content: '0.pdf', message_type: 'document', created_at: '2026-12-22T18:30:00Z' };
-  const fim = await runPlan(ctx, [{ ...comArquivo, mensagem }, { source: 'whaticket', source_id: 'w9', mensagem: { ...mensagem, message_type: 'text', content: 'oi' } }]);
-  assert.deepEqual(fim, { totals: { recuperada: 2 }, stopped: null });
-  assert.deepEqual(chamadas.map((c) => (c[0] === 'message' ? c[0] : `${c[0]} ${c[0] === 'PUT' ? '' : c[1]}`.trim())),
-    ['message', 'prepare novo-w0', 'PUT', 'confirm novo-w0', 'message']);
-  assert.deepEqual(chamadas[0][1], { action: 'message', source: 'whaticket', source_id: 'w0', ...mensagem });
-});
-
-test('sem --enviar a mensagem também não sai, e arquivo que falha fica registrado', async (t) => {
-  const { ctx, itens, chamadas } = await cenario(t, 1, { envio: 413 });
-  const item = { ...itens[0], message_id: undefined, mensagem: { content: 'x' } };
-  assert.deepEqual((await runPlan({ ...ctx, send: false }, [item])).totals, { conferido: 1 });
-  assert.equal(chamadas.length, 0);
-  assert.deepEqual((await runPlan(ctx, [item])).totals, { 'mensagem_entrou_sem_arquivo:envio_recusado_413': 1 });
-  // Arquivo que não serve não segura a mensagem.
-  chamadas.length = 0;
-  assert.deepEqual((await runPlan(ctx, [{ ...item, bytes: 1 }])).totals, { 'mensagem_entrou_sem_arquivo:copia_com_outro_tamanho': 1 });
-  assert.deepEqual(chamadas.map((c) => c[0]), ['message']);
 });

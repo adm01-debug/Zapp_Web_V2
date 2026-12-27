@@ -9,8 +9,6 @@
  *
  * Sem --enviar só confere os arquivos do plano contra o disco. Plano: um JSON por linha com
  * message_id, source, source_id, sha256, bytes, arquivo (relativo à raiz), file_name e mimetype.
- * Linha com `mensagem` no lugar de message_id é mensagem que o Zapp nunca recebeu: ela entra
- * primeiro, na data original, e o arquivo (se houver) é ligado a ela.
  * Rodar de novo é seguro: a função responde "ja_guardado" para o que já voltou. Para na terceira
  * falha seguida e na primeira recusa de acesso.
  */
@@ -23,9 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 export const MAX_BYTES = 100 * 1024 * 1024;
-const FINISHED = new Set(['recuperado', 'ja_guardado', 'recuperada', 'ja_importada', 'ja_existe']);
-/** Já estava lá: não gasta a cota do lote. */
-const ALREADY = new Set(['ja_guardado', 'ja_importada', 'ja_existe']);
+const FINISHED = new Set(['recuperado', 'ja_guardado']);
 
 export async function sha256File(file) {
   const hash = createHash('sha256');
@@ -61,9 +57,9 @@ export async function checkLocalFile(item, root) {
   }
 }
 
-/** Chamada assinada à função. Resposta sem corpo vira o código HTTP, nunca sucesso. */
-export async function postAction(ctx, payload) {
-  const body = JSON.stringify(payload);
+async function callFunction(ctx, action, item) {
+  const { message_id, source, source_id, sha256, bytes, file_name, mimetype } = item;
+  const body = JSON.stringify({ action, message_id, source, source_id, sha256, bytes, file_name, mimetype: mimetype ?? null });
   const response = await ctx.fetch(`${ctx.url}/functions/v1/import-archived-media`, {
     method: 'POST', headers: signedHeaders(ctx.secret, body, ctx.now?.()), body, signal: AbortSignal.timeout(120_000),
   });
@@ -71,30 +67,7 @@ export async function postAction(ctx, payload) {
   return { code: response.status, ...result, status: result.status ?? `http_${response.status}` };
 }
 
-function callFunction(ctx, action, item) {
-  const { message_id, source, source_id, sha256, bytes, file_name, mimetype } = item;
-  return postAction(ctx, action === 'message'
-    ? { action, source, source_id, ...item.mensagem }
-    : { action, message_id, source, source_id, sha256, bytes, file_name, mimetype: mimetype ?? null });
-}
-
-/**
- * Grava a mensagem que faltava e, se ela tiver arquivo, segue como qualquer outra. Arquivo que não pode
- * ir (grande demais, alterado na cópia) não segura a mensagem.
- */
-async function importMessage(ctx, item) {
-  const local = item.arquivo ? await checkLocalFile(item, ctx.root) : { status: 'conferido' };
-  if (!ctx.send) return { status: local.status, code: 0 };
-  const saved = await callFunction(ctx, 'message', item);
-  // `ja_existe` é a mensagem que chegou pelo caminho normal: o arquivo dela não é assunto daqui.
-  if (!item.arquivo || !['recuperada', 'ja_importada'].includes(saved.status)) return saved;
-  if (local.status !== 'conferido') return { status: `mensagem_entrou_sem_arquivo:${local.status}`, code: 0, message_id: saved.message_id };
-  const attached = await importItem(ctx, { ...item, mensagem: undefined, message_id: saved.message_id });
-  return FINISHED.has(attached.status) ? saved : { ...attached, message_id: saved.message_id, status: `mensagem_entrou_sem_arquivo:${attached.status}` };
-}
-
 export async function importItem(ctx, item) {
-  if (item.mensagem) return importMessage(ctx, item);
   const local = await checkLocalFile(item, ctx.root);
   if (!local.file || !ctx.send) return { status: local.status, code: 0 };
   const prepared = await callFunction(ctx, 'prepare', item);
@@ -125,12 +98,13 @@ export async function runPlan(ctx, items, { limit = Infinity, log = async () => 
       result = { status: 'sem_resposta', code: 0, detail: error?.name };
     }
     totals[result.status] = (totals[result.status] ?? 0) + 1;
-    await log({ message_id: result.message_id ?? item.message_id ?? null, source_id: item.source_id, status: result.status, em: new Date().toISOString() });
+    await log({ message_id: item.message_id, source_id: item.source_id, status: result.status, em: new Date().toISOString() });
     if (result.code === 401 || result.code === 503) return { totals, stopped: result.status };
     const ok = ctx.send ? FINISHED.has(result.status) : result.status === 'conferido';
     failures = ok ? 0 : failures + 1;
     if (failures >= 3) return { totals, stopped: 'tres_falhas_seguidas' };
-    if (!ALREADY.has(result.status)) done += 1;
+    // O que já estava guardado não gasta a cota do lote.
+    if (result.status !== 'ja_guardado') done += 1;
   }
   return { totals, stopped: null };
 }
