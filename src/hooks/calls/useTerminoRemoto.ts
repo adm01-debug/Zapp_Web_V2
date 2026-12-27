@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import { eventoDeFim, useCallSession } from '@/providers/CallSessionProvider';
 import { terminoRemotoDaChamada, type LinhaDeChamadaRealtime } from '@/lib/calls/terminoRemoto';
 
@@ -36,7 +37,7 @@ export function useTerminoRemoto(callIdEmCurso: string | null | undefined): void
     if (!callIdEmCurso) return;
 
     const canal = supabase
-      .channel(`termino-remoto-${callIdEmCurso}`)
+      .channel(uniqueRealtimeTopic(`termino-remoto-${callIdEmCurso}`))
       .on(
         'postgres_changes',
         {

@@ -107,7 +107,7 @@ export function SLAConfigTable() {
           <div className="space-y-4">
             <div>
               <Label className="text-xs font-medium">Nome</Label>
-              <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Ex: SLA Crítico" className="mt-1" />
+              <Input aria-label="Nome" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Ex: SLA Crítico" className="mt-1" />
             </div>
             <div>
               <Label className="text-xs font-medium">Prioridade</Label>

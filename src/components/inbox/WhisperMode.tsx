@@ -315,16 +315,17 @@ export function WhisperMode({ contactId, targetAgentId, className }: WhisperMode
   const destinoId = escolhido ?? targetAgentId ?? '';
 
   // Fetch whisper messages for this contact
-  const { data: whispers = [] } = useQuery({
+  const { data: whispers = [], isError: whispersFailed } = useQuery({
     queryKey: ['whispers', contactId],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('whisper_messages')
         .select('id, content, sender_id, target_agent_id, is_read, created_at, audio_path')
         .eq('contact_id', contactId)
         .order('created_at', { ascending: false })
         .limit(20);
 
+      if (error) throw error;
       if (!data) return [];
 
       // Get sender names
@@ -516,7 +517,9 @@ export function WhisperMode({ contactId, targetAgentId, className }: WhisperMode
 
       {/* Messages */}
       <div className="max-h-40 overflow-auto p-2 space-y-1.5">
-        {whispers.length === 0 ? (
+        {whispersFailed && whispers.length === 0 ? (
+          <p role="alert" className="text-xs text-destructive text-center py-2">Não foi possível carregar os sussurros</p>
+        ) : whispers.length === 0 ? (
           <p className="text-xs text-muted-foreground text-center py-2">Nenhum sussurro ainda</p>
         ) : (
           whispers.slice().reverse().map(w => (
