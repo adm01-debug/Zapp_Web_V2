@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderHook } from '@testing-library/react';
+import { renderHook, waitFor } from '@testing-library/react';
 
 const mockFrom = vi.fn();
 
@@ -79,9 +79,9 @@ describe('useGoalNotifications', () => {
     expect(mockFrom).not.toHaveBeenCalled();
   });
 
-  it('checks goals on mount when user present', () => {
+  it('checks goals on mount when user present', async () => {
     renderHook(() => useGoalNotifications());
-    expect(mockFrom).toHaveBeenCalledWith('profiles');
+    await waitFor(() => expect(mockFrom).toHaveBeenCalledWith('profiles'));
   });
 
   it('sets up interval for periodic checking', () => {

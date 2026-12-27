@@ -1,0 +1,279 @@
+/**
+ * Backend simulado da caixa de entrada para MEDIR quantos pedidos a tela faz ao abrir.
+ *
+ * Um login, 50 conversas com foto em bucket privado, atendentes, reações e tempo real
+ * respondendo como o servidor (Phoenix). Nada sai da máquina: todo pedido ao host da
+ * Supabase é atendido aqui e registrado, um a um, em `Medicao.pedidos`.
+ *
+ * Por que existe: em 22/12/2026 um único login levou o banco de 316 para 1.564 pedidos
+ * por minuto e ele caiu por 55 minutos.
+ */
+import type { BrowserContext, Page, Route } from '@playwright/test';
+import { FAKE_USER_ID, installFakeSession } from './talkx-demo';
+import { SUPABASE_STORAGE_KEY, SUPABASE_URL } from './supabase-env';
+
+export interface Pedido {
+  /** Milissegundos desde o início da navegação. */
+  t: number;
+  metodo: string;
+  /** Endereço sem ids nem filtros (ex.: `rest/v1/contacts`, `storage/v1/object/sign/avatars`). */
+  endereco: string;
+  url: string;
+  corpo?: string | null;
+}
+
+export interface Medicao {
+  pedidos: Pedido[];
+  /** Verificações de CORS (OPTIONS) feitas pelo navegador, contadas pelo protocolo dele. */
+  opcoes: number;
+  /** Conexões de tempo real abertas e canais pedidos em cada uma. */
+  conexoesTempoReal: number;
+  canais: string[];
+  errosPagina: string[];
+  inicio: number;
+  /** Entrega um evento do banco a todos os canais que escutam a tabela. */
+  emitir: (tabela: string, tipo: 'INSERT' | 'UPDATE', novo: Record<string, unknown>, antigo?: Record<string, unknown>) => void;
+}
+
+const TOTAL_CONVERSAS = 50;
+const AGORA = Date.now();
+const uuid = (prefixo: string, n: number) => `${prefixo}0000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const iso = (minutosAtras: number) => new Date(AGORA - minutosAtras * 60_000).toISOString();
+const foto = (nome: string) => `${SUPABASE_URL}/storage/v1/object/public/avatars/${nome}.jpg`;
+
+const FILAS = [1, 2, 3].map((n) => ({
+  id: uuid('f11a', n), name: `Fila ${n}`, color: '#3b82f6', description: null, is_active: true,
+  max_wait_time_minutes: 30, priority: n, created_at: iso(9000), updated_at: iso(9000), created_by: null,
+}));
+
+const PERFIS = [
+  { n: 0, id: FAKE_USER_ID, name: 'Atendente Teste' },
+  ...[1, 2, 3, 4, 5, 6].map((n) => ({ n, id: uuid('a9e0', n), name: `Colega ${n}` })),
+].map(({ n, id, name }) => ({
+  id, user_id: id, name, nickname: null, email: `pessoa${n}@test.local`, role: n === 0 ? 'admin' : 'agent',
+  avatar_url: foto(`perfis/${n}`), is_active: true, access_level: null, birthday: null, can_download: false,
+  created_at: iso(9000), updated_at: iso(9000), department: 'Comercial', department_id: null, job_title: 'Vendas',
+  max_chats: 10, permissions: null, phone: null, session_invalidated_at: null, signature: null,
+}));
+
+const CONEXOES = [1, 2, 3].map((n) => ({
+  id: uuid('c0e0', n), name: `Conexão ${n}`, phone_number: `551199999000${n}`, instance_id: `inst-${n}`,
+  status: 'connected', is_default: n === 1, health_status: 'healthy', health_reason: null, health_response_ms: 90,
+  last_health_check: iso(1), capabilities: {}, created_at: iso(9000), updated_at: iso(1), created_by: null,
+  farewell_enabled: false, farewell_message: null, qr_code: null, retry_count: 0, max_retries: 5,
+  auto_reconnect_enabled: true, battery_level: null, is_plugged: null, reconnect_interval_seconds: 30,
+  reconnect_max_attempts: 5, instance_token_secret_id: null,
+}));
+
+export const CONTATOS = Array.from({ length: TOTAL_CONVERSAS }, (_, i) => i + 1).map((n) => ({
+  id: uuid('c0a7', n), name: `Cliente ${String(n).padStart(2, '0')}`, surname: null, nickname: null,
+  phone: `55119${String(80000000 + n)}`, phone_search_digits: `119${80000000 + n}`, email: `cliente${n}@test.local`,
+  avatar_url: foto(`contatos/${n}`), avatar_fetch_attempted_at: null, company: `Empresa ${n}`, job_title: null,
+  assigned_to: n % 7 === 0 ? null : PERFIS[n % 7].id, queue_id: FILAS[n % 3].id, whatsapp_connection_id: CONEXOES[n % 3].id,
+  channel_type: 'whatsapp', channel_connection_id: null, contact_type: n % 5 === 0 ? 'fornecedor' : 'cliente', group_category: null,
+  conversation_status: 'open', conversation_status_changed_at: iso(n * 3), tags: ['vip'], notes: null,
+  ai_priority: 'normal', ai_sentiment: 'neutral', ai_projection_analysis_id: null, ai_projection_updated_at: null,
+  anonymized_at: null, blocked_at: null, blocked_by: null, city: null, state: null, address: null, address_number: null,
+  neighborhood: null, postal_code: null, latitude: null, longitude: null, consent_status: null, deleted_at: null,
+  is_lid_legacy: false, last_seen_at: null, lead_origin: null, lead_score: 10, risk_score: 0, presence_status: null,
+  presence_updated_at: null, zapp_ultimo_sinal_em: null, created_at: iso(5000 + n), updated_at: iso(n * 3),
+  conversation_sla: [{ first_message_at: iso(n * 3 + 20), first_response_at: iso(n * 3 + 15), first_response_breached: false }],
+}));
+
+/** 12 mensagens por conversa; a mais recente é do cliente e está sem ler em 1 a cada 3. */
+const MENSAGENS = CONTATOS.flatMap((contato, i) => Array.from({ length: 12 }, (_, k) => {
+  const doCliente = k % 2 === 0;
+  return {
+    id: uuid('d5a0', i * 100 + k), contact_id: contato.id, content: `Mensagem ${k} de ${contato.name}`,
+    created_at: iso((i + 1) * 3 + k), updated_at: iso((i + 1) * 3 + k), sender: doCliente ? 'contact' : 'agent',
+    agent_id: doCliente ? null : PERFIS[1].id, is_read: !(k === 0 && i % 3 === 0), status: doCliente ? 'received' : 'read',
+    status_updated_at: null, message_type: 'text', media_url: null, media_type: null, media_mimetype: null,
+    media_filename: null, media_size: null, media_meta: null, caption: null, external_id: `ext-${i}-${k}`,
+    client_message_id: null, is_deleted: false, is_edited: false, link_preview: null, reply_to_id: null, ptt: false,
+    transcription: null, transcription_status: null, transcribed_at: null, whatsapp_connection_id: contato.whatsapp_connection_id,
+    whatsapp_group_id: null, sender_display_name: null, sender_participant_jid: null, channel_type: 'whatsapp',
+    channel_connection_id: null, anonymized_at: null, audio_meme_id: null, manually_resolved_at: null,
+    delivery_attempt_count: 0, delivery_claim_expires_at: null, delivery_claim_token: null, delivery_claimed_at: null,
+    delivery_claimed_by: null, delivery_last_claim_token: null, delivery_post_started_at: null,
+  };
+})).sort((a, b) => b.created_at.localeCompare(a.created_at));
+
+export function mensagemNova(n: number, contato = CONTATOS[n % TOTAL_CONVERSAS]): Record<string, unknown> {
+  const agora = new Date().toISOString();
+  return { ...MENSAGENS[0], id: uuid('e7e0', n), external_id: `vivo-${n}`, contact_id: contato.id, content: `Ao vivo ${n}`, created_at: agora, updated_at: agora, sender: 'contact', agent_id: null, is_read: false };
+}
+
+const PERMISSAO = { id: 'perm-1', name: 'inbox.view', description: null, category: 'geral' };
+const BOOT = {
+  profile: PERFIS[0], roles: ['admin'], permissions: [PERMISSAO],
+  role_permissions: [{ role: 'admin', permission_id: PERMISSAO.id, permission: PERMISSAO }],
+  global_settings: [], user_settings: { onboarding_completed: true }, departments: [], unread_notifications: 0,
+  fetched_at: new Date(AGORA).toISOString(),
+};
+
+const RPCS: Record<string, unknown> = {
+  app_bootstrap: BOOT,
+  // Tudo ligado: é o pior caso de pedidos para um login.
+  evaluate_feature_flags: ['crm.integration', 'inbox.status-fsm', 'inbox.talk-me', 'video_call'],
+  user_has_permission: true, is_admin_or_supervisor: true, current_profile_id: FAKE_USER_ID,
+  inbox_unread_total: 17, get_visible_agent_ids: PERFIS.map((p) => p.id),
+  get_team_profiles: PERFIS,
+  get_team_inbox: [{
+    conversation_id: uuid('7ea0', 1), conversation_name: 'Equipe', conversation_type: 'group', department_id: null,
+    is_muted: false, last_message_at: iso(5), last_message_text: 'oi', last_sender_id: PERFIS[1].id, member_count: 5, unread_count: 2,
+  }],
+  talk_me_list_queues: FILAS.map((f) => ({ queue_id: f.id, queue_name: f.name, queue_color: f.color, waiting_count: 1, oldest_waiting_at: iso(9) })),
+  my_network_status: { allowed: true },
+};
+
+/** Tabelas com linhas; o resto responde vazio (como o banco faz quando não há registro). */
+const TABELAS: Record<string, Record<string, unknown>[]> = {
+  contacts: CONTATOS, messages: MENSAGENS, profiles: PERFIS, queues: FILAS, whatsapp_connections: CONEXOES,
+  whatsapp_connections_public: CONEXOES, whatsapp_connections_safe: CONEXOES,
+  user_roles: [{ role: 'admin', user_id: FAKE_USER_ID }],
+  user_settings: [{ user_id: FAKE_USER_ID, onboarding_completed: true }],
+  queue_members: FILAS.map((f, n) => ({ id: uuid('b0b0', n), queue_id: f.id, profile_id: FAKE_USER_ID, is_active: true, profiles: PERFIS[0] })),
+  feature_flags: ['crm.integration', 'inbox.status-fsm', 'inbox.talk-me', 'video_call'].map((key) => ({ key, enabled: true, description: null, updated_at: iso(1) })),
+};
+
+/** Filtros `eq`/`in`/`is` do PostgREST: o suficiente para a tela receber só o que pediu. */
+function filtrar(linhas: Record<string, unknown>[], params: URLSearchParams): Record<string, unknown>[] {
+  let saida = linhas;
+  for (const [coluna, valor] of params) {
+    if (['select', 'order', 'limit', 'offset', 'or', 'and', 'on_conflict'].includes(coluna) || coluna.includes('.')) continue;
+    if (valor.startsWith('eq.')) saida = saida.filter((l) => !(coluna in l) || String(l[coluna]) === valor.slice(3));
+    else if (valor.startsWith('in.(')) {
+      const alvo = new Set(valor.slice(4, -1).split(',').map((v) => v.replace(/^"|"$/g, '')));
+      saida = saida.filter((l) => !(coluna in l) || alvo.has(String(l[coluna])));
+    } else if (/^(gt|gte)\./.test(valor)) saida = saida.filter((l) => !(coluna in l) || String(l[coluna]) >= valor.slice(valor.indexOf('.') + 1));
+    else if (/^(lt|lte)\./.test(valor)) saida = saida.filter((l) => !(coluna in l) || String(l[coluna]) < valor.slice(valor.indexOf('.') + 1));
+  }
+  const limite = Number(params.get('limit') ?? 1000);
+  return saida.slice(0, limite);
+}
+
+export function enderecoDe(url: string): string {
+  const { pathname } = new URL(url);
+  const caminho = pathname.replace(/^\//, '');
+  if (caminho.startsWith('storage/v1/object/')) return caminho.split('/').slice(0, 5).join('/');
+  return caminho;
+}
+
+async function responder(route: Route): Promise<void> {
+  const pedido = route.request();
+  const url = new URL(pedido.url());
+  const metodo = pedido.method();
+  const json = (corpo: unknown, status = 200, headers: Record<string, string> = {}) => route.fulfill({
+    status, contentType: 'application/json',
+    headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', ...headers },
+    body: metodo === 'HEAD' ? '' : JSON.stringify(corpo),
+  });
+  const caminho = url.pathname;
+  if (caminho.startsWith('/auth/v1/user')) return json({ id: FAKE_USER_ID, aud: 'authenticated', role: 'authenticated', email: 'visual@test.local', app_metadata: { provider: 'email' }, user_metadata: {}, identities: [], factors: [], created_at: iso(9000) });
+  if (caminho.startsWith('/auth/v1/')) return json({});
+  if (caminho.startsWith('/storage/v1/object/sign/')) {
+    const [bucket, ...resto] = caminho.slice('/storage/v1/object/sign/'.length).split('/');
+    if (metodo === 'GET') return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>' });
+    if (resto.length) return json({ signedURL: `/object/sign/${bucket}/${resto.join('/')}?token=t` });
+    const { paths = [] } = (pedido.postDataJSON() ?? {}) as { paths?: string[] };
+    return json(paths.map((path) => ({ path, error: null, signedURL: `/object/sign/${bucket}/${path}?token=t` })));
+  }
+  if (caminho.startsWith('/rest/v1/rpc/')) return json(RPCS[caminho.slice('/rest/v1/rpc/'.length)] ?? null);
+  if (caminho.startsWith('/rest/v1/')) {
+    if (metodo !== 'GET' && metodo !== 'HEAD') return json([], metodo === 'POST' ? 201 : 200);
+    const linhas = filtrar(TABELAS[caminho.slice('/rest/v1/'.length)] ?? [], url.searchParams);
+    const objeto = (pedido.headers()['accept'] ?? '').includes('pgrst.object');
+    if (objeto && linhas.length === 0) return json({ code: 'PGRST116', message: 'no rows', details: 'The result contains 0 rows', hint: null }, 406);
+    return json(objeto ? linhas[0] : linhas, 200, { 'content-range': linhas.length ? `0-${linhas.length - 1}/${linhas.length}` : '*/0' });
+  }
+  return json({});
+}
+
+type Escuta = { enviar: (evento: string, payload: unknown) => void; bindings: { id: number; table?: string }[]; topico: string };
+
+/** Servidor de tempo real: aceita canal, responde batimento e entrega eventos do banco. */
+async function simularTempoReal(page: Page, medicao: Medicao): Promise<void> {
+  const escutas = new Set<Escuta>();
+  let proximoId = 1;
+  await page.routeWebSocket((url) => url.pathname.startsWith('/realtime/v1'), (ws) => {
+    medicao.conexoesTempoReal += 1;
+    const doSocket = new Map<string, Escuta>();
+    ws.onClose(() => { for (const escuta of doSocket.values()) escutas.delete(escuta); });
+    ws.onMessage((bruta) => {
+      if (typeof bruta !== 'string') return;
+      const lida = JSON.parse(bruta) as unknown;
+      const emLista = Array.isArray(lida);
+      const m = emLista
+        ? { join_ref: lida[0], ref: lida[1], topic: String(lida[2]), event: String(lida[3]), payload: lida[4] }
+        : lida as { join_ref?: unknown; ref: unknown; topic: string; event: string; payload: unknown };
+      const mandar = (topic: string, event: string, payload: unknown, ref: unknown = null, joinRef: unknown = null) =>
+        ws.send(JSON.stringify(emLista ? [joinRef, ref, topic, event, payload] : { topic, event, payload, ref, join_ref: joinRef }));
+      let resposta: unknown = {};
+      if (m.event === 'phx_join') {
+        medicao.canais.push(m.topic);
+        const config = (m.payload as { config?: { postgres_changes?: Record<string, unknown>[] } }).config;
+        const bindings = (config?.postgres_changes ?? []).map((b) => ({ ...b, id: proximoId++ }));
+        const escuta: Escuta = { topico: m.topic, bindings, enviar: (evento, payload) => mandar(m.topic, evento, payload) };
+        doSocket.set(m.topic, escuta);
+        escutas.add(escuta);
+        resposta = { postgres_changes: bindings };
+      } else if (m.event === 'phx_leave') {
+        const escuta = doSocket.get(m.topic);
+        if (escuta) { escutas.delete(escuta); doSocket.delete(m.topic); }
+      }
+      mandar(m.topic, 'phx_reply', { status: 'ok', response: resposta }, m.ref, m.join_ref);
+      if (m.event === 'phx_join') mandar(m.topic, 'system', { status: 'ok', extension: 'postgres_changes', message: 'Subscribed to PostgreSQL', channel: m.topic.replace('realtime:', '') });
+    });
+  });
+  medicao.emitir = (tabela, tipo, novo, antigo = {}) => {
+    for (const escuta of escutas) {
+      const ids = escuta.bindings.filter((b) => b.table === tabela).map((b) => b.id);
+      if (!ids.length) continue;
+      const columns = Object.keys(novo).map((name) => ({ name, type: Array.isArray(novo[name]) ? '_text' : typeof novo[name] === 'boolean' ? 'bool' : 'text' }));
+      escuta.enviar('postgres_changes', { ids, data: { schema: 'public', table: tabela, type: tipo, commit_timestamp: new Date().toISOString(), columns, record: novo, old_record: antigo, errors: null } });
+    }
+  };
+}
+
+export async function prepararMedicao(context: BrowserContext, page: Page): Promise<Medicao> {
+  const medicao: Medicao = {
+    pedidos: [], opcoes: 0, conexoesTempoReal: 0, canais: [], errosPagina: [], inicio: Date.now(), emitir: () => undefined,
+  };
+  page.on('pageerror', (erro) => medicao.errosPagina.push(erro.message));
+  // Nada além do app sai da máquina (fontes, mapas, telemetria).
+  await context.route((url) => !['127.0.0.1', 'localhost'].includes(url.hostname), (route) => route.abort());
+  await context.route((url) => url.origin === SUPABASE_URL, async (route) => {
+    const pedido = route.request();
+    const endereco = enderecoDe(pedido.url());
+    // A foto em si (GET da URL assinada) vai ao armazenamento/CDN pelo <img>, sem banco: fica fora da conta.
+    const imagem = pedido.method() === 'GET' && endereco.startsWith('storage/v1/object/');
+    if (!imagem) medicao.pedidos.push({ t: Date.now() - medicao.inicio, metodo: pedido.method(), endereco, url: pedido.url(), corpo: pedido.postData() });
+    await responder(route);
+  });
+  await simularTempoReal(page, medicao);
+  await installFakeSession(page);
+  // `session_id` no token: sem ele o app pula o aviso de dispositivo novo, que existe no login real.
+  await page.addInitScript((chave) => {
+    const sessao = JSON.parse(localStorage.getItem(chave) ?? '{}') as { access_token: string };
+    const partes = sessao.access_token.split('.');
+    const claims = JSON.parse(atob(partes[1].replace(/-/g, '+').replace(/_/g, '/'))) as Record<string, unknown>;
+    partes[1] = btoa(JSON.stringify({ ...claims, session_id: 'sessao-medicao' })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    localStorage.setItem(chave, JSON.stringify({ ...sessao, access_token: partes.join('.') }));
+  }, SUPABASE_STORAGE_KEY);
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Network.enable');
+  cdp.on('Network.requestWillBeSent', (evento) => {
+    if (evento.request.method === 'OPTIONS' && evento.request.url.startsWith(SUPABASE_URL)) medicao.opcoes += 1;
+  });
+  return medicao;
+}
+
+/** Contagem por endereço, do maior para o menor. */
+export function porEndereco(pedidos: Pedido[]): [string, number][] {
+  const conta = new Map<string, number>();
+  for (const p of pedidos) {
+    const chave = `${p.metodo} ${p.endereco}`;
+    conta.set(chave, (conta.get(chave) ?? 0) + 1);
+  }
+  return [...conta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
