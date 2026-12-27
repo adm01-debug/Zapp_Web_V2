@@ -232,6 +232,7 @@ export function EmailChatReplyBar({
 
         {(mode === 'forward' || mode === 'new') && (
           <Input
+            aria-label="Destinatário"
             value={to}
             onChange={(e) => setTo(e.target.value)}
             placeholder="email@destinatario.com"
@@ -246,12 +247,13 @@ export function EmailChatReplyBar({
         )}
       </div>
 
-      {mode === 'new' && <Input value={newSubject} onChange={(event) => setNewSubject(event.target.value)} placeholder="Assunto do email" className="h-8 border-input bg-input text-xs text-foreground" />}
+      {mode === 'new' && <Input aria-label="Assunto do email" value={newSubject} onChange={(event) => setNewSubject(event.target.value)} placeholder="Assunto do email" className="h-8 border-input bg-input text-xs text-foreground" />}
 
       {/* Input area */}
       <div className="flex items-end gap-2">
         <div className="flex-1 relative">
           <Textarea
+            aria-label="Mensagem do email"
             ref={textareaRef}
             value={body}
             onChange={(e) => setBody(e.target.value)}

@@ -193,7 +193,7 @@ test.describe('alvos de toque 44px — celular (ponteiro grosso)', () => {
 
   test('checkbox de seleção e fechar do dialog têm área de toque de 44x44 sem inflar o desenho', async ({ page }) => {
     // ── Checkbox de seleção do contato (vista Cards, padrão da tela) ──
-    await page.getByTitle('Cards').click();
+    await page.getByRole('button', { name: 'Cards de contatos', exact: true }).click();
     await expect(contactCards(page)).toHaveCount(2);
     const checkbox = page.getByRole('checkbox', { name: 'Selecionar Ana Teste' });
     await expect(checkbox).toBeVisible();
@@ -264,7 +264,7 @@ test.describe('alvos de toque 44px — desktop (ponteiro fino)', () => {
   test('ponteiro fino: nada muda no visual — os alvos continuam compactos', async ({ page }) => {
     expect(await page.evaluate(() => window.matchMedia('(pointer: coarse)').matches)).toBe(false);
 
-    await page.getByTitle('Cards').click();
+    await page.getByRole('button', { name: 'Cards de contatos', exact: true }).click();
     await expect(contactCards(page)).toHaveCount(2);
     const c = await caixa(page.getByRole('checkbox', { name: 'Selecionar Ana Teste' }), 'checkbox de seleção');
     expect(c.width, `largura do checkbox no desktop: ${c.width}px`).toBeLessThanOrEqual(24);
