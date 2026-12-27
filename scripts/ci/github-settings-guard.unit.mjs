@@ -33,6 +33,8 @@ const REGRAS_OK = BASELINE.rulesets.map((r, i) => ({
   id: i + 1,
   name: r.nome,
   enforcement: r.situacao,
+  target: 'branch',
+  bypass_actors: [],
   conditions: { ref_name: { include: r.ramos, exclude: [] } },
   rules: [{ type: 'required_status_checks', parameters: { required_status_checks: r.verificacoes.map((context) => ({ context })) } }],
 }));
@@ -236,6 +238,14 @@ describe('settings-guard: regra de protecao', () => {
     desligada: [{ ...trava, enforcement: 'disabled' }],
     'em outro ramo': [{ ...trava, conditions: { ref_name: { include: ['refs/heads/outro'] } } }],
     'sem a verificacao exigida': [{ ...trava, rules: [] }],
+    'exclui a main': [{ ...trava, conditions: { ref_name: { ...trava.conditions.ref_name, exclude: ['refs/heads/main'] } } }],
+    'alguem pode pular': [{ ...trava, bypass_actors: [{ actor_type: 'RepositoryRole', actor_id: 5, bypass_mode: 'always' }] }],
+    'vale para etiqueta': [{ ...trava, target: 'tag' }],
+    'duas com o mesmo nome, a primeira desligada': [{ ...trava, id: 98, enforcement: 'disabled' }, trava],
+    'duas iguais com o mesmo nome': [trava, { ...trava, id: 98 }],
+    'verificacao presa a outro app': [{
+      ...trava, rules: [{ type: 'required_status_checks', parameters: { required_status_checks: [{ context: 'Liberacao de banco', integration_id: 42 }] } }],
+    }],
     'uma a mais': [...REGRAS_OK, { ...trava, id: 99, name: 'nova' }],
   };
   for (const [caso, regras] of Object.entries(casos)) {
@@ -246,6 +256,14 @@ describe('settings-guard: regra de protecao', () => {
       assert.ok(!r.out.includes('nao escreve em configuracao'), `tentou mexer na regra:\n${r.out}`);
     });
   }
+
+  it('sem enxergar quem pode pular a regra, declara ponto cego em vez de OK', () => {
+    const { bypass_actors: _oculto, ...semCampo } = trava;
+    const r = rodarGuard('ok', { regras: [semCampo] });
+    assert.equal(r.code, 0, r.out);
+    assert.ok(r.out.includes('rulesets: PARCIALMENTE VERIFICAVEL') && r.out.includes('bypass_actors'), `escondeu o ponto cego:\n${r.out}`);
+    assert.ok(!r.out.includes('Perimetro OK'), r.out);
+  });
 });
 
 describe('settings-guard: ponto cego (E95, W04, W05)', () => {

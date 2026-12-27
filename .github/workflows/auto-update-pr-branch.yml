@@ -37,8 +37,8 @@ on:
 # fila-merge.mjs livre para atualizar e, com allow_auto_merge ja true, ate mergear
 # sozinha a primeira PR de #1922/#1930 (auto-merge ligado desde 14-15/10, sem revisao,
 # sem checks obrigatorios). A condicao de reativacao era F3, e ela foi cumprida:
-# `branches/main/protection` responde `strict=true` com 4 required checks (verificado em
-# 24/11/2026), entao nenhuma PR entra sem os checks e sem o review exigido.
+# `branches/main/protection` responde com 4 required checks (verificado em 24/11/2026;
+# `strict` foi desligado em 27/12/2026, com revisao em 15/01/2027), entao nenhuma PR entra sem os checks e sem o review exigido.
   push:
     branches: [main]
   schedule:

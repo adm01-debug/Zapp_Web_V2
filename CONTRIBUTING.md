@@ -68,7 +68,7 @@ Todo PR deve passar estes checks antes do merge:
 | `Contrato DB offline` | `db-guard.yml` |
 | `🎭 E2E Tests (Playwright)` | `ci.yml` |
 
-`strict=true` está ligado: a branch do PR precisa estar atualizada com a `main` antes que os checks sejam aceitos.
+`strict` está desligado desde 27/12/2026, por decisão da coordenação, com revisão em 15/01/2027: a branch do PR não precisa estar atualizada com a `main`, mas não pode ter conflito.
 
 ## Padrão de commits
 
