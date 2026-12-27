@@ -14,7 +14,9 @@
 --   9) agendada para contato bloqueado não entra na fila;
 --   10) com duas automações de inatividade, cada uma só dispara no próprio tempo;
 --   11) 'send_notification' grava o aviso para o responsável (ou admin/supervisor quando
---       não há responsável) e o mesmo aviso não se repete.
+--       não há responsável) e o mesmo aviso não se repete;
+--   12) 'close_conversation' sem motivo encerra como 'resolved' ('inactivity' no gatilho
+--       de tempo parado).
 --
 -- COMO RODA (banco LOCAL/descartável, nunca produção):
 --   psql -v ON_ERROR_STOP=1 -f supabase/tests/envio_agendadas_automacoes.sql
@@ -290,6 +292,32 @@ BEGIN
            WHERE metadata ->> 'contact_id' = 'e4000000-0000-0000-0000-0000000000a8'
              AND user_id = 'e1000000-0000-0000-0000-0000000000a1'
              AND title = 'Automacao: Aviso' AND message = 'Cliente escreveu') = 1, 'sem responsável: admin';
+END $$;
+
+-- 12) 'close_conversation' sem motivo grava o mesmo padrão da tela
+UPDATE public.automations SET is_active = false;
+SET LOCAL session_replication_role = replica;
+INSERT INTO public.contacts (id, name, phone, conversation_status) VALUES
+  ('e4000000-0000-0000-0000-0000000000b1', 'Iara', '5511988880011', 'open'),
+  ('e4000000-0000-0000-0000-0000000000b2', 'Juca', '5511988880012', 'open');
+INSERT INTO public.messages (contact_id, sender, content, message_type, status, created_at) VALUES
+  ('e4000000-0000-0000-0000-0000000000b2', 'contact', 'oi', 'text', 'delivered', now() - interval '10 minutes');
+SET LOCAL session_replication_role = origin;
+INSERT INTO public.automations (name, trigger_type, trigger_config, actions, is_active) VALUES
+  ('Fecha', 'new_message', '{}', '[{"type":"close_conversation","config":{}}]', true),
+  ('Fecha parado', 'time_inactive', '{"minutes":"5"}', '[{"type":"close_conversation","config":{}}]', true);
+-- Em produção o dono é postgres (o guard de client_request_id só aceita postgres/service_role).
+ALTER FUNCTION public.close_conversation_atomic(uuid, uuid, text, text, text, text) OWNER TO postgres;
+SELECT public.run_automations('new_message', 'e4000000-0000-0000-0000-0000000000b1', 'tchau', 'fecha:1');
+SELECT public.run_automations('time_inactive', m.contact_id, NULL, 'time_inactive:' || m.id::text)
+  FROM public.messages m WHERE m.contact_id = 'e4000000-0000-0000-0000-0000000000b2';
+DO $$
+BEGIN
+  ASSERT (SELECT array_agg(close_reason ORDER BY contact_id) FROM public.conversation_closures
+           WHERE contact_id IN ('e4000000-0000-0000-0000-0000000000b1', 'e4000000-0000-0000-0000-0000000000b2'))
+         = ARRAY['resolved', 'inactivity'],
+    (SELECT string_agg(actions_skipped::text, ' ') FROM public.automation_executions
+      WHERE contact_id IN ('e4000000-0000-0000-0000-0000000000b1', 'e4000000-0000-0000-0000-0000000000b2'));
 END $$;
 
 -- 8) ACL

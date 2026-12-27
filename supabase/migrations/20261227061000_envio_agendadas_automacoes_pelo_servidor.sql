@@ -601,7 +601,8 @@ BEGIN
             PERFORM public.close_conversation_atomic(
               p_contact_id,
               gen_random_uuid(),
-              COALESCE(v_action->'config'->>'reason', 'automation'),
+              COALESCE(v_action->'config'->>'reason',
+                       CASE WHEN v_automation.trigger_type = 'time_inactive' THEN 'inactivity' ELSE 'resolved' END),
               NULL, NULL,
               'Encerrado pela automacao ' || v_automation.name
             );
