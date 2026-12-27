@@ -39,7 +39,8 @@ export function useMonitoringActions(fetchData: () => Promise<void>) {
       const latency = Math.round(performance.now() - start);
       if (error) throw error;
       await new Promise(r => setTimeout(r, 1000));
-      const { data: msg } = await supabase.from('messages').select('id').eq('external_id', testId).maybeSingle();
+      const { data: msg, error: msgError } = await supabase.from('messages').select('id').eq('external_id', testId).maybeSingle();
+      if (msgError) throw new Error(`Não foi possível confirmar se a mensagem de teste chegou (${motivoDeErro(msgError)})`);
       // Este teste grava uma mensagem de verdade na inbox e conta com o delete para limpá-la.
       // `messages` tem GRANT DELETE para `authenticated` mas NENHUMA policy de DELETE (medido no
       // banco oficial em 20/12/2026: 3 policies, nenhuma de DELETE), e quando a RLS barra um

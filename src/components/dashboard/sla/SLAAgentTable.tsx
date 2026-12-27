@@ -53,7 +53,7 @@ export function SLAAgentTable({ agents }: SLAAgentTableProps) {
           <div className="flex items-center gap-2 shrink-0">
             <div className="relative">
               <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Buscar agente"
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(0); }}
                 placeholder="Buscar agente..."
@@ -119,6 +119,7 @@ export function SLAAgentTable({ agents }: SLAAgentTableProps) {
             </p>
             <div className="flex items-center gap-1">
               <button
+                aria-label="Página anterior"
                 type="button"
                 disabled={currentPage === 0}
                 onClick={() => setPage((p) => Math.max(p - 1, 0))}
@@ -137,6 +138,7 @@ export function SLAAgentTable({ agents }: SLAAgentTableProps) {
                 </button>
               ))}
               <button
+                aria-label="Próxima página"
                 type="button"
                 disabled={currentPage >= totalPages - 1}
                 onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}

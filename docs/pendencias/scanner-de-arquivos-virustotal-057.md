@@ -1,6 +1,6 @@
-# 057 — Scanner de arquivos (VirusTotal)
+# 057 — Scanner de arquivos (antivírus próprio)
 
-- **Estado**: BLOQUEADO
+- **Estado**: código pronto (E019); **o antivírus ainda não está instalado** — passos em `docs/security/scanner-de-arquivos-segredo.md`
 - **Prioridade**: P2
 - **Anexo**: 07 · **Seção**: 3.5 Paridade V1/V3 (100) — blocos da área (1, 2, 4, 5, 6, 10); blocos 3/7/8/9 resumidos
 
@@ -15,8 +15,17 @@ Scanner de arquivos (VirusTotal).
 - **Estado reportado pela auditoria** (12/10/2026): BLOQUEADO.
 - **Planejado**: upload seguro
 - **Existe hoje** (evidência da auditoria): quarentena UI; sem scanner
-- **Falta**: decisão/chave
+- **Falta**: servidor com 4 GB livres, stack ClamAV, segredos `CLAMAV_SCAN_URL`/`CLAMAV_SCAN_AUTH`, deploy e teste EICAR
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+## O que foi feito (E019)
+
+- Edge `supabase/functions/file-security-scanner` (contrato `file-security-scanner@v1`): auth antes de qualquer efeito, 5/min por usuário, varredura no ClamAV próprio antes da gravação, veredito falha fechada.
+- Contrato do corpo em `supabase/functions/_shared/schemas.ts`; carrega só `contract` + `data_base64` (sem nome, sem caminho, sem contato).
+- Front: `src/services/fileSecurityScanner.service.ts` chamado por `useFileUploadLogic.ts` (envio imediato e fila) e `ChatPanel.tsx` (anexo agendado), antes do `storage.upload`. Bloqueado não grava nada; liberado com aviso mostra o motivo.
+- `supabase/config.toml` com `[functions.file-security-scanner] verify_jwt = true`.
+- Instalação e segredos em `docs/security/scanner-de-arquivos-segredo.md`.
+- Testes: `supabase/functions/file-security-scanner/index.test.ts` (15 cenários) e `src/services/__tests__/fileSecurityScanner.service.test.ts` + casos E019 em `src/components/inbox/__tests__/useFileUploadLogic.test.tsx`.
 
 ## Camadas afetadas
 

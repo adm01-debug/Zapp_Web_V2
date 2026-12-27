@@ -30,7 +30,13 @@ vi.mock('@/integrations/supabase/client', () => {
   const makeChain = (result: { data: unknown; error: unknown }) => {
     const chain = {
       select: () => chain,
-      order: () => Promise.resolve(result),
+      order: () => chain,
+      // Página do PostgREST: devolve só o intervalo pedido.
+      range: (from: number, to: number) => Promise.resolve({
+        ...result,
+        data: Array.isArray(result.data) ? result.data.slice(from, to + 1) : result.data,
+      }),
+      then: (ok: (r: typeof result) => unknown) => Promise.resolve(result).then(ok),
     };
     return chain;
   };
@@ -208,6 +214,18 @@ describe('useForwardMessage — carga dos destinos ao abrir', () => {
 });
 
 describe('useForwardMessage — filtro de busca', () => {
+  it('acha contato que está depois dos 1.000 primeiros', async () => {
+    mocks.contactsResult = {
+      data: Array.from({ length: 2300 }, (_, i) => contact(`c${i}`, `Contato ${i}`)),
+      error: null,
+    };
+    const { result } = renderFwd();
+    await waitFor(() => expect(result.current.filteredContacts).toHaveLength(2300));
+
+    act(() => result.current.setSearchQuery('Contato 2299'));
+    expect(result.current.filteredContacts.map((c) => c.id)).toEqual(['c2299']);
+  });
+
   it('filtra contatos por nome sem diferenciar maiúsculas e por telefone', async () => {
     mocks.contactsResult = {
       data: [contact('c1', 'Ana Silva', '+5511911112222'), contact('c2', 'Bruno Souza', '+5532988887777')],

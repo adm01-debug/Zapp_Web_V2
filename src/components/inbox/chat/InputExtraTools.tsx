@@ -81,7 +81,7 @@ export function InputExtraTools({
         </PopoverContent>
       </Popover>
 
-      <AISuggestions messages={messages.map(m => ({ id: m.id, content: m.content, sender: m.sender, timestamp: m.timestamp }))} contactName={contactName} onSelectSuggestion={(text) => onInputChange(text)} />
+      <AISuggestions messages={messages.map(m => ({ id: m.id, content: m.content, sender: m.sender, timestamp: m.timestamp }))} contactName={contactName} contactId={contactId} onSelectSuggestion={(text) => onInputChange(text)} />
       <MessageTemplates
         onSelectTemplate={(text) => onInputChange(text)}
         contactData={{ name: contactName }}

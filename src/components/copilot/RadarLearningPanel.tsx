@@ -26,7 +26,7 @@ const ABAS: Array<{ id: Aba; rotulo: string; Icone: typeof GraduationCap }> = [
 ];
 
 const PERSONAS: Array<{ id: RolePlayCharacter; rotulo: string }> = [
-  { id: 'hr-budget-constrained', rotulo: 'RH com orcamento apertado' },
+  { id: 'hr-budget-constrained', rotulo: 'RH com orçamento apertado' },
   { id: 'marketing-deadline-pressure', rotulo: 'Marketing com prazo' },
   { id: 'procurement-skeptical', rotulo: 'Compras cetico' },
   { id: 'ceo-time-limited', rotulo: 'CEO sem tempo' },
@@ -113,7 +113,7 @@ function AbaTreino() {
   return (
     <div className="space-y-2 px-3">
       <label className="flex items-center justify-between gap-2 text-xs">
-        <span className="font-medium">Modo treino — explicar cada sugestao</span>
+        <span className="font-medium">Modo treino — explicar cada sugestão</span>
         <input
           type="checkbox"
           checked={isEnabled}
@@ -124,7 +124,7 @@ function AbaTreino() {
       </label>
 
       {!isEnabled && (
-        <EstadoVazio texto="Ligue o modo treino para ver por que cada sugestao foi gerada." />
+        <EstadoVazio texto="Ligue o modo treino para ver por que cada sugestão foi gerada." />
       )}
 
       {isEnabled && explicacao && (
@@ -217,7 +217,7 @@ function AbaRolePlay({ vendorId }: { vendorId: string }) {
             onClick={() => setTexto('')}
             className="text-xs text-primary underline"
           >
-            Encerrar sessao simulada
+            Encerrar sessão simulada
           </button>
         </div>
       ) : (
@@ -268,12 +268,12 @@ function AbaFunil({ vendorId }: { vendorId: string }) {
   if (error) return <Erro mensagem={error} />;
   if (isFetching && !funnel) return <Carregando />;
   if (!funnel) return <EstadoVazio texto="Sem dados de funil." />;
-  if (funnel.stages.length === 0) return <EstadoVazio texto="Nenhuma conversa no periodo." />;
+  if (funnel.stages.length === 0) return <EstadoVazio texto="Nenhuma conversa no período." />;
 
   return (
     <div className="space-y-2 px-3">
       <p className="text-[11px] text-muted-foreground">
-        Ultimos {funnel.periodDays} dias · conversao total {funnel.overallConversionRate}% · gargalo{' '}
+        Últimos {funnel.periodDays} dias · conversão total {funnel.overallConversionRate}% · gargalo{' '}
         <span className="font-medium text-foreground">{funnel.weakestStage}</span>
       </p>
       <div className="space-y-1">

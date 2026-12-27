@@ -249,6 +249,7 @@ export function RateLimitConfigPanel() {
                   />
                   <div>
                     <Input
+                      aria-label="Nome da regra"
                       value={rule.name}
                       onChange={(e) => updateRule(rule.id, { name: e.target.value })}
                       className="h-7 text-sm font-medium border-none bg-transparent p-0"
@@ -265,7 +266,7 @@ export function RateLimitConfigPanel() {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 <div>
                   <Label className="text-xs text-muted-foreground">Endpoint</Label>
-                  <Input
+                  <Input aria-label="Endpoint"
                     value={rule.endpoint}
                     onChange={(e) => updateRule(rule.id, { endpoint: e.target.value })}
                     className="h-8 text-xs font-mono"
@@ -273,7 +274,7 @@ export function RateLimitConfigPanel() {
                 </div>
                 <div>
                   <Label className="text-xs text-muted-foreground">Max Requisições</Label>
-                  <Input
+                  <Input aria-label="Max Requisições"
                     type="number"
                     value={rule.max_requests}
                     onChange={(e) => updateRule(rule.id, { max_requests: Number.parseInt(e.target.value) || 1 })}
@@ -282,7 +283,7 @@ export function RateLimitConfigPanel() {
                 </div>
                 <div>
                   <Label className="text-xs text-muted-foreground">Janela (seg)</Label>
-                  <Input
+                  <Input aria-label="Janela (seg)"
                     type="number"
                     value={rule.window_seconds}
                     onChange={(e) => updateRule(rule.id, { window_seconds: Number.parseInt(e.target.value) || 60 })}

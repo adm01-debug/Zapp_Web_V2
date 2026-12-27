@@ -118,6 +118,17 @@ describe('useChatMediaSending — auto-save de figurinha', () => {
     );
   });
 
+  it('falha ao ler a conexao do contato nao envia por outro numero', async () => {
+    mocks.connectionsMaybeSingle.mockResolvedValue({ data: null, error: new Error('leitura negada') });
+
+    const { result } = render();
+    await act(async () => {
+      await result.current.handleSendSticker('https://cdn.test/figurinha.webp');
+    });
+
+    expect(mocks.sendOutboundMessage).not.toHaveBeenCalled();
+  });
+
   it('erro de leitura no auto-save e registrado sem tentar inserir', async () => {
     mocks.stickersMaybeSingle.mockResolvedValue({
       data: null,

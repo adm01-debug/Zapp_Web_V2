@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { log } from '@/lib/logger';
 import { Sparkles, Loader2, Check, MessageCircle, HelpCircle, X, AlertTriangle } from 'lucide-react';
@@ -10,6 +10,7 @@ import { useToast } from '@/hooks/ui/use-toast';
 import { useAiRequestGeneration } from '@/lib/aiRequest/context';
 import { mascararParaIA } from '@/hooks/copilot/useDataMasking';
 import { TransparencyLabel } from '@/components/copilot/TransparencyLabel';
+import { registrarDesfechoDaSugestao } from '@/lib/aiSuggestionOutcome';
 
 /**
  * SL-063 — chips de tom da sugestão. Cada clique RE-GERA a sugestão pedindo o
@@ -84,19 +85,65 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     invalidate: invalidateRequests,
   } = useAiRequestGeneration({ contactId: contactId ?? '', periodKey: 'current' });
 
+  // IA-060 — a geração em tela guarda o que a RPC de utilidade precisa saber:
+  // de qual requisição veio, quanto demorou e se a decisão já foi registrada.
+  const geracaoRef = useRef<{ requestId: string; contactId: string | null; startedAt: number } | null>(null);
+  const desfechoRegistradoRef = useRef(false);
+  // Espelho de suggestions para as decisões registradas fora do ciclo de render.
+  const sugestoesVisiveisRef = useRef<Suggestion[]>([]);
+
+  /**
+   * IA-060 — registra o desfecho e impede contagem dupla: o cleanup de desmontar
+   * roda depois do clique que fecha o painel, e sem a trava um aceite viraria
+   * também um descarte.
+   */
+  const registrarDesfecho = (
+    event: 'accepted' | 'discarded',
+    extra: { suggestionIndex?: number; suggestionType?: string; discardReason?: 'fechou' | 'regerou' | 'trocou_contato' | 'desmontou' },
+  ) => {
+    const geracao = geracaoRef.current;
+    if (!geracao || desfechoRegistradoRef.current) return;
+    desfechoRegistradoRef.current = true;
+    geracaoRef.current = null;
+    registrarDesfechoDaSugestao({
+      requestId: geracao.requestId,
+      event,
+      contactId: geracao.contactId,
+      ...extra,
+      ...(event === 'accepted' ? { latencyMs: Math.max(0, Date.now() - geracao.startedAt) } : {}),
+    });
+  };
+
   useEffect(() => {
     // Troca de contato invalida a requisição em voo e zera as sugestões do
     // contato anterior — o painel pode continuar aberto, mas nunca mostra nem
     // deixa "Usar" aplicar um texto que pertence a outro contato.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset de estado ancorado na identidade do contato; o hook de geração já vive fora do React.
+    // IA-060: sugestão do contato anterior que some da tela conta como descarte.
+    if (sugestoesVisiveisRef.current.length > 0) registrarDesfecho('discarded', { discardReason: 'trocou_contato' });
     invalidateRequests();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset de estado ancorado na identidade do contato; o hook de geração já vive fora do React.
     setSuggestions([]);
+    sugestoesVisiveisRef.current = [];
     setIsLoading(false);
   }, [contactId, invalidateRequests]);
 
   useEffect(() => {
     // Desmontar (troca de aba) também descarta resposta que ainda não chegou.
-    return () => { invalidateRequests(); };
+    // IA-060: sugestão visível que desaparece com o desmonte conta como descarte.
+    return () => {
+      invalidateRequests();
+      if (desfechoRegistradoRef.current || !geracaoRef.current) return;
+      if (sugestoesVisiveisRef.current.length === 0) { geracaoRef.current = null; return; }
+      const geracao = geracaoRef.current;
+      desfechoRegistradoRef.current = true;
+      geracaoRef.current = null;
+      registrarDesfechoDaSugestao({
+        requestId: geracao.requestId,
+        event: 'discarded',
+        contactId: geracao.contactId,
+        discardReason: 'desmontou',
+      });
+    };
   }, [invalidateRequests]);
 
   const fetchSuggestions = async (tone: ToneChipKey | null) => {
@@ -108,6 +155,9 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
       });
       return;
     }
+
+    // IA-060 — sugestões na tela substituídas por outra geração = descarte "regerou".
+    if (sugestoesVisiveisRef.current.length > 0) registrarDesfecho('discarded', { discardReason: 'regerou' });
 
     const request = beginRequest();
     const previousTone = activeTone;
@@ -150,7 +200,18 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
       if (!Array.isArray(data?.suggestions) || data.suggestions.length === 0) {
         throw new Error('A IA não devolveu sugestões. Tente novamente.');
       }
+      // IA-060 — registra a geração do clique (id opaco + contagem), sem texto.
+      desfechoRegistradoRef.current = false;
+      geracaoRef.current = { requestId: request.requestId, contactId: contactId ?? null, startedAt: Date.now() };
+      registrarDesfechoDaSugestao({
+        requestId: request.requestId,
+        event: 'generated',
+        contactId,
+        suggestionCount: data.suggestions.length,
+      });
+
       setSuggestions(data.suggestions);
+      sugestoesVisiveisRef.current = data.suggestions;
       // IA-074: resposta antiga do servidor (sem o campo) deixa a lista vazia —
       // a ausência de conferência não vira "confirmado".
       setPromises(
@@ -176,10 +237,13 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
     }
   };
 
-  const handleSelect = (text: string) => {
-    onSelectSuggestion(text);
+  const handleSelect = (suggestion: Suggestion, index: number) => {
+    // IA-060 — aceite antes de fechar: índice e tipo da opção escolhida, sem o texto.
+    registrarDesfecho('accepted', { suggestionIndex: index, suggestionType: suggestion.type });
+    onSelectSuggestion(suggestion.text);
     setIsOpen(false);
     setSuggestions([]);
+    sugestoesVisiveisRef.current = [];
     setPromises([]);
   };
 
@@ -240,7 +304,11 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
                 size="icon"
                 aria-label="Fechar sugestões"
                 className="h-6 w-6 [@media(pointer:coarse)]:min-w-[44px] [@media(pointer:coarse)]:min-h-[44px]"
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  // IA-060 — fechar com sugestão na tela é descarte explícito.
+                  if (sugestoesVisiveisRef.current.length > 0) registrarDesfecho('discarded', { discardReason: 'fechou' });
+                  setIsOpen(false);
+                }}
               >
                 <X className="h-4 w-4" />
               </Button>
@@ -262,7 +330,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
-                      onClick={() => handleSelect(suggestion.text)}
+                      onClick={() => handleSelect(suggestion, index)}
                       className="w-full text-left p-3 rounded-lg bg-background hover:bg-primary/10 border border-transparent hover:border-primary/30 transition-all group"
                     >
                       <div className="flex items-center gap-2 mb-1">

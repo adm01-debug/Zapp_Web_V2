@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Message } from '@/types/chat';
 // CV-061 — ghost text overlay (texto fantasma)
@@ -31,7 +31,10 @@ import { CustomEmojiPicker } from '../CustomEmojiPicker';
 import { RichTextToggle } from './RichTextToolbar';
 import { FileUploader } from '../FileUploader';
 import { QuickActionChips } from './QuickActionChips';
-import { Send, Mic, Check, Camera, Loader2, Plus } from 'lucide-react';
+import { Send, Mic, Check, Camera, Loader2, Plus, ChevronDown, ChevronUp } from 'lucide-react';
+import { useSpeedToLead } from '@/hooks/copilot/useSpeedToLead';
+import { useGuardrails } from '@/hooks/copilot/useGuardrails';
+import { useDiscountGuardrail } from '@/hooks/copilot/useDiscountGuardrail';
 import { toast } from '@/hooks/ui/use-toast';
 import { InputPreviewBars } from './InputPreviewBars';
 import { useChatInputLogic, setNativeValue } from './useChatInputLogic';
@@ -43,6 +46,9 @@ import { RadarBoundary } from '@/components/inbox/copilot/RadarBoundary';
 // CV-051..060 — painel RADAR ao vivo (Fases 4-6), sob demanda. Sem sessao do motor
 // (capacidade ai.capability.copilot_live desligada) ele nao renderiza nada.
 const RadarLive = lazy(() => import('@/components/inbox/copilot/RadarLive'));
+
+// E016 — chave de persistência do bloco recolhível "Sugestões do RADAR".
+const RADAR_SUGESTOES_ABERTO_KEY = 'zapp:radar-sugestoes-aberto';
 
 interface QuickReplyItem {
   id: string;
@@ -125,6 +131,16 @@ export function ChatInputArea(props: ChatInputAreaProps) {
   // CV-125-140 — painel de aprendizado (treino, role-play, funil, melhoria)
   const [learningOpen, setLearningOpen] = useState(false);
 
+  // E016 — bloco único "Sugestões do RADAR": recolhido por padrão para o campo
+  // de resposta não sair da tela em janelas baixas. Fica lembrado por navegador.
+  const [radarOpen, setRadarOpenState] = useState(
+    () => localStorage.getItem(RADAR_SUGESTOES_ABERTO_KEY) === '1',
+  );
+  const setRadarOpen = useCallback((next: boolean) => {
+    setRadarOpenState(next);
+    localStorage.setItem(RADAR_SUGESTOES_ABERTO_KEY, next ? '1' : '0');
+  }, []);
+
   // CV-063..070 — entradas do painel RADAR Fase 7
   const radarMessages = useMemo(
     () => messages.slice(-20).map((m) => ({ content: m.content ?? '', sender: m.sender })),
@@ -171,6 +187,16 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     if (!Number.isFinite(ultimaMensagemEm)) return undefined;
     return Math.max(0, Math.floor((Date.now() - ultimaMensagemEm) / 60_000)); // eslint-disable-line react-hooks/purity
   }, [ultimaMensagemEm]);
+
+  // E016 — aviso que aparece na linha do bloco recolhido, para o atendente não
+  // perder um alerta urgente do RADAR (speed-to-lead, guardrail) por estar fechado.
+  const speedToLead = useSpeedToLead({ firstClientMessageAt: primeiraDoClienteEm, lastAgentMessageAt: ultimaDoAtendenteEm });
+  const guardrailViolations = useGuardrails({ draftText: inputValue });
+  const discountGuard = useDiscountGuardrail({ draftText: inputValue });
+  const radarUrgentText = speedToLead && speedToLead.urgency !== 'ok'
+    ? speedToLead.alertMessage
+    : guardrailViolations[0]?.message
+      ?? (discountGuard.detected ? discountGuard.warningMessage : undefined);
 
   const connectionBanner = useConnectionHealthBanner(instanceName);
   // E02 — janela de manutenção do WhatsApp: trava o envio com o motivo em vez de
@@ -248,65 +274,80 @@ export function ChatInputArea(props: ChatInputAreaProps) {
         />
       )}
 
+      {/* E016 — as 4 sugestões do RADAR (fase 7, treino, fases 8-15, fase 9) ficam
+          dentro de um único bloco recolhível, fechado por padrão: aberto, o grupo
+          todo não passava de 200 px de altura e empurrava o campo de resposta
+          para fora da tela em janelas baixas. O RadarLive (fases 4-6) fica de
+          fora de propósito — é ao vivo e some sozinho quando não há sessão. */}
       {!logic.isMobile && !editingMessage && (
-        <RadarPhase7Panel
-          className="px-4 pt-2"
-          inputValue={inputValue}
-          conversationId={conversationId}
-          contactId={contactId}
-          contactName={contactName}
-          messages={radarMessages}
-          saleContext={{ contactName, lastClientMessage }}
-          quickReplyTemplates={radarTemplates}
-          onDraftText={(text) => setNativeValue(inputRef, text)}
-        />
-      )}
+        <div className="flex min-h-9 flex-col">
+          <button
+            type="button"
+            data-testid="radar-suggestions-toggle"
+            onClick={() => setRadarOpen(!radarOpen)}
+            aria-expanded={radarOpen}
+            className="flex h-9 w-full shrink-0 items-center gap-2 px-4 text-xs font-medium text-muted-foreground hover:text-foreground"
+          >
+            {radarOpen ? <ChevronUp className="h-3.5 w-3.5 shrink-0" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0" />}
+            <span className="shrink-0">Sugestões do RADAR</span>
+            {!radarOpen && radarUrgentText && (
+              <span className="truncate text-amber-600 dark:text-amber-400">{radarUrgentText}</span>
+            )}
+          </button>
 
-      {!logic.isMobile && !editingMessage && (
-        <>
-          <div className="px-4">
-            <button
-              type="button"
-              onClick={() => setLearningOpen((v) => !v)}
-              aria-expanded={learningOpen}
-              className="text-[11px] text-muted-foreground underline-offset-2 hover:underline"
-            >
-              {learningOpen ? 'Ocultar treino do RADAR' : 'Treino, role-play e funil do RADAR'}
-            </button>
-          </div>
-          {learningOpen && (
-            <RadarLearningPanel
-              className="mx-4 mt-1"
-              vendorId={contactId || 'default'}
+          <div className={cn('min-h-0', radarOpen ? 'max-h-[200px] overflow-y-auto' : 'hidden')}>
+            <RadarPhase7Panel
+              className="px-4 pt-2"
+              inputValue={inputValue}
+              conversationId={conversationId}
+              contactId={contactId}
+              contactName={contactName}
+              messages={radarMessages}
+              saleContext={{ contactName, lastClientMessage }}
+              quickReplyTemplates={radarTemplates}
+              onDraftText={(text) => setNativeValue(inputRef, text)}
             />
-          )}
-        </>
-      )}
 
-      {!logic.isMobile && !editingMessage && (
-        <RadarPhase8to15Panel
-          className="px-4 pt-2"
-          lastClientMessage={lastClientMessage ?? ''}
-          draftText={inputValue}
-          daysSinceLastContact={daysSinceLastContact}
-          minutesSinceLastMessage={minutesSinceLastMessage}
-          firstClientMessageAt={primeiraDoClienteEm}
-          lastAgentMessageAt={ultimaDoAtendenteEm}
-          clientName={contactName}
-          contactId={contactId}
-          messages={radarMessages}
-          isFirstMessage={isFirstClientMessage}
-          onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
-        />
-      )}
+            <div className="px-4">
+              <button
+                type="button"
+                onClick={() => setLearningOpen((v) => !v)}
+                aria-expanded={learningOpen}
+                className="text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+              >
+                {learningOpen ? 'Ocultar treino do RADAR' : 'Treino, role-play e funil do RADAR'}
+              </button>
+            </div>
+            {learningOpen && (
+              <RadarLearningPanel
+                className="mx-4 mt-1"
+                vendorId={contactId || 'default'}
+              />
+            )}
 
-      {!logic.isMobile && !editingMessage && (
-        <RadarPhase9Panel
-          className="px-4 pt-2"
-          lastClientMessage={lastClientMessage ?? ''}
-          messages={radarMessages}
-          onDraftText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
-        />
+            <RadarPhase8to15Panel
+              className="px-4 pt-2"
+              lastClientMessage={lastClientMessage ?? ''}
+              draftText={inputValue}
+              daysSinceLastContact={daysSinceLastContact}
+              minutesSinceLastMessage={minutesSinceLastMessage}
+              firstClientMessageAt={primeiraDoClienteEm}
+              lastAgentMessageAt={ultimaDoAtendenteEm}
+              clientName={contactName}
+              contactId={contactId}
+              messages={radarMessages}
+              isFirstMessage={isFirstClientMessage}
+              onInsertText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
+            />
+
+            <RadarPhase9Panel
+              className="px-4 pt-2"
+              lastClientMessage={lastClientMessage ?? ''}
+              messages={radarMessages}
+              onDraftText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
+            />
+          </div>
+        </div>
       )}
 
       {!logic.isMobile && !editingMessage && contactId && (

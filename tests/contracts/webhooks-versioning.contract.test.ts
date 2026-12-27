@@ -20,6 +20,11 @@ describe('negociação de versão', () => {
     expect(deprecationHeaders(1)).toEqual({});
     expect(deprecationHeaders(2)).toEqual({});
   });
+
+  it('com sunset anunciado, só a v1 avisa a data (HTTP-date, RFC 8594)', () => {
+    expect(deprecationHeaders(1, '2027-01-31')).toEqual({ Deprecation: 'true', Sunset: 'Sun, 31 Jan 2027 00:00:00 GMT' });
+    expect(deprecationHeaders(2, '2027-01-31')).toEqual({});
+  });
 });
 
 describe('evolution-webhook: retrocompatibilidade v1 enquanto v2 endurece', () => {
