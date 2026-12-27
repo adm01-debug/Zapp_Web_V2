@@ -1096,13 +1096,13 @@
     },
     {
       "path": "supabase/functions/vigia-sistemas/index.ts",
-      "bytes": 8609,
-      "sha256": "260043eae9b9938cf8d4c20d5f2ed84727c867100f807e202853bd917a1c210c"
+      "bytes": 8927,
+      "sha256": "a8f66a2e6eecab04ad96b780cc685e4d1240caa7ab1a846b726f65f2a52c3d8b"
     },
     {
       "path": "supabase/functions/vigia-sistemas/regra.ts",
-      "bytes": 5449,
-      "sha256": "1513497ee83c9fd4531578e47d5fc950fda906f18a6087941a30802676dcfdd0"
+      "bytes": 5790,
+      "sha256": "b9643f7c521d4236b96e041e4f2cae1b67f1fa1a2a2ad4e47a1ad377a80ea19b"
     },
     {
       "path": "supabase/functions/voice-agent/index.ts",
@@ -3505,7 +3505,7 @@
       "name": "vigia-sistemas",
       "entrypoint": "supabase/functions/vigia-sistemas/index.ts",
       "verify_jwt": false,
-      "source_sha256": "106065e2c483c28bd1ef75d112b460fe57786b2e66dec2753e085715c32388c1",
+      "source_sha256": "d385c5c57d42f9af13f70ecf893ab95686657d4a078788b4307fe83fe1d27075",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3700,5 +3700,5 @@
       ]
     }
   ],
-  "manifest_sha256": "2e0af77c3c215148c59dab05814bc93fa73d4e6e6cbfba7087ade8494d0a5fa4"
+  "manifest_sha256": "d87901aafa2b43eb9636858b9d60d80e0c2bf77bf83d8d3cce2cc5830891166f"
 }

@@ -9,7 +9,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { timingSafeStringEqual, unauthorizedResponse } from "../_shared/cron-secret-auth.ts";
 import { handleCors, internalErrorResponse, jsonResponse, Logger, requireEnv } from "../_shared/validation.ts";
-import { decidir, type Estado, FORA_DO_AR, type Leitura, lerCorpo, type Sistema } from "./regra.ts";
+import { decidir, type Estado, FORA_DO_AR, JA_LIGADO, type Leitura, lerCorpo, type Sistema } from "./regra.ts";
 
 export const DESTINO = "ti@promobrindes.com.br";
 export const SISTEMAS: readonly Sistema[] = [
@@ -105,7 +105,10 @@ export async function vigiar(sistema: Sistema, db: Pick<SupabaseClient, "from" |
   }
 
   const leitura = await consultar(sistema.url, deps.fetch ?? fetch, deps.esperar ?? ((ms) => new Promise((ok) => setTimeout(ok, ms))));
+  if (leitura.tipo === "ok" && !linhas.has(JA_LIGADO)) await gravar(JA_LIGADO, {});
   const d = decidir(sistema, leitura, [...linhas.values()], agora);
+  // Nenhum canal funcionou: a ronda tem de sair como falha, senão ninguém fica sabendo.
+  let semCanal = false;
 
   for (const nome of d.semRonda) {
     if (!linhas.get(nome)?.sem_ronda_desde) await gravar(nome, { sem_ronda_desde: iso });
@@ -114,6 +117,7 @@ export async function vigiar(sistema: Sistema, db: Pick<SupabaseClient, "from" |
     const chave = `${sistema.nome}:${problema}:${iso.slice(0, 16)}`;
     const r = await avisar(db, deps, log, chave, titulo, texto, { chat: false, email: false });
     const completo = r.chat && r.email;
+    if (!r.chat && !r.email) semCanal = true;
     await gravar(problema, {
       ...campos, avisos, chat_ok: r.chat, email_ok: r.email,
       pendente_chave: completo ? null : chave, pendente_titulo: completo ? null : titulo, pendente_texto: completo ? null : texto,
@@ -132,7 +136,7 @@ export async function vigiar(sistema: Sistema, db: Pick<SupabaseClient, "from" |
       { aberto_em: null, ultimo_aviso_em: null, sem_ronda_desde: null });
   }
   for (const problema of d.fechar) await gravar(problema, { aberto_em: null, ultimo_aviso_em: null, sem_ronda_desde: null });
-  return { sistema: sistema.nome, leitura: leitura.tipo, abertos: d.abertos.map((p) => p.problema), avisados: [...aAvisar], voltaram: d.voltaram };
+  return { sistema: sistema.nome, leitura: leitura.tipo, abertos: d.abertos.map((p) => p.problema), avisados: [...aAvisar], voltaram: d.voltaram, ...(semCanal ? { sem_canal: true } : {}) };
 }
 
 export async function handleVigiaSistemas(req: Request, deps: Deps = {}): Promise<Response> {
@@ -156,7 +160,7 @@ export async function handleVigiaSistemas(req: Request, deps: Deps = {}): Promis
         sistemas.push({ sistema: s.nome, erro: true });
       }
     }
-    return jsonResponse({ sistemas }, sistemas.some((s) => "erro" in s) ? 500 : 200, req);
+    return jsonResponse({ sistemas }, sistemas.some((s) => "erro" in s || "sem_canal" in s) ? 500 : 200, req);
   } catch (erro) {
     return internalErrorResponse(erro, req);
   }

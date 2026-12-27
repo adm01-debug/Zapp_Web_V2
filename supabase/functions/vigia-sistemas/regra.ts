@@ -48,6 +48,8 @@ export interface Decisao {
 }
 
 export const FORA_DO_AR = "fora_do_ar";
+/** Marca em `vigia_estado`: o sistema já respondeu por inteiro ao menos uma vez. */
+export const JA_LIGADO = "_ja_ligado";
 const DIA_MS = 86_400_000;
 const HORA_DE_ACORDAR = 7;
 
@@ -82,8 +84,12 @@ export function horaEmSaoPaulo(agora: Date): number {
 
 export function decidir(sistema: Sistema, leitura: Leitura, estados: Estado[], agora: Date): Decisao {
   const d: Decisao = { abertos: [], avisar: [], voltaram: [], fechar: [], semRonda: [] };
-  if (leitura.tipo === "nao_ligado") return d;
   const antes = new Map(estados.map((e) => [e.problema, e]));
+  if (leitura.tipo === "nao_ligado") {
+    // Antes da primeira leitura boa é esperado; depois dela, a resposta perdeu o que se vigia.
+    if (!antes.has(JA_LIGADO)) return d;
+    leitura = { tipo: "fora", motivo: "a resposta deixou de trazer as rotinas" };
+  }
   const pausadas = new Set<string>();
 
   if (leitura.tipo === "fora") {

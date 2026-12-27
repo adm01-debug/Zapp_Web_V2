@@ -144,3 +144,22 @@ Deno.test("e-mail falhou: a ronda seguinte tenta só o e-mail, com a mesma chave
   await m.ronda();
   assertEquals(m.emails.length, 2);
 });
+
+Deno.test("chat e e-mail falham juntos: a ronda responde erro; com um dos dois, não", async () => {
+  const m = mundo(() => new Response("x", { status: 503 }), { email: 500, chat: "sem_destinatario" });
+  assertEquals((await m.ronda()).status, 500);
+  const so_chat = mundo(() => new Response("x", { status: 503 }), { email: 500 });
+  assertEquals((await so_chat.ronda()).status, 200);
+});
+
+Deno.test("resposta sem as rotinas: silêncio antes da primeira leitura boa, aviso depois dela", async () => {
+  let corpo: unknown = { status: "ok" };
+  const m = mundo(() => Response.json(corpo));
+  await m.ronda();
+  assertEquals(m.chats.length, 0);
+  corpo = { agora: DIA.toISOString(), rotinas: [rotina("agendador", horas(0))] };
+  await m.ronda();
+  corpo = { status: "ok" };
+  await m.ronda();
+  assertEquals(m.chats.map((c) => c.p_titulo), ["Finance fora do ar"]);
+});

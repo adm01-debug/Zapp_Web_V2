@@ -27,10 +27,12 @@ Um campo `status` na resposta é ignorado: ele muda quando um serviço de tercei
 | Rotina que tentou e nunca deu certo | igual à linha dela | igual |
 | Rotina que nunca rodou | só depois de 24 h | igual |
 | Voltou ao normal | uma vez | — |
-| Sem `agora` e sem `rotinas` | nada: ainda não foi ligado | — |
+| Sem `agora` e sem `rotinas`, antes da primeira leitura boa | nada: ainda não foi ligado | — |
+| Sem `agora` e sem `rotinas`, depois dela | igual a fora do ar | 24 h |
 
 Rotina com `pausada: true` não gera aviso. Aviso que falha num canal é tentado de novo na ronda
-seguinte, com a mesma chave, sem duplicar no outro. A memória fica em `vigia_estado`.
+seguinte, com a mesma chave, sem duplicar no outro. Se os dois falharem juntos, a ronda responde
+erro 500. A memória fica em `vigia_estado`.
 
 ## Incluir outro sistema
 
