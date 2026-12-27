@@ -6303,6 +6303,8 @@ export type Database = {
           content_sha256: string | null
           created_at: string | null
           created_by: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           embedding_status: string | null
           id: string
           is_published: boolean | null
@@ -6319,6 +6321,8 @@ export type Database = {
           content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
@@ -6335,6 +6339,8 @@ export type Database = {
           content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
@@ -6403,6 +6409,8 @@ export type Database = {
         Row: {
           article_id: string | null
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           extracted_text: string | null
           file_name: string
           file_size: number | null
@@ -6414,6 +6422,8 @@ export type Database = {
         Insert: {
           article_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           extracted_text?: string | null
           file_name: string
           file_size?: number | null
@@ -6425,6 +6435,8 @@ export type Database = {
         Update: {
           article_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           extracted_text?: string | null
           file_name?: string
           file_size?: number | null
