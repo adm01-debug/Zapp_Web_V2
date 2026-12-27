@@ -36,7 +36,7 @@ partir do código e falha quando:
 | `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:35` |
 | `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:131` |
 | `ai-classify-tickets` | A | `src/components/ai/AutoTicketClassifier.tsx:146` |
-| `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:120` · `supabase/functions/assistant-gateway/index.ts:51` |
+| `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:123` · `supabase/functions/assistant-gateway/index.ts:51` |
 | `ai-conversation-summary` | A | `src/components/inbox/ConversationSummary.tsx:92` · `supabase/functions/assistant-gateway/index.ts:41` |
 | `ai-deadline-calculator` | A | `src/hooks/copilot/useDeadlineCalculator.ts:86` |
 | `ai-enhance-message` | A | `src/components/inbox/chat/AIEnhanceButton.tsx:63` · `src/components/inbox/chat/AIRewriteButton.tsx:56` · `supabase/functions/assistant-gateway/index.ts:49` |
@@ -84,7 +84,7 @@ partir do código e falha quando:
 | `eventos-inbox` | D | `supabase/config.toml:122` |
 | `evolution-api` | A | `src/components/monitoring/MonitoringConnectionsList.tsx:38` · `src/components/monitoring/MonitoringConnectionsList.tsx:54` · `src/hooks/groups/actions.ts:107` |
 | `evolution-sync` | A | `src/components/connections/ConnectionsView.tsx:111` |
-| `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:77` · `supabase/functions/_shared/evolution-go-routes.ts:263` · `supabase/functions/_shared/evolution-sync-actions.ts:227` · `supabase/functions/_shared/evolution-sync-actions.ts:300` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:169` · `supabase/functions/webhook-diagnostic/index.ts:304` · `supabase/functions/webhook-diagnostic/index.ts:314` · `supabase/config.toml:8` |
+| `evolution-webhook` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:31` · `src/components/monitoring/hooks/useMonitoringActions.ts:77` · `supabase/functions/_shared/evolution-go-routes.ts:293` · `supabase/functions/_shared/evolution-sync-actions.ts:227` · `supabase/functions/_shared/evolution-sync-actions.ts:300` · `supabase/functions/evolution-api/index.ts:714` · `supabase/functions/evolution-api/index.ts:920` · `supabase/functions/webhook-diagnostic/index.ts:96` · `supabase/functions/webhook-diagnostic/index.ts:169` · `supabase/functions/webhook-diagnostic/index.ts:304` · `supabase/functions/webhook-diagnostic/index.ts:314` · `supabase/config.toml:8` |
 | `external-db-bridge` | E | — sem chamador no repositório — |
 | `external-db-proxy` | A | `src/lib/externalProxy.ts:33` |
 | `external-send-message` | D | `supabase/config.toml:59` |
