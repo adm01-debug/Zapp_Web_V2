@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Copiloto so analisa conversa que uma pessoa abriu no dia (20261227230000), em PostgreSQL
+# Copiloto so analisa conversa que uma pessoa abriu no dia (20261227230000) e segue o atendente
+# quando a conversa e transferida (20261227231000), em PostgreSQL
 # descartavel. Prova: sem abertura nao ha pedido de IA; ao abrir, o que ficou para tras e pedido em
 # nome de quem abriu; abertura de ontem nao vale hoje; opt-out e capacidade desligada continuam.
 
@@ -7,6 +8,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261227230000_copiloto_so_conversa_aberta.sql"
+migration_transferida="$repo_root/supabase/migrations/20261227231000_copiloto_conversa_transferida.sql"
 postgres_image="${COPILOTO_ABERTA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-copiloto-aberta-test-$$"
 
@@ -57,7 +59,8 @@ INSERT INTO public.contacts VALUES ('$CLI', '00000000-0000-0000-0000-0000000000f
 SQL
 psql_in -1 < "$migration" >/dev/null 2>&1 || fail 'migration nao aplica'
 psql_in -1 < "$migration" >/dev/null 2>&1 || fail 'migration nao e reaplicavel'
-printf '[PASS] migration aplica e reaplica\n'
+for _ in 1 2; do psql_in -1 < "$migration_transferida" >/dev/null 2>&1 || fail 'migration da transferencia nao aplica ou nao reaplica'; done
+printf '[PASS] migrations aplicam e reaplicam\n'
 sql 'CREATE TRIGGER t AFTER INSERT ON public.messages FOR EACH ROW EXECUTE FUNCTION public.enqueue_copilot_tick_on_contact_message()' >/dev/null
 chega() { sql "INSERT INTO public.messages (contact_id) VALUES ('$CLI')" >/dev/null; }
 pedidos() { sql 'SELECT count(*) FROM public.ai_jobs'; }
@@ -98,6 +101,29 @@ expect 'em nome de quem assumiu' "$VEND" "$(sql "SELECT user_id FROM public.ai_j
 sql "INSERT INTO public.contacts VALUES ('00000000-0000-0000-0000-00000000c003', '00000000-0000-0000-0000-0000000000f1', NULL, false, 'fornecedor'); INSERT INTO public.messages (contact_id) VALUES ('00000000-0000-0000-0000-00000000c003')" >/dev/null
 CLI=00000000-0000-0000-0000-00000000c003
 expect 'fornecedor continua fora' sem_sessao "$(abrir "$VEND")"
+
+# Transferida no mesmo dia: a mensagem seguinte nao sai em nome de quem ja nao atende.
+CLI=$FILA; limpa
+estado() { sql "SELECT profile_id || '|' || coalesce(aberta_por::text, '') || '|' || (aberta_em IS NOT NULL)::int FROM public.copilot_sessions WHERE conversation_id = '$FILA'"; }
+do_fila() { sql "SELECT count(*) FROM public.ai_jobs WHERE payload ->> 'contact_id' = '$FILA'"; }
+sql "INSERT INTO public.profiles VALUES ('00000000-0000-0000-0000-0000000000f2', '$GEST')" >/dev/null
+expect 'antes: aberta por quem atende' "$VEND|$VEND|1" "$(estado)"
+sql "UPDATE public.contacts SET assigned_to = '00000000-0000-0000-0000-0000000000f2' WHERE id = '$FILA'" >/dev/null
+expect 'transferida: a sessao passa para o novo atendente, sem abertura' "$GEST||0" "$(estado)"
+sleep 5; chega
+expect 'mensagem depois da transferencia nao gera analise de quem saiu' 1 "$(do_fila)"
+expect 'o novo atendente abre e a analise e pedida' pedida "$(abrir "$GEST")"
+expect 'em nome dele, com a sessao dele' "$GEST|$GEST" "$(sql "SELECT user_id || '|' || (payload ->> 'profile_id') FROM public.ai_jobs WHERE status = 'queued'")"
+limpa
+sql "UPDATE public.contacts SET assigned_to = NULL WHERE id = '$FILA'" >/dev/null
+expect 'devolvida a fila: a abertura cai' "$GEST||0" "$(estado)"
+expect 'quem abre na fila e depois assume continua valendo' em_dia "$(abrir "$VEND")"
+sql "UPDATE public.contacts SET assigned_to = '00000000-0000-0000-0000-0000000000f1' WHERE id = '$FILA'" >/dev/null
+expect 'e a sessao e dele' "$VEND|$VEND|1" "$(estado)"
+sql 'ALTER TABLE public.copilot_sessions RENAME TO copilot_sessions_x' >/dev/null
+sql "UPDATE public.contacts SET assigned_to = NULL WHERE id = '$FILA'" >/dev/null 2>&1 || fail 'falha do copiloto impediu a transferencia'
+sql 'ALTER TABLE public.copilot_sessions_x RENAME TO copilot_sessions' >/dev/null
+expect 'falha do copiloto nao impede a transferencia' '' "$(sql "SELECT assigned_to FROM public.contacts WHERE id = '$FILA'")"
 CLI=$CLI_ANTES
 
 # O vendedor altera a propria sessao, mas nao quem paga a analise.
