@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+# Partes CHAT_INTERNO, MIDIA, NOTA_DE_CONTATO, BASE_DE_CONHECIMENTO, CONEXAO_WHATSAPP e
+# TENTATIVAS_DE_LOGIN do lote que troca excluir por arquivar, em PostgreSQL 17 descartavel e com o
+# papel de quem usa (SET ROLE authenticated + JWT).
+#   RED    antes do lote, o app apaga de verdade (o teste perde o sentido se nao apagar);
+#   GREEN  depois: nenhuma das tabelas aceita DELETE do app, o item sai da tela, o original fica
+#          guardado, so arquiva quem podia excluir, e reaplicar nao muda nada.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+lote="$repo_root/supabase/migrations/20261227110000_lote_nada_se_apaga.sql"
+imagem="${ARQUIVAR_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+cid="arquivar-$RANDOM$RANDOM"
+sql_dir="$(mktemp -d)"
+cleanup() { rm -rf -- "$sql_dir"; [[ "$cid" =~ ^arquivar-[0-9]+$ ]] && docker rm -f -v "$cid" >/dev/null 2>&1 || true; }
+trap cleanup EXIT INT TERM
+fail() { printf '[FALHA] %s\n' "$1" >&2; exit 1; }
+ok() { printf '[OK] %s\n' "$1"; }
+psql_test() { docker exec -i "$cid" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
+val() { psql_test -c "$1"; }
+eq() { [[ "$2" == "$3" ]] || fail "$1: esperado '$3', veio '$2'"; ok "$1"; }
+
+admin='a0000000-0000-0000-0000-000000000001'; ana='a0000000-0000-0000-0000-000000000002'; beto='a0000000-0000-0000-0000-000000000003'
+como() { # $1=usuario $2=sql ; devolve saida ou "ERRO <mensagem>"
+  local s
+  s="$(psql_test 2>&1 <<SQL || true
+BEGIN;
+SET LOCAL request.jwt.claim.role='authenticated';
+SET LOCAL request.jwt.claim.sub='$1';
+SET LOCAL ROLE authenticated;
+$2
+COMMIT;
+SQL
+)"
+  if [[ "$s" == *ERROR:* ]]; then printf 'ERRO %s' "$(grep -m1 'ERROR:' <<<"$s" | sed 's/.*ERROR:  //')"; else printf '%s' "$s"; fi
+}
+recusa() { [[ "$2" == ERRO*"$3"* ]] || fail "$1: esperava recusa com '$3', veio '$2'"; ok "$1"; }
+
+for parte in CHAT_INTERNO MIDIA NOTA_DE_CONTATO BASE_DE_CONHECIMENTO CONEXAO_WHATSAPP TENTATIVAS_DE_LOGIN; do
+  bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote" "$parte"
+done > "$sql_dir/partes.sql"
+
+docker run --rm -d --name "$cid" -e POSTGRES_PASSWORD=arquivar_test_only "$imagem" >/dev/null
+pronto=0
+for _ in $(seq 1 90); do
+  if docker exec "$cid" psql -X -U postgres -Atqc 'SELECT 1' >/dev/null 2>&1; then pronto=$((pronto + 1)); (( pronto >= 3 )) && break; fi
+  sleep 1
+done
+(( pronto >= 3 )) || fail 'PostgreSQL descartavel nao ficou pronto'
+
+psql_test >/dev/null <<SQL
+CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;
+CREATE SCHEMA auth; GRANT USAGE ON SCHEMA auth, public TO anon, authenticated, service_role;
+CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS \$\$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid \$\$;
+CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS \$\$ SELECT nullif(current_setting('request.jwt.claim.role', true), '') \$\$;
+CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS \$\$ SELECT jsonb_build_object('email', 'x@y.z') \$\$;
+CREATE TABLE auth.users (id uuid PRIMARY KEY);
+CREATE TABLE public.profiles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid UNIQUE REFERENCES auth.users(id), name text, avatar_url text, papel text);
+CREATE FUNCTION public.current_profile_id() RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS \$\$ SELECT id FROM profiles WHERE user_id = auth.uid() \$\$;
+CREATE FUNCTION public.get_profile_id_for_user(u uuid) RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS \$\$ SELECT id FROM profiles WHERE user_id = u \$\$;
+CREATE FUNCTION public.is_admin(u uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS \$\$ SELECT EXISTS(SELECT 1 FROM profiles WHERE user_id = u AND papel = 'admin') \$\$;
+CREATE FUNCTION public.is_admin_or_supervisor(u uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS \$\$ SELECT public.is_admin(u) \$\$;
+CREATE TABLE public.audit_logs (id bigserial PRIMARY KEY, user_id uuid REFERENCES auth.users(id), action text NOT NULL, entity_type text, entity_id uuid, details jsonb);
+CREATE TABLE public.team_conversations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), type text NOT NULL DEFAULT 'group', name text, department_id uuid, created_by uuid REFERENCES public.profiles(id), updated_at timestamptz DEFAULT now());
+CREATE TABLE public.team_conversation_members (conversation_id uuid REFERENCES public.team_conversations(id) ON DELETE CASCADE, profile_id uuid REFERENCES public.profiles(id), member_role text DEFAULT 'member', is_muted boolean, joined_at timestamptz DEFAULT now(), PRIMARY KEY (conversation_id, profile_id));
+CREATE TABLE public.team_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), conversation_id uuid NOT NULL REFERENCES public.team_conversations(id) ON DELETE CASCADE, sender_id uuid NOT NULL REFERENCES public.profiles(id), content text NOT NULL, message_type text NOT NULL DEFAULT 'text', media_url text, media_type text, media_bucket text, media_path text, is_edited boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.team_message_receipts (message_id uuid, profile_id uuid, status text);
+CREATE TABLE public.stickers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, uploaded_by text);
+CREATE TABLE public.audio_memes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, audio_url text, category text, duration_seconds numeric(6,2), use_count integer DEFAULT 0, uploaded_by uuid, created_at timestamptz DEFAULT now());
+CREATE TABLE public.custom_emojis (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, uploaded_by uuid);
+CREATE TABLE public.audio_meme_favorites (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), meme_id uuid, user_id uuid);
+CREATE TABLE public.contact_notes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, author_id uuid, content text, created_at timestamptz DEFAULT now());
+CREATE TABLE public.knowledge_base_articles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text, is_published boolean DEFAULT true, updated_at timestamptz DEFAULT now());
+CREATE TABLE public.knowledge_base_files (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz DEFAULT now());
+CREATE TABLE public.whatsapp_connections (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), status text, qr_code text, is_default boolean, created_at timestamptz DEFAULT now());
+CREATE TABLE public.login_attempts (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text UNIQUE, attempt_count integer DEFAULT 1, locked_until timestamptz, updated_at timestamptz DEFAULT now());
+DO \$\$ DECLARE t text; BEGIN
+  FOREACH t IN ARRAY ARRAY['team_conversations','team_messages','stickers','audio_memes','custom_emojis','contact_notes','knowledge_base_articles','knowledge_base_files','whatsapp_connections','login_attempts'] LOOP
+    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
+    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO authenticated', t);
+    EXECUTE format('CREATE POLICY tudo ON public.%I FOR ALL TO authenticated USING (true) WITH CHECK (true)', t);
+  END LOOP;
+END \$\$;
+CREATE POLICY "Sticker delete with ownership" ON public.stickers FOR DELETE TO authenticated USING (true);
+GRANT SELECT ON public.team_conversation_members, public.team_message_receipts, public.profiles, public.audit_logs TO authenticated;
+CREATE FUNCTION public.team_messages_edit_guard() RETURNS trigger LANGUAGE plpgsql AS \$\$ BEGIN RETURN NEW; END \$\$;
+CREATE TRIGGER team_messages_edit_guard_trig BEFORE UPDATE OF content ON public.team_messages FOR EACH ROW EXECUTE FUNCTION public.team_messages_edit_guard();
+INSERT INTO auth.users VALUES ('$admin'), ('$ana'), ('$beto');
+INSERT INTO public.profiles (user_id, name, papel) VALUES ('$admin', 'Admin', 'admin'), ('$ana', 'Ana', 'agent'), ('$beto', 'Beto', 'agent');
+SQL
+grupo() { val "WITH g AS (INSERT INTO public.team_conversations(type,name,created_by) SELECT 'group','$1',id FROM public.profiles WHERE user_id='$ana' RETURNING id), m AS (INSERT INTO public.team_conversation_members(conversation_id,profile_id,member_role) SELECT g.id,p.id,CASE WHEN p.user_id='$ana' THEN 'owner' ELSE 'member' END FROM g, public.profiles p WHERE p.user_id IN ('$ana','$beto')) SELECT id FROM g"; }
+mensagem() { val "INSERT INTO public.team_messages(conversation_id,sender_id,content,message_type,media_type,media_bucket,media_path,created_at) SELECT '$1',id,'segredo da obra','image','image/png','team-chat-files','x/y.png',now()-interval '5 days' FROM public.profiles WHERE user_id='$ana' RETURNING id"; }
+
+# RED
+g0="$(grupo antes)"; m0="$(mensagem "$g0")"
+como "$ana" "DELETE FROM public.team_conversations WHERE id='$g0';" >/dev/null
+eq 'RED: antes, excluir o grupo apagava a mensagem de todos' "$(val "SELECT count(*) FROM public.team_messages WHERE id='$m0'")" '0'
+
+psql_test < "$sql_dir/partes.sql" >/dev/null 2>"$sql_dir/erro" || fail "o lote nao aplicou: $(cat "$sql_dir/erro")"
+
+for t in team_conversations team_messages stickers audio_memes custom_emojis contact_notes knowledge_base_articles knowledge_base_files whatsapp_connections login_attempts; do
+  recusa "o app nao apaga em $t" "$(como "$admin" "DELETE FROM public.$t;")" 'permission denied'
+done
+
+# Mensagem
+g="$(grupo obra)"; m="$(mensagem "$g")"
+recusa 'colega nao apaga mensagem alheia' "$(como "$beto" "SELECT public.soft_delete_team_message('$m');")" 'not_found_or_not_author'
+como "$ana" "SELECT public.soft_delete_team_message('$m');" >/dev/null
+eq 'autor apaga mensagem de 5 dias: some o texto, fica a marca, sem "editada"' \
+  "$(val "SELECT concat_ws('|', content, message_type, media_path IS NULL, deleted_at IS NOT NULL, is_edited) FROM public.team_messages WHERE id='$m'")" 'Mensagem apagada|text|t|t|f'
+eq 'o original fica guardado inteiro' "$(val "SELECT content||'|'||media_path FROM public.team_messages_apagadas WHERE message_id='$m'")" 'segredo da obra|x/y.png'
+eq 'so administrador le o original' "$(como "$admin" 'SELECT count(*) FROM public.team_messages_apagadas;')|$(como "$ana" 'SELECT count(*) FROM public.team_messages_apagadas;')|$(como "$beto" 'SELECT count(*) FROM public.team_messages_apagadas;')" '1|0|0'
+recusa 'mensagem apagada nao volta pela API' "$(como "$ana" "UPDATE public.team_messages SET deleted_at=NULL WHERE id='$m';")" 'only_via_rpc'
+val "UPDATE public.team_messages SET created_at=now() WHERE id='$m'" >/dev/null
+recusa 'mensagem apagada nao se edita' "$(como "$ana" "UPDATE public.team_messages SET content='x' WHERE id='$m';")" 'only_via_rpc'
+eq 'repetir nao duplica' "$(como "$ana" "SELECT public.soft_delete_team_message('$m')->>'already_deleted';")" 'true'
+
+# Grupo
+recusa 'membro comum nao arquiva' "$(como "$beto" "SELECT public.archive_team_conversation('$g');")" 'not_authorized'
+recusa 'arquivar direto pela API e recusado' "$(como "$ana" "UPDATE public.team_conversations SET archived_at=now() WHERE id='$g';")" 'only_via_rpc'
+eq 'grupo aparece na lista dos dois' "$(como "$ana" 'SELECT count(*) FROM public.get_team_inbox();')$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '11'
+como "$ana" "SELECT public.archive_team_conversation('$g');" >/dev/null
+eq 'arquivado sai da lista dos dois' "$(como "$ana" 'SELECT count(*) FROM public.get_team_inbox();')$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '00'
+eq 'as mensagens continuam' "$(val "SELECT count(*) FROM public.team_messages WHERE conversation_id='$g'")" '1'
+como "$admin" "SELECT public.archive_team_conversation('$g', false);" >/dev/null
+eq 'administrador devolve o grupo' "$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '1'
+como "$beto" "SELECT public.leave_team_group('$g');" >/dev/null; como "$ana" "SELECT public.leave_team_group('$g');" >/dev/null
+eq 'ultimo a sair arquiva o grupo com o historico' "$(val "SELECT (archived_at IS NOT NULL)||'|'||(SELECT count(*) FROM public.team_messages WHERE conversation_id='$g') FROM public.team_conversations WHERE id='$g'")" 'true|1'
+
+# Midia: so quem enviou ou administrador
+f="$(val "INSERT INTO public.stickers(name,uploaded_by) VALUES ('f','$ana') RETURNING id")"
+recusa 'colega nao arquiva figurinha alheia' "$(como "$beto" "SELECT public.archive_media_item('stickers','$f');")" 'not_authorized'
+como "$ana" "SELECT public.archive_media_item('stickers','$f');" >/dev/null
+eq 'quem enviou arquiva e fica registrado' "$(val "SELECT (archived_at IS NOT NULL)||'|'||(archived_by='$ana') FROM public.stickers WHERE id='$f'")" 'true|true'
+
+# Login: destravar zera e registra
+val "INSERT INTO public.login_attempts(email,attempt_count,locked_until) VALUES ('p@q.r',7,now()+interval '1 hour')" >/dev/null
+recusa 'atendente nao destrava' "$(como "$ana" "SELECT public.admin_unlock_login('p@q.r');")" 'admin_required'
+como "$admin" "SELECT public.admin_unlock_login('P@q.r');" >/dev/null
+eq 'destravar zera o contador e guarda a linha' "$(val "SELECT concat_ws('|',attempt_count,locked_until IS NULL,cleared_reason) FROM public.login_attempts WHERE email='p@q.r'")" '0|t|admin_unlock'
+
+antes="$(val "SELECT md5(string_agg(pg_get_functiondef(p.oid),'' ORDER BY p.oid::regprocedure::text)) FROM pg_proc p WHERE pronamespace='public'::regnamespace")"
+psql_test < "$sql_dir/partes.sql" >/dev/null 2>&1 || fail 'o lote nao reaplica'
+eq 'reaplicar nao muda nada' "$(val "SELECT md5(string_agg(pg_get_functiondef(p.oid),'' ORDER BY p.oid::regprocedure::text)) FROM pg_proc p WHERE pronamespace='public'::regnamespace")" "$antes"
+printf '[OK] excluir vira arquivar: tudo conferido\n'
