@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)",
    "fix(ci): destrava a main (teste do anexo e 80 KB a menos no pacote) (#4644)",
    "infra(ci): verificação pesada só quando a mudança a alcança (#4632)",
    "feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)",
-   "fix(email): insere link sem a janela antiga do navegador (#4599)",
-   "ci(fila): limita testes de PRs que só receberam a main (#4601)"
+   "fix(email): insere link sem a janela antiga do navegador (#4599)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

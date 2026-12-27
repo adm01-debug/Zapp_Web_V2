@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c4211cd6a8e095a976f7a90c3bc02273fddb93a",
+  "commit": "b45166db110badaec3bac7dd0f7ee24c11fc7103",
   "branch": "main",
-  "data_commit": "2026-12-27T04:31:03Z",
+  "data_commit": "2026-12-27T04:46:58Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b45166db",
+    "data": "2026-12-27",
+    "assunto": "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)"
+   },
    {
     "sha": "8c4211cd",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "dd4dc0f0",
     "data": "2026-12-26",
     "assunto": "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)"
-   },
-   {
-    "sha": "7651f16d",
-    "data": "2026-12-26",
-    "assunto": "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)"
    }
   ],
-  "arquivos_mudados_7d": 709,
+  "arquivos_mudados_7d": 710,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,19 +145,19 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 824
+    "mudancas": 779
    },
    {
     "pasta": "docs/reconciliation/reaudit",
     "mudancas": 538
    },
    {
-    "pasta": "src/components/talkx",
-    "mudancas": 497
-   },
-   {
     "pasta": "docs/_arquivo/analise-prs",
     "mudancas": 429
+   },
+   {
+    "pasta": "src/components/talkx",
+    "mudancas": 416
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 294
+    "mudancas": 277
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -173,23 +173,23 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 214
+    "mudancas": 193
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 174
+    "mudancas": 163
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 156
+    "mudancas": 154
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 156
+    "mudancas": 154
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 139
+    "mudancas": 136
    },
    {
     "pasta": "src/components/settings",
@@ -199,30 +199,26 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 16
    },
    {
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 15
+   },
+   {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 9
    },
    {
@@ -230,11 +226,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 8
    },
    {
@@ -242,19 +234,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/schema-manifest.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
     "mudancas": 6
    },
    {
@@ -266,16 +254,12 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/talkx/useCampaignEditor.ts",
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/pendencias/ca-digo-morto-de-ui-c16.md",
-    "mudancas": 5
+    "arquivo": "supabase/schema-manifest.json",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/pendencias/e2e-telefonia-no-ci-t86.md",
@@ -294,8 +278,24 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/talkx/useCampaignEditor.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 4
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15681,
+  "arquivos_total": 15682,
   "arquivos_codigo": 5758,
   "linhas_codigo": 1058666,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 622,
   "edge_functions": 102,
   "tabelas": 279,
-  "migrations": 1310,
+  "migrations": 1311,
   "cron_jobs": 56,
   "testes": 3176,
   "workflows": 26,

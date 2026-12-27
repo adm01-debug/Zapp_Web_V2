@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8c4211cd6a8e095a976f7a90c3bc02273fddb93a",
+  "sha": "b45166db110badaec3bac7dd0f7ee24c11fc7103",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 04:32 UTC",
-  "files_total": 15545,
-  "code_files": 8952,
-  "code_lines": 1368914
+  "generated_at": "2026-12-27 04:52 UTC",
+  "files_total": 15546,
+  "code_files": 8953,
+  "code_lines": 1369043
  },
  "version": "1.3.2",
- "facts_hash": "ca8c744772711d2a",
+ "facts_hash": "f8455667f0224dd9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3221,
+   ".sql": 3222,
    ".tsx": 2758,
    ".ts": 2329,
    ".mjs": 517,
@@ -19150,7 +19150,7 @@
      "CONSTRAINT automation_executions_event_key_key UNIQUE (automation_id, event_key)"
     ],
     "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
-    "comment": "",
+    "comment": "Trilha de execucao das automacoes: uma linha por disparo, com trigger_type, event_key, matched_keyword e o que foi planejado, aplicado e pulado (actions_planned/applied/skipped em jsonb) mais o erro, quando houve. Escrita por run_automations (SECURITY DEFINER); leitura so de admin ou supervisor, pela policy \"Authenticated can view automation executions\". [SEM TELA: intencional por ora] O historico tem leitor natural em src/components/automations/AutomationsManager.tsx, mas em 26/12/2026 public.automations tem 0 linhas — sem automacao cadastrada o painel abriria vazio. Rever quando a primeira automacao for cadastrada.",
     "origin": "migration"
    },
    "talkx_crm_link_issues": {
@@ -21693,7 +21693,7 @@
     ],
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    "comment": "",
+    "comment": "De-para OPCIONAL entre departamento do Departamento Pessoal e time do Tarefas (dp_departamento, time_id, atualizado_em). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER, sem EXECUTE para authenticated: quem chama e o service_role do webhook do DP); sem a linha a funcao usa o departamento cru e devolve aviso departamento_sem_de_para, entao a ausencia de mapeamento nao quebra nada. [SEM TELA: intencional] Dois motivos, o segundo decisivo: a UI do Tarefas vive em src/vendor/promo-tarefas/, imutavel aqui pelo guard check-promo-tarefas.mjs; e, mesmo fora do vendor, a tela nao teria o que oferecer — time_id e texto livre sem FK e tarefa_quadros, a fonte dos times, tem 0 linhas em 26/12/2026. Primeiro cadastrar time, depois o de-para.",
     "origin": "migration"
    },
    "tarefa_config": {
@@ -58812,6 +58812,7 @@
    "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
    "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
    "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
+   "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -86163,6 +86164,8 @@
    "table:tarefa_inbox": "[RLS-sem-policy: intencional] Entrada de eventos do Tarefas, consumida por tarefas_processar_evento (SECURITY DEFINER), que garante o processamento uma unica vez por evento. Sem grant a anon/authenticated.",
    "table:tarefa_papeis_vagos": "[RLS-sem-policy: intencional] Papeis sem dono no momento, abertos por tarefas_abrir_papel_vago e fechados por tarefas_fechar_papeis_preenchidos (SECURITY DEFINER). Sem grant a anon/authenticated.",
    "table:tarefa_rodizio_posicao": "[RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated.",
+   "table:automation_executions": "Trilha de execucao das automacoes: uma linha por disparo, com trigger_type, event_key, matched_keyword e o que foi planejado, aplicado e pulado (actions_planned/applied/skipped em jsonb) mais o erro, quando houve. Escrita por run_automations (SECURITY DEFINER); leitura so de admin ou supervisor, pela policy \"Authenticated can view automation executions\". [SEM TELA: intencional por ora] O historico tem leitor natural em src/components/automations/AutomationsManager.tsx, mas em 26/12/2026 public.automations tem 0 linhas — sem automacao cadastrada o painel abriria vazio. Rever quando a primeira automacao for cadastrada.",
+   "table:tarefa_times_dp": "De-para OPCIONAL entre departamento do Departamento Pessoal e time do Tarefas (dp_departamento, time_id, atualizado_em). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER, sem EXECUTE para authenticated: quem chama e o service_role do webhook do DP); sem a linha a funcao usa o departamento cru e devolve aviso departamento_sem_de_para, entao a ausencia de mapeamento nao quebra nada. [SEM TELA: intencional] Dois motivos, o segundo decisivo: a UI do Tarefas vive em src/vendor/promo-tarefas/, imutavel aqui pelo guard check-promo-tarefas.mjs; e, mesmo fora do vendor, a tela nao teria o que oferecer — time_id e texto livre sem FK e tarefa_quadros, a fonte dos times, tem 0 linhas em 26/12/2026. Primeiro cadastrar time, depois o de-para.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -95638,8 +95641,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1310,
-   "lines": 143044,
+   "files": 1311,
+   "lines": 143173,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -269799,6 +269802,10 @@
     "call": "notify_sla_violations"
    },
    {
+    "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+    "call": "notify_team_mentions"
+   },
+   {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
     "call": "notify_sicoob_on_reply"
    },
@@ -307049,6 +307056,7 @@
    "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
    "supabase/migrations/20261221170000_views_evento_fila_saude_pode_fechar_security_invoker.sql",
    "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
+   "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -331788,7 +331796,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "192/286 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "190/286 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -489314,6 +489322,14 @@
    "path": "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
    "lines": 67
   },
+  "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql": {
+   "path": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+   "lines": 129,
+   "side_effects": [
+    "notify_team_mentions"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -493422,10 +493438,19 @@
   }
  },
  "git": {
-  "sha": "8c4211cd6a8e095a976f7a90c3bc02273fddb93a",
+  "sha": "b45166db110badaec3bac7dd0f7ee24c11fc7103",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b45166db",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)",
+    "files": [
+     "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql"
+    ]
+   },
    {
     "sha": "8c4211cd",
     "date": "2026-12-27",
@@ -493931,17 +493956,6 @@
      "src/components/copilot/RadarPhase8to15Panel.tsx",
      "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx"
     ]
-   },
-   {
-    "sha": "336c4419",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(talkx): import de TXT na lista de supressao (resgate X183/w4116) (#4604)",
-    "files": [
-     "src/components/talkx/suppression/SuppressionImportDialog.tsx",
-     "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
-     "src/components/talkx/suppression/talkxSuppressionFile.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494018,11 +494032,11 @@
     2
    ],
    [
-    "vite.config.ts",
+    "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
     1
    ],
    [
-    ".github/actions/escopo/action.yml",
+    "vite.config.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c4211cd6a` · branch `main` · 2026-12-27 04:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b45166db11` · branch `main` · 2026-12-27 04:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5537,6 +5537,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify` | `supabase/migrations/20261219150000_promo_tarefas_agendado.sql` |
 | `notify` | `supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql` |
 | `notify_sla_violations` | `supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql` |
+| `notify_team_mentions` | `supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_01_schema_completo.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_04_functions.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_05_triggers.sql` |
