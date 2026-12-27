@@ -64,7 +64,7 @@ Storage.
 | `useDepartmentAuditLogs`           | `useDepartmentManagement.ts` | tabela  | `department_audit_logs`                |
 | `useDepartmentInvites`             | `useDepartmentManagement.ts` | tabela  | `department_invitations`               |
 | `useCreateDepartmentInvite`        | `useDepartmentManagement.ts` | rpc     | `create_department_invite`             |
-| `useDeleteDepartmentInvite`        | `useDepartmentManagement.ts` | rpc     | `revoke_department_invite`             |
+| `useDeleteDepartmentInvite`        | `useDepartmentManagement.ts` | rpc     | `delete_department_invite`             |
 | `useAddDepartmentMember`           | `useDepartmentManagement.ts` | rpc     | `add_department_member`                |
 | `useRemoveDepartmentMember`        | `useDepartmentManagement.ts` | rpc     | `remove_department_member`             |
 | `useDepartmentWhatsAppCredentials` | `useDepartmentManagement.ts` | rpc     | `get_department_whatsapp_config`       |
@@ -101,6 +101,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.unreadTotal(profileId)` — total do badge "Teams" com o módulo
   fechado (`useTeamUnreadTotal`); separada do inbox de propósito.
 - `queryKeys.messages(conversationId)`
+- `queryKeys.mentions()` — raiz `['team-mentions']`; `queryKeys.mentions(profileId)` é a chave da
+  query de `useTeamMentions` (menções ao próprio perfil, tabela `team_message_mentions`)
 - `queryKeys.readState(conversationId, idsKey)` — estado de leitura das mensagens
   próprias (view `team_message_read_state`); a raiz (sem `idsKey`) é o prefixo
   que a revalidação do realtime usa.
@@ -114,6 +116,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.performance(conversationId)`
 - `queryKeys.participantStats(conversationId)`
 - `queryKeys.departments.list()`
+- `queryKeys.departments.managers(departmentId)` — quem administra o departamento
+  (tabela `department_managers`, TC-005/F47).
 - `queryKeys.departments.members()` — mesma chave de `useDepartmentProfiles`
   (o id do departamento NÃO entra: a RPC `get_team_profiles` devolve a lista
   inteira e o cache é um só).

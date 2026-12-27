@@ -41,10 +41,10 @@ function setupHook(overrides: Record<string, unknown> = {}) {
     rolePermissions: [{ role: 'agent', permission_id: 'p1' }],
     userPermissions: [],
     loading: false,
-    hasPermission: vi.fn(() => false),
+    hasPermission: vi.fn(() => true),
     hasAnyPermission: vi.fn(() => false),
     hasAllPermissions: vi.fn(() => false),
-    checkPermissionServer: vi.fn(async () => false),
+    checkPermissionServer: vi.fn(async () => true),
     addPermissionToRole: vi.fn(async () => true),
     removePermissionFromRole: vi.fn(async () => false),
     refetch: vi.fn(),
@@ -120,5 +120,27 @@ describe('PermissionMatrix', () => {
     expect(toast.error).toHaveBeenCalledWith('Erro ao atualizar permissão');
     expect(toast.success).not.toHaveBeenCalled();
     expect(checkbox).toBeChecked();
+  });
+
+  it('nega a escrita quando o servidor nega, mesmo com a lista local liberando', async () => {
+    const addPermissionToRole = vi.fn(async () => true);
+    const removePermissionFromRole = vi.fn(async () => true);
+    const checkPermissionServer = vi.fn(async () => false);
+    setupHook({ addPermissionToRole, removePermissionFromRole, checkPermissionServer });
+    render(<PermissionMatrix />);
+    fireEvent.click(checkedAgentCheckbox());
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith('Sem permissão para alterar a matriz de permissões'),
+    );
+    expect(checkPermissionServer).toHaveBeenCalledWith('manage_users');
+    expect(removePermissionFromRole).not.toHaveBeenCalled();
+    expect(addPermissionToRole).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it('desabilita os checkboxes quando a lista local não tem a permissão da matriz', () => {
+    setupHook({ hasPermission: vi.fn(() => false) });
+    render(<PermissionMatrix />);
+    expect(screen.getAllByRole('checkbox').every((el) => el.hasAttribute('disabled'))).toBe(true);
   });
 });
