@@ -848,51 +848,6 @@ export type Database = {
           },
         ]
       }
-      ai_suggestion_outcomes: {
-        Row: {
-          capability: string
-          contact_id: string | null
-          created_at: string
-          created_by: string
-          discard_reason: string | null
-          event: string
-          id: string
-          latency_ms: number | null
-          request_id: string
-          suggestion_count: number | null
-          suggestion_index: number | null
-          suggestion_type: string | null
-        }
-        Insert: {
-          capability?: string
-          contact_id?: string | null
-          created_at?: string
-          created_by?: string
-          discard_reason?: string | null
-          event: string
-          id?: string
-          latency_ms?: number | null
-          request_id: string
-          suggestion_count?: number | null
-          suggestion_index?: number | null
-          suggestion_type?: string | null
-        }
-        Update: {
-          capability?: string
-          contact_id?: string | null
-          created_at?: string
-          created_by?: string
-          discard_reason?: string | null
-          event?: string
-          id?: string
-          latency_ms?: number | null
-          request_id?: string
-          suggestion_count?: number | null
-          suggestion_index?: number | null
-          suggestion_type?: string | null
-        }
-        Relationships: []
-      }
       ai_usage_incidents: {
         Row: {
           alvo_id: string
@@ -4948,27 +4903,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
-      }
-      department_managers: {
-        Row: {
-          created_at: string
-          department_id: string
-          granted_by: string | null
-          profile_id: string
-        }
-        Insert: {
-          created_at?: string
-          department_id: string
-          granted_by?: string | null
-          profile_id: string
-        }
-        Update: {
-          created_at?: string
-          department_id?: string
-          granted_by?: string | null
-          profile_id?: string
-        }
-        Relationships: []
       }
       departments: {
         Row: {
@@ -11126,93 +11060,6 @@ export type Database = {
           },
         ]
       }
-      talkx_compra_evento: {
-        Row: {
-          atualizado_em: string
-          campaign_id: string | null
-          champions_pedido_id: string
-          conversion_id: string | null
-          criado_em: string
-          evento_id: string | null
-          formalizado_em: string | null
-          motivo: string | null
-          recipient_id: string | null
-          singu_contato_id: string | null
-          singu_empresa_id: string | null
-          status: string
-          valor: number | null
-          zapp_contact_id: string | null
-        }
-        Insert: {
-          atualizado_em?: string
-          campaign_id?: string | null
-          champions_pedido_id: string
-          conversion_id?: string | null
-          criado_em?: string
-          evento_id?: string | null
-          formalizado_em?: string | null
-          motivo?: string | null
-          recipient_id?: string | null
-          singu_contato_id?: string | null
-          singu_empresa_id?: string | null
-          status: string
-          valor?: number | null
-          zapp_contact_id?: string | null
-        }
-        Update: {
-          atualizado_em?: string
-          campaign_id?: string | null
-          champions_pedido_id?: string
-          conversion_id?: string | null
-          criado_em?: string
-          evento_id?: string | null
-          formalizado_em?: string | null
-          motivo?: string | null
-          recipient_id?: string | null
-          singu_contato_id?: string | null
-          singu_empresa_id?: string | null
-          status?: string
-          valor?: number | null
-          zapp_contact_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "talkx_campaign_metrics"
-            referencedColumns: ["campaign_id"]
-          },
-          {
-            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "talkx_campaign_metrics"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "talkx_campaigns"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talkx_compra_evento_recipient_id_fkey"
-            columns: ["recipient_id"]
-            isOneToOne: false
-            referencedRelation: "talkx_recipients"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talkx_compra_evento_zapp_contact_id_fkey"
-            columns: ["zapp_contact_id"]
-            isOneToOne: false
-            referencedRelation: "contacts"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       talkx_contact_attributes: {
         Row: {
           avg_ticket: number | null
@@ -13841,8 +13688,6 @@ export type Database = {
           content: string
           conversation_id: string
           created_at: string
-          deleted_at: string | null
-          deleted_by: string | null
           id: string
           is_edited: boolean
           media_bucket: string | null
@@ -13860,8 +13705,6 @@ export type Database = {
           content: string
           conversation_id: string
           created_at?: string
-          deleted_at?: string | null
-          deleted_by?: string | null
           id?: string
           is_edited?: boolean
           media_bucket?: string | null
@@ -13879,8 +13722,6 @@ export type Database = {
           content?: string
           conversation_id?: string
           created_at?: string
-          deleted_at?: string | null
-          deleted_by?: string | null
           id?: string
           is_edited?: boolean
           media_bucket?: string | null
@@ -15746,6 +15587,7 @@ export type Database = {
         Returns: number
       }
       apply_zapp_cron_secrets_l5: { Args: never; Returns: undefined }
+      archive_team_conversation: { Args: { p_conversation_id: string }; Returns: undefined }
       archive_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
       archive_talkx_template: {
         Args: { p_archived?: boolean; p_template_id: string }
@@ -16784,10 +16626,6 @@ export type Database = {
         Args: { p_dados: Json; p_ids: Json; p_tipo: string }
         Returns: undefined
       }
-      eventos_aplicar_efeito_pedido_formalizado: {
-        Args: { p_dados: Json; p_ids: Json; p_tipo: string }
-        Returns: undefined
-      }
       eventos_finalizar: {
         Args: {
           p_destino: string
@@ -16812,7 +16650,6 @@ export type Database = {
         Args: { p_limite?: number }
         Returns: number
       }
-      eventos_reaplicar_pedidos: { Args: { p_limite?: number }; Returns: Json }
       eventos_receber: {
         Args: {
           p_dados: Json
@@ -17182,7 +17019,6 @@ export type Database = {
           content: string
           conversation_id: string
           created_at: string
-          deleted_at: string | null
           id: string
           is_edited: boolean
           media_bucket: string
@@ -17249,10 +17085,6 @@ export type Database = {
           monthly_target: number
           weekly_target: number
         }[]
-      }
-      grant_department_manager: {
-        Args: { p_department_id: string; p_profile_id: string }
-        Returns: Json
       }
       grant_agent_achievement: {
         Args: {
@@ -17370,14 +17202,6 @@ export type Database = {
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_or_supervisor: { Args: { _user_id: string }; Returns: boolean }
-      is_department_manager: {
-        Args: { _department_id: string; _user_id: string }
-        Returns: boolean
-      }
-      is_department_manager_or_admin: {
-        Args: { _department_id: string; _user_id: string }
-        Returns: boolean
-      }
       is_contact_visible_to_user: {
         Args: { _contact_id: string; _user_id: string }
         Returns: boolean
@@ -17919,10 +17743,6 @@ export type Database = {
         }[]
       }
       reap_ai_jobs: { Args: never; Returns: number }
-      revoke_department_manager: {
-        Args: { p_department_id: string; p_profile_id: string }
-        Returns: Json
-      }
       reassign_absent_agents: {
         Args: { inactive_minutes?: number }
         Returns: number
@@ -18660,10 +18480,6 @@ export type Database = {
         Args: { p_campaign_id: string; p_expected_revision: number }
         Returns: Json
       }
-      soft_delete_team_message: {
-        Args: { p_message_id: string }
-        Returns: Json
-      }
       store_gmail_tokens: {
         Args: {
           p_access_token: string
@@ -18948,10 +18764,6 @@ export type Database = {
           updated_at: string
         }[]
       }
-      talkx_contato_do_singu: {
-        Args: { p_singu_contato_id: string; p_singu_empresa_id: string }
-        Returns: string
-      }
       talkx_crm360_contact_count: { Args: never; Returns: number }
       talkx_crm360_contact_eligible: {
         Args: { p_contact_id: string }
@@ -19055,18 +18867,6 @@ export type Database = {
       talkx_refresh_segment_library_history: {
         Args: { p_months?: number; p_timezone?: string }
         Returns: number
-      }
-      talkx_registrar_venda_pedido: {
-        Args: {
-          p_contato_singu: string
-          p_dados: Json
-          p_empresa_singu: string
-          p_fonte: string
-          p_ocorrido_em: string
-          p_pedido_id: string
-          p_valor: number
-        }
-        Returns: Json
       }
       talkx_resolve_audience: {
         Args: {

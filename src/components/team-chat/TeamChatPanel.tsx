@@ -14,8 +14,8 @@ import { TeamChatHeader } from './TeamChatHeader';
 import { TeamChatInputArea } from './TeamChatInputArea';
 import { TeamMessageItem } from './TeamMessageItem';
 import { TeamPerformancePanel } from './TeamPerformancePanel';
-import { useTeamChatPanel } from './useTeamChatPanel';
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
+import { useTeamChatPanel } from './useTeamChatPanel';
 import { EnterDepartmentByCode } from './EnterDepartmentByCode';
 import { RequestDepartmentAccess } from './RequestDepartmentAccess';
 import { TeamChatAnnouncer, TeamChatSkipLink } from './TeamChatA11y';
@@ -33,11 +33,10 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
   const convAny = conversation as unknown as Record<string, unknown>;
   const isDeptChannel = !!(convAny.department_id);
   const profileDeptId = (s.profile as Record<string, unknown>)?.department_id as string | null | undefined;
-  // TC-005: admin/supervisor lê qualquer canal de departamento. A lista ja mostrava
-  // esses canais (policy de `team_conversations`), mas o painel bloqueava em
-  // "Conteudo Protegido" e a policy de `team_messages` entregava zero mensagens.
+  // TC-005: admin/supervisor abre o canal de qualquer departamento, mesmo que
+  // nao seja do departamento dele (mesmo predicado de `is_admin_or_supervisor`).
   const isAdmin = useCRMAdminAccess() === true;
-  const isChannelMember = !isDeptChannel || profileDeptId === convAny.department_id || isAdmin;
+  const isChannelMember = isAdmin || !isDeptChannel || profileDeptId === convAny.department_id;
 
   // E73: render performance monitoring (dev only)
   const renderStartRef = useRef<number>(0);
@@ -268,7 +267,13 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           onChangeMemberRole={(profileId, role) => s.setMemberRoleMutation.mutate({ conversationId: conversation.id, profileId, role })}
           onLeave={() => s.leaveMutation.mutate({ conversationId: conversation.id }, {
             onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
-          })} />
+          })}
+          isArchived={Boolean((conversation as { archived_at?: string | null }).archived_at)}
+          isArchivePending={s.archiveConvMutation.isPending || s.unarchiveConvMutation.isPending}
+          onArchive={() => s.archiveConvMutation.mutate({ conversationId: conversation.id }, {
+            onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
+          })}
+          onUnarchive={() => s.unarchiveConvMutation.mutate({ conversationId: conversation.id })} />
       )}
 
       {s.showTransferDialog && s.profile && (
