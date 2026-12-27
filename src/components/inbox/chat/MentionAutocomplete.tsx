@@ -31,7 +31,11 @@ export function MentionAutocomplete({ inputValue, cursorPosition, onSelect, onCl
   }, []);
 
   // Fetch agents once (membros da conversa no Team Chat; todos os perfis do time fora dele)
+  // Só depois do primeiro "@": antes disso a lista não aparece e cada conversa aberta a relia.
+  const [jaAbriu, setJaAbriu] = useState(isOpen);
+  if (isOpen && !jaAbriu) setJaAbriu(true);
   useEffect(() => {
+    if (!jaAbriu) return;
     const fetchAgents = async () => {
       if (conversationId) {
         const { data: membros } = await supabase
@@ -63,7 +67,7 @@ export function MentionAutocomplete({ inputValue, cursorPosition, onSelect, onCl
       if (data) setAgents(data as AgentMention[]);
     };
     void fetchAgents();
-  }, [conversationId]);
+  }, [conversationId, jaAbriu]);
 
   // Detect @ mention
   useEffect(() => {

@@ -8,6 +8,7 @@ import { log } from '@/lib/logger';
 import { goalPeriodRange, localDayKey } from '@/lib/localDay';
 import { contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao } from './goalCounts';
 import type { Json } from '@/integrations/supabase/types';
+import { lerAgentStats } from '@/hooks/gamification/lerAgentStats';
 import { lerPerfilDaSessao } from '@/lib/sessaoDoUsuario';
 
 interface GoalConfiguration {
@@ -122,11 +123,7 @@ export function useGoalNotifications() {
           .select('*')
           .eq('is_active', true)
           .or(`profile_id.eq.${profile.id},profile_id.is.null`),
-        supabase
-          .from('agent_stats')
-          .select('*')
-          .eq('profile_id', profile.id)
-          .maybeSingle(),
+        lerAgentStats(profile.id),
       ]);
       const { data: goals, error: goalsError } = goalsResult;
       const agentStats = statsResult.data;

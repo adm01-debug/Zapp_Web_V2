@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { lerJanelaDeManutencao } from '@/lib/janelaDeManutencao';
 import { APP_TIMEZONE } from '@/lib/localDay';
 
 /**
@@ -69,12 +69,9 @@ export function useMensagemBloqueadaPorManutencao(enabled: boolean): MensagemBlo
 
     const consultar = async () => {
       try {
-        const { data, error } = await supabase.functions.invoke('evolution-api/maintenance-status', {
-          method: 'POST',
-          body: {},
-        });
+        const data = await lerJanelaDeManutencao();
         if (!vivo) return;
-        setEstado(error ? LIBERADA : avaliarManutencao(data));
+        setEstado(avaliarManutencao(data));
       } catch {
         if (vivo) setEstado(LIBERADA);
       }

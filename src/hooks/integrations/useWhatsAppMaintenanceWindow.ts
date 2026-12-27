@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { lerJanelaDeManutencao } from '@/lib/janelaDeManutencao';
 import { log } from '@/lib/logger';
 
 export interface WhatsAppMaintenanceWindow {
@@ -31,14 +31,7 @@ export function useWhatsAppMaintenanceWindow(enabled: boolean): WhatsAppMaintena
     retry: false,
     queryFn: async (): Promise<WhatsAppMaintenanceWindow> => {
       try {
-        const { data: body, error } = await supabase.functions.invoke('evolution-api/maintenance-status', {
-          method: 'POST',
-          body: {},
-        });
-        if (error) {
-          log.warn('maintenance-status falhou; banner sem aviso de janela', { error: String(error) });
-          return INATIVA;
-        }
+        const body = await lerJanelaDeManutencao();
         const until = typeof body?.until === 'string' ? body.until : null;
         // Confere também no relógio deste navegador: janela que a edge ainda dá
         // como ativa mas já passou aqui não segura o botão. O refetch de 60 s

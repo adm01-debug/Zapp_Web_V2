@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { isCancelledError } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { queryClient } from '@/lib/queryClient';
 import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 
 /**
@@ -62,6 +64,15 @@ export async function countContactUnreadEmails(contactId: string): Promise<numbe
   return count ?? 0;
 }
 
+/** Aba da conversa e botão de e-mail do painel mostram a mesma contagem: um pedido para os dois. */
+const contagemQuery = (contactId: string) => ({
+  queryKey: ['contact-unread-emails', contactId] as const,
+  queryFn: () => countContactUnreadEmails(contactId),
+  // Vale enquanto o contato está aberto: evento do banco e saída da conversa descartam.
+  staleTime: 60_000,
+  retry: false,
+});
+
 /**
  * `useContactUnreadEmails(contactId)` → `{ count, status }`.
  *
@@ -89,8 +100,10 @@ export function useContactUnreadEmails(
     let count = 0;
     let status: ContactUnreadEmailsStatus = 'ok';
     try {
-      count = await countContactUnreadEmails(id);
-    } catch {
+      count = await queryClient.fetchQuery(contagemQuery(id));
+    } catch (falha) {
+      // Descartada por um evento novo: a recontagem já está agendada e é ela quem responde.
+      if (isCancelledError(falha)) return;
       // Erro de consulta vira estado, nunca exceção.
       count = 0;
       status = 'erro';
@@ -131,6 +144,9 @@ export function useContactUnreadEmails(
           // Escopo: evento de conversa de outro contato (ou sem contato) não mexe aqui.
           if (contatoDoEvento !== contatoAtivo) return;
 
+          // A contagem guardada (ou em voo) é anterior a este evento: sai antes da recontagem.
+          void queryClient.cancelQueries({ queryKey: contagemQuery(contatoAtivo).queryKey });
+          queryClient.removeQueries({ queryKey: contagemQuery(contatoAtivo).queryKey });
           if (debounceRef.current) clearTimeout(debounceRef.current);
           debounceRef.current = setTimeout(() => {
             debounceRef.current = null;
@@ -146,6 +162,7 @@ export function useContactUnreadEmails(
         debounceRef.current = null;
       }
       void supabase.removeChannel(channel);
+      queryClient.removeQueries({ queryKey: contagemQuery(contatoAtivo).queryKey });
     };
   }, [contatoAtivo, contar]);
 

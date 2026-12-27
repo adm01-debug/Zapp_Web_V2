@@ -24,6 +24,7 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useInboxScopePermissions } from '../useInboxScopePermissions';
+import { queryClient } from '@/lib/queryClient';
 
 const wrapper = ({ children }: { children: React.ReactNode }) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -41,6 +42,7 @@ function concede(granted: string[]) {
 }
 
 beforeEach(() => {
+  queryClient.clear();
   mockRpc.mockReset();
   mockWarn.mockReset();
 });
@@ -66,6 +68,19 @@ describe('useInboxScopePermissions', () => {
     expect(result.current.canViewAll).toBe(true);
     expect(result.current.canViewDepartment).toBe(true);
     expect(mockRpc.mock.calls.some(([fn]) => fn === 'log_unauthorized_inbox_scope')).toBe(false);
+  });
+
+  it('com a matriz na carga inicial decide sem consultar permissão por permissão', async () => {
+    const permissao = (name: string) => ({ role: 'supervisor', permission_id: name, permission: { id: name, name, description: null, category: 'inbox' } });
+    mockRpc.mockImplementation((fn: string) => Promise.resolve(fn === 'app_bootstrap'
+      ? { data: { roles: ['supervisor'], role_permissions: [permissao('inbox.view_department'), { ...permissao('inbox.view_all'), role: 'admin' }] }, error: null }
+      : { data: true, error: null }));
+    const { result } = renderHook(() => useInboxScopePermissions(), { wrapper });
+    await waitFor(() => expect(result.current.settled).toBe(true));
+
+    // view_all existe na matriz, mas só para admin: não vale para o supervisor.
+    expect(result.current).toMatchObject({ canViewDepartment: true, canViewAll: false });
+    expect(mockRpc.mock.calls.map(([fn]) => fn)).toEqual(['app_bootstrap']);
   });
 
   it('só inbox.view_department: departamento sim, todos não', async () => {
