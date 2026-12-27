@@ -15,6 +15,7 @@ import type { EmailThread } from '@/hooks/integrations/useGmail';
 
 const motionPreference = vi.hoisted(() => ({ reduced: false }));
 
+vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => ({ isAdmin: false }) }));
 vi.mock('framer-motion', async (importOriginal) => {
   const actual = await importOriginal<typeof import('framer-motion')>();
   return { ...actual, useReducedMotion: () => motionPreference.reduced };
