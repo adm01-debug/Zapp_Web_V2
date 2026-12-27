@@ -49,7 +49,7 @@ export function MentionInput({ value, onChange, onSubmit, placeholder, disabled 
   return (
     <div className="relative">
       <div className="flex gap-2">
-        <Input value={value} onChange={handleInputChange} placeholder={placeholder} disabled={disabled}
+        <Input aria-label={placeholder} value={value} onChange={handleInputChange} placeholder={placeholder} disabled={disabled}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !showMentions) { e.preventDefault(); onSubmit(); } }}
           className="flex-1" />
         <Button onClick={onSubmit} disabled={disabled || !value.trim()} size="icon" aria-label="Enviar comentário com menção">

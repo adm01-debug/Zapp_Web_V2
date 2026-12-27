@@ -4,6 +4,7 @@ import { renderHook, act } from '@testing-library/react';
 const mocks = vi.hoisted(() => ({
   invalidateQueries: vi.fn(),
   existingContact: null as null | { id: string; name: string },
+  searchError: null as null | { message: string },
   insertPayloads: [] as Record<string, unknown>[],
   eqPhoneArgs: [] as string[],
   sendOutboundMessage: vi.fn(),
@@ -35,7 +36,7 @@ vi.mock('@/integrations/supabase/client', () => ({
           // de duplicidade usa o telefone LIMPO (só dígitos), não o formatado
           if (field === 'phone') mocks.eqPhoneArgs.push(String(value));
           return {
-            maybeSingle: async () => ({ data: mocks.existingContact, error: null }),
+            maybeSingle: async () => ({ data: mocks.existingContact, error: mocks.searchError }),
             // usado pelo useEffect de conexões (whatsapp_connections): encadeado com .then
             then: (cb: (v: unknown) => void) => cb({ data: [{ id: 'conn-1', name: 'Principal', instance_id: 'inst-1', is_default: true }] }),
           };
@@ -63,6 +64,7 @@ describe('useNewConversation — criação de contato e invalidação de contado
   beforeEach(() => {
     mocks.invalidateQueries.mockReset();
     mocks.existingContact = null;
+    mocks.searchError = null;
     mocks.insertPayloads = [];
     mocks.eqPhoneArgs = [];
     mocks.sendOutboundMessage.mockReset();
@@ -135,5 +137,24 @@ describe('useNewConversation — criação de contato e invalidação de contado
     expect(mocks.invalidateQueries).not.toHaveBeenCalled();
     expect(mocks.sendOutboundMessage).not.toHaveBeenCalled();
     expect(mocks.toastError).toHaveBeenCalledWith('Já existe um contato com este número: Contato Existente');
+  });
+
+  it('não cria contato quando a verificação de duplicidade falha', async () => {
+    mocks.searchError = { message: 'permission denied' };
+    const { result } = renderHook(() => useNewConversation(true, vi.fn(), vi.fn()));
+
+    act(() => {
+      result.current.setMode('new');
+      result.current.setNewPhone('(11) 99999-0000');
+      result.current.setMessageText('Olá');
+    });
+    await act(async () => {
+      await result.current.handleSend();
+    });
+
+    expect(mocks.insertPayloads).toHaveLength(0);
+    expect(mocks.sendOutboundMessage).not.toHaveBeenCalled();
+    expect(mocks.toastError).toHaveBeenCalledWith('Não foi possível verificar se o contato já existe. Tente de novo.');
+    expect(result.current.isSending).toBe(false);
   });
 });

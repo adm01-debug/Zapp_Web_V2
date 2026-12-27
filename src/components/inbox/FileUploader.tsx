@@ -140,7 +140,7 @@ export const FileUploader = forwardRef<FileUploaderRef, FileUploaderProps>(({
 
   const {
     isDialogOpen, filePreview, fileQueue, isMultiMode, caption, setCaption,
-    uploading, uploadProgress, uploadStage, currentQueueIndex,
+    uploading, uploadProgress, uploadStage, currentQueueIndex, sendError,
     apiLoading, canSend, validFilesCount, totalQueueProgress,
     handleClose, handleSendFile, handleSendAllFiles, handleFileChange,
     handleExternalFile, handleExternalFiles, removeFromQueue, retryQueueFile,
@@ -247,11 +247,27 @@ export const FileUploader = forwardRef<FileUploaderRef, FileUploaderProps>(({
                 </div>
               )}
               <AnimatePresence>
-                {uploading && (
+                {(uploading || uploadStage !== null) && (
                   <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="space-y-2">
-                    <Progress value={uploadProgress} className="h-2" aria-label={`Progresso de ${filePreview.file.name}`} />
+                    {/* E008: a API de upload nao informa bytes enviados, entao a barra e
+                        indeterminada (nunca "0%" parado) e o texto diz a fase real. */}
+                    {uploadStage === 'preparing' || uploadStage === 'uploading' ? (
+                      <Progress
+                        value={null}
+                        className="h-2 animate-pulse"
+                        aria-label={uploadStage === 'preparing' ? `Preparando ${filePreview.file.name}` : `Enviando ${filePreview.file.name}`}
+                      />
+                    ) : (
+                      <Progress value={uploadProgress} className="h-2" aria-label={`Progresso de ${filePreview.file.name}`} />
+                    )}
                     <p className="text-xs text-muted-foreground text-center">
-                      {uploadStage === 'uploading' ? `Fazendo upload... ${uploadProgress}%` : `Enviando via WhatsApp... ${uploadProgress}%`}
+                      {uploadStage === 'preparing'
+                        ? 'Preparando arquivo...'
+                        : uploadStage === 'uploading'
+                          ? 'Enviando...'
+                          : uploadStage === 'sending'
+                            ? 'Enviando via WhatsApp...'
+                            : 'Aguardando...'}
                     </p>
                   </motion.div>
                 )}
@@ -279,6 +295,13 @@ export const FileUploader = forwardRef<FileUploaderRef, FileUploaderProps>(({
             <div className="space-y-2">
               <Progress value={totalQueueProgress} className="h-2" aria-label="Progresso total" />
               <p className="text-xs text-muted-foreground text-center">Enviando arquivo {currentQueueIndex + 1} de {fileQueue.length}...</p>
+            </div>
+          )}
+
+          {!isMultiMode && sendError && !uploading && (
+            <div className="p-3 bg-destructive/10 rounded-lg" role="alert">
+              <p className="text-sm text-destructive flex items-start gap-2"><AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />{sendError}</p>
+              <p className="mt-1 text-xs text-muted-foreground">O arquivo e a legenda continuam aqui. Use "Enviar" para tentar de novo.</p>
             </div>
           )}
 

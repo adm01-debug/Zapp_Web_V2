@@ -77,11 +77,12 @@ export function useNewConversation(
     }
     const timeout = setTimeout(async () => {
       setIsLoading(true);
-      const { data } = await supabase.from('contacts')
+      const { data, error } = await supabase.from('contacts')
         .select('id, name, phone, avatar_url, whatsapp_connection_id')
         .or(`name.ilike.${escapeOrFilterValue(`%${searchQuery}%`)},phone.ilike.${escapeOrFilterValue(`%${searchQuery}%`)}`)
         .limit(10);
       if (!cancelled) {
+        if (error) toast.error('Não foi possível buscar os contatos. Tente de novo.');
         setContacts(data || []);
         setIsLoading(false);
       }
@@ -141,7 +142,8 @@ export function useNewConversation(
       if (mode === 'new' && !contactId) {
         if (!newPhone.trim()) { toast.error('Informe o número do telefone'); setIsSending(false); return; }
         const cleanedNewPhone = newPhone.trim().replace(/\D/g, '');
-        const { data: existing } = await supabase.from('contacts').select('id, name').eq('phone', cleanedNewPhone).maybeSingle();
+        const { data: existing, error: searchError } = await supabase.from('contacts').select('id, name').eq('phone', cleanedNewPhone).maybeSingle();
+        if (searchError) { toast.error('Não foi possível verificar se o contato já existe. Tente de novo.'); return; }
         if (existing) { toast.error(`Já existe um contato com este número: ${existing.name}`); setIsSending(false); return; }
         const { data: newContact, error } = await supabase.from('contacts').insert({
           name: newName.trim() || cleanedNewPhone, phone: cleanedNewPhone,

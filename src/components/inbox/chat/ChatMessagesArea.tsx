@@ -18,6 +18,7 @@ import { agrupaComJanela } from './groupWindow';
 import { formatDateSeparator } from './messageUtils';
 import { MessageBubble } from './MessageBubble';
 import { ReactionsBatchProvider } from '@/hooks/reactions/useBatchReactions';
+import { useChatKeyboardNavigation } from '@/hooks/chat/useChatKeyboardNavigation';
 
 interface ChatMessagesAreaProps {
   messages: Message[];
@@ -48,6 +49,11 @@ interface ChatMessagesAreaProps {
   onEditStart?: (message: Message) => void;
   highlightedMessageIds?: Set<string>;
   activeHighlightId?: string | null;
+  /**
+   * C16: mensagem selecionada pela navegação por teclado. Repassada ao balão como destaque
+   * PRÓPRIO — nunca reaproveita o par de destaque da busca.
+   */
+  selectedMessageId?: string | null;
   searchQuery?: string;
   /**
    * R2-INB-004: existe historico anterior ainda nao carregado? Quando `true`, a
@@ -104,7 +110,7 @@ function isNearBottom(el: HTMLElement): boolean {
 export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessagesAreaProps>(({ 
   messages, isContactTyping, isColleagueTyping = false, typingUserName, ttsLoading, ttsPlaying, ttsMessageId,
   instanceName, conversationId, contactJid, contactAvatar, onSpeak, onStop, onReply, onForward, onCopy,
-  onScrollToMessage, onInteractiveButtonClick, onInteractiveListItemClick, onEditStart, highlightedMessageIds, activeHighlightId, searchQuery,
+  onScrollToMessage, onInteractiveButtonClick, onInteractiveListItemClick, onEditStart, highlightedMessageIds, activeHighlightId, selectedMessageId, searchQuery,
   hasOlderMessages, loadingOlderMessages, onLoadOlderMessages,
 }, ref) => {
   const queryClient = useQueryClient();
@@ -322,6 +328,37 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
     },
   }), [messages, virtualizer, acenderSeloEnviada]);
 
+  // C-16: navegação por teclado nas mensagens (↑/↓, j/k, Home/End, `r` responde,
+  // `e` reage). O hook e os testes existiam, mas nenhuma tela o usava: quem
+  // apertasse `r` responderia a uma mensagem que não estava destacada. O índice
+  // selecionado reaproveita o destaque de `selectedMessageId` (mesmo anel da
+  // busca), então não há segundo estado visual para manter em sincronia.
+  const { selectedMessageIndex } = useChatKeyboardNavigation({
+    messagesCount: messages.length,
+    onReplyToMessage: useCallback(
+      (index: number) => {
+        const alvo = messagesRef.current[index];
+        if (alvo) onReply(alvo);
+      },
+      [onReply],
+    ),
+  });
+
+  const idSelecionadoPorTeclado = useMemo(
+    () => (selectedMessageIndex === null ? null : messages[selectedMessageIndex]?.id ?? null),
+    [selectedMessageIndex, messages],
+  );
+
+  const idDestacado = idSelecionadoPorTeclado ?? selectedMessageId ?? null;
+
+  useEffect(() => {
+    if (!idSelecionadoPorTeclado) return;
+    const index = messages.findIndex(m => m.id === idSelecionadoPorTeclado);
+    if (index === -1) return;
+    isProgrammaticScrollRef.current = true;
+    virtualizer.scrollToIndex(index, { align: 'center' });
+  }, [idSelecionadoPorTeclado, messages, virtualizer]);
+
   // conversationId é o id do contato: estável por toda a vida da conversa e
   // presente mesmo sem telefone. contactJid vem depois só por compatibilidade;
   // messages[0]?.id é último recurso porque muda em prepend e causa churn.
@@ -449,6 +486,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
                 ttsMessageId={ttsMessageId}
                 highlightedMessageIds={highlightedMessageIds}
                 activeHighlightId={activeHighlightId}
+                selectedMessageId={idDestacado}
                 searchQuery={searchQuery}
                 onSpeak={onSpeak}
                 onStop={onStop}
