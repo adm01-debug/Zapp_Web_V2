@@ -247,6 +247,8 @@ expect_value 'recusa octeto fora de 0-255' 'f' "select public.is_valid_inet_cidr
 expect_value 'recusa prefixo maior que 32 em IPv4' 'f' "select public.is_valid_inet_cidr('10.0.0.1/33')"
 expect_value 'recusa prefixo maior que 128 em IPv6' 'f' "select public.is_valid_inet_cidr('2001:db8::1/200')"
 expect_value 'recusa host fora da faixa canonica' 'f' "select public.is_valid_inet_cidr('10.0.0.1/8')"
+expect_value 'recusa IPv4 /0 (pegaria a internet inteira)' 'f' "select public.is_valid_inet_cidr('0.0.0.0/0')"
+expect_value 'recusa IPv6 /0' 'f' "select public.is_valid_inet_cidr('::/0')"
 expect_value 'recusa vazio' 'f' "select public.is_valid_inet_cidr('')"
 expect_value 'recusa espaco nas pontas' 'f' "select public.is_valid_inet_cidr(' 10.0.0.1')"
 expect_value 'recusa texto' 'f' "select public.is_valid_inet_cidr('nao-e-ip')"
@@ -256,6 +258,8 @@ recusa_como 'CHECK recusa IPv4 invalido na gravacao' postgres '' \
   "insert into public.ip_whitelist (ip_address) values ('999.999.999.999');"
 recusa_como 'CHECK recusa faixa nao canonica na gravacao' postgres '' \
   "insert into public.ip_whitelist (ip_address) values ('10.0.0.1/8');"
+recusa_como 'CHECK recusa bloquear a internet inteira' postgres '' \
+  "insert into public.blocked_ips (ip_address, reason) values ('0.0.0.0/0', 'teste');"
 aceita_como 'CHECK aceita faixa nova' postgres '11111111-1111-1111-1111-111111111111' \
   "insert into public.ip_whitelist (ip_address, description) values ('192.0.2.0/24', 'faixa de teste');"
 
