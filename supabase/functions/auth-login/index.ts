@@ -7,6 +7,7 @@ import {
   Logger,
   sanitizeString,
 } from "../_shared/validation.ts";
+import { rejectField } from "../_shared/request-contracts.ts";
 import { getRealClientIp } from "../_shared/client-ip.ts";
 import {
   resolveNetworkPolicy,
@@ -253,7 +254,7 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
     // Um `mode` inválido não escolhe um fluxo, mas ainda precisa atravessar o
     // gate por IP: responder antes da RPC permitia repetir payloads inválidos
     // sem consumir o rate limit. Como nos demais corpos inválidos, só o IP
-    // conta (p_email=null) e a resposta 400 vem DEPOIS da decisão do gate.
+    // conta (p_email=null) e a resposta 422 vem DEPOIS da decisão do gate.
     const parsedMode = parseLoginMode(rec.mode);
     const mode: LoginMode = parsedMode ?? "login";
     if (parsedMode === null) invalidBody ??= "invalid mode";
@@ -297,7 +298,11 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
       log.done(429, {});
       return errorResponse("Rate limit exceeded", 429, req);
     }
-    if (invalidBody || !email) return errorResponse(invalidBody ?? "invalid email", 400, req);
+    if (invalidBody || !email) {
+      const reason = invalidBody ?? "invalid email";
+      const path = reason === "Invalid JSON" ? "(root)" : reason.replace("invalid ", "");
+      return rejectField(req, path, reason);
+    }
 
     // Falha de transporte que LANCA (rejeita a promise) vira 503 aqui, sem
     // registrar tentativa; o catch externo segue para o resto.

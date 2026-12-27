@@ -38,6 +38,8 @@
  */
 
 import { z } from 'npm:zod@3.23.8';
+import { validationErrorResponse } from '../../_shared/schemas.ts';
+import { rejectField } from '../../_shared/request-contracts.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.87.1';
 import { errorResponse, jsonResponse, requireEnv } from '../../_shared/validation.ts';
 import { isExpectedExternalServerKey, isExpectedExternalUrl } from '../../_shared/crm-integration-contract.ts';
@@ -703,7 +705,7 @@ async function runAudienceSelection(
       filterSet = new Set(expanded.companyIds);
       materialized = [...expanded.companyIds];
     } else if (p.select_all) {
-      return errorResponse(`${opts.action}: select_all exige filtros`, 400, ctx.req);
+      return rejectField(ctx.req, 'filters', `${opts.action}: select_all exige filtros`);
     }
 
     // 3. (manual ∪ publicos aplicados). Publico pode vir por referencia
@@ -850,10 +852,7 @@ export async function handleAudienceSelect(
   deps: AudienceSelectDeps = {},
 ): Promise<Response> {
   const parsed = AudienceSelectSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    const where = parsed.error.issues[0]?.path.join('.') ?? 'payload';
-    return errorResponse(`audience.select: payload inválido (${where})`, 400, ctx.req);
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   return await runAudienceSelection(ctx, parsed.data, deps, {
     action: 'audience.select',
     fallbackError: MULTIPLIX_AUDIENCE_SELECT_FAILED,
@@ -871,15 +870,7 @@ export async function handleAudienceSave(
   deps: AudienceHandlerDeps = {},
 ): Promise<Response> {
   const parsed = AudienceSaveSchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    const issue = parsed.error.issues[0];
-    const where = issue?.path.join('.') || 'payload';
-    return errorResponse(
-      `audience.save: payload inválido (${where}: ${issue?.message ?? 'inválido'})`,
-      400,
-      ctx.req,
-    );
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const p = parsed.data;
 
   try {
@@ -946,15 +937,7 @@ export async function handleAudienceApply(
   deps: AudienceSelectDeps = {},
 ): Promise<Response> {
   const parsed = AudienceApplySchema.safeParse(ctx.payload);
-  if (!parsed.success) {
-    const issue = parsed.error.issues[0];
-    const where = issue?.path.join('.') || 'payload';
-    return errorResponse(
-      `audience.apply: payload inválido (${where}: ${issue?.message ?? 'inválido'})`,
-      400,
-      ctx.req,
-    );
-  }
+  if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req);
   const p = parsed.data;
 
   return await runAudienceSelection(ctx, {

@@ -28,6 +28,7 @@
  * orçamento 0 = desligado, logo a função recusa com `ai_disabled`.
  */
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
+import { rejectField } from "../_shared/request-contracts.ts";
 import { handleCors, internalErrorResponse, jsonResponse, Logger } from "../_shared/validation.ts";
 import { calcularCustoPorPonta, type TarifaDeModelo, type UnidadeCobravel } from "../_shared/ai-usage.ts";
 
@@ -445,21 +446,21 @@ export async function handleTalkxAi(req: Request, deps: TalkxAiDeps): Promise<Re
     try {
       bruto = await req.json();
     } catch {
-      return jsonResponse({ ok: false, reason: "invalid_body" }, 400, req);
+      return rejectField(req, "(root)", "Corpo deve ser um objeto JSON", "invalid_body");
     }
     if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) {
-      return jsonResponse({ ok: false, reason: "invalid_body" }, 400, req);
+      return rejectField(req, "(root)", "Corpo deve ser um objeto JSON", "invalid_body");
     }
     const corpo = bruto as Record<string, unknown>;
 
     const kindBruto = corpo.kind;
     if (typeof kindBruto !== "string" || !(KINDS as readonly string[]).includes(kindBruto)) {
-      return jsonResponse({ ok: false, reason: "invalid_kind" }, 400, req);
+      return rejectField(req, "kind", "Tipo de pedido inválido", "invalid_kind");
     }
     const kind = kindBruto as TalkxAiKind;
 
     const entrada = validarEntrada(kind, corpo.input);
-    if (!entrada.ok) return jsonResponse({ ok: false, reason: entrada.reason }, 400, req);
+    if (!entrada.ok) return rejectField(req, "input", "Entrada inválida para este tipo de pedido", entrada.reason);
 
     const entityType = textoOuNulo(corpo.entity_type);
     const entityId = textoOuNulo(corpo.entity_id);

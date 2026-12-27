@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { edgeErrorText } from '@/lib/invokeEdge';
 
 export type CRMIntegrationAction = 'rpc' | 'select' | 'mutate' | 'contactLookup' | 'contactLookupBatch' | 'emailContactContext' | 'linkEmailContactCompany' | 'enqueueSync' | 'health' | 'availability' | 'companyNames' | 'roleNames' | 'linkBatch';
 
@@ -26,8 +27,8 @@ export async function callCRMIntegration<T>(
     if (context instanceof Response) {
       let domainError: string | null = null;
       try {
-        const details = await context.clone().json() as { error?: unknown };
-        if (typeof details.error === 'string' && details.error.length <= 300) domainError = details.error;
+        const text = edgeErrorText(await context.clone().json());
+        if (text && text.length <= 300) domainError = text;
       } catch { /* Preserve the SDK error when the response is not JSON. */ }
       if (domainError) throw new Error(domainError);
     }
