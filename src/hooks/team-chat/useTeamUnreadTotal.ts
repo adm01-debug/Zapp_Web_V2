@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { notifyManager, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useSupabaseRealtime } from '@/hooks/realtime/useSupabaseRealtime';
@@ -37,12 +37,15 @@ export function useTeamUnreadTotal(enabled = true): number {
   const queryClient = useQueryClient();
   const profileId = profile?.id;
 
-  const subscribe = useCallback((onStoreChange: () => void) =>
-    queryClient.getQueryCache().subscribe((event) => {
+  const subscribe = useCallback((onStoreChange: () => void) => {
+    // Fora do desenho: o cache avisa na hora em que outra tela registra uma busca.
+    const avisar = notifyManager.batchCalls(onStoreChange);
+    return queryClient.getQueryCache().subscribe((event) => {
       if (event.query?.queryKey[0] === 'team-conversations' && event.query.queryKey[1] === profileId) {
-        onStoreChange();
+        avisar();
       }
-    }), [queryClient, profileId]);
+    });
+  }, [queryClient, profileId]);
 
   const inboxAtivo = useSyncExternalStore(
     subscribe,
