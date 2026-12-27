@@ -561,7 +561,7 @@ async function responderComOpenRouter(args: FallbackOpenRouterArgs): Promise<Res
 export interface TranscribeAudioDeps {
   /** Serviços fora da ordem (default: registro em `feature_flags`). */
   servicos?: ServicosFora;
-  /** Puxa áudios parados depois de uma transcrição automática que deu certo. */
+  /** Puxa áudios antigos depois de uma transcrição automática que deu certo. */
   retomar?: () => void;
   /** Resolve a identidade do chamador (default: `requireAiIdentityOrService`). */
   authorize?: (req: Request) => Promise<AiIdentity | Response>;
@@ -602,7 +602,7 @@ export interface TranscribeAudioDeps {
 
 declare const EdgeRuntime: { waitUntil?: (promise: Promise<unknown>) => void } | undefined;
 
-/** Puxa áudios parados sem segurar a resposta de quem chamou. Falha aqui nunca afeta a transcrição. */
+/** Puxa áudios antigos sem segurar a resposta de quem chamou. Falha aqui nunca afeta a transcrição. */
 function retomarEmSegundoPlano(log: Logger): void {
   const db = transcriptionStoreClient();
   if (!db) return;
@@ -617,12 +617,12 @@ function retomarEmSegundoPlano(log: Logger): void {
         body: JSON.stringify({ messageId, audioUrl }),
         signal: AbortSignal.timeout(STT_TIMEOUT_MS + DOWNLOAD_TIMEOUT_MS),
       });
-      await r.body?.cancel();
-      return r.ok;
+      const corpo = await r.json().catch(() => null) as { audio_seconds?: unknown } | null;
+      return { http: r.status, segundos: typeof corpo?.audio_seconds === "number" ? corpo.audio_seconds : null };
     },
   }).then(
-    (n) => { if (n > 0) log.info("Audios parados retomados", { quantidade: n }); },
-    (erro) => log.warn("Retomada de audios parados falhou", { error: erro instanceof Error ? erro.message : String((erro as { message?: unknown })?.message ?? erro) }),
+    (n) => { if (n > 0) log.info("Audios antigos transcritos", { quantidade: n }); },
+    (erro) => log.warn("Retomada de audios antigos falhou", { error: erro instanceof Error ? erro.message : String((erro as { message?: unknown })?.message ?? erro) }),
   );
   if (typeof EdgeRuntime !== "undefined") EdgeRuntime?.waitUntil?.(tarefa);
 }
@@ -727,12 +727,12 @@ export async function handleTranscribeAudio(
 
     const saveState = deps.saveTranscription ?? saveTranscriptionState;
     const loadState = deps.loadTranscription ?? loadTranscriptionState;
-    // Só a transcrição AUTOMÁTICA que deu certo puxa áudios parados, e a própria retomada não puxa outra.
+    // Só a transcrição AUTOMÁTICA que deu certo puxa áudios antigos, e a própria retomada não puxa outra.
+    const retomada = identity.kind === "service" && req.headers.has(CABECALHO_DA_RETOMADA);
     const retomar = deps.retomar ?? (deps.env ? () => {} : () => retomarEmSegundoPlano(log));
-    const puxaParados = identity.kind === "service" && !req.headers.has(CABECALHO_DA_RETOMADA);
     persistState = async (write: TranscriptionWrite) => {
       const gravou = messageId ? await saveState(messageId, write, log) : false;
-      if (write.status === "completed" && puxaParados) retomar();
+      if (write.status === "completed" && identity.kind === "service" && !retomada) retomar();
       return gravou;
     };
 
@@ -782,10 +782,11 @@ export async function handleTranscribeAudio(
       if (motivo) motivoFora[servico] = motivo;
       return motivo ? undefined : chave;
     };
-    const ELEVENLABS_API_KEY = await naOrdem("elevenlabs", readEnv("ELEVENLABS_API_KEY"));
+    // Áudio antigo só usa o DeepSeek: o teto de gasto da retomada é calculado pelo preço dele.
+    const ELEVENLABS_API_KEY = retomada ? undefined : await naOrdem("elevenlabs", readEnv("ELEVENLABS_API_KEY"));
     // Fallback OpenRouter: a chave existe no projeto mas o provedor principal
     // pode estar sem credencial válida (é o caso de produção desde 14/11).
-    const OPENROUTER_API_KEY = await naOrdem("openrouter", readEnv("OPENROUTER_API_KEY"));
+    const OPENROUTER_API_KEY = retomada ? undefined : await naOrdem("openrouter", readEnv("OPENROUTER_API_KEY"));
     // Principal para Ogg/WAV (decisão do dono, 21/12/2026); os demais formatos
     // seguem pelos provedores anteriores, porque o DeepSeek não os recebe.
     const DEEPSEEK_API_KEY = await naOrdem("deepseek", readEnv("DEEPSEEK_API_KEY"));
@@ -895,6 +896,7 @@ export async function handleTranscribeAudio(
             words: [],
             audio_events: [],
             speakers: [],
+            ...(retomada ? { audio_seconds: resultado.segundos } : {}),
           },
           200,
           req,
@@ -904,19 +906,26 @@ export async function handleTranscribeAudio(
       // Instabilidade é transitória: a mensagem volta a ser tentada. Recusa do
       // áudio, da credencial ou do saldo (4xx) segue para os provedores anteriores.
       const http = resultado.httpStatus;
-      if (resultado.motivo === "rede" || resultado.motivo === "resposta" || http === 429 || (http ?? 0) >= 500) {
+      // Na retomada, resposta sem texto é do áudio (sem fala): não volta para a busca.
+      if (resultado.motivo === "rede" || (resultado.motivo === "resposta" && !retomada) || http === 429 || (http ?? 0) >= 500) {
         await persistState({ status: "failed" });
         return jsonResponse({ error: "Não foi possível transcrever agora. Tente de novo em instantes." }, 502, req);
       }
       const recusa = classificarRecusa("deepseek", http, resultado.detalhe);
       if (recusa && recusa !== "conteudo") await servicos.recusou("deepseek", DEEPSEEK_API_KEY, recusa, http);
+      else if (retomada) {
+        // O serviço atende e recusou ESTE áudio: marca só ele, senão a retomada o traria de novo.
+        await persistState({ status: "rejected" });
+        return errorResponse("Audio refused by the transcription provider", 422, req);
+      }
     }
 
     if (!ELEVENLABS_API_KEY) {
       if (!OPENROUTER_API_KEY) {
         // Só chega aqui com o DeepSeek recusando ou sem suporte ao formato, e sem
         // outro provedor: repetir não muda o resultado.
-        await persistState({ status: "unavailable" });
+        const formatoRecusado = retomada && !!DEEPSEEK_API_KEY && !deepSeekAceita(mimeType);
+        await persistState({ status: formatoRecusado ? "rejected" : "unavailable" });
         return errorResponse("Transcription provider is unavailable", 500, req);
       }
       log.warn("Sem chave do provedor principal; transcrevendo pelo OpenRouter", {

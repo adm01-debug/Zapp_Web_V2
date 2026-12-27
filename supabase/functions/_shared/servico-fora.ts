@@ -34,7 +34,7 @@ export function classificarRecusa(
   if (/quota_exceeded|insufficient (credit|balance|quota)|(key|credit|spend\w*|budget|monthly|daily|weekly) limit/i.test(texto)) {
     return "credito";
   }
-  if (http === 403 && /moderat|flagged|content.?polic|safety/i.test(texto)) return "conteudo";
+  if (http === 403 && /moderat|flagged|content.?(polic|filter)|safety|guardrail|prompt.?injection/i.test(texto)) return "conteudo";
   if (/invalid_api_key|missing_api_key/i.test(texto)) return "chave";
   // OpenRouter e DeepSeek só usam 401 para a chave; na ElevenLabs o 401 cobre mais casos.
   if (http === 401 && servico !== "elevenlabs") return "chave";
