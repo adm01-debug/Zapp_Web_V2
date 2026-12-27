@@ -128,6 +128,12 @@ eq 'autor apaga mensagem de 5 dias: some o texto, fica a marca, sem "editada"' \
   "$(val "SELECT concat_ws('|', content, message_type, media_path IS NULL, deleted_at IS NOT NULL, is_edited) FROM public.team_messages WHERE id='$m'")" 'Mensagem apagada|text|t|t|f'
 eq 'o original fica guardado inteiro' "$(val "SELECT content||'|'||media_path FROM public.team_messages_apagadas WHERE message_id='$m'")" 'segredo da obra|x/y.png'
 eq 'so administrador le o original' "$(como "$admin" 'SELECT count(*) FROM public.team_messages_apagadas;')|$(como "$ana" 'SELECT count(*) FROM public.team_messages_apagadas;')|$(como "$beto" 'SELECT count(*) FROM public.team_messages_apagadas;')" '1|0|0'
+val "INSERT INTO public.team_messages(conversation_id,sender_id,content) SELECT '$g',id,'entrega dia 10' FROM public.profiles WHERE user_id='$ana'" >/dev/null
+como "$ana" "UPDATE public.team_messages SET content='entrega dia 12' WHERE content='entrega dia 10';" >/dev/null
+eq 'editar no chat interno guarda o que estava escrito' "$(val "SELECT motivo||'|'||content FROM public.team_messages_apagadas WHERE motivo='editada'")" 'editada|entrega dia 10'
+val "ALTER TABLE public.team_messages ALTER COLUMN sender_id DROP NOT NULL; INSERT INTO public.team_messages(id,conversation_id,content) VALUES ('b0000000-0000-0000-0000-000000000001','$g','aviso do sistema')" >/dev/null
+recusa 'aviso sem remetente nao se apaga' "$(como "$ana" "SELECT public.soft_delete_team_message('b0000000-0000-0000-0000-000000000001');")" 'not_found_or_not_author'
+val "DELETE FROM public.team_messages WHERE id='b0000000-0000-0000-0000-000000000001'; DELETE FROM public.team_messages_apagadas WHERE motivo='editada'; DELETE FROM public.team_messages WHERE content='entrega dia 12'" >/dev/null
 recusa 'mensagem apagada nao volta pela API' "$(como "$ana" "UPDATE public.team_messages SET deleted_at=NULL WHERE id='$m';")" 'only_via_rpc'
 val "UPDATE public.team_messages SET created_at=now() WHERE id='$m'" >/dev/null
 recusa 'mensagem apagada nao se edita' "$(como "$ana" "UPDATE public.team_messages SET content='x' WHERE id='$m';")" 'only_via_rpc'
@@ -171,6 +177,8 @@ th="$(val "INSERT INTO public.email_threads(gmail_account_id,subject) VALUES ('$
 val "INSERT INTO public.email_messages(gmail_account_id,thread_id,gmail_message_id) VALUES ('$ct','$th','g1'),('$ct','$th','g2'); INSERT INTO public.email_attachments(email_message_id) SELECT id FROM public.email_messages" >/dev/null
 visivel() { como "$ana" "SELECT (SELECT count(*) FROM public.email_threads)||'|'||(SELECT count(*) FROM public.email_messages);"; }
 servidor "DELETE FROM public.email_messages WHERE gmail_message_id='g1';" >/dev/null
+recusa 'o dono da conta nao reescreve o e-mail' "$(como "$ana" "UPDATE public.email_messages SET is_read=true;")" 'permission denied'
+recusa 'nem a conversa de e-mail' "$(como "$ana" "UPDATE public.email_threads SET subject='x';")" 'permission denied'
 eq 'sincronizacao: o e-mail apagado no Gmail sai da tela e fica no banco' "$(visivel)/$(val "SELECT count(*) FROM public.email_messages")" '1|1/2'
 servidor "DELETE FROM public.email_messages WHERE gmail_message_id='g2';" >/dev/null
 eq 'sem e-mail na tela, a conversa tambem sai, com os anexos guardados' "$(visivel)/$(val "SELECT (SELECT count(*) FROM public.email_threads)||'|'||(SELECT count(*) FROM public.email_attachments)")" '0|0/1|2'
