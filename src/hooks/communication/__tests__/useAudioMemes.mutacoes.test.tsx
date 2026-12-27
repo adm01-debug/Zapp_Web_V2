@@ -141,68 +141,41 @@ describe('useAudioMemes — categoria e exclusão conferem a escrita (R2-INB-042
     expect(categoriaDe(result.current.memes, 'meme-1')).toBe('engracado');
   });
 
-  it('exclusão: `delete` com error mantém o item, não chama storage.remove e não anuncia sucesso', async () => {
-    const { apagar } = simularEscritas({
-      del: { data: null, error: { message: 'permission denied for table audio_memes' } },
-    });
+  it('arquivamento: RPC com error mantém o item, não toca no Storage e não anuncia sucesso', async () => {
+    simularEscritas({});
+    h.rpc.mockImplementation(async (nome: string) =>
+      nome === 'fn_list_audio_memes_for_user'
+        ? { data: memesDoBackend, error: null }
+        : { data: null, error: { message: 'not_authorized' } });
     const { result } = await montar();
 
     await act(async () => {
       await result.current.handleDelete(eventoDeClique(), meme('meme-1'));
     });
 
-    expect(apagar).toHaveBeenCalled();
+    expect(h.rpc).toHaveBeenCalledWith('archive_media_item', { p_table: 'audio_memes', p_id: 'meme-1' });
+    // ZAPP-14: nada sai do bucket e nenhuma linha e apagada.
     expect(h.remove).not.toHaveBeenCalled();
-    expect(toast.success).not.toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledTimes(1);
-    expect(result.current.memes.map((m) => m.id)).toEqual(['meme-1', 'meme-2']);
-  });
-
-  it('exclusão: `delete` sem error e 0 linhas mantém o item e não chama storage.remove', async () => {
-    simularEscritas({ del: { data: [], error: null } });
-    const { result } = await montar();
-
-    await act(async () => {
-      await result.current.handleDelete(eventoDeClique(), meme('meme-1'));
-    });
-
-    expect(h.remove).not.toHaveBeenCalled();
-    expect(toast.success).not.toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledTimes(1);
-    expect(result.current.memes.map((m) => m.id)).toEqual(['meme-1', 'meme-2']);
-  });
-
-  it('exclusão: linha saiu e storage.remove falhou — nada de sucesso; a falha do objeto aparece', async () => {
-    simularEscritas({ del: { data: [{ id: 'meme-1' }], error: null } });
-    h.remove.mockResolvedValue({ data: null, error: { message: 'Object not found' } });
-    const { result } = await montar();
-
-    await act(async () => {
-      await result.current.handleDelete(eventoDeClique(), meme('meme-1'));
-    });
-
-    expect(h.remove).toHaveBeenCalledWith(['meme-1.mp3']);
     expect(toast.success).not.toHaveBeenCalled();
     expect(toast.error).toHaveBeenCalledTimes(1);
     expect(h.logger.error).toHaveBeenCalled();
-    // A linha saiu: o item não volta à lista, mas o arquivo órfão é anunciado.
-    expect(result.current.memes.map((m) => m.id)).toEqual(['meme-2']);
+    expect(result.current.memes.map((m) => m.id)).toEqual(['meme-1', 'meme-2']);
   });
 
-  it('exclusão: caminho bom tira o item da lista, apaga o objeto e anuncia sucesso uma única vez', async () => {
-    const { apagar } = simularEscritas({ del: { data: [{ id: 'meme-1' }], error: null } });
+  it('arquivamento: caminho bom tira o item da lista sem apagar objeto nem linha', async () => {
+    const { apagar } = simularEscritas({});
     const { result } = await montar();
 
     await act(async () => {
       await result.current.handleDelete(eventoDeClique(), meme('meme-1'));
     });
 
-    expect(apagar).toHaveBeenCalled();
-    expect(h.remove).toHaveBeenCalledWith(['meme-1.mp3']);
+    expect(h.rpc).toHaveBeenCalledWith('archive_media_item', { p_table: 'audio_memes', p_id: 'meme-1' });
+    expect(apagar).not.toHaveBeenCalled();
+    expect(h.remove).not.toHaveBeenCalled();
     expect(result.current.memes.map((m) => m.id)).toEqual(['meme-2']);
     expect(toast.success).toHaveBeenCalledTimes(1);
+    expect(toast.success).toHaveBeenCalledWith('Áudio meme arquivado');
     expect(toast.error).not.toHaveBeenCalled();
-    // Ordem exigida: a LINHA (`from('audio_memes')`) antes do objeto (`storage.remove`).
-    expect(h.from.mock.invocationCallOrder[0]).toBeLessThan(h.remove.mock.invocationCallOrder[0]);
   });
 });

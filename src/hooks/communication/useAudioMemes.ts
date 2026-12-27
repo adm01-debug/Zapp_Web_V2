@@ -360,17 +360,16 @@ export function useAudioMemes(open: boolean) {
     const posicaoAnterior = memes.findIndex(m => m.id === meme.id);
     setMemes(prev => prev.filter(m => m.id !== meme.id));
 
-    // R2-INB-042 — LINHA primeiro, objeto depois: se a linha não saiu (erro ou 0 linhas) o
-    // arquivo do bucket continua no lugar e o item volta à lista. Nunca deixamos uma linha
-    // apontando para um objeto já removido (o refetch devolveria uma entrada sem áudio).
-    const { data: linhasRemovidas, error: erroDaExclusao } = await supabase
-      .from('audio_memes')
-      .delete()
-      .eq('id', meme.id)
-      .select('id');
+    // ZAPP-14: nada e apagado. "Excluir" arquiva pela RPC `archive_media_item`
+    // (soft delete em `archived_at` + trilha em `audit_logs`); o arquivo continua
+    // no bucket e a linha continua na tabela.
+    const { error: erroDoArquivamento } = await supabase.rpc('archive_media_item', {
+      p_table: 'audio_memes',
+      p_id: meme.id,
+    });
 
-    if (erroDaExclusao || !linhasRemovidas?.length) {
-      log.error('[AudioMeme] Falha ao excluir a linha:', erroDaExclusao ?? 'nenhuma linha afetada (RLS?)');
+    if (erroDoArquivamento) {
+      log.error('[AudioMeme] Falha ao arquivar o audio meme:', erroDoArquivamento);
       setMemes(prev => {
         if (prev.some(m => m.id === meme.id)) return prev;
         const restaurada = [...prev];
@@ -381,22 +380,11 @@ export function useAudioMemes(open: boolean) {
         );
         return restaurada;
       });
-      toast.error('Não foi possível remover o áudio meme');
+      toast.error('Não foi possível arquivar o áudio meme');
       return;
     }
 
-    const path = meme.audio_url.split('/audio-memes/')[1];
-    if (path) {
-      const { error: erroDoObjeto } = await supabase.storage.from('audio-memes').remove([path]);
-      if (erroDoObjeto) {
-        // A linha já saiu: não é sucesso pleno — o arquivo ficou órfão no bucket.
-        log.error('[AudioMeme] Objeto do bucket não removido (ficou órfão):', erroDoObjeto);
-        toast.error('O áudio saiu da lista, mas o arquivo não pôde ser apagado do armazenamento');
-        return;
-      }
-    }
-
-    toast.success('Áudio meme removido');
+    toast.success('Áudio meme arquivado');
   }, [memes]);
 
   const cleanup = useCallback(() => {
