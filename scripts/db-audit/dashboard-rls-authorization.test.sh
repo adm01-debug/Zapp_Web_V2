@@ -143,7 +143,7 @@ assert_last_definer() { # $1=rotulo $2=basename do arquivo de origem $3=regex ER
 # ALTER FUNCTION fica de fora de proposito: 20261010150628 e 20261016170000 so trocam o search_path
 # (pg_temp) e reafirmam GRANTs; ALTER nao muda o corpo extraido. CREATE/DROP seguem barrados.
 assert_last_definer 'helper is_admin_or_supervisor' \
-  '20261016170000_fix_security_definer_search_path.sql' \
+  '20261227120000_lote_regras_de_acesso.sql' \
   '(CREATE( OR REPLACE)? FUNCTION public\.is_admin_or_supervisor|ALTER FUNCTION[^;]*public\.is_admin_or_supervisor|DROP FUNCTION[^;]*public\.is_admin_or_supervisor)'
 assert_last_definer 'helper get_profile_id_for_user' \
   '20260909200000_harden_inbox_contact_authorization.sql' \
@@ -255,9 +255,10 @@ CREATE TABLE public.profiles (
   user_id uuid NOT NULL UNIQUE,
   is_active boolean NOT NULL DEFAULT true
 );
+CREATE TYPE public.app_role AS ENUM ('admin', 'supervisor', 'agent');
 CREATE TABLE public.user_roles (
   user_id uuid NOT NULL,
-  role text NOT NULL,
+  role public.app_role NOT NULL,
   PRIMARY KEY (user_id, role)
 );
 CREATE TABLE public.agent_visibility_grants (
@@ -352,7 +353,7 @@ extract_between() { # $1=literal da linha inicial, $2=literal contido na linha f
   [[ -s "$4" ]] || fail "extracao vazia em $3 a partir de '$1'"
 }
 
-mig_admin="$migrations_dir/20251215025014_fcc5bc79-55e3-4972-8765-6a7840fdce5a.sql"
+mig_admin="$migrations_dir/20261227120000_lote_regras_de_acesso.sql"
 mig_inbox="$migrations_dir/20260909200000_harden_inbox_contact_authorization.sql"
 mig_canedit="$migrations_dir/20260929810000_contacts_can_edit_contact_hoisted_params.sql"
 mig_msgs="$migrations_dir/20260902023200_consolidate_rls_select_messages_contacts.sql"
@@ -367,11 +368,11 @@ done
 
 # Helpers SECURITY DEFINER: o CREATE inteiro + REVOKE/GRANT quando estao no
 # mesmo arquivo. is_admin_or_supervisor primeiro — as demais a referenciam.
-extract_between 'CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor' '$$;' \
+extract_between 'CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor' '$function$;' \
   "$mig_admin" "$tmp_dir/helpers.sql"
 grep -q 'CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor' "$tmp_dir/helpers.sql" \
   || fail 'extracao de is_admin_or_supervisor veio vazia'
-grep -q '\$\$;' "$tmp_dir/helpers.sql" \
+grep -q '\$function\$;' "$tmp_dir/helpers.sql" \
   || fail 'extracao de is_admin_or_supervisor nao fechou o corpo da funcao'
 
 # get_visible_agent_ids vem de 20261103201500 (grants valem para 'agent'); os outros dois de 20260909200000.
@@ -479,7 +480,7 @@ prosrc_contains() { # $1=label, $2=proname, $3=pronargs, $4=marcador LIKE
   expect_value "$1" 't' \
     "SELECT prosrc LIKE '$4' FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='$2' AND p.pronargs=$3;"
 }
-prosrc_contains "HLP is_admin_or_supervisor: role IN ('admin','supervisor')" is_admin_or_supervisor 1 "%role IN (''admin'', ''supervisor'')%"
+prosrc_contains "HLP is_admin_or_supervisor: role IN ('admin','supervisor')" is_admin_or_supervisor 1 "%role IN (''admin''::public.app_role, ''supervisor''::public.app_role)%"
 prosrc_contains 'HLP get_profile_id_for_user: profile.user_id = _user_id'    get_profile_id_for_user 1 '%profile.user_id = _user_id%'
 prosrc_contains "HLP get_visible_agent_ids: grants so para 'agent'"        get_visible_agent_ids    1 "%role_assignment.role = ''agent''%"
 prosrc_contains 'HLP is_contact_visible_to_user: usa get_visible_agent_ids'  is_contact_visible_to_user 2 '%get_visible_agent_ids(_user_id)%'
