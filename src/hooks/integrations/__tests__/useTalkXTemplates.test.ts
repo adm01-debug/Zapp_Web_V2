@@ -694,6 +694,15 @@ describe('useTalkXTemplates — variantes A/B', () => {
     })).rejects.toThrow('violacao de check');
   });
 
+  it('saveVariantsBatch traduz a recusa de variante sem texto', async () => {
+    supabaseRpc.mockResolvedValue({ data: { ok: false, error: 'variant_content_required' }, error: null });
+    const { result } = renderHook(() => useTalkXTemplates(), { wrapper: wrapper() });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await expect(result.current.saveVariantsBatch('tpl-1', []))
+      .rejects.toThrow('Todas as variantes precisam ter texto.');
+  });
+
   it('deleteVariant exclui pelo id', async () => {
     directMutationResult = { data: null, error: null };
     const { result } = renderHook(() => useTalkXTemplates(), { wrapper: wrapper() });
