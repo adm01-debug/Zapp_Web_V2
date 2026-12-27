@@ -282,10 +282,15 @@ jobs:
       # (abaixo) desvia o shim e usa o docker real para subir o container PostgREST.
       - name: Instalar docker-shim (E47)
         run: |
-          mkdir -p "$HOME/.local/bin"
-          cp scripts/db-audit/docker-shim "$HOME/.local/bin/docker"
-          chmod +x "$HOME/.local/bin/docker"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          # Só na pasta do próprio job: na pasta pessoal, quem rodasse este passo à mão trocava o
+          # docker da máquina inteira.
+          if [ "${GITHUB_ACTIONS:-}" != true ] || [ -z "${RUNNER_TEMP:-}" ]; then
+            echo "docker-shim só é instalado dentro de um job"; exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/atalho-docker"
+          cp scripts/db-audit/docker-shim "$RUNNER_TEMP/atalho-docker/docker"
+          chmod +x "$RUNNER_TEMP/atalho-docker/docker"
+          echo "$RUNNER_TEMP/atalho-docker" >> "$GITHUB_PATH"
 
       - name: Provar filtro de consultas do snapshot no PostgreSQL 17
         env:
