@@ -19,6 +19,7 @@ import {
   chaveDoTelefone,
   baixarModeloDeSupressao,
   parseSuppressionFile,
+  parseSuppressionTxt,
   SUPPRESSION_FILE_MAX_BYTES,
   SUPPRESSION_FILE_MAX_ROWS,
   type SuppressionImportRow,
@@ -88,12 +89,15 @@ export function SuppressionImportDialog({ open, onClose, reasons, jaSuprimidos, 
       setFileError(`Arquivo muito grande (${(file.size / 1024 / 1024).toFixed(1)} MB). Máximo: 2 MB.`);
       return;
     }
-    if (!/\.csv$/i.test(file.name)) {
-      setFileError('Formato não suportado. Use um arquivo .csv.');
+    // X183 — CSV e também TXT (um telefone por linha); .xlsx segue fora porque
+    // planilha exige biblioteca nova e o Excel exporta CSV.
+    const ehTxt = /\.txt$/i.test(file.name);
+    if (!ehTxt && !/\.csv$/i.test(file.name)) {
+      setFileError('Formato não suportado. Use um arquivo .csv ou .txt.');
       return;
     }
     const texto = await file.text();
-    const lidas = parseSuppressionFile(texto);
+    const lidas = ehTxt ? parseSuppressionTxt(texto) : parseSuppressionFile(texto);
     if (lidas.length > SUPPRESSION_FILE_MAX_ROWS) {
       setFileError(`A planilha tem ${lidas.length} linhas. Máximo: ${SUPPRESSION_FILE_MAX_ROWS} por arquivo.`);
       return;
@@ -158,9 +162,9 @@ export function SuppressionImportDialog({ open, onClose, reasons, jaSuprimidos, 
         <input
           ref={fileRef}
           type="file"
-          accept=".csv,text/csv"
+          accept=".csv,text/csv,.txt,text/plain"
           className="sr-only"
-          aria-label="Arquivo CSV da lista de supressão"
+          aria-label="Arquivo CSV ou TXT da lista de supressão"
           onChange={(e) => {
             const f = e.target.files?.[0];
             e.target.value = '';

@@ -150,14 +150,14 @@ test.describe('E98 - a11y: contraste e nome acessível na tela de contatos', () 
     const menuDeAcoes = (nome: string) => page.getByRole('button', { name: `Ações do contato ${nome}` });
 
     // Vista Cards (padrao da tela) — ContactCard
-    await page.getByTitle('Cards').click();
+    await page.getByRole('button', { name: 'Cards de contatos', exact: true }).click();
     await expect(contactCards(page)).toHaveCount(2);
     await semViolacaoButtonName(page, 'Cards');
     await expect(menuDeAcoes('Ana Teste')).toBeVisible();
     await expect(menuDeAcoes('Bruno Teste')).toBeVisible();
 
     // Vista Lista — ContactListItem (as acoes so aparecem no hover da linha)
-    await page.getByTitle('Lista').click();
+    await page.getByRole('button', { name: 'Lista de contatos', exact: true }).click();
     const linhas = page.getByTestId('contact-list-item');
     await expect(linhas).toHaveCount(2);
     for (let i = 0; i < (await linhas.count()); i++) {
@@ -168,7 +168,7 @@ test.describe('E98 - a11y: contraste e nome acessível na tela de contatos', () 
     await expect(menuDeAcoes('Bruno Teste')).toBeVisible();
 
     // Vista Tabela — ContactsTable
-    await page.getByTitle('Tabela').click();
+    await page.getByRole('button', { name: 'Tabela de contatos', exact: true }).click();
     await expect(page.getByRole('grid', { name: 'Lista de contatos' })).toBeVisible();
     const linhasTabela = page.locator('tbody tr');
     await expect(linhasTabela).toHaveCount(2);

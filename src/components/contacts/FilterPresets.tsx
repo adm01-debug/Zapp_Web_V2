@@ -266,7 +266,7 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
               animate={{ opacity: 1 }}
               className="flex items-center gap-1.5"
             >
-              <Input
+              <Input aria-label="Nome do filtro"
                 value={newName}
                 onChange={e => setNewName(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') handleSave(); if (e.key === 'Escape') setSaving(false); }}
@@ -274,10 +274,10 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
                 className="h-7 text-xs"
                 autoFocus
               />
-              <button onClick={handleSave} className="p-1 text-primary hover:text-primary/80">
+              <button aria-label="Salvar filtro" onClick={handleSave} className="p-1 text-primary hover:text-primary/80">
                 <Check className="w-3.5 h-3.5" />
               </button>
-              <button onClick={() => setSaving(false)} className="p-1 text-muted-foreground hover:text-foreground">
+              <button aria-label="Cancelar" onClick={() => setSaving(false)} className="p-1 text-muted-foreground hover:text-foreground">
                 <X className="w-3.5 h-3.5" />
               </button>
             </motion.div>

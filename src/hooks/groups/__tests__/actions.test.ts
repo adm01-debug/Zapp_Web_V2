@@ -219,3 +219,23 @@ describe('useGroupActions — envio em massa de grupos', () => {
     expect(mocks.toast.error).toHaveBeenNthCalledWith(2, 'Selecione pelo menos um grupo');
   });
 });
+
+describe('useGroupActions — categoria do grupo', () => {
+  beforeEach(() => { vi.clearAllMocks(); });
+
+  it.each([
+    ['avisa quando a conversa não acompanha o grupo', { message: 'falhou' }],
+    ['confirma quando as duas gravações dão certo', null],
+  ])('%s', async (_caso, erroDoContato) => {
+    mocks.from.mockImplementation((tabela: string) => ({
+      update: () => tabela === 'contacts'
+        ? { like: async () => ({ error: erroDoContato }) }
+        : { eq: async () => ({ error: null }) },
+    }));
+    const { result } = montarHook([grupo('ga')], []);
+    await act(async () => { await result.current.handleCategoryChange('ga', 'clientes'); });
+
+    expect(mocks.toast.warning).toHaveBeenCalledTimes(erroDoContato ? 1 : 0);
+    expect(mocks.toast.success).toHaveBeenCalledTimes(erroDoContato ? 0 : 1);
+  });
+});

@@ -19,7 +19,7 @@ function desde(iso: string): string {
 }
 
 function variacaoTexto(variacao: number | null): string {
-  if (variacao === null) return 'sem execucao anterior para comparar';
+  if (variacao === null) return 'sem execução anterior para comparar';
   if (variacao === 0) return 'mesmo tamanho da limpeza anterior';
   const sinal = variacao > 0 ? '+' : '-';
   return `${sinal}${formatarBytes(Math.abs(variacao))} desde a limpeza anterior`;

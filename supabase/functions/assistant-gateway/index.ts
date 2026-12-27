@@ -18,6 +18,8 @@
  */
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { errorResponse, handleCors, jsonResponse, Logger, requireAuth } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { AssistantGatewaySchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { capabilityFlagKeyForFunction, readCapabilityFlag } from "../_shared/ai-feature-flags.ts";
 import { playbookFor, playbookPromptBlock, type AssistantAtuacao } from "../_shared/assistant-playbook.ts";
@@ -410,11 +412,10 @@ export async function handleAssistantGateway(req: Request, deps: GatewayDeps = {
   const log = new Logger("assistant-gateway");
 
   try {
-    const body = await req.json().catch(() => null);
+    const body = await readJsonBody(req);
+    const parsed = parseOrReject(req, body, AssistantGatewaySchema);
+    if (parsed.ok === false) return parsed.response;
     const query = readQuery(body);
-    if (!query.trim()) {
-      return errorResponse("Informe o pedido em 'query'.", 400, req);
-    }
     const contactId = readContactId(body);
     const imageUrl = readImageUrl(body);
 

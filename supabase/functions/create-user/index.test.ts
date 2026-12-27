@@ -20,7 +20,7 @@
 //   (j)  createUser falha                   -> erro GENÉRICO (não vaza a mensagem do provedor);
 //   (k)  auditoria gravada                  -> ator, ação e user_id criado, sem e-mail/senha;
 //   (l)  falha ao gravar auditoria          -> não 200 + compensação.
-//   (m)  senha fora da política do app      -> 400 com mensagem pt-BR por campo
+//   (m)  senha fora da política do app      -> 422 com mensagem pt-BR por campo
 //        (min 8 / maiúscula / minúscula / número / especial) e NÃO cria usuário.
 //
 // Run with:
@@ -374,22 +374,18 @@ Deno.test("R2-AUTH-016 (l): falha ao gravar auditoria -> erro + compensação", 
 
 // R2-AUTH-016c: a Edge criava conta com senha fora da política que a tela aplica
 // (ResetPassword.tsx / useAuthForm.ts). Cada caso isola UMA regra para a mensagem
-// por campo ser determinística. O campo `fieldErrors` é o formato que o PF-11
-// consome; nenhum caso pode chegar a createUser.
+// por campo ser determinística. A lista `error.fields` traz o campo
+// e a mensagem; nenhum caso pode chegar a createUser.
 async function assertSenhaRecusada(senha: string, esperada: string, cenario: string) {
   const { admin, calls } = fakeAdmin();
   const res = await run({ ...BODY_BASE, password: senha }, admin);
-  assert(res.status === 400, `${cenario}: esperado 400, veio ${res.status}`);
+  assert(res.status === 422, `${cenario}: esperado 422, veio ${res.status}`);
   const body = await res.json() as Record<string, unknown>;
   assert(body.success !== true, `${cenario}: corpo não pode trazer success:true — ${JSON.stringify(body)}`);
-  const fieldErrors = body.fieldErrors as Record<string, string> | undefined;
+  const fields = (body.error as { fields?: Array<{ path: string; message: string }> } | undefined)?.fields;
   assert(
-    fieldErrors?.password === esperada,
-    `${cenario}: fieldErrors.password esperado "${esperada}", veio ${JSON.stringify(fieldErrors)}`,
-  );
-  assert(
-    typeof body.error === "string" && body.error.includes(esperada),
-    `${cenario}: o texto do toast deve trazer a mensagem — ${JSON.stringify(body.error)}`,
+    fields?.some((f) => f.path === "password" && f.message === esperada),
+    `${cenario}: fields deve trazer password "${esperada}", veio ${JSON.stringify(fields)}`,
   );
   assert(
     !calls.includes("auth.admin.createUser"),
@@ -397,23 +393,23 @@ async function assertSenhaRecusada(senha: string, esperada: string, cenario: str
   );
 }
 
-Deno.test("R2-AUTH-016c (m): senha sem maiúscula -> 400 e não cria usuário", async () => {
+Deno.test("R2-AUTH-016c (m): senha sem maiúscula -> 422 e não cria usuário", async () => {
   await assertSenhaRecusada("senha@123", "Deve conter letra maiúscula", "sem maiúscula");
 });
 
-Deno.test("R2-AUTH-016c (m): senha sem minúscula -> 400 e não cria usuário", async () => {
+Deno.test("R2-AUTH-016c (m): senha sem minúscula -> 422 e não cria usuário", async () => {
   await assertSenhaRecusada("SENHA@123", "Deve conter letra minúscula", "sem minúscula");
 });
 
-Deno.test("R2-AUTH-016c (m): senha sem número -> 400 e não cria usuário", async () => {
+Deno.test("R2-AUTH-016c (m): senha sem número -> 422 e não cria usuário", async () => {
   await assertSenhaRecusada("Senha@Abc", "Deve conter número", "sem número");
 });
 
-Deno.test("R2-AUTH-016c (m): senha sem caractere especial -> 400 e não cria usuário", async () => {
+Deno.test("R2-AUTH-016c (m): senha sem caractere especial -> 422 e não cria usuário", async () => {
   await assertSenhaRecusada("Senha123Ab", "Deve conter caractere especial", "sem caractere especial");
 });
 
-Deno.test("R2-AUTH-016c (m): senha curta (6) -> 400 e não cria usuário", async () => {
+Deno.test("R2-AUTH-016c (m): senha curta (6) -> 422 e não cria usuário", async () => {
   await assertSenhaRecusada("S3nh@1", "Mínimo 8 caracteres", "curta (6)");
 });
 
