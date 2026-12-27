@@ -398,6 +398,54 @@ drainOfflineQueueOnReconnect(offlineSendQueue, deliverQueuedOfflineMessage, {
   shouldDeliver: pertenceAoUsuarioAtual,
 });
 
+/**
+ * E009: fila do usu?rio logado, com a mesma regra de dono da drenagem (item sem
+ * dono ou de outro usu?rio n?o aparece nem pode ser reenviado/descartado aqui).
+ */
+export async function listOfflineQueueForCurrentUser(): Promise<OfflineQueuedMessage[]> {
+  // Dono lido uma vez: item sem dono ou de outro usu?rio n?o aparece (e n?o d? para
+  // provar de quem ? o texto).
+  const userId = readAuthenticatedUserId();
+  if (!userId) return [];
+  const fila = await offlineSendQueue.listForUser(userId);
+  return fila.filter(pertenceAoUsuarioAtual);
+}
+
+/** E009: "Reenviar" de um item que desistiu ? ele volta para a drenagem e j? tenta sair. */
+export async function retryOfflineQueuedMessage(clientMessageId: string): Promise<void> {
+  const fila = await offlineSendQueue.list();
+  const alvo = fila.find((message) => message.clientMessageId === clientMessageId);
+  // S? o dono reenvia: item de outro usu?rio n?o pode sair pela sess?o atual.
+  if (!alvo || !pertenceAoUsuarioAtual(alvo)) return;
+  await offlineSendQueue.retry(clientMessageId);
+  void drainOfflineSendQueue();
+}
+
+/** E009: "Descartar" ? tira da fila; o texto n?o sai e n?o volta mais. */
+export async function discardOfflineQueuedMessage(clientMessageId: string): Promise<void> {
+  const fila = await offlineSendQueue.list();
+  const alvo = fila.find((message) => message.clientMessageId === clientMessageId);
+  if (!alvo || !pertenceAoUsuarioAtual(alvo)) return;
+  await offlineSendQueue.remove(clientMessageId);
+}
+
+/** E009: a fila s? sobrevive a fechar a aba quando grava em IndexedDB. */
+export function isOfflineQueueDurable(): boolean {
+  return offlineSendQueue.isDurable();
+}
+
+/** E009: assina mudan?as da t?mica do indicador de fila. */
+export function subscribeOfflineQueue(listener: () => void): () => void {
+  return offlineSendQueue.subscribe(listener);
+}
+
+/** E009: quantos itens o usu?rio atual tem pendentes (para o aviso da aba). */
+export function countOfflineQueueForCurrentUser(): number {
+  // O snapshot da fila conta tudo que est? gravado; a contagem por dono exige
+  // leitura e fica com `listOfflineQueueForCurrentUser`.
+  return offlineSendQueue.getSnapshot();
+}
+
 async function enqueueOffline(
   input: SendOutboundMessageInput,
   clientMessageId: string,
