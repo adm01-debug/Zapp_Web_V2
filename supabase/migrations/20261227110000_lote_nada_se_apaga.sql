@@ -749,3 +749,397 @@ $function$;
 GRANT EXECUTE ON FUNCTION public.fn_list_audio_memes_for_user(text, boolean, text) TO authenticated;
 
 -- <<< PARTE MIDIA
+
+-- >>> PARTE CHAT_INTERNO
+-- PRs #4404, #4473, #4489 e #4248: mensagem e grupo do chat interno
+-- Chat interno: mensagem e grupo saem da tela sem sair do banco.
+--
+-- Hoje "excluir mensagem" e "excluir grupo" apagam a linha (o grupo leva por cascata as mensagens
+-- de todos), e sair ou ser removido do ultimo lugar do grupo apaga o grupo inteiro. Regra do dono
+-- (15/12/2026): "nunca excluir, no maximo soft delete".
+--
+-- Junta as PRs #4404 (mensagem), #4473, #4489 e #4248 (grupo). Diferencas:
+--   * o texto e a midia originais da mensagem vao para team_messages_apagadas, lida so por
+--     administrador; na conversa fica "Mensagem apagada". Assim busca, previa e lista nao precisam
+--     de tratamento especial e o texto nao continua acessivel a quem participa;
+--   * a permissao de DELETE sai de team_messages e team_conversations (as PRs deixavam a de
+--     mensagem);
+--   * leave_team_group e remove_team_member arquivam o grupo vazio em vez de apagar.
+-- Rollback: voltar as funcoes de antes e devolver GRANT DELETE; as colunas e a tabela nova ficam.
+
+ALTER TABLE public.team_messages
+  ADD COLUMN IF NOT EXISTS deleted_at timestamptz,
+  ADD COLUMN IF NOT EXISTS deleted_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL;
+COMMENT ON COLUMN public.team_messages.deleted_at IS
+  'Quando o autor apagou a mensagem. O original fica em team_messages_apagadas.';
+
+ALTER TABLE public.team_conversations
+  ADD COLUMN IF NOT EXISTS archived_at timestamptz,
+  ADD COLUMN IF NOT EXISTS archived_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL;
+COMMENT ON COLUMN public.team_conversations.archived_at IS
+  'Quando o grupo foi arquivado. Arquivar tira o grupo da lista e guarda o historico.';
+
+CREATE INDEX IF NOT EXISTS team_conversations_archived_at_idx
+  ON public.team_conversations (archived_at) WHERE archived_at IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS public.team_messages_apagadas (
+  message_id uuid PRIMARY KEY REFERENCES public.team_messages(id) ON DELETE RESTRICT,
+  conversation_id uuid NOT NULL,
+  sender_id uuid NOT NULL,
+  content text,
+  message_type text,
+  media_url text,
+  media_type text,
+  media_bucket text,
+  media_path text,
+  deleted_by uuid,
+  deleted_at timestamptz NOT NULL DEFAULT now()
+);
+COMMENT ON TABLE public.team_messages_apagadas IS
+  'Texto e midia originais das mensagens apagadas do chat interno. So administrador le; so a funcao soft_delete_team_message grava.';
+ALTER TABLE public.team_messages_apagadas ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.team_messages_apagadas FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON TABLE public.team_messages_apagadas TO authenticated;
+GRANT SELECT, INSERT ON TABLE public.team_messages_apagadas TO service_role;
+DROP POLICY IF EXISTS team_messages_apagadas_admin_le ON public.team_messages_apagadas;
+CREATE POLICY team_messages_apagadas_admin_le ON public.team_messages_apagadas
+  FOR SELECT TO authenticated USING (public.is_admin((SELECT auth.uid())));
+
+DROP POLICY IF EXISTS "Senders can delete own messages" ON public.team_messages;
+DROP POLICY IF EXISTS "Conversation creator or admin can delete" ON public.team_conversations;
+REVOKE DELETE ON TABLE public.team_messages, public.team_conversations FROM anon, authenticated;
+
+-- A marca de apagada (e a de grupo arquivado) so muda pelas funcoes; mensagem apagada nao se edita.
+CREATE OR REPLACE FUNCTION public.team_chat_guarda_marcas()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $f$
+BEGIN
+  IF current_user NOT IN ('authenticated', 'anon') THEN
+    RETURN NEW;
+  END IF;
+  IF TG_TABLE_NAME = 'team_messages' THEN
+    IF OLD.deleted_at IS NOT NULL
+       OR NEW.deleted_at IS DISTINCT FROM OLD.deleted_at
+       OR NEW.deleted_by IS DISTINCT FROM OLD.deleted_by THEN
+      RAISE EXCEPTION 'team_message_deleted_only_via_rpc' USING ERRCODE = '42501';
+    END IF;
+  ELSIF NEW.archived_at IS DISTINCT FROM OLD.archived_at
+        OR NEW.archived_by IS DISTINCT FROM OLD.archived_by THEN
+    RAISE EXCEPTION 'team_conversation_archive_only_via_rpc' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$f$;
+REVOKE ALL ON FUNCTION public.team_chat_guarda_marcas() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS team_messages_guarda_marcas ON public.team_messages;
+CREATE TRIGGER team_messages_guarda_marcas BEFORE UPDATE ON public.team_messages
+  FOR EACH ROW EXECUTE FUNCTION public.team_chat_guarda_marcas();
+DROP TRIGGER IF EXISTS team_conversations_guarda_marcas ON public.team_conversations;
+CREATE TRIGGER team_conversations_guarda_marcas BEFORE UPDATE ON public.team_conversations
+  FOR EACH ROW EXECUTE FUNCTION public.team_chat_guarda_marcas();
+
+-- A trava de edicao (so o autor, ate 48 h, marca "editada") nao vale para a troca feita ao apagar.
+CREATE OR REPLACE FUNCTION public.team_messages_edit_guard()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+BEGIN
+  IF OLD.deleted_at IS NULL AND NEW.deleted_at IS NOT NULL THEN
+    RETURN NEW;
+  END IF;
+  IF OLD.sender_id <> public.current_profile_id() THEN
+    RAISE EXCEPTION 'only sender can edit message';
+  END IF;
+  IF OLD.created_at < now() - interval '48 hours' THEN
+    RAISE EXCEPTION 'edit window expired (48h)';
+  END IF;
+  NEW.is_edited := true;
+  NEW.updated_at := now();
+  RETURN NEW;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.soft_delete_team_message(p_message_id uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $f$
+DECLARE
+  v_profile_id uuid := public.current_profile_id();
+  v_row public.team_messages%ROWTYPE;
+BEGIN
+  IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF;
+
+  SELECT * INTO v_row FROM public.team_messages WHERE id = p_message_id FOR UPDATE;
+  -- Mensagem alheia responde igual a inexistente.
+  IF NOT FOUND OR v_row.sender_id <> v_profile_id THEN
+    RAISE EXCEPTION 'not_found_or_not_author' USING ERRCODE = '42501';
+  END IF;
+
+  IF v_row.deleted_at IS NOT NULL THEN
+    RETURN jsonb_build_object('ok', true, 'already_deleted', true, 'message_id', p_message_id);
+  END IF;
+
+  INSERT INTO public.team_messages_apagadas (
+    message_id, conversation_id, sender_id, content, message_type,
+    media_url, media_type, media_bucket, media_path, deleted_by
+  ) VALUES (
+    v_row.id, v_row.conversation_id, v_row.sender_id, v_row.content, v_row.message_type,
+    v_row.media_url, v_row.media_type, v_row.media_bucket, v_row.media_path, v_profile_id
+  );
+
+  UPDATE public.team_messages
+     SET deleted_at = now(), deleted_by = v_profile_id,
+         content = 'Mensagem apagada', message_type = 'text',
+         media_url = NULL, media_type = NULL, media_bucket = NULL, media_path = NULL
+   WHERE id = p_message_id;
+
+  INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details)
+  VALUES (auth.uid(), 'team_message_soft_deleted', 'team_messages', p_message_id,
+          jsonb_build_object('conversation_id', v_row.conversation_id, 'message_type', v_row.message_type));
+
+  RETURN jsonb_build_object('ok', true, 'already_deleted', false, 'message_id', p_message_id);
+END;
+$f$;
+REVOKE ALL ON FUNCTION public.soft_delete_team_message(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.soft_delete_team_message(uuid) TO authenticated;
+
+-- Arquivar e voltar: quem criou, quem e dono do grupo, ou admin/supervisor (mesma regra de antes
+-- para excluir, mais o dono do grupo).
+CREATE OR REPLACE FUNCTION public.pode_arquivar_team_conversation(p_conversation_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $f$
+  SELECT public.is_admin_or_supervisor(auth.uid())
+      OR EXISTS (
+        SELECT 1 FROM public.team_conversations c
+         WHERE c.id = p_conversation_id
+           AND (c.created_by = public.current_profile_id()
+                OR EXISTS (SELECT 1 FROM public.team_conversation_members m
+                            WHERE m.conversation_id = c.id
+                              AND m.profile_id = public.current_profile_id()
+                              AND m.member_role = 'owner')));
+$f$;
+REVOKE ALL ON FUNCTION public.pode_arquivar_team_conversation(uuid) FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.archive_team_conversation(p_conversation_id uuid, p_archived boolean DEFAULT true)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $f$
+DECLARE
+  v_profile_id uuid := public.current_profile_id();
+  v_conv record;
+BEGIN
+  IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF;
+
+  SELECT c.id, c.type, c.archived_at INTO v_conv
+    FROM public.team_conversations c WHERE c.id = p_conversation_id FOR UPDATE;
+  IF v_conv.id IS NULL THEN RAISE EXCEPTION 'conversation_not_found'; END IF;
+  IF v_conv.type NOT IN ('group', 'department') THEN RAISE EXCEPTION 'not_a_group_conversation'; END IF;
+  IF public.pode_arquivar_team_conversation(p_conversation_id) IS NOT TRUE THEN
+    RAISE EXCEPTION 'not_authorized' USING ERRCODE = '42501';
+  END IF;
+
+  -- Idempotente: repetir nao troca quem arquivou nem a data.
+  IF (v_conv.archived_at IS NOT NULL) = COALESCE(p_archived, true) THEN
+    RETURN jsonb_build_object('ok', true, 'changed', false, 'archived', v_conv.archived_at IS NOT NULL);
+  END IF;
+
+  UPDATE public.team_conversations
+     SET archived_at = CASE WHEN COALESCE(p_archived, true) THEN now() END,
+         archived_by = CASE WHEN COALESCE(p_archived, true) THEN v_profile_id END
+   WHERE id = p_conversation_id;
+
+  INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details)
+  VALUES (auth.uid(), CASE WHEN COALESCE(p_archived, true) THEN 'archive' ELSE 'unarchive' END,
+          'team_conversation', p_conversation_id, jsonb_build_object('type', v_conv.type));
+
+  RETURN jsonb_build_object('ok', true, 'changed', true, 'archived', COALESCE(p_archived, true));
+END;
+$f$;
+REVOKE ALL ON FUNCTION public.archive_team_conversation(uuid, boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.archive_team_conversation(uuid, boolean) TO authenticated;
+
+-- As tres funcoes abaixo sao as que estao em producao; muda so o trecho comentado.
+CREATE OR REPLACE FUNCTION public.leave_team_group(p_conversation_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_profile_id  uuid := public.current_profile_id();
+  v_conv        RECORD;
+  v_role        text;
+  v_owner_count int;
+  v_total_count int;
+  v_next_owner  uuid;
+BEGIN
+  IF v_profile_id IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF;
+
+  SELECT id, type, created_by INTO v_conv
+  FROM public.team_conversations WHERE id = p_conversation_id FOR UPDATE;
+  IF v_conv.id IS NULL THEN RAISE EXCEPTION 'conversation_not_found'; END IF;
+  IF v_conv.type NOT IN ('group','department') THEN RAISE EXCEPTION 'not_a_group_conversation'; END IF;
+
+  SELECT tcm.member_role INTO v_role
+  FROM public.team_conversation_members tcm
+  WHERE tcm.conversation_id = p_conversation_id AND tcm.profile_id = v_profile_id;
+  IF v_role IS NULL THEN RAISE EXCEPTION 'not_a_member'; END IF;
+
+  SELECT
+    COUNT(*) FILTER (WHERE tcm.member_role = 'owner') AS owners,
+    COUNT(*) AS total
+  INTO v_owner_count, v_total_count
+  FROM public.team_conversation_members tcm
+  WHERE tcm.conversation_id = p_conversation_id;
+
+  IF v_role = 'owner' AND v_owner_count = 1 AND v_total_count > 1 THEN
+    SELECT tcm.profile_id INTO v_next_owner
+    FROM public.team_conversation_members tcm
+    WHERE tcm.conversation_id = p_conversation_id AND tcm.profile_id <> v_profile_id
+    ORDER BY tcm.joined_at ASC LIMIT 1;
+    UPDATE public.team_conversation_members
+      SET member_role = 'owner'
+      WHERE conversation_id = p_conversation_id AND profile_id = v_next_owner;
+  END IF;
+
+  DELETE FROM public.team_conversation_members
+  WHERE conversation_id = p_conversation_id AND profile_id = v_profile_id;
+
+  IF v_total_count = 1 THEN
+    -- Grupo vazio fica arquivado, com o historico.
+    UPDATE public.team_conversations SET archived_at = now(), archived_by = v_profile_id WHERE id = p_conversation_id;
+    RETURN jsonb_build_object('ok',true,'left',true,'group_deleted',true,'conversation_id',p_conversation_id);
+  END IF;
+
+  RETURN jsonb_build_object('ok',true,'left',true,'group_deleted',false,'new_owner',v_next_owner,'conversation_id',p_conversation_id);
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.remove_team_member(p_conversation_id uuid, p_profile_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_actor_id    uuid := public.current_profile_id();
+  v_conv        RECORD;
+  v_actor_role  text;
+  v_target_role text;
+  v_total_count int;
+BEGIN
+  IF v_actor_id IS NULL THEN RAISE EXCEPTION 'not_authenticated'; END IF;
+  IF v_actor_id = p_profile_id THEN RAISE EXCEPTION 'cannot_remove_self'; END IF;
+
+  SELECT id, type, created_by INTO v_conv
+  FROM public.team_conversations WHERE id = p_conversation_id FOR UPDATE;
+  IF v_conv.id IS NULL THEN RAISE EXCEPTION 'conversation_not_found'; END IF;
+  IF v_conv.type NOT IN ('group','department') THEN RAISE EXCEPTION 'not_a_group_conversation'; END IF;
+
+  SELECT tcm.member_role INTO v_actor_role
+  FROM public.team_conversation_members tcm
+  WHERE tcm.conversation_id = p_conversation_id AND tcm.profile_id = v_actor_id;
+  IF v_actor_role IS NULL THEN RAISE EXCEPTION 'actor_not_a_member'; END IF;
+
+  IF v_actor_role <> 'owner' AND v_conv.created_by <> v_actor_id THEN
+    RAISE EXCEPTION 'not_authorized';
+  END IF;
+
+  SELECT tcm.member_role INTO v_target_role
+  FROM public.team_conversation_members tcm
+  WHERE tcm.conversation_id = p_conversation_id AND tcm.profile_id = p_profile_id;
+  IF v_target_role IS NULL THEN RAISE EXCEPTION 'target_not_a_member'; END IF;
+
+  IF v_actor_role <> 'owner' AND v_target_role = 'owner' THEN
+    RAISE EXCEPTION 'cannot_remove_owner';
+  END IF;
+
+  DELETE FROM public.team_conversation_members
+  WHERE conversation_id = p_conversation_id AND profile_id = p_profile_id;
+
+  SELECT COUNT(*) INTO v_total_count
+  FROM public.team_conversation_members WHERE conversation_id = p_conversation_id;
+
+  IF v_total_count = 0 THEN
+    -- Grupo vazio fica arquivado, com o historico.
+    UPDATE public.team_conversations SET archived_at = now(), archived_by = v_actor_id WHERE id = p_conversation_id;
+    RETURN jsonb_build_object('ok',true,'removed',true,'group_deleted',true,'conversation_id',p_conversation_id,'profile_id',p_profile_id);
+  END IF;
+
+  RETURN jsonb_build_object('ok',true,'removed',true,'group_deleted',false,'conversation_id',p_conversation_id,'profile_id',p_profile_id);
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.get_team_inbox()
+ RETURNS TABLE(conversation_id uuid, conversation_type text, conversation_name text, department_id uuid, last_message_at timestamp with time zone, last_message_text text, last_sender_id uuid, unread_count bigint, is_muted boolean, member_count bigint)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  v_profile_id uuid := public.current_profile_id();
+BEGIN
+  IF v_profile_id IS NULL THEN
+    RAISE EXCEPTION 'not_authenticated';
+  END IF;
+
+  RETURN QUERY
+  SELECT
+    c.id,
+    c.type,
+    c.name,
+    c.department_id,
+    c.updated_at,
+    lm.content,
+    lm.sender_id,
+    COALESCE(unread.cnt, 0)::bigint,
+    COALESCE(m.is_muted, false),
+    COALESCE(mc.cnt, 0)::bigint
+  FROM public.team_conversations c
+  JOIN public.team_conversation_members m
+    ON m.conversation_id = c.id AND m.profile_id = v_profile_id
+  LEFT JOIN LATERAL (
+    SELECT msg.content, msg.sender_id
+      FROM public.team_messages msg
+     WHERE msg.conversation_id = c.id
+     ORDER BY msg.created_at DESC
+     LIMIT 1
+  ) lm ON true
+  LEFT JOIN LATERAL (
+    SELECT count(*) AS cnt
+      FROM public.team_messages msg
+     WHERE msg.conversation_id = c.id
+       AND msg.sender_id <> v_profile_id
+       AND NOT EXISTS (
+         SELECT 1 FROM public.team_message_receipts r
+          WHERE r.message_id = msg.id
+            AND r.profile_id = v_profile_id
+            AND r.status = 'read'
+       )
+  ) unread ON true
+  LEFT JOIN LATERAL (
+    SELECT count(*) AS cnt
+      FROM public.team_conversation_members mc2
+     WHERE mc2.conversation_id = c.id
+  ) mc ON true
+  -- Grupo arquivado sai da lista.
+  WHERE c.archived_at IS NULL
+  ORDER BY c.updated_at DESC NULLS LAST;
+END;
+$function$;
+
+-- <<< PARTE CHAT_INTERNO
