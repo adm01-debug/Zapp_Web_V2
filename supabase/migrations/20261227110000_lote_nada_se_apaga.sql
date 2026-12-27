@@ -1237,3 +1237,20 @@ END
 $rotina$;
 
 -- <<< PARTE TENTATIVAS_DE_LOGIN
+
+-- >>> PARTE GUARDA_DO_TALKX
+-- PR #3968: prazo de guarda das reservas de envio de teste
+-- Prazo de guarda das reservas de envio de teste do Talk X (origem: PR #3968).
+--
+-- A rotina diaria do Talk X chama purge_talkx_expired_data; com os demais prazos em 36500 dias,
+-- o unico que ainda apagava era este, com 90. As tres rotinas proprias de limpeza que a PR
+-- desligava ja estao desligadas desde a 20261225200000.
+-- Rollback: UPDATE public.talkx_settings SET value = '90'::jsonb WHERE key = 'retention_days_test_sends';
+INSERT INTO public.talkx_settings AS s (key, value, description, updated_at)
+VALUES ('retention_days_test_sends', '36500'::jsonb,
+        'Limpeza desligada por regra do dono (nada se apaga): 36500 = 100 anos.', now())
+ON CONFLICT (key) DO UPDATE
+  SET value = EXCLUDED.value, description = EXCLUDED.description, updated_at = EXCLUDED.updated_at
+  WHERE s.value IS DISTINCT FROM EXCLUDED.value;
+
+-- <<< PARTE GUARDA_DO_TALKX
