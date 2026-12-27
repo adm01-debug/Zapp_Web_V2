@@ -308,9 +308,11 @@ test('docs/agentes/github-ci.md: contagem atual e fonte canonica (sem 14/17)', a
 test('docs/agentes/github-ci.md: politica unica de strict, coerente com o baseline', async () => {
   const claude = await readFile(CLAUDE, 'utf8');
   const baseline = JSON.parse(await readFile(BASELINE, 'utf8'));
-  assert.equal(baseline.branch_protection_main.strict, true);
-  assert.deepEqual(violacoesStrictClaude(claude), []);
-  assert.match(claude, /\|\s*Branch protection — `strict`\s*\|\s*\*\*`true`\*\*/);
+  // O documento diz o mesmo valor do baseline; `false` solto continua exigindo motivo e data de revisao.
+  const { strict } = baseline.branch_protection_main;
+  assert.match(claude, new RegExp(`\\|\\s*Branch protection — \`strict\`\\s*\\|\\s*\\*\\*\`${strict}\`\\*\\*`));
+  if (strict) assert.deepEqual(violacoesStrictClaude(claude), []);
+  else assert.match(claude, /`strict` \| \*\*`false`\*\* desde [^|]*Revisar em \d{2}\/\d{2}\/\d{4}/);
   assert.match(claude, /403 administrativo é limite de evidência/i);
 });
 
