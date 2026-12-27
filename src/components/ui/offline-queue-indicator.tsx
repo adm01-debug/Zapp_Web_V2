@@ -16,13 +16,13 @@ interface OfflineQueueIndicatorProps {
 }
 
 /**
- * E009: fila de envio pendente do usu?rio. Antes a fila era invis?vel: a mensagem
- * que n?o saia ficava no IndexedDB sem o atendente saber, e a que desistia
+ * E009: fila de envio pendente do usuário. Antes a fila era invisível: a mensagem
+ * que não saia ficava no IndexedDB sem o atendente saber, e a que desistia
  * (erro permanente ou tentativas esgotadas) ficava presa para sempre. Aqui o
  * pendente aparece e o item que desistiu ganha "Reenviar" e "Descartar".
  */
 const QUEUE_STATUS_LABEL: Record<string, string> = {
-  failed: 'n?o enviada',
+  failed: 'não enviada',
   pending: 'aguardando envio',
 };
 
@@ -32,9 +32,11 @@ export function OfflineQueueIndicator({ className }: OfflineQueueIndicatorProps)
   const [itens, setItens] = useState<OfflineQueuedMessage[]>([]);
   const [aberto, setAberto] = useState(false);
   const [processando, setProcessando] = useState<string | null>(null);
+  // Descartar joga fora o texto do atendente: pede um segundo clique.
+  const [confirmando, setConfirmando] = useState<string | null>(null);
 
   useEffect(() => {
-    // Sem sess?o n?o h? fila a mostrar: a lista fica vazia pela leitura abaixo.
+    // Sem sessão não h? fila a mostrar: a lista fica vazia pela leitura abaixo.
     if (!userId) return;
     let ativo = true;
     const recarregar = () => {
@@ -43,7 +45,7 @@ export function OfflineQueueIndicator({ className }: OfflineQueueIndicatorProps)
           if (ativo) setItens(fila);
         })
         .catch(() => {
-          // Leitura da fila falhou: o indicador apenas n?o aparece.
+          // Leitura da fila falhou: o indicador apenas não aparece.
         });
     };
     recarregar();
@@ -70,7 +72,7 @@ export function OfflineQueueIndicator({ className }: OfflineQueueIndicatorProps)
 
   return (
     <div
-      className={cn('fixed bottom-4 right-4 z-40 w-80 max-w-[calc(100vw-2rem)]', className)}
+      className={cn('fixed bottom-28 right-4 z-40 w-80 max-w-[calc(100vw-2rem)]', className)}
       data-testid="offline-queue-indicator"
     >
       <div
@@ -88,7 +90,7 @@ export function OfflineQueueIndicator({ className }: OfflineQueueIndicatorProps)
           {falhados > 0 ? <AlertCircle className="w-4 h-4 text-destructive" /> : <Inbox className="w-4 h-4" />}
           <span className="text-sm font-medium">
             {falhados > 0
-              ? `${falhados} mensagem(ns) n?o enviada(s)`
+              ? `${falhados} mensagem(ns) não enviada(s)`
               : `${itens.length} mensagem(ns) aguardando envio`}
           </span>
         </button>
@@ -99,7 +101,7 @@ export function OfflineQueueIndicator({ className }: OfflineQueueIndicatorProps)
               {itens.map((item) => (
                 <li key={item.clientMessageId} className="px-3 py-2 space-y-1">
                   <p className="text-xs text-muted-foreground truncate">
-                    {item.content || item.caption || '(m?dia)'}
+                    {item.content || item.caption || '(mídia)'}
                   </p>
                   <div className="flex items-center justify-between gap-2">
                     <span className={cn('text-xs', item.failed ? 'text-destructive' : 'text-muted-foreground')}>
@@ -120,11 +122,15 @@ export function OfflineQueueIndicator({ className }: OfflineQueueIndicatorProps)
                       <button
                         type="button"
                         disabled={processando === item.clientMessageId}
-                        onClick={() => void agir(item.clientMessageId, () => discardOfflineQueuedMessage(item.clientMessageId))}
-                        aria-label="Descartar mensagem da fila"
-                        className="p-0.5 rounded hover:bg-muted disabled:opacity-50"
+                        onClick={() => {
+                          if (confirmando !== item.clientMessageId) { setConfirmando(item.clientMessageId); return; }
+                          setConfirmando(null);
+                          void agir(item.clientMessageId, () => discardOfflineQueuedMessage(item.clientMessageId));
+                        }}
+                        aria-label={confirmando === item.clientMessageId ? 'Confirmar: descartar a mensagem' : 'Descartar mensagem da fila'}
+                        className="p-0.5 rounded text-xs hover:bg-muted disabled:opacity-50"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        {confirmando === item.clientMessageId ? 'Descartar?' : <X className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>

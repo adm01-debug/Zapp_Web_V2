@@ -399,29 +399,29 @@ drainOfflineQueueOnReconnect(offlineSendQueue, deliverQueuedOfflineMessage, {
 });
 
 /**
- * E009: fila do usu?rio logado, com a mesma regra de dono da drenagem (item sem
- * dono ou de outro usu?rio n?o aparece nem pode ser reenviado/descartado aqui).
+ * E009: fila do usuário logado, com a mesma regra de dono da drenagem (item sem
+ * dono ou de outro usuário não aparece nem pode ser reenviado/descartado aqui).
  */
 export async function listOfflineQueueForCurrentUser(): Promise<OfflineQueuedMessage[]> {
-  // Dono lido uma vez: item sem dono ou de outro usu?rio n?o aparece (e n?o d? para
-  // provar de quem ? o texto).
+  // Dono lido uma vez: item sem dono ou de outro usuário não aparece (e não dá para
+  // provar de quem é o texto).
   const userId = readAuthenticatedUserId();
   if (!userId) return [];
   const fila = await offlineSendQueue.listForUser(userId);
   return fila.filter(pertenceAoUsuarioAtual);
 }
 
-/** E009: "Reenviar" de um item que desistiu ? ele volta para a drenagem e j? tenta sair. */
+/** E009: "Reenviar" de um item que desistiu: ele volta para a drenagem e já tenta sair. */
 export async function retryOfflineQueuedMessage(clientMessageId: string): Promise<void> {
   const fila = await offlineSendQueue.list();
   const alvo = fila.find((message) => message.clientMessageId === clientMessageId);
-  // S? o dono reenvia: item de outro usu?rio n?o pode sair pela sess?o atual.
+  // Só o dono reenvia: item de outro usuário não pode sair pela sessão atual.
   if (!alvo || !pertenceAoUsuarioAtual(alvo)) return;
   await offlineSendQueue.retry(clientMessageId);
   void drainOfflineSendQueue();
 }
 
-/** E009: "Descartar" ? tira da fila; o texto n?o sai e n?o volta mais. */
+/** E009: "Descartar": tira da fila; o texto não sai e não volta mais. */
 export async function discardOfflineQueuedMessage(clientMessageId: string): Promise<void> {
   const fila = await offlineSendQueue.list();
   const alvo = fila.find((message) => message.clientMessageId === clientMessageId);
@@ -429,19 +429,19 @@ export async function discardOfflineQueuedMessage(clientMessageId: string): Prom
   await offlineSendQueue.remove(clientMessageId);
 }
 
-/** E009: a fila s? sobrevive a fechar a aba quando grava em IndexedDB. */
+/** E009: a fila só sobrevive a fechar a aba quando grava em IndexedDB. */
 export function isOfflineQueueDurable(): boolean {
   return offlineSendQueue.isDurable();
 }
 
-/** E009: assina mudan?as da t?mica do indicador de fila. */
+/** E009: assina mudanças da fila, para o indicador de fila. */
 export function subscribeOfflineQueue(listener: () => void): () => void {
   return offlineSendQueue.subscribe(listener);
 }
 
-/** E009: quantos itens o usu?rio atual tem pendentes (para o aviso da aba). */
+/** E009: quantos itens o usuário atual tem pendentes (para o aviso da aba). */
 export function countOfflineQueueForCurrentUser(): number {
-  // O snapshot da fila conta tudo que est? gravado; a contagem por dono exige
+  // O snapshot da fila conta tudo que está gravado; a contagem por dono exige
   // leitura e fica com `listOfflineQueueForCurrentUser`.
   return offlineSendQueue.getSnapshot();
 }

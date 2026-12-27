@@ -13,10 +13,10 @@ import {
   type OfflineQueueInput,
 } from '../offlineQueue';
 
-function mensagem(indice: number): OfflineQueueInput {
+function mensagem(indice: number, contactId = 'contato-1'): OfflineQueueInput {
   return {
     clientMessageId: `id-${indice}`,
-    contactId: 'contato-1',
+    contactId,
     content: `mensagem ${indice}`,
     messageType: 'text',
     mediaUrl: null,
@@ -56,9 +56,10 @@ describe('createOfflineQueue', () => {
     expect(queue.getSnapshot()).toBe(2);
   });
 
-  it('E009: falha transitória não trava a fila — o item volta na próxima drenagem', async () => {
+  it('E009: falha transitória segura só as mensagens do mesmo contato, na ordem', async () => {
     const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
     for (const indice of [1, 2, 3]) await queue.enqueue(mensagem(indice));
+    await queue.enqueue(mensagem(4, 'contato-2'));
 
     const falhas: string[] = [];
     let deveFalhar = true;
@@ -70,16 +71,16 @@ describe('createOfflineQueue', () => {
       { onError: (_erro, item) => falhas.push(`erro:${item?.clientMessageId}`) },
     );
 
-    // E009: o item que falhou não para a fila — o 3 drena, e o 2 fica para depois.
-    expect(primeira).toEqual({ sent: 2, remaining: 1 });
-    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 3']);
+    // A 3 é do mesmo cliente da 2: sair antes dela chegaria fora de ordem. A 4 é de outro e sai.
+    expect(primeira).toEqual({ sent: 2, remaining: 2 });
+    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 4']);
     deveFalhar = false;
     const segunda = await queue.drain(async (item) => {
       falhas.push(item.content);
     });
 
-    expect(segunda).toEqual({ sent: 1, remaining: 0 });
-    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 3', 'mensagem 2']);
+    expect(segunda).toEqual({ sent: 2, remaining: 0 });
+    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 4', 'mensagem 2', 'mensagem 3']);
   });
 
   it('uma drenagem por vez: dois gatilhos próximos não entregam a mesma mensagem duas vezes', async () => {
@@ -383,15 +384,15 @@ describe('E009 — a fila não perde nem trava mensagens', () => {
     expect(entregues).toEqual(['mensagem 2', 'mensagem 3']);
   });
 
-  it('erro transitório que esgota as tentativas é marcado como falhou em vez de travar a fila', async () => {
+  it('erro do servidor que esgota as tentativas é marcado como falhou em vez de travar a fila', async () => {
     const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
     await queue.enqueue(mensagem(1));
-    await queue.enqueue(mensagem(2));
+    await queue.enqueue(mensagem(2, 'contato-2'));
 
     const entregues: string[] = [];
     let resultado = await queue.drain(
       async (item) => {
-        if (item.clientMessageId === 'id-1') throw new Error('rede caiu');
+        if (item.clientMessageId === 'id-1') throw Object.assign(new Error('servidor fora'), { status: 503 });
         entregues.push(item.content);
       },
       { maxAttempts: 2 },
@@ -400,10 +401,35 @@ describe('E009 — a fila não perde nem trava mensagens', () => {
     expect((await queue.list())[0]).not.toHaveProperty('failed', true);
 
     resultado = await queue.drain(async () => {
-      throw new Error('rede caiu');
+      throw Object.assign(new Error('servidor fora'), { status: 503 });
     }, { maxAttempts: 2 });
     expect(resultado).toEqual({ sent: 0, remaining: 1, failed: 1 });
-    expect((await queue.list())[0]).toMatchObject({ failed: true, attempts: 2, failureReason: 'rede caiu' });
+    expect((await queue.list())[0]).toMatchObject({ failed: true, attempts: 2, failureReason: 'servidor fora' });
+  });
+
+  it('queda de rede não gasta a cota: a mensagem nunca vira "não enviada" sozinha', async () => {
+    const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
+    await queue.enqueue(mensagem(1));
+    for (let vez = 0; vez < 5; vez += 1) {
+      await queue.drain(() => Promise.reject(new TypeError('Failed to fetch')), { maxAttempts: 2 });
+    }
+    expect((await queue.list())[0].failed).toBeUndefined();
+
+    const entregues: string[] = [];
+    await queue.drain(async (item) => { entregues.push(item.content); });
+    expect(entregues).toEqual(['mensagem 1']);
+  });
+
+  it('só com item que desistiu, a fila não fica tentando à toa', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
+      await queue.enqueue(mensagem(1));
+      await queue.drain(() => Promise.reject(Object.assign(new Error('x'), { status: 404 })));
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('retry devolve o item falhado para a fila com as tentativas zeradas', async () => {
