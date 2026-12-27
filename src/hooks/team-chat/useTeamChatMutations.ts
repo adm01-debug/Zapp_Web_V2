@@ -454,6 +454,31 @@ export function useArchiveConversation() {
   });
 }
 
+/** Desfazer do arquivamento: a mesma RPC com `p_archived = false`. */
+export function useUnarchiveConversation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ conversationId }: { conversationId: string }) => {
+      const { error } = await supabase.rpc('archive_team_conversation', {
+        p_conversation_id: conversationId,
+        p_archived: false,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Grupo desarquivado' });
+    },
+    onError: (error: unknown) => {
+      const code = error instanceof Error ? error.message : (error as { message?: string } | null)?.message;
+      const msg = code === 'not_authorized'
+        ? 'Só quem criou o grupo ou um administrador pode desarquivá-lo.'
+        : 'Erro ao desarquivar grupo';
+      toast({ title: msg, variant: 'destructive' });
+    },
+  });
+}
+
 /**
  * Compat: o manifesto de contratos (`contratosModulo.test.ts`) exige este export.
  * O fluxo de exclusão de conversa passou a arquivar em vez de apagar.
