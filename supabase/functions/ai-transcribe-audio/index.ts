@@ -31,6 +31,12 @@ import {
   deepSeekAceita,
   transcreverViaDeepSeek,
 } from "./deepseek-stt.ts";
+import {
+  CREDENCIAIS_SEM_REGISTRO,
+  type CredenciaisRecusadas,
+  credenciaisNoBanco,
+  credencialRecusada,
+} from "../_shared/credencial-recusada.ts";
 import { detectMediaKind } from "../_shared/messaging/media.ts";
 import {
   createClient,
@@ -442,6 +448,7 @@ interface FallbackOpenRouterArgs {
   motivoEntrada: string;
   sttTimeoutMs?: number;
   fetch?: typeof fetch;
+  credenciais: CredenciaisRecusadas;
 }
 
 /**
@@ -532,9 +539,11 @@ async function responderComOpenRouter(args: FallbackOpenRouterArgs): Promise<Res
   // novo porque `failed` e reivindicavel, somando ~600 chamadas por dia contra
   // uma chave que ninguem ia aceitar. Credencial recusada/ausente nas duas
   // pontas e estado TERMINAL; o resto continua `failed` e volta a ser tentado.
-  const credencialRecusada = (http: number | null | undefined) => http === 401 || http === 403;
+  if (credencialRecusada(resultado.httpStatus)) {
+    await args.credenciais.marcarRecusada("openrouter", args.apiKey, resultado.httpStatus as number);
+  }
   const semCredencialUtilizavel = credencialRecusada(resultado.httpStatus)
-    && (args.motivoEntrada === "ausente" || /_(401|403)$/.test(args.motivoEntrada));
+    && (/(^|_)ausente$/.test(args.motivoEntrada) || /_(401|403)$/.test(args.motivoEntrada));
   await args.persistState({ status: semCredencialUtilizavel ? "unavailable" : "failed" });
   log.error("OpenRouter STT falhou", {
     motivo: resultado.motivo,
@@ -552,6 +561,8 @@ async function responderComOpenRouter(args: FallbackOpenRouterArgs): Promise<Res
 }
 
 export interface TranscribeAudioDeps {
+  /** Serviços com a chave recusada (default: registro em `feature_flags`). */
+  credenciais?: CredenciaisRecusadas;
   /** Resolve a identidade do chamador (default: `requireAiIdentityOrService`). */
   authorize?: (req: Request) => Promise<AiIdentity | Response>;
   /** Rate limit local por IP (default: `checkRateLimit`). */
@@ -727,10 +738,17 @@ export async function handleTranscribeAudio(
     // do estado terminal `unavailable` — e a guarda ficava inalcancavel. Nenhum
     // teste pegava porque todos injetam `deps.env`.
     const readEnv = deps.env ?? ((name: string) => Deno.env.get(name));
-    const ELEVENLABS_API_KEY = readEnv("ELEVENLABS_API_KEY");
+    // Teste que injeta `env` não fala com o banco; produção usa o registro real.
+    const clienteDoRegistro = deps.env ? null : transcriptionStoreClient();
+    const credenciais = deps.credenciais
+      ?? (clienteDoRegistro ? credenciaisNoBanco(() => clienteDoRegistro) : CREDENCIAIS_SEM_REGISTRO);
+    // Chave que o serviço já recusou vale como ausente até ser trocada.
+    const naOrdem = async (servico: string, chave: string | undefined) =>
+      chave && !(await credenciais.foraDaOrdem(servico, chave)) ? chave : undefined;
+    const ELEVENLABS_API_KEY = await naOrdem("elevenlabs", readEnv("ELEVENLABS_API_KEY"));
     // Fallback OpenRouter: a chave existe no projeto mas o provedor principal
     // pode estar sem credencial válida (é o caso de produção desde 14/11).
-    const OPENROUTER_API_KEY = readEnv("OPENROUTER_API_KEY");
+    const OPENROUTER_API_KEY = await naOrdem("openrouter", readEnv("OPENROUTER_API_KEY"));
     // Principal para Ogg/WAV (decisão do dono, 21/12/2026); os demais formatos
     // seguem pelos provedores anteriores, porque o DeepSeek não os recebe.
     const DEEPSEEK_API_KEY = readEnv("DEEPSEEK_API_KEY");
@@ -794,6 +812,7 @@ export async function handleTranscribeAudio(
         userId: identity.userId ?? null,
         persistState,
         motivoEntrada: motivo,
+        credenciais,
         sttTimeoutMs: deps.sttTimeoutMs,
         fetch: deps.fetch,
       });
@@ -948,7 +967,8 @@ export async function handleTranscribeAudio(
         await persistState({ status: "failed" });
         return errorResponse("Rate limit exceeded.", 429, req);
       }
-      if (response.status === 401 || response.status === 403) {
+      if (credencialRecusada(response.status)) {
+        await credenciais.marcarRecusada("elevenlabs", ELEVENLABS_API_KEY, response.status);
         // Credencial recusada: repetir no mesmo provedor não adianta e a chave
         // continua inválida até alguém trocá-la. O fallback é o único caminho.
         if (OPENROUTER_API_KEY) {
