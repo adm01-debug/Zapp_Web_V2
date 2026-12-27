@@ -189,3 +189,31 @@ CREATE POLICY "Admins can view reputation"
   USING (public.is_admin_or_supervisor((SELECT auth.uid())));
 
 -- <<< PARTE PLAYBOOKS
+
+-- >>> PARTE GMAIL_COLUNAS
+-- PR #4547: colunas da conta Gmail lidas pelo app
+-- (veio de 20261223160000_e004_gmail_tokens_por_coluna.sql)
+-- O app le somente as colunas que usa da conta Gmail (as mesmas de get_own_gmail_accounts); as
+-- demais ficam para as funcoes de servidor.
+REVOKE SELECT ON public.gmail_accounts FROM anon;
+REVOKE SELECT ON public.gmail_accounts FROM authenticated;
+
+GRANT SELECT (
+  id,
+  user_id,
+  email_address,
+  is_active,
+  sync_status,
+  last_sync_at,
+  last_error,
+  token_expires_at,
+  created_at,
+  updated_at
+) ON public.gmail_accounts TO authenticated;
+
+COMMENT ON COLUMN public.gmail_accounts.access_token_encrypted IS
+  'Cifrado; so service_role le. O papel authenticated nunca tem SELECT nesta coluna (E004, migration 20261223160000).';
+COMMENT ON COLUMN public.gmail_accounts.refresh_token_encrypted IS
+  'Cifrado; so service_role le. O papel authenticated nunca tem SELECT nesta coluna (E004, migration 20261223160000).';
+
+-- <<< PARTE GMAIL_COLUNAS
