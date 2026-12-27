@@ -11434,6 +11434,68 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "importar-do-arquivo-teste",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Envio dos arquivos que faltam: confere, respeita o lote e para na falha. Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "vigia-diario-mensagens-teste",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/vigia-diario-mensagens.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/vigia-diario-mensagens.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ronda de mensagens: a conta fecha e o que não conferiu vira aviso. Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "importar-do-arquivo",
+      "kind": "legacy",
+      "files": [
+        "scripts/midia/importar-do-arquivo.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/midia/importar-do-arquivo.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Envio manual, a partir de cópia local, dos arquivos que o Zapp não guardou. Exige segredo próprio; sem --enviar só confere. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "vigia-diario-mensagens",
+      "kind": "legacy",
+      "files": [
+        "scripts/midia/vigia-diario.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/midia/vigia-diario.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ronda que compara a cópia local com o Zapp e devolve a mensagem que faltou. Exige segredo próprio; sem --enviar só conta. O dispatcher não executa esta operação."
     }
   ],
   "ci": [
