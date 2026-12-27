@@ -94,32 +94,41 @@ function resolveHierarchy(
   return contactMatch ?? companyMatch ?? jobTitleMatch ?? contactTypeMatch ?? queueMatch ?? agentMatch ?? null;
 }
 
+/** Regras ativas e configuração padrão: iguais para todos os contatos. */
+async function fetchSLASources() {
+  const [rulesRes, configsRes] = await Promise.all([
+    supabase
+      .from('sla_rules')
+      .select('id, name, first_response_minutes, resolution_minutes, contact_id, company, job_title, contact_type, queue_id, agent_id')
+      .eq('is_active', true)
+      .order('priority', { ascending: false }),
+    // Global fallback from sla_configurations
+    supabase
+      .from('sla_configurations')
+      .select('name, first_response_minutes, resolution_minutes')
+      .eq('is_active', true)
+      .eq('is_default', true)
+      .limit(1),
+  ]);
+  if (rulesRes.error) throw rulesRes.error;
+  if (configsRes.error) throw configsRes.error;
+  return { rules: rulesRes.data ?? [], configs: configsRes.data ?? [] };
+}
+
+/**
+ * Cada linha da lista com atendimento em aberto usa este hook. A chave não leva o contato: as
+ * regras vêm num pedido para a tela inteira e só a escolha (`select`) é por contato — antes
+ * eram 2 pedidos por linha.
+ */
 export function useApplicableSLA(params: ContactSLAParams) {
   return useQuery({
-    queryKey: ['applicable-sla', params],
-    queryFn: async (): Promise<ApplicableSLA> => {
-      const { data: rules, error } = await supabase
-        .from('sla_rules')
-        .select('id, name, first_response_minutes, resolution_minutes, contact_id, company, job_title, contact_type, queue_id, agent_id')
-        .eq('is_active', true)
-        .order('priority', { ascending: false });
-
-      if (error) throw error;
-
-      const match = resolveHierarchy(rules || [], params);
+    queryKey: ['applicable-sla'],
+    queryFn: fetchSLASources,
+    select: ({ rules, configs }): ApplicableSLA => {
+      const match = resolveHierarchy(rules, params);
       if (match) return match;
 
-      // Global fallback from sla_configurations
-      const { data: configs, error: configsError } = await supabase
-        .from('sla_configurations')
-        .select('name, first_response_minutes, resolution_minutes')
-        .eq('is_active', true)
-        .eq('is_default', true)
-        .limit(1);
-
-      if (configsError) throw configsError;
-
-      if (configs && configs.length > 0) {
+      if (configs.length > 0) {
         return {
           firstResponseMinutes: configs[0].first_response_minutes,
           resolutionMinutes: configs[0].resolution_minutes,
@@ -140,6 +149,8 @@ export function useApplicableSLA(params: ContactSLAParams) {
       !!params.contactType ||
       !!params.queueId ||
       !!params.agentId,
-    staleTime: 30000,
+    staleTime: 5 * 60 * 1000,
+    // Linha nova revalida as regras quando elas envelhecem (o padrão do app não refaz ao montar).
+    refetchOnMount: true,
   });
 }
