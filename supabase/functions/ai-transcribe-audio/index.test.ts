@@ -13,7 +13,7 @@
  *
  * Run with: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/ai-transcribe-audio/index.test.ts
  */
-import type { CredenciaisRecusadas } from "../_shared/credencial-recusada.ts";
+import type { MotivoFora, ServicosFora } from "../_shared/servico-fora.ts";
 import {
   decideAudioSizeRefusal,
   handleTranscribeAudio,
@@ -25,7 +25,7 @@ function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
 
-function assertEquals(actual: unknown, expected: unknown, msg: string): void {
+function assertEquals(actual: unknown, expected: unknown, msg = ""): void {
   if (actual !== expected) {
     throw new Error(`${msg}: esperava ${JSON.stringify(expected)}, veio ${JSON.stringify(actual)}`);
   }
@@ -1140,59 +1140,111 @@ Deno.test(
   },
 );
 
-// ─── Chave recusada sai da ordem sozinha ─────────────────────────────────────
+// ─── Serviço que recusou sai da ordem pelo motivo certo ──────────────────────
 function registroEmMemoria() {
-  const recusadas = new Map<string, string>();
-  const credenciais: CredenciaisRecusadas = {
-    foraDaOrdem: (servico, chave) => Promise.resolve(recusadas.get(servico) === chave),
-    marcarRecusada: (servico, chave) => { recusadas.set(servico, chave); return Promise.resolve(); },
+  const recusas: string[] = [], atenderam: string[] = [];
+  const fora = new Map<string, { chave: string; motivo: MotivoFora }>();
+  const servicos: ServicosFora = {
+    fora: (servico, chave) => Promise.resolve(fora.get(servico)?.chave === chave ? fora.get(servico)!.motivo : null),
+    recusou: (servico, chave, motivo) => {
+      recusas.push(`${servico}:${motivo}`);
+      fora.set(servico, { chave, motivo });
+      return Promise.resolve();
+    },
+    atendeu: (servico) => { atenderam.push(servico); return Promise.resolve(); },
   };
-  return { credenciais, recusadas };
+  return { servicos, recusas, atenderam };
 }
+const OGG = () => Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" });
+const ELEVEN_CHAVE = () => Response.json({ detail: { status: "invalid_api_key" } }, { status: 401 });
+const ELEVEN_COTA = () => Response.json({ detail: { type: "invalid_request", code: "quota_exceeded" } }, { status: 401 });
+const ultimoEstado = (c: StoreCapture) => c.writes.at(-1)?.write.status;
 
-Deno.test("Chave recusada: o segundo áudio já não tenta o serviço que recusou", async () => {
-  const { credenciais, recusadas } = registroEmMemoria();
+Deno.test("chave inválida: o segundo áudio já não tenta o serviço, e a chave trocada volta", async () => {
+  const { servicos, recusas, atenderam } = registroEmMemoria();
   const capturado: Roteado = { elevenlabs: 0, openrouter: 0, corpos: [] };
   const deps = (principal: string) => baseDeps({
-    credenciais,
+    servicos,
     env: (key: string) => key === "ELEVENLABS_API_KEY" ? principal : envComOpenrouter()(key),
-    downloadAudio: () => Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
-    fetch: fetchRoteado(capturado, () => new Response("invalid api key", { status: 401 }), OPENROUTER_OK),
+    downloadAudio: OGG,
+    fetch: fetchRoteado(capturado, ELEVEN_CHAVE, OPENROUTER_OK),
   });
-
-  assertEquals((await handleTranscribeAudio(makeRequest(), deps("chave-velha"))).status, 200, "o áudio sai pelo fallback");
-  assertEquals(recusadas.get("elevenlabs"), "chave-velha", "a recusa fica registrada");
-  assertEquals((await handleTranscribeAudio(makeRequest(), deps("chave-velha"))).status, 200, "o áudio sai pelo fallback");
-  assertEquals(capturado.elevenlabs, 1, "a chave recusada não é tentada de novo");
-  assertEquals(capturado.openrouter, 2, "os dois áudios saem pelo fallback");
-
-  await handleTranscribeAudio(makeRequest(), deps("chave-nova"));
-  assertEquals(capturado.elevenlabs, 2, "chave trocada volta à ordem sem ninguém mexer");
+  assertEquals((await handleTranscribeAudio(makeRequest(), deps("velha"))).status, 200, "o áudio sai pelo fallback");
+  assertEquals((await handleTranscribeAudio(makeRequest(), deps("velha"))).status, 200);
+  assertEquals(recusas.join(), "elevenlabs:chave");
+  assertEquals(`${capturado.elevenlabs}|${capturado.openrouter}`, "1|2", "a chave recusada não é tentada de novo");
+  assertEquals(atenderam.join(), "openrouter,openrouter");
+  await handleTranscribeAudio(makeRequest(), deps("nova"));
+  assertEquals(capturado.elevenlabs, 2);
 });
 
-Deno.test("Chave recusada nos dois serviços: a mensagem fica em estado terminal, sem laço", async () => {
-  const { credenciais } = registroEmMemoria();
+Deno.test("401 por falta de crédito não é chave inválida", async () => {
+  const { servicos, recusas } = registroEmMemoria();
+  const res = await handleTranscribeAudio(makeRequest(), baseDeps({
+    servicos, env: envComOpenrouter(), downloadAudio: OGG,
+    fetch: fetchRoteado({ elevenlabs: 0, openrouter: 0, corpos: [] }, ELEVEN_COTA, OPENROUTER_OK),
+  }));
+  assertEquals(res.status, 200);
+  assertEquals(recusas.join(), "elevenlabs:credito");
+});
+
+Deno.test("nenhum serviço pode atender: a mensagem espera a volta, sem laço de chamadas", async () => {
+  const { servicos, recusas } = registroEmMemoria();
   const capturado: Roteado = { elevenlabs: 0, openrouter: 0, corpos: [] };
   const capture: StoreCapture = { writes: [], loads: [] };
   const deps = baseDeps({
-    ...stubStore(capture), credenciais, env: envComOpenrouter(),
-    downloadAudio: () => Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
-    fetch: fetchRoteado(capturado, () => new Response("x", { status: 401 }), () => new Response("x", { status: 401 })),
+    ...stubStore(capture), servicos, env: envComOpenrouter(), downloadAudio: OGG,
+    fetch: fetchRoteado(capturado, ELEVEN_COTA, () => new Response("User not found.", { status: 401 })),
   });
   await handleTranscribeAudio(makeRequest(), deps);
-  assertEquals(capture.writes[capture.writes.length - 1].write.status, "unavailable", "estado terminal");
-  const res = await handleTranscribeAudio(makeRequest(), deps);
-  assertEquals(res.status, 500, "sem serviço na ordem, responde indisponível sem chamar ninguém");
+  assertEquals(ultimoEstado(capture), "unavailable");
+  assertEquals(recusas.join(), "elevenlabs:credito,openrouter:chave");
+  assertEquals((await handleTranscribeAudio(makeRequest(), deps)).status, 500);
   assertEquals(`${capturado.elevenlabs}|${capturado.openrouter}`, "1|1", "nenhuma chamada nova");
-  assertEquals(capture.writes[capture.writes.length - 1].write.status, "unavailable", "estado terminal");
+  assertEquals(ultimoEstado(capture), "unavailable");
 });
 
-Deno.test("Limite de uso (429) não tira o serviço da ordem", async () => {
-  const { credenciais, recusadas } = registroEmMemoria();
+Deno.test("403 de moderação marca só aquele áudio; o serviço continua na ordem", async () => {
+  const { servicos, recusas } = registroEmMemoria();
+  const capturado: Roteado = { elevenlabs: 0, openrouter: 0, corpos: [] };
+  const capture: StoreCapture = { writes: [], loads: [] };
+  const deps = baseDeps({
+    ...stubStore(capture), servicos, downloadAudio: OGG,
+    env: (key: string) => key === "ELEVENLABS_API_KEY" ? undefined : envComOpenrouter()(key),
+    fetch: fetchRoteado(capturado, ELEVEN_CHAVE, () => Response.json({ error: { message: "Your input was flagged by moderation" } }, { status: 403 })),
+  });
+  await handleTranscribeAudio(makeRequest(), deps);
+  assertEquals(ultimoEstado(capture), "rejected");
+  await handleTranscribeAudio(makeRequest(), deps);
+  assertEquals(recusas.join(), "");
+  assertEquals(capturado.openrouter, 2, "o áudio seguinte é tentado");
+});
+
+Deno.test("limite de uso (429) não tira o serviço da ordem", async () => {
+  const { servicos, recusas } = registroEmMemoria();
   await handleTranscribeAudio(makeRequest(), baseDeps({
-    credenciais, env: envComOpenrouter(),
-    downloadAudio: () => Promise.resolve({ buffer: OGG_HEADER.buffer as ArrayBuffer, contentType: "audio/ogg" }),
+    servicos, env: envComOpenrouter(), downloadAudio: OGG,
     fetch: fetchRoteado({ elevenlabs: 0, openrouter: 0, corpos: [] }, () => new Response("x", { status: 429 }), OPENROUTER_OK),
   }));
-  assertEquals(recusadas.size, 0, "429 não é recusa da chave");
+  assertEquals(recusas.join(), "");
+});
+
+Deno.test("só a transcrição automática que deu certo puxa áudios parados, e a retomada não puxa outra", async () => {
+  let puxadas = 0;
+  const rodar = async (kind: "service" | "user", cabecalho: boolean, resposta: () => Response) => {
+    const req = makeRequest();
+    if (cabecalho) req.headers.set("x-transcricao-retomada", "1");
+    await handleTranscribeAudio(req, baseDeps({
+      authorize: () => Promise.resolve(kind === "service" ? { kind, userId: null } : { kind, userId: "u1" }),
+      assertMessageVisible: () => Promise.resolve({ ok: true, mediaUrl: "https://example.supabase.co/storage/v1/object/public/whatsapp-media/a.ogg" } as never),
+      env: envComOpenrouter(), downloadAudio: OGG, retomar: () => { puxadas += 1; },
+      fetch: fetchRoteado({ elevenlabs: 0, openrouter: 0, corpos: [] }, resposta, () => new Response("x", { status: 500 })),
+    }));
+    return puxadas;
+  };
+  const certo = () => Response.json({ text: "oi" });
+  assertEquals(await rodar("service", false, certo), 1);
+  assertEquals(await rodar("service", true, certo), 1, "retomada não vira corrente");
+  assertEquals(await rodar("user", false, certo), 1, "clique de pessoa não puxa");
+  assertEquals(await rodar("service", false, () => new Response("x", { status: 500 })), 1, "falha não puxa");
 });
