@@ -13,13 +13,14 @@ type Linha = Record<string, unknown>;
 
 function mundo(lids: Record<string, string> = {}) {
   forgetLearnedLids();
-  const estado = { mensagens: [] as Linha[], falhas: [] as Linha[], rpcs: [] as string[], esperaCheia: false, aoGuardar: (): void => {} };
+  const estado = { mensagens: [] as Linha[], falhas: [] as Linha[], rpcs: [] as string[], esperaCheia: false, falhaEm: [] as string[], aoGuardar: (): void => {} };
   const from = (tabela: string) => {
-    let op = "select"; let valores: Linha = {}; const filtro: Linha = {};
+    let op = "select"; let valores: Linha = {}; const filtro: Linha = {}; let limite = 1_000;
     const resposta = (): { data: unknown; error: null } => {
       if (tabela === "whatsapp_connections") return { data: { id: "con1" }, error: null };
       if (tabela === "contacts") return { data: { id: "c1", assigned_to: "ag1" }, error: null };
       if (tabela === "contact_identity_map") {
+        if (estado.falhaEm.includes(op)) { if (op === "upsert") throw new Error("rede"); return { data: null, error: { code: "08006" } as unknown as null }; }
         if (op === "upsert") lids[String(valores.lid)] = String(valores.jid);
         return { data: op === "select" && lids[String(filtro.lid)] ? { jid: lids[String(filtro.lid)] } : null, error: null };
       }
@@ -30,7 +31,7 @@ function mundo(lids: Record<string, string> = {}) {
         if (op === "update" && alvo) Object.assign(alvo, valores);
         if (op !== "select") return { data: null, error: null };
         const lid = filtro["replay_payload->>p_lid"];
-        return lid ? { data: estado.falhas.filter((f) => !f.resolved && (f.replay_payload as Linha | null)?.p_lid === lid), error: null } : { data: alvo ?? null, error: null };
+        return lid ? { data: estado.falhas.filter((f) => !f.resolved && (f.replay_payload as Linha | null)?.p_lid === lid).slice(0, limite), error: null } : { data: alvo ?? null, error: null };
       }
       if (tabela === "messages") {
         const alvo = estado.mensagens.find((m) => m.id === filtro.id || m.external_id === filtro.external_id);
@@ -40,7 +41,8 @@ function mundo(lids: Record<string, string> = {}) {
       return { data: [], error: null };
     };
     const q: Record<string, unknown> = {};
-    for (const m of ["select", "in", "is", "not", "or", "gte", "lte", "order", "limit", "neq", "range"]) q[m] = () => q;
+    for (const m of ["select", "in", "is", "not", "or", "gte", "lte", "order", "neq", "range"]) q[m] = () => q;
+    q.limit = (n: number) => { limite = n; return q; };
     q.eq = (k: string, v: unknown) => { filtro[k] = v; return q; };
     for (const m of ["update", "insert", "upsert"]) q[m] = (v: Linha) => { op = m; valores = v; return q; };
     q.maybeSingle = () => Promise.resolve(resposta());
@@ -53,6 +55,7 @@ function mundo(lids: Record<string, string> = {}) {
     rpc: (nome: string, a: Linha) => {
       estado.rpcs.push(nome);
       if (nome !== "ingest_inbound_message") return Promise.resolve({ data: null, error: null });
+      if (estado.falhaEm.includes(String(a.p_external_id))) return Promise.resolve({ data: null, error: { code: "08006", message: "caiu" } });
       const antes = estado.mensagens.find((m) => m.external_id === a.p_external_id);
       if (antes) antes.content = a.p_content;
       else estado.mensagens.push({ id: `m${estado.mensagens.length + 1}`, external_id: a.p_external_id, content: a.p_content, tipo: a.p_message_type, telefone: a.p_phone, media_url: a.p_media_url, quando: a.p_created_at, media_meta: { outra: 1 } });
@@ -259,4 +262,61 @@ Deno.test("aviso que chegou sem o anexo por ser grande: a mensagem entra marcada
   await chega({ documentMessage: { fileName: "arte.cdr", mimetype: "application/octet-stream", url: "https://mmg.whatsapp.net/1" }, base64: REMOVED_ATTACHMENT });
   assertEquals([estado.mensagens[0].content, estado.mensagens[0].media_url, tentou], ["arte.cdr", "https://mmg.whatsapp.net/1", false]);
   assertEquals(((estado.mensagens[0].media_meta as Linha).arquivo as Linha).motivo, "arquivo_grande");
+});
+
+const DO_TELEFONE = (id: string) => ({ id, evento: { Info: { ID: id, Chat: "5511988887777@s.whatsapp.net", SenderAlt: LID, IsFromMe: false, Timestamp: "2026-12-27T10:00:00Z" } } });
+
+Deno.test("entrega que falhou é tentada de novo no aviso seguinte, na mesma instância", async () => {
+  const { estado, chega } = mundo();
+  await chega({ conversation: "primeira" }, { chat: LID, id: "L1" });
+  estado.falhaEm = ["L1"];
+  await chega({ conversation: "a" }, DO_TELEFONE("N1"));
+  assertEquals(estado.mensagens.map((m) => m.external_id), ["N1"]);
+  estado.falhaEm = [];
+  await chega({ conversation: "b" }, DO_TELEFONE("N2"));
+  assertEquals(estado.mensagens.map((m) => m.external_id), ["N1", "L1", "N2"]);
+});
+
+Deno.test("LID já aprendido que foi para a espera por falha de leitura é entregue no aviso seguinte", async () => {
+  const { estado, chega } = mundo();
+  await chega({ conversation: "a" }, DO_TELEFONE("N1"));
+  estado.falhaEm = ["select"];
+  await chega({ conversation: "na falha" }, { chat: LID, id: "L1" });
+  assertEquals(estado.falhas.length, 1);
+  estado.falhaEm = [];
+  await chega({ conversation: "b" }, DO_TELEFONE("N2"));
+  assertEquals(estado.mensagens.map((m) => m.external_id), ["N1", "L1", "N2"]);
+});
+
+Deno.test("queda de rede ao aprender o LID não derruba a mensagem que está chegando", async () => {
+  const { estado, chega } = mundo();
+  estado.falhaEm = ["upsert"];
+  assertEquals((await chega({ conversation: "a" }, DO_TELEFONE("N1"))).ok, true);
+  assertEquals(estado.mensagens.map((m) => m.external_id), ["N1"]);
+});
+
+Deno.test("mais de uma página esperando sai toda de uma vez", async () => {
+  const { estado, chega } = mundo();
+  for (let i = 0; i < 120; i += 1) await chega({ conversation: `m${i}` }, { chat: LID, id: `L${i}` });
+  estado.falhaEm = ["L7"];
+  await chega({ conversation: "a" }, DO_TELEFONE("N1"));
+  assertEquals([estado.mensagens.length, estado.falhas.filter((f) => !f.resolved).length], [120, 1]);
+});
+
+Deno.test("conversa @lid com o telefone em SenderAlt entra direto e ensina o par", async () => {
+  const { estado, chega } = mundo();
+  await chega({ conversation: "oi" }, { id: "S1", evento: { Info: { ID: "S1", Chat: LID, SenderAlt: "5511988887777:3@s.whatsapp.net", IsFromMe: false } } });
+  assertEquals([estado.mensagens[0].telefone, estado.falhas.length], ["5511988887777", 0]);
+  await chega({ conversation: "sem telefone agora" }, { chat: LID, id: "S2" });
+  assertEquals(estado.mensagens.map((m) => m.telefone), ["5511988887777", "5511988887777"]);
+});
+
+Deno.test("status e canal não viram conversa; lista de transmissão vira", async () => {
+  const { estado, chega } = mundo();
+  const de = (Chat: string, ID: string) => ({ id: ID, evento: { Info: { ID, Chat, Sender: "5511988887777@s.whatsapp.net", IsFromMe: false } } });
+  await chega({ conversation: "meu status" }, de("status@broadcast", "B1"));
+  await chega({ conversation: "novidade" }, de("120363000000000001@newsletter", "B2"));
+  assertEquals([estado.mensagens.length, estado.falhas.length], [0, 0]);
+  await chega({ conversation: "promoção para você" }, de("5511988887777-1@broadcast", "B3"));
+  assertEquals(estado.mensagens.map((m) => [m.external_id, m.telefone]), [["B3", "5511988887777"]]);
 });

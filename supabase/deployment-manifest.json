@@ -236,8 +236,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-go-adapter.ts",
-      "bytes": 16969,
-      "sha256": "d3ca6c0cac5813fdf161413a763037c7fa034ddc6f9565c1e754c3ae6932f238"
+      "bytes": 17285,
+      "sha256": "3d649c48c87d08af972c28e62693fc44bc5e06291d14d763d7fce5ac7e1e8fd2"
     },
     {
       "path": "supabase/functions/_shared/evolution-go-routes.ts",
@@ -291,8 +291,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-      "bytes": 85650,
-      "sha256": "d1a5b79dbc359b9ce9b7707951fb9b30a580f2bf083852a149110a781ebc2ca9"
+      "bytes": 86072,
+      "sha256": "28993dff0f324c0745041345052e3eb17de2e2ac4de37bcbb611a92d5f87b457"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -336,8 +336,8 @@
     },
     {
       "path": "supabase/functions/_shared/lid-held-messages.ts",
-      "bytes": 5049,
-      "sha256": "40143624314655a9af36b2010557c524c30ac396d059c1ed7d15d05b068dde4b"
+      "bytes": 6505,
+      "sha256": "e18d4bb608d2bc7bbf425450767e2de34cbb8ff7cdfb83ed582d47a55de4f657"
     },
     {
       "path": "supabase/functions/_shared/media-egress.ts",
@@ -1156,8 +1156,8 @@
     },
     {
       "path": "supabase/functions/webhook-replay/index.ts",
-      "bytes": 8343,
-      "sha256": "a0186e99fac53ee7e51c2fb3290a12b1c289acbea76c9548006a576cb7154762"
+      "bytes": 8605,
+      "sha256": "9e5693aaecb138bd831a414bf1d601dd09c8b1b2771c984a0d6400e6cb880335"
     },
     {
       "path": "supabase/functions/whatsapp-webhook/index.ts",
@@ -2529,7 +2529,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "11003729a7433634b14634e6cd53e07d40022543a793baf0a21e32a4d62a8a41",
+      "source_sha256": "8d8edc4153dff387979c45314d7bd9beaadd653869ca9b2efeb7009636ca638f",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -3661,7 +3661,7 @@
       "name": "webhook-replay",
       "entrypoint": "supabase/functions/webhook-replay/index.ts",
       "verify_jwt": true,
-      "source_sha256": "16a6f915ba21823ce9f5fa9b6f7526b0efbc17022a69dca0d25cb06017980a37",
+      "source_sha256": "318f7e81cfdac2c90c67bd6781969046969d6b25a7f09743e73c7e8a73914fac",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3718,5 +3718,5 @@
       ]
     }
   ],
-  "manifest_sha256": "8049765f3d84e7e3339bfdff29f79bb464fd42c0018ea7559e1a66d6b9563d90"
+  "manifest_sha256": "d7b1a88a10a334cc6db7a2af38b796b384d842aa03d34d773ad57a042232fb04"
 }

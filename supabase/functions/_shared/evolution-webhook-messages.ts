@@ -1216,6 +1216,13 @@ export async function handleIncomingMessage(
   const payloadKey = isRecord(data.key) ? data.key : null;
   const bestJid = resolveEventJid(key, payloadKey, data);
 
+  // Status e canal não são conversa: o autor viria com telefone e a publicação entraria como mensagem
+  // dele. Lista de transmissão (outro @broadcast) é mensagem de verdade e segue.
+  if (key.remoteJid === 'status@broadcast' || key.remoteJid?.endsWith('@newsletter')) {
+    console.log(`[INCOMING] Ignored ${key.remoteJid === 'status@broadcast' ? 'status' : 'newsletter'} ${key.id}`);
+    return INBOUND_OK;
+  }
+
   const lid = [bestJid, key.remoteJid, key.remoteJidAlt, data.contactLid]
     .find((jid): jid is string => typeof jid === 'string' && jid.endsWith('@lid')) ?? null;
   const phone = normalizePhone(bestJid ?? undefined) ?? await phoneFromKnownLid(supabase, lid);

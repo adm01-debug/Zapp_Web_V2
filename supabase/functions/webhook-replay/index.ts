@@ -134,17 +134,22 @@ export async function handleWebhookReplay(req: Request, _injected?: WebhookRepla
       ignorados: 0,
     };
 
+    const deliveredIds = new Set<string>();
     for (const row of (rows ?? []) as Array<Record<string, unknown>>) {
       const externalId = typeof row.external_id === "string" ? row.external_id : null;
       if (isHeldMessage(row.replay_payload)) {
         // Espera pelo telefone do LID: entrega se ele já for conhecido, senão continua esperando.
-        const db = supabase as unknown as EvolutionDbClient;
-        const phone = await phoneFromKnownLid(db, row.replay_payload.p_lid);
-        const delivered = phone ? await deliverHeldMessages(db, row.replay_payload.p_lid, phone) : 0;
-        if (phone) result.reprocessados += 1;
-        if (delivered > 0) result.resolvidos += 1;
-        else if (phone) result.falhas += 1;
-        else result.ignorados += 1;
+        // Uma linha entrega todas as do mesmo LID; as seguintes já saíram e contam como resolvidas.
+        const id = String(row.id);
+        if (!deliveredIds.has(id)) {
+          const db = supabase as unknown as EvolutionDbClient;
+          const phone = await phoneFromKnownLid(db, row.replay_payload.p_lid);
+          if (!phone) { result.ignorados += 1; continue; }
+          for (const done of (await deliverHeldMessages(db, row.replay_payload.p_lid, phone)).ids) deliveredIds.add(done);
+        }
+        result.reprocessados += 1;
+        if (deliveredIds.has(id)) result.resolvidos += 1;
+        else result.falhas += 1;
         continue;
       }
       if (!hasReplayArgs(row.replay_payload)) {
