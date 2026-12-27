@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import { useAuth } from '@/hooks/auth/useAuth';
 import type { TeamConversation, TeamConversationType, TeamMember, TeamMessage } from './teamChatTypes';
 import { queryKeys } from './queryKeys';
@@ -115,7 +116,7 @@ export function useTeamConversations() {
   useEffect(() => {
     if (!profile) return;
     const channel = supabase
-      .channel('team-chat-updates')
+      .channel(uniqueRealtimeTopic('team-chat-updates'))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'team_messages' }, () => {
         queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
       })

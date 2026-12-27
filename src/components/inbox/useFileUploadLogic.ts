@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { validateFile, validateFileContent, FileValidationResult } from '@/utils/whatsappFileTypes';
 import { compressImage, formatCompressionInfo } from '@/utils/imageCompression';
 import { sendOutboundMessage, type OutboundMessageType } from '@/services/outbound-message.service';
+import { scanFileForSecurity } from '@/services/fileSecurityScanner.service';
 import {
   createStorageObjectId,
   removeStoredObjectBestEffort,
@@ -103,7 +104,12 @@ export function useFileUploadLogic(opts: {
   const [caption, setCaption] = useState('');
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [uploadStage, setUploadStage] = useState<'uploading' | 'sending' | null>(null);
+  // E008: 'preparing' (comprimindo/validando bytes) e 'sending' nao tem percentual
+  // confiavel; so 'uploading' mostra numero, porque o upload emite progresso de verdade.
+  const [uploadStage, setUploadStage] = useState<'preparing' | 'uploading' | 'sending' | null>(null);
+  // E008: falha de envio do arquivo unico fica na tela ate o usuario tentar de novo ou
+  // fechar o dialogo (antes so havia um toast que sumia com o arquivo intacto).
+  const [sendError, setSendError] = useState<string | null>(null);
   const [currentQueueIndex, setCurrentQueueIndex] = useState(0);
   // Objetos ja gravados + id logico por arquivo, ate a entrega confirmar. Sem isso o
   // retry refazia o upload (novo locator -> nova actionKey) e apagava o objeto que uma
@@ -161,8 +167,20 @@ export function useFileUploadLogic(opts: {
     return processed.sort((a, b) => (categoryOrder[a.validation.category || 'document'] ?? 99) - (categoryOrder[b.validation.category || 'document'] ?? 99));
   }, []);
 
+  // E008: a API de upload do Storage instalada nao expoe progresso de bytes
+  // (uploadToSignedUrl nao tem onUploadProgress nesta versao). Em vez de uma barra
+  // travada em 0%, o upload roda como indeterminado: fase propria, sem percentual falso.
+  const uploadWithProgress = useCallback(async (filePath: string, file: File) => {
+    setUploadStage('uploading');
+    setUploadProgress(0);
+    const { error } = await supabase.storage.from('whatsapp-media').upload(filePath, file, { cacheControl: '31536000', upsert: false });
+    if (mountedRef.current) setUploadStage('sending');
+    return { error };
+  }, []);
+
   const uploadFileToStorage = useCallback(async (file: File): Promise<UploadedPrivateObject> => {
     if (!contactId) throw new Error('Selecione uma conversa antes de enviar um arquivo.');
+    if (mountedRef.current) setUploadStage('preparing');
 
     // U8: o tipo declarado (MIME/extensão) é do cliente e pode ser forjado. Antes de gravar,
     // confere os primeiros bytes do arquivo: `.exe` renomeado `.pdf` é recusado aqui e nada
@@ -180,13 +198,28 @@ export function useFileUploadLogic(opts: {
         }
       } catch (err) { log.warn('Image compression failed:', err); }
     }
+    // E019: veredito antivirus ANTES de gravar no bucket. Bloqueio (malicioso,
+    // suspeito, servico fora do ar, timeout) lanca e nada chega ao Storage.
+    // Anexo grande leva dezenas de segundos para ser verificado: avisa que nao travou.
+    toast.info('Verificando o arquivo...', { id: 'file-security-verificando', duration: 150000 });
+    let veredito;
+    try {
+      veredito = await scanFileForSecurity(fileToUpload, contactId);
+    } finally {
+      toast.dismiss?.('file-security-verificando');
+    }
+    if (veredito.veredito === 'liberado_com_aviso' && veredito.motivo) {
+      log.warn('Arquivo liberado sem verificacao antivirus:', veredito.motivo);
+      toast.warning(veredito.motivo, { id: 'file-security-aviso', duration: 8000 });
+    }
+
     const safeFileName = sanitizeStorageFileName(fileToUpload.name);
     // Escopado por contato: isola os arquivos de cada conversa no bucket
     // (antes era uma única pasta uploads/ compartilhada por todo mundo) e
     // torna qualquer limpeza/auditoria rastreável até o contato de origem.
     const filePath = `${contactId}/${createStorageObjectId()}-${safeFileName}`;
 
-    const { error } = await supabase.storage.from('whatsapp-media').upload(filePath, fileToUpload, { cacheControl: '31536000', upsert: false });
+    const { error } = await uploadWithProgress(filePath, fileToUpload);
     if (error) throw new Error(`Erro ao fazer upload: ${error.message}`);
 
     const { data: locatorData } = supabase.storage.from('whatsapp-media').getPublicUrl(filePath);
@@ -195,7 +228,7 @@ export function useFileUploadLogic(opts: {
       throw new Error('Erro ao gerar referência durável do arquivo');
     }
     return { locatorUrl: locatorData.publicUrl, storagePath: filePath };
-  }, [contactId]);
+  }, [contactId, uploadWithProgress]);
 
   const handleClose = useCallback(() => {
     if (filePreview?.preview) revokePreview(filePreview.preview);
@@ -205,6 +238,7 @@ export function useFileUploadLogic(opts: {
     setIsMultiMode(false);
     setCaption('');
     setCurrentQueueIndex(0);
+    setSendError(null);
     setIsDialogOpen(false);
   }, [filePreview, fileQueue, revokePreview]);
 
@@ -261,6 +295,7 @@ export function useFileUploadLogic(opts: {
     const file = filePreview.file;
     const category = filePreview.validation.category;
     const currentCaption = caption;
+    setSendError(null);
     toast.info('Enviando arquivo...', { id: 'file-upload', duration: 30000 });
     try {
       const sent = await sendFileViaApi(file, category, currentCaption);
@@ -274,6 +309,7 @@ export function useFileUploadLogic(opts: {
       const error = err instanceof Error ? err : new Error('Unknown error');
       log.error('Error sending file:', error);
       toast.error(error.message || 'Erro ao enviar arquivo', { id: 'file-upload' });
+      if (mountedRef.current) setSendError(error.message || 'Nao foi possivel enviar o arquivo.');
     }
   }, [filePreview, contactId, caption, handleClose, sendFileViaApi, onFileSelect, onFileSent]);
 
@@ -316,6 +352,9 @@ export function useFileUploadLogic(opts: {
     if (!mountedRef.current) return;
     setUploading(false);
     setUploadStage(null);
+    // Progresso percentual so existe no envio em lote (item a item). Zerar aqui evita
+    // que a proxima abertura mostre a barra do lote anterior (E008).
+    setUploadProgress(0);
 
     if (errorCount === 0) {
       // Fecha SÓ quando tudo passou (antes o setTimeout(handleClose, 1000) descartava
@@ -344,7 +383,7 @@ export function useFileUploadLogic(opts: {
     try {
       success = await sendSingleQueueFile(qf, index);
     } finally {
-      if (mountedRef.current) setUploading(false);
+      if (mountedRef.current) { setUploading(false); setUploadStage(null); }
     }
     if (!mountedRef.current || !success) return;
     // Retry do item por item: sai da fila o que foi entregue; fecha quando não sobra nada.
@@ -410,7 +449,7 @@ export function useFileUploadLogic(opts: {
 
   return {
     isDialogOpen, filePreview, fileQueue, isMultiMode, caption, setCaption,
-    uploading, uploadProgress, uploadStage, currentQueueIndex,
+    uploading, uploadProgress, uploadStage, currentQueueIndex, sendError,
     apiLoading, canSend, validFilesCount, totalQueueProgress,
     handleClose, handleSendFile, handleSendAllFiles, handleFileChange,
     handleExternalFile, handleExternalFiles, removeFromQueue, retryQueueFile,
