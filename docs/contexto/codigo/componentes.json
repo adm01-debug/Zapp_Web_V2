@@ -9089,7 +9089,7 @@
     "VoiceChanger"
    ],
    "export_default": null,
-   "linhas": 355,
+   "linhas": 356,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useReducedMotion"
@@ -9107,7 +9107,7 @@
     "VoiceChangerPicker"
    ],
    "export_default": null,
-   "linhas": 510,
+   "linhas": 511,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useReducedMotion"

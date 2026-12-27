@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `98c794e4ab` · branch `main` · 2026-12-27 06:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8f0aa8bd5` · branch `main` · 2026-12-27 06:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2110,6 +2110,132 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { next_action: texto(160).optional(), suggestions: z.array(z.object({ path: z.enum(SUGGESTION_PATHS), text: texto(300), play_name: texto(80).optional(), sources: z.array(z.object({ text: texto(300), letter: z.enum(["B", "R", "I", "N", "D", "E"]).optional(), })).max(6).optional(), split_messages: z.array(texto(300)).max(3).optional(), })).min(1).max(3), }
   ```
+- **AiKbIngestSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { fileId: z.string().uuid('fileId invalido'), }
+  ```
+- **AssistantGatewaySchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { query: z.string({ required_error: "Informe o pedido em 'query'." }).trim().min(1, "Informe o pedido em 'query'."), }
+  ```
+- **AutomationSuggestReplySchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { contact_id: z.string().uuid('contact_id ausente ou inválido.'), }
+  ```
+- **ClienteRespondeuDestinoSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { sistema: z.string().trim().regex( /^[a-z][a-z0-9_-]{1,40}$/, 'sistema deve casar ^[a-z][a-z0-9_-]{1,40}$ (minimo 2 caracteres).', ), url: z.string().trim().regex(/^https:\/\//, 'url deve comecar com https://.'), segredo: z.string().min(32, 'segredo deve ter ao menos 32 caracteres.'), }
+  ```
+- **CopilotLiveTickSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { conversation_id: z.string().min(1, 'conversation_id is required'), }
+  ```
+- **CspReportSchema** (`supabase/functions/_shared/request-contracts.ts`, z.union):
+  ```ts
+  [ z.object({ 'csp-report': z.record(z.unknown()) }).passthrough(), z.array(z.unknown()).min(1), ]
+  ```
+- **FetchLinkPreviewSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { url: z.string().min(1, 'Missing "url" string in body'), }
+  ```
+- **GetCallRecordingSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { callId: z.string({ invalid_type_error: 'callId obrigatorio' }).min(1, 'callId obrigatorio'), }
+  ```
+- **MessageDeliverySchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { messageId: z.string().uuid('messageId must be a UUID'), }
+  ```
+- **MultiplixSendSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { dispatchId: z.string().min(1, 'dispatchId required'), action: z.enum(['start', 'pause', 'cancel']).nullish(), }
+  ```
+- **TalkxReportSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { campaignId: z.string().min(1, 'missing_campaignId'), }
+  ```
+- **VoiceCopilotActionSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { action: z.string().min(1), params: z.record(z.unknown()).nullish(), }
+  ```
+- **RecoverCorruptedAudiosSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { batch_size: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), dry_run: z.boolean().optional(), }
+  ```
+- **RecoverMessageMediaSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { message_id: z.string().uuid('message_id inválido'), }
+  ```
+- **VoiceAgentTranscriptSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { transcript: texto(2000), }
+  ```
+- **WebhookDiagnosticSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object, encadeia superRefine):
+  ```ts
+  { action: z.string().min(1).nullish(), instanceName: z.string().nullish(), }
+  ```
+  - Regras cruzadas (refine): “instanceName é obrigatório para o autoteste.”
+- **WebhookReplaySchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { limit: z.number().nullish(), endpoint: texto(200).nullish(), }
+  ```
+- **ConnectionHealthCheckSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { instanceName: z.string().trim() .refine((nome) => nome === '' || INSTANCE_NAME_RE.test(nome), 'Nome de instância inválido.') .nullish(), }
+  ```
+  - Regras cruzadas (refine): “Nome de instância inválido.”
+- **EvolutionSyncSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object, encadeia superRefine):
+  ```ts
+  { action: z.enum(EVOLUTION_SYNC_ACTIONS).nullish(), instanceName: z.string().nullish(), contactPhone: z.string().optional(), webhookUrl: z.string().optional(), }
+  ```
+  - Regras cruzadas (refine): “contactPhone é obrigatório para sync-messages”
+- **ExternalDbReadSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { action: z.undefined({ invalid_type_error: 'Action is not allowed' }), table: z.enum(['evolution_contacts', 'evolution_messages', 'media_quarantine']), // Z018: `select` com `(` permitiria injeção de função PostgREST. select: z.string().refine((v) => !v.includes('('), 'Invalid select parameter').optional(), countMode: z.enum(['exact', 'planned', 'estimated']).optional(), filters: z.array(z.object({ column: identificador('Invalid filter'), operator: z.enum(['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in']), value: z.unknown(), })).optional(), order: z.object({ column: identificador('Invalid order parameter'), ascending: z.boolean().nullish(), }).optional(), }
+  ```
+  - Regras cruzadas (refine): “Invalid select parameter”
+- **ExternalDbUpdateSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { action: z.literal('update'), table: z.literal('media_quarantine'), data: z.object({ decision: z.enum(['allowed', 'deleted', 'whitelisted']), reviewed_at: z.unknown(), }).strict(), match: z.object({ id: z.string().min(1) }).strict(), }
+  ```
+- **InviteUserSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { email: z.string().email('Email inválido').max(255), role: z.enum(PAPEIS).optional().default('agent'), }
+  ```
+- **CreateUserSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { email: z.string().email('Email inválido').max(255), // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx / // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial. // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge // criava conta com senha fora da política. Mesmas mensagens pt-BR do app, // na mesma ordem das regras. password: z .string() .min(8, 'Mínimo 8 caracteres') .max(128) .regex(/[A-Z]/, 'Deve conter letra maiúscula') .regex(/[a-z]/, 'Deve conter letra minúscula') .regex(/[0-9]/, 'Deve conter número') .regex(/[^A-Za-z0-9]/, 'Deve conter caractere especial'), name: z.string().min(1, 'Nome é obrigatório').max(255), nickname: z.string().max(100).optional(), signature: z.string().max(500).optional(), job_title: z.string().max(255).opti …
+  ```
+- **TalkxSendSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object, encadeia superRefine):
+  ```ts
+  { action: z.enum(['test', 'retry', 'start', 'pause', 'cancel', 'continue'], { errorMap: () => ({ message: 'Invalid campaign action' }), }).nullish(), campaignId: z.string().nullish(), recipientId: z.string().nullish(), templateContent: z.string().nullish(), phone: z.string().nullish(), connectionId: z.string().nullish(), mediaUrl: z.string().nullish(), mediaType: z.string().nullish(), idempotencyKey: z.string().nullish(), reason: z.string().nullish(), }
+  ```
+  - Regras cruzadas (refine): “templateContent obrigatorio”
+- **TalkxConversionV2Schema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { action: z.literal('convert'), recipient_id: z.string().uuid(), external_ref: z.string().trim().min(1), value: z.number().finite().min(0).nullish(), currency: z.string().nullish(), link_id: z.string().uuid().nullish(), occurred_at: z.string().nullish(), }
+  ```
+- **GmailPubSubSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { message: z.object({ data: z.string().min(1), messageId: z.string().optional(), publishTime: z.string().optional(), }), subscription: z.string().optional(), }
+  ```
+- **GmailNotificationSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { emailAddress: z.string().min(1), historyId: z.union([z.string().min(1), z.number()]), }
+  ```
+- **destinoWhatsApp** (`supabase/functions/_shared/request-contracts.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “number deve ser telefone (10 a 15 dígitos) ou JID de grupo (@g.us)”
+- **IntegrationSendTextV2Schema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { ...envioIntegracao, text: texto(4096), }
+  ```
+- **IntegrationSendMediaV2Schema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { ...envioIntegracao, media: z.string().min(1), mimetype: z.string().startsWith('image/', 'mimetype deve começar com image/'), caption: z.string().nullish(), }
+  ```
 - **UUIDSchema** (`supabase/functions/_shared/schemas.ts`, z.string):
   ```ts
   
@@ -2239,10 +2365,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { messages: z.array(z.object({ role: z.string().max(50), // IA-036: partes não-textuais (vision) precisam CHEGAR aqui para serem recusadas // com código (`UNSUPPORTED_MODALITY`) em vez de virarem 400 genérico de schema. content: z.union([z.string().max(50000), z.array(z.any())]), })).min(1).max(100), // SL-014/B5 — o cliente não escolhe destino nem modelo: o campo `model` saiu do schema // (o modelo é o do cadastro do provedor) e `provider_id` só é destino no diagnóstico de // provedor (`test:true`, restrito a admin/supervisor). Fora dele a requisição é recusada // com 400 — nunca atendida por outro provedor em silêncio. use_for: z.enum(['copilot', 'analysis', 'summary', 'tagging', 'auto_reply']).default('copilot'), provider_id: z.string().uuid().optional(), tools: z.any().optional(), tool …
   ```
-- **bodySchema** (`supabase/functions/create-user/index.ts`, z.object):
-  ```ts
-  { email: z.string().email("Email inválido").max(255), // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx / // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial. // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge // criava conta com senha fora da política. Mesmas mensagens pt-BR do app, // na mesma ordem das regras. password: z .string() .min(8, "Mínimo 8 caracteres") .max(128) .regex(/[A-Z]/, "Deve conter letra maiúscula") .regex(/[a-z]/, "Deve conter letra minúscula") .regex(/[0-9]/, "Deve conter número") .regex(/[^A-Za-z0-9]/, "Deve conter caractere especial"), name: z.string().min(1, "Nome é obrigatório").max(255), nickname: z.string().max(100).optional(), signature: z.string().max(500).optional(), job_title: z.string().max(255).opti …
-  ```
 - **GmailLabelColorSchema** (`supabase/functions/gmail-sync/index.ts`, z.object):
   ```ts
   { backgroundColor: z.string().regex(GMAIL_LABEL_HEX_RE, "color.backgroundColor deve ser hex #RRGGBB"), textColor: z.string().regex(GMAIL_LABEL_HEX_RE, "color.textColor deve ser hex #RRGGBB"), }
@@ -2252,14 +2374,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { message_id: z.string().max(200).regex(GMAIL_RESOURCE_ID_RE).optional(), attachment_id: z.string().max(200).regex(GMAIL_RESOURCE_ID_RE).optional(), action: z.enum(['sync-labels', 'sync-inbox', 'sync-incremental', 'get-thread', 'setup-watch', 'get-attachment', 'create-label', 'update-label', 'delete-label']), account_id: z.string().uuid("account_id must be a valid UUID"), query: z.string().max(500).optional(), maxResults: z.number().int().min(1).max(200).optional(), thread_id: z.string().max(200).regex(GMAIL_RESOURCE_ID_RE).optional(), topic_name: z.string().max(500).optional(), // Gerenciamento de marcadores do Gmail (create/update/delete-label). label_id: z.string().max(200).regex(GMAIL_RESOURCE_ID_RE).optional(), name: z.string().max(GMAIL_LABEL_NAME_MAX).optional(), color: GmailLabelCo …
   ```
   - Regras cruzadas (refine): “name é obrigatório para criar um marcador”
-- **PubSubSchema** (`supabase/functions/gmail-webhook/index.ts`, z.object):
-  ```ts
-  { message: z.object({ data: z.string().min(1), messageId: z.string().optional(), publishTime: z.string().optional(), }), subscription: z.string().optional(), }
-  ```
-- **bodySchema** (`supabase/functions/invite-user/index.ts`, z.object):
-  ```ts
-  { email: z.string().email("Email inválido").max(255), role: z.enum(INVITABLE_ROLES).optional().default("agent"), }
-  ```
 - **AudienceRole** (`supabase/functions/multiplix-audience/index.ts`, z.enum):
   ```ts
   ['cliente', 'fornecedor', 'transportadora']
@@ -2444,18 +2558,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **InviteAgentSchema** (`supabase/functions/send-email/index.ts`, z.object):
   ```ts
   { email: z.string().email("Invalid email").max(255), name: z.string().max(200).optional(), role: z.enum(["agent", "supervisor", "admin"]).optional().default("agent"), }
-  ```
-- **TranscriptSchema** (`supabase/functions/voice-agent/index.ts`, z.object):
-  ```ts
-  { transcript: z.string().min(1).max(2000).transform(s => s.trim()), }
-  ```
-- **WhatsAppStatusSchema** (`supabase/functions/whatsapp-webhook/index.ts`, z.object):
-  ```ts
-  { id: z.string().max(500), status: z.enum(['sent', 'delivered', 'read', 'failed']), timestamp: z.string(), recipient_id: z.string().optional(), errors: z.array(z.object({ code: z.number(), title: z.string() })).optional(), }
-  ```
-- **WhatsAppWebhookSchema** (`supabase/functions/whatsapp-webhook/index.ts`, z.object):
-  ```ts
-  { object: z.string(), entry: z.array(z.object({ id: z.string(), changes: z.array(z.object({ value: z.object({ messaging_product: z.string().optional(), metadata: z.object({ display_phone_number: z.string(), phone_number_id: z.string(), }).optional(), statuses: z.array(WhatsAppStatusSchema).optional(), // `profile.name` NÃO é obrigatório no payload da Meta: sem ele o // schema derrubava o lote inteiro para "Invalid payload format" // (200 + warning) e a mensagem nunca era persistida. Sem nome, o // push_name vira null e o RPC cai no telefone. contacts: z.array(z.object({ profile: z.object({ name: z.string().optional() }).optional(), })).optional(), messages: z.array(z.object({ id: z.string(), from: z.string(), timestamp: z.string(), type: z.string(), text: z.object({ body: z.string() }).opt …
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -3595,17 +3697,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const erros: string[] = []; conferir(esquema, payload, 'payload', erros); return { ok: erros.length === 0, erros };
   ```
-- **validarDestino(corpo: unknown,)** — `supabase/functions/cliente-respondeu-despachar/index.ts`
-  ```
-  ok: true; destino: Destino
-  ```
 - **generateLiveSuggestion(opts: { lastClientMessage?: string; draftText?: string; saleStage?: string; userId: string; profile?: { atividade?: stri)** — `supabase/functions/copilot-live/index.ts`
   ```
   content: string; modelVersion: string
-  ```
-- **validExternalId(value: unknown)** — `supabase/functions/crm-integration/index.ts`
-  ```
-  return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= 200;
   ```
 - **canManageEmailContactLink()** — `supabase/functions/crm-integration/index.ts`
   ```
@@ -3623,10 +3717,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return typeof value === 'string' && /^[a-z_][a-z0-9_]{0,62}$/i.test(value) && !POSTGREST_RESERVED.has(value.toLowerCase());
   ```
-- **validIdentifier(value: unknown)** — `supabase/functions/external-db-proxy/index.ts`
-  ```
-  return typeof value === 'string' && /^[a-z_][a-z0-9_]*$/i.test(value)
-  ```
 - **applyExclusions(set: AudienceIdSet, exclude: AudienceIdSet)** — `supabase/functions/multiplix-dispatch/actions/audience.ts`
   ```
   const excludedCompanies = new Set(exclude.company_ids); const excludedContacts = new Set(exclude.contact_ids); return idSet( set.company_ids.filter((id) => !excludedCompanies.has(id)), set.contact_ids.filter((id) => !excludedContacts.has(id)), );
@@ -3637,7 +3727,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **handleEligibilitySummary(ctx: ActionContext)** — `supabase/functions/multiplix-dispatch/actions/inspect.ts`
   ```
-  const parsed = SummarySchema.safeParse(ctx.payload); if (!parsed.success) { return errorResponse('eligibility.summary: dispatch_id obrigatorio (uuid)', 400, ctx.req); } const { dispatch_id, audience } = parsed.data; await loadOwnedDispatch(ctx, dispatch_id); const recipients = await loadRecipientsOrNamedError(ctx, dispatch_id); if (recipients instanceof Response) return recipients; const summary = summarize(recipients, audience); // Invariante do F49: os numeros TEM de somar o total. Se nao soma …
+  const parsed = SummarySchema.safeParse(ctx.payload); if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req); const { dispatch_id, audience } = parsed.data; await loadOwnedDispatch(ctx, dispatch_id); const recipients = await loadRecipientsOrNamedError(ctx, dispatch_id); if (recipients instanceof Response) return recipients; const summary = summarize(recipients, audience); // Invariante do F49: os numeros TEM de somar o total. Se nao somarem, e bug de // classificacao — falha a …
   ```
 - **canManageDispatch(createdBy: string | null)** — `supabase/functions/multiplix-send/index.ts`
   ```
@@ -4928,7 +5018,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2074 linhas — lista completa em `context.json` | |
+| … +2067 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5008,7 +5098,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25935 testes em 2774 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25973 testes em 2777 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5068,12 +5158,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/template-utils.test.ts` | 38 | AVAILABLE_VARIABLES · lista as 7 variáveis oferecidas ao usuário, sem chave repetida · não oferece {{protocolo}}: não existe protocolo real e inventado é pior que nenhum · toda variável tem rótulo, exemplo e ícone … |
 | `src/hooks/chat/__tests__/useScheduledReports.test.tsx` | 38 | useScheduledReports — leitura · carrega os relatórios do mais recente para o mais antigo · erro de leitura (RLS/rede) avisa o usuário e encerra o carregamento · useScheduledReports — destinatários … |
 | `supabase/functions/_shared/__tests__/evolution-go-routes.test.ts` | 38 | sendText mapeia para /send/text com auth de instância · sendText traduz mentionsEveryOne e mentioned apenas quando presentes · sendMedia mapeia media→url e mediatype→type · sendWhatsAppAudio força type ptt e aceita audio ou media … |
+| `supabase/functions/talkx-link/index.test.ts` | 38 | mergeUtm adiciona os UTM ao destino sem query · mergeUtm não sobrescreve parâmetro existente do destino · mergeUtm preserva URL sem link e URL inválida · GET registra clique e redireciona com UTM do link … |
 | `src/components/talkx/__tests__/TalkX.test.tsx` | 37 | useTalkX · initializes with empty campaigns · has null selectedCampaignId by default · setSelectedCampaignId updates state … |
 | `src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx` | 37 | talkxReportData · talkxReportSeriesFromRows · retorna array vazio para entrada vazia · agrupa 2 envios do mesmo dia em um único balde … |
 | `src/lib/__tests__/mediaVolumeStore.test.ts` | 37 | mediaVolumeStore · default e leitura · nasce com 80 e sem mute (E01) · mantém a identidade do snapshot quando nada muda (exigência do useSyncExternalStore) … |
 | `src/services/__tests__/evolution.service.test.ts` | 37 | getEvolutionInstances · traduz a view segura: instance_name vem de  · devolve lista vazia quando a view volta vazia ou null (nunca undefined) · propaga o erro de leitura (RLS 42501) em vez de devolver lista vazia … |
 | `supabase/functions/auth-login/index.test.ts` | 37 | negação por IP (403) responde ANTES de body/credenciais/efeitos · negação por país (403) não chama autenticação nem grava tentativa · erro de decisão responde 503 (indecidível, sem vazar regras) · bloqueio por país registra log_login_block com IP, país, motivo e user-agent … |
-| `supabase/functions/talkx-link/index.test.ts` | 37 | mergeUtm adiciona os UTM ao destino sem query · mergeUtm não sobrescreve parâmetro existente do destino · mergeUtm preserva URL sem link e URL inválida · GET registra clique e redireciona com UTM do link … |
 | `src/components/security/__tests__/RateLimitConfigPanel.test.tsx` | 36 | RateLimitConfigPanel · Rendering · renders title · renders description … |
 | `src/components/talkx/__tests__/talkxRoute.test.ts` | 36 | Talk X route contract (X052) · sem parâmetros abre a Visão geral e não normaliza nada · lê a aba e a sub-visão gravadas · tab=monitor é aba conhecida e não pede normalização … |
 | `src/features/talk-me/__tests__/TalkMeView.test.tsx` | 36 | TalkMeView · mostra os dados reais e mantém o atendimento mais antigo selecionado · navega manualmente sem autoplay e oferece fallback para áudio e cadastro incompleto · aceita uma única identidade e só abre o chat depois da confirmação do servidor … |
@@ -5104,6 +5194,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/__tests__/pdfThumbnail.test.ts` | 32 | renderPdfThumbnail — pdfjs-dist só sob demanda · não carrega pdfjs-dist no import do módulo e só o carrega na primeira miniatura · não tem import estático de pdfjs-dist no arquivo-fonte (o contrato M03 varre o resto) · aponta o worker para o asset resolvido com ?url e manda os BYTES baixados ao getDocument … |
 | `src/lib/calls/__tests__/callStatus.test.ts` | 32 | normalizeStatus · mantém o status persistido  · traduz o legado completed → ended · traduz o legado ongoing → answered … |
 | `supabase/functions/ai-transcribe-audio/index.test.ts` | 32 | SL-195a: magic bytes vencem metadado divergente — OGG servido como audio/mpeg vai como audio/ogg · SL-195a: magic bytes vencem metadado divergente — MPEG servido como audio/ogg vai como audio/mpeg · SL-195a: assinatura não reconhecida mantém o fallback do metadado declarado (não regride) · SL-195a: resolveTranscriptionAudioFormat marca a fonte da decisão … |
+| `supabase/functions/external-send-message/index.test.ts` | 32 | sem segredo configurado a edge falha fechada (503) · segredo curto nao autoriza nada · segredo correto autoriza e segredo errado nao · service_role e CRON_SECRET nao sao credencial de outro sistema (401) … |
 | `src/components/inbox/__tests__/PlaybackSpeed.test.tsx` | 31 | AudioMessagePlayer - Playback Speed Controls · renders speed button with default 1x · speed button is visible for sent messages · speed button is visible for received messages … |
 | `src/components/inbox/__tests__/useInteractiveMessage.test.ts` | 31 | useInteractiveMessage — limites do WhatsApp · aceita 3 botões e recusa o 4º com aviso · aceita 10 seções e recusa a 11ª com aviso · aceita 10 itens numa seção e recusa o 11º com aviso … |
 | `src/components/inbox/location-picker/__tests__/useLocationPicker.test.tsx` | 31 | useLocationPicker · carrega o mapa e limpa o spinner no evento load · container que só aparece depois da troca de aba ainda cria o mapa e arma o watchdog · timeout do token vira mensagem de timeout e é reportado … |
@@ -5111,14 +5202,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/TalkXCampaignScheduled.test.tsx` | 31 | Tela 10 — configurações de agendamento (X137) · separa data e horário na parede local do fuso da campanha · o mínimo da data é hoje NO FUSO DA CAMPANHA, não hoje em UTC · salvar grava o mesmo instante e o mesmo fuso que foram lidos, com o perfil e a supressão … |
 | `src/hooks/analytics/__tests__/useAIStats.test.tsx` | 31 | calculateTrend — variação entre janelas · (%s -> %s) = %s/change %s/%% %s · variação abaixo de 1% é reportada como estável, sem número inventado · DASH-074: anterior zero com atual positivo é alta SEM base — nunca  … |
 | `src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts` | 31 | tempo limite: 45 s com AbortController · aborta a chamada pendurada e sobe erro em pt-BR com  · não aborta antes da hora: em 44,999 s a chamada continua em voo e o signal segue vivo · resposta que chega antes do limite não é abortada depois: o timer não sobra … |
-| `supabase/functions/promogifts-catalog/index.actions.test.ts` | 31 | CT-77 sem Authorization devolve 401 e nem toca no client externo · CT-77 ação desconhecida devolve 400 Invalid request · CT-77 sem secrets do catálogo (e sem client injetado) devolve 503 CATALOG_NOT_CONFIGURED · CT-77 list_products devolve data + meta.total e aplica busca sem acento e OR de cores … |
+| `supabase/functions/promogifts-catalog/index.actions.test.ts` | 31 | CT-77 sem Authorization devolve 401 e nem toca no client externo · CT-77 ação desconhecida devolve 422 no envelope único · CT-77 sem secrets do catálogo (e sem client injetado) devolve 503 CATALOG_NOT_CONFIGURED · CT-77 list_products devolve data + meta.total e aplica busca sem acento e OR de cores … |
 | `src/components/inbox/chat/motion/__tests__/chat-motion.test.tsx` | 30 | AnimatedNumber · (1) com movimento reduzido entrega o valor final na hora, em pt-BR · (2) sem redução conta de 0 até o valor EXATO (não para em  · ShimmerSkeleton … |
 | `src/components/inbox/tabs/__tests__/FileCard.test.tsx` | 30 | FileCard — layout do mockup (R04, S28–S31) · S28: a linha 1 e o nome; o nome completo/tecnico fica na dica · S29: a linha 2 e so tipo · tamanho, com virgula no decimal · S30: a linha 3 e a data curta do cartao … |
 | `src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx` | 30 | planCrisisAlertSync · abre alerta quando a métrica cruza o limiar e não há ativo · não duplica: já há ativo da mesma métrica e severidade · escalada warning -> critical fecha o ativo e abre outro … |
 | `src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx` | 30 | useCopilotSellerSettings (CV-116) · sem linha o copiloto fica ligado · linha com opted_in=false desliga · desligar faz upsert da própria linha por seller_id … |
 | `src/lib/__tests__/supervisorPriority.test.ts` | 30 | computePriority (regras P1-P4) · P1: sem atendente há exatamente 30 min (fronteira) · P1: 29 min sem atendente NÃO é P1 (fronteira abaixo) · P1: com atendente, 30 min de espera não dispara a regra de  … |
 | `supabase/functions/_shared/promo-tarefas/horasUteis.test.ts` | 30 | somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda · somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado · somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça · somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado … |
-| `supabase/functions/external-send-message/index.test.ts` | 30 | sem segredo configurado a edge falha fechada (503) · segredo curto nao autoriza nada · segredo correto autoriza e segredo errado nao · service_role e CRON_SECRET nao sao credencial de outro sistema (401) … |
 | `tests/contracts/ai-resilience-prazos-retry.contract.test.ts` | 30 | (1) classifyFailure: transitório × permanente × estado desconhecido (IA-042) · %s → transient (pode reenviar) · %s → permanent (NUNCA reenviar) · erro de REDE (sem resposta HTTP) → transient … |
 | `src/components/catalog/__tests__/ContactSelectionStep.test.tsx` | 29 | ContactSelectionStep · botão de enviar fica desabilitado sem contato selecionado · com contato selecionado, o botão habilita e mostra o nome · sem busca e sem resultados, mostra o estado vazio de  … |
 | `src/components/inbox/tabs/journey/__tests__/JourneyStatsHero.test.tsx` | 29 | JourneyStatsHero — estrutura e dados · renderiza os dois blocos com os valores do contato e do período · mantém a grade de 2 colunas no celular e 4 no desktop nos dois blocos de cartões · com dados vazios mostra traços e estados vazios, sem quebrar … |
@@ -5128,7 +5218,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/system/__tests__/useGeoBlocking.test.ts` | 29 | useGeoBlocking — leitura dos dados · carrega settings e as duas listas, com ordem decrescente por created_at · lista vazia (data null) não quebra e vira lista vazia · exceção de rede na primeira leitura avisa e encerra o carregamento … |
 | `src/lib/journey/__tests__/model.test.ts` | 29 | KIND_TO_CATEGORY · cobre todos os tipos finos e só eles · CATEGORY_META · cobre todas as categorias e só elas … |
 | `src/services/__tests__/contact-bulk.service.test.ts` | 29 | emptyOutcome / pendingIds · emptyOutcome devolve listas NOVAS a cada chamada (mutar uma não afeta a outra) · pendingIds junta recusados e falhos, na ordem (recusados primeiro) · applyContactFieldUpdate … |
-| `supabase/functions/assistant-gateway/index.test.ts` | 29 | 401 quando o JWT não autentica · 400 quando não há pedido · 503 da guarda de IA é repassado sem chamar capacidade · panorama devolve resposta com >=3 fontes e a origem de cada pedaço … |
+| `supabase/functions/assistant-gateway/index.test.ts` | 29 | 401 quando o JWT não autentica · 422 quando não há pedido · 503 da guarda de IA é repassado sem chamar capacidade · panorama devolve resposta com >=3 fontes e a origem de cada pedaço … |
 | `tests/contracts/ia131-audio-meme-conteudo.contract.test.ts` | 29 | (1) ai-audio-input: download AUTENTICADO e limites · baixa o objeto no endpoint autenticado e devolve base64 + formato mp3 · identidade de serviço usa a service role EXPLÍCITA (fluxo interno) · sem storageIdentity falha FECHADO, sem nenhuma rede … |
 | `src/components/contacts/__tests__/ExternalDataIntegration.test.tsx` | 28 | useExternalEmpresas · usa a ação estreita  · não cai mais no RPC admin-only nem no select genérico · sem  … |
 | `src/components/gmail/__tests__/GmailInboxView.test.tsx` | 28 | GmailInboxView · exibe estado  · renderiza a lista de threads do inbox quando há conta ativa · pasta inicial (Inbox) consulta o rótulo INBOX e não filtra em memória … |
@@ -5312,7 +5402,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
 | `src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx` | 17 | LiveSuggestions CV-041 · renderiza 3 cartões de sugestão · exibe labels de caminho corretos · chama onUse com o texto correto ao clicar em Usar … |
 | `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
-| … +2474 linhas — lista completa em `context.json` | | |
+| … +2477 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5329,6 +5419,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `INVITE_RECEIVED` | `src/lib/calls/session.ts` |
 | `CLAIM` | `src/lib/calls/tabLeaderStore.ts` |
 | `RELEASE` | `src/lib/calls/tabLeaderStore.ts` |
+| `cancel` | `supabase/functions/_shared/request-contracts.ts` |
+| `pause` | `supabase/functions/_shared/request-contracts.ts` |
+| `retry` | `supabase/functions/_shared/request-contracts.ts` |
+| `selftest` | `supabase/functions/_shared/request-contracts.ts` |
+| `test` | `supabase/functions/_shared/request-contracts.ts` |
 | `music.completed` | `supabase/functions/elevenlabs-webhook/index.ts` |
 | `quota.warning` | `supabase/functions/elevenlabs-webhook/index.ts` |
 | `sfx.completed` | `supabase/functions/elevenlabs-webhook/index.ts` |
@@ -5595,6 +5690,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | R2-AUTH-004 (item 6): desativar deve depender da operação server-side | `src/components/admin/useAdminData.ts` |
 | Guarda o caminho do arquivo (não a URL assinada, que expira) | `src/components/admin/useAdminData.ts` |
 | Guarda o caminho do arquivo (não a URL assinada, que expira) | `src/components/admin/useAdminData.ts` |
+| A senha tem várias regras: mostra a que falhou, não só o tamanho mínimo. | `src/components/admin/useAdminData.ts` |
 | não pode mostrá-lo. | `src/components/admin/useTarefasAgendadas.ts` |
 | (regra `react-refresh/only-export-components` do lint do projeto). | `src/components/agents/inviteErrors.ts` |
 | resultado do servidor continua "Calculado por regra", nunca "Gerado por IA". | `src/components/ai/ChurnPredictionDashboard.tsx` |
@@ -5846,5 +5942,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não editável, sem permissão). Sem este mapa o atendente via só "Não foi possível | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | editar" e não sabia se era prazo, permissão ou mensagem apagada. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2082 linhas — lista completa em `context.json` | |
+| … +2087 linhas — lista completa em `context.json` | |

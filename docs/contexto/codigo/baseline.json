@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "98c794e4ab037a91ff240ecb7b4d1eac4deb4565",
+  "commit": "a8f0aa8bd55018fac6cd4c4ab8a327fc8c52fece",
   "branch": "main",
-  "data_commit": "2026-12-27T06:40:22Z",
+  "data_commit": "2026-12-27T06:51:36Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "a8f0aa8b",
+    "data": "2026-12-27",
+    "assunto": "fix(nav): esc com janela ou menu aberto não troca mais de tela (#4588)"
+   },
+   {
+    "sha": "676bc853",
+    "data": "2026-12-27",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#4647)"
+   },
+   {
+    "sha": "49f80015",
+    "data": "2026-12-27",
+    "assunto": "feat(edge): recusa de payload única em 422 e contratos para as funções (#4587)"
+   },
+   {
+    "sha": "af94aa45",
+    "data": "2026-12-27",
+    "assunto": "docs(agentes): registra a decisão sobre as 3 edges sem consumidor (#4646)"
+   },
    {
     "sha": "98c794e4",
     "data": "2026-12-27",
@@ -111,29 +131,9 @@
     "sha": "311ad0a2",
     "data": "2026-12-26",
     "assunto": "feat(chat): navega mensagens pelo teclado (j/k, Home/End, responder e reagir) (#4371)"
-   },
-   {
-    "sha": "45672a91",
-    "data": "2026-12-26",
-    "assunto": "feat(seguranca): registro de anexo bloqueado, aviso de verificação e saúde do antivírus (#4580)"
-   },
-   {
-    "sha": "bf8cd928",
-    "data": "2026-12-26",
-    "assunto": "fix(e2e): botão de vista de contatos por nome acessível, não por title (#4623)"
-   },
-   {
-    "sha": "4065331c",
-    "data": "2026-12-26",
-    "assunto": "O contexto gerado dizia que não há cron nenhum, e há 54 ativos (#4339)"
-   },
-   {
-    "sha": "96b51fa9",
-    "data": "2026-12-26",
-    "assunto": "fix(inbox): falha de agendamento e de anexo nao pode virar sucesso (E008) (#4551)"
    }
   ],
-  "arquivos_mudados_7d": 754,
+  "arquivos_mudados_7d": 847,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 786
+    "mudancas": 787
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 417
+    "mudancas": 409
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 278
+    "mudancas": 281
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 194
+    "mudancas": 195
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 165
+    "mudancas": 164
    },
    {
     "pasta": "src/components/contacts",
@@ -193,21 +193,21 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 136
+    "mudancas": 137
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -218,15 +218,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 8
    },
    {
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -254,8 +254,8 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 6
+    "arquivo": "docs/agentes/funcoes-orfas-superadas.md",
+    "mudancas": 5
    },
    {
     "arquivo": "docs/agentes/vercel-deploy.md",
@@ -286,26 +286,26 @@
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 5
-   },
-   {
     "arquivo": "src/components/settings/SettingsView.tsx",
     "mudancas": 5
    },
    {
     "arquivo": "src/components/settings/__tests__/SettingsView.test.tsx",
     "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/talkx/useCampaignEditor.ts",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 292
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15692,
-  "arquivos_codigo": 5766,
-  "linhas_codigo": 1059806,
+  "arquivos_total": 15696,
+  "arquivos_codigo": 5770,
+  "linhas_codigo": 1060768,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1313,
   "cron_jobs": 56,
-  "testes": 3180,
+  "testes": 3183,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2546,
-   "linhas": 429881
+   "linhas": 429926
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1224,
-   "linhas": 193977
+   "arquivos": 1225,
+   "linhas": 194066
   },
   "src/i18n": {
    "arquivos": 2,
@@ -800,7 +800,7 @@
   },
   "src/lib": {
    "arquivos": 347,
-   "linhas": 44568
+   "linhas": 44592
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -843,16 +843,16 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 518,
-   "linhas": 154373
+   "arquivos": 519,
+   "linhas": 154836
   },
   "tailwind.config.ts": {
    "arquivos": 1,
    "linhas": 441
   },
   "tests/contracts": {
-   "arquivos": 101,
-   "linhas": 22149
+   "arquivos": 103,
+   "linhas": 22490
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -898,7 +898,7 @@
   },
   {
    "arquivo": "supabase/functions/talkx-send/index.ts",
-   "linhas": 1488
+   "linhas": 1477
   },
   {
    "arquivo": "supabase/functions/_shared/ai-usage.ts",
@@ -909,16 +909,16 @@
    "linhas": 1415
   },
   {
+   "arquivo": "supabase/functions/external-send-message/index.ts",
+   "linhas": 1302
+  },
+  {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
    "linhas": 1298
   },
   {
-   "arquivo": "supabase/functions/external-send-message/index.ts",
-   "linhas": 1292
-  },
-  {
    "arquivo": "supabase/functions/multiplix-send/index.ts",
-   "linhas": 1264
+   "linhas": 1260
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
@@ -937,12 +937,12 @@
    "linhas": 1160
   },
   {
-   "arquivo": "supabase/functions/connection-health-check/index.ts",
-   "linhas": 1143
+   "arquivo": "supabase/functions/crm-integration/index.ts",
+   "linhas": 1140
   },
   {
-   "arquivo": "supabase/functions/crm-integration/index.ts",
-   "linhas": 1138
+   "arquivo": "supabase/functions/connection-health-check/index.ts",
+   "linhas": 1134
   },
   {
    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
@@ -951,10 +951,6 @@
   {
    "arquivo": "scripts/ci/ci-local-lib.mjs",
    "linhas": 1087
-  },
-  {
-   "arquivo": "supabase/functions/multiplix-dispatch/actions/audience.ts",
-   "linhas": 1085
   },
   {
    "arquivo": "supabase/functions/ai-proxy/index.ts",
@@ -967,6 +963,10 @@
   {
    "arquivo": "src/lib/journey/mappers.ts",
    "linhas": 1075
+  },
+  {
+   "arquivo": "supabase/functions/multiplix-dispatch/actions/audience.ts",
+   "linhas": 1068
   }
  ],
  "qualidade": {
@@ -1232,7 +1232,7 @@
   },
   {
    "arquivo": "supabase/functions/talkx-ai/index.ts",
-   "linha": 503,
+   "linha": 504,
    "tipo": "TODO",
    "texto": "caminho: se falhar, a"
   },
@@ -1244,7 +1244,7 @@
   },
   {
    "arquivo": "supabase/functions/voice-copilot-action/index.ts",
-   "linha": 246,
+   "linha": 253,
    "tipo": "TODO",
    "texto": ""
   },

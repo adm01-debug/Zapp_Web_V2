@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "98c794e4ab037a91ff240ecb7b4d1eac4deb4565",
+  "sha": "a8f0aa8bd55018fac6cd4c4ab8a327fc8c52fece",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 06:48 UTC",
-  "files_total": 15556,
-  "code_files": 8962,
-  "code_lines": 1350413
+  "generated_at": "2026-12-27 06:56 UTC",
+  "files_total": 15560,
+  "code_files": 8966,
+  "code_lines": 1351375
  },
  "version": "1.3.2",
- "facts_hash": "8c6d8f40d9e9971e",
+ "facts_hash": "f1c6374183d35451",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,8 +373,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3224,
-   ".tsx": 2764,
-   ".ts": 2331,
+   ".tsx": 2765,
+   ".ts": 2334,
    ".mjs": 517,
    ".py": 125,
    ".cjs": 19,
@@ -86277,7 +86277,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "*",
@@ -88577,12 +88577,12 @@
     "errors": [
      "Dispatch not found",
      "Forbidden",
-     "Invalid dispatch action",
      "Unauthorized",
      "WhatsApp connection lost: dispatch paused",
-     "dispatchId required",
      "multiplix_block_empty_content: bloco sem texto e sem midia",
-     "multiplix_block_pending_media: bloco de voz sem ativo renderizado"
+     "multiplix_block_pending_media: bloco de voz sem ativo renderizado",
+     "multiplix_claimable_lookup_failed: ${claimableError.message}",
+     "multiplix_connection_state_lookup_failed: ${beforeSendConnectionError.message}"
     ],
     "side_effects": [
      "sendWhatsAppAudio"
@@ -88959,7 +88959,7 @@
     "name": "talkx-link",
     "file": "supabase/functions/talkx-link/index.ts",
     "methods": [
-     "POST?"
+     "POST"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
@@ -93958,7 +93958,7 @@
   {
    "module": "src/components",
    "files": 2546,
-   "lines": 429881,
+   "lines": 429926,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94308,8 +94308,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1224,
-   "lines": 193977,
+   "files": 1225,
+   "lines": 194066,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -94670,7 +94670,7 @@
   {
    "module": "src/lib",
    "files": 347,
-   "lines": 44568,
+   "lines": 44592,
    "tables": [
     "ai_suggestion_outcomes",
     "audit_logs",
@@ -95435,8 +95435,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 518,
-   "lines": 154373,
+   "files": 519,
+   "lines": 154836,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95894,8 +95894,8 @@
   },
   {
    "module": "tests",
-   "files": 101,
-   "lines": 22149,
+   "files": 103,
+   "lines": 22490,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -95994,6 +95994,7 @@
     "tests/contracts/departments-admin-management.contract.test.ts",
     "tests/contracts/e2e-reactions-cleanup-escopo.contract.test.ts",
     "tests/contracts/e65-prints.contract.test.ts",
+    "tests/contracts/edge-validation-coverage.contract.test.ts",
     "tests/contracts/email-sender-domains.contract.test.ts",
     "tests/contracts/error-format.contract.test.ts",
     "tests/contracts/etiquetas-remocao-residuos.contract.test.ts",
@@ -96024,8 +96025,7 @@
     "tests/contracts/multiplix-dispatch.contract.test.ts",
     "tests/contracts/multiplix-docs.contract.test.ts",
     "tests/contracts/multiplix-handoff-f100.contract.test.ts",
-    "tests/contracts/multiplix-permissoes-matrix.contract.test.ts",
-    "tests/contracts/no-campaigns-classicas.contract.test.ts"
+    "tests/contracts/multiplix-permissoes-matrix.contract.test.ts"
    ]
   }
  ],
@@ -103897,6 +103897,266 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "AiKbIngestSchema",
+    "kind": "object",
+    "body": "{ fileId: z.string().uuid('fileId invalido'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "AssistantGatewaySchema",
+    "kind": "object",
+    "body": "{ query: z.string({ required_error: \"Informe o pedido em 'query'.\" }).trim().min(1, \"Informe o pedido em 'query'.\"), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "AutomationSuggestReplySchema",
+    "kind": "object",
+    "body": "{ contact_id: z.string().uuid('contact_id ausente ou inválido.'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "ClienteRespondeuDestinoSchema",
+    "kind": "object",
+    "body": "{ sistema: z.string().trim().regex( /^[a-z][a-z0-9_-]{1,40}$/, 'sistema deve casar ^[a-z][a-z0-9_-]{1,40}$ (minimo 2 caracteres).', ), url: z.string().trim().regex(/^https:\\/\\//, 'url deve comecar com https://.'), segredo: z.string().min(32, 'segredo deve ter ao menos 32 caracteres.'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "CopilotLiveTickSchema",
+    "kind": "object",
+    "body": "{ conversation_id: z.string().min(1, 'conversation_id is required'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "CspReportSchema",
+    "kind": "union",
+    "body": "[ z.object({ 'csp-report': z.record(z.unknown()) }).passthrough(), z.array(z.unknown()).min(1), ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "FetchLinkPreviewSchema",
+    "kind": "object",
+    "body": "{ url: z.string().min(1, 'Missing \"url\" string in body'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "GetCallRecordingSchema",
+    "kind": "object",
+    "body": "{ callId: z.string({ invalid_type_error: 'callId obrigatorio' }).min(1, 'callId obrigatorio'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "MessageDeliverySchema",
+    "kind": "object",
+    "body": "{ messageId: z.string().uuid('messageId must be a UUID'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "MultiplixSendSchema",
+    "kind": "object",
+    "body": "{ dispatchId: z.string().min(1, 'dispatchId required'), action: z.enum(['start', 'pause', 'cancel']).nullish(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "TalkxReportSchema",
+    "kind": "object",
+    "body": "{ campaignId: z.string().min(1, 'missing_campaignId'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "VoiceCopilotActionSchema",
+    "kind": "object",
+    "body": "{ action: z.string().min(1), params: z.record(z.unknown()).nullish(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "RecoverCorruptedAudiosSchema",
+    "kind": "object",
+    "body": "{ batch_size: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), dry_run: z.boolean().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "RecoverMessageMediaSchema",
+    "kind": "object",
+    "body": "{ message_id: z.string().uuid('message_id inválido'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "VoiceAgentTranscriptSchema",
+    "kind": "object",
+    "body": "{ transcript: texto(2000), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "WebhookDiagnosticSchema",
+    "kind": "object",
+    "body": "{ action: z.string().min(1).nullish(), instanceName: z.string().nullish(), }",
+    "refines": [
+     "instanceName é obrigatório para o autoteste."
+    ],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "WebhookReplaySchema",
+    "kind": "object",
+    "body": "{ limit: z.number().nullish(), endpoint: texto(200).nullish(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "ConnectionHealthCheckSchema",
+    "kind": "object",
+    "body": "{ instanceName: z.string().trim() .refine((nome) => nome === '' || INSTANCE_NAME_RE.test(nome), 'Nome de instância inválido.') .nullish(), }",
+    "refines": [
+     "Nome de instância inválido."
+    ],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "EvolutionSyncSchema",
+    "kind": "object",
+    "body": "{ action: z.enum(EVOLUTION_SYNC_ACTIONS).nullish(), instanceName: z.string().nullish(), contactPhone: z.string().optional(), webhookUrl: z.string().optional(), }",
+    "refines": [
+     "contactPhone é obrigatório para sync-messages"
+    ],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "ExternalDbReadSchema",
+    "kind": "object",
+    "body": "{ action: z.undefined({ invalid_type_error: 'Action is not allowed' }), table: z.enum(['evolution_contacts', 'evolution_messages', 'media_quarantine']), // Z018: `select` com `(` permitiria injeção de função PostgREST. select: z.string().refine((v) => !v.includes('('), 'Invalid select parameter').optional(), countMode: z.enum(['exact', 'planned', 'estimated']).optional(), filters: z.array(z.object({ column: identificador('Invalid filter'), operator: z.enum(['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in']), value: z.unknown(), })).optional(), order: z.object({ column: identificador('Invalid order parameter'), ascending: z.boolean().nullish(), }).optional(), }",
+    "refines": [
+     "Invalid select parameter"
+    ],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "ExternalDbUpdateSchema",
+    "kind": "object",
+    "body": "{ action: z.literal('update'), table: z.literal('media_quarantine'), data: z.object({ decision: z.enum(['allowed', 'deleted', 'whitelisted']), reviewed_at: z.unknown(), }).strict(), match: z.object({ id: z.string().min(1) }).strict(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "InviteUserSchema",
+    "kind": "object",
+    "body": "{ email: z.string().email('Email inválido').max(255), role: z.enum(PAPEIS).optional().default('agent'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "CreateUserSchema",
+    "kind": "object",
+    "body": "{ email: z.string().email('Email inválido').max(255), // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx / // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial. // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge // criava conta com senha fora da política. Mesmas mensagens pt-BR do app, // na mesma ordem das regras. password: z .string() .min(8, 'Mínimo 8 caracteres') .max(128) .regex(/[A-Z]/, 'Deve conter letra maiúscula') .regex(/[a-z]/, 'Deve conter letra minúscula') .regex(/[0-9]/, 'Deve conter número') .regex(/[^A-Za-z0-9]/, 'Deve conter caractere especial'), name: z.string().min(1, 'Nome é obrigatório').max(255), nickname: z.string().max(100).optional(), signature: z.string().max(500).optional(), job_title: z.string().max(255).opti …",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "TalkxSendSchema",
+    "kind": "object",
+    "body": "{ action: z.enum(['test', 'retry', 'start', 'pause', 'cancel', 'continue'], { errorMap: () => ({ message: 'Invalid campaign action' }), }).nullish(), campaignId: z.string().nullish(), recipientId: z.string().nullish(), templateContent: z.string().nullish(), phone: z.string().nullish(), connectionId: z.string().nullish(), mediaUrl: z.string().nullish(), mediaType: z.string().nullish(), idempotencyKey: z.string().nullish(), reason: z.string().nullish(), }",
+    "refines": [
+     "templateContent obrigatorio"
+    ],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "TalkxConversionV2Schema",
+    "kind": "object",
+    "body": "{ action: z.literal('convert'), recipient_id: z.string().uuid(), external_ref: z.string().trim().min(1), value: z.number().finite().min(0).nullish(), currency: z.string().nullish(), link_id: z.string().uuid().nullish(), occurred_at: z.string().nullish(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "GmailPubSubSchema",
+    "kind": "object",
+    "body": "{ message: z.object({ data: z.string().min(1), messageId: z.string().optional(), publishTime: z.string().optional(), }), subscription: z.string().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "GmailNotificationSchema",
+    "kind": "object",
+    "body": "{ emailAddress: z.string().min(1), historyId: z.union([z.string().min(1), z.number()]), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "destinoWhatsApp",
+    "kind": "string",
+    "body": "",
+    "refines": [
+     "number deve ser telefone (10 a 15 dígitos) ou JID de grupo (@g.us)"
+    ],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "IntegrationSendTextV2Schema",
+    "kind": "object",
+    "body": "{ ...envioIntegracao, text: texto(4096), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "name": "IntegrationSendMediaV2Schema",
+    "kind": "object",
+    "body": "{ ...envioIntegracao, media: z.string().min(1), mimetype: z.string().startsWith('image/', 'mimetype deve começar com image/'), caption: z.string().nullish(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "UUIDSchema",
     "kind": "string",
@@ -104155,14 +104415,6 @@
     "chain": []
    },
    {
-    "file": "supabase/functions/create-user/index.ts",
-    "name": "bodySchema",
-    "kind": "object",
-    "body": "{ email: z.string().email(\"Email inválido\").max(255), // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx / // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial. // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge // criava conta com senha fora da política. Mesmas mensagens pt-BR do app, // na mesma ordem das regras. password: z .string() .min(8, \"Mínimo 8 caracteres\") .max(128) .regex(/[A-Z]/, \"Deve conter letra maiúscula\") .regex(/[a-z]/, \"Deve conter letra minúscula\") .regex(/[0-9]/, \"Deve conter número\") .regex(/[^A-Za-z0-9]/, \"Deve conter caractere especial\"), name: z.string().min(1, \"Nome é obrigatório\").max(255), nickname: z.string().max(100).optional(), signature: z.string().max(500).optional(), job_title: z.string().max(255).opti …",
-    "refines": [],
-    "chain": []
-   },
-   {
     "file": "supabase/functions/gmail-sync/index.ts",
     "name": "GmailLabelColorSchema",
     "kind": "object",
@@ -104181,22 +104433,6 @@
     "chain": [
      "superRefine"
     ]
-   },
-   {
-    "file": "supabase/functions/gmail-webhook/index.ts",
-    "name": "PubSubSchema",
-    "kind": "object",
-    "body": "{ message: z.object({ data: z.string().min(1), messageId: z.string().optional(), publishTime: z.string().optional(), }), subscription: z.string().optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/invite-user/index.ts",
-    "name": "bodySchema",
-    "kind": "object",
-    "body": "{ email: z.string().email(\"Email inválido\").max(255), role: z.enum(INVITABLE_ROLES).optional().default(\"agent\"), }",
-    "refines": [],
-    "chain": []
    },
    {
     "file": "supabase/functions/multiplix-audience/index.ts",
@@ -104577,30 +104813,6 @@
     "name": "InviteAgentSchema",
     "kind": "object",
     "body": "{ email: z.string().email(\"Invalid email\").max(255), name: z.string().max(200).optional(), role: z.enum([\"agent\", \"supervisor\", \"admin\"]).optional().default(\"agent\"), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/voice-agent/index.ts",
-    "name": "TranscriptSchema",
-    "kind": "object",
-    "body": "{ transcript: z.string().min(1).max(2000).transform(s => s.trim()), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/whatsapp-webhook/index.ts",
-    "name": "WhatsAppStatusSchema",
-    "kind": "object",
-    "body": "{ id: z.string().max(500), status: z.enum(['sent', 'delivered', 'read', 'failed']), timestamp: z.string(), recipient_id: z.string().optional(), errors: z.array(z.object({ code: z.number(), title: z.string() })).optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/whatsapp-webhook/index.ts",
-    "name": "WhatsAppWebhookSchema",
-    "kind": "object",
-    "body": "{ object: z.string(), entry: z.array(z.object({ id: z.string(), changes: z.array(z.object({ value: z.object({ messaging_product: z.string().optional(), metadata: z.object({ display_phone_number: z.string(), phone_number_id: z.string(), }).optional(), statuses: z.array(WhatsAppStatusSchema).optional(), // `profile.name` NÃO é obrigatório no payload da Meta: sem ele o // schema derrubava o lote inteiro para \"Invalid payload format\" // (200 + warning) e a mensagem nunca era persistida. Sem nome, o // push_name vira null e o RPC cai no telefone. contacts: z.array(z.object({ profile: z.object({ name: z.string().optional() }).optional(), })).optional(), messages: z.array(z.object({ id: z.string(), from: z.string(), timestamp: z.string(), type: z.string(), text: z.object({ body: z.string() }).opt …",
     "refines": [],
     "chain": []
    }
@@ -116480,19 +116692,11 @@
    },
    {
     "file": "supabase/functions/multiplix-send/index.ts",
-    "msg": "Invalid dispatch action"
-   },
-   {
-    "file": "supabase/functions/multiplix-send/index.ts",
     "msg": "Unauthorized"
    },
    {
     "file": "supabase/functions/multiplix-send/index.ts",
     "msg": "WhatsApp connection lost: dispatch paused"
-   },
-   {
-    "file": "supabase/functions/multiplix-send/index.ts",
-    "msg": "dispatchId required"
    },
    {
     "file": "supabase/functions/multiplix-send/index.ts",
@@ -116776,23 +116980,7 @@
    },
    {
     "file": "supabase/functions/talkx-send/index.ts",
-    "msg": "campaignId required"
-   },
-   {
-    "file": "supabase/functions/talkx-send/index.ts",
-    "msg": "connectionId obrigatorio"
-   },
-   {
-    "file": "supabase/functions/talkx-send/index.ts",
     "msg": "contact_custom_fields_lookup_failed: ${customFieldsError.message}"
-   },
-   {
-    "file": "supabase/functions/talkx-send/index.ts",
-    "msg": "reason_too_long"
-   },
-   {
-    "file": "supabase/functions/talkx-send/index.ts",
-    "msg": "recipientId required"
    },
    {
     "file": "supabase/functions/talkx-send/index.ts",
@@ -116825,10 +117013,6 @@
    {
     "file": "supabase/functions/talkx-send/index.ts",
     "msg": "talkx_suppression_check_failed: ${error?.message ?? "
-   },
-   {
-    "file": "supabase/functions/talkx-send/index.ts",
-    "msg": "templateContent e phone obrigatorios"
    },
    {
     "file": "supabase/functions/talkx-send/process-recipient.ts",
@@ -117585,6 +117769,10 @@
    {
     "file": "src/components/admin/useAdminData.ts",
     "text": "Guarda o caminho do arquivo (não a URL assinada, que expira)"
+   },
+   {
+    "file": "src/components/admin/useAdminData.ts",
+    "text": "A senha tem várias regras: mostra a que falhou, não só o tamanho mínimo."
    },
    {
     "file": "src/components/admin/useTarefasAgendadas.ts",
@@ -120020,7 +120208,7 @@
    },
    {
     "file": "src/components/talkx/tracking/talkxTestSend.ts",
-    "text": "`{ error }` no corpo (ex.: 429 \"Limite de envios de teste atingido\") e o"
+    "text": "`{ error }` ou o envelope 422 no corpo (ex.: 429 \"Limite de envios de teste atingido\") e o"
    },
    {
     "file": "src/components/talkx/tracking/talkxTimelineCopy.ts",
@@ -124771,6 +124959,14 @@
     "text": "JSON (`\"token\":\"x\"`) e query (`token=x`) caem na mesma regra."
    },
    {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "text": "* Recusa UM campo que o schema não expressa (FormData, query string, regra por ação). */"
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "text": "* Corpo JSON ou `undefined`: JSON malformado vira recusa de validação, nunca 500. */"
+   },
+   {
     "file": "supabase/functions/_shared/request-policy.ts",
     "text": "- Cidade: mesma regra do país (header de infra confiável, `cf-ipcity`); ausente"
    },
@@ -125640,6 +125836,10 @@
    },
    {
     "file": "supabase/functions/create-user/index.ts",
+    "text": "Uma entrada em `fields` por regra violada; a tela marca o campo pelo `path`."
+   },
+   {
+    "file": "supabase/functions/create-user/index.ts",
     "text": "falhar, a resposta não pode ser sucesso — compensa apagando o usuário e"
    },
    {
@@ -126381,6 +126581,10 @@
    {
     "file": "supabase/functions/recover-message-media/index.ts",
     "text": "* Mesma regra de RLS de `messages`: o JWT vê a linha? */"
+   },
+   {
+    "file": "supabase/functions/recover-message-media/index.ts",
+    "text": "* Recusa de acesso ou de negócio: corpo sempre `{ status: 'negado' }`. */"
    },
    {
     "file": "supabase/functions/recover-message-media/index.ts",
@@ -162749,22 +162953,10 @@
     "body": "const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const erros: string[] = []; conferir(esquema, payload, 'payload', erros); return { ok: erros.length === 0, erros };"
    },
    {
-    "file": "supabase/functions/cliente-respondeu-despachar/index.ts",
-    "name": "validarDestino",
-    "params": "corpo: unknown,",
-    "body": "ok: true; destino: Destino"
-   },
-   {
     "file": "supabase/functions/copilot-live/index.ts",
     "name": "generateLiveSuggestion",
     "params": "opts: { lastClientMessage?: string; draftText?: string; saleStage?: string; userId: string; profile?: { atividade?: stri",
     "body": "content: string; modelVersion: string"
-   },
-   {
-    "file": "supabase/functions/crm-integration/index.ts",
-    "name": "validExternalId",
-    "params": "value: unknown",
-    "body": "return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= 200;"
    },
    {
     "file": "supabase/functions/crm-integration/index.ts",
@@ -162791,12 +162983,6 @@
     "body": "return typeof value === 'string' && /^[a-z_][a-z0-9_]{0,62}$/i.test(value) && !POSTGREST_RESERVED.has(value.toLowerCase());"
    },
    {
-    "file": "supabase/functions/external-db-proxy/index.ts",
-    "name": "validIdentifier",
-    "params": "value: unknown",
-    "body": "return typeof value === 'string' && /^[a-z_][a-z0-9_]*$/i.test(value)"
-   },
-   {
     "file": "supabase/functions/multiplix-dispatch/actions/audience.ts",
     "name": "applyExclusions",
     "params": "set: AudienceIdSet, exclude: AudienceIdSet",
@@ -162812,7 +162998,7 @@
     "file": "supabase/functions/multiplix-dispatch/actions/inspect.ts",
     "name": "handleEligibilitySummary",
     "params": "ctx: ActionContext",
-    "body": "const parsed = SummarySchema.safeParse(ctx.payload); if (!parsed.success) { return errorResponse('eligibility.summary: dispatch_id obrigatorio (uuid)', 400, ctx.req); } const { dispatch_id, audience } = parsed.data; await loadOwnedDispatch(ctx, dispatch_id); const recipients = await loadRecipientsOrNamedError(ctx, dispatch_id); if (recipients instanceof Response) return recipients; const summary = summarize(recipients, audience); // Invariante do F49: os numeros TEM de somar o total. Se nao soma …"
+    "body": "const parsed = SummarySchema.safeParse(ctx.payload); if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req); const { dispatch_id, audience } = parsed.data; await loadOwnedDispatch(ctx, dispatch_id); const recipients = await loadRecipientsOrNamedError(ctx, dispatch_id); if (recipients instanceof Response) return recipients; const summary = summarize(recipients, audience); // Invariante do F49: os numeros TEM de somar o total. Se nao somarem, e bug de // classificacao — falha a …"
    },
    {
     "file": "supabase/functions/multiplix-send/index.ts",
@@ -171204,6 +171390,10 @@
    },
    {
     "file": "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
+    "name": "envelope 422 no campo %s aponta o campo certo na tela"
+   },
+   {
+    "file": "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
     "name": "mapCreateUserError classifica sem mostrar a mensagem crua do servidor"
    },
    {
@@ -171413,6 +171603,10 @@
    {
     "file": "src/components/agents/__tests__/InviteAgentDialog.test.tsx",
     "name": "429 explica o limite de tentativas"
+   },
+   {
+    "file": "src/components/agents/__tests__/InviteAgentDialog.test.tsx",
+    "name": "422 de validação mostra a mensagem do campo recusado"
    },
    {
     "file": "src/components/agents/__tests__/InviteAgentDialog.test.tsx",
@@ -209904,6 +210098,10 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXTestSendCard.test.tsx",
+    "name": "envelope 422 mostra o motivo do campo recusado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXTestSendCard.test.tsx",
     "name": "cai na mensagem do erro quando não há corpo legível"
    },
    {
@@ -238540,6 +238738,10 @@
    },
    {
     "file": "src/hooks/talkx/__tests__/useTalkxAi.test.ts",
+    "name": "422 de validação usa o motivo do campo recusado"
+   },
+   {
+    "file": "src/hooks/talkx/__tests__/useTalkxAi.test.ts",
     "name": "propaga entity_type/entity_id quando o chamador informa a origem"
    },
    {
@@ -239713,6 +239915,26 @@
    {
     "file": "src/hooks/ui/__tests__/useKeyboardHeight.test.tsx",
     "name": "remove os listeners de resize e scroll ao desmontar"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+    "name": "useKeyboardNavigation — Esc"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+    "name": "volta de tela quando não há nada aberto"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+    "name": "com janela aberta, fecha só a janela"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+    "name": "não volta de tela com %s que já fechou ao tratar o Esc"
+   },
+   {
+    "file": "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+    "name": "respeita o Esc já tratado por outro componente"
    },
    {
     "file": "src/hooks/ui/__tests__/useMediaQuery.test.ts",
@@ -242609,6 +242831,14 @@
    {
     "file": "src/lib/__tests__/instancePauseSeries.test.ts",
     "name": "ativa só se não retomada e dentro do prazo"
+   },
+   {
+    "file": "src/lib/__tests__/invokeEdge.erro.test.ts",
+    "name": "edgeErrorText — corpo lido por fetch direto"
+   },
+   {
+    "file": "src/lib/__tests__/invokeEdge.erro.test.ts",
+    "name": "lê texto simples, o campo recusado do 422 e ignora o que não é texto"
    },
    {
     "file": "src/lib/__tests__/invokeEdge.erro.test.ts",
@@ -258180,7 +258410,7 @@
    },
    {
     "file": "supabase/functions/assistant-gateway/index.test.ts",
-    "name": "400 quando não há pedido"
+    "name": "422 quando não há pedido"
    },
    {
     "file": "supabase/functions/assistant-gateway/index.test.ts",
@@ -258332,15 +258562,15 @@
    },
    {
     "file": "supabase/functions/auth-login/index.test.ts",
-    "name": "corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 400"
+    "name": "corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 422"
    },
    {
     "file": "supabase/functions/auth-login/index.test.ts",
-    "name": "e-mail inválido chama o gate com p_email=null e responde 400"
+    "name": "e-mail inválido chama o gate com p_email=null e responde 422"
    },
    {
     "file": "supabase/functions/auth-login/index.test.ts",
-    "name": "senha inválida chama o gate com p_email=null e responde 400"
+    "name": "senha inválida chama o gate com p_email=null e responde 422"
    },
    {
     "file": "supabase/functions/auth-login/index.test.ts",
@@ -258400,7 +258630,7 @@
    },
    {
     "file": "supabase/functions/auth-login/index.test.ts",
-    "name": "mode desconhecido consome apenas o gate por IP e responde 400"
+    "name": "mode desconhecido consome apenas o gate por IP e responde 422"
    },
    {
     "file": "supabase/functions/auth-login/index.test.ts",
@@ -258548,7 +258778,7 @@
    },
    {
     "file": "supabase/functions/automation-suggest-reply/index.test.ts",
-    "name": "contact_id ausente ou fora do formato UUID é recusado (400) sem tocar no banco"
+    "name": "contact_id ausente ou fora do formato UUID é recusado (422) sem tocar no banco"
    },
    {
     "file": "supabase/functions/automation-suggest-reply/index.test.ts",
@@ -259040,7 +259270,7 @@
    },
    {
     "file": "supabase/functions/copilot-live/index.test.ts",
-    "name": "copilot-live: tick sem conversation_id devolve 400 sem gravar sessão"
+    "name": "copilot-live: tick sem conversation_id devolve 422 sem gravar sessão"
    },
    {
     "file": "supabase/functions/copilot-live/index.test.ts",
@@ -259152,23 +259382,23 @@
    },
    {
     "file": "supabase/functions/create-user/index.test.ts",
-    "name": "R2-AUTH-016c (m): senha sem maiúscula -> 400 e não cria usuário"
+    "name": "R2-AUTH-016c (m): senha sem maiúscula -> 422 e não cria usuário"
    },
    {
     "file": "supabase/functions/create-user/index.test.ts",
-    "name": "R2-AUTH-016c (m): senha sem minúscula -> 400 e não cria usuário"
+    "name": "R2-AUTH-016c (m): senha sem minúscula -> 422 e não cria usuário"
    },
    {
     "file": "supabase/functions/create-user/index.test.ts",
-    "name": "R2-AUTH-016c (m): senha sem número -> 400 e não cria usuário"
+    "name": "R2-AUTH-016c (m): senha sem número -> 422 e não cria usuário"
    },
    {
     "file": "supabase/functions/create-user/index.test.ts",
-    "name": "R2-AUTH-016c (m): senha sem caractere especial -> 400 e não cria usuário"
+    "name": "R2-AUTH-016c (m): senha sem caractere especial -> 422 e não cria usuário"
    },
    {
     "file": "supabase/functions/create-user/index.test.ts",
-    "name": "R2-AUTH-016c (m): senha curta (6) -> 400 e não cria usuário"
+    "name": "R2-AUTH-016c (m): senha curta (6) -> 422 e não cria usuário"
    },
    {
     "file": "supabase/functions/create-user/index.test.ts",
@@ -259456,7 +259686,7 @@
    },
    {
     "file": "supabase/functions/csp-report/index.test.ts",
-    "name": "csp-report: entrada inválida (JSON quebrado ou sem relatório) devolve 400"
+    "name": "csp-report: entrada inválida (JSON quebrado ou sem relatório) devolve 422"
    },
    {
     "file": "supabase/functions/csp-report/index.test.ts",
@@ -259640,7 +259870,7 @@
    },
    {
     "file": "supabase/functions/elevenlabs-sts/index.test.ts",
-    "name": "IA-122: arquivo vazio -> 400"
+    "name": "IA-122: arquivo vazio -> 422"
    },
    {
     "file": "supabase/functions/elevenlabs-sts/index.test.ts",
@@ -259660,11 +259890,11 @@
    },
    {
     "file": "supabase/functions/elevenlabs-sts/index.test.ts",
-    "name": "SL-008 (B4): voz fora da lista fechada -> 400 antes do POST ao provedor"
+    "name": "SL-008 (B4): voz fora da lista fechada -> 422 antes do POST ao provedor"
    },
    {
     "file": "supabase/functions/elevenlabs-sts/index.test.ts",
-    "name": "SL-008 (B4): modelo fora da lista -> 400 antes do POST, mesmo com voz do catálogo"
+    "name": "SL-008 (B4): modelo fora da lista -> 422 antes do POST, mesmo com voz do catálogo"
    },
    {
     "file": "supabase/functions/elevenlabs-sts/index.test.ts",
@@ -260300,15 +260530,19 @@
    },
    {
     "file": "supabase/functions/evolution-sync/index.test.ts",
-    "name": "instanceName inválido (path traversal) devolve 400"
+    "name": "instanceName inválido (path traversal) devolve 422"
    },
    {
     "file": "supabase/functions/evolution-sync/index.test.ts",
-    "name": "instanceName ausente devolve 400"
+    "name": "instanceName ausente devolve 422"
    },
    {
     "file": "supabase/functions/evolution-sync/index.test.ts",
-    "name": "instanceName acima de 40 caracteres devolve 400"
+    "name": "instanceName acima de 40 caracteres devolve 422"
+   },
+   {
+    "file": "supabase/functions/evolution-sync/index.test.ts",
+    "name": "ação desconhecida e JSON malformado devolvem 422 no envelope único"
    },
    {
     "file": "supabase/functions/evolution-sync/index.test.ts",
@@ -260436,7 +260670,7 @@
    },
    {
     "file": "supabase/functions/external-db-proxy/index.test.ts",
-    "name": "SEC-EDGE_FUNCTIONS-02: update continua com validação (400) antes do papel (403)"
+    "name": "SEC-EDGE_FUNCTIONS-02: update continua com validação (422) antes do papel (403)"
    },
    {
     "file": "supabase/functions/external-db-proxy/index.test.ts",
@@ -260561,6 +260795,14 @@
    {
     "file": "supabase/functions/external-send-message/index.test.ts",
     "name": "repeticao recusada diz se a primeira ja saiu ou ainda esta saindo"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "payload invalido: v1 segue 400 com texto; v2 responde 422 com os campos"
+   },
+   {
+    "file": "supabase/functions/external-send-message/index.test.ts",
+    "name": "v2 com chave errada continua 401, sem revelar o contrato"
    },
    {
     "file": "supabase/functions/fetch-link-preview/index.test.ts",
@@ -260736,7 +260978,7 @@
    },
    {
     "file": "supabase/functions/get-call-recording/index.test.ts",
-    "name": "item 62: sem callId responde 400"
+    "name": "item 62: sem callId responde 422"
    },
    {
     "file": "supabase/functions/get-call-recording/index.test.ts",
@@ -261059,6 +261301,10 @@
     "name": "gmail-webhook history 404 atrasado: cursor já movido não é sobrescrito (CAS não casa)"
    },
    {
+    "file": "supabase/functions/gmail-webhook/history-404-cas.test.ts",
+    "name": "gmail-webhook payload inválido: v1 confirma com 200, v2 recusa com 422 e campo"
+   },
+   {
     "file": "supabase/functions/gmail-webhook/history-pagination-cas.test.ts",
     "name": "gmail-webhook history.list paginado: mensagem da SEGUNDA página não é perdida"
    },
@@ -261101,6 +261347,10 @@
    {
     "file": "supabase/functions/integration-messages/index.test.ts",
     "name": "send-text para grupo de trabalho preserva o JID @g.us"
+   },
+   {
+    "file": "supabase/functions/integration-messages/index.test.ts",
+    "name": "v2: payload invalido e 422 no envelope unico; valido envia igual a v1"
    },
    {
     "file": "supabase/functions/integration-messages/index.test.ts",
@@ -261176,7 +261426,7 @@
    },
    {
     "file": "supabase/functions/invite-user/index.test.ts",
-    "name": "invite-user: campo extra no corpo → 400 (schema estrito) e nenhum convite"
+    "name": "invite-user: campo extra no corpo → 422 (schema estrito) e nenhum convite"
    },
    {
     "file": "supabase/functions/message-delivery/index.test.ts",
@@ -261696,7 +261946,7 @@
    },
    {
     "file": "supabase/functions/multiplix-dispatch/actions/__tests__/audience.test.ts",
-    "name": "F47: payload inválido responde 400 nomeado, não 500"
+    "name": "F47: payload inválido responde 422 nomeado, não 500"
    },
    {
     "file": "supabase/functions/multiplix-dispatch/actions/__tests__/audience.test.ts",
@@ -261756,7 +262006,7 @@
    },
    {
     "file": "supabase/functions/multiplix-dispatch/actions/__tests__/blocks.test.ts",
-    "name": "F45: payload invalido vira multiplix_block_invalid (nunca 500)"
+    "name": "F45: payload invalido vira 422 com o campo (nunca 500)"
    },
    {
     "file": "supabase/functions/multiplix-dispatch/actions/__tests__/inspect.test.ts",
@@ -261904,7 +262154,7 @@
    },
    {
     "file": "supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts",
-    "name": "dispatch.list paginacao: limit acima de 200 e recusado com 400 (sem tocar o banco)"
+    "name": "dispatch.list paginacao: limit acima de 200 e recusado com 422 (sem tocar o banco)"
    },
    {
     "file": "supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts",
@@ -261948,11 +262198,11 @@
    },
    {
     "file": "supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts",
-    "name": "recipients.list: limit acima de 1000 e recusado com 400"
+    "name": "recipients.list: limit acima de 1000 e recusado com 422"
    },
    {
     "file": "supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts",
-    "name": "recipients.list: payload sem dispatch_id valido -> 400"
+    "name": "recipients.list: payload sem dispatch_id valido -> 422"
    },
    {
     "file": "supabase/functions/multiplix-send/index.test.ts",
@@ -262320,7 +262570,7 @@
    },
    {
     "file": "supabase/functions/multiplix-voices/index.test.ts",
-    "name": "F64 handler: acao fora do contrato devolve 400"
+    "name": "F64 handler: acao fora do contrato devolve 422"
    },
    {
     "file": "supabase/functions/multiplix-voices/index.test.ts",
@@ -262344,7 +262594,7 @@
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
-    "name": "CT-77 ação desconhecida devolve 400 Invalid request"
+    "name": "CT-77 ação desconhecida devolve 422 no envelope único"
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
@@ -262368,7 +262618,7 @@
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
-    "name": "CT-77 list_products parâmetro inválido (limit fora do range) devolve 400"
+    "name": "CT-77 list_products parâmetro inválido (limit fora do range) devolve 422"
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
@@ -262380,7 +262630,7 @@
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
-    "name": "CT-77 get_product id fora do formato UUID devolve 400 antes de consultar"
+    "name": "CT-77 get_product id fora do formato UUID devolve 422 antes de consultar"
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
@@ -262440,11 +262690,11 @@
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
-    "name": "CT-19 fail-closed: JSON malformado devolve 500, consome o teto global e a 61ª vira 429"
+    "name": "CT-19 fail-closed: JSON malformado devolve 422, consome o teto global e a 61ª vira 429"
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
-    "name": "CT-19 ordem: ação válida acima do teto global continua passando; inválida abaixo dele devolve 400"
+    "name": "CT-19 ordem: ação válida acima do teto global continua passando; inválida abaixo dele devolve 422"
    },
    {
     "file": "supabase/functions/promogifts-catalog/index.actions.test.ts",
@@ -262563,6 +262813,10 @@
     "name": "R2-API-034: lote multi-conexao baixa cada audio na instancia da SUA conexao"
    },
    {
+    "file": "supabase/functions/recover-corrupted-audios/index.test.ts",
+    "name": "payload inválido ou malformado -> 422 e nenhuma varredura"
+   },
+   {
     "file": "supabase/functions/recover-message-media/index.test.ts",
     "name": "ok — baixa da Evolução, grava a URL permanente e atualiza a mensagem"
    },
@@ -262612,7 +262866,7 @@
    },
    {
     "file": "supabase/functions/recover-message-media/index.test.ts",
-    "name": "negado — message_id inválido: 400, nenhuma leitura"
+    "name": "negado — message_id inválido: 422, nenhuma leitura"
    },
    {
     "file": "supabase/functions/recover-message-media/index.test.ts",
@@ -263392,6 +263646,10 @@
    },
    {
     "file": "supabase/functions/talkx-link/index.test.ts",
+    "name": "POST v2: payload inválido devolve 422 no envelope único, só depois da assinatura"
+   },
+   {
+    "file": "supabase/functions/talkx-link/index.test.ts",
     "name": "POST com source inválido devolve 400 com a lista aceita, sem chamar a RPC"
    },
    {
@@ -263656,7 +263914,7 @@
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
-    "name": "auth: Bearer com service-role key correta → passa auth, chega no 400 de campaignId ausente"
+    "name": "auth: Bearer com service-role key correta → passa auth, chega no 422 de campaignId ausente"
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
@@ -263668,11 +263926,11 @@
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
-    "name": "auth: Bearer com JWT válido e role admin → passa auth, chega no 400 de campaignId ausente"
+    "name": "auth: Bearer com JWT válido e role admin → passa auth, chega no 422 de campaignId ausente"
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
-    "name": "auth: Bearer com JWT válido e role supervisor → passa auth, chega no 400 de campaignId ausente"
+    "name": "auth: Bearer com JWT válido e role supervisor → passa auth, chega no 422 de campaignId ausente"
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
@@ -263692,7 +263950,7 @@
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
-    "name": "dispatch/test: sem connectionId → 400 connectionId obrigatorio"
+    "name": "dispatch/test: sem connectionId → 422 connectionId obrigatorio"
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
@@ -263720,7 +263978,7 @@
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
-    "name": "dispatch/resume: ação não implementada → 400 Invalid campaign action"
+    "name": "dispatch/resume: ação não implementada → 422 Invalid campaign action"
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
@@ -263796,7 +264054,7 @@
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
-    "name": "X025 pause: motivo acima de 500 caracteres → 400 e nenhuma transição"
+    "name": "X025 pause: motivo acima de 500 caracteres → 422 e nenhuma transição"
    },
    {
     "file": "supabase/functions/talkx-send/index.test.ts",
@@ -264060,7 +264318,7 @@
    },
    {
     "file": "supabase/functions/voice-agent/index.test.ts",
-    "name": "voice-agent: transcrição ausente, vazia ou longa demais devolve 400 sem chamar o provedor"
+    "name": "voice-agent: transcrição ausente, vazia ou longa demais devolve 422 sem chamar o provedor"
    },
    {
     "file": "supabase/functions/voice-agent/index.test.ts",
@@ -264100,7 +264358,7 @@
    },
    {
     "file": "supabase/functions/voice-changer/index.test.ts",
-    "name": "G3: arquivo vazio -> 400 e não toca o provedor"
+    "name": "G3: arquivo vazio -> 422 e não toca o provedor"
    },
    {
     "file": "supabase/functions/voice-changer/index.test.ts",
@@ -264108,7 +264366,7 @@
    },
    {
     "file": "supabase/functions/voice-changer/index.test.ts",
-    "name": "G3: preset fora do catálogo -> 400 ANTES do provedor"
+    "name": "G3: preset fora do catálogo -> 422 ANTES do provedor"
    },
    {
     "file": "supabase/functions/voice-changer/index.test.ts",
@@ -264364,7 +264622,7 @@
    },
    {
     "file": "supabase/functions/webhook-diagnostic/selftest.test.ts",
-    "name": "selftest: sem instanceName é 400 (nada a testar)"
+    "name": "selftest: sem instanceName é 422 (nada a testar)"
    },
    {
     "file": "supabase/functions/webhook-diagnostic/selftest.test.ts",
@@ -264449,6 +264707,14 @@
    {
     "file": "supabase/functions/whatsapp-webhook/index.test.ts",
     "name": "(k) mensagem comum nao publica evento"
+   },
+   {
+    "file": "supabase/functions/whatsapp-webhook/index.test.ts",
+    "name": "(l) payload inválido: v1 confirma com 200 e v2 recusa com 422 e a lista de campos"
+   },
+   {
+    "file": "supabase/functions/whatsapp-webhook/index.test.ts",
+    "name": "(m) v2 sem assinatura continua 401: a versão não pula a autenticação"
    },
    {
     "file": "tests/contracts/_adv_edge_legacy_producers.test.ts",
@@ -267499,6 +267765,18 @@
     "name": "os três prints do E65 estão no repo e têm a largura que a etapa pede"
    },
    {
+    "file": "tests/contracts/edge-validation-coverage.contract.test.ts",
+    "name": "cobertura de validação das Edge Functions"
+   },
+   {
+    "file": "tests/contracts/edge-validation-coverage.contract.test.ts",
+    "name": "toda função valida o payload ou é isenta com motivo"
+   },
+   {
+    "file": "tests/contracts/edge-validation-coverage.contract.test.ts",
+    "name": "isenta por não ler o corpo realmente não lê"
+   },
+   {
     "file": "tests/contracts/email-sender-domains.contract.test.ts",
     "name": "contrato: remetente de e-mail sempre no domínio do projeto"
    },
@@ -268288,7 +268566,7 @@
    },
    {
     "file": "tests/contracts/multiplix-dispatch-audience-saved.contract.test.ts",
-    "name": "recusa payload invalido com 400 nomeado (kind, schema strict)"
+    "name": "recusa payload invalido com 422 nomeado (kind, schema strict)"
    },
    {
     "file": "tests/contracts/multiplix-dispatch-audience-saved.contract.test.ts",
@@ -268320,7 +268598,7 @@
    },
    {
     "file": "tests/contracts/multiplix-dispatch-audience-saved.contract.test.ts",
-    "name": "publico inexistente/nao acessivel responde 404 IGUAL e payload invalido responde 400"
+    "name": "publico inexistente/nao acessivel responde 404 IGUAL e payload invalido responde 422"
    },
    {
     "file": "tests/contracts/multiplix-dispatch-audience-saved.contract.test.ts",
@@ -268332,7 +268610,7 @@
    },
    {
     "file": "tests/contracts/multiplix-dispatch-audience-saved.contract.test.ts",
-    "name": "publico vazio (sem audience_id, filtros ou ids) responde 400"
+    "name": "publico vazio (sem audience_id, filtros ou ids) responde 422"
    },
    {
     "file": "tests/contracts/multiplix-docs.contract.test.ts",
@@ -268593,6 +268871,62 @@
    {
     "file": "tests/contracts/pdfjs-sob-demanda.contract.test.ts",
     "name": "pdfjs-dist está em dependencies (bundle do app), nunca em devDependencies"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "request-contracts: contrato de cada requisição"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "nenhum schema exportado ficou sem caso"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "aceita o payload válido"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "recusa ${tipo} apontando o campo"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "recusa corpo ausente ou que não é objeto"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "helpers"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "rejectField devolve o mesmo envelope"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "readJsonBody nunca lança"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "readOptionalJsonBody: vazio vale {}, malformado segue recusado"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "versionamento v1/v2"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "whatsapp: tudo que a v2 aceita a v1 também aceita"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "whatsapp: lote vazio passa na v1 e é recusado só na v2"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "external-send-message v2 aceita cada ação que a v1 já atende"
+   },
+   {
+    "file": "tests/contracts/request-contracts.contract.test.ts",
+    "name": "withContractHeaders carimba a versão sem mexer em status nem corpo"
    },
    {
     "file": "tests/contracts/requireauth-network-policy.contract.test.ts",
@@ -269148,6 +269482,10 @@
    },
    {
     "file": "tests/contracts/webhooks-versioning.contract.test.ts",
+    "name": "com sunset anunciado, só a v1 avisa a data (HTTP-date, RFC 8594)"
+   },
+   {
+    "file": "tests/contracts/webhooks-versioning.contract.test.ts",
     "name": "evolution-webhook: retrocompatibilidade v1 enquanto v2 endurece"
    },
    {
@@ -269231,6 +269569,26 @@
    {
     "file": "src/lib/calls/tabLeaderStore.ts",
     "event": "RELEASE"
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "event": "cancel"
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "event": "pause"
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "event": "retry"
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "event": "selftest"
+   },
+   {
+    "file": "supabase/functions/_shared/request-contracts.ts",
+    "event": "test"
    },
    {
     "file": "supabase/functions/elevenlabs-webhook/index.ts",
@@ -357582,7 +357940,7 @@
   },
   "src/components/admin/useAdminData.ts": {
    "path": "src/components/admin/useAdminData.ts",
-   "lines": 533,
+   "lines": 537,
    "exports": [
     "interface UserWithRole",
     "interface AuditLog",
@@ -357712,7 +358070,8 @@
     "em profiles.avatar_url (o bucket é privado e a URL assinada expira). */",
     "R2-AUTH-004 (item 6): desativar deve depender da operação server-side",
     "Guarda o caminho do arquivo (não a URL assinada, que expira)",
-    "Guarda o caminho do arquivo (não a URL assinada, que expira)"
+    "Guarda o caminho do arquivo (não a URL assinada, que expira)",
+    "A senha tem várias regras: mostra a que falhou, não só o tamanho mínimo."
    ],
    "hooks": [
     "useAdminData"
@@ -358782,7 +359141,7 @@
   },
   "src/components/admin/__tests__/useAdminDataCreateUser.test.ts": {
    "path": "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
-   "lines": 249,
+   "lines": 263,
    "is_test": true,
    "tests": [
     "useAdminData.handleCreateUser — camada de Edge padrão",
@@ -358793,6 +359152,7 @@
     "em 401 cujo refresh falha não repete a chamada e devolve erro geral",
     "corpo de erro não-JSON (HTML de proxy) não quebra e cai na mensagem geral",
     "a tentativa seguinte limpa o erro por campo da anterior",
+    "envelope 422 no campo %s aponta o campo certo na tela",
     "mapCreateUserError classifica sem mostrar a mensagem crua do servidor"
    ]
   },
@@ -358991,7 +359351,7 @@
   },
   "src/components/agents/inviteErrors.ts": {
    "path": "src/components/agents/inviteErrors.ts",
-   "lines": 60,
+   "lines": 59,
    "exports": [
     "function readInviteFailure",
     "function describeInviteError"
@@ -359105,7 +359465,7 @@
   },
   "src/components/agents/__tests__/InviteAgentDialog.test.tsx": {
    "path": "src/components/agents/__tests__/InviteAgentDialog.test.tsx",
-   "lines": 222,
+   "lines": 241,
    "is_test": true,
    "tests": [
     "InviteAgentDialog — convite pela Edge invite-user",
@@ -359115,6 +359475,7 @@
     "não dispara o envio sem email preenchido",
     "403 mostra a explicação do servidor e mantém o diálogo aberto",
     "429 explica o limite de tentativas",
+    "422 de validação mostra a mensagem do campo recusado",
     "domínio recusado vira mensagem de domínio não confiável",
     "e-mail já cadastrado (mensagem do GoTrue em inglês) vira frase em pt-BR",
     "falha do servidor e queda de rede têm mensagem própria",
@@ -373437,7 +373798,7 @@
   },
   "src/components/inbox/VoiceChanger.tsx": {
    "path": "src/components/inbox/VoiceChanger.tsx",
-   "lines": 355,
+   "lines": 356,
    "exports": [
     "function VoiceChanger"
    ],
@@ -373469,7 +373830,7 @@
   },
   "src/components/inbox/VoiceChangerPicker.tsx": {
    "path": "src/components/inbox/VoiceChangerPicker.tsx",
-   "lines": 510,
+   "lines": 511,
    "exports": [
     "function VoiceChangerPicker"
    ],
@@ -400077,7 +400438,7 @@
   },
   "src/components/talkx/__tests__/TalkXTestSendCard.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXTestSendCard.test.tsx",
-   "lines": 131,
+   "lines": 136,
    "is_test": true,
    "rule_comments": [
     "com o id do provedor e o motivo real da recusa (ex.: limite X067 de 5 testes)."
@@ -400088,6 +400449,7 @@
     "recusa número curto, longo ou vazio",
     "testSendErrorMessage",
     "usa o motivo do corpo da Edge (429 do limite X067)",
+    "envelope 422 mostra o motivo do campo recusado",
     "cai na mensagem do erro quando não há corpo legível",
     "TalkXTestSendCard",
     "bloqueia o envio sem conexão de WhatsApp",
@@ -404030,7 +404392,7 @@
   },
   "src/components/talkx/tracking/talkxTestSend.ts": {
    "path": "src/components/talkx/tracking/talkxTestSend.ts",
-   "lines": 36,
+   "lines": 38,
    "exports": [
     "function validTestPhone",
     "function testSendErrorMessage"
@@ -404039,7 +404401,7 @@
     "talkxTestSend.ts — E47/X067: regra pura do envio de teste da campanha.",
     "// O caminho `action: \"test\"` da edge `talkx-send` já existia (limite X067 de 5 testes",
     "validação do número e a leitura da mensagem de erro da Edge, para o card",
-    "`{ error }` no corpo (ex.: 429 \"Limite de envios de teste atingido\") e o"
+    "`{ error }` ou o envelope 422 no corpo (ex.: 429 \"Limite de envios de teste atingido\") e o"
    ],
    "doc": "talkxTestSend.ts — E47/X067: regra pura do envio de teste da campanha. O caminho `action: \"test\"` da edge `talkx-send` já existia (limite X067 de 5 testes por 10 minutos, mídia assinada, idempotência IA-047 via `talkx_test_send_claims` e auditoria em `talkx_test_sends`), mas nenhuma tela da CAMPANHA …",
    "calc_fns": [
@@ -432752,7 +433114,7 @@
   },
   "src/hooks/integrations/useTalkXTemplates.ts": {
    "path": "src/hooks/integrations/useTalkXTemplates.ts",
-   "lines": 453,
+   "lines": 454,
    "exports": [
     "interface TalkXTemplate",
     "type TemplateInput",
@@ -440156,7 +440518,7 @@
   },
   "src/hooks/talkx/useTalkxAi.ts": {
    "path": "src/hooks/talkx/useTalkxAi.ts",
-   "lines": 114,
+   "lines": 118,
    "exports": [
     "const TALKX_AI_KINDS",
     "type TalkxAiKind",
@@ -440241,11 +440603,12 @@
   },
   "src/hooks/talkx/__tests__/useTalkxAi.test.ts": {
    "path": "src/hooks/talkx/__tests__/useTalkxAi.test.ts",
-   "lines": 125,
+   "lines": 134,
    "is_test": true,
    "tests": [
     "pedirTalkxAi — tradução das recusas da edge",
     "pede message_variation no formato que a edge valida (kind + input.texto)",
+    "422 de validação usa o motivo do campo recusado",
     "propaga entity_type/entity_id quando o chamador informa a origem",
     "cache de 24 h é tratado como sucesso, com o mesmo output da chamada paga",
     "ai_disabled vira texto de ajuste, não erro genérico",
@@ -442046,7 +442409,7 @@
   },
   "src/hooks/ui/useKeyboardNavigation.ts": {
    "path": "src/hooks/ui/useKeyboardNavigation.ts",
-   "lines": 40
+   "lines": 59
   },
   "src/hooks/ui/useKeyboardShortcuts.ts": {
    "path": "src/hooks/ui/useKeyboardShortcuts.ts",
@@ -442603,6 +442966,18 @@
     "trata o limite de 50px: exatamente 50 fecha, 51 abre",
     "nunca devolve altura negativa (viewport maior que a janela)",
     "remove os listeners de resize e scroll ao desmontar"
+   ]
+  },
+  "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx": {
+   "path": "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "useKeyboardNavigation — Esc",
+    "volta de tela quando não há nada aberto",
+    "com janela aberta, fecha só a janela",
+    "não volta de tela com %s que já fechou ao tratar o Esc",
+    "respeita o Esc já tratado por outro componente"
    ]
   },
   "src/hooks/ui/__tests__/useMediaQuery.test.ts": {
@@ -443620,7 +443995,7 @@
   },
   "src/lib/crmIntegration.ts": {
    "path": "src/lib/crmIntegration.ts",
-   "lines": 42,
+   "lines": 43,
    "exports": [
     "type CRMIntegrationAction",
     "interface CRMIntegrationResponse",
@@ -444508,7 +444883,7 @@
   },
   "src/lib/invokeEdge.ts": {
    "path": "src/lib/invokeEdge.ts",
-   "lines": 266,
+   "lines": 278,
    "exports": [
     "const CORRELATION_HEADER",
     "const REQUEST_ID_HEADER",
@@ -444516,6 +444891,7 @@
     "function makeTraceparent",
     "interface EdgeTraceHeaders",
     "function buildEdgeTraceHeaders",
+    "function edgeErrorText",
     "const EDGE_ERROR_NETWORK",
     "const EDGE_ERROR_UNKNOWN",
     "interface ParsedEdgeError",
@@ -447423,13 +447799,15 @@
   },
   "src/lib/__tests__/invokeEdge.erro.test.ts": {
    "path": "src/lib/__tests__/invokeEdge.erro.test.ts",
-   "lines": 135,
+   "lines": 145,
    "is_test": true,
    "errors": [
     "not json"
    ],
    "doc": "Leitor único do corpo de erro das Edge Functions. CRITÉRIO DE PRONTO deste cartão: o erro do cliente carrega o código do servidor em vez do genérico \"Edge Function returned a non-2xx status code\", e existe UMA só cópia do parser. Este teste prova as duas pontas: 1. `parseEdgeError` reconhece o envel …",
    "tests": [
+    "edgeErrorText — corpo lido por fetch direto",
+    "lê texto simples, o campo recusado do 422 e ignora o que não é texto",
     "parseEdgeError — código do servidor em vez de ",
     "lê o envelope canônico ",
     "lê o código plano ",
@@ -449344,7 +449722,7 @@
   },
   "src/lib/assistant/askGateway.ts": {
    "path": "src/lib/assistant/askGateway.ts",
-   "lines": 92,
+   "lines": 93,
    "exports": [
     "interface GatewaySource",
     "interface GatewayAnswer",
@@ -460097,7 +460475,7 @@
   },
   "supabase/functions/_shared/contract-kit.ts": {
    "path": "supabase/functions/_shared/contract-kit.ts",
-   "lines": 124,
+   "lines": 132,
    "exports": [
     "interface VersionedSchemas",
     "type SchemaInput",
@@ -460105,6 +460483,7 @@
     "interface ParseFail",
     "type ParseResult",
     "function contractHeaders",
+    "function withContractHeaders",
     "function parseOrReject"
    ],
    "rule_comments": [
@@ -460114,7 +460493,7 @@
   },
   "supabase/functions/_shared/contracts.ts": {
    "path": "supabase/functions/_shared/contracts.ts",
-   "lines": 44,
+   "lines": 47,
    "exports": [
     "type ContractVersion",
     "const V1_SUNSET",
@@ -463238,6 +463617,295 @@
     "JSON (`\"token\":\"x\"`) e query (`token=x`) caem na mesma regra."
    ],
    "doc": "IA-059 — documento e cartão não podem sair das edges em log. L-40 — e também não podem sair para o provedor de IA. Mesmas regras de `mascararParaIA` (src/hooks/copilot/useDataMasking.ts), para o servidor e o navegador mascararem igual."
+  },
+  "supabase/functions/_shared/request-contracts.ts": {
+   "path": "supabase/functions/_shared/request-contracts.ts",
+   "lines": 440,
+   "exports": [
+    "function rejectField",
+    "function readJsonBody",
+    "function readOptionalJsonBody",
+    "const AiKbIngestSchema",
+    "const AssistantGatewaySchema",
+    "const AutomationSuggestReplySchema",
+    "const ClienteRespondeuDestinoSchema",
+    "const CopilotLiveTickSchema",
+    "const CspReportSchema",
+    "const FetchLinkPreviewSchema",
+    "const GetCallRecordingSchema",
+    "const MessageDeliverySchema",
+    "const MultiplixSendSchema",
+    "const TalkxReportSchema",
+    "const VoiceCopilotActionSchema",
+    "const RecoverCorruptedAudiosSchema",
+    "const RecoverMessageMediaSchema",
+    "const VoiceAgentTranscriptSchema",
+    "const WebhookDiagnosticSchema",
+    "const WebhookReplaySchema",
+    "const ConnectionHealthCheckSchema",
+    "const EvolutionSyncSchema",
+    "const ExternalDbReadSchema",
+    "const ExternalDbUpdateSchema",
+    "const InviteUserSchema",
+    "const CreateUserSchema",
+    "const TalkxSendSchema",
+    "const TalkxConversionV2Schema",
+    "const GmailPubSubSchema",
+    "const GmailNotificationSchema",
+    "const IntegrationSendTextV2Schema",
+    "const IntegrationSendMediaV2Schema",
+    "const CrmEmailContactContextSchema",
+    "const CrmLinkEmailContactCompanySchema",
+    "const CrmContactBatchSchema",
+    "const CrmEnqueueSyncSchema",
+    "const WhatsAppWebhookV1Schema",
+    "const WhatsAppWebhookV2Schema",
+    "const ExternalSendMessageV2Schema"
+   ],
+   "zod": [
+    {
+     "name": "AiKbIngestSchema",
+     "kind": "object",
+     "body": "{ fileId: z.string().uuid('fileId invalido'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "AssistantGatewaySchema",
+     "kind": "object",
+     "body": "{ query: z.string({ required_error: \"Informe o pedido em 'query'.\" }).trim().min(1, \"Informe o pedido em 'query'.\"), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "AutomationSuggestReplySchema",
+     "kind": "object",
+     "body": "{ contact_id: z.string().uuid('contact_id ausente ou inválido.'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ClienteRespondeuDestinoSchema",
+     "kind": "object",
+     "body": "{ sistema: z.string().trim().regex( /^[a-z][a-z0-9_-]{1,40}$/, 'sistema deve casar ^[a-z][a-z0-9_-]{1,40}$ (minimo 2 caracteres).', ), url: z.string().trim().regex(/^https:\\/\\//, 'url deve comecar com https://.'), segredo: z.string().min(32, 'segredo deve ter ao menos 32 caracteres.'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "CopilotLiveTickSchema",
+     "kind": "object",
+     "body": "{ conversation_id: z.string().min(1, 'conversation_id is required'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "CspReportSchema",
+     "kind": "union",
+     "body": "[ z.object({ 'csp-report': z.record(z.unknown()) }).passthrough(), z.array(z.unknown()).min(1), ]",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "FetchLinkPreviewSchema",
+     "kind": "object",
+     "body": "{ url: z.string().min(1, 'Missing \"url\" string in body'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "GetCallRecordingSchema",
+     "kind": "object",
+     "body": "{ callId: z.string({ invalid_type_error: 'callId obrigatorio' }).min(1, 'callId obrigatorio'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "MessageDeliverySchema",
+     "kind": "object",
+     "body": "{ messageId: z.string().uuid('messageId must be a UUID'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "MultiplixSendSchema",
+     "kind": "object",
+     "body": "{ dispatchId: z.string().min(1, 'dispatchId required'), action: z.enum(['start', 'pause', 'cancel']).nullish(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "TalkxReportSchema",
+     "kind": "object",
+     "body": "{ campaignId: z.string().min(1, 'missing_campaignId'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "VoiceCopilotActionSchema",
+     "kind": "object",
+     "body": "{ action: z.string().min(1), params: z.record(z.unknown()).nullish(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RecoverCorruptedAudiosSchema",
+     "kind": "object",
+     "body": "{ batch_size: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), dry_run: z.boolean().optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RecoverMessageMediaSchema",
+     "kind": "object",
+     "body": "{ message_id: z.string().uuid('message_id inválido'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "VoiceAgentTranscriptSchema",
+     "kind": "object",
+     "body": "{ transcript: texto(2000), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "WebhookDiagnosticSchema",
+     "kind": "object",
+     "body": "{ action: z.string().min(1).nullish(), instanceName: z.string().nullish(), }",
+     "refines": [
+      "instanceName é obrigatório para o autoteste."
+     ],
+     "chain": [
+      "superRefine"
+     ]
+    },
+    {
+     "name": "WebhookReplaySchema",
+     "kind": "object",
+     "body": "{ limit: z.number().nullish(), endpoint: texto(200).nullish(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ConnectionHealthCheckSchema",
+     "kind": "object",
+     "body": "{ instanceName: z.string().trim() .refine((nome) => nome === '' || INSTANCE_NAME_RE.test(nome), 'Nome de instância inválido.') .nullish(), }",
+     "refines": [
+      "Nome de instância inválido."
+     ],
+     "chain": []
+    },
+    {
+     "name": "EvolutionSyncSchema",
+     "kind": "object",
+     "body": "{ action: z.enum(EVOLUTION_SYNC_ACTIONS).nullish(), instanceName: z.string().nullish(), contactPhone: z.string().optional(), webhookUrl: z.string().optional(), }",
+     "refines": [
+      "contactPhone é obrigatório para sync-messages"
+     ],
+     "chain": [
+      "superRefine"
+     ]
+    },
+    {
+     "name": "ExternalDbReadSchema",
+     "kind": "object",
+     "body": "{ action: z.undefined({ invalid_type_error: 'Action is not allowed' }), table: z.enum(['evolution_contacts', 'evolution_messages', 'media_quarantine']), // Z018: `select` com `(` permitiria injeção de função PostgREST. select: z.string().refine((v) => !v.includes('('), 'Invalid select parameter').optional(), countMode: z.enum(['exact', 'planned', 'estimated']).optional(), filters: z.array(z.object({ column: identificador('Invalid filter'), operator: z.enum(['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in']), value: z.unknown(), })).optional(), order: z.object({ column: identificador('Invalid order parameter'), ascending: z.boolean().nullish(), }).optional(), }",
+     "refines": [
+      "Invalid select parameter"
+     ],
+     "chain": []
+    },
+    {
+     "name": "ExternalDbUpdateSchema",
+     "kind": "object",
+     "body": "{ action: z.literal('update'), table: z.literal('media_quarantine'), data: z.object({ decision: z.enum(['allowed', 'deleted', 'whitelisted']), reviewed_at: z.unknown(), }).strict(), match: z.object({ id: z.string().min(1) }).strict(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "InviteUserSchema",
+     "kind": "object",
+     "body": "{ email: z.string().email('Email inválido').max(255), role: z.enum(PAPEIS).optional().default('agent'), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "CreateUserSchema",
+     "kind": "object",
+     "body": "{ email: z.string().email('Email inválido').max(255), // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx / // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial. // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge // criava conta com senha fora da política. Mesmas mensagens pt-BR do app, // na mesma ordem das regras. password: z .string() .min(8, 'Mínimo 8 caracteres') .max(128) .regex(/[A-Z]/, 'Deve conter letra maiúscula') .regex(/[a-z]/, 'Deve conter letra minúscula') .regex(/[0-9]/, 'Deve conter número') .regex(/[^A-Za-z0-9]/, 'Deve conter caractere especial'), name: z.string().min(1, 'Nome é obrigatório').max(255), nickname: z.string().max(100).optional(), signature: z.string().max(500).optional(), job_title: z.string().max(255).opti …",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "TalkxSendSchema",
+     "kind": "object",
+     "body": "{ action: z.enum(['test', 'retry', 'start', 'pause', 'cancel', 'continue'], { errorMap: () => ({ message: 'Invalid campaign action' }), }).nullish(), campaignId: z.string().nullish(), recipientId: z.string().nullish(), templateContent: z.string().nullish(), phone: z.string().nullish(), connectionId: z.string().nullish(), mediaUrl: z.string().nullish(), mediaType: z.string().nullish(), idempotencyKey: z.string().nullish(), reason: z.string().nullish(), }",
+     "refines": [
+      "templateContent obrigatorio"
+     ],
+     "chain": [
+      "superRefine"
+     ]
+    },
+    {
+     "name": "TalkxConversionV2Schema",
+     "kind": "object",
+     "body": "{ action: z.literal('convert'), recipient_id: z.string().uuid(), external_ref: z.string().trim().min(1), value: z.number().finite().min(0).nullish(), currency: z.string().nullish(), link_id: z.string().uuid().nullish(), occurred_at: z.string().nullish(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "GmailPubSubSchema",
+     "kind": "object",
+     "body": "{ message: z.object({ data: z.string().min(1), messageId: z.string().optional(), publishTime: z.string().optional(), }), subscription: z.string().optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "GmailNotificationSchema",
+     "kind": "object",
+     "body": "{ emailAddress: z.string().min(1), historyId: z.union([z.string().min(1), z.number()]), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "destinoWhatsApp",
+     "kind": "string",
+     "body": "",
+     "refines": [
+      "number deve ser telefone (10 a 15 dígitos) ou JID de grupo (@g.us)"
+     ],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "IntegrationSendTextV2Schema",
+     "kind": "object",
+     "body": "{ ...envioIntegracao, text: texto(4096), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "IntegrationSendMediaV2Schema",
+     "kind": "object",
+     "body": "{ ...envioIntegracao, media: z.string().min(1), mimetype: z.string().startsWith('image/', 'mimetype deve começar com image/'), caption: z.string().nullish(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "* Recusa UM campo que o schema não expressa (FormData, query string, regra por ação). */",
+    "* Corpo JSON ou `undefined`: JSON malformado vira recusa de validação, nunca 500. */"
+   ],
+   "doc": "Schemas de requisição das Edge Functions que validavam o corpo à mão e respondiam 400 em formatos diferentes. A resposta de recusa é sempre o envelope 422 canônico (ver docs/contracts.md). Todo `*Schema` exportado daqui precisa de caso em tests/contracts/request-contracts.contract.test.ts — o teste …",
+   "webhook_events": [
+    "cancel",
+    "pause",
+    "retry",
+    "selftest",
+    "test"
+   ]
   },
   "supabase/functions/_shared/request-policy.ts": {
    "path": "supabase/functions/_shared/request-policy.ts",
@@ -468697,7 +469365,7 @@
   },
   "supabase/functions/ai-kb-ingest/index.ts": {
    "path": "supabase/functions/ai-kb-ingest/index.ts",
-   "lines": 343,
+   "lines": 338,
    "exports": [
     "function handleAiKbIngest"
    ],
@@ -469894,7 +470562,7 @@
    ],
    "tests": [
     "401 quando o JWT não autentica",
-    "400 quando não há pedido",
+    "422 quando não há pedido",
     "503 da guarda de IA é repassado sem chamar capacidade",
     "panorama devolve resposta com >=3 fontes e a origem de cada pedaço",
     "pedido só de agenda responde sem chamar nenhuma edge de modelo",
@@ -469926,7 +470594,7 @@
   },
   "supabase/functions/assistant-gateway/index.ts": {
    "path": "supabase/functions/assistant-gateway/index.ts",
-   "lines": 563,
+   "lines": 564,
    "exports": [
     "interface ConversationMessage",
     "interface SharedContext",
@@ -470063,9 +470731,9 @@
     "sem regra ativa, o limite por IP cai no hardcoded (60/60s)",
     "conta travada responde 423 sem chamar signInWithPassword",
     "rate limit excedido responde 429 sem chamar signInWithPassword",
-    "corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 400",
-    "e-mail inválido chama o gate com p_email=null e responde 400",
-    "senha inválida chama o gate com p_email=null e responde 400",
+    "corpo inválido (JSON) consome apenas IP: gate com p_email=null, responde 422",
+    "e-mail inválido chama o gate com p_email=null e responde 422",
+    "senha inválida chama o gate com p_email=null e responde 422",
     "corpo inválido com IP no teto responde 429 (precedência preservada)",
     "erro da RPC do gate responde 500 sem detalhe interno",
     "falha no signIn registra tentativa e devolve 401",
@@ -470080,7 +470748,7 @@
     "verify: conta bloqueada responde 423 sem tocar no GoTrue nem na sessão",
     "verify: rede negada responde 403 antes de qualquer efeito",
     "verify: falha ao revogar a sessão temporária responde 503 (falha fechada)",
-    "mode desconhecido consome apenas o gate por IP e responde 400",
+    "mode desconhecido consome apenas o gate por IP e responde 422",
     "repetir mode inválido não contorna o teto persistente por IP",
     "simulação: cada falha concorrente é delegada à RPC de contador",
     "login com ",
@@ -470095,7 +470763,7 @@
   },
   "supabase/functions/auth-login/index.ts": {
    "path": "supabase/functions/auth-login/index.ts",
-   "lines": 409,
+   "lines": 414,
    "exports": [
     "interface LoginSession",
     "interface LoginAnonClient",
@@ -470292,13 +470960,13 @@
     "429 do provedor (sem BUDGET_EXCEEDED) → 429 com código rate_limited",
     "saída do modelo com forma errada não vira resposta normal (502)",
     "mais de 3 sugestões é rejeitado pelo contrato (502)",
-    "contact_id ausente ou fora do formato UUID é recusado (400) sem tocar no banco",
+    "contact_id ausente ou fora do formato UUID é recusado (422) sem tocar no banco",
     "falha de leitura das mensagens não inventa contexto: vazio (200)"
    ]
   },
   "supabase/functions/automation-suggest-reply/index.ts": {
    "path": "supabase/functions/automation-suggest-reply/index.ts",
-   "lines": 358,
+   "lines": 347,
    "exports": [
     "interface AutomationSuggestReplyDeps",
     "interface AuthedClientLike",
@@ -471132,7 +471800,7 @@
   },
   "supabase/functions/cliente-respondeu-despachar/index.test.ts": {
    "path": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
-   "lines": 217,
+   "lines": 213,
    "is_test": true,
    "params": [
     {
@@ -471158,7 +471826,7 @@
   },
   "supabase/functions/cliente-respondeu-despachar/index.ts": {
    "path": "supabase/functions/cliente-respondeu-despachar/index.ts",
-   "lines": 495,
+   "lines": 463,
    "exports": [
     "const LIMITE_PADRAO",
     "const LIMITE_MAXIMO",
@@ -471171,7 +471839,6 @@
     "function montarEvento",
     "function drenar",
     "function normalizarLimite",
-    "function validarDestino",
     "interface DestinoGravado",
     "function cadastrarDestinoNoBanco",
     "function handleClienteRespondeuDespachar"
@@ -471222,13 +471889,6 @@
    "rule_comments": [
     "sistema consumidor ativo — cobre Baileys e Cloud API (Meta) sem duplicar regra.",
     "* `limite` e inteiro em [1, LIMITE_MAXIMO]; qualquer coisa ilegivel vira o padrao. */"
-   ],
-   "calc_fns": [
-    {
-     "name": "validarDestino",
-     "params": "corpo: unknown,",
-     "body": "ok: true; destino: Destino"
-    }
    ],
    "uses_service_role": true
   },
@@ -471315,7 +471975,7 @@
   },
   "supabase/functions/connection-health-check/index.ts": {
    "path": "supabase/functions/connection-health-check/index.ts",
-   "lines": 1143,
+   "lines": 1134,
    "exports": [
     "type ReconnectDecision",
     "function decideReconnect",
@@ -471706,7 +472366,7 @@
     "copilot-live: sem Authorization devolve 401 sem rede",
     "copilot-live: JWT recusado pelo GoTrue devolve 401 sem gravar nada",
     "copilot-live: usuário sem perfil devolve 403 sem gravar nada",
-    "copilot-live: tick sem conversation_id devolve 400 sem gravar sessão",
+    "copilot-live: tick sem conversation_id devolve 422 sem gravar sessão",
     "copilot-live: caminho feliz cria a sessão, gera a sugestão e grava o insight",
     "copilot-live: provedor indisponível cai na sugestão de fallback do estágio",
     "copilot-live: sessão de outro dono com contato diferente devolve 403 sem gerar insight",
@@ -471723,7 +472383,7 @@
   },
   "supabase/functions/copilot-live/index.ts": {
    "path": "supabase/functions/copilot-live/index.ts",
-   "lines": 354,
+   "lines": 351,
    "tables": [
     {
      "table": "profiles",
@@ -471832,7 +472492,7 @@
   },
   "supabase/functions/create-user/index.test.ts": {
    "path": "supabase/functions/create-user/index.test.ts",
-   "lines": 427,
+   "lines": 423,
    "is_test": true,
    "role_checks": [
     "agent",
@@ -471864,18 +472524,18 @@
     "rate limit (IP): negado antes de autenticar -> 429 e nada criado",
     "rate limit (usuario): limite persistente por USUARIO apos autenticar -> 429",
     "R2-AUTH-016 (l): falha ao gravar auditoria -> erro + compensação",
-    "R2-AUTH-016c (m): senha sem maiúscula -> 400 e não cria usuário",
-    "R2-AUTH-016c (m): senha sem minúscula -> 400 e não cria usuário",
-    "R2-AUTH-016c (m): senha sem número -> 400 e não cria usuário",
-    "R2-AUTH-016c (m): senha sem caractere especial -> 400 e não cria usuário",
-    "R2-AUTH-016c (m): senha curta (6) -> 400 e não cria usuário",
+    "R2-AUTH-016c (m): senha sem maiúscula -> 422 e não cria usuário",
+    "R2-AUTH-016c (m): senha sem minúscula -> 422 e não cria usuário",
+    "R2-AUTH-016c (m): senha sem número -> 422 e não cria usuário",
+    "R2-AUTH-016c (m): senha sem caractere especial -> 422 e não cria usuário",
+    "R2-AUTH-016c (m): senha curta (6) -> 422 e não cria usuário",
     "R2-AUTH-016c (m): senha que cumpre a política passa a validação e cria"
    ],
    "uses_service_role": true
   },
   "supabase/functions/create-user/index.ts": {
    "path": "supabase/functions/create-user/index.ts",
-   "lines": 285,
+   "lines": 247,
    "exports": [
     "interface CreateUserCallerClient",
     "interface CreateUserAdminClient",
@@ -471928,15 +472588,6 @@
      "user_id"
     ]
    },
-   "zod": [
-    {
-     "name": "bodySchema",
-     "kind": "object",
-     "body": "{ email: z.string().email(\"Email inválido\").max(255), // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx / // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial. // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge // criava conta com senha fora da política. Mesmas mensagens pt-BR do app, // na mesma ordem das regras. password: z .string() .min(8, \"Mínimo 8 caracteres\") .max(128) .regex(/[A-Z]/, \"Deve conter letra maiúscula\") .regex(/[a-z]/, \"Deve conter letra minúscula\") .regex(/[0-9]/, \"Deve conter número\") .regex(/[^A-Za-z0-9]/, \"Deve conter caractere especial\"), name: z.string().min(1, \"Nome é obrigatório\").max(255), nickname: z.string().max(100).optional(), signature: z.string().max(500).optional(), job_title: z.string().max(255).opti …",
-     "refines": [],
-     "chain": []
-    }
-   ],
    "status_values": [
     {
      "field": "sync_status",
@@ -471954,6 +472605,7 @@
     "Rate limit persistente (edge_rate_limits) em vez do contador em memoria, que",
     "Pos-auth: chave por USUARIO. O limite por IP sozinho nao segura uma conta",
     "(UNIQUE(user_id, role) garante no máximo uma linha) e usa limit(1): nunca",
+    "Uma entrada em `fields` por regra violada; a tela marca o campo pelo `path`.",
     "falhar, a resposta não pode ser sucesso — compensa apagando o usuário e"
    ],
    "pagination": [
@@ -472099,7 +472751,7 @@
   },
   "supabase/functions/crm-integration/index.ts": {
    "path": "supabase/functions/crm-integration/index.ts",
-   "lines": 1138,
+   "lines": 1140,
    "exports": [
     "const MAX_NAME_SUGGESTIONS",
     "function sentimentForExternalCrm",
@@ -472479,11 +473131,6 @@
    ],
    "calc_fns": [
     {
-     "name": "validExternalId",
-     "params": "value: unknown",
-     "body": "return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= 200;"
-    },
-    {
      "name": "canManageEmailContactLink",
      "params": "",
      "body": "return userHasPermission('crm.email_contact_link.manage');"
@@ -472667,7 +473314,7 @@
     "csp-report: preflight OPTIONS responde CORS sem consumir limite",
     "csp-report: método diferente de POST devolve 405",
     "csp-report: IP acima do limite recebe 429 antes de ler o corpo",
-    "csp-report: entrada inválida (JSON quebrado ou sem relatório) devolve 400",
+    "csp-report: entrada inválida (JSON quebrado ou sem relatório) devolve 422",
     "csp-report: corpo acima de 8 KiB devolve 413 (declarado ou em stream)",
     "csp-report: relatório legado vira log 204 com URL sem query/fragmento",
     "csp-report: Reporting API (array) registra só csp-violation, até 10 por pedido"
@@ -472679,7 +473326,7 @@
   },
   "supabase/functions/csp-report/index.ts": {
    "path": "supabase/functions/csp-report/index.ts",
-   "lines": 129,
+   "lines": 133,
    "params": [
     {
      "name": "MAX_BODY",
@@ -473048,13 +473695,13 @@
    "tests": [
     "IA-122: content-length acima do teto -> 413 ANTES de ler o corpo e sem POST",
     "IA-122: upload maior que o teto no size real -> 413 (e não toca o provedor)",
-    "IA-122: arquivo vazio -> 400",
+    "IA-122: arquivo vazio -> 422",
     "IA-122: conteúdo que NÃO é áudio (com type audio/mpeg mentindo) -> 415",
     "IA-122: assinatura reconhecida nos bytes (ogg/wav/webm/m4a/mp3) e null para resto",
     "IA-122: upload válido (voz do catálogo) segue e devolve o áudio do provedor (1 POST)",
     "IA-122: sem bearer continua 401 e não toca o provedor",
-    "SL-008 (B4): voz fora da lista fechada -> 400 antes do POST ao provedor",
-    "SL-008 (B4): modelo fora da lista -> 400 antes do POST, mesmo com voz do catálogo",
+    "SL-008 (B4): voz fora da lista fechada -> 422 antes do POST ao provedor",
+    "SL-008 (B4): modelo fora da lista -> 422 antes do POST, mesmo com voz do catálogo",
     "SL-008 (B4): voz do catálogo sem modelo -> provedor recebe o modelo do produto",
     "SL-008 (B4): sem bearer continua 401 e não toca o provedor (caminho voiceId/modelId)",
     "IA-009: flag de voz desligada -> 503 AI_DISABLED e ZERO chamada ao provedor pago",
@@ -473064,7 +473711,7 @@
   },
   "supabase/functions/elevenlabs-sts/index.ts": {
    "path": "supabase/functions/elevenlabs-sts/index.ts",
-   "lines": 172,
+   "lines": 176,
    "exports": [
     "function handleElevenLabsSts"
    ],
@@ -473973,7 +474620,7 @@
   },
   "supabase/functions/evolution-sync/index.test.ts": {
    "path": "supabase/functions/evolution-sync/index.test.ts",
-   "lines": 138,
+   "lines": 155,
    "is_test": true,
    "rule_comments": [
     "Testes do handler de evolution-sync: validação de nome de instância, tetos",
@@ -473982,9 +474629,10 @@
    ],
    "doc": "Testes do handler de evolution-sync: validação de nome de instância, tetos numéricos e rate limit por usuário. O handler é exportado (`handleEvolutionSync`) e recebe as dependências por injeção — nada de rede nem de banco real aqui. Run: deno test --allow-env supabase/functions/evolution-sync/index. …",
    "tests": [
-    "instanceName inválido (path traversal) devolve 400",
-    "instanceName ausente devolve 400",
-    "instanceName acima de 40 caracteres devolve 400",
+    "instanceName inválido (path traversal) devolve 422",
+    "instanceName ausente devolve 422",
+    "instanceName acima de 40 caracteres devolve 422",
+    "ação desconhecida e JSON malformado devolvem 422 no envelope único",
     "rate limit estourado devolve 429",
     "rate limit usa a chave por usuário",
     "sem Authorization devolve 401",
@@ -473994,7 +474642,7 @@
   },
   "supabase/functions/evolution-sync/index.ts": {
    "path": "supabase/functions/evolution-sync/index.ts",
-   "lines": 163,
+   "lines": 150,
    "exports": [
     "const MAX_PAGE",
     "const MAX_OFFSET",
@@ -474226,7 +474874,7 @@
     "consulta ao banco externo com papel indeterminado: ${stub.externalUrls.join(",
     "consulta ao banco externo sem papel: ${stub.externalUrls.join(",
     "consulta externa inesperada: ${stub.externalUrls.join(",
-    "corpo inválido devia ser 400, veio ${malformed.status}: ${malformed.raw}",
+    "corpo inválido devia ser 422, veio ${malformed.status}: ${malformed.raw}",
     "falha do RPC devia negar (403), veio ${result.status}: ${result.raw}",
     "limite pedido não chegou ao banco externo: ${stub.externalUrls[0]}",
     "match do update não chegou ao banco externo: ${stub.externalUrls.join(",
@@ -474247,13 +474895,13 @@
     "SEC-EDGE_FUNCTIONS-02: papel que não resolve (RPC falhando) nega a leitura",
     "SEC-EDGE_FUNCTIONS-02: admin lê evolution_messages como antes",
     "SEC-EDGE_FUNCTIONS-02: supervisor lê media_quarantine com filtro/projeção como antes",
-    "SEC-EDGE_FUNCTIONS-02: update continua com validação (400) antes do papel (403)",
+    "SEC-EDGE_FUNCTIONS-02: update continua com validação (422) antes do papel (403)",
     "SEC-EDGE_FUNCTIONS-02: admin atualiza a quarentena como antes"
    ]
   },
   "supabase/functions/external-db-proxy/index.ts": {
    "path": "supabase/functions/external-db-proxy/index.ts",
-   "lines": 208,
+   "lines": 154,
    "exports": [
     "function handleExternalDbProxy"
    ],
@@ -474270,22 +474918,18 @@
    "rule_comments": [
     "PostgreSQL: permission denied (misconfigured key)",
     "Infra-level errors (table/schema missing, permission denied on key) →"
-   ],
-   "calc_fns": [
-    {
-     "name": "validIdentifier",
-     "params": "value: unknown",
-     "body": "return typeof value === 'string' && /^[a-z_][a-z0-9_]*$/i.test(value)"
-    }
    ]
   },
   "supabase/functions/external-send-message/index.test.ts": {
    "path": "supabase/functions/external-send-message/index.test.ts",
-   "lines": 470,
+   "lines": 526,
    "is_test": true,
    "env": [
     "EVOLUTION_INSTANCE_NAME",
     "EVOLUTION_INSTANCE_TOKEN"
+   ],
+   "errors": [
+    "chamada inesperada: ${url}"
    ],
    "params": [
     {
@@ -474327,13 +474971,15 @@
     "supply entra no mesmo canal (projeto finalizado de outro agente)",
     "so entram as chaves ligadas no cadastro",
     "sistema desligado no cadastro nao opera com a chave dele",
-    "repeticao recusada diz se a primeira ja saiu ou ainda esta saindo"
+    "repeticao recusada diz se a primeira ja saiu ou ainda esta saindo",
+    "payload invalido: v1 segue 400 com texto; v2 responde 422 com os campos",
+    "v2 com chave errada continua 401, sem revelar o contrato"
    ],
    "uses_service_role": true
   },
   "supabase/functions/external-send-message/index.ts": {
    "path": "supabase/functions/external-send-message/index.ts",
-   "lines": 1292,
+   "lines": 1302,
    "exports": [
     "type Project",
     "function loadProjectCatalog",
@@ -474356,6 +475002,7 @@
     "function destinationFor",
     "type OutboundKind",
     "function resolveInstance",
+    "function handleRequest",
     "function instanceByConnectionFor",
     "interface TransportResult",
     "function sendThroughTransport",
@@ -474711,7 +475358,7 @@
   },
   "supabase/functions/fetch-link-preview/index.ts": {
    "path": "supabase/functions/fetch-link-preview/index.ts",
-   "lines": 435,
+   "lines": 429,
    "exports": [
     "function handleFetchLinkPreview"
    ],
@@ -474920,7 +475567,7 @@
     "item 62: erro ao ler a chamada responde 500 sem vazar o detalhe do banco",
     "item 62/T73: com JWT e dono a resposta e audio, mas nunca contem recording_url",
     "item 62: o player chama por POST com { callId } e recebe stream, nao JSON com url",
-    "item 62: sem callId responde 400",
+    "item 62: sem callId responde 422",
     "item 62: metodo fora de GET/POST responde 405 sem tocar a origem",
     "T73: origem permitida na resposta de sucesso usa o origin validado, nunca ",
     "T73: origem fora da allowlist nao recebe Access-Control-Allow-Origin",
@@ -474935,7 +475582,7 @@
   },
   "supabase/functions/get-call-recording/index.ts": {
    "path": "supabase/functions/get-call-recording/index.ts",
-   "lines": 190,
+   "lines": 194,
    "exports": [
     "function cabecalhosDoAudio",
     "interface LinhaDaChamada",
@@ -475569,7 +476216,7 @@
   },
   "supabase/functions/gmail-sync/index.ts": {
    "path": "supabase/functions/gmail-sync/index.ts",
-   "lines": 476,
+   "lines": 475,
    "exports": [
     "const GmailSyncActionSchema",
     "interface GmailIncrementalSyncOutcome",
@@ -475787,7 +476434,7 @@
   },
   "supabase/functions/gmail-webhook/history-404-cas.test.ts": {
    "path": "supabase/functions/gmail-webhook/history-404-cas.test.ts",
-   "lines": 259,
+   "lines": 289,
    "is_test": true,
    "params": [
     {
@@ -475817,7 +476464,8 @@
    ],
    "tests": [
     "gmail-webhook history 404: cursor igual ao lido aplica o reset (CAS casa)",
-    "gmail-webhook history 404 atrasado: cursor já movido não é sobrescrito (CAS não casa)"
+    "gmail-webhook history 404 atrasado: cursor já movido não é sobrescrito (CAS não casa)",
+    "gmail-webhook payload inválido: v1 confirma com 200, v2 recusa com 422 e campo"
    ],
    "uses_service_role": true
   },
@@ -475859,7 +476507,7 @@
   },
   "supabase/functions/gmail-webhook/index.ts": {
    "path": "supabase/functions/gmail-webhook/index.ts",
-   "lines": 396,
+   "lines": 401,
    "exports": [
     "function handleGmailWebhook"
    ],
@@ -475932,15 +476580,6 @@
     "Gmail history sync exceeded the safe pagination limit",
     "Gmail history sync received a repeated page token",
     "History fetch failed: ${historyResponse.status}"
-   ],
-   "zod": [
-    {
-     "name": "PubSubSchema",
-     "kind": "object",
-     "body": "{ message: z.object({ data: z.string().min(1), messageId: z.string().optional(), publishTime: z.string().optional(), }), subscription: z.string().optional(), }",
-     "refines": [],
-     "chain": []
-    }
    ],
    "params": [
     {
@@ -476028,7 +476667,7 @@
   },
   "supabase/functions/integration-messages/index.test.ts": {
    "path": "supabase/functions/integration-messages/index.test.ts",
-   "lines": 376,
+   "lines": 400,
    "is_test": true,
    "params": [
     {
@@ -476044,6 +476683,7 @@
     "edge sem secret configurado fecha em 401 - nunca abre por falta de configuracao",
     "send-text para colaborador entrega no telefone e devolve 202 com id",
     "send-text para grupo de trabalho preserva o JID @g.us",
+    "v2: payload invalido e 422 no envelope unico; valido envia igual a v1",
     "numero invalido e 400 invalid_number sem tocar no provedor",
     "expires_at vencido vira 410 expired antes do envio",
     "provedor indisponivel vira instance_unavailable, sem vazar corpo do provedor",
@@ -476058,7 +476698,7 @@
   },
   "supabase/functions/integration-messages/index.ts": {
    "path": "supabase/functions/integration-messages/index.ts",
-   "lines": 434,
+   "lines": 453,
    "exports": [
     "type IntegrationErrorCode",
     "const ERROR_MESSAGES",
@@ -476187,13 +476827,13 @@
     "invite-user: resposta NAO carrega link de convite",
     "invite-user: falha do GoTrue → 400 e nenhuma escrita de papel",
     "invite-user: falha ao atribuir papel → desfaz a conta e erra",
-    "invite-user: campo extra no corpo → 400 (schema estrito) e nenhum convite"
+    "invite-user: campo extra no corpo → 422 (schema estrito) e nenhum convite"
    ],
    "uses_service_role": true
   },
   "supabase/functions/invite-user/index.ts": {
    "path": "supabase/functions/invite-user/index.ts",
-   "lines": 194,
+   "lines": 185,
    "exports": [
     "interface InviteUserCallerClient",
     "interface InviteUserAdminClient",
@@ -476225,15 +476865,6 @@
      "user_id"
     ]
    },
-   "zod": [
-    {
-     "name": "bodySchema",
-     "kind": "object",
-     "body": "{ email: z.string().email(\"Email inválido\").max(255), role: z.enum(INVITABLE_ROLES).optional().default(\"agent\"), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
    "status_values": [
     {
      "field": "role",
@@ -476363,7 +476994,7 @@
   },
   "supabase/functions/message-delivery/index.ts": {
    "path": "supabase/functions/message-delivery/index.ts",
-   "lines": 898,
+   "lines": 893,
    "exports": [
     "type DeliveryErrorCode",
     "interface DeliveryFailure",
@@ -476815,7 +477446,7 @@
   },
   "supabase/functions/multiplix-audience/index.ts": {
    "path": "supabase/functions/multiplix-audience/index.ts",
-   "lines": 699,
+   "lines": 701,
    "exports": [
     "const AUDIENCE_CACHE_TTL_MS",
     "function fetchAudienceList",
@@ -476983,7 +477614,7 @@
   },
   "supabase/functions/multiplix-dispatch/index.ts": {
    "path": "supabase/functions/multiplix-dispatch/index.ts",
-   "lines": 530,
+   "lines": 524,
    "exports": [
     "const MANAGE_ALL_PERMISSION",
     "class DispatchError",
@@ -477228,7 +477859,7 @@
   },
   "supabase/functions/multiplix-dispatch/actions/audience.ts": {
    "path": "supabase/functions/multiplix-dispatch/actions/audience.ts",
-   "lines": 1085,
+   "lines": 1068,
    "exports": [
     "const MULTIPLIX_AUDIENCE_SELECT_FAILED",
     "const MULTIPLIX_AUDIENCE_CONFIG_INVALID",
@@ -477510,7 +478141,7 @@
   },
   "supabase/functions/multiplix-dispatch/actions/blocks.ts": {
    "path": "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-   "lines": 377,
+   "lines": 379,
    "exports": [
     "function handleBlocksUpsert",
     "function handleBlocksDelete",
@@ -477646,7 +478277,7 @@
   },
   "supabase/functions/multiplix-dispatch/actions/inspect.ts": {
    "path": "supabase/functions/multiplix-dispatch/actions/inspect.ts",
-   "lines": 1048,
+   "lines": 1041,
    "exports": [
     "type AudienceFilters",
     "interface DispatchRow",
@@ -477859,13 +478490,13 @@
     {
      "name": "handleEligibilitySummary",
      "params": "ctx: ActionContext",
-     "body": "const parsed = SummarySchema.safeParse(ctx.payload); if (!parsed.success) { return errorResponse('eligibility.summary: dispatch_id obrigatorio (uuid)', 400, ctx.req); } const { dispatch_id, audience } = parsed.data; await loadOwnedDispatch(ctx, dispatch_id); const recipients = await loadRecipientsOrNamedError(ctx, dispatch_id); if (recipients instanceof Response) return recipients; const summary = summarize(recipients, audience); // Invariante do F49: os numeros TEM de somar o total. Se nao soma …"
+     "body": "const parsed = SummarySchema.safeParse(ctx.payload); if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req); const { dispatch_id, audience } = parsed.data; await loadOwnedDispatch(ctx, dispatch_id); const recipients = await loadRecipientsOrNamedError(ctx, dispatch_id); if (recipients instanceof Response) return recipients; const summary = summarize(recipients, audience); // Invariante do F49: os numeros TEM de somar o total. Se nao somarem, e bug de // classificacao — falha a …"
     }
    ]
   },
   "supabase/functions/multiplix-dispatch/actions/lifecycle.ts": {
    "path": "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
-   "lines": 499,
+   "lines": 492,
    "exports": [
     "const CONFIRM_REVALIDATION_ERRORS",
     "function handleConfirm",
@@ -477946,7 +478577,7 @@
   },
   "supabase/functions/multiplix-dispatch/actions/listing.ts": {
    "path": "supabase/functions/multiplix-dispatch/actions/listing.ts",
-   "lines": 230,
+   "lines": 225,
    "exports": [
     "function handleDispatchList",
     "function handleRecipientsList"
@@ -478047,14 +478678,14 @@
     "F47: 5.001 selecionados voltam íntegros (count + resolve paginado)",
     "F47: 10.001 → over_policy_limit NOMEADO com {count, limit}, nunca 500",
     "F47: no teto exato (10.000) ainda materializa — o teto é de política, não um corte",
-    "F47: payload inválido responde 400 nomeado, não 500",
+    "F47: payload inválido responde 422 nomeado, não 500",
     "F47: materializar 5.001 pagina de 200 em 200 e não perde ninguém",
     "F47: acima do teto a materialização nem pagina (devolve só o count)"
    ]
   },
   "supabase/functions/multiplix-dispatch/actions/__tests__/blocks.test.ts": {
    "path": "supabase/functions/multiplix-dispatch/actions/__tests__/blocks.test.ts",
-   "lines": 477,
+   "lines": 479,
    "is_test": true,
    "params": [
     {
@@ -478103,7 +478734,7 @@
     "F45 escopo: upsert em dispatch de OUTRO usuario falha nomeado e sem mutacao",
     "F45 escopo: delete e reorder fora de draft tambem falham, sem mutacao",
     "F45 escopo: bloco de outro dispatch nao e encontrado (sem tocar o alvo)",
-    "F45: payload invalido vira multiplix_block_invalid (nunca 500)"
+    "F45: payload invalido vira 422 com o campo (nunca 500)"
    ]
   },
   "supabase/functions/multiplix-dispatch/actions/__tests__/inspect.test.ts": {
@@ -478230,7 +478861,7 @@
     "dispatch.list escopo: usuario sem profile e sem permissao -> lista vazia (nao consulta a tabela)",
     "dispatch.list escopo: a permissao ampla ve os disparos de qualquer dono",
     "dispatch.list paginacao: limit/offset recortam na ordem created_at desc e total e exato",
-    "dispatch.list paginacao: limit acima de 200 e recusado com 400 (sem tocar o banco)",
+    "dispatch.list paginacao: limit acima de 200 e recusado com 422 (sem tocar o banco)",
     "dispatch.list dispatch_id: disparo de OUTRO dono -> lista vazia e o registro alheio nunca e trazido",
     "dispatch.list dispatch_id: disparo proprio fora dos 50 mais recentes e encontrado",
     "dispatch.list dispatch_id: id inexistente -> lista vazia (200), nao 404",
@@ -478241,8 +478872,8 @@
     "recipients.list paginacao: limit/offset recortam por created_at asc com total exato",
     "recipients.list: devolve attempt_count, external_id e error_message por destinatario",
     "recipients.list: limit default e 500 e o filtro de status entra no WHERE",
-    "recipients.list: limit acima de 1000 e recusado com 400",
-    "recipients.list: payload sem dispatch_id valido -> 400"
+    "recipients.list: limit acima de 1000 e recusado com 422",
+    "recipients.list: payload sem dispatch_id valido -> 422"
    ]
   },
   "supabase/functions/multiplix-send/index.test.ts": {
@@ -478379,7 +479010,7 @@
   },
   "supabase/functions/multiplix-send/index.ts": {
    "path": "supabase/functions/multiplix-send/index.ts",
-   "lines": 1264,
+   "lines": 1260,
    "exports": [
     "function connectionCapabilityDenial",
     "function safeDbErrorCode",
@@ -478526,10 +479157,8 @@
    "errors": [
     "Dispatch not found",
     "Forbidden",
-    "Invalid dispatch action",
     "Unauthorized",
     "WhatsApp connection lost: dispatch paused",
-    "dispatchId required",
     "multiplix_block_empty_content: bloco sem texto e sem midia",
     "multiplix_block_pending_media: bloco de voz sem ativo renderizado",
     "multiplix_claimable_lookup_failed: ${claimableError.message}",
@@ -478747,7 +479376,7 @@
     "F64: canRecoverAsset cobre criador, staff, grant vivo e ativo invalidado",
     "F64 handler: sem bearer devolve 401 e nao chama o banco",
     "F64 handler: sem env configurada devolve 503",
-    "F64 handler: acao fora do contrato devolve 400",
+    "F64 handler: acao fora do contrato devolve 422",
     "F64 handler: voices.list devolve so o grant vivo que alcanca o chamador",
     "F64 handler: assets.sign nega 403 quando a voz nao tem grant para o chamador",
     "F64 handler: assets.sign devolve 403 de INVALIDADO quando o roteiro mudou",
@@ -478757,7 +479386,7 @@
   },
   "supabase/functions/multiplix-voices/index.ts": {
    "path": "supabase/functions/multiplix-voices/index.ts",
-   "lines": 219,
+   "lines": 221,
    "exports": [
     "const VOICE_BUCKET",
     "interface VoiceGrantRow",
@@ -478889,16 +479518,16 @@
    ],
    "tests": [
     "CT-77 sem Authorization devolve 401 e nem toca no client externo",
-    "CT-77 ação desconhecida devolve 400 Invalid request",
+    "CT-77 ação desconhecida devolve 422 no envelope único",
     "CT-77 sem secrets do catálogo (e sem client injetado) devolve 503 CATALOG_NOT_CONFIGURED",
     "CT-77 list_products devolve data + meta.total e aplica busca sem acento e OR de cores",
     "CT-77 list_products PGRST103 vira página vazia com o total real (não 503)",
     "CT-77 list_products erro do banco externo vira 503 CATALOG_UPSTREAM_ERROR",
     "CT-77 list_products credencial inválida (42501) vira 503 CATALOG_CREDENTIALS_INVALID",
-    "CT-77 list_products parâmetro inválido (limit fora do range) devolve 400",
+    "CT-77 list_products parâmetro inválido (limit fora do range) devolve 422",
     "CT-77 get_product devolve o produto com as variants ativas",
     "CT-77 get_product inexistente devolve 404 Product not found",
-    "CT-77 get_product id fora do formato UUID devolve 400 antes de consultar",
+    "CT-77 get_product id fora do formato UUID devolve 422 antes de consultar",
     "CT-77 list_categories devolve categorias ativas e não deletadas",
     "CT-77 list_suppliers devolve fornecedores ativos",
     "novidade canônica: a contagem substitui o new_30d do RPC e preserva os outros campos",
@@ -478913,8 +479542,8 @@
     "CT-19 bootstrap: as 60 primeiras passam e a 61ª devolve 429 (aceite do plano)",
     "CT-19 cotas por ação são independentes: estourar bootstrap não bloqueia list_products",
     "CT-19 fail-closed: corpo com ação inexistente consome o teto global e a 61ª vira 429",
-    "CT-19 fail-closed: JSON malformado devolve 500, consome o teto global e a 61ª vira 429",
-    "CT-19 ordem: ação válida acima do teto global continua passando; inválida abaixo dele devolve 400",
+    "CT-19 fail-closed: JSON malformado devolve 422, consome o teto global e a 61ª vira 429",
+    "CT-19 ordem: ação válida acima do teto global continua passando; inválida abaixo dele devolve 422",
     "CT-35 get_product pede full_path_readable no embed de categories",
     "CT-35 list_products (compact e completo) pede full_path_readable no embed de categories",
     "CT-73 list_products sem ",
@@ -478960,7 +479589,7 @@
   },
   "supabase/functions/promogifts-catalog/index.ts": {
    "path": "supabase/functions/promogifts-catalog/index.ts",
-   "lines": 610,
+   "lines": 606,
    "exports": [
     "function buildProductOrderClauses",
     "function buildTagOrExpr",
@@ -479176,7 +479805,7 @@
   },
   "supabase/functions/recover-corrupted-audios/index.test.ts": {
    "path": "supabase/functions/recover-corrupted-audios/index.test.ts",
-   "lines": 305,
+   "lines": 319,
    "is_test": true,
    "env": [
     "EVOLUTION_API_FLAVOR"
@@ -479197,12 +479826,13 @@
     "R2-API-022: usuario comum (agente) -> 403, sem dry_run e sem scan/upload/update",
     "R2-API-022: agente com RPC de papel falhando -> 403 (falha fechada)",
     "R2-API-022: admin valido e admitido (dry_run devolve metadados)",
-    "R2-API-034: lote multi-conexao baixa cada audio na instancia da SUA conexao"
+    "R2-API-034: lote multi-conexao baixa cada audio na instancia da SUA conexao",
+    "payload inválido ou malformado -> 422 e nenhuma varredura"
    ]
   },
   "supabase/functions/recover-corrupted-audios/index.ts": {
    "path": "supabase/functions/recover-corrupted-audios/index.ts",
-   "lines": 243,
+   "lines": 248,
    "exports": [
     "function handleRecoverCorruptedAudios"
    ],
@@ -479277,7 +479907,7 @@
     "negado — sem acesso à mensagem: não carrega a linha nem chama a Evolução",
     "negado — sticker (tipo não recuperável): nenhuma chamada externa",
     "negado — mensagem apagada: recusada mesmo com tipo de mídia",
-    "negado — message_id inválido: 400, nenhuma leitura",
+    "negado — message_id inválido: 422, nenhuma leitura",
     "negado — sem autenticação (401 do authorize) vira o status do contrato",
     "limite — carimbo de 1 min atrás bloqueia: indisponivel e a Evolução NÃO é chamada",
     "limite — borda EXATA de 10 min permite a nova tentativa",
@@ -479288,7 +479918,7 @@
   },
   "supabase/functions/recover-message-media/index.ts": {
    "path": "supabase/functions/recover-message-media/index.ts",
-   "lines": 311,
+   "lines": 313,
    "exports": [
     "const RECOVERY_COOLDOWN_MS",
     "const RECOVERABLE_MEDIA_TYPES",
@@ -479539,6 +480169,7 @@
     "`ja_permanente` sem baixar. No máximo 1 tentativa por mensagem a cada 10 min,",
     "permanente, tentativa recente (limite de 10 min), e por fim os pré-requisitos",
     "* Mesma regra de RLS de `messages`: o JWT vê a linha? */",
+    "* Recusa de acesso ou de negócio: corpo sempre `{ status: 'negado' }`. */",
     "4. Linha completa (service_role, somente depois da checagem acima).",
     "5. Carimba a tentativa ANTES do trabalho externo: o limite de 10 min vale"
    ],
@@ -480421,7 +481052,7 @@
   },
   "supabase/functions/talkx-ai/index.ts": {
    "path": "supabase/functions/talkx-ai/index.ts",
-   "lines": 606,
+   "lines": 607,
    "exports": [
     "const KINDS",
     "type TalkxAiKind",
@@ -480681,7 +481312,7 @@
   },
   "supabase/functions/talkx-link/index.test.ts": {
    "path": "supabase/functions/talkx-link/index.test.ts",
-   "lines": 809,
+   "lines": 842,
    "is_test": true,
    "errors": [
     "varredura O(N) proibida: ${table}.eq(${col}) com lista — use point lookup por id"
@@ -480726,6 +481357,7 @@
     "POST com value texto devolve 422",
     "POST com value acima do teto (erro da RPC) devolve 422 sem vazar texto",
     "POST sem source grava com ",
+    "POST v2: payload inválido devolve 422 no envelope único, só depois da assinatura",
     "POST com source inválido devolve 400 com a lista aceita, sem chamar a RPC",
     "GET com token válido resolve o destinatário e registra o clique atribuído",
     "GET com token adulterado devolve 401 e não registra clique",
@@ -480739,7 +481371,7 @@
   },
   "supabase/functions/talkx-link/index.ts": {
    "path": "supabase/functions/talkx-link/index.ts",
-   "lines": 427,
+   "lines": 444,
    "exports": [
     "const SIGNATURE_VERSION",
     "const LEGACY_SIGNATURE_ACCEPT_UNTIL_ENV",
@@ -480881,7 +481513,7 @@
   },
   "supabase/functions/talkx-report/index.ts": {
    "path": "supabase/functions/talkx-report/index.ts",
-   "lines": 246,
+   "lines": 249,
    "exports": [
     "interface TalkxReportDeps",
     "function escHtml",
@@ -481253,23 +481885,23 @@
     "randomBetween respeita os limites inclusive min..max (V09)",
     "randomBetween devolve exatamente o valor quando min === max (teto 24h)",
     "auth: sem Authorization header → 401",
-    "auth: Bearer com service-role key correta → passa auth, chega no 400 de campaignId ausente",
+    "auth: Bearer com service-role key correta → passa auth, chega no 422 de campaignId ausente",
     "auth: Bearer com JWT inválido (getUser retorna error) → 401",
     "auth: Bearer com JWT válido mas sem role admin/supervisor → 403",
-    "auth: Bearer com JWT válido e role admin → passa auth, chega no 400 de campaignId ausente",
-    "auth: Bearer com JWT válido e role supervisor → passa auth, chega no 400 de campaignId ausente",
+    "auth: Bearer com JWT válido e role admin → passa auth, chega no 422 de campaignId ausente",
+    "auth: Bearer com JWT válido e role supervisor → passa auth, chega no 422 de campaignId ausente",
     "dispatch/start: campanha não encontrada → 404",
     "dispatch/start: conexão WhatsApp ausente → 409",
     "dispatch/start: janela de envio fechada → 200 ok:false",
     "dispatch/test: envia template de teste com sucesso → provider_message_id devolvido",
-    "dispatch/test: sem connectionId → 400 connectionId obrigatorio",
+    "dispatch/test: sem connectionId → 422 connectionId obrigatorio",
     "dispatch/test: connectionId informada mas conexao nao encontrada → 404",
     "dispatch/test: connectionId informada mas conexao nao conectada → 400",
     "dispatch/test: acima do limite de envios de teste → 429",
     "dispatch/test: envio de teste grava talkx_test_sends",
     "dispatch/pause: transição bem-sucedida → success:true com current_status",
     "dispatch/cancel: transição bem-sucedida → success:true com current_status",
-    "dispatch/resume: ação não implementada → 400 Invalid campaign action",
+    "dispatch/resume: ação não implementada → 422 Invalid campaign action",
     "retry: destinatário outcome_unknown → retry manual → success:true",
     "retry: destinatário suprimido → success:false reason:suppressed",
     "X011 continue: 45 destinatários em lote de 20 → três invocações enviam 45, sem id repetido",
@@ -481288,7 +481920,7 @@
     "IA-047 test action: repetir o mesmo idempotencyKey faz UM único POST e devolve o MESMO id",
     "IA-047 test action: sem idempotencyKey, o mesmo pedido deriva a MESMA chave (1 POST)",
     "X025 pause: repassa o motivo (p_pause_reason) e o profiles.id do JWT (p_actor_id)",
-    "X025 pause: motivo acima de 500 caracteres → 400 e nenhuma transição",
+    "X025 pause: motivo acima de 500 caracteres → 422 e nenhuma transição",
     "X025 start: queda de conexão pausa e grava 1 connection_failed com o status lido",
     "X025 continue: lote com 2 suprimidos → 1 evento agregado skipped_suppressed",
     "R2-INF-016 start: falha do kick → 500 sanitizado (sem detalhe do banco)",
@@ -481313,7 +481945,7 @@
   },
   "supabase/functions/talkx-send/index.ts": {
    "path": "supabase/functions/talkx-send/index.ts",
-   "lines": 1488,
+   "lines": 1477,
    "exports": [
     "function hmacTokenForRecipient",
     "function buildTalkxTrackingLinkHelpers",
@@ -481548,11 +482180,7 @@
     "Unauthorized",
     "WhatsApp connection instance token missing: campaign paused",
     "WhatsApp connection lost: campaign paused",
-    "campaignId required",
-    "connectionId obrigatorio",
     "contact_custom_fields_lookup_failed: ${customFieldsError.message}",
-    "reason_too_long",
-    "recipientId required",
     "talkx_campaign_auto_pause_failed: ${error.message}",
     "talkx_campaign_claim_failed: ${claimError.message}",
     "talkx_campaign_completion_failed: ${completionError.message}",
@@ -481560,8 +482188,7 @@
     "talkx_connection_budget_failed: ${error.message}",
     "talkx_instance_token_failed: ${tokenError.message}",
     "talkx_recipients_lookup_failed: ${recipientsError.message}",
-    "talkx_suppression_check_failed: ${error?.message ?? ",
-    "templateContent e phone obrigatorios"
+    "talkx_suppression_check_failed: ${error?.message ?? "
    ],
    "params": [
     {
@@ -482109,7 +482736,7 @@
     "voice-agent: sem Authorization devolve 401 sem rede",
     "voice-agent: credencial service role é recusada com 403",
     "voice-agent: capacidade de voz desligada devolve 503 sem chamar o provedor",
-    "voice-agent: transcrição ausente, vazia ou longa demais devolve 400 sem chamar o provedor",
+    "voice-agent: transcrição ausente, vazia ou longa demais devolve 422 sem chamar o provedor",
     "voice-agent: caminho feliz devolve a ação do provedor sanitizada",
     "voice-agent: ação/rota fora da lista viram ",
     "voice-agent: argumentos da ferramenta com JSON quebrado → invalid_output (IA-025)",
@@ -482121,16 +482748,7 @@
   },
   "supabase/functions/voice-agent/index.ts": {
    "path": "supabase/functions/voice-agent/index.ts",
-   "lines": 235,
-   "zod": [
-    {
-     "name": "TranscriptSchema",
-     "kind": "object",
-     "body": "{ transcript: z.string().min(1).max(2000).transform(s => s.trim()), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
+   "lines": 229,
    "status_values": [
     {
      "field": "role",
@@ -482264,9 +482882,9 @@
     "G3: sem bearer continua 401 e não toca o provedor",
     "G3: content-length acima do teto -> 413 ANTES de ler o corpo",
     "G3: upload maior que o teto no size real -> 413 (content-length mente)",
-    "G3: arquivo vazio -> 400 e não toca o provedor",
+    "G3: arquivo vazio -> 422 e não toca o provedor",
     "G3: blob que só DIZ ser áudio -> 415 e não toca o provedor",
-    "G3: preset fora do catálogo -> 400 ANTES do provedor",
+    "G3: preset fora do catálogo -> 422 ANTES do provedor",
     "G3: upload válido -> 200 com áudio e chama o provedor uma vez",
     "G3: timeout do provedor -> 504 com mensagem em pt-BR",
     "G3: áudio lento que estoura os 60 s no meio do download -> 504",
@@ -482282,7 +482900,7 @@
   },
   "supabase/functions/voice-changer/index.ts": {
    "path": "supabase/functions/voice-changer/index.ts",
-   "lines": 245,
+   "lines": 247,
    "exports": [
     "function handleVoiceChanger"
    ],
@@ -482353,7 +482971,7 @@
   },
   "supabase/functions/voice-copilot-action/index.ts": {
    "path": "supabase/functions/voice-copilot-action/index.ts",
-   "lines": 474,
+   "lines": 481,
    "exports": [
     "interface CatalogSearchOptions",
     "interface CatalogSearchResult",
@@ -483049,7 +483667,7 @@
    "tests": [
     "selftest: round-trip no servidor com o evento reservado e sem dado real",
     "selftest: sem credencial da instância não chama o webhook (motivo explícito)",
-    "selftest: sem instanceName é 400 (nada a testar)",
+    "selftest: sem instanceName é 422 (nada a testar)",
     "flavor GO: eventos esperados são os nomes do GO, com a contagem presente",
     "flavor v2: eventos esperados são os nomes do v2 (não os do GO)"
    ]
@@ -483069,7 +483687,7 @@
   },
   "supabase/functions/webhook-replay/index.ts": {
    "path": "supabase/functions/webhook-replay/index.ts",
-   "lines": 176,
+   "lines": 177,
    "exports": [
     "const MAX_REPLAY_BATCH",
     "interface WebhookReplayDeps",
@@ -483127,7 +483745,7 @@
   },
   "supabase/functions/whatsapp-webhook/index.test.ts": {
    "path": "supabase/functions/whatsapp-webhook/index.test.ts",
-   "lines": 671,
+   "lines": 702,
    "is_test": true,
    "rule_comments": [
     "persistida com p_push_name nulo; o lote não pode ser descartado por",
@@ -483147,13 +483765,15 @@
     "(h) from sem nenhum dígito não chama o RPC e responde != 200 (evento não atribuído)",
     "(i) contato sem profile.name (ou sem profile) não descarta o lote: a entrada é persistida",
     "(j) ",
-    "(k) mensagem comum nao publica evento"
+    "(k) mensagem comum nao publica evento",
+    "(l) payload inválido: v1 confirma com 200 e v2 recusa com 422 e a lista de campos",
+    "(m) v2 sem assinatura continua 401: a versão não pula a autenticação"
    ],
    "uses_service_role": true
   },
   "supabase/functions/whatsapp-webhook/index.ts": {
    "path": "supabase/functions/whatsapp-webhook/index.ts",
-   "lines": 375,
+   "lines": 343,
    "exports": [
     "function handleWhatsappWebhook"
    ],
@@ -483204,22 +483824,6 @@
     "ingest_inbound_message failed: ${rpcError.message}",
     "messages lookup failed: ${lookupError.message}",
     "messages update failed: ${updateError.message}"
-   ],
-   "zod": [
-    {
-     "name": "WhatsAppStatusSchema",
-     "kind": "object",
-     "body": "{ id: z.string().max(500), status: z.enum(['sent', 'delivered', 'read', 'failed']), timestamp: z.string(), recipient_id: z.string().optional(), errors: z.array(z.object({ code: z.number(), title: z.string() })).optional(), }",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "WhatsAppWebhookSchema",
-     "kind": "object",
-     "body": "{ object: z.string(), entry: z.array(z.object({ id: z.string(), changes: z.array(z.object({ value: z.object({ messaging_product: z.string().optional(), metadata: z.object({ display_phone_number: z.string(), phone_number_id: z.string(), }).optional(), statuses: z.array(WhatsAppStatusSchema).optional(), // `profile.name` NÃO é obrigatório no payload da Meta: sem ele o // schema derrubava o lote inteiro para \"Invalid payload format\" // (200 + warning) e a mensagem nunca era persistida. Sem nome, o // push_name vira null e o RPC cai no telefone. contacts: z.array(z.object({ profile: z.object({ name: z.string().optional() }).optional(), })).optional(), messages: z.array(z.object({ id: z.string(), from: z.string(), timestamp: z.string(), type: z.string(), text: z.object({ body: z.string() }).opt …",
-     "refines": [],
-     "chain": []
-    }
    ],
    "status_values": [
     {
@@ -492538,6 +493142,32 @@
     "os três prints do E65 estão no repo e têm a largura que a etapa pede"
    ]
   },
+  "tests/contracts/edge-validation-coverage.contract.test.ts": {
+   "path": "tests/contracts/edge-validation-coverage.contract.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "errors": [
+    ": SEM_CORPO,\n  status: SEM_CORPO,\n  "
+   ],
+   "params": [
+    {
+     "name": "SEM_CORPO",
+     "value": "'não lê o corpo da requisição'"
+    },
+    {
+     "name": "KIT_TAREFAS",
+     "value": "'contrato próprio entre sistemas em _shared/promo-tarefas'"
+    }
+   ],
+   "rule_comments": [
+    "ISENTAS com o motivo. Função nova sem validação reprova aqui."
+   ],
+   "tests": [
+    "cobertura de validação das Edge Functions",
+    "toda função valida o payload ou é isenta com motivo",
+    "isenta por não ler o corpo realmente não lê"
+   ]
+  },
   "tests/contracts/email-sender-domains.contract.test.ts": {
    "path": "tests/contracts/email-sender-domains.contract.test.ts",
    "lines": 85,
@@ -493141,7 +493771,7 @@
     "(a) roteador",
     "liga audience.save e audience.apply em HANDLERS",
     "(b) audience.save — validacao e gravacao",
-    "recusa payload invalido com 400 nomeado (kind, schema strict)",
+    "recusa payload invalido com 422 nomeado (kind, schema strict)",
     "grava rule (so a regra) e static_list (membros), com o dono canonico profiles.id",
     "nega 403 sem staff e sem perfil do JWT",
     "falha do store vira 502 NOMEADO, nunca 500",
@@ -493149,10 +493779,10 @@
     "(c/d) audience.apply — publico salvo, contagens e exclusao vencedora",
     "aplicar static_list aplica a lista salva e a exclusao vence a inclusao (ate pos-resolve)",
     "diferencia eligible_count, dropped_out_of_filter e excluded_removed",
-    "publico inexistente/nao acessivel responde 404 IGUAL e payload invalido responde 400",
+    "publico inexistente/nao acessivel responde 404 IGUAL e payload invalido responde 422",
     "(c) audience.select — publico salvo por referencia",
     "expande a referencia salva e mantem a exclusao vencendo",
-    "publico vazio (sem audience_id, filtros ou ids) responde 400"
+    "publico vazio (sem audience_id, filtros ou ids) responde 422"
    ]
   },
   "tests/contracts/multiplix-dispatch-domain-api.contract.test.ts": {
@@ -493487,6 +494117,30 @@
     "$nome",
     "um arquivo com import estático LIDO DO DISCO é reprovado (e a linha é a certa)",
     "pdfjs-dist está em dependencies (bundle do app), nunca em devDependencies"
+   ]
+  },
+  "tests/contracts/request-contracts.contract.test.ts": {
+   "path": "tests/contracts/request-contracts.contract.test.ts",
+   "lines": 270,
+   "is_test": true,
+   "errors": [
+    "payload deveria ser recusado: ${JSON.stringify(payload)}"
+   ],
+   "tests": [
+    "request-contracts: contrato de cada requisição",
+    "nenhum schema exportado ficou sem caso",
+    "aceita o payload válido",
+    "recusa ${tipo} apontando o campo",
+    "recusa corpo ausente ou que não é objeto",
+    "helpers",
+    "rejectField devolve o mesmo envelope",
+    "readJsonBody nunca lança",
+    "readOptionalJsonBody: vazio vale {}, malformado segue recusado",
+    "versionamento v1/v2",
+    "whatsapp: tudo que a v2 aceita a v1 também aceita",
+    "whatsapp: lote vazio passa na v1 e é recusado só na v2",
+    "external-send-message v2 aceita cada ação que a v1 já atende",
+    "withContractHeaders carimba a versão sem mexer em status nem corpo"
    ]
   },
   "tests/contracts/requireauth-network-policy.contract.test.ts": {
@@ -493894,12 +494548,13 @@
   },
   "tests/contracts/webhooks-versioning.contract.test.ts": {
    "path": "tests/contracts/webhooks-versioning.contract.test.ts",
-   "lines": 83,
+   "lines": 88,
    "is_test": true,
    "tests": [
     "negociação de versão",
     "sem header → v1; ",
     "V1 sem sunset definido não emite headers de depreciação",
+    "com sunset anunciado, só a v1 avisa a data (HTTP-date, RFC 8594)",
     "evolution-webhook: retrocompatibilidade v1 enquanto v2 endurece",
     "payload legado (sem data) passa em v1",
     "o MESMO payload legado é rejeitado em v2 com 422 estruturado",
@@ -493914,10 +494569,148 @@
   }
  },
  "git": {
-  "sha": "98c794e4ab037a91ff240ecb7b4d1eac4deb4565",
+  "sha": "a8f0aa8bd55018fac6cd4c4ab8a327fc8c52fece",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "a8f0aa8b",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(nav): esc com janela ou menu aberto não troca mais de tela (#4588)",
+    "files": [
+     "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+     "src/hooks/ui/useKeyboardNavigation.ts"
+    ]
+   },
+   {
+    "sha": "676bc853",
+    "date": "2026-12-27",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar artefatos derivados do banco (#4647)",
+    "files": [
+     "supabase/schema-manifest.json"
+    ]
+   },
+   {
+    "sha": "49f80015",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(edge): recusa de payload única em 422 e contratos para as funções (#4587)",
+    "files": [
+     "ESTADO.md",
+     "docs/contracts.md",
+     "scripts/ci/crm-integration-contract.unit.mjs",
+     "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
+     "src/components/admin/useAdminData.ts",
+     "src/components/agents/__tests__/InviteAgentDialog.test.tsx",
+     "src/components/agents/inviteErrors.ts",
+     "src/components/inbox/VoiceChanger.tsx",
+     "src/components/inbox/VoiceChangerPicker.tsx",
+     "src/components/talkx/__tests__/TalkXTestSendCard.test.tsx",
+     "src/components/talkx/tracking/talkxTestSend.ts",
+     "src/hooks/integrations/useTalkXTemplates.ts",
+     "src/hooks/talkx/__tests__/useTalkxAi.test.ts",
+     "src/hooks/talkx/useTalkxAi.ts",
+     "src/lib/__tests__/invokeEdge.erro.test.ts",
+     "src/lib/assistant/askGateway.ts",
+     "src/lib/crmIntegration.ts",
+     "src/lib/invokeEdge.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/contract-kit.ts",
+     "supabase/functions/_shared/contracts.ts",
+     "supabase/functions/_shared/request-contracts.ts",
+     "supabase/functions/ai-kb-ingest/index.test.ts",
+     "supabase/functions/ai-kb-ingest/index.ts",
+     "supabase/functions/assistant-gateway/index.test.ts",
+     "supabase/functions/assistant-gateway/index.ts",
+     "supabase/functions/auth-login/index.test.ts",
+     "supabase/functions/auth-login/index.ts",
+     "supabase/functions/automation-suggest-reply/index.test.ts",
+     "supabase/functions/automation-suggest-reply/index.ts",
+     "supabase/functions/cliente-respondeu-despachar/index.test.ts",
+     "supabase/functions/cliente-respondeu-despachar/index.ts",
+     "supabase/functions/connection-health-check/index.ts",
+     "supabase/functions/copilot-live/index.test.ts",
+     "supabase/functions/copilot-live/index.ts",
+     "supabase/functions/create-user/index.test.ts",
+     "supabase/functions/create-user/index.ts",
+     "supabase/functions/crm-integration/index.test.ts",
+     "supabase/functions/crm-integration/index.ts",
+     "supabase/functions/csp-report/index.test.ts",
+     "supabase/functions/csp-report/index.ts",
+     "supabase/functions/elevenlabs-sts/index.test.ts",
+     "supabase/functions/elevenlabs-sts/index.ts",
+     "supabase/functions/evolution-sync/index.test.ts",
+     "supabase/functions/evolution-sync/index.ts",
+     "supabase/functions/external-db-proxy/index.test.ts",
+     "supabase/functions/external-db-proxy/index.ts",
+     "supabase/functions/external-send-message/index.test.ts",
+     "supabase/functions/external-send-message/index.ts",
+     "supabase/functions/fetch-link-preview/index.ts",
+     "supabase/functions/get-call-recording/index.test.ts",
+     "supabase/functions/get-call-recording/index.ts",
+     "supabase/functions/gmail-sync/index.ts",
+     "supabase/functions/gmail-webhook/history-404-cas.test.ts",
+     "supabase/functions/gmail-webhook/index.ts",
+     "supabase/functions/integration-messages/index.test.ts",
+     "supabase/functions/integration-messages/index.ts",
+     "supabase/functions/invite-user/index.test.ts",
+     "supabase/functions/invite-user/index.ts",
+     "supabase/functions/message-delivery/index.ts",
+     "supabase/functions/multiplix-audience/index.ts",
+     "supabase/functions/multiplix-dispatch/__tests__/draft.test.ts",
+     "supabase/functions/multiplix-dispatch/actions/__tests__/audience.test.ts",
+     "supabase/functions/multiplix-dispatch/actions/__tests__/blocks.test.ts",
+     "supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts",
+     "supabase/functions/multiplix-dispatch/actions/audience.ts",
+     "supabase/functions/multiplix-dispatch/actions/blocks.ts",
+     "supabase/functions/multiplix-dispatch/actions/inspect.ts",
+     "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
+     "supabase/functions/multiplix-dispatch/actions/listing.ts",
+     "supabase/functions/multiplix-dispatch/index.ts",
+     "supabase/functions/multiplix-send/index.ts",
+     "supabase/functions/multiplix-voices/index.test.ts",
+     "supabase/functions/multiplix-voices/index.ts",
+     "supabase/functions/promogifts-catalog/index.actions.test.ts",
+     "supabase/functions/promogifts-catalog/index.ts",
+     "supabase/functions/recover-corrupted-audios/index.test.ts",
+     "supabase/functions/recover-corrupted-audios/index.ts",
+     "supabase/functions/recover-message-media/index.test.ts",
+     "supabase/functions/recover-message-media/index.ts",
+     "supabase/functions/talkx-ai/index.test.ts",
+     "supabase/functions/talkx-ai/index.ts",
+     "supabase/functions/talkx-link/index.test.ts",
+     "supabase/functions/talkx-link/index.ts",
+     "supabase/functions/talkx-report/index.ts",
+     "supabase/functions/talkx-send/index.test.ts",
+     "supabase/functions/talkx-send/index.ts",
+     "supabase/functions/voice-agent/index.test.ts",
+     "supabase/functions/voice-agent/index.ts",
+     "supabase/functions/voice-changer/index.test.ts",
+     "supabase/functions/voice-changer/index.ts",
+     "supabase/functions/voice-copilot-action/index.ts",
+     "supabase/functions/webhook-diagnostic/index.ts",
+     "supabase/functions/webhook-diagnostic/selftest.test.ts",
+     "supabase/functions/webhook-replay/index.ts",
+     "supabase/functions/whatsapp-webhook/index.test.ts",
+     "supabase/functions/whatsapp-webhook/index.ts",
+     "tests/contracts/edge-validation-coverage.contract.test.ts",
+     "tests/contracts/multiplix-dispatch-audience-saved.contract.test.ts",
+     "tests/contracts/multiplix-dispatch-domain-api.contract.test.ts",
+     "tests/contracts/request-contracts.contract.test.ts",
+     "tests/contracts/webhooks-versioning.contract.test.ts"
+    ]
+   },
+   {
+    "sha": "af94aa45",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): registra a decisão sobre as 3 edges sem consumidor (#4646)",
+    "files": [
+     "docs/agentes/funcoes-orfas-superadas.md"
+    ]
+   },
    {
     "sha": "98c794e4",
     "date": "2026-12-27",
@@ -494312,162 +495105,6 @@
      "src/hooks/chat/__tests__/useForwardMessage.test.ts",
      "src/hooks/chat/useForwardMessage.ts"
     ]
-   },
-   {
-    "sha": "2df05a96",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "resgate: On main: wip-outra-sessao-202611201739 (#4542)",
-    "files": [
-     "analise-prs/dossies/PR-2811.md",
-     "analise-prs/dossies/PR-2813.md",
-     "analise-prs/dossies/PR-2818.md",
-     "analise-prs/dossies/PR-2835.md",
-     "analise-prs/dossies/PR-2838.md",
-     "analise-prs/dossies/PR-2846.md",
-     "analise-prs/dossies/PR-2856.md",
-     "analise-prs/dossies/PR-2859.md",
-     "analise-prs/dossies/PR-2869.md",
-     "analise-prs/dossies/PR-2879.md",
-     "analise-prs/dossies/PR-2880.md",
-     "analise-prs/dossies/PR-2881.md",
-     "analise-prs/dossies/PR-2883.md"
-    ]
-   },
-   {
-    "sha": "5960a594",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): campos com nome e cliques acessíveis pelo teclado (#4598)",
-    "files": [
-     "src/components/admin/SupervisorCopilot.tsx",
-     "src/components/automations/AutomationEditorDialog.tsx",
-     "src/components/calls/DialPad.tsx",
-     "src/components/calls/PostCallSummary.tsx",
-     "src/components/calls/SelectedCallPanel.tsx",
-     "src/components/catalog/CatalogAdvancedFilters.tsx",
-     "src/components/catalog/ContactSelectionStep.tsx",
-     "src/components/catalog/ExternalProductCatalog.tsx",
-     "src/components/catalog/ExternalProductManagement.tsx",
-     "src/components/catalog/WhatsAppTemplatesManager.tsx",
-     "src/components/chatbot/ChatbotFlowsView.tsx",
-     "src/components/chatbot/ChatbotNodeDialogs.tsx",
-     "src/components/connections/BusinessHoursDialog.tsx",
-     "src/components/connections/ConnectionsView.tsx",
-     "src/components/connections/InstanceSettingsDialog.tsx",
-     "src/components/connections/InstanceSettingsTabContent.tsx",
-     "src/components/contacts/AdvancedCRMSearch.tsx",
-     "src/components/contacts/ContactBulkTagDialog.tsx",
-     "src/components/contacts/ContactSearchWithSuggestions.tsx",
-     "src/components/contacts/FilterPresets.tsx",
-     "src/components/crm360/DataExplorerTable.tsx",
-     "src/components/dashboard/ScheduledReportsManager.tsx",
-     "src/components/dashboard/sla/SLAAgentTable.tsx",
-     "src/components/dashboard/sla/SLAConfigTable.tsx",
-     "src/components/docs/SystemFeaturesView.tsx",
-     "src/components/email/EmailChatReplyBar.tsx",
-     "src/components/gamification/AchievementsPanel.tsx",
-     "src/components/gamification/MiniGameDialogs.tsx",
-     "src/components/gmail/GmailInboxView.tsx",
-     "src/components/inbox/AudioMemePicker.tsx",
-     "src/components/inbox/AudioMessagePlayer.tsx",
-     "src/components/inbox/CustomEmojiPicker.tsx",
-     "src/components/inbox/ForwardMessageDialog.tsx",
-     "src/components/inbox/GlobalSearch.tsx",
-     "src/components/inbox/InteractiveMessageBuilder.tsx",
-     "src/components/inbox/LocationPicker.tsx",
-     "src/components/inbox/MessageTemplates.tsx",
-     "src/components/inbox/TemplatesWithVariables.tsx",
-     "src/components/inbox/TransferDialog.tsx",
-     "src/components/inbox/__tests__/AudioMessagePlayer.a11y-buttons.test.tsx",
-     "src/components/inbox/chat/ChatSearchBar.tsx",
-     "src/components/inbox/collaboration/MentionInput.tsx",
-     "src/components/inbox/stickers/PersonalStickers.tsx",
-     "src/components/inbox/tabs/NotesTab.tsx",
-     "src/components/inbox/templates/TemplateEditorDialog.tsx",
-     "src/components/integrations/GoogleCalendarIntegration.tsx",
-     "src/components/integrations/SentryIntegrationView.tsx",
-     "src/components/knowledge/KnowledgeBaseView.tsx",
-     "src/components/mobile/MiniChatPiP.tsx",
-     "src/components/mobile/MobileDrawerMenu.tsx",
-     "src/components/monitoring/MonitoringHealthLogs.tsx",
-     "src/components/notifications/NotificationTypeCards.tsx",
-     "src/components/omnichannel/OmnichannelManager.tsx",
-     "src/components/queues/QueueAlertsDisplay.tsx",
-     "src/components/queues/QueueGoalsDialog.tsx",
-     "src/components/reports/ScheduledReportsManager.tsx",
-     "src/components/security/AuditLogDashboard.tsx",
-     "src/components/security/BlockedIPsPanel.tsx",
-     "src/components/security/CityWhitelistPanel.tsx",
-     "src/components/security/GeoBlockingPanel.tsx",
-     "src/components/security/IPWhitelistPanel.tsx",
-     "src/components/security/PasskeyDialogs.tsx",
-     "src/components/security/PasswordResetRequestsPanel.tsx",
-     "src/components/security/RateLimitConfigPanel.tsx",
-     "src/components/security/RejectResetDialog.tsx",
-     "src/components/settings/FollowUpSequences.tsx",
-     "src/components/settings/SLAConfigurationManager.tsx",
-     "src/components/settings/SkillBasedRoutingSettings.tsx",
-     "src/components/settings/ai-providers/AIProviderFormDialog.tsx",
-     "src/components/settings/sla/SLARuleFormDialog.tsx",
-     "src/components/talkx/TalkXContactSelector.tsx",
-     "src/components/talkx/TalkXMediaDropzone.tsx",
-     "src/components/talkx/TalkXTemplateImportDialog.tsx",
-     "src/components/talkx/TalkXWizardDelivery.tsx",
-     "src/components/talkx/kit/filters.tsx",
-     "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
-     "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
-     "src/components/team-chat/department-management/DepartmentMembersView.tsx",
-     "src/components/team-chat/teamChatParts.tsx",
-     "src/components/transcriptions/TranscriptionsHistoryView.tsx",
-     "src/components/ui/emoji-picker.tsx",
-     "src/components/ui/phone-input.tsx",
-     "src/components/voice/ElevenLabsDialogue.tsx",
-     "src/components/wallet/ClientWalletView.tsx",
-     "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx",
-     "src/pages/admin/RolesPage.tsx"
-    ]
-   },
-   {
-    "sha": "cfb4e2c0",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(multiplix): devolve a integracao do autosave F78 na tela (perda da #4083) (#4119)",
-    "files": [
-     "src/components/multiplix/MultiplixView.tsx",
-     "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx"
-    ]
-   },
-   {
-    "sha": "5fa7b86f",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): antivírus próprio (ClamAV) na varredura de anexos (E019) (#4558)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/scanner-de-arquivos-virustotal-057.md",
-     "docs/plans/pendencias-300/parte-1-E001-E050.md",
-     "docs/security/clamav/docker-compose.yml",
-     "docs/security/scanner-de-arquivos-segredo.md",
-     "performance-budget.json",
-     "public/apple-touch-icon.png",
-     "public/icons/icon-192x192.png",
-     "public/icons/icon-512x512.png",
-     "src/components/inbox/ChatPanel.tsx",
-     "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
-     "src/components/inbox/__tests__/FileUploader.retry-envio.test.tsx",
-     "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
-     "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx",
-     "src/components/inbox/useFileUploadLogic.ts",
-     "src/services/__tests__/fileSecurityScanner.service.test.ts",
-     "src/services/fileSecurityScanner.service.ts",
-     "supabase/config.toml",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/file-security-scanner/index.test.ts",
-     "supabase/functions/file-security-scanner/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494476,20 +495113,16 @@
     5
    ],
    [
-    "src/components/settings/SkillBasedRoutingSettings.tsx",
-    3
-   ],
-   [
     "supabase/deployment-manifest.json",
     3
    ],
    [
-    "src/components/inbox/ChatPanel.tsx",
-    3
+    "supabase/schema-manifest.json",
+    2
    ],
    [
-    "src/components/inbox/useFileUploadLogic.ts",
-    3
+    "src/hooks/integrations/useTalkXTemplates.ts",
+    2
    ],
    [
     "src/components/admin/VisibilityGrantsManager.tsx",
@@ -494500,39 +495133,7 @@
     2
    ],
    [
-    "src/components/contacts/ContactBulkTagDialog.tsx",
-    2
-   ],
-   [
-    "src/components/contacts/FilterPresets.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/sla/SLAAgentTable.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/AudioMemePicker.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/CustomEmojiPicker.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/stickers/PersonalStickers.tsx",
-    2
-   ],
-   [
-    "src/components/reports/ScheduledReportsManager.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/RolesPage.tsx",
-    2
-   ],
-   [
-    "src/components/gmail/GmailInboxView.tsx",
+    "src/components/settings/SkillBasedRoutingSettings.tsx",
     2
    ],
    [
@@ -494550,6 +495151,42 @@
    [
     "docs/DB-INVENTORY.md",
     2
+   ],
+   [
+    "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/ChatPanel.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/useFileUploadLogic.ts",
+    2
+   ],
+   [
+    "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/ui/useKeyboardNavigation.ts",
+    1
+   ],
+   [
+    "docs/contracts.md",
+    1
+   ],
+   [
+    "scripts/ci/crm-integration-contract.unit.mjs",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
+    1
+   ],
+   [
+    "src/components/admin/useAdminData.ts",
+    1
    ]
   ]
  }

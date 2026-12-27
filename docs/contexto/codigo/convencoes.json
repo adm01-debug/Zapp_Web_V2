@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2401)",
+   "co-localizado (__tests__) (2402)",
    "outro (269)",
    "co-localizado (*.test) (235)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(a11y): botões só com ícone passam a ter nome (#4590)",
-   "fix(front): acentua os textos visíveis escritos sem acento (#4600)",
-   "fix(filas): comparação conta todos os contatos e mensagens (#4591)",
-   "feat(settings): tela do de-para de departamentos do DP (#4641)",
-   "fix(edge): libera no CORS os três endereços em que o app abre (#4586)"
+   "fix(nav): esc com janela ou menu aberto não troca mais de tela (#4588)",
+   "chore(db): sincronizar artefatos derivados do banco (#4647)",
+   "feat(edge): recusa de payload única em 422 e contratos para as funções (#4587)",
+   "docs(agentes): registra a decisão sobre as 3 edges sem consumidor (#4646)",
+   "fix(a11y): botões só com ícone passam a ter nome (#4590)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

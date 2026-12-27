@@ -289,7 +289,7 @@
    "modulo": "components/admin",
    "arquivos": 45,
    "testes": 57,
-   "linhas": 8883,
+   "linhas": 8887,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -541,7 +541,7 @@
    "modulo": "components/agents",
    "arquivos": 5,
    "testes": 6,
-   "linhas": 798,
+   "linhas": 797,
    "itens_menu": [
     "Equipe"
    ],
@@ -2990,7 +2990,7 @@
    "modulo": "components/inbox",
    "arquivos": 282,
    "testes": 381,
-   "linhas": 50177,
+   "linhas": 50179,
    "itens_menu": [
     "Chat"
    ],
@@ -8276,7 +8276,7 @@
    "modulo": "components/talkx",
    "arquivos": 143,
    "testes": 216,
-   "linhas": 32991,
+   "linhas": 32993,
    "itens_menu": [
     "Campanhas"
    ],
@@ -12607,7 +12607,7 @@
    "modulo": "hooks/integrations",
    "arquivos": 90,
    "testes": 83,
-   "linhas": 16005,
+   "linhas": 16006,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15364,7 +15364,7 @@
    "modulo": "hooks/talkx",
    "arquivos": 3,
    "testes": 3,
-   "linhas": 339,
+   "linhas": 343,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15664,8 +15664,8 @@
   {
    "modulo": "hooks/ui",
    "arquivos": 35,
-   "testes": 15,
-   "linhas": 3634,
+   "testes": 16,
+   "linhas": 3653,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15790,7 +15790,10 @@
    ],
    "flags": [],
    "papeis": [
+    "alertdialog",
     "dialog",
+    "listbox",
+    "menu",
     "radio",
     "radiogroup",
     "system",
@@ -16157,7 +16160,7 @@
    "modulo": "lib",
    "arquivos": 138,
    "testes": 0,
-   "linhas": 13104,
+   "linhas": 13117,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16504,7 +16507,7 @@
    "modulo": "lib/assistant",
    "arquivos": 3,
    "testes": 2,
-   "linhas": 295,
+   "linhas": 296,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16522,7 +16525,9 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "DEV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {

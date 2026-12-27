@@ -126,7 +126,7 @@
    "hooks_exportados": [
     "useAdminData"
    ],
-   "linhas": 533,
+   "linhas": 537,
    "dominio": "components/admin",
    "tabelas": [
     "audit_logs",
@@ -11712,7 +11712,7 @@
    "hooks_exportados": [
     "useTalkXTemplates"
    ],
-   "linhas": 453,
+   "linhas": 454,
    "dominio": "hooks/integrations",
    "tabelas": [
     "talkx_recipients",
@@ -14233,7 +14233,7 @@
    "hooks_exportados": [
     "useTalkxAi"
    ],
-   "linhas": 114,
+   "linhas": 118,
    "dominio": "hooks/talkx",
    "tabelas": [],
    "rpcs": [],
@@ -15091,7 +15091,7 @@
    "hooks_exportados": [
     "useKeyboardNavigation"
    ],
-   "linhas": 40,
+   "linhas": 59,
    "dominio": "hooks/ui",
    "tabelas": [],
    "rpcs": [],
@@ -15105,7 +15105,7 @@
     "src/hooks/ui/index.ts",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/ui/useKeyboardShortcuts.ts",

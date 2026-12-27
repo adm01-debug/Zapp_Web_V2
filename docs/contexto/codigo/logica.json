@@ -1306,7 +1306,7 @@
     "askGateway"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 93,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -2598,7 +2598,7 @@
     "callCRMIntegration"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 43,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3716,6 +3716,7 @@
     "ParsedEdgeError",
     "REQUEST_ID_HEADER",
     "buildEdgeTraceHeaders",
+    "edgeErrorText",
     "invokeEdge",
     "makeTraceparent",
     "parseEdgeError",
@@ -3723,7 +3724,7 @@
     "readEdgeErrorBody"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 278,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3734,16 +3735,20 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 30,
    "usado_por_modulos": [
     "components/admin",
+    "components/agents",
     "components/inbox",
     "components/security",
+    "components/talkx",
     "hooks/copilot",
     "hooks/dashboard",
     "hooks/integrations",
     "hooks/security",
     "hooks/talkx",
+    "lib",
+    "lib/assistant",
     "services"
    ],
    "coberto_por_testes": 4,

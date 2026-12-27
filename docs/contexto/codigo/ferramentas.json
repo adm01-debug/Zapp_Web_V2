@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5100)",
+   "TypeScript (5104)",
    "Markdown (4081)",
    "SQL (3224)",
    "JSON (1945)",
@@ -1516,7 +1516,7 @@
   {
    "arquivo": "docs/contracts.md",
    "titulo": "Contratos das Edge Functions",
-   "linhas": 51
+   "linhas": 63
   },
   {
    "arquivo": "docs/crm-external-grants.md",
@@ -1925,11 +1925,11 @@
   ],
   "hosts_externos": [
    {
-    "host": "edge.invalid",
-    "arquivos": 39
+    "host": "stub.supabase.co",
+    "arquivos": 40
    },
    {
-    "host": "stub.supabase.co",
+    "host": "edge.invalid",
     "arquivos": 39
    },
    {
@@ -2157,6 +2157,14 @@
     "arquivos": 4
    },
    {
+    "host": "x.test",
+    "arquivos": 4
+   },
+   {
+    "host": "a.com",
+    "arquivos": 3
+   },
+   {
     "host": "api.groq.com",
     "arquivos": 3
    },
@@ -2237,14 +2245,6 @@
     "arquivos": 3
    },
    {
-    "host": "x.test",
-    "arquivos": 3
-   },
-   {
-    "host": "a.com",
-    "arquivos": 2
-   },
-   {
     "host": "ai.gateway.lovable.dev",
     "arquivos": 2
    },
@@ -2310,6 +2310,10 @@
    },
    {
     "host": "facebook.example",
+    "arquivos": 2
+   },
+   {
+    "host": "g.local",
     "arquivos": 2
    },
    {
@@ -2398,6 +2402,10 @@
    },
    {
     "host": "zapp-web-v2-rosy.vercel.app",
+    "arquivos": 2
+   },
+   {
+    "host": "zapp.local",
     "arquivos": 2
    },
    {
@@ -2589,6 +2597,10 @@
     "arquivos": 1
    },
    {
+    "host": "evo.local",
+    "arquivos": 1
+   },
+   {
     "host": "evolution.example",
     "arquivos": 1
    },
@@ -2610,10 +2622,6 @@
    },
    {
     "host": "fresh.test",
-    "arquivos": 1
-   },
-   {
-    "host": "g.local",
     "arquivos": 1
    },
    {
@@ -3005,10 +3013,6 @@
     "arquivos": 1
    },
    {
-    "host": "zapp.local",
-    "arquivos": 1
-   },
-   {
     "host": "zappwebv2-123-outra.vercel.app",
     "arquivos": 1
    },
@@ -3165,7 +3169,7 @@
    },
    {
     "papel": "listbox",
-    "ocorrencias": 13
+    "ocorrencias": 14
    },
    {
     "papel": "radiogroup",
@@ -3200,12 +3204,12 @@
     "ocorrencias": 10
    },
    {
-    "papel": "combobox",
+    "papel": "alertdialog",
     "ocorrencias": 8
    },
    {
-    "papel": "alertdialog",
-    "ocorrencias": 7
+    "papel": "combobox",
+    "ocorrencias": 8
    },
    {
     "papel": "list",
@@ -3224,6 +3228,10 @@
     "ocorrencias": 5
    },
    {
+    "papel": "menu",
+    "ocorrencias": 5
+   },
+   {
     "papel": "tabpanel",
     "ocorrencias": 5
    },
@@ -3237,10 +3245,6 @@
    },
    {
     "papel": "complementary",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "menu",
     "ocorrencias": 4
    },
    {
@@ -3353,6 +3357,10 @@
    },
    {
     "papel": "customer",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "dono",
     "ocorrencias": 1
    },
    {

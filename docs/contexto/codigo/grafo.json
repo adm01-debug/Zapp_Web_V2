@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2679,
- "arestas": 9396,
+ "nos": 2680,
+ "arestas": 9488,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 110
+   "importado_por": 111
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -77,6 +77,10 @@
    "importado_por": 78
   },
   {
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 70
+  },
+  {
    "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 67
   },
@@ -91,10 +95,6 @@
   {
    "arquivo": "src/components/ui/avatar.tsx",
    "importado_por": 60
-  },
-  {
-   "arquivo": "supabase/functions/_shared/schemas.ts",
-   "importado_por": 59
   },
   {
    "arquivo": "src/lib/localDay.ts",
@@ -141,6 +141,10 @@
    "importado_por": 42
   },
   {
+   "arquivo": "supabase/functions/_shared/request-contracts.ts",
+   "importado_por": 42
+  },
+  {
    "arquivo": "src/hooks/chat/useRealtimeMessages.ts",
    "importado_por": 40
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "supabase/functions/_shared/ai-generate.ts",
-   "importado_por": 38
-  },
-  {
-   "arquivo": "supabase/functions/_shared/evolution-types.ts",
    "importado_por": 38
   }
  ],
