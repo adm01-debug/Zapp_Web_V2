@@ -20,9 +20,9 @@ import {
 // 1. politica de rede (R2-AUTH-022) antes de qualquer efeito;
 // 2. gate unico consume_login_gate: bloqueio ANTES de consumir contadores,
 //    rate limit por IP e por e-mail na mesma transacao -> 423/429;
-// 3. GoTrue recusa credenciais (4xx != 429) -> a falha e registrada -> 401;
-// 4. GoTrue indisponivel (5xx, 429, transporte, sem sessao sem erro) -> 503 SEM
-//    registrar tentativa (R2-AUTH-021): outage do provedor nao conta no lockout;
+// 3. GoTrue recusa a credencial (pelo codigo do erro) -> a falha e registrada -> 401;
+// 4. qualquer outro erro do GoTrue (5xx, 429, outro 4xx, transporte, sem sessao sem erro)
+//    -> 503 SEM registrar tentativa (R2-AUTH-021): outage do provedor nao conta no lockout;
 // 5. GoTrue aceita -> tentativas zeradas -> 200 com a sessao; o front faz setSession.
 // verify_jwt = false: ainda nao existe sessao. Rate limit por IP e por e-mail.
 //
@@ -81,7 +81,7 @@ export interface LoginAnonClient {
   auth: {
     signInWithPassword: (creds: { email: string; password: string }) => PromiseLike<{
       data: { session: LoginSession | null; user: { id: string } | null };
-      error: { status?: number; name?: string } | null;
+      error: { status?: number; name?: string; code?: string } | null;
     }>;
   };
 }
@@ -119,14 +119,16 @@ const IP_LIMIT_DEFAULT_WINDOW_SECONDS = 60; // 60_000 ms
 const EMAIL_LIMIT_MAX = 20; // requisições por e-mail (guarda de lockout por conta)
 const EMAIL_LIMIT_WINDOW_SECONDS = 60;
 
-// R2-AUTH-021: tentativa so conta quando ha PROVA de recusa de credenciais —
-// erro 4xx que nao seja 429. Todo o resto (5xx, 429, status ausente/0,
-// AuthRetryableFetchError, erro nulo sem sessao) e indisponibilidade do
+/** Codigos do GoTrue que respondem sobre a credencial de quem esta entrando; os quatro saem com o mesmo 401. */
+const CREDENTIAL_REFUSAL_CODES = new Set(["invalid_credentials", "user_not_found", "email_not_confirmed", "user_banned"]);
+
+// R2-AUTH-021: tentativa so conta quando ha PROVA de recusa de credenciais, pelo codigo do
+// erro. Sem codigo, so o 400 (formato antigo do GoTrue). Todo o resto (5xx, 429, outro 4xx,
+// status ausente/0, AuthRetryableFetchError, erro nulo sem sessao) e indisponibilidade do
 // provedor e nao pode alimentar o lockout.
-function isCredentialRefusal(err: { status?: number; name?: string } | null): boolean {
+function isCredentialRefusal(err: { status?: number; name?: string; code?: string } | null): boolean {
   if (!err || err.name === "AuthRetryableFetchError") return false;
-  const status = err.status;
-  return typeof status === "number" && status >= 400 && status < 500 && status !== 429;
+  return err.code ? CREDENTIAL_REFUSAL_CODES.has(err.code) : err.status === 400;
 }
 
 /** Código do erro da RPC para log (o `error` é `unknown` por contrato). */
@@ -307,7 +309,7 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
     // Falha de transporte que LANCA (rejeita a promise) vira 503 aqui, sem
     // registrar tentativa; o catch externo segue para o resto.
     let signIn: { session: LoginSession | null; user: { id: string } | null };
-    let signInError: { status?: number; name?: string } | null;
+    let signInError: { status?: number; name?: string; code?: string } | null;
     try {
       ({ data: signIn, error: signInError } = await deps.anon.auth.signInWithPassword({ email, password }));
     } catch {
@@ -318,7 +320,7 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
 
     if (signInError || !signIn?.session) {
       if (!isCredentialRefusal(signInError)) {
-        log.warn("auth unavailable", { status: signInError?.status, name: signInError?.name });
+        log.warn("auth unavailable", { status: signInError?.status, name: signInError?.name, code: signInError?.code });
         log.done(503, { status: signInError?.status });
         return errorResponse("Auth service unavailable", 503, req);
       }

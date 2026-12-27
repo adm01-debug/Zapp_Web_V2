@@ -107,7 +107,7 @@ function handleLogin(req: Request, deps: Parameters<typeof handleLoginHandler>[1
 }
 
 /** Fake do client anônimo: registra cada tentativa de signIn e devolve o scriptado. */
-function fakeAnon(result: { data: { session: typeof SESSION | null; user: { id: string } | null }; error: { status?: number; name?: string } | null } = {
+function fakeAnon(result: { data: { session: typeof SESSION | null; user: { id: string } | null }; error: { status?: number; name?: string; code?: string } | null } = {
   data: { session: SESSION, user: { id: "u1" } },
   error: null,
 }) {
@@ -455,7 +455,7 @@ Deno.test("falha no signIn registra tentativa e devolve 401", async () => {
 });
 
 // ── R2-AUTH-021: indisponibilidade do Auth NÃO é tentativa de senha incorreta ──
-// Só a recusa de credenciais (4xx != 429) conta tentativa. 5xx, 429, falha de
+// Só a recusa de credenciais, pelo código do erro, conta tentativa. 5xx, 429, falha de
 // transporte (resolvida ou rejeitada) e resposta sem sessão nem erro são
 // indisponibilidade: 503 genérico e login_attempts intocado.
 
@@ -493,6 +493,39 @@ Deno.test("rate limit do GoTrue (429) responde 503 e NÃO registra tentativa", a
   assertEquals(callsTo(admin, "consume_login_gate").length, 1);
   assertEquals(admin.calls.some((c) => c.fn === "record_failed_login"), false);
 });
+
+for (const error of [
+  { status: 400, code: "invalid_credentials" }, { status: 400, code: "email_not_confirmed" },
+  { status: 400, code: "user_banned" }, { status: 404, code: "user_not_found" }, { status: 400 },
+]) {
+  Deno.test(`recusa de credencial (${error.code ?? "400 sem código"}) registra a tentativa e sai com o mesmo 401`, async () => {
+    const admin = fakeAdmin(POLICY_ALLOW, {
+      consume_login_gate: GATE_OK,
+      record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null },
+    });
+    const res = await handleLogin(
+      post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+      { admin, anon: fakeAnon({ data: { session: null, user: null }, error }) },
+    );
+    assertEquals([res.status, (await res.json()).error], [401, "Invalid login credentials"]);
+    assertEquals(callsTo(admin, "record_failed_login").length, 1);
+  });
+}
+
+for (const error of [
+  { status: 401 }, { status: 403 }, { status: 401, code: "no_authorization" }, { status: 422, code: "email_provider_disabled" },
+  { status: 400, code: "captcha_failed" }, { status: 400, code: "validation_failed" }, { status: 429, code: "over_request_rate_limit" },
+]) {
+  Deno.test(`outro erro do provedor (${error.status} ${error.code ?? "sem código"}) responde 503 e NÃO registra tentativa`, async () => {
+    const admin = allowedAdmin();
+    const res = await handleLogin(
+      post({ "x-forwarded-for": IP }, JSON.stringify({ email: "a@b.com", password: "secret" })),
+      { admin, anon: fakeAnon({ data: { session: null, user: null }, error }) },
+    );
+    assertEquals(res.status, 503);
+    assertEquals(callsTo(admin, "record_failed_login").length, 0);
+  });
+}
 
 Deno.test("AuthRetryableFetchError responde 503 e NÃO registra tentativa", async () => {
   const admin = allowedAdmin();
@@ -617,8 +650,8 @@ Deno.test("verify: conta inativa/recusada pelo GoTrue (4xx) recusa como o login 
   const admin = allowedVerifyAdmin({
     record_failed_login: { data: [{ is_locked: false, locked_until: null, attempts: 1 }], error: null },
   });
-  // GoTrue recusa usuário inativo/banido com 4xx (não 429): mesma trilha de recusa.
-  const anon = fakeAnon({ data: { session: null, user: null }, error: { status: 403 } });
+  // GoTrue recusa usuário inativo/banido: mesma trilha de recusa.
+  const anon = fakeAnon({ data: { session: null, user: null }, error: { status: 400, code: "user_banned" } });
 
   const res = await handleLogin(post({ "x-forwarded-for": IP }, verifyBody()), { admin, anon });
 

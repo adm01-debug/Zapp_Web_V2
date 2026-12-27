@@ -686,8 +686,8 @@
     },
     {
       "path": "supabase/functions/auth-login/index.ts",
-      "bytes": 18439,
-      "sha256": "f350cb1d5cca99034e5beab406db9f15a9e95d87584c41cefd7e82ea6d256da3"
+      "bytes": 18792,
+      "sha256": "47449360cd1bd6549701028b2987d626f7c2a6b4d49bd3311847e7662a720062"
     },
     {
       "path": "supabase/functions/auto-close-conversations/index.ts",
@@ -1779,7 +1779,7 @@
       "name": "auth-login",
       "entrypoint": "supabase/functions/auth-login/index.ts",
       "verify_jwt": false,
-      "source_sha256": "82c862ba124f6e305259e729352b8e2d7f834dca4b2142ec64c7200821e4ea92",
+      "source_sha256": "ace3915ba65756e20cae078d6c3c698e7cc3a2bb0f8219b98bdc2ce3747064f4",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3672,5 +3672,5 @@
       ]
     }
   ],
-  "manifest_sha256": "ade178707ef91857f439fd82420daa89cca5a9a6fb4278fd0a9ddfc8cd0a672c"
+  "manifest_sha256": "2d72463ebf8f71ab8f2d330a8caf25616173b3fc02ae7fc10ceb3def71463d90"
 }
