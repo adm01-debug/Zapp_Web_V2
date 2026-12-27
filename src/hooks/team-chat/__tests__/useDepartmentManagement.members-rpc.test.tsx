@@ -85,6 +85,6 @@ describe('membros e convite ? efeito e auditoria pela RPC', () => {
     await expect(
       result.current.mutateAsync({ profileId: 'prof-9', profileName: 'Bia', actorName: 'Ana' }),
     // O hook traduz o codigo do banco para o recado em portugues antes de lancar.
-    ).rejects.toThrow('Só admin ou supervisor pode alterar os membros do departamento.');
+    ).rejects.toThrow('Só admin ou supervisor pode mexer no time do departamento.');
   });
 });
