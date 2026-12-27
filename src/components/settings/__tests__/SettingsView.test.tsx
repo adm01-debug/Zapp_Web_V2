@@ -66,6 +66,7 @@ vi.mock('@/components/security/DevicesPanel', () => ({ DevicesPanel: () => <div 
 vi.mock('@/components/settings/EmailSignaturesSettings', () => ({ EmailSignaturesSettings: () => <div data-testid="stub-email-signatures" /> }));
 vi.mock('@/components/settings/ProfileSettings', () => ({ ProfileSettings: () => <div data-testid="stub-profile" /> }));
 vi.mock('@/components/settings/TarefasConfigSettings', () => ({ TarefasConfigSettings: () => <div data-testid="stub-tarefas-config" /> }));
+vi.mock('@/components/settings/TarefaTimesDpPanel', () => ({ TarefaTimesDpPanel: () => <div data-testid="stub-depara-dp" /> }));
 
 import { SettingsView } from '../SettingsView';
 
@@ -134,6 +135,18 @@ describe('SettingsView — guard das abas staff-only (RBAC)', () => {
     roleState.isAdmin = true;
     render(<SettingsView />);
     expect(screen.getByTestId('stub-tarefas-config')).toBeInTheDocument();
+  });
+
+  it('admin: a aba Tarefas tambem monta o de-para de departamentos do DP', () => {
+    roleState.isAdmin = true;
+    render(<SettingsView />);
+    expect(screen.getByTestId('stub-depara-dp')).toBeInTheDocument();
+  });
+
+  it('nao-admin nao ve o de-para de departamentos (a aba inteira e adminOnly)', () => {
+    roleState.isAdmin = false;
+    render(<SettingsView />);
+    expect(screen.queryByTestId('stub-depara-dp')).not.toBeInTheDocument();
   });
 
   it('abas têm min-h-[44px] no celular (max-sm) para toque acessível', () => {

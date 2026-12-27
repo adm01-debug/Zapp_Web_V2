@@ -256,3 +256,33 @@ Deno.test("gmail-webhook history 404 atrasado: cursor já movido não é sobresc
     await jwks.shutdown();
   }
 });
+
+Deno.test("gmail-webhook payload inválido: v1 confirma com 200, v2 recusa com 422 e campo", async () => {
+  const jwks = startJwksServer();
+  const router = withFetch([]);
+  const casos: Array<[string, string]> = [
+    [JSON.stringify({ message: {} }), "message.data"],
+    [JSON.stringify({ message: { data: "não é base64" } }), "(root)"],
+    [JSON.stringify({ message: { data: btoa(JSON.stringify({ emailAddress: EMAIL })) } }), "historyId"],
+    ["{quebrado", "(root)"],
+  ];
+  try {
+    await withEnv(ambiente(jwks.url), async () => {
+      const authorization = `Bearer ${await mintJwt(validClaims())}`;
+      for (const [corpo, campo] of casos) {
+        const v1 = await handleGmailWebhook(post(GMAIL_URL, corpo, { authorization }));
+        assertEquals(v1.status, 200, "v1 precisa do ack: o Pub/Sub reenviaria para sempre");
+        assertEquals(await v1.json(), { acknowledged: true, error: "Invalid payload" });
+
+        const v2 = await handleGmailWebhook(post(GMAIL_URL, corpo, { authorization, "x-contract-version": "2" }));
+        assertEquals(v2.status, 422);
+        const { error } = await v2.json();
+        assertEquals(error.code, "VALIDATION_ERROR");
+        assertEquals(error.fields[0].path, campo);
+      }
+    });
+  } finally {
+    router.restore();
+    await jwks.shutdown();
+  }
+});

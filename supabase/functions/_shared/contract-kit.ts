@@ -74,6 +74,14 @@ export function contractHeaders(version: ContractVersion): Record<string, string
   return { 'x-contract-version': String(version), ...deprecationHeaders(version) };
 }
 
+/** Carimba a versão (e o aviso de depreciação) em qualquer resposta do webhook. */
+export function withContractHeaders(req: Request, res: Response): Response {
+  for (const [name, value] of Object.entries(contractHeaders(getContractVersion(req)))) {
+    res.headers.set(name, value);
+  }
+  return res;
+}
+
 /**
  * Valida `body` contra `schemas` (único ou v1/v2) e negocia a versão pelo header.
  * Devolve os dados validados (`ok === true`) ou a resposta 422 pronta (`ok === false`).

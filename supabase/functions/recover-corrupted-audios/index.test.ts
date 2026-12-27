@@ -302,3 +302,17 @@ Deno.test("R2-API-034: lote multi-conexao baixa cada audio na instancia da SUA c
     else Deno.env.set("EVOLUTION_API_FLAVOR", origFlavor);
   }
 });
+
+Deno.test("payload inválido ou malformado -> 422 e nenhuma varredura", async () => {
+  const fx: Effects = { tables: [], getUserCalls: [], rpcCalls: [], uploads: 0, updates: 0 };
+  for (const corpo of ["{quebrado", '{"batch_size":"20"}', '{"offset":-1}', '{"dry_run":"sim"}']) {
+    const base = makeReq({ bearer: "jwt.admin" });
+    const res = await handleRecoverCorruptedAudios(
+      new Request(base.url, { method: "POST", headers: base.headers, body: corpo }),
+      depsFor({ authUser: ADMIN, isAdmin: true, messages: SAMPLE_MESSAGES, connection: CONN }, fx),
+    );
+    assertEquals(res.status, 422, corpo);
+    assertEquals((await res.json()).error.code, "VALIDATION_ERROR");
+  }
+  assertEquals(fx.tables.length, 0);
+});

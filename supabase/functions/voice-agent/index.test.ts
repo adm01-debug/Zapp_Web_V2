@@ -199,13 +199,13 @@ Deno.test("voice-agent: capacidade de voz desligada devolve 503 sem chamar o pro
   });
 });
 
-Deno.test("voice-agent: transcrição ausente, vazia ou longa demais devolve 400 sem chamar o provedor", async () => {
+Deno.test("voice-agent: transcrição ausente, vazia ou longa demais devolve 422 sem chamar o provedor", async () => {
   await cenario({ provedor: () => respostaComFerramenta({ action: "answer", response: "x" }) }, async (calls) => {
     const handler = await handlerDaFuncao();
     for (const body of [{}, { transcript: "" }, { transcript: "a".repeat(2001) }, { transcript: 42 }]) {
       const res = await handler(pedido(body));
       await res.body?.cancel();
-      assertEquals(res.status, 400, `body: ${JSON.stringify(body).slice(0, 40)}`);
+      assertEquals(res.status, 422, `body: ${JSON.stringify(body).slice(0, 40)}`);
     }
     assertEquals(chamadasAoProvedor(calls).length, 0);
   });
