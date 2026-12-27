@@ -17,6 +17,10 @@ vi.mock('@/hooks/sla/useSLAMetrics', () => ({
   }),
 }));
 
+vi.mock('@/hooks/sla/useSLAByQueue', () => ({
+  useSLAByQueue: () => ({ data: [], loading: false, isError: false, refetch: vi.fn() }),
+  SEM_FILA: 'Sem fila',
+}));
 vi.mock('@/hooks/sla/useSLAHistory', () => ({
   useSLAHistory: () => ({ data: null }),
 }));
