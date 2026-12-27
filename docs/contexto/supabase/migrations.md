@@ -1323,3 +1323,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221200000 | [integ_zapp_sinalizou_fechamento_sem_singu_contato](migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql) | 0 |
 | 20261222030000 | [ia060_utilidade_da_ia](migrations/20261222030000_ia060_utilidade_da_ia.sql) | 12 |
 | 20261225200000 | [pausa_rotinas_de_expurgo](migrations/20261225200000_pausa_rotinas_de_expurgo.sql) | 0 |
+| 20261225210000 | [declara_automation_executions_e_tarefa_times_dp](migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql) | 4 |
+| 20261227050000 | [tarefa_times_dp_escrita_admin](migrations/20261227050000_tarefa_times_dp_escrita_admin.sql) | 8 |
+| 20261227051000 | [corrige_comment_tarefa_times_dp](migrations/20261227051000_corrige_comment_tarefa_times_dp.sql) | 1 |

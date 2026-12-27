@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 07:17 UTC
+
+- **functions** alterado (4): `public.conversation_closure_day(p_created_at timestamp with time zone)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.register_conversation_ownership(p_contact_id uuid, p_connection_id uuid, p_minutes integer)`, `public.tarefas_meu_colaborador_id()`
+- **lints** adicionado (3): `policy_auth_fn_not_wrapped:public.tarefa_times_dp.tarefa_times_dp_admin_apagar`, `policy_auth_fn_not_wrapped:public.tarefa_times_dp.tarefa_times_dp_admin_atualizar`, `policy_auth_fn_not_wrapped:public.tarefa_times_dp.tarefa_times_dp_admin_inserir`
+- **migrations** adicionado (3): `20261225210000_declara_automation_executions_e_tarefa_times_dp`, `20261227050000_tarefa_times_dp_escrita_admin`, `20261227051000_corrige_comment_tarefa_times_dp`
+- **policies (RLS)** adicionado (3): `public.tarefa_times_dp.tarefa_times_dp_admin_apagar`, `public.tarefa_times_dp.tarefa_times_dp_admin_atualizar`, `public.tarefa_times_dp.tarefa_times_dp_admin_inserir`
+- **tabelas** alterado (2): `public.automation_executions`, `public.tarefa_times_dp`
+- **views** alterado (1): `public.pode_fechar_sinais_pendentes`
+
 ## 2026-12-27 05:14 UTC
 
 - **functions** alterado (5): `public.is_admin_or_supervisor(_user_id uuid)`, `public.run_automations(p_event text, p_contact_id uuid, p_content text, p_event_key text, p_connection_id uuid, p_agent_id uuid)`, `public.tarefas_aplicar_colaborador(p_tipo text, p_dados jsonb)`, `public.tarefas_meu_colaborador_id()`, `public.trigger_csat_dispatch()`

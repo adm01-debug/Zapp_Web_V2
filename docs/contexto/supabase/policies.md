@@ -510,6 +510,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.tarefa_robo_passos | tarefa_robo_passos_ler | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM tarefa_robo_execucoes e   WHERE (e.id = tarefa_robo_passos.execucao_id)))` |  |
 | public.tarefa_robo_versoes | tarefa_robo_versoes_ler | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM tarefa_robos r   WHERE (r.id = tarefa_robo_versoes.robo_id)))` |  |
 | public.tarefa_robos | tarefa_robos_ler | SELECT | PERMISSIVE | authenticated | `((quadro_id IS NOT NULL) AND tarefas_pode_ver_quadro(quadro_id))` |  |
+| public.tarefa_times_dp | tarefa_times_dp_admin_apagar | DELETE | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
+| public.tarefa_times_dp | tarefa_times_dp_admin_atualizar | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
+| public.tarefa_times_dp | tarefa_times_dp_admin_inserir | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(auth.uid())` |
 | public.tarefa_times_dp | tarefa_times_dp_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
 | public.tarefas | tarefas_criar | INSERT | PERMISSIVE | authenticated |  | `((criado_por_id = tarefas_meu_colaborador_id()) AND (regra_id IS NULL) AND (conclusao = 'manual'::text) AND ((chave_idempotencia IS NULL) OR starts_with(chave_idempotencia, (('tela:'::text \|\| (criado_por_id)::text) \|\| ':'::text))))` |
 | public.tarefas | tarefas_editar | UPDATE | PERMISSIVE | authenticated | `tarefas_pode('editar'::text, responsavel_id, criado_por_id, time_id)` | `tarefas_pode('editar'::text, responsavel_id, criado_por_id, time_id)` |

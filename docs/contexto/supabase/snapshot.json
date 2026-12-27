@@ -66505,7 +66505,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "ORFA em 2026-12-26: sem .rpc() no app, sem trigger, policy, cron, view ou CHECK constraint que a chame, e sem sucessora em uso (ao contrario de release_conversation -> release_conversation_ownership e de talkx_template_metrics -> talkx_template_stats). Mesmo padrao do achado A-06 de docs/audits/AUDITORIA_MIGRACAO_DB_2026-08-27.md. [SEM TELA: e funcao auxiliar, nao funcionalidade] Nao remover sem aprovacao.",
         "config": [
           "search_path=\"\""
         ],
@@ -74139,7 +74139,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 476,
+          "code_total_files": 478,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -79607,7 +79607,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "ORFA em 2026-12-26: sem .rpc() no app, sem trigger, policy, cron, view ou CHECK constraint que a chame, e sem sucessora em uso (ao contrario de release_conversation -> release_conversation_ownership e de talkx_template_metrics -> talkx_template_stats). Mesmo padrao do achado A-06 de docs/audits/AUDITORIA_MIGRACAO_DB_2026-08-27.md. [SEM TELA: e funcao auxiliar, nao funcionalidade] Nao remover sem aprovacao.",
         "config": [
           "search_path=public"
         ],
@@ -88695,9 +88695,13 @@
             {
               "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -107184,6 +107188,24 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tarefa_times_dp.tarefa_times_dp_admin_apagar",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tarefa_times_dp.tarefa_times_dp_admin_atualizar",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tarefa_times_dp.tarefa_times_dp_admin_inserir",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.team_message_mentions.team_message_mentions_membro_ou_mencionado",
         "severity": "BAIXA"
       },
@@ -115209,6 +115231,24 @@
         "name": "pausa_rotinas_de_expurgo",
         "statements": null,
         "version": "20261225200000"
+      },
+      {
+        "name": "declara_automation_executions_e_tarefa_times_dp",
+        "statements": 4,
+        "statements_sha": "f04576914afeaee3",
+        "version": "20261225210000"
+      },
+      {
+        "name": "tarefa_times_dp_escrita_admin",
+        "statements": 8,
+        "statements_sha": "2bc8f11e226b06a7",
+        "version": "20261227050000"
+      },
+      {
+        "name": "corrige_comment_tarefa_times_dp",
+        "statements": 1,
+        "statements_sha": "8734d98043460f86",
+        "version": "20261227051000"
       }
     ],
     "policies": [
@@ -121274,6 +121314,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "tarefa_times_dp_admin_apagar",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_times_dp",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "tarefa_times_dp_admin_atualizar",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_times_dp",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "tarefa_times_dp_admin_inserir",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_times_dp",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
         "cmd": "SELECT",
         "name": "tarefa_times_dp_ler",
         "permissive": "PERMISSIVE",
@@ -123999,7 +124075,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Trilha de execucao das automacoes: uma linha por disparo, com trigger_type, event_key, matched_keyword e o que foi planejado, aplicado e pulado (actions_planned/applied/skipped em jsonb) mais o erro, quando houve. Escrita por run_automations (SECURITY DEFINER); leitura so de admin ou supervisor, pela policy \"Authenticated can view automation executions\". [SEM TELA: intencional por ora] O historico tem leitor natural em src/components/automations/AutomationsManager.tsx, mas em 26/12/2026 public.automations tem 0 linhas — sem automacao cadastrada o painel abriria vazio. Rever quando a primeira automacao for cadastrada.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -127209,7 +127285,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "De-para OPCIONAL entre o departamento que vem do Departamento Pessoal (dp_departamento) e o departamento do Zapp que passa a valer (time_id, texto livre sem FK, so CHECK (length(btrim(time_id)) > 0)). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER, sem EXECUTE para authenticated: quem chama e o service_role do webhook do DP), que grava o time_id encontrado em acesso_usuario.departamento_id; sem a linha a funcao usa o departamento cru e devolve aviso departamento_sem_de_para, entao a ausencia de mapeamento nao quebra nada, so deixa o colaborador no departamento do DP. [COM TELA desde 27/12/2026] src/components/settings/TarefaTimesDpPanel.tsx, na aba Tarefas (adminOnly), via src/hooks/admin/useTarefaTimesDp.ts: lista cada departamento de origem com quantos colaboradores dependem dele, poe na frente o que falta mapear, e cadastra, troca ou remove. Ate 20261227050000 a tabela so tinha a policy de leitura tarefa_times_dp_ler, entao nenhuma tela conseguia gravar; aquela migration abriu INSERT, UPDATE e DELETE para is_admin_or_supervisor(auth.uid()). Substitui o texto de 20261225210000, que dizia [SEM TELA: intencional] alegando tarefa_quadros como fonte dos times: tarefa_quadros nao entra na resolucao do time_id.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -130239,7 +130315,7 @@
         "security_invoker": true
       },
       {
-        "comment": null,
+        "comment": "Sinais de \"pode fechar\" ainda pendentes, derivados de pode_fechar_sinais. Recebeu security_invoker=on pela migration 20261221170000, entao a RLS de quem consulta continua valendo. [SEM TELA: sem consumidor em 2026-12-26] Nenhuma funcao, view, policy ou arquivo de src/ e supabase/functions/ a le; a tabela de origem pode_fechar_sinais e declarada [RLS-sem-policy: intencional] pela migration 20261221160000. Nao remover sem aprovacao.",
         "definition": " SELECT id,\n    external_id,\n    mensagem_id,\n    conversa_id,\n    telefone,\n    gatilho,\n    status,\n    motivo,\n    evento_id,\n    recebido_em,\n    criado_em\n   FROM pode_fechar_sinais\n  WHERE status <> 'publicado'::text\n  ORDER BY criado_em DESC;",
         "depends_on": [
           "public.pode_fechar_sinais"

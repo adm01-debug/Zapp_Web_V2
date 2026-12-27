@@ -381,7 +381,7 @@ SELECT id,
 | opções | security_invoker=true |
 | depende de | public.pode_fechar_sinais |
 | populada | n/a |
-| comentário |  |
+| comentário | Sinais de "pode fechar" ainda pendentes, derivados de pode_fechar_sinais. Recebeu security_invoker=on pela migration 20261221170000, entao a RLS de quem consulta continua valendo. [SEM TELA: sem consumidor em 2026-12-26] Nenhuma funcao, view, policy ou arquivo de src/ e supabase/functions/ a le; a tabela de origem pode_fechar_sinais e declarada [RLS-sem-policy: intencional] pela migration 20261221160000. Nao remover sem aprovacao. |
 
 
 ```sql
