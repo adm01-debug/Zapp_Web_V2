@@ -224,6 +224,34 @@ Deno.test("archiveChat (chat ou message) alterna archive/unarchive pelo campo ar
   assertEquals(desarquivar?.path, "/chat/unarchive");
 });
 
+// GO-10: fixar/silenciar conversa. Os quatro endpoints só existem na Evolution
+// GO (GO_GAPS "exclusivos GO"); o corpo segue o contrato do /chat/archive.
+Deno.test("pinChat/unpinChat levam `chat` e não têm equivalente na v2", () => {
+  const pin = translateV2ToGo("/chat/pinChat/i", "POST", { chat: "5511@s.whatsapp.net" });
+  assertEquals(pin?.path, "/chat/pin");
+  assertEquals(pin?.body, { chat: "5511@s.whatsapp.net" });
+  const unpin = translateV2ToGo("/chat/unpin/i", "POST", { number: "5511" });
+  assertEquals(unpin?.path, "/chat/unpin");
+  assertEquals(unpin?.body, { chat: "5511" });
+});
+
+Deno.test("muteChat repassa a duração e unmuteChat inverte", () => {
+  const mute = translateV2ToGo("/chat/muteChat/i", "POST", { chat: "5511@s.whatsapp.net", duration: 3600 });
+  assertEquals(mute?.path, "/chat/mute");
+  assertEquals(mute?.body, { chat: "5511@s.whatsapp.net", duration: 3600 });
+  const muteSemDuracao = translateV2ToGo("/chat/mute/i", "POST", { chat: "5511@s.whatsapp.net" });
+  assertEquals(muteSemDuracao?.body, { chat: "5511@s.whatsapp.net" });
+  const unmute = translateV2ToGo("/chat/unmuteChat/i", "POST", { chat: "5511@s.whatsapp.net" });
+  assertEquals(unmute?.path, "/chat/unmute");
+});
+
+Deno.test("pinChat/muteChat sem chat identificável devolvem `invalid` (não mandam corpo vazio)", () => {
+  for (const path of ["/chat/pinChat/i", "/chat/unpinChat/i", "/chat/muteChat/i", "/chat/unmuteChat/i"]) {
+    const r = translateV2ToGo(path, "POST", {});
+    assert(r?.invalid, `${path} deveria marcar invalid`);
+  }
+});
+
 Deno.test("findContacts é GET sem corpo", () => {
   const r = translateV2ToGo("/chat/findContacts/i", "GET", {});
   assertEquals(r?.path, "/user/contacts");

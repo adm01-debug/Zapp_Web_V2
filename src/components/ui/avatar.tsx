@@ -3,7 +3,7 @@ import * as AvatarPrimitive from "@radix-ui/react-avatar";
 import { cva, type VariantProps } from "class-variance-authority";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useResolvedStorageUrl } from "@/hooks/storage/useResolvedStorageUrl";
+import { useAvatarObjectUrl } from "@/hooks/storage/useAvatarObjectUrl";
 
 const avatarVariants = cva(
   "relative flex shrink-0 overflow-hidden rounded-full",
@@ -40,31 +40,21 @@ const Avatar = React.forwardRef<
 ));
 Avatar.displayName = AvatarPrimitive.Root.displayName;
 
+// O bucket `avatars` e privado (medido em 17/12/2026), mas quem grava a foto gravou
+// URL `/object/public/avatars/...`: 3.919 contatos com foto que nao abre. Resolver aqui
+// conserta toda tela de uma vez — todo avatar do app passa por este componente. `src` que
+// nao e objeto desse bucket segue intacto.
 const AvatarImage = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Image>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
 >(({ className, src, ...props }, ref) => {
-  // O bucket `avatars` é privado, mas a URL gravada em `contacts.avatar_url`
-  // tem o formato público (`/object/public/avatars/...`) e responde 400. Assinar
-  // aqui conserta todas as telas de uma vez, sem tocar nos dados nem em cada
-  // chamador — o hook devolve a própria `src` quando ela não é locator privado.
-  // Quem já assinou (ex.: `useAdminData`) entrega uma URL `/object/sign/`: ela
-  // entra como semente para a foto aparecer de imediato, sem piscar enquanto o
-  // hook emite a própria assinatura.
-  const seed = React.useMemo(
-    () => (typeof src === 'string' && src.includes('/storage/v1/object/sign/')
-      ? { signedUrl: src }
-      : undefined),
-    [src]
-  );
-  const { url: resolvedUrl } = useResolvedStorageUrl(typeof src === 'string' ? src : '', undefined, seed);
-  const resolvedSrc = typeof src === 'string' ? (resolvedUrl || undefined) : src;
-
+  const resolvida = useAvatarObjectUrl(typeof src === "string" ? src : undefined);
+  const fonte = typeof src === "string" ? resolvida || undefined : src;
   return (
     <AvatarPrimitive.Image
       ref={ref}
+      src={fonte}
       className={cn("aspect-square h-full w-full object-cover", className)}
-      src={resolvedSrc}
       {...props}
     />
   );
