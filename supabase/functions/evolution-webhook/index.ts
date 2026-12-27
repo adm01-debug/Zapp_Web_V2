@@ -6,6 +6,7 @@ import {
   handleReactionEvent,
   type WebhookPayload,
 } from "../_shared/evolution-helpers.ts";
+import { dbTimeoutFetch } from "../_shared/db-timeout-fetch.ts";
 import { withoutLargeAttachment } from "../_shared/large-webhook-body.ts";
 import { parseMessageContent } from "../_shared/evolution-media.ts";
 import { EvolutionWebhookEnvelopeV1Schema, EvolutionWebhookEnvelopeV2Schema, validationErrorResponse } from "../_shared/schemas.ts";
@@ -68,7 +69,7 @@ function getDb(): SupabaseClient {
   const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
   if (!url || !key) throw new Error('SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY não configuradas');
   if (!cachedDb || cachedDb.url !== url) {
-    cachedDb = { url, client: createClient(url, key) };
+    cachedDb = { url, client: createClient(url, key, { global: { fetch: dbTimeoutFetch() } }) };
   }
   return cachedDb.client;
 }

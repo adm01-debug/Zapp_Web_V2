@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 102,
-    "source_file_count": 228,
+    "source_file_count": 230,
     "verify_jwt_true": 80,
     "verify_jwt_false": 22
   },
@@ -203,6 +203,11 @@
       "path": "supabase/functions/_shared/cron-secret-auth.ts",
       "bytes": 5770,
       "sha256": "e78ced5e21d29c760b28d42697ad196194406abe8335bf7809badf5269c65dcc"
+    },
+    {
+      "path": "supabase/functions/_shared/db-timeout-fetch.ts",
+      "bytes": 782,
+      "sha256": "594d1144aedaa81b87490500cecdc7686c28ce6dfcaa57bcccb6653658787e21"
     },
     {
       "path": "supabase/functions/_shared/edge-boot.ts",
@@ -408,6 +413,11 @@
       "path": "supabase/functions/_shared/observability.ts",
       "bytes": 11117,
       "sha256": "616d504f1e8416ee08556c562a76ba2a7f547a9b18e2a2a9c64b986d2555a74a"
+    },
+    {
+      "path": "supabase/functions/_shared/outage-notice.ts",
+      "bytes": 2725,
+      "sha256": "4569e6c5daea4820227d440ecfa81b4e2e7a61f0ea969125a40bbd3593f8c463"
     },
     {
       "path": "supabase/functions/_shared/pode-fechar.ts",
@@ -756,8 +766,8 @@
     },
     {
       "path": "supabase/functions/connection-health-check/index.ts",
-      "bytes": 58982,
-      "sha256": "af63e8a58bc481b46979c1919f2de197d03d0afa34fd90ecd64d6fee19117f6f"
+      "bytes": 59586,
+      "sha256": "4931358e0a0d5a602a4c8319360c8f8a049e8bcd1987a06ea8b3f9904645f091"
     },
     {
       "path": "supabase/functions/copilot-live/index.ts",
@@ -861,8 +871,8 @@
     },
     {
       "path": "supabase/functions/evolution-webhook/index.ts",
-      "bytes": 19440,
-      "sha256": "725b0a819234c9db0e13429d9c396f832b3e4841b5ac51efc12facfe0e26157f"
+      "bytes": 19546,
+      "sha256": "bc95590d7f86935b3f1bfb73a0a157e12c8e24dcf3de4c25e11471e1b492a96c"
     },
     {
       "path": "supabase/functions/external-db-bridge/index.ts",
@@ -2066,7 +2076,7 @@
       "name": "connection-health-check",
       "entrypoint": "supabase/functions/connection-health-check/index.ts",
       "verify_jwt": false,
-      "source_sha256": "ca85b908b042de77c473d153a202822b698b31b2f160f943bc628de660b8f513",
+      "source_sha256": "46a1d517ded6e9d05c7de4fa0cd574478ba78c3548189ba799636a16757b267b",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -2081,6 +2091,7 @@
         "supabase/functions/_shared/evolution-session-routes.ts",
         "supabase/functions/_shared/hmac-validation.ts",
         "supabase/functions/_shared/notification-events.ts",
+        "supabase/functions/_shared/outage-notice.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-contracts.ts",
@@ -2518,13 +2529,14 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "0bd482cfaf77c72ac6c7c2c8bd8349dbf328a93e813a9f3bdc6d8d7febde4915",
+      "source_sha256": "11003729a7433634b14634e6cd53e07d40022543a793baf0a21e32a4d62a8a41",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contracts.ts",
         "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/db-timeout-fetch.ts",
         "supabase/functions/_shared/effect-reconcile.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
         "supabase/functions/_shared/evolution-go-adapter.ts",
@@ -3706,5 +3718,5 @@
       ]
     }
   ],
-  "manifest_sha256": "490860f44b579f7425476e3b79062addf206328b3963f8ffcfac2edf8c92c1ff"
+  "manifest_sha256": "8049765f3d84e7e3339bfdff29f79bb464fd42c0018ea7559e1a66d6b9563d90"
 }

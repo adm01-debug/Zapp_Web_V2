@@ -8,6 +8,7 @@ import { escapeHtml } from '../_shared/notification-events.ts';
 import { EMAIL_FONT_STACK } from '../_shared/email-font-stack.ts';
 import { isAuthorizedCronOrUser, timingSafeStringEqual, unauthorizedResponse } from '../_shared/cron-secret-auth.ts';
 import { bootEdge, type EdgeInjected } from '../_shared/edge-boot.ts';
+import { noticeOutage } from '../_shared/outage-notice.ts';
 
 /** Linha de whatsapp_connections lida pela sonda (o select traz só estes campos). */
 type ConnRow = {
@@ -697,6 +698,17 @@ export async function handleConnectionHealthCheck(
       log.warn('Falha ao ler o limiar de silêncio da caixa', { error: err instanceof Error ? err.message : String(err) });
     }
     const silenceMs = silenceMinutes * 60 * 1000;
+
+    // Só a ronda completa: "Verificar agora" de uma conexão não conclui nada sobre queda do sistema.
+    if (!requested) {
+      try {
+        const warned = await noticeOutage(supabase, new Date());
+        if (warned < 0) log.error('Zapp ficou fora do ar e ninguém pôde ser avisado');
+        else if (warned > 0) log.warn('Zapp ficou fora do ar', { avisados: warned });
+      } catch (err) {
+        log.error('Falha ao conferir se o Zapp ficou fora do ar', { error: err instanceof Error ? err.message : String(err) });
+      }
+    }
 
     const results: Array<{ instance_id: string; status: string; response_time_ms: number; error: string | null; reason: string | null }> = [];
     const alertsToCreate: AlertToCreate[] = [];
