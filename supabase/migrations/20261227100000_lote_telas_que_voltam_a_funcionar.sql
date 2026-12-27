@@ -1273,7 +1273,7 @@ ALTER TABLE public.email_attachments
   ADD COLUMN IF NOT EXISTS gmail_part_id text;
 
 COMMENT ON COLUMN public.email_attachments.gmail_part_id IS
-  'partId da parte MIME no Gmail: fixo para a mensagem, ao contrario de gmail_attachment_id, que muda a cada messages.get. E a chave de upsert dos anexos. NULL nas linhas gravadas antes de 20261219346000.';
+  'partId da parte MIME no Gmail: fixo para a mensagem, ao contrario de gmail_attachment_id, que muda a cada messages.get. E a chave de upsert dos anexos. NULL nas linhas gravadas antes de 20261227100000.';
 
 CREATE UNIQUE INDEX IF NOT EXISTS email_attachments_part_unico
   ON public.email_attachments (email_message_id, gmail_part_id);
