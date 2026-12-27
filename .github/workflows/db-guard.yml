@@ -2106,6 +2106,6 @@ jobs:
         env:
           ROLE_ORACLE_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: |
-          for t in role-oracle; do
+          for t in role-oracle authenticated-sem-papel-nao-le; do
             bash scripts/db-audit/retry-disposable-postgres-test.sh bash "scripts/db-audit/$t.test.sh"
           done

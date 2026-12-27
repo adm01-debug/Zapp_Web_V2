@@ -11249,6 +11249,21 @@
       "reason": "Auxiliar dos testes de banco: imprime uma parte de uma migration de lote. Nao abre conexao nem escreve arquivo. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-643c9c2a5c914d0a",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/authenticated-sem-papel-nao-le.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/authenticated-sem-papel-nao-le.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-9c4f5a8dce298d70",
       "kind": "legacy",
       "files": [
