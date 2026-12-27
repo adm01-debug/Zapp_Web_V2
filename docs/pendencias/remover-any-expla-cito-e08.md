@@ -2,6 +2,7 @@
 
 - **Estado**: PARCIAL
 - **Em andamento**: PR #3925 (trata deste item; conferir o estado antes de refazer)
+- **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
 - **Anexo**: 08 · **Seção**: 3.10 Engenharia (100 etapas Cline, REFACTORING_REPORT, ADRs, audit_report)
 
@@ -39,3 +40,10 @@ Nenhuma registrada.
 
 - etapa 034; issue #374 (253 ocorrências)
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
+
+## Entrega (13/12/2026)
+
+- Gate: `scripts/ci/explicit-any-ratchet.mjs` + `explicit-any-baseline.json`. Conta `: any`, `as any`, `<any>` e `any[]` em `src/`, fora de testes/mocks/vendor-test. Coment?rios s?o removidos antes da contagem.
+- Opera??o: `src/` ausente, baseline ileg?vel e varredura vazia s?o falha expl?cita (exit 2) ? mesmo contrato anti-falso-zero do `implicit-any-ratchet`.
+- CI: o job `Node CI Scripts` roda `node --test scripts/ci/*.unit.mjs`; o teste `arvore real do repositorio respeita o baseline` ? o gate efetivo, sem step novo no workflow.
+- Comando manual: `node scripts/ci/explicit-any-ratchet.mjs` (exit 0 = 47/47).

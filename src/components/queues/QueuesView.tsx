@@ -25,9 +25,9 @@ import { EditQueueDialog } from './EditQueueDialog';
 import { AddMemberDialog } from './AddMemberDialog';
 import { QueueGoalsDialog } from './QueueGoalsDialog';
 import { QueueAlertsDisplay } from './QueueAlertsDisplay';
+import { useQueueAlertDismissals, type QueueAlertSeverity } from '@/hooks/queues/useQueueAlertDismissals';
 import { QueueCard } from './QueueCard';
 import { useInboxWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
-import { useQueueAlertDismissals } from '@/hooks/queues/useQueueAlertDismissals';
 
 /**
  * Texto do alerta por métrica. O valor é sempre o que a RPC mediu (`waiting_contacts`,
@@ -60,11 +60,17 @@ export function QueuesView() {
   const [selectedQueue, setSelectedQueue] = useState<QueueWithMembers | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [queueToDelete, setQueueToDelete] = useState<QueueWithMembers | null>(null);
-  // Dispensa de alerta guardada em `queue_alert_dismissals`: sobrevive ao recarregar e tem
-  // histórico. Dispensa de "Atenção" não cobre "Crítico" — alerta que piora reaparece.
-  const { estaSilenciado, dispensar, reexibirTudo, totalSilenciado, erro: erroDispensa } = useQueueAlertDismissals();
+  // FILA-PER: a dispensa vem do banco (histórico por usuário), não de estado local.
+  // Dispensa de "Atenção" não cobre "Crítico" — alerta que piora reaparece.
+  const {
+    estaSilenciado,
+    dispensar: dispensarAlerta,
+    reexibirTudo,
+    totalSilenciado,
+    erro: erroDispensa,
+  } = useQueueAlertDismissals();
 
-  const alerts = useMemo<QueueAlert[]>(() => {
+  const { alerts } = useMemo<{ alerts: QueueAlert[] }>(() => {
     const allAlerts: QueueAlert[] = [];
     queues.forEach(queue => {
       const queueGoal = goals[queue.id];
@@ -90,7 +96,7 @@ export function QueuesView() {
         const band = worstCrossedGoalBand(percent, def.direction);
         if (band === null) return;
 
-        const severity: QueueAlert['severity'] = def.direction === 'max'
+        const severity: QueueAlertSeverity = def.direction === 'max'
           ? (band >= 100 ? 'critical' : 'warning')
           : (band <= 25 ? 'critical' : 'warning');
         if (estaSilenciado(queue.id, def.alertType, severity)) return;
@@ -107,7 +113,9 @@ export function QueuesView() {
         });
       });
     });
-    return allAlerts;
+    // `estaSilenciado` já é consultado na geração de cada alerta: o que piorou (era "atenção",
+    // virou "crítico") reaparece sozinho mesmo estando dispensado.
+    return { alerts: allAlerts };
   }, [queues, goals, metrics, estaSilenciado]);
 
   const getQueueAlertCount = (queueId: string) => alerts.filter(a => a.queueId === queueId).length;
@@ -139,21 +147,28 @@ export function QueuesView() {
         }
       />
 
-      {(alerts.length > 0 || totalSilenciado > 0) && (
+      {(alerts.length > 0 || !!erroDispensa) && (
         <div className="space-y-2">
-          {alerts.length > 0 && (
-            <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
-          )}
-          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => { void dispensar(a); }} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
-          {totalSilenciado > 0 && (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span>{totalSilenciado} alerta(s) dispensado(s) por você</span>
-              <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => { void reexibirTudo(); }}>Reexibir</Button>
-            </div>
-          )}
+          <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
           {erroDispensa && (
-            <p className="text-xs text-destructive">Histórico de dispensa indisponível: {erroDispensa}</p>
+            <p className="text-xs text-destructive" data-testid="filaper-erro-dispensa">Histórico de dispensa indisponível: {erroDispensa}</p>
           )}
+          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => { void dispensarAlerta(a); }} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
+        </div>
+      )}
+
+
+      {totalSilenciado > 0 && (
+        <div className="flex items-center gap-2 text-xs text-muted-foreground" data-testid="filaper-dispensados">
+          <span>{totalSilenciado} alerta(s) dispensado(s) por você</span>
+          <Button
+            variant="link"
+            size="sm"
+            className="h-auto p-0 text-xs"
+            onClick={() => { void reexibirTudo(); }}
+          >
+            Reexibir
+          </Button>
         </div>
       )}
 
