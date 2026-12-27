@@ -28,7 +28,7 @@ export function RejectResetDialog({ open, email, processing, onClose, onReject }
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label>Motivo da Rejeição (opcional)</Label>
-            <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ex: Atividade suspeita detectada" />
+            <Textarea aria-label="Motivo da Rejeição (opcional)" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ex: Atividade suspeita detectada" />
           </div>
           <div className="flex items-start gap-2 p-3 rounded-lg bg-warning/10 border border-warning/20">
             <AlertTriangle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
