@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Partes CHAT_INTERNO, MIDIA, NOTA_DE_CONTATO, BASE_DE_CONHECIMENTO, CONEXAO_WHATSAPP e
-# TENTATIVAS_DE_LOGIN do lote que troca excluir por arquivar, em PostgreSQL 17 descartavel e com o
+# Partes CHAT_INTERNO, MIDIA, NOTA_DE_CONTATO, BASE_DE_CONHECIMENTO, CONEXAO_WHATSAPP,
+# TENTATIVAS_DE_LOGIN e ARQUIVO_EM_USO do lote que troca excluir por arquivar, em PostgreSQL 17 descartavel e com o
 # papel de quem usa (SET ROLE authenticated + JWT).
 #   RED    antes do lote, o app apaga de verdade (o teste perde o sentido se nao apagar);
 #   GREEN  depois: nenhuma das tabelas aceita DELETE do app, o item sai da tela, o original fica
@@ -36,7 +36,7 @@ SQL
 }
 recusa() { [[ "$2" == ERRO*"$3"* ]] || fail "$1: esperava recusa com '$3', veio '$2'"; ok "$1"; }
 
-for parte in CHAT_INTERNO MIDIA NOTA_DE_CONTATO BASE_DE_CONHECIMENTO CONEXAO_WHATSAPP TENTATIVAS_DE_LOGIN; do
+for parte in CHAT_INTERNO MIDIA NOTA_DE_CONTATO BASE_DE_CONHECIMENTO CONEXAO_WHATSAPP TENTATIVAS_DE_LOGIN ARQUIVO_EM_USO; do
   bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote" "$parte"
 done > "$sql_dir/partes.sql"
 
@@ -65,15 +65,23 @@ CREATE TABLE public.team_conversations (id uuid PRIMARY KEY DEFAULT gen_random_u
 CREATE TABLE public.team_conversation_members (conversation_id uuid REFERENCES public.team_conversations(id) ON DELETE CASCADE, profile_id uuid REFERENCES public.profiles(id), member_role text DEFAULT 'member', is_muted boolean, joined_at timestamptz DEFAULT now(), PRIMARY KEY (conversation_id, profile_id));
 CREATE TABLE public.team_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), conversation_id uuid NOT NULL REFERENCES public.team_conversations(id) ON DELETE CASCADE, sender_id uuid NOT NULL REFERENCES public.profiles(id), content text NOT NULL, message_type text NOT NULL DEFAULT 'text', media_url text, media_type text, media_bucket text, media_path text, is_edited boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE public.team_message_receipts (message_id uuid, profile_id uuid, status text);
-CREATE TABLE public.stickers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, uploaded_by text);
+CREATE TABLE public.stickers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, image_url text, uploaded_by text);
 CREATE TABLE public.audio_memes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, audio_url text, category text, duration_seconds numeric(6,2), use_count integer DEFAULT 0, uploaded_by uuid, created_at timestamptz DEFAULT now());
-CREATE TABLE public.custom_emojis (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, uploaded_by uuid);
+CREATE TABLE public.custom_emojis (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, image_url text, uploaded_by uuid);
 CREATE TABLE public.audio_meme_favorites (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), meme_id uuid, user_id uuid);
 CREATE TABLE public.contact_notes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, author_id uuid, content text, created_at timestamptz DEFAULT now());
 CREATE TABLE public.knowledge_base_articles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text, is_published boolean DEFAULT true, updated_at timestamptz DEFAULT now());
-CREATE TABLE public.knowledge_base_files (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz DEFAULT now());
+CREATE TABLE public.knowledge_base_files (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), file_url text, created_at timestamptz DEFAULT now());
 CREATE TABLE public.whatsapp_connections (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), status text, qr_code text, is_default boolean, created_at timestamptz DEFAULT now());
 CREATE TABLE public.login_attempts (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email text UNIQUE, attempt_count integer DEFAULT 1, locked_until timestamptz, updated_at timestamptz DEFAULT now());
+CREATE TABLE public.messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), media_url text);
+CREATE TABLE public.scheduled_messages (media_url text); CREATE TABLE public.whisper_messages (audio_path text);
+CREATE TABLE public.multiplix_blocks (media_url text); CREATE TABLE public.multiplix_dispatches (media_url text);
+CREATE SCHEMA storage; GRANT USAGE ON SCHEMA storage TO authenticated;
+CREATE TABLE storage.objects (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), bucket_id text, name text);
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY; GRANT SELECT, DELETE ON storage.objects TO authenticated;
+CREATE POLICY ver ON storage.objects FOR SELECT TO authenticated USING (true);
+CREATE POLICY apagar ON storage.objects FOR DELETE TO authenticated USING (true);
 DO \$\$ DECLARE t text; BEGIN
   FOREACH t IN ARRAY ARRAY['team_conversations','team_messages','stickers','audio_memes','custom_emojis','contact_notes','knowledge_base_articles','knowledge_base_files','whatsapp_connections','login_attempts'] LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
@@ -132,6 +140,12 @@ f="$(val "INSERT INTO public.stickers(name,uploaded_by) VALUES ('f','$ana') RETU
 recusa 'colega nao arquiva figurinha alheia' "$(como "$beto" "SELECT public.archive_media_item('stickers','$f');")" 'not_authorized'
 como "$ana" "SELECT public.archive_media_item('stickers','$f');" >/dev/null
 eq 'quem enviou arquiva e fica registrado' "$(val "SELECT (archived_at IS NOT NULL)||'|'||(archived_by='$ana') FROM public.stickers WHERE id='$f'")" 'true|true'
+
+# Arquivo: o que uma linha ainda cita nao sai do armazenamento
+val "INSERT INTO storage.objects(bucket_id,name) VALUES ('whatsapp-media','c1/foto da obra.jpg'),('whatsapp-media','c1/cancelada.jpg'),('stickers','u/f.png'),('team-chat-files','x/y.png'),('avatars','u/antigo.png')" >/dev/null
+val "INSERT INTO public.messages(media_url) VALUES ('https://x/storage/v1/object/public/whatsapp-media/c1/foto%20da%20obra.jpg'); UPDATE public.stickers SET image_url='https://x/storage/v1/object/public/stickers/u/f.png' WHERE id='$f'" >/dev/null
+como "$ana" "DELETE FROM storage.objects;" >/dev/null
+eq 'so sai arquivo que ninguem cita (e avatar trocado)' "$(val "SELECT string_agg(name, ',' ORDER BY name) FROM storage.objects")" 'c1/foto da obra.jpg,u/f.png,x/y.png'
 
 # Login: destravar zera e registra
 val "INSERT INTO public.login_attempts(email,attempt_count,locked_until) VALUES ('p@q.r',7,now()+interval '1 hour')" >/dev/null
