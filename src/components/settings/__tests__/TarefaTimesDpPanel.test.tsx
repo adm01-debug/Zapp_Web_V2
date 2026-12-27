@@ -24,7 +24,7 @@ vi.mock('@/integrations/supabase/client', () => ({
         return {
           select: () => ({ order: () => ({ limit: mocks.linhas }) }),
           upsert: mocks.upsert,
-          delete: () => ({ eq: mocks.del }),
+          delete: () => ({ eq: (coluna: string, valor: string) => ({ select: () => mocks.del(coluna, valor) }) }),
         };
       }
       return { select: () => ({ not: () => ({ limit: mocks.colaboradores }) }) };
@@ -46,7 +46,7 @@ beforeEach(() => {
   mocks.linhas.mockResolvedValue({ data: [], error: null });
   mocks.colaboradores.mockResolvedValue({ data: [], error: null });
   mocks.upsert.mockResolvedValue({ error: null });
-  mocks.del.mockResolvedValue({ error: null });
+  mocks.del.mockResolvedValue({ data: [{ dp_departamento: 'dep-a' }], error: null });
 });
 
 describe('montarDePara', () => {
@@ -144,6 +144,17 @@ describe('TarefaTimesDpPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: /remover de-para de dep-a/i }));
     await waitFor(() => expect(mocks.del).toHaveBeenCalledWith('dp_departamento', 'dep-a'));
     expect(mocks.toastSuccess).toHaveBeenCalledWith('De-para removido.');
+  });
+
+  it('remover que nao apagou nada avisa, em vez de dizer que removeu', async () => {
+    mocks.linhas.mockResolvedValue({ data: [{ dp_departamento: 'dep-a', time_id: 'zapp-a', atualizado_em: null }], error: null });
+    mocks.del.mockResolvedValue({ data: [], error: null });
+    montar();
+    await screen.findByTestId('depara-lista');
+
+    fireEvent.click(screen.getByRole('button', { name: /remover de-para de dep-a/i }));
+    await waitFor(() => expect(mocks.toastError).toHaveBeenCalledWith(expect.stringMatching(/nada foi removido/i)));
+    expect(mocks.toastSuccess).not.toHaveBeenCalled();
   });
 
   it('o botao Mapear leva a origem para o formulario', async () => {
