@@ -7,6 +7,8 @@ import {
   isExpectedExternalServerKey, isExpectedExternalUrl,
   normalizePhone, parseSyncResult, validateMutation, validateRpc, validIdentifier,
 } from '../_shared/crm-integration-contract.ts';
+import { parseOrReject } from '../_shared/contract-kit.ts';
+import { CrmContactBatchSchema, CrmEmailContactContextSchema, CrmEnqueueSyncSchema, CrmLinkEmailContactCompanySchema, rejectField } from '../_shared/request-contracts.ts';
 import { normalizeSentiment, type Sentiment } from '../_shared/ai-vocabulary.ts';
 
 const TIMEOUT_MS = 12_000;
@@ -391,10 +393,6 @@ function normalizeEmail(value: unknown): string | null {
   return email && email.includes('@') ? email : null;
 }
 
-function validExternalId(value: unknown): value is string {
-  return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= 200;
-}
-
 export function externalParticipantEmail(
   messages: Array<{ from_address: string | null; to_addresses: string[] | null; cc_addresses: string[] | null; direction: string | null }>,
   accountEmail: string | null,
@@ -468,8 +466,10 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
   try {
     body = await readBoundedJson(req);
   } catch (error) {
-    return errorResponse(error instanceof Error && error.message === 'REQUEST_TOO_LARGE'
-      ? 'Request body is too large' : 'Invalid JSON body', error instanceof Error && error.message === 'REQUEST_TOO_LARGE' ? 413 : 400, req);
+    if (error instanceof Error && error.message === 'REQUEST_TOO_LARGE') {
+      return errorResponse('Request body is too large', 413, req);
+    }
+    return rejectField(req, '(root)', 'Invalid JSON body');
   }
   if (isCronRequest && body.action !== 'health' && body.action !== 'processOutbox') {
     return errorResponse('Cron credential is not allowed for this action', 403, req);
@@ -659,11 +659,9 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
     let data: unknown;
 
     if (action === 'emailContactContext') {
-      if (isServiceRequest || isCronRequest || !isValidUUID(body.accountId) || !isValidUUID(body.threadId) ||
-        (body.contactId !== undefined && !isValidUUID(body.contactId)) ||
-        (body.selectedExternalContactId !== undefined && !validExternalId(body.selectedExternalContactId))) {
-        return errorResponse('Email contact context is invalid', 400, req);
-      }
+      if (isServiceRequest || isCronRequest) return errorResponse('Email contact context is invalid', 400, req);
+      const parsed = parseOrReject(req, body, CrmEmailContactContextSchema);
+      if (parsed.ok === false) return parsed.response;
       if (!await emailCrmCapabilityEnabled()) return errorResponse('CRM integration is disabled', 503, req);
       const requestedContactId = typeof body.contactId === 'string' ? body.contactId : null;
       const selectedExternalContactId = typeof body.selectedExternalContactId === 'string' ? body.selectedExternalContactId.trim() : null;
@@ -765,9 +763,10 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
         }
       }
     } else if (action === 'linkEmailContactCompany') {
-      if (isServiceRequest || isCronRequest || !isValidUUID(body.accountId) || !isValidUUID(body.threadId) || !validExternalId(body.externalContactId)) {
-        return errorResponse('CRM contact link is invalid', 400, req);
-      }
+      if (isServiceRequest || isCronRequest) return errorResponse('CRM contact link is invalid', 400, req);
+      const parsed = parseOrReject(req, body, CrmLinkEmailContactCompanySchema);
+      if (parsed.ok === false) return parsed.response;
+      const { externalContactId: selectedContactId } = parsed.data;
       if (!await emailCrmCapabilityEnabled()) return errorResponse('CRM integration is disabled', 503, req);
       if (!await canManageEmailContactLink()) return errorResponse('You do not have permission to link CRM companies', 403, req);
       const [threadResult, accountResult] = await Promise.all([
@@ -787,7 +786,7 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       if (contactError || !contact || messagesError) return errorResponse('Email contact context is not visible', 404, req);
       const participantEmail = externalParticipantEmail(messages || [], nonEmptyText(account.email_address));
       if (!participantEmail) return errorResponse('External email participant is unavailable', 409, req);
-      const candidateResult = await withTimeout(externalClient.from('contacts').select('id,company_id,email').eq('id', body.externalContactId.trim()).maybeSingle());
+      const candidateResult = await withTimeout(externalClient.from('contacts').select('id,company_id,email').eq('id', selectedContactId).maybeSingle());
       if (candidateResult.error) throw new Error(`CRM_EMAIL_LOOKUP:${candidateResult.error.code || 'unknown'}`);
       const candidate = objectValue(candidateResult.data);
       const externalContactId = nonEmptyText(candidate?.id);
@@ -821,13 +820,15 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
           logSidebar: (entry) => console.warn(JSON.stringify(entry)),
         },
       );
+      if (!lookup.ok && lookup.status === 400) {
+        return rejectField(req, isValidUUID(body.contactId) ? 'lookup' : 'contactId', lookup.error);
+      }
       if (!lookup.ok) return errorResponse(lookup.error, lookup.status, req);
       data = lookup.data;
     } else if (action === 'contactLookupBatch') {
-      if (isServiceRequest || isCronRequest || !Array.isArray(body.contactIds) || body.contactIds.length < 1 ||
-        body.contactIds.length > 100 || body.contactIds.some((id) => !isValidUUID(id))) {
-        return errorResponse('Contact batch is invalid', 400, req);
-      }
+      if (isServiceRequest || isCronRequest) return errorResponse('Contact batch is invalid', 400, req);
+      const parsed = parseOrReject(req, body, CrmContactBatchSchema);
+      if (parsed.ok === false) return parsed.response;
       const contactIds = [...new Set(body.contactIds as string[])];
       data = await resolveContactLookupBatch(contactIds, {
         listContacts: (ids) => canonicalUser.from('contacts').select('id,phone').in('id', ids),
@@ -849,7 +850,7 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       //    guardada ou falha na trilha talkx_crm_link_issues.
       const batchLimit = typeof body.limit === 'number' ? Math.trunc(body.limit) : 100;
       if (batchLimit < 1 || batchLimit > 100) {
-        return errorResponse('Link batch is invalid', 400, req);
+        return rejectField(req, 'limit', 'Link batch is invalid');
       }
       if (!isServiceRequest && !isCronRequest) {
         const { data: isAdmin, error: adminError } = await canonical.rpc('is_admin_or_supervisor', { _user_id: userId });
@@ -914,10 +915,9 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
     } else if (action === 'attributesBatch') {
       // X038 · traz do CRM 360 os atributos comerciais (estágio, score, sentimento, origem)
       // dos contatos vinculados e grava na projeção `talkx_contact_attributes` em lote.
-      if (isServiceRequest || isCronRequest || !Array.isArray(body.contactIds) || body.contactIds.length < 1 ||
-        body.contactIds.length > 100 || body.contactIds.some((id) => !isValidUUID(id))) {
-        return errorResponse('Contact batch is invalid', 400, req);
-      }
+      if (isServiceRequest || isCronRequest) return errorResponse('Contact batch is invalid', 400, req);
+      const parsed = parseOrReject(req, body, CrmContactBatchSchema);
+      if (parsed.ok === false) return parsed.response;
       if (!await userHasPermission('view_contacts')) return errorResponse('Forbidden', 403, req);
       const contactIds = [...new Set(body.contactIds as string[])];
       const { data: links, error: linksError } = await canonicalUser.from('crm_contact_links')
@@ -961,7 +961,7 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       const { data: isAdmin, error: adminError } = await canonical.rpc('is_admin_or_supervisor', { _user_id: userId });
       if (adminError || !isAdmin) return errorResponse('Forbidden', 403, req);
       const validation = validateRpc(body.rpc, body.params);
-      if (validation) return errorResponse(validation, 400, req);
+      if (validation) return rejectField(req, 'rpc', validation);
       const normalizedParams = { ...(body.params as Record<string, unknown>) };
       if (typeof normalizedParams.p_phone === 'string') normalizedParams.p_phone = normalizePhone(normalizedParams.p_phone);
       if (Array.isArray(normalizedParams.p_phones)) normalizedParams.p_phones = normalizedParams.p_phones.map(normalizePhone);
@@ -969,10 +969,10 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       if (result.error) throw new Error(`CRM_RPC:${result.error.code || 'unknown'}`);
       data = result.data;
     } else if (action === 'select') {
-      if (typeof body.table !== 'string' || !CRM_TABLE_ALLOWLIST.has(body.table)) return errorResponse('Table is not allowed', 400, req);
+      if (typeof body.table !== 'string' || !CRM_TABLE_ALLOWLIST.has(body.table)) return rejectField(req, 'table', 'Table is not allowed');
       const safeRolesLookup = body.table === 'salespeople' && body.select === 'role';
       if (safeRolesLookup && (body.filters !== undefined || body.order !== undefined || body.countMode !== undefined)) {
-        return errorResponse('Role lookup parameters are not allowed', 400, req);
+        return rejectField(req, 'filters', 'Role lookup parameters are not allowed');
       }
       if (safeRolesLookup) {
         if (!await userHasPermission('view_contacts')) return errorResponse('Forbidden', 403, req);
@@ -980,31 +980,31 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
         const { data: isAdmin, error } = await canonical.rpc('is_admin_or_supervisor', { _user_id: userId });
         if (error || !isAdmin) return errorResponse('Forbidden', 403, req);
       }
-      if (body.select !== undefined && (typeof body.select !== 'string' || body.select.length > 1000)) return errorResponse('Select is invalid', 400, req);
+      if (body.select !== undefined && (typeof body.select !== 'string' || body.select.length > 1000)) return rejectField(req, 'select', 'Select is invalid');
       let query = externalClient.from(body.table).select((body.select as string) || '*', {
         count: body.countMode as 'exact' | 'planned' | 'estimated' | undefined,
       });
       if (body.filters !== undefined) {
-        if (!Array.isArray(body.filters) || body.filters.length > 12) return errorResponse('Filters are invalid', 400, req);
+        if (!Array.isArray(body.filters) || body.filters.length > 12) return rejectField(req, 'filters', 'Filters are invalid');
         for (const raw of body.filters) {
           const filter = raw as Record<string, unknown>;
-          if (!validIdentifier(filter.column) || typeof filter.operator !== 'string' || !FILTER_OPERATORS.has(filter.operator)) return errorResponse('Filter is invalid', 400, req);
+          if (!validIdentifier(filter.column) || typeof filter.operator !== 'string' || !FILTER_OPERATORS.has(filter.operator)) return rejectField(req, 'filters', 'Filter is invalid');
           if (filter.operator === 'in') {
             if (!Array.isArray(filter.value) || filter.value.length < 1 || filter.value.length > 100 ||
               filter.value.some((value) => value !== null && !['string', 'number', 'boolean'].includes(typeof value))) {
-              return errorResponse('Filter value is invalid', 400, req);
+              return rejectField(req, 'filters', 'Filter value is invalid');
             }
             query = query.in(filter.column, filter.value);
           } else {
-            if (filter.value !== null && !['string', 'number', 'boolean'].includes(typeof filter.value)) return errorResponse('Filter value is invalid', 400, req);
-            if (typeof filter.value === 'string' && filter.value.length > 500) return errorResponse('Filter value is too long', 400, req);
+            if (filter.value !== null && !['string', 'number', 'boolean'].includes(typeof filter.value)) return rejectField(req, 'filters', 'Filter value is invalid');
+            if (typeof filter.value === 'string' && filter.value.length > 500) return rejectField(req, 'filters', 'Filter value is too long');
             query = query.filter(filter.column, filter.operator, filter.value);
           }
         }
       }
       if (body.order !== undefined) {
         const order = body.order as Record<string, unknown>;
-        if (!order || !validIdentifier(order.column)) return errorResponse('Order is invalid', 400, req);
+        if (!order || !validIdentifier(order.column)) return rejectField(req, 'order', 'Order is invalid');
         query = query.order(order.column, { ascending: order.ascending !== false });
       }
       const limit = typeof body.limit === 'number' && Number.isInteger(body.limit) ? Math.min(Math.max(body.limit, 1), 500) : 50;
@@ -1030,7 +1030,7 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       if (isServiceRequest || isCronRequest) return errorResponse('Name suggestions are not available to this credential', 400, req);
       if (body.table !== undefined || body.select !== undefined || body.filters !== undefined ||
         body.order !== undefined || body.countMode !== undefined || body.limit !== undefined) {
-        return errorResponse('Name suggestion parameters are not allowed', 400, req);
+        return rejectField(req, '(root)', 'Name suggestion parameters are not allowed');
       }
       if (!await userHasPermission('view_contacts')) return errorResponse('Forbidden', 403, req);
       const companyNames = action === 'companyNames';
@@ -1045,7 +1045,7 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
     } else if (action === 'mutate') {
       const mutationAction = body.mutationAction;
       const validation = validateMutation(body.table, mutationAction, body.data, body.match);
-      if (validation) return errorResponse(validation, 400, req);
+      if (validation) return rejectField(req, 'mutationAction', validation);
       const { data: isAdmin, error } = await canonical.rpc('is_admin_or_supervisor', { _user_id: userId });
       if (error || !isAdmin) return errorResponse('Forbidden', 403, req);
       const query = mutationAction === 'insert'
@@ -1055,7 +1055,9 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       if (result.error) throw new Error(`CRM_MUTATION:${result.error.code || 'unknown'}`);
       data = result.data || [];
     } else if (action === 'enqueueSync') {
-      if (isServiceRequest || isCronRequest || !isValidUUID(body.contactId)) return errorResponse('Contact id is invalid', 400, req);
+      if (isServiceRequest || isCronRequest) return errorResponse('Contact id is invalid', 400, req);
+      const parsed = parseOrReject(req, body, CrmEnqueueSyncSchema);
+      if (parsed.ok === false) return parsed.response;
       const { data: contact, error: contactError } = await canonicalUser.from('contacts')
         .select('id,phone').eq('id', body.contactId).maybeSingle();
       if (contactError || !contact) return errorResponse('Contact not found or not visible', 404, req);
@@ -1120,7 +1122,7 @@ export async function handleCRMIntegrationRequest(req: Request): Promise<Respons
       if (error) throw new Error(`CRM_QUEUE:${error.code || 'unknown'}`);
       data = await processRows((claimed || []) as OutboxRow[]);
     } else {
-      return errorResponse('Action is not allowed', 400, req);
+      return rejectField(req, 'action', 'Action is not allowed');
     }
 
     const duration = Math.round(performance.now() - started);

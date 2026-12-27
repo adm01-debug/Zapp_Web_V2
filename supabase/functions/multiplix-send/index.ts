@@ -10,6 +10,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { enforceRateLimit, getCorsHeaders, handleCors, Logger } from "../_shared/validation.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { MultiplixSendSchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { isInstancePaused } from "../_shared/instance_pause.ts";
 import { AUTO_PAUSE_MINUTES, AUTO_PAUSE_REASON } from "../_shared/instance-pause-actions.ts";
 import { DEFAULT_SCHEDULE_TIMEZONE, deliveryWindowStatus } from "../_shared/talkx-window.ts";
@@ -269,11 +271,9 @@ export async function handleMultiplixSend(
       return Boolean(profileId && createdBy && profileId === createdBy);
     };
 
-    const body = await req.json();
-    const { dispatchId, action } = body;
-    if (!dispatchId) {
-      return new Response(JSON.stringify({ error: "dispatchId required" }), { status: 400, headers });
-    }
+    const parsed = parseOrReject(req, await readJsonBody(req), MultiplixSendSchema);
+    if (parsed.ok === false) return parsed.response;
+    const { dispatchId, action } = parsed.data;
 
     const dispatchAction = action ?? "start";
 
@@ -299,10 +299,6 @@ export async function handleMultiplixSend(
       }
       const transition = Array.isArray(data) ? data[0] : data;
       return new Response(JSON.stringify({ success: true, status: transition?.current_status }), { headers });
-    }
-
-    if (dispatchAction !== "start") {
-      return new Response(JSON.stringify({ error: "Invalid dispatch action" }), { status: 400, headers });
     }
 
     const { data: initialDispatch, error: dispatchErr } = await supabase

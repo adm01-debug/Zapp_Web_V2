@@ -15,7 +15,7 @@
  *      dono (o do outro usuario nunca aparece) e `recipients.list` responde 404
  *      para disparo alheio SEM tocar `multiplix_recipients`.
  *   2. PAGINACAO/LIMITE — `limit`/`offset` recortam na ordem certa, o `total`
- *      do meta e o count exato, e os tetos (200 / 1000) sao recusados com 400.
+ *      do meta e o count exato, e os tetos (200 / 1000) sao recusados com 422.
  */
 
 import { handleDispatchList, handleRecipientsList } from '../listing.ts';
@@ -285,11 +285,11 @@ Deno.test('dispatch.list paginacao: limit/offset recortam na ordem created_at de
   );
 });
 
-Deno.test('dispatch.list paginacao: limit acima de 200 e recusado com 400 (sem tocar o banco)', async () => {
+Deno.test('dispatch.list paginacao: limit acima de 200 e recusado com 422 (sem tocar o banco)', async () => {
   const state = makeState();
   const res = await handleDispatchList(makeCtx(state, { limit: 201 }, 'dispatch.list'));
 
-  assert(res.status === 400, `esperava 400, veio ${res.status}`);
+  assert(res.status === 422, `esperava 422, veio ${res.status}`);
   assert(state.queried.length === 0, `payload invalido nao pode consultar o banco: ${JSON.stringify(state.queried)}`);
 });
 
@@ -479,16 +479,16 @@ Deno.test('recipients.list: limit default e 500 e o filtro de status entra no WH
   );
 });
 
-Deno.test('recipients.list: limit acima de 1000 e recusado com 400', async () => {
+Deno.test('recipients.list: limit acima de 1000 e recusado com 422', async () => {
   const res = await handleRecipientsList(
     makeCtx(makeState(), { dispatch_id: D1, limit: 1001 }, 'recipients.list'),
   );
-  assert(res.status === 400, `esperava 400, veio ${res.status}`);
+  assert(res.status === 422, `esperava 422, veio ${res.status}`);
 });
 
-Deno.test('recipients.list: payload sem dispatch_id valido -> 400', async () => {
+Deno.test('recipients.list: payload sem dispatch_id valido -> 422', async () => {
   const state = makeState();
   const res = await handleRecipientsList(makeCtx(state, { dispatch_id: 'nao-uuid' }, 'recipients.list'));
-  assert(res.status === 400, `esperava 400, veio ${res.status}`);
+  assert(res.status === 422, `esperava 422, veio ${res.status}`);
   assert(state.queried.length === 0, 'payload invalido nao pode consultar o banco');
 });

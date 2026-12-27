@@ -33,6 +33,7 @@ import { DevicesPanel } from '@/components/security/DevicesPanel';
 import { EmailSignaturesSettings } from '@/components/settings/EmailSignaturesSettings';
 import { ProfileSettings } from '@/components/settings/ProfileSettings';
 import { TarefasConfigSettings } from '@/components/settings/TarefasConfigSettings';
+import { TarefaTimesDpPanel } from '@/components/settings/TarefaTimesDpPanel';
 import { PageTemplate } from '@/components/layout/PageTemplate';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useOnboarding } from '@/hooks/ui/useOnboarding';
@@ -288,8 +289,9 @@ export function SettingsView() {
         )}
 
         {isAdmin && (
-          <TabsContent value="tarefas">
+          <TabsContent value="tarefas" className="space-y-6">
             <TarefasConfigSettings />
+            <TarefaTimesDpPanel />
           </TabsContent>
         )}
 

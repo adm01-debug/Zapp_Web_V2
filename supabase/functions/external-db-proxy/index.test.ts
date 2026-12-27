@@ -14,7 +14,7 @@
 // O que fica travado: (1) leitura sem papel → 403 e NENHUMA consulta ao banco
 // externo, nas três tabelas; (2) admin/supervisor lê como antes; (3) falha do
 // RPC de papel nega (fecha); (4) o ramo de `update` não mudou — validação
-// (400) antes do papel (403) e admin atualiza como antes.
+// (422) antes do papel (403) e admin atualiza como antes.
 //
 // Run with:
 //   deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read --allow-net=127.0.0.1 supabase/functions/external-db-proxy/index.test.ts
@@ -186,20 +186,20 @@ Deno.test("SEC-EDGE_FUNCTIONS-02: supervisor lê media_quarantine com filtro/pro
 
 // ─── O ramo de update não mudou ────────────────────────────────────────────
 
-Deno.test("SEC-EDGE_FUNCTIONS-02: update continua com validação (400) antes do papel (403)", async () => {
+Deno.test("SEC-EDGE_FUNCTIONS-02: update continua com validação (422) antes do papel (403)", async () => {
   const stub = installFetch(
     () => jsonResponse(false),
     () => jsonResponse([{ id: "q1" }]),
   );
   try {
-    // Corpo malformado (sem `match`) → 400, mesmo sem papel: ordem preservada.
+    // Corpo malformado (sem `match`) → 422, mesmo sem papel: ordem preservada.
     const malformed = await callHandler({
       action: "update",
       table: "media_quarantine",
       data: { decision: "allowed", reviewed_at: "2026-10-09T00:00:00.000Z" },
     });
-    if (malformed.status !== 400) {
-      throw new Error(`corpo inválido devia ser 400, veio ${malformed.status}: ${malformed.raw}`);
+    if (malformed.status !== 422) {
+      throw new Error(`corpo inválido devia ser 422, veio ${malformed.status}: ${malformed.raw}`);
     }
 
     // Corpo válido sem papel → 403, sem tocar o banco externo.

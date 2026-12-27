@@ -119,6 +119,7 @@ export function SLAAgentTable({ agents }: SLAAgentTableProps) {
             </p>
             <div className="flex items-center gap-1">
               <button
+                aria-label="Página anterior"
                 type="button"
                 disabled={currentPage === 0}
                 onClick={() => setPage((p) => Math.max(p - 1, 0))}
@@ -137,6 +138,7 @@ export function SLAAgentTable({ agents }: SLAAgentTableProps) {
                 </button>
               ))}
               <button
+                aria-label="Próxima página"
                 type="button"
                 disabled={currentPage >= totalPages - 1}
                 onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}

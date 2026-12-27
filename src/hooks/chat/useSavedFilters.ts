@@ -98,11 +98,12 @@ export function useSavedFilters(entityType: string) {
 
       // Se marcado como padrão, remove padrão dos outros
       if (input.is_default) {
-        await supabase
+        const { error: clearError } = await supabase
           .from('saved_filters')
           .update({ is_default: false })
           .eq('user_id', user.id)
           .eq('entity_type', entityType);
+        if (clearError) throw clearError;
       }
 
       const { data, error } = await supabase
@@ -145,6 +146,9 @@ export function useSavedFilters(entityType: string) {
       queryClient.invalidateQueries({ queryKey });
       toast.success('Filtro atualizado!');
     },
+    onError: (error) => {
+      toast.error(`Erro ao atualizar filtro: ${error.message}`);
+    },
   });
 
   // Deletar filtro
@@ -173,11 +177,12 @@ export function useSavedFilters(entityType: string) {
       if (!user) throw new Error('Usuário não autenticado');
 
       // Remove padrão de todos
-      await supabase
+      const { error: clearError } = await supabase
         .from('saved_filters')
         .update({ is_default: false })
         .eq('user_id', user.id)
         .eq('entity_type', entityType);
+      if (clearError) throw clearError;
       
       // Define novo padrão
       const { error } = await supabase
@@ -190,6 +195,9 @@ export function useSavedFilters(entityType: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey });
       toast.success('Filtro padrão definido');
+    },
+    onError: (error) => {
+      toast.error(`Erro ao definir filtro padrão: ${error.message}`);
     },
   });
 
@@ -206,6 +214,9 @@ export function useSavedFilters(entityType: string) {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey });
       toast.success(variables.is_shared ? 'Filtro compartilhado com a equipe!' : 'Filtro deixou de ser compartilhado');
+    },
+    onError: (error) => {
+      toast.error(`Erro ao alterar compartilhamento: ${error.message}`);
     },
   });
 
