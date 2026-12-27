@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, KeyboardEvent } from 'react';
-import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin, AtSign } from 'lucide-react';
+import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -14,7 +14,6 @@ import { motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAgentPresenceMap } from '@/hooks/crm/useAgentPresence';
 import { PRESENCE_UI, presenceOf } from './teamPresence';
-import { TeamMentionsDialog } from './TeamMentionsDialog';
 
 // Mesmo padrão de carregamento da lista do Inbox (ConversationListSidebar).
 const SKELETON_WIDTHS = [
@@ -55,8 +54,6 @@ export function TeamConversationList({
   loading = false,
 }: Props) {
   const [search, setSearch] = useState('');
-  // TC-79: `team_message_mentions` existia no banco sem nenhuma tela que a lesse.
-  const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
@@ -116,9 +113,6 @@ export function TeamConversationList({
             </Button>
           )}
         </div>
-        <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={() => setMencoesAbertas(true)} aria-label="Menções a você">
-          <AtSign className="w-4 h-4" />
-        </Button>
         {onNewConversation && (
           <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={onNewConversation} aria-label="Nova conversa">
             <Plus className="w-4 h-4" />
@@ -288,11 +282,6 @@ export function TeamConversationList({
           currentUserName={currentUserName ?? ''}
           isAdmin={!!canManageDepartments}
         />
-      )}
-
-      {/* Montado só quando aberto: fechado não custa consulta nem exige o provider de query. */}
-      {mencoesAbertas && (
-        <TeamMentionsDialog open onOpenChange={setMencoesAbertas} onSelect={onSelect} />
       )}
     </div>
   );
