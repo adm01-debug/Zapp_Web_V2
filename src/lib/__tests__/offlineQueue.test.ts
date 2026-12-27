@@ -6,6 +6,7 @@ import {
   createIndexedDbOfflineQueueDriver,
   createMemoryOfflineQueueDriver,
   createOfflineQueue,
+  isPermanentOfflineQueueError,
   drainOfflineQueueOnReconnect,
   OFFLINE_QUEUE_STORE,
   type OfflineQueueDriver,
@@ -55,7 +56,7 @@ describe('createOfflineQueue', () => {
     expect(queue.getSnapshot()).toBe(2);
   });
 
-  it('para na primeira falha e mantém a ordem para a próxima tentativa', async () => {
+  it('E009: falha transitória não trava a fila — o item volta na próxima drenagem', async () => {
     const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
     for (const indice of [1, 2, 3]) await queue.enqueue(mensagem(indice));
 
@@ -69,16 +70,16 @@ describe('createOfflineQueue', () => {
       { onError: (_erro, item) => falhas.push(`erro:${item?.clientMessageId}`) },
     );
 
-    expect(primeira).toEqual({ sent: 1, remaining: 2 });
-    expect(falhas).toEqual(['mensagem 1', 'erro:id-2']);
-
+    // E009: o item que falhou não para a fila — o 3 drena, e o 2 fica para depois.
+    expect(primeira).toEqual({ sent: 2, remaining: 1 });
+    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 3']);
     deveFalhar = false;
     const segunda = await queue.drain(async (item) => {
       falhas.push(item.content);
     });
 
-    expect(segunda).toEqual({ sent: 2, remaining: 0 });
-    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 2', 'mensagem 3']);
+    expect(segunda).toEqual({ sent: 1, remaining: 0 });
+    expect(falhas).toEqual(['mensagem 1', 'erro:id-2', 'mensagem 3', 'mensagem 2']);
   });
 
   it('uma drenagem por vez: dois gatilhos próximos não entregam a mesma mensagem duas vezes', async () => {
@@ -348,5 +349,144 @@ describe('createOfflineQueue — drenagem entre abas (PK-28)', () => {
       entregues.push(item.content);
     })).resolves.toEqual({ sent: 1, remaining: 0 });
     expect(entregues).toEqual(['mensagem 1']);
+  });
+});
+
+describe('E009 — a fila não perde nem trava mensagens', () => {
+  it('item com erro permanente sai do caminho (marcado como falhou) e os demais seguem', async () => {
+    const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
+    for (const indice of [1, 2, 3]) await queue.enqueue(mensagem(indice));
+
+    const entregues: string[] = [];
+    const falhas: string[] = [];
+    const resultado = await queue.drain(
+      async (item) => {
+        if (item.clientMessageId === 'id-1') throw Object.assign(new Error('contato inexistente'), { status: 404 });
+        entregues.push(item.content);
+      },
+      { onError: (erro, item) => falhas.push(`${item?.clientMessageId}:${(erro as Error).message}`) },
+    );
+
+    expect(entregues).toEqual(['mensagem 2', 'mensagem 3']);
+    expect(resultado).toEqual({ sent: 2, remaining: 1, failed: 1 });
+    expect(falhas).toEqual(['id-1:contato inexistente']);
+
+    const fila = await queue.list();
+    expect(fila).toHaveLength(1);
+    expect(fila[0]).toMatchObject({ clientMessageId: 'id-1', failed: true, failureReason: 'contato inexistente' });
+
+    // Item falhado não consome nova tentativa nem é reenviado sozinho.
+    const segunda = await queue.drain(async (item) => {
+      entregues.push(item.content);
+    });
+    expect(segunda).toEqual({ sent: 0, remaining: 1 });
+    expect(entregues).toEqual(['mensagem 2', 'mensagem 3']);
+  });
+
+  it('erro transitório que esgota as tentativas é marcado como falhou em vez de travar a fila', async () => {
+    const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
+    await queue.enqueue(mensagem(1));
+    await queue.enqueue(mensagem(2));
+
+    const entregues: string[] = [];
+    let resultado = await queue.drain(
+      async (item) => {
+        if (item.clientMessageId === 'id-1') throw new Error('rede caiu');
+        entregues.push(item.content);
+      },
+      { maxAttempts: 2 },
+    );
+    expect(resultado).toEqual({ sent: 1, remaining: 1 });
+    expect((await queue.list())[0]).not.toHaveProperty('failed', true);
+
+    resultado = await queue.drain(async () => {
+      throw new Error('rede caiu');
+    }, { maxAttempts: 2 });
+    expect(resultado).toEqual({ sent: 0, remaining: 1, failed: 1 });
+    expect((await queue.list())[0]).toMatchObject({ failed: true, attempts: 2, failureReason: 'rede caiu' });
+  });
+
+  it('retry devolve o item falhado para a fila com as tentativas zeradas', async () => {
+    const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver() });
+    await queue.enqueue(mensagem(1));
+    await queue.drain(() => Promise.reject(Object.assign(new Error('sem permissão'), { status: 403 })));
+
+    expect((await queue.list())[0]).toMatchObject({ failed: true, attempts: 1 });
+
+    await queue.retry('id-1');
+    const depois = await queue.list();
+    expect(depois[0].failed).toBeUndefined();
+    expect(depois[0].failureReason).toBeUndefined();
+    expect(depois[0].attempts).toBe(0);
+
+    const entregues: string[] = [];
+    await expect(queue.drain(async (item) => {
+      entregues.push(item.content);
+    })).resolves.toEqual({ sent: 1, remaining: 0 });
+    expect(entregues).toEqual(['mensagem 1']);
+  });
+
+  it('falha transitória reagenda sozinha (espera crescente) sem depender do evento online', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      // `null` desliga a trava entre abas: a drenagem reagendada não pode depender
+      // do `settle` da trava (que também usa setTimeout).
+      const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
+      await queue.enqueue(mensagem(1));
+
+      const entregues: string[] = [];
+      let tentativas = 0;
+      const deliver = async (item: { content: string }) => {
+        tentativas += 1;
+        if (tentativas === 1) throw new Error('rede oscilou');
+        entregues.push(item.content);
+      };
+
+      await queue.drain(deliver);
+      expect(entregues).toEqual([]);
+
+      await vi.advanceTimersByTimeAsync(1_999);
+      expect(tentativas).toBe(1);
+      await vi.advanceTimersByTimeAsync(2);
+      expect(entregues).toEqual(['mensagem 1']);
+      expect(await queue.list()).toHaveLength(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('clear cancela o reagendamento: nada sobra nem é entregue depois do logout', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      const queue = createOfflineQueue({ driver: createMemoryOfflineQueueDriver(), lock: null });
+      await queue.enqueue(mensagem(1));
+
+      let tentativas = 0;
+      await queue.drain(async () => {
+        tentativas += 1;
+        throw new Error('rede caiu');
+      });
+      expect(tentativas).toBe(1);
+
+      await queue.clear();
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(tentativas).toBe(1);
+      expect(await queue.list()).toHaveLength(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('reconhece o que não adianta repetir e o que é só rede', async () => {
+    expect(isPermanentOfflineQueueError(Object.assign(new Error('x'), { status: 422 }))).toBe(true);
+    expect(isPermanentOfflineQueueError(Object.assign(new Error('x'), { code: 'FORBIDDEN' }))).toBe(true);
+    expect(isPermanentOfflineQueueError(new Error('Failed to fetch'))).toBe(false);
+    expect(isPermanentOfflineQueueError(null)).toBe(false);
+  });
+
+  it('isDurable distingue memória de IndexedDB', async () => {
+    expect(createOfflineQueue({ driver: createMemoryOfflineQueueDriver() }).isDurable()).toBe(false);
+    const indexed = createIndexedDbOfflineQueueDriver(createFakeIndexedDb() as unknown as IDBFactory);
+    expect(createOfflineQueue({ driver: indexed }).isDurable()).toBe(true);
   });
 });
