@@ -6,9 +6,10 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc } }));
 
 import { diaEmSaoPaulo, useAvisarConversaAberta } from '../useAvisarConversaAberta';
 
-type Props = { contato: string; ativo?: boolean; ultima?: string };
+type Props = { contato: string; ativo?: boolean; ultima?: string; dono?: string | null; aoRegistrar?: () => void };
 const montar = (inicial: Props) => renderHook(
-  ({ contato, ativo = true, ultima }: Props) => useAvisarConversaAberta(contato, ativo, ultima),
+  ({ contato, ativo = true, ultima, dono, aoRegistrar }: Props) =>
+    useAvisarConversaAberta(contato, ativo, { lastContactMessageId: ultima, donoId: dono, aoRegistrar }),
   { initialProps: inicial },
 );
 
@@ -47,6 +48,29 @@ describe('useAvisarConversaAberta', () => {
     await Promise.resolve();
     rerender({ contato: 'c1', ultima: 'm2' });
     await waitFor(() => expect(rpc).toHaveBeenCalledTimes(2));
+  });
+
+  it('conversa ainda sem sessão: avisa de novo na mensagem seguinte', async () => {
+    rpc.mockResolvedValueOnce({ data: 'sem_sessao', error: null }).mockResolvedValue({ data: 'pedida', error: null });
+    const { rerender } = montar({ contato: 'c1' });
+    await waitFor(() => expect(rpc).toHaveBeenCalledTimes(1));
+    await Promise.resolve();
+    rerender({ contato: 'c1', ultima: 'm1' });
+    await waitFor(() => expect(rpc).toHaveBeenCalledTimes(2));
+    await Promise.resolve();
+    rerender({ contato: 'c1', ultima: 'm2' });
+    expect(rpc).toHaveBeenCalledTimes(2);
+  });
+
+  it('assumir a conversa avisa na hora, sem esperar mensagem, e o painel recarrega', async () => {
+    const aoRegistrar = vi.fn();
+    rpc.mockResolvedValueOnce({ data: 'sem_sessao', error: null }).mockResolvedValue({ data: 'pedida', error: null });
+    const { rerender } = montar({ contato: 'c1', dono: null, aoRegistrar });
+    await waitFor(() => expect(rpc).toHaveBeenCalledTimes(1));
+    expect(aoRegistrar).not.toHaveBeenCalled();
+    rerender({ contato: 'c1', dono: 'p1', aoRegistrar });
+    await waitFor(() => expect(rpc).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(aoRegistrar).toHaveBeenCalledTimes(1));
   });
 
   it('o dia é o de São Paulo', () => {

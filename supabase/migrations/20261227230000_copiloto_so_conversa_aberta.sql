@@ -20,7 +20,34 @@ COMMENT ON COLUMN public.copilot_sessions.aberta_por IS
 COMMENT ON COLUMN public.copilot_sessions.aberta_em IS
   'Ultima abertura da conversa por uma pessoa. Sem abertura no dia, mensagem nova nao gera analise.';
 
--- A tela chama ao abrir a conversa. Devolve a situacao; nunca cria sessao.
+-- O vendedor pode alterar a propria sessao pela API. Estas duas colunas dizem quem paga a analise:
+-- so a funcao abaixo as muda. SECURITY INVOKER de proposito, para enxergar o papel de quem chamou.
+CREATE OR REPLACE FUNCTION public.copilot_sessions_protege_dono()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path TO 'public', 'pg_temp'
+AS $function$
+BEGIN
+  IF current_user IN ('authenticated', 'anon') THEN
+    IF TG_OP = 'INSERT' THEN
+      NEW.aberta_por := NULL;
+      NEW.aberta_em := NULL;
+    ELSE
+      NEW.aberta_por := OLD.aberta_por;
+      NEW.aberta_em := OLD.aberta_em;
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+REVOKE ALL ON FUNCTION public.copilot_sessions_protege_dono() FROM PUBLIC, anon, authenticated;
+CREATE OR REPLACE TRIGGER copilot_sessions_protege_dono_trig
+  BEFORE INSERT OR UPDATE ON public.copilot_sessions
+  FOR EACH ROW EXECUTE FUNCTION public.copilot_sessions_protege_dono();
+
+-- A tela chama ao abrir a conversa e ao assumi-la. Conversa que estava na fila nao tem sessao (o
+-- gatilho so a cria para contato com dono): quem assume ganha a sessao e a analise na hora.
 CREATE OR REPLACE FUNCTION public.copilot_conversa_aberta(p_contact_id uuid)
 RETURNS text
 LANGUAGE plpgsql
@@ -30,6 +57,8 @@ AS $function$
 DECLARE
   v_uid     uuid := auth.uid();
   v_sessao  record;
+  v_dono    uuid;
+  v_ultima  timestamptz;
 BEGIN
   IF v_uid IS NULL OR public.is_contact_visible_to_user(p_contact_id, v_uid) IS NOT TRUE THEN
     RAISE EXCEPTION 'sem_acesso_ao_contato' USING ERRCODE = '42501';
@@ -39,6 +68,25 @@ BEGIN
      OR EXISTS (SELECT 1 FROM public.copilot_seller_settings s
                  WHERE s.seller_id = v_uid AND s.opted_in = false) THEN
     RETURN 'desligado';
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM public.copilot_sessions WHERE conversation_id = p_contact_id) THEN
+    -- Mesmas condicoes do gatilho de mensagem: cliente, com dono, nao excluido.
+    SELECT p.user_id INTO v_dono
+      FROM public.contacts c JOIN public.profiles p ON p.id = c.assigned_to
+     WHERE c.id = p_contact_id AND c.deleted_at IS NULL
+       AND NOT coalesce(c.is_lid_legacy, false)
+       AND coalesce(c.contact_type, 'cliente') = 'cliente'
+       AND NOT EXISTS (SELECT 1 FROM public.copilot_seller_settings s
+                        WHERE s.seller_id = p.user_id AND s.opted_in = false);
+    SELECT max(m.created_at) INTO v_ultima
+      FROM public.messages m WHERE m.contact_id = p_contact_id AND m.sender = 'contact';
+    IF v_dono IS NULL OR v_ultima IS NULL THEN
+      RETURN 'sem_sessao';
+    END IF;
+    INSERT INTO public.copilot_sessions (conversation_id, contact_id, profile_id, last_contact_message_at)
+    VALUES (p_contact_id, p_contact_id, v_dono, v_ultima)
+    ON CONFLICT (conversation_id) DO NOTHING;
   END IF;
 
   UPDATE public.copilot_sessions
