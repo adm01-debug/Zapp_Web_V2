@@ -28,6 +28,11 @@ const mocks = vi.hoisted(() => ({
   toastWarning: vi.fn(),
 }));
 
+// E019: o envio pede o veredito antivirus antes do upload; aqui o anexo e sempre limpo.
+vi.mock('@/services/fileSecurityScanner.service', () => ({
+  scanFileForSecurity: vi.fn(async () => ({ veredito: 'limpo', liberado: true, motivo: null, analise_id: null })),
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     storage: { from: mocks.storageFrom },

@@ -25,6 +25,7 @@ import {
 } from '@/hooks/integrations/useMultiplixAudience';
 import { useMultiplixDispatchesList, useCreateMultiplixDispatch, fetchMultiplixDispatchesPage, confirmCreatedDraft, type MultiplixDispatch } from '@/hooks/integrations/useMultiplixDispatches';
 import { updateMultiplixDraft, upsertMultiplixTextBlock } from '@/hooks/integrations/useMultiplixReview';
+import { useMultiplixDraftAutosave } from '@/hooks/integrations/useMultiplixDraftAutosave';
 import { useMultiplixPressao, acionadasNaJanela, descreverPressao } from '@/hooks/integrations/useMultiplixPressao';
 import { MultiplixMonitor } from './MultiplixMonitor';
 import { MultiplixReviewPanel } from './MultiplixReviewPanel';
@@ -57,7 +58,7 @@ const RAMO_NAO_INFORMADO = 'Não informado';
 
 /** Busca de texto do combobox sem acento e sem caixa: "credito" acha "Crédito". */
 function normalizaFiltro(texto: string): string {
-  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 const DESTINO_LABELS: Record<string, string> = {
@@ -576,6 +577,30 @@ export default function MultiplixView() {
   // nunca travar com o contador dentro do limite (nem o contrário).
   const canSubmit = messageTemplate.trim().length > 0 && messageTemplate.length <= messageMaxChars && selected.size > 0 && tituloEfetivo.length > 0;
 
+  // F78: autosave do rascunho já salvo. Sem isto, fechar a aba no meio da
+  // edição perdia o texto: o único caminho de gravação era o botão "Atualizar
+  // rascunho". O hook reusa o MESMO caminho do botão (texto vai para o BLOCO,
+  // que é a fonte do envio) e nunca escreve durante um envio em andamento.
+  const [salvandoManual, setSalvandoManual] = useState(false);
+  const textoSalvoRef = useRef(messageTemplate.trim());
+  const autosave = useMultiplixDraftAutosave({
+    draftId,
+    name: tituloEfetivo,
+    text: messageTemplate,
+    whatsappConnectionId,
+    blockId: draftBlockId,
+    enabled: !busy && !salvandoManual,
+    maxChars: messageMaxChars,
+    onBlockSaved: setDraftBlockId,
+    onSaved: () => {
+      // Renomear o disparo não muda o que a pessoa vai receber: só recalcula
+      // prévia/revisão quando o TEXTO salvo mudou.
+      const texto = messageTemplate.trim();
+      if (texto === textoSalvoRef.current) return;
+      textoSalvoRef.current = texto;
+      setReviewVersion((version) => version + 1);
+    },
+  });
   // F78: uma gravação de rascunho só — usada pelo botão e pelo autosave, para
   // os dois caminhos nunca divergirem (o texto vai para o BLOCO, que é a fonte
   // do envio; `message_template` é só o espelho). Devolve o bloco atualizado.
@@ -679,6 +704,7 @@ export default function MultiplixView() {
     if (!canSubmit) return;
     enviandoRef.current = true;
     const texto = messageTemplate.trim();
+    setSalvandoManual(true);
     try {
       // F79: rascunho já salvo nesta tela -> atualiza o MESMO disparo. O texto
       // vai para o BLOCO (fonte do envio); `message_template` é só o espelho.
@@ -690,6 +716,7 @@ export default function MultiplixView() {
           blockId: draftBlockId,
         });
         setDraftBlockId(blockId);
+        textoSalvoRef.current = texto;
         autosaveAssinaturaRef.current = assinaturaDoRascunho;
         autosaveTextoRef.current = texto;
         setAutosaveEm(new Date());
@@ -734,6 +761,7 @@ export default function MultiplixView() {
         // direto ao monitor e a conferência real nunca acontecia.
         setDraftId(result.id);
         setDraftBlockId(null);
+        textoSalvoRef.current = texto;
         // F78: o que acabou de ir para o servidor é a referência do autosave —
         // sem isto o primeiro efeito gravaria o mesmo conteúdo de novo.
         autosaveAssinaturaRef.current = assinaturaDoRascunho;
@@ -770,12 +798,14 @@ export default function MultiplixView() {
       toast.error(e instanceof Error ? e.message : 'Erro ao criar disparo');
     } finally {
       // F78: o autosave não pode escrever por cima de um envio em andamento.
+      setSalvandoManual(false);
       enviandoRef.current = false;
     }
   };
 
   /** F79: começa uma composição nova, sem tocar no rascunho já salvo. */
   const startNewDraft = () => {
+    textoSalvoRef.current = '';
     autosaveAgendado.cancel();
     autosaveAssinaturaRef.current = null;
     autosaveTextoRef.current = '';
@@ -1371,15 +1401,25 @@ export default function MultiplixView() {
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{name.trim() || 'Novo disparo'}</p>
           {draftId && (
-            <p className="text-2xs text-muted-foreground" aria-live="polite" data-testid="multiplix-autosave">
-              {autosaveEstado === 'salvando' && (
+            <p
+              role="status"
+              aria-live="polite"
+              data-testid="multiplix-autosave"
+              className={`text-2xs ${autosave.status === 'error' || autosaveEstado === 'erro' ? 'text-destructive' : 'text-muted-foreground'}`}
+            >
+              {(autosave.status === 'saving' || autosaveEstado === 'salvando') && (
                 <>
-                  <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando…
+                  <Loader2 className="inline h-3 w-3 motion-safe:animate-spin" /> Salvando...
                 </>
               )}
-              {autosaveEstado === 'salvo' && `Rascunho salvo${autosaveEm ? ` às ${autosaveEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''} · as alterações atualizam este disparo`}
-              {autosaveEstado === 'erro' && 'Não foi possível salvar automaticamente · use “Atualizar rascunho”'}
-              {autosaveEstado === 'ocioso' && 'Rascunho salvo · as alterações atualizam este disparo'}
+              {autosave.status === 'saved' &&
+                `Rascunho salvo${autosaveEm ? ` as ${autosaveEm.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ''} - salvo automaticamente, as alteracoes atualizam este disparo`}
+              {(autosave.status === 'error' || autosaveEstado === 'erro') &&
+                'Não foi possível salvar automaticamente - use "Atualizar rascunho"'}
+              {autosave.status === 'idle' &&
+                (autosave.dirty
+                  ? 'Alteracoes ainda nao salvas - salvando em instantes'
+                  : 'Rascunho salvo - as alteracoes atualizam este disparo')}
             </p>
           )}
         </div>
