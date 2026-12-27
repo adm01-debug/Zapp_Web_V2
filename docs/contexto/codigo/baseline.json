@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f8188b4cb9338c8ad9e323a3b1cbf59256f9675f",
+  "commit": "87c6814e8e6cc38d0d1fb41680e08cb8ec041037",
   "branch": "main",
-  "data_commit": "2026-12-27T07:04:03Z",
+  "data_commit": "2026-12-27T07:09:41Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "87c6814e",
+    "data": "2026-12-27",
+    "assunto": "fix(front): topo de cinco telas cabe no celular (#4602)"
+   },
+   {
+    "sha": "f3ef9df3",
+    "data": "2026-12-27",
+    "assunto": "fix(celular): botões do topo deixam de sair da tela (#4594)"
+   },
    {
     "sha": "f8188b4c",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "b4d55496",
     "data": "2026-12-26",
     "assunto": "feat(followup): permite cancelar execuções pendentes ou em andamento (#4607)"
-   },
-   {
-    "sha": "d9c2551d",
-    "data": "2026-12-26",
-    "assunto": "fix(front): avisa quando a leitura falha em vez de parecer vazio (#4597)"
-   },
-   {
-    "sha": "616a57a8",
-    "data": "2026-12-26",
-    "assunto": "fix(realtime): cada tela abre o próprio canal de atualização (#4592)"
    }
   ],
-  "arquivos_mudados_7d": 855,
+  "arquivos_mudados_7d": 867,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "pasta": "src/components/settings",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15697,
   "arquivos_codigo": 5771,
-  "linhas_codigo": 1060922,
+  "linhas_codigo": 1060929,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2546,
-   "linhas": 429962
+   "linhas": 429969
   },
   "src/config": {
    "arquivos": 3,

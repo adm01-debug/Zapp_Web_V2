@@ -9340,7 +9340,7 @@
     "AppShell"
    ],
    "export_default": null,
-   "linhas": 173,
+   "linhas": 178,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAgentPresenceJoin",
@@ -10432,7 +10432,7 @@
     "OnboardingChecklist"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 140,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useAuth"
