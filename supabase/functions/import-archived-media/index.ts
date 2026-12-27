@@ -10,6 +10,8 @@
 //   (o script envia o arquivo direto ao Storage)
 //   confirm → relê o arquivo no Storage, confere SHA-256, tamanho e formato e só então liga à mensagem
 //   record  → registra o resultado sem arquivo (não encontrado, em dúvida, erro)
+//   message → grava, na data original e sem disparar nada, a mensagem que o Zapp nunca recebeu; o
+//             anexo dela, se houver, segue pelo prepare/confirm acima
 //
 // Garantias: arquivo já guardado nunca é trocado; o link original fica em
 // `messages.media_meta.recuperacao`; repetir a chamada não duplica nada; nenhum conteúdo, nome ou
@@ -50,7 +52,19 @@ export interface ObjectDigest {
   head: Uint8Array;
 }
 
+export interface RecoveredMessage {
+  connection_id: string;
+  phone: string;
+  name?: string | null;
+  content: string;
+  message_type: string;
+  created_at: string;
+  source: string;
+  source_id: string;
+}
+
 export interface ImportPorts {
+  importMessage(message: RecoveredMessage): Promise<{ message_id: string; outcome: string }>;
   loadMessage(id: string): Promise<ArchivedMessage | null>;
   findObject(bucket: string, path: string): Promise<StoredObject | null>;
   createUpload(bucket: string, path: string): Promise<string>;
@@ -85,6 +99,17 @@ function buildPorts(): ImportPorts {
     auth: { persistSession: false },
   });
   return {
+    async importMessage(message) {
+      const { data, error } = await service.rpc("import_recovered_message", {
+        p_connection_id: message.connection_id, p_phone: message.phone, p_name: message.name ?? null,
+        p_content: message.content, p_message_type: message.message_type, p_created_at: message.created_at,
+        p_source: message.source, p_source_id: message.source_id,
+      });
+      if (error) throw new Error(`import_recovered_message: ${error.code ?? "erro"}`);
+      const row = (Array.isArray(data) ? data[0] : data) as { message_id: string; outcome: string } | null;
+      if (!row?.message_id) throw new Error("import_recovered_message: sem retorno");
+      return row;
+    },
     async loadMessage(id) {
       const { data, error } = await service.from("messages")
         .select("id, contact_id, message_type, external_id, media_url, is_deleted, media_meta").eq("id", id).maybeSingle();
@@ -182,9 +207,15 @@ export async function handleImportArchivedMedia(req: Request, deps: ImportDeps =
     const ports = deps.ports ?? buildPorts();
     const at = (deps.now ?? new Date()).toISOString();
     const finish = (status: string, code = 200, extra: Record<string, unknown> = {}) => {
-      log.done(code, { action: input.action, message_id: input.message_id, status });
+      log.done(code, { action: input.action, message_id: "message_id" in input ? input.message_id : extra.message_id, status });
       return jsonResponse({ status, ...extra }, code, req);
     };
+
+    if (input.action === "message") {
+      const { action: _action, ...message } = input;
+      const result = await ports.importMessage(message);
+      return finish(result.outcome, 200, { message_id: result.message_id });
+    }
 
     const row = await ports.loadMessage(input.message_id);
     const refused = refusal(row);

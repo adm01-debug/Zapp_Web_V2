@@ -116,6 +116,18 @@ const importArchivedMediaFile = {
 };
 
 export const ImportArchivedMediaSchema = z.discriminatedUnion('action', [
+  // Mensagem que o Zapp nunca recebeu: entra na data original (RPC import_recovered_message).
+  z.object({
+    action: z.literal('message'),
+    source: importArchivedMediaBase.source,
+    source_id: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/, 'source_id inválido'),
+    connection_id: z.string().uuid('connection_id inválido'),
+    phone: z.string().regex(/^\d{8,15}$/, 'phone inválido'),
+    name: z.string().trim().max(200).nullish(),
+    content: texto(20_000),
+    message_type: z.enum(['text', 'image', 'audio', 'video', 'document']),
+    created_at: z.string().datetime({ offset: true, message: 'created_at inválido' }),
+  }).strict(),
   z.object({ action: z.literal('prepare'), ...importArchivedMediaFile }).strict(),
   z.object({ action: z.literal('confirm'), ...importArchivedMediaFile }).strict(),
   z.object({

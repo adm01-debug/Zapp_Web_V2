@@ -20,7 +20,13 @@ function mundo(mensagem: Partial<ArchivedMessage> = {}) {
   };
   const arquivos = new Map<string, { dados: Uint8Array; tipo: string }>();
   const estado = { row: row as ArchivedMessage & Record<string, unknown>, gravacoes: 0, trocaNoMeio: false };
+  const recebidas: Record<string, unknown>[] = [];
   const ports: ImportPorts = {
+    importMessage: (m) => {
+      const antes = recebidas.some((r) => r.source_id === m.source_id);
+      if (!antes) recebidas.push({ ...m });
+      return Promise.resolve({ message_id: ID, outcome: antes ? "ja_importada" : "recuperada" });
+    },
     loadMessage: (id) => Promise.resolve(id === ID ? { ...estado.row } : null),
     findObject: (b, p) => {
       const a = arquivos.get(`${b}/${p}`);
@@ -45,7 +51,7 @@ function mundo(mensagem: Partial<ArchivedMessage> = {}) {
     });
     return { codigo: res.status, ...(await res.json()) as { status?: string; upload_url?: string; content_type?: string } };
   };
-  return { estado, arquivos, chama };
+  return { estado, arquivos, chama, recebidas };
 }
 const pedido = (action: string, dados: Uint8Array = PDF, resto: Record<string, unknown> = {}) => ({
   action, message_id: ID, source: "whaticket", source_id: "abc-1", sha256: sha(dados), bytes: dados.length,
@@ -148,4 +154,22 @@ Deno.test("nome com caminho ou página ativa não vira caminho nem tipo", async 
   const preparo = await chama(pedido("prepare", PDF, { file_name: "../../x/pagina.html", mimetype: "text/html" }));
   assertMatch(preparo.upload_url!, /^whatsapp-media\/c1\/document\/3EB0A1-[0-9a-f]{16}\.html$/);
   assertEquals(preparo.content_type, "application/octet-stream");
+});
+
+Deno.test("mensagem que faltava entra com a data original e devolve o id para o anexo", async () => {
+  const { chama, recebidas, estado } = mundo();
+  const mensagem = {
+    action: "message", source: "whaticket", source_id: "w-1", connection_id: ID, phone: "5511988887777", name: "Maria",
+    content: "bom dia", message_type: "text", created_at: "2026-12-22T18:30:00.000Z",
+  };
+  const primeira = await chama(mensagem) as { status?: string; message_id?: string; codigo: number };
+  assertEquals([primeira.codigo, primeira.status, primeira.message_id], [200, "recuperada", ID]);
+  assertEquals((await chama(mensagem)).status, "ja_importada");
+  const { action: _a, ...gravada } = mensagem;
+  assertEquals(recebidas, [gravada]);
+  assertEquals(estado.gravacoes, 0);
+  for (const ruim of [{ phone: "120363@g.us" }, { created_at: "ontem" }, { message_type: "sticker" }, { content: " " }, { extra: 1 }]) {
+    assertEquals((await chama({ ...mensagem, source_id: "w-2", ...ruim })).codigo, 422);
+  }
+  assertEquals(recebidas.length, 1);
 });
