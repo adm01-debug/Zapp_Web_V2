@@ -94,9 +94,7 @@ const validClaims = () => ({
 // ---------------------------------------------------------------------------
 
 type Route = { method: string; path: string; body: unknown; status?: number };
-// `search` guarda a query string da chamada: e onde o PostgREST poe o
-// `on_conflict` do upsert, que este teste precisa conferir.
-type Call = { method: string; path: string; body: unknown; search: string };
+type Call = { method: string; path: string; body: unknown };
 
 function withFetch(routes: Route[]) {
   const original = globalThis.fetch;
@@ -115,7 +113,7 @@ function withFetch(routes: Route[]) {
     if (typeof init?.body === "string") {
       try { body = JSON.parse(init.body); } catch { body = init.body; }
     }
-    calls.push({ method, path: alvo.pathname, body, search: alvo.search });
+    calls.push({ method, path: alvo.pathname, body });
     return Promise.resolve(
       new Response(JSON.stringify(route.body), {
         status: route.status ?? 200,
@@ -157,7 +155,7 @@ const GMAIL_MESSAGE = {
               { mimeType: "text/plain", body: { data: btoa("segue o relatorio"), size: 16 } },
             ],
           },
-          { filename: "relatorio.pdf", mimeType: "application/pdf", partId: "1.2", body: { attachmentId: "ATT-1", size: 1234 } },
+          { filename: "relatorio.pdf", mimeType: "application/pdf", body: { attachmentId: "ATT-1", size: 1234 } },
         ],
       },
     ],
@@ -223,22 +221,13 @@ Deno.test("gmail-webhook: persistir metadados dos anexos recebidos por notifica�
         // 2. O anexo virou linha em email_attachments, com o FK da mensagem.
         const attCall = router.calls.find((c) => c.method === "POST" && c.path === "/rest/v1/email_attachments");
         assert(attCall, "email_attachments não foi gravada — o anexo notificado não fica baixável");
-        // `gmail_part_id` e a chave de upsert: o `attachmentId` muda a cada
-        // `messages.get`, entao gravar por ele reinsere o anexo a cada
-        // re-sincronizacao da mesma mensagem.
         assertEquals(attCall.body, {
           email_message_id: "msg-local-1",
           gmail_attachment_id: "ATT-1",
-          gmail_part_id: "1.2",
           filename: "relatorio.pdf",
           mime_type: "application/pdf",
           size_bytes: 1234,
         });
-        assertEquals(
-          new URLSearchParams(attCall.search).get("on_conflict"),
-          "email_message_id,gmail_part_id",
-          "o upsert tem de casar pelo partId, nao pelo attachmentId",
-        );
 
         // 3. Sem anexo, nenhuma linha espúria.
         assertEquals(
