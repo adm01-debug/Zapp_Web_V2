@@ -596,6 +596,40 @@ CREATE TRIGGER trg_block_self_profile_email
 REVOKE ALL ON FUNCTION public.trg_ban_auth_user_on_profile_active() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.trg_block_self_profile_email() FROM PUBLIC, anon, authenticated;
 
+-- Ajuste do lote (achado no ensaio sobre a estrutura real): a politica que protege os campos do
+-- perfil consultava a propria tabela profiles, e o Postgres recusa toda alteracao de perfil feita
+-- pelo app com "infinite recursion detected in policy" (trocar a foto, editar pessoa, ativar e
+-- desativar conta). A regra e a mesma; a comparacao passa para uma funcao.
+CREATE OR REPLACE FUNCTION public.perfil_mantem_campos_protegidos(
+  p_role text, p_access_level text, p_permissions jsonb, p_is_active boolean
+)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.profiles p
+     WHERE p.user_id = auth.uid()
+       AND p.role IS NOT DISTINCT FROM p_role
+       AND p.access_level IS NOT DISTINCT FROM p_access_level
+       AND p.permissions IS NOT DISTINCT FROM p_permissions
+       AND p.is_active IS NOT DISTINCT FROM p_is_active
+  );
+$$;
+
+REVOKE ALL ON FUNCTION public.perfil_mantem_campos_protegidos(text, text, jsonb, boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.perfil_mantem_campos_protegidos(text, text, jsonb, boolean) TO authenticated;
+
+DROP POLICY IF EXISTS "Block sensitive field changes by non-admins" ON public.profiles;
+CREATE POLICY "Block sensitive field changes by non-admins" ON public.profiles
+  AS RESTRICTIVE FOR UPDATE TO authenticated
+  WITH CHECK (
+    public.is_admin_or_supervisor((SELECT auth.uid()))
+    OR public.perfil_mantem_campos_protegidos(role, access_level, permissions, is_active)
+  );
+
 -- <<< PARTE CONTA_DESATIVADA
 
 -- >>> PARTE REGRAS_DE_REDE
