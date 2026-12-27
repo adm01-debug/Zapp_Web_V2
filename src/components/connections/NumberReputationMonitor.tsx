@@ -37,8 +37,17 @@ export function NumberReputationMonitor() {
   // o atendente clicava e a RLS devolvia 0 linhas sem erro.
   const { isAdmin, isSupervisor } = useUserRole();
   const canStartWarmup = isAdmin || isSupervisor;
-
+  // SEC-SAIDAS_DE_INFORMACAO-15: a leitura de number_reputation também é só de
+  // admin/supervisor (migration 20261217013000). Para o atendente não existe
+  // painel — sem esta guarda a tela abriria em erro de RLS.
+  const canViewReputation = canStartWarmup;
   const loadData = useCallback(async () => {
+    if (!canViewReputation) {
+      setReputations([]);
+      setLoadError(false);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const { data: reps, error: repsError } = await supabase
       .from('number_reputation')
@@ -62,7 +71,7 @@ export function NumberReputationMonitor() {
       connection: (connections ?? []).find(c => c.id === r.whatsapp_connection_id) as ConnectionInfo | undefined,
     })));
     setLoading(false);
-  }, []);
+  }, [canViewReputation]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-mount padrão, sem estado derivado de props para sincronizar.
@@ -111,6 +120,8 @@ export function NumberReputationMonitor() {
   // existir na tela. O componente não é apagado: volta a aparecer quando houver
   // dado, e erro de leitura tem aviso próprio.
   if (!loading && !loadError && reputations.length === 0) return null;
+
+  if (!canViewReputation) return null;
 
   return (
     <div className="space-y-4">
