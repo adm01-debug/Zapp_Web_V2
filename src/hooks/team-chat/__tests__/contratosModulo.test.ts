@@ -89,11 +89,7 @@ describe('README do Team Chat — nomes têm correspondente no código', () => {
         const modelo = nome.replace('<conversationId>', '${conversationId}');
         // canal fixo usa aspas simples; canal por conversa usa template literal.
         // o canal pode vir com opções na frente, então basta o nome na chamada
-        const variantes = [
-          `channel('${modelo}'`,
-          `channel(\`${modelo}\``,
-          `channel(uniqueRealtimeTopic('${modelo}'`,
-        ];
+        const variantes = [`channel('${modelo}'`, `channel(\`${modelo}\``];
         expect(
           variantes.some((v) => fonte.includes(v)),
           `${arquivo} não abre o canal ${modelo}`,

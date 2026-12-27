@@ -7,22 +7,31 @@ interface Props {
   departmentId: string;
 }
 
-// Quem grava esta tabela sao as RPCs `add_department_member`, `remove_department_member`,
-// `delete_department_invite` e `set_department_whatsapp_config`, e elas usam os verbos
-// canonicos (`member_added`, `member_removed`, `invite_revoked`, `whatsapp_updated`).
-// Os verbos antigos ficam no mapa porque continuam no CHECK da tabela e podem aparecer
-// em registro gravado por outra origem.
+// Cobre os 22 verbos de `DEPARTMENT_AUDIT_ACTIONS` (CHECK do banco): os canônicos
+// emitidos pelas RPCs e os legados que ainda existem no histórico gravado pelo cliente.
 const ACTION_LABELS: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
+  create_department: { label: 'Departamento criado', variant: 'secondary' },
+  delete_department: { label: 'Departamento excluído', variant: 'destructive' },
+  update_settings: { label: 'Configurações alteradas', variant: 'secondary' },
+  department_transferred: { label: 'Departamento transferido', variant: 'outline' },
   member_added: { label: 'Inclusão', variant: 'default' },
-  member_removed: { label: 'Remoção', variant: 'destructive' },
-  invite_created: { label: 'Convite criado', variant: 'secondary' },
-  invite_revoked: { label: 'Convite revogado', variant: 'outline' },
-  invite_accepted: { label: 'Convite aceito', variant: 'default' },
-  whatsapp_updated: { label: 'WhatsApp', variant: 'secondary' },
   add_member: { label: 'Inclusão', variant: 'default' },
+  member_removed: { label: 'Remoção', variant: 'destructive' },
   remove_member: { label: 'Remoção', variant: 'destructive' },
+  kick_member: { label: 'Removido do time', variant: 'destructive' },
+  invite_created: { label: 'Convite criado', variant: 'secondary' },
   create_invite: { label: 'Convite criado', variant: 'secondary' },
+  invite_revoked: { label: 'Convite excluído', variant: 'outline' },
   delete_invite: { label: 'Convite excluído', variant: 'outline' },
+  invite_accepted: { label: 'Convite aceito', variant: 'default' },
+  accept_invite: { label: 'Convite aceito', variant: 'default' },
+  join_department: { label: 'Entrou no departamento', variant: 'default' },
+  leave_department: { label: 'Saiu do departamento', variant: 'outline' },
+  access_requested: { label: 'Acesso solicitado', variant: 'secondary' },
+  update_role: { label: 'Papel alterado', variant: 'secondary' },
+  create_group: { label: 'Grupo criado', variant: 'secondary' },
+  delete_group: { label: 'Grupo excluído', variant: 'destructive' },
+  whatsapp_updated: { label: 'WhatsApp', variant: 'secondary' },
   save_whatsapp: { label: 'WhatsApp', variant: 'secondary' },
 };
 

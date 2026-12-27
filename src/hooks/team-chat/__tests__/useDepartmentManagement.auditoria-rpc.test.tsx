@@ -42,6 +42,7 @@ import {
   useAddDepartmentMember,
   useRemoveDepartmentMember,
   useDeleteDepartmentInvite,
+  mensagemDoDepartamento,
 } from '@/hooks/team-chat/useDepartmentManagement';
 
 beforeEach(() => {
@@ -75,13 +76,13 @@ describe('gestao de departamento — auditoria gravada pelo banco', () => {
     expect(f.tabelas).toEqual([]);
   });
 
-  it('excluir convite chama delete_department_invite e nao toca tabela', async () => {
+  it('excluir convite chama revoke_department_invite e nao toca tabela', async () => {
     const { result } = renderHook(() => useDeleteDepartmentInvite('dep-1'), { wrapper: TestQueryWrapper });
     await act(async () => {
       await result.current.mutateAsync({ inviteId: 'inv-9', actorName: 'Gestor' });
     });
 
-    expect(f.rpcs).toEqual([{ nome: 'delete_department_invite', args: { p_invite_id: 'inv-9' } }]);
+    expect(f.rpcs).toEqual([{ nome: 'revoke_department_invite', args: { p_invite_id: 'inv-9' } }]);
     expect(f.tabelas).toEqual([]);
   });
 
@@ -102,7 +103,8 @@ describe('gestao de departamento — auditoria gravada pelo banco', () => {
       act(async () => {
         await result.current.mutateAsync({ profileId: 'perfil-1', profileName: 'Ana', actorName: 'Gestor' });
       }),
-    ).rejects.toThrow('Só admin ou supervisor pode alterar os membros do departamento.');
+    ).rejects.toThrow('not_authorized');
+    expect(mensagemDoDepartamento('not_authorized')).toContain('admin ou supervisor');
   });
 
   it('remover a si mesmo e recusado pelo banco e explicado na tela', async () => {
@@ -113,7 +115,8 @@ describe('gestao de departamento — auditoria gravada pelo banco', () => {
       act(async () => {
         await result.current.mutateAsync({ profileId: 'eu', profileName: 'Eu', actorName: 'Eu' });
       }),
-    ).rejects.toThrow('Voce nao pode remover a si mesmo do departamento.');
+    ).rejects.toThrow('cannot_remove_self');
+    expect(mensagemDoDepartamento('cannot_remove_self')).toContain('tirar a si mesmo');
   });
 
   it('motivo que o front nao conhece ainda chega legivel', async () => {
@@ -124,6 +127,7 @@ describe('gestao de departamento — auditoria gravada pelo banco', () => {
       act(async () => {
         await result.current.mutateAsync({ inviteId: 'inv-9', actorName: 'Gestor' });
       }),
-    ).rejects.toThrow('Nao foi possivel concluir (motivo_novo).');
+    ).rejects.toThrow('motivo_novo');
+    expect(mensagemDoDepartamento('motivo_novo')).toContain('Tente de novo');
   });
 });
