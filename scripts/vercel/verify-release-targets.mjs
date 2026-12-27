@@ -11,7 +11,7 @@ const ARGUMENTOS = new Set(['target', 'expected-sha', 'attempts', 'interval-ms']
 export const TARGETS = Object.freeze({
   v2: Object.freeze({
     label: 'V2 · alias Vercel',
-    url: 'https://zapp-web-v2.vercel.app',
+    url: 'https://zapp-web-v2-rosy.vercel.app',
     frame: 'DENY',
     robots: 'noindex, nofollow',
   }),
@@ -123,6 +123,11 @@ function exigirHeader(headers, name, expected) {
 
 const REQUEST_TIMEOUT_MS = 15_000;
 
+// A Vercel responde 503 com este cabeçalho quando o projeto está pausado (decisão de
+// economia, não publicação quebrada). Só o cabeçalho vale: corpo ou 503 comum reprovam.
+class SitePausado extends Error {}
+const pausadoNaVercel = (res) => res?.status === 503 && res.headers.get('x-vercel-error') === 'DEPLOYMENT_PAUSED';
+
 async function resposta(fetchImpl, url, kind, requestTimeoutMs, consume) {
   // AbortSignal.timeout() usa timer unref'd; usar AbortController+setTimeout (ref'd)
   // garante que o temporizador mantenha o event loop vivo até disparar.
@@ -139,6 +144,7 @@ async function resposta(fetchImpl, url, kind, requestTimeoutMs, consume) {
       signal: controller.signal,
       headers: { 'cache-control': 'no-cache', 'user-agent': 'zapp-release-targets/1' },
     });
+    if (pausadoNaVercel(res)) throw new SitePausado('projeto pausado na Vercel (DEPLOYMENT_PAUSED)');
     if (!res || res.status !== 200) throw new Error(`${kind} HTTP ${res?.status ?? 'sem resposta'}`);
     return await consume(res);
   } catch (error) {
@@ -215,7 +221,11 @@ export async function verificarAlvo({
       const result = await umaTentativa({ target, expectedSha, fetchImpl, now: nowImpl(), requestTimeoutMs, ancestralImpl });
       return { ok: true, attempt, ...result };
     } catch (cause) {
+      if (cause instanceof SitePausado) {
+        return { ok: false, pausado: true, target, attempts: attempt, url: TARGETS[target].url, error: cause.message };
+      }
       error = cause instanceof Error ? cause.message : 'falha não identificada';
+      if (cause?.cause?.code) error += ` (${cause.cause.code})`;
       if (attempt < attempts) await sleepImpl(intervalMs);
     }
   }
@@ -228,6 +238,8 @@ export function resumoMarkdown(result) {
   if (result.ok) {
     lines.push(`- Release: \`${result.release}\``, `- Tentativa: ${result.attempt}`, '- Resultado: OK');
     if (result.builtAt) lines.push(`- Build V3: ${result.builtAt}`);
+  } else if (result.pausado) {
+    lines.push(`- Resultado: PAUSADO — ${result.error}; a publicação não foi conferida`);
   } else {
     lines.push(`- Resultado: FALHOU — ${result.error}`);
   }
@@ -243,6 +255,7 @@ export async function principal(argv = process.argv.slice(2), env = process.env)
   const result = await verificarAlvo(options);
   const summary = resumoMarkdown(result);
   console.log(summary.trimEnd());
+  if (result.pausado) console.log(`::warning title=Site pausado::${TARGETS[result.target].label}: ${result.error}`);
   if (env.GITHUB_STEP_SUMMARY) {
     try {
       appendFileSync(env.GITHUB_STEP_SUMMARY, `${summary}\n`);
@@ -250,7 +263,7 @@ export async function principal(argv = process.argv.slice(2), env = process.env)
       console.error(`release-targets: falha ao gravar GITHUB_STEP_SUMMARY: ${error.message}`);
     }
   }
-  return result.ok ? 0 : 1;
+  return result.ok || result.pausado ? 0 : 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
