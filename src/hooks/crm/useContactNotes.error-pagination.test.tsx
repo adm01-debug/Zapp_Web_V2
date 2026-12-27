@@ -49,6 +49,8 @@ const h = vi.hoisted(() => {
     const q: any = {
       select: () => q,
       eq: () => q,
+      // Audit ZAPP-18: as leituras filtram `deleted_at` com `.is()`.
+      is: () => q,
       in: () => q,
       order: () => q,
       single: () => q,

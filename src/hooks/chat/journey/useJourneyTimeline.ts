@@ -305,7 +305,8 @@ async function buscarPaginaComPropostas(
   if (sinceIso) eventos = eventos.gte('created_at', sinceIso);
   if (untilIso) eventos = eventos.lte('created_at', untilIso);
 
-  let notas = supabase.from('contact_notes').select(NOTE_COLUMNS).eq('contact_id', contactId);
+  // Audit ZAPP-18: nota arquivada não entra na jornada.
+  let notas = supabase.from('contact_notes').select(NOTE_COLUMNS).eq('contact_id', contactId).is('deleted_at', null);
   if (sinceIso) notas = notas.gte('created_at', sinceIso);
   if (untilIso) notas = notas.lte('created_at', untilIso);
 
