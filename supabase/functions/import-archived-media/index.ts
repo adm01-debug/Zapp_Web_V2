@@ -10,11 +10,6 @@
 //   (o script envia o arquivo direto ao Storage)
 //   confirm → relê o arquivo no Storage, confere SHA-256, tamanho e formato e só então liga à mensagem
 //   record  → registra o resultado sem arquivo (não encontrado, em dúvida, erro)
-//   message → grava, na data original e sem disparar nada, a mensagem que o Zapp nunca recebeu; o
-//             anexo dela, se houver, segue pelo prepare/confirm acima
-//   check   → diz quais mensagens de uma conversa da cópia faltam aqui
-//   report  → avisa os administradores do resultado da ronda diária; se o aviso não puder ser gravado,
-//             responde erro, para a ronda falhar à vista de alguém
 //
 // Garantias: arquivo já guardado nunca é trocado; o link original fica em
 // `messages.media_meta.recuperacao`; repetir a chamada não duplica nada; nenhum conteúdo, nome ou
@@ -28,14 +23,11 @@ import { ImportArchivedMediaSchema } from "../_shared/request-contracts.ts";
 import { conferirAssinatura, lerSegredos } from "../_shared/promo-tarefas/assinatura.ts";
 import { documentBytesMatch, documentContentType, documentExtension, isValidMediaBytes } from "../_shared/evolution-media.ts";
 import { isStoredMediaUrl, withoutNotStoredMark } from "../_shared/media-not-stored.ts";
-import { matchConversation, type StoredItem } from "./match.ts";
 
 export const RECOVERY_META_KEY = "recuperacao";
 export const MAX_ARCHIVED_BYTES = 100 * 1024 * 1024;
 const IMPORTABLE_TYPES = ["image", "video", "audio", "document"];
 const HEAD_BYTES = 1024;
-const MAX_COMPARED = 1_000;
-const WINDOW_MS = 30 * 60_000;
 
 export interface ArchivedMessage {
   id: string;
@@ -58,30 +50,7 @@ export interface ObjectDigest {
   head: Uint8Array;
 }
 
-export interface RecoveredMessage {
-  connection_id: string;
-  phone: string;
-  name?: string | null;
-  content: string;
-  message_type: string;
-  created_at: string;
-  source: string;
-  source_id: string;
-}
-
-export interface DailyReport {
-  day: string;
-  checked: number;
-  missing: number;
-  recovered: number;
-  failures: number;
-  problem?: string;
-}
-
 export interface ImportPorts {
-  conversationMessages(phone: string, from: string, to: string): Promise<StoredItem[]>;
-  notifyAdmins(dedupeKey: string, message: string, metadata: Record<string, unknown>): Promise<number>;
-  importMessage(message: RecoveredMessage): Promise<{ message_id: string; outcome: string }>;
   loadMessage(id: string): Promise<ArchivedMessage | null>;
   findObject(bucket: string, path: string): Promise<StoredObject | null>;
   createUpload(bucket: string, path: string): Promise<string>;
@@ -116,46 +85,6 @@ function buildPorts(): ImportPorts {
     auth: { persistSession: false },
   });
   return {
-    async conversationMessages(phone, from, to) {
-      const { data: variants, error: variantsError } = await service.rpc("phone_variants", { p_phone: phone });
-      if (variantsError) throw new Error(`phone_variants: ${variantsError.code ?? "erro"}`);
-      const { data: contacts, error: contactsError } = await service.from("contacts").select("id").in("phone", variants as string[]);
-      if (contactsError) throw new Error(`contatos: ${contactsError.code ?? "erro"}`);
-      if (!contacts?.length) return [];
-      const { data, error } = await service.from("messages").select("id, created_at, message_type, content, media_url")
-        .in("contact_id", contacts.map((c) => c.id)).eq("sender", "contact")
-        .gte("created_at", from).lte("created_at", to).order("created_at").limit(MAX_COMPARED);
-      if (error) throw new Error(`mensagens: ${error.code ?? "erro"}`);
-      // Lista cortada faria mensagem presente parecer ausente.
-      if ((data ?? []).length >= MAX_COMPARED) throw new Error("mensagens: janela grande demais");
-      return (data ?? []) as StoredItem[];
-    },
-    async notifyAdmins(dedupeKey, message, metadata) {
-      const { data: admins, error: adminsError } = await service.from("user_roles").select("user_id").eq("role", "admin");
-      if (adminsError) throw new Error(`administradores: ${adminsError.code ?? "erro"}`);
-      let warned = 0;
-      for (const admin of (admins ?? []) as { user_id: string }[]) {
-        const { error } = await service.from("notifications").insert({
-          user_id: admin.user_id, title: "Mensagens que não tinham chegado ao Zapp", type: "warning",
-          dedupe_key: dedupeKey, message, metadata,
-        });
-        // 23505: o aviso deste dia já existe.
-        if (!error || error.code === "23505") warned += 1;
-        else console.error("[import-archived-media] aviso:", error.code ?? "erro");
-      }
-      return warned;
-    },
-    async importMessage(message) {
-      const { data, error } = await service.rpc("import_recovered_message", {
-        p_connection_id: message.connection_id, p_phone: message.phone, p_name: message.name ?? null,
-        p_content: message.content, p_message_type: message.message_type, p_created_at: message.created_at,
-        p_source: message.source, p_source_id: message.source_id,
-      });
-      if (error) throw new Error(`import_recovered_message: ${error.code ?? "erro"}`);
-      const row = (Array.isArray(data) ? data[0] : data) as { message_id: string; outcome: string } | null;
-      if (!row?.message_id) throw new Error("import_recovered_message: sem retorno");
-      return row;
-    },
     async loadMessage(id) {
       const { data, error } = await service.from("messages")
         .select("id, contact_id, message_type, external_id, media_url, is_deleted, media_meta").eq("id", id).maybeSingle();
@@ -224,18 +153,6 @@ export function objectFor(row: ArchivedMessage, sha256: string, fileName: string
   };
 }
 
-/** Texto do aviso, sem nome, telefone nem conteúdo. null quando o dia fechou certo. */
-export function reportMessage(report: DailyReport): string | null {
-  const day = report.day.split("-").reverse().slice(0, 2).join("/");
-  if (report.problem) return `A conferência de mensagens de ${day} não terminou: ${report.problem}. Pode faltar mensagem de cliente no Zapp.`;
-  if (report.missing === 0 && report.failures === 0) return null;
-  const pending = report.missing - report.recovered;
-  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-  return `Em ${day}, ${plural(report.missing, "mensagem de cliente não tinha", "mensagens de cliente não tinham")} chegado ao Zapp. ` +
-    `${plural(report.recovered, "foi recuperada", "foram recuperadas")}, na hora original` +
-    (pending > 0 || report.failures > 0 ? `; ${plural(Math.max(pending, report.failures), "ainda falta", "ainda faltam")}.` : ".");
-}
-
 export async function handleImportArchivedMedia(req: Request, deps: ImportDeps = {}): Promise<Response> {
   const corsResponse = handleCors(req);
   if (corsResponse) return corsResponse;
@@ -265,31 +182,9 @@ export async function handleImportArchivedMedia(req: Request, deps: ImportDeps =
     const ports = deps.ports ?? buildPorts();
     const at = (deps.now ?? new Date()).toISOString();
     const finish = (status: string, code = 200, extra: Record<string, unknown> = {}) => {
-      log.done(code, { action: input.action, message_id: "message_id" in input ? input.message_id : extra.message_id, status });
+      log.done(code, { action: input.action, message_id: input.message_id, status });
       return jsonResponse({ status, ...extra }, code, req);
     };
-
-    if (input.action === "check") {
-      const times = input.items.map((item) => Date.parse(item.created_at));
-      const stored = await ports.conversationMessages(
-        input.phone,
-        new Date(Math.min(...times) - WINDOW_MS).toISOString(),
-        new Date(Math.max(...times) + WINDOW_MS).toISOString(),
-      );
-      return finish("comparado", 200, { ...matchConversation(input.items, stored) });
-    }
-    if (input.action === "report") {
-      const text = reportMessage(input);
-      if (!text) return finish("nada_a_avisar");
-      const { action: _action, source, ...numbers } = input;
-      const warned = await ports.notifyAdmins(`message-watch:${source}:${input.day}`, text, numbers);
-      return warned > 0 ? finish("avisado") : finish("ninguem_avisado", 500);
-    }
-    if (input.action === "message") {
-      const { action: _action, ...message } = input;
-      const result = await ports.importMessage(message);
-      return finish(result.outcome, 200, { message_id: result.message_id });
-    }
 
     const row = await ports.loadMessage(input.message_id);
     const refused = refusal(row);

@@ -3,7 +3,6 @@
 import { assertEquals, assertMatch } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { createHash } from "node:crypto";
 import { cabecalhosAssinados } from "../../_shared/promo-tarefas/assinatura.ts";
-import { matchConversation, type StoredItem, textHash } from "../match.ts";
 import { type ArchivedMessage, digestStream, handleImportArchivedMedia, type ImportPorts } from "../index.ts";
 
 const AGORA = new Date("2026-12-28T13:00:00Z");
@@ -21,19 +20,7 @@ function mundo(mensagem: Partial<ArchivedMessage> = {}) {
   };
   const arquivos = new Map<string, { dados: Uint8Array; tipo: string }>();
   const estado = { row: row as ArchivedMessage & Record<string, unknown>, gravacoes: 0, trocaNoMeio: false };
-  const recebidas: Record<string, unknown>[] = [];
-  const noZapp: StoredItem[] = [];
-  const avisos: { chave: string; texto: string }[] = [];
-  const janela: string[] = [];
-  let admins = 1;
   const ports: ImportPorts = {
-    conversationMessages: (_p, de, ate) => { janela.push(de, ate); return Promise.resolve(noZapp); },
-    notifyAdmins: (chave, texto) => { if (admins > 0) avisos.push({ chave, texto }); return Promise.resolve(admins); },
-    importMessage: (m) => {
-      const antes = recebidas.some((r) => r.source_id === m.source_id);
-      if (!antes) recebidas.push({ ...m });
-      return Promise.resolve({ message_id: ID, outcome: antes ? "ja_importada" : "recuperada" });
-    },
     loadMessage: (id) => Promise.resolve(id === ID ? { ...estado.row } : null),
     findObject: (b, p) => {
       const a = arquivos.get(`${b}/${p}`);
@@ -58,7 +45,7 @@ function mundo(mensagem: Partial<ArchivedMessage> = {}) {
     });
     return { codigo: res.status, ...(await res.json()) as { status?: string; upload_url?: string; content_type?: string } };
   };
-  return { estado, arquivos, chama, recebidas, noZapp, avisos, janela, semAdministrador: () => { admins = 0; } };
+  return { estado, arquivos, chama };
 }
 const pedido = (action: string, dados: Uint8Array = PDF, resto: Record<string, unknown> = {}) => ({
   action, message_id: ID, source: "whaticket", source_id: "abc-1", sha256: sha(dados), bytes: dados.length,
@@ -161,77 +148,4 @@ Deno.test("nome com caminho ou página ativa não vira caminho nem tipo", async 
   const preparo = await chama(pedido("prepare", PDF, { file_name: "../../x/pagina.html", mimetype: "text/html" }));
   assertMatch(preparo.upload_url!, /^whatsapp-media\/c1\/document\/3EB0A1-[0-9a-f]{16}\.html$/);
   assertEquals(preparo.content_type, "application/octet-stream");
-});
-
-Deno.test("mensagem que faltava entra com a data original e devolve o id para o anexo", async () => {
-  const { chama, recebidas, estado } = mundo();
-  const mensagem = {
-    action: "message", source: "whaticket", source_id: "w-1", connection_id: ID, phone: "5511988887777", name: "Maria",
-    content: "bom dia", message_type: "text", created_at: "2026-12-22T18:30:00.000Z",
-  };
-  const primeira = await chama(mensagem) as { status?: string; message_id?: string; codigo: number };
-  assertEquals([primeira.codigo, primeira.status, primeira.message_id], [200, "recuperada", ID]);
-  assertEquals((await chama(mensagem)).status, "ja_importada");
-  const { action: _a, ...gravada } = mensagem;
-  assertEquals(recebidas, [gravada]);
-  assertEquals(estado.gravacoes, 0);
-  for (const ruim of [{ phone: "120363@g.us" }, { created_at: "ontem" }, { message_type: "sticker" }, { content: " " }, { extra: 1 }]) {
-    assertEquals((await chama({ ...mensagem, source_id: "w-2", ...ruim })).codigo, 422);
-  }
-  assertEquals(recebidas.length, 1);
-});
-
-const HORA = Date.parse("2026-12-22T18:30:00Z");
-const quando = (segundos: number) => new Date(HORA + segundos * 1000).toISOString();
-const copia = (id: string, s: number, tipo = "text", texto = "", has_file = false) =>
-  ({ source_id: id, created_at: quando(s), message_type: tipo, text_hash: textHash(texto), has_file });
-const nosso = (id: string, s: number, tipo = "text", content = "", media_url: string | null = null): StoredItem =>
-  ({ id, created_at: quando(s), message_type: tipo, content, media_url });
-const GUARDADO = "https://x.supabase.co/storage/v1/object/public/whatsapp-media/c1/a.pdf";
-
-Deno.test("comparação: acha o que falta e não acusa o que só chegou com outra hora ou outro jeito", () => {
-  const r = matchConversation(
-    [copia("igual", 0, "text", "Bom dia"), copia("atrasada", 400, "text", "Segue o PEDIDO"), copia("falta", 500, "text", "oi"),
-      copia("editada", 900, "text", "texto antigo"), copia("produto", 1200, "text", "Caneca")],
-    [nosso("a", 1, "text", "bom  dia"), nosso("b", 0 - 300, "text", "segue o pedido"), nosso("d", 902, "text", "texto novo"),
-      nosso("e", 1201, "image", "[Imagem]", GUARDADO)],
-  );
-  assertEquals(r, { missing: ["falta"], without_file: [], doubtful: 0 });
-});
-
-Deno.test("comparação: duas iguais na cópia e uma no Zapp, falta uma", () => {
-  assertEquals(matchConversation([copia("1", 0, "text", "ok"), copia("2", 60, "text", "ok")], [nosso("a", 0, "text", "ok")]).missing, ["2"]);
-});
-
-Deno.test("comparação: arquivo que falta só é apontado quando há uma candidata; em rajada, uma pessoa decide", () => {
-  const link = "https://mmg.whatsapp.net/1";
-  assertEquals(matchConversation([copia("d", 0, "document", "a.pdf", true)], [nosso("m", 0, "document", "a.pdf", link)]),
-    { missing: [], without_file: [{ source_id: "d", message_id: "m" }], doubtful: 0 });
-  assertEquals(matchConversation([copia("d", 0, "document", "a.pdf", true)], [nosso("m", 0, "document", "a.pdf", GUARDADO)]).without_file, []);
-  const rajada = matchConversation([copia("i1", 0, "image", "", true), copia("i2", 2, "image", "", true)],
-    [nosso("m1", 0, "image", "[Imagem]", null), nosso("m2", 2, "image", "[Imagem]", GUARDADO)]);
-  assertEquals([rajada.missing, rajada.without_file, rajada.doubtful], [[], [], 1]);
-});
-
-Deno.test("check: procura na janela certa e devolve só identificadores", async () => {
-  const { chama, janela, noZapp } = mundo();
-  noZapp.push(nosso("a", 0, "text", "bom dia"));
-  const r = await chama({ action: "check", source: "whaticket", phone: "5511988887777", items: [copia("1", 0, "text", "bom dia"), copia("2", 3600, "text", "sumiu")] });
-  assertEquals(r as unknown, { codigo: 200, status: "comparado", missing: ["2"], without_file: [], doubtful: 0 });
-  assertEquals(janela, [quando(-1800), quando(3600 + 1800)]);
-});
-
-Deno.test("report: dia certo não incomoda; falta e problema viram aviso; sem ninguém para avisar, é erro", async () => {
-  const { chama, avisos, semAdministrador } = mundo();
-  const dia = { action: "report", source: "whaticket", day: "2026-12-22", checked: 900, missing: 0, recovered: 0, failures: 0 };
-  assertEquals((await chama(dia)).status, "nada_a_avisar");
-  assertEquals((await chama({ ...dia, missing: 72, recovered: 70 })).status, "avisado");
-  assertEquals((await chama({ ...dia, problem: "a cópia não terminou" })).status, "avisado");
-  assertEquals(avisos.map((a) => a.texto), [
-    "Em 22/12, 72 mensagens de cliente não tinham chegado ao Zapp. 70 foram recuperadas, na hora original; 2 ainda faltam.",
-    "A conferência de mensagens de 22/12 não terminou: a cópia não terminou. Pode faltar mensagem de cliente no Zapp.",
-  ]);
-  assertEquals(avisos[0].chave, "message-watch:whaticket:2026-12-22");
-  semAdministrador();
-  assertEquals((await chama({ ...dia, missing: 1 })).codigo, 500);
 });
