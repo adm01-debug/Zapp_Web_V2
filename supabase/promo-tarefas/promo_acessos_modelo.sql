@@ -40,7 +40,7 @@ create table if not exists public.acesso_usuario (
   valido_ate      timestamptz,
   departamento_id text,
   time_id         text,
-  chefe_id        uuid,                                   -- pessoa do chefe (DP); FK no bloco 2
+  chefe_id        uuid,                                   -- pessoa do chefe (DP); sem FK, ver abaixo
   cargo_id        text,
   situacao        text,
   dp_atualizado_em timestamptz,
@@ -93,42 +93,22 @@ create unique index if not exists acesso_usuario_colaborador_uidx
 create index if not exists acesso_usuario_time_idx on public.acesso_usuario (time_id);
 create index if not exists acesso_usuario_dp_idx   on public.acesso_usuario (dp_colaborador_id);
 create index if not exists acesso_usuario_chefe_idx on public.acesso_usuario (chefe_id);
--- A conta do login tem de ser a PK que o PostgREST/RLS espera (`id`); alem disso a
--- FK do chefe precisa de um unico dono. `user_id` cobre os dois: e unico e e a
--- conta. `auth_user_id` continua sendo o nome do desenho do E031.
+-- A conta do login tem de ter um unico dono, que e o que o PostgREST/RLS espera: `user_id`
+-- e unico e e a conta. `auth_user_id` continua sendo o nome do desenho do E031.
 create unique index if not exists acesso_usuario_conta_uidx
   on public.acesso_usuario (coalesce(user_id, auth_user_id))
   where coalesce(user_id, auth_user_id) is not null;
 -- Uma pessoa = uma linha. Sem isto, dois UPDATE do DP criam duas linhas da mesma
 -- pessoa e a permissao passa a depender da ordem da consulta.
 
--- FK do chefe: aponta para a PESSOA (`colaborador_id`), nao para a conta. E o que
--- o DP entrega no evento `colaborador.atualizado` (o chefe de alguem sempre foi id de
--- colaborador) e o que `tarefas_pode` / `tarefas_pode_mudar_prazo` comparam. A conta
--- do chefe se resolve por `acesso_usuario.user_id where colaborador_id = chefe_id`.
--- A FK e NOT VALID + validacao separada: banco antigo pode ter chefe apontando para
--- pessoa que ainda nao tem linha aqui, e isso nao pode derrubar a aplicacao do modelo.
-do $$
-begin
-  if to_regclass('public.acesso_usuario') is null then
-    return;
-  end if;
-  if not exists (select 1 from information_schema.columns
-                  where table_schema = 'public' and table_name = 'acesso_usuario'
-                    and column_name in ('chefe_id', 'colaborador_id')
-                  having count(*) = 2) then
-    return;
-  end if;
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.acesso_usuario'::regclass
-                    and conname = 'acesso_usuario_chefe_fk') then
-    alter table public.acesso_usuario
-      add constraint acesso_usuario_chefe_fk
-      foreign key (chefe_id) references public.acesso_usuario (colaborador_id)
-      not valid;
-  end if;
-end
-$$;
+-- `chefe_id` guarda a PESSOA do chefe (`colaborador_id`), nao a conta: e o que o DP entrega
+-- e o que `tarefas_pode` / `tarefas_pode_mudar_prazo` comparam. A conta do chefe se resolve
+-- por `acesso_usuario.user_id where colaborador_id = chefe_id`.
+-- SEM chave estrangeira (0.23.1): os avisos do DP nao vem em ordem de hierarquia. Com ela
+-- (mesmo NOT VALID, que confere linha nova), o aviso de quem tem chefe ainda fora do espelho
+-- falhava inteiro, e com ele cargo, departamento e situacao. Chefe que ainda nao chegou fica
+-- so anotado: `tarefas_disponivel` diz que nao ha a quem entregar e a tarefa vai para a fila.
+alter table public.acesso_usuario drop constraint if exists acesso_usuario_chefe_fk;
 
 -- Papel por SISTEMA (colaborador_id = pessoa). Um colaborador pode ter papeis
 -- diferentes em sistemas diferentes; `ativo` + `valido_ate` recortam no tempo e

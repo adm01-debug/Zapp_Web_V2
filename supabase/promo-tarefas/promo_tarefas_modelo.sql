@@ -4559,8 +4559,7 @@ grant execute on function public.promo_tarefas_agenda_saude() to service_role;
 --   dp_colaborador_id  a pessoa no DP V3 (uuid de colaboradores.id), que o app ja
 --                      mostrava em acesso_usuario.exibir como `colaborador_id` antigo
 --   time_id            o time do DP (taxonomia Parte 4.0) que `tarefas_pode` compara
---   chefe_id           PESSOA do chefe do time (id do DP), como sempre foi; a FK
---                      aponta para `acesso_usuario(colaborador_id)`
+--   chefe_id           PESSOA do chefe do time (id do DP), como sempre foi
 -- `add column if not exists` para a reaplicacao nao quebrar em banco que ja tem.
 -- -----------------------------------------------------------------------------
 alter table public.acesso_usuario add column if not exists dp_colaborador_id uuid;
@@ -4569,29 +4568,9 @@ alter table public.acesso_usuario add column if not exists chefe_id uuid;
 create index if not exists acesso_usuario_time_idx on public.acesso_usuario (time_id);
 create index if not exists acesso_usuario_dp_idx on public.acesso_usuario (dp_colaborador_id);
 
--- FK do chefe para a PESSOA (`colaborador_id`), quando as duas colunas existem. NOT
--- VALID porque banco antigo pode ter chefe de pessoa que ainda nao tem linha aqui.
-do $$
-begin
-  if to_regclass('public.acesso_usuario') is null then
-    return;
-  end if;
-  if not exists (select 1 from information_schema.columns
-                  where table_schema = 'public' and table_name = 'acesso_usuario'
-                    and column_name in ('chefe_id', 'colaborador_id')
-                  having count(*) = 2) then
-    return;                                   -- tabela no desenho antigo: sem chefe para referenciar
-  end if;
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.acesso_usuario'::regclass
-                    and conname = 'acesso_usuario_chefe_fk') then
-    alter table public.acesso_usuario
-      add constraint acesso_usuario_chefe_fk
-      foreign key (chefe_id) references public.acesso_usuario (colaborador_id)
-      not valid;
-  end if;
-end
-$$;
+-- Sem chave estrangeira no chefe (0.23.1): o aviso de quem tem chefe ainda fora do espelho
+-- tem de entrar. O motivo completo esta em promo_acessos_modelo.sql.
+alter table public.acesso_usuario drop constraint if exists acesso_usuario_chefe_fk;
 
 -- `tarefas_pode`: o chefe imediato do responsavel vem de `chefe_id` (o chefe do
 -- time) e o time sem dono compara `time_id`, nao mais `departamento_id`. Mesmas

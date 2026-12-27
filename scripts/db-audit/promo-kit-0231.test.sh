@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kit promo-tarefas 0.23.0 no banco do Zapp (20261226200000), em PostgreSQL descartavel.
+# Kit promo-tarefas 0.23.1 no banco do Zapp (20261227210000), em PostgreSQL descartavel.
 #
 # Parte do estado de producao: motor de tarefas e malha de eventos na versao anterior
 # (as migrations reais) e o espelho `external_collaborators` no formato antigo (por
@@ -90,6 +90,12 @@ VALUES ('$JA', 'caio@exemplo.test', true, 'dep-1', 'cargo-a', 'ativo'),
        ('$INATIVA', 'duda@exemplo.test', false, 'dep-1', NULL, 'afastado');
 SQL
 
+# Tela do de-para (27/12): o administrador escreve em tarefa_times_dp.
+psql_in >/dev/null <<'SQL'
+CREATE FUNCTION public.is_admin_or_supervisor(_u uuid) RETURNS boolean LANGUAGE sql STABLE AS $$ SELECT _u = '99999999-9999-4999-8999-999999999999'::uuid $$;
+SQL
+psql_in -c 'SET client_min_messages = warning' -f - < "$mig/20261227050000_tarefa_times_dp_escrita_admin.sql" >/dev/null
+
 # Producao ja tem as funcoes antigas do kit fechadas para quem nao entrou.
 psql_in -c 'REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM anon, PUBLIC' >/dev/null
 
@@ -104,7 +110,7 @@ expect 'antes: colaborador do DP nao chega ao espelho' '2' "$(sql 'SELECT count(
 
 # --- Migration, duas vezes, cada uma em UMA transacao (como o apply). ---
 for vez in 1 2; do
-  psql_in -1 -c 'SET client_min_messages = warning' -f - < "$mig/20261226200000_promo_kit_0230.sql" >/dev/null \
+  psql_in -1 -c 'SET client_min_messages = warning' -f - < "$mig/20261227210000_promo_kit_0231.sql" >/dev/null \
     || fail "migration falhou na ${vez}a vez"
   printf '[PASS] migration aplicada (%sa vez)\n' "$vez"
 done
@@ -169,6 +175,11 @@ expect 'tipo sem tratador fica visivel' 'sem_tratador|true' \
 expect 'publicar sem destino' 'sem_destino_ativo' \
   "$(sql "SET ROLE service_role; SELECT public.eventos_publicar('teste.sem.destino', 'zapp', '{}'::jsonb, '{}'::jsonb, 'k1', 1)")"
 
+# --- A tela do de-para continua gravando, e so para administrador. ---
+depara() { psql_in -c "SET ROLE authenticated; SELECT set_config('request.jwt.claim.sub', '$1', false); INSERT INTO public.tarefa_times_dp (dp_departamento, time_id) VALUES ('$2', 'time-x')" >/dev/null 2>&1 && echo gravou || echo recusado; }
+expect 'administrador grava o de-para depois do kit' 'gravou' "$(depara 99999999-9999-4999-8999-999999999999 dep-admin)"
+expect 'quem nao e administrador e recusado' 'recusado' "$(depara 88888888-8888-4888-8888-888888888888 dep-outro)"
+
 # --- Permissao: usuario do app nao executa o motor nem le a inbox. ---
 expect 'app sem execucao nas funcoes de servidor' '0' "$(sql "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
   WHERE n.nspname = 'public' AND p.proname IN ('eventos_tratador_do_sistema','evento_inbox_processar','eventos_receber','eventos_publicar','eventos_segredo_destino','eventos_cron_valido','eventos_reprocessar_sem_tratador','eventos_destino_salvar','eventos_destino_ativar','eventos_rota_testar','tarefas_processar_evento','tarefas_aplicar_colaborador','tarefas_aplicar_ferias','tarefas_regras_semear','tarefas_regras_ligar')
@@ -179,4 +190,4 @@ expect 'app nao le a inbox' 'f|f' "$(sql "SELECT has_table_privilege('authentica
 expect 'toda tabela do kit com RLS' '0' "$(sql "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
   WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname ~ '^(acesso_|evento_|outbox|tarefa|regras_tarefa)' AND NOT c.relrowsecurity")"
 
-echo 'kit promo-tarefas 0.23.0 no Zapp: contrato OK'
+echo 'kit promo-tarefas 0.23.1 no Zapp: contrato OK'

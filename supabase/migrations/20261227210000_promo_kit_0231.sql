@@ -1,6 +1,6 @@
--- 20261226200000_promo_kit_0230
+-- 20261227210000_promo_kit_0231
 --
--- Leva o banco do Zapp ao kit promo-tarefas 0.23.0 (o repositorio estava na 0.19.26).
+-- Leva o banco do Zapp ao kit promo-tarefas 0.23.1 (o repositorio estava na 0.19.26).
 --
 -- CAUSA
 --   1. O DP avisa troca de cargo (`colaborador.cargo.alterado`) e ferias, e o kit
@@ -18,8 +18,9 @@
 --   B. promo_eventos_modelo.sql            (copia sem alteracao)
 --   C. promo_tarefas_modelo.sql            (copia sem alteracao)
 --   D. promo_tarefas_regras_semente.sql    (copia sem alteracao; nao grava nem liga regra)
---   E. acrescimos do Zapp: colunas do espelho, chefe sem chave estrangeira (como e hoje),
---      tratador unico da inbox e a retirada dos dois gatilhos que faziam esse papel.
+--   E. acrescimos do Zapp: colunas do espelho, execucao das funcoes de acesso, escrita do
+--      administrador no de-para, tratador unico da inbox e a retirada dos dois gatilhos
+--      que faziam esse papel.
 --   As copias vivem em supabase/promo-tarefas/ com hash em .promo-tarefas.lock.
 --
 -- CONFERIDO EM PRODUCAO ANTES (26/12/2026, so leitura): as 77 funcoes do kit que existem
@@ -77,7 +78,7 @@ create table if not exists public.acesso_usuario (
   valido_ate      timestamptz,
   departamento_id text,
   time_id         text,
-  chefe_id        uuid,                                   -- pessoa do chefe (DP); FK no bloco 2
+  chefe_id        uuid,                                   -- pessoa do chefe (DP); sem FK, ver abaixo
   cargo_id        text,
   situacao        text,
   dp_atualizado_em timestamptz,
@@ -130,42 +131,22 @@ create unique index if not exists acesso_usuario_colaborador_uidx
 create index if not exists acesso_usuario_time_idx on public.acesso_usuario (time_id);
 create index if not exists acesso_usuario_dp_idx   on public.acesso_usuario (dp_colaborador_id);
 create index if not exists acesso_usuario_chefe_idx on public.acesso_usuario (chefe_id);
--- A conta do login tem de ser a PK que o PostgREST/RLS espera (`id`); alem disso a
--- FK do chefe precisa de um unico dono. `user_id` cobre os dois: e unico e e a
--- conta. `auth_user_id` continua sendo o nome do desenho do E031.
+-- A conta do login tem de ter um unico dono, que e o que o PostgREST/RLS espera: `user_id`
+-- e unico e e a conta. `auth_user_id` continua sendo o nome do desenho do E031.
 create unique index if not exists acesso_usuario_conta_uidx
   on public.acesso_usuario (coalesce(user_id, auth_user_id))
   where coalesce(user_id, auth_user_id) is not null;
 -- Uma pessoa = uma linha. Sem isto, dois UPDATE do DP criam duas linhas da mesma
 -- pessoa e a permissao passa a depender da ordem da consulta.
 
--- FK do chefe: aponta para a PESSOA (`colaborador_id`), nao para a conta. E o que
--- o DP entrega no evento `colaborador.atualizado` (o chefe de alguem sempre foi id de
--- colaborador) e o que `tarefas_pode` / `tarefas_pode_mudar_prazo` comparam. A conta
--- do chefe se resolve por `acesso_usuario.user_id where colaborador_id = chefe_id`.
--- A FK e NOT VALID + validacao separada: banco antigo pode ter chefe apontando para
--- pessoa que ainda nao tem linha aqui, e isso nao pode derrubar a aplicacao do modelo.
-do $$
-begin
-  if to_regclass('public.acesso_usuario') is null then
-    return;
-  end if;
-  if not exists (select 1 from information_schema.columns
-                  where table_schema = 'public' and table_name = 'acesso_usuario'
-                    and column_name in ('chefe_id', 'colaborador_id')
-                  having count(*) = 2) then
-    return;
-  end if;
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.acesso_usuario'::regclass
-                    and conname = 'acesso_usuario_chefe_fk') then
-    alter table public.acesso_usuario
-      add constraint acesso_usuario_chefe_fk
-      foreign key (chefe_id) references public.acesso_usuario (colaborador_id)
-      not valid;
-  end if;
-end
-$$;
+-- `chefe_id` guarda a PESSOA do chefe (`colaborador_id`), nao a conta: e o que o DP entrega
+-- e o que `tarefas_pode` / `tarefas_pode_mudar_prazo` comparam. A conta do chefe se resolve
+-- por `acesso_usuario.user_id where colaborador_id = chefe_id`.
+-- SEM chave estrangeira (0.23.1): os avisos do DP nao vem em ordem de hierarquia. Com ela
+-- (mesmo NOT VALID, que confere linha nova), o aviso de quem tem chefe ainda fora do espelho
+-- falhava inteiro, e com ele cargo, departamento e situacao. Chefe que ainda nao chegou fica
+-- so anotado: `tarefas_disponivel` diz que nao ha a quem entregar e a tarefa vai para a fila.
+alter table public.acesso_usuario drop constraint if exists acesso_usuario_chefe_fk;
 
 -- Papel por SISTEMA (colaborador_id = pessoa). Um colaborador pode ter papeis
 -- diferentes em sistemas diferentes; `ativo` + `valido_ate` recortam no tempo e
@@ -6210,8 +6191,7 @@ grant execute on function public.promo_tarefas_agenda_saude() to service_role;
 --   dp_colaborador_id  a pessoa no DP V3 (uuid de colaboradores.id), que o app ja
 --                      mostrava em acesso_usuario.exibir como `colaborador_id` antigo
 --   time_id            o time do DP (taxonomia Parte 4.0) que `tarefas_pode` compara
---   chefe_id           PESSOA do chefe do time (id do DP), como sempre foi; a FK
---                      aponta para `acesso_usuario(colaborador_id)`
+--   chefe_id           PESSOA do chefe do time (id do DP), como sempre foi
 -- `add column if not exists` para a reaplicacao nao quebrar em banco que ja tem.
 -- -----------------------------------------------------------------------------
 alter table public.acesso_usuario add column if not exists dp_colaborador_id uuid;
@@ -6220,29 +6200,9 @@ alter table public.acesso_usuario add column if not exists chefe_id uuid;
 create index if not exists acesso_usuario_time_idx on public.acesso_usuario (time_id);
 create index if not exists acesso_usuario_dp_idx on public.acesso_usuario (dp_colaborador_id);
 
--- FK do chefe para a PESSOA (`colaborador_id`), quando as duas colunas existem. NOT
--- VALID porque banco antigo pode ter chefe de pessoa que ainda nao tem linha aqui.
-do $$
-begin
-  if to_regclass('public.acesso_usuario') is null then
-    return;
-  end if;
-  if not exists (select 1 from information_schema.columns
-                  where table_schema = 'public' and table_name = 'acesso_usuario'
-                    and column_name in ('chefe_id', 'colaborador_id')
-                  having count(*) = 2) then
-    return;                                   -- tabela no desenho antigo: sem chefe para referenciar
-  end if;
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.acesso_usuario'::regclass
-                    and conname = 'acesso_usuario_chefe_fk') then
-    alter table public.acesso_usuario
-      add constraint acesso_usuario_chefe_fk
-      foreign key (chefe_id) references public.acesso_usuario (colaborador_id)
-      not valid;
-  end if;
-end
-$$;
+-- Sem chave estrangeira no chefe (0.23.1): o aviso de quem tem chefe ainda fora do espelho
+-- tem de entrar. O motivo completo esta em promo_acessos_modelo.sql.
+alter table public.acesso_usuario drop constraint if exists acesso_usuario_chefe_fk;
 
 -- `tarefas_pode`: o chefe imediato do responsavel vem de `chefe_id` (o chefe do
 -- time) e o time sem dono compara `time_id`, nao mais `departamento_id`. Mesmas
@@ -6494,12 +6454,6 @@ begin
 end;
 $$;
 
--- E.1b O modelo de acessos (bloco A) cria `acesso_usuario_chefe_fk`. O DP manda a pessoa
--- antes ou depois do chefe dela: com a chave, evento cujo chefe ainda nao esta no espelho
--- falharia inteiro. Producao nao tem essa chave hoje; fica como esta. `chefe_id` segue
--- gravado e passa a valer quando a linha do chefe chegar.
-alter table public.acesso_usuario drop constraint if exists acesso_usuario_chefe_fk;
-
 -- E.1c Funcoes de acesso: so quem entrou e o servidor executam.
 do $$
 declare
@@ -6516,6 +6470,18 @@ begin
   loop
     execute 'revoke execute on function ' || r.assinatura || ' from public, anon';
   end loop;
+end;
+$$;
+
+-- E.1d De-para de departamentos: o bloco C revoga tudo e devolve so leitura. A escrita do
+-- administrador (20261227050000, tela em Configuracoes > Tarefas) continua valendo.
+do $$
+begin
+  if exists (select 1 from pg_catalog.pg_policies
+              where schemaname = 'public' and tablename = 'tarefa_times_dp'
+                and policyname = 'tarefa_times_dp_admin_inserir') then
+    grant insert, update, delete on public.tarefa_times_dp to authenticated;
+  end if;
 end;
 $$;
 
@@ -6577,11 +6543,11 @@ do $$
 begin
   if to_regprocedure('public.evento_inbox_efeito_colaborador()') is not null then
     comment on function public.evento_inbox_efeito_colaborador() is
-      'Substituida por eventos_tratador_do_sistema (kit 0.23.0). Mantida sem gatilho para a volta.';
+      'Substituida por eventos_tratador_do_sistema (kit 0.23.1). Mantida sem gatilho para a volta.';
   end if;
   if to_regprocedure('public.evento_inbox_efeito_pedido_formalizado()') is not null then
     comment on function public.evento_inbox_efeito_pedido_formalizado() is
-      'Substituida por eventos_tratador_do_sistema (kit 0.23.0). Mantida sem gatilho para a volta.';
+      'Substituida por eventos_tratador_do_sistema (kit 0.23.1). Mantida sem gatilho para a volta.';
   end if;
 end;
 $$;

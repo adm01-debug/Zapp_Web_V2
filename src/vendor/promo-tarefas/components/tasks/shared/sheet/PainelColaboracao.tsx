@@ -152,6 +152,7 @@ export function PainelColaboracao({ tarefaId, fechada }: Props) {
             <li key={i.id}>
               <label className="flex min-h-9 items-center gap-2 text-xs">
                 <input type="checkbox" checked={i.feito} disabled={fechada}
+                  aria-label={i.item}
                   onChange={() => rodar(() => painel.marcarItem(i.id, !i.feito, usuarioId))} />
                 <span className={i.feito ? 'line-through text-muted-foreground' : ''}>{i.item}</span>
                 {i.obrigatorio && <span className="text-2xs text-destructive">obrigatório</span>}

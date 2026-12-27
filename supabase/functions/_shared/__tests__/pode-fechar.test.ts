@@ -172,7 +172,7 @@ Deno.test("sem destino ativo: kit guarda o fato e a rotina reporta sem_destino",
   assertEquals(r.eventoId, null);
 });
 
-Deno.test("kit 0.23.0 devolve o texto sem_destino_ativo: nao e publicado", async () => {
+Deno.test("kit 0.23.x devolve o texto sem_destino_ativo: nao e publicado", async () => {
   const r = await publicarSinalPodeFechar(sinal(), "pode_fechar", () =>
     Promise.resolve({ data: "sem_destino_ativo", error: null }));
   assertEquals(r.status, "sem_destino");

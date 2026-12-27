@@ -177,7 +177,10 @@ if (process.argv.includes('--registrar')) {
     });
   }
   ledger.migrations = atualizadas;
-  fs.writeFileSync(caminhoLedger, `${JSON.stringify(ledger, null, 2)}\n`);
+  // Escrita atomica: o ledger nunca fica truncado se o processo cair no meio.
+  const temporario = `${caminhoLedger}.tmp`;
+  fs.writeFileSync(temporario, `${JSON.stringify(ledger, null, 2)}\n`);
+  fs.renameSync(temporario, caminhoLedger);
   const sobrou = erros.filter((e) => !e.startsWith('migration_fora_do_ledger'));
   for (const e of sobrou) console.error(`ERRO ${e}`);
   console.log(`check-migrations: ledger regravado com ${atualizadas.length} migration(s)`);

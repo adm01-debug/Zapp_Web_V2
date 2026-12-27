@@ -40,6 +40,7 @@ export function CancelarTarefaDialog({ item, onConfirmar, onFechar }: Props) {
               <input
                 type="radio"
                 name="motivo-cancelamento"
+                aria-label={m}
                 value={m}
                 checked={escolhido === m}
                 onChange={() => setEscolhido(m)}
