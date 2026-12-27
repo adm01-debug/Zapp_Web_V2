@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
   eq: vi.fn(),
   updateFn: vi.fn(),
   updateEq: vi.fn(),
+  updateIs: vi.fn(),
   rpc: vi.fn(),
   channel: vi.fn(),
   toast: vi.fn(),
@@ -90,12 +91,15 @@ async function mount() {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.select.mockReturnValue({ order: mocks.order });
+  // Audit ZAPP-15: a listagem filtra desativadas com `.is('removed_at', null)` antes do order.
+  mocks.select.mockReturnValue({ is: () => ({ order: mocks.order }), order: mocks.order });
   mocks.order.mockResolvedValue({ data: [CONNECTION], error: null });
-  mocks.deleteFn.mockReturnValue({ eq: mocks.eq });
   mocks.eq.mockResolvedValue({ error: null });
+  // Audit ZAPP-15: desativar = `update({removed_at,...}).eq('id').is('removed_at', null)`;
+  // o `delete()` do client nao e mais chamado em nenhum caminho.
   mocks.updateFn.mockReturnValue({ eq: mocks.updateEq });
-  mocks.updateEq.mockResolvedValue({ error: null });
+  mocks.updateEq.mockReturnValue({ is: mocks.updateIs });
+  mocks.updateIs.mockResolvedValue({ error: null });
   mocks.from.mockImplementation(() => ({
     select: mocks.select,
     delete: mocks.deleteFn,
@@ -117,10 +121,15 @@ describe('useConnectionsManager.handleDelete — code INSTANCE_GONE', () => {
 
     await act(async () => { await result.current.handleDelete(CONNECTION); });
 
-    // A Edge já apagou a linha; o DELETE local roda como limpeza idempotente.
-    expect(mocks.deleteFn).toHaveBeenCalled();
-    expect(mocks.eq).toHaveBeenCalledWith('id', 'c1');
-    expect(toastTitles()).toContain('Conexão removida');
+    // A instância já sumiu na GO: o vínculo local é arquivado (nunca apagado) e
+    // nenhum erro falso aparece.
+    expect(mocks.deleteFn).not.toHaveBeenCalled();
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'c1');
+    expect(mocks.updateIs).toHaveBeenCalledWith('removed_at', null);
+    expect(mocks.updateFn).toHaveBeenCalledWith(
+      expect.objectContaining({ status: 'disconnected', is_default: false, qr_code: null }),
+    );
+    expect(toastTitles()).toContain('Conexao desativada');
     expect(toastTitles()).not.toContain('Erro ao excluir');
     // Sem toast duplo: o dono do erro é o gerente — `deleteInstance` (sem
     // withToast) nunca anuncia 'Instância excluída'/'Erro ao excluir instância'.
@@ -136,8 +145,9 @@ describe('useConnectionsManager.handleDelete — code INSTANCE_GONE', () => {
 
     await act(async () => { await result.current.handleDelete(CONNECTION); });
 
-    expect(mocks.deleteFn).toHaveBeenCalled();
-    expect(toastTitles()).toContain('Conexão removida');
+    expect(mocks.deleteFn).not.toHaveBeenCalled();
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'c1');
+    expect(toastTitles()).toContain('Conexao desativada');
     expect(toastTitles()).not.toContain('Erro ao excluir');
   });
 
@@ -148,7 +158,11 @@ describe('useConnectionsManager.handleDelete — code INSTANCE_GONE', () => {
     await act(async () => { await result.current.handleDelete(CONNECTION); });
 
     expect(mocks.deleteFn).not.toHaveBeenCalled();
-    expect(toastTitles()).toContain('Erro ao excluir');
+    // O vínculo local é guardado (nada é apagado) e o erro da Evolution fica
+    // registrado no log — a conexão saiu das listas sem perder histórico.
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'c1');
+    expect(toastTitles()).toContain('Conexao desativada');
+    expect(toastTitles()).not.toContain('Erro ao excluir');
   });
 });
 

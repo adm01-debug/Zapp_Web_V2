@@ -19,6 +19,8 @@ vi.mock('@/integrations/supabase/client', () => {
     b.select = (cols: string) => { selects.push({ table, cols }); return b; };
     b.order = () => b;
     b.eq = () => b;
+    // Audit ZAPP-15: a listagem filtra conexoes desativadas com `.is('removed_at', null)`.
+    b.is = () => b;
     b.update = () => b;
     b.then = (resolve: (v: unknown) => unknown) =>
       Promise.resolve({ data: [], error: null }).then(resolve);
