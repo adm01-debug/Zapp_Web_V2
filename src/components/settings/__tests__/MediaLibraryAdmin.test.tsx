@@ -84,6 +84,8 @@ function makeEmoji(overrides: Record<string, unknown> = {}) {
 function setupSupabaseQuery(data: unknown[] = [], error: unknown = null) {
   const chain: Record<string, unknown> = {
     select: vi.fn().mockReturnThis(),
+    // ZAPP-14: a listagem filtra `archived_at IS NULL` antes de ordenar/paginar.
+    is: vi.fn().mockReturnThis(),
     order: vi.fn().mockReturnThis(),
     limit: vi.fn().mockResolvedValue({ data, error }),
     // #344: a biblioteca lê o catálogo paginando (`fetchAllRows` → `.range(from, to)`); com o

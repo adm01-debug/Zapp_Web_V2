@@ -35,6 +35,8 @@ vi.mock('@/integrations/supabase/client', () => {
       filtros.push((linha) => valores.includes(linha[coluna]));
       return c;
     };
+    // Audit ZAPP-18: nota arquivada sai do histórico (`is('deleted_at', null)`).
+    c.is = () => c;
     c.order = () => c;
     c.limit = () => c;
     c.gte = () => Promise.resolve(pagina());
