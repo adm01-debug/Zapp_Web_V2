@@ -63,7 +63,7 @@ export function ContactSidebarSections({ contact, enrichedData, onQuickAction }:
         index={2} status={sidebar.status} data={sidebar.data}
         onBuscarCRM={buscarCRM} onRetry={() => sidebar.refetch()}
       />
-      <WhatsAppStatusSection phone={contact.phone} />
+      <WhatsAppStatusSection phone={contact.phone} contactId={contact.id} />
       <WhatsAppCatalogSection phone={contact.phone} />
       <ContactCrmAttributesCard contactId={contact.id} />
       {sidebar.status !== 'disabled' && (
