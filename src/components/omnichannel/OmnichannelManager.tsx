@@ -173,7 +173,7 @@ export function OmnichannelManager() {
                 <div className="space-y-4">
                   <div>
                     <Label>Nome do Canal</Label>
-                    <Input
+                    <Input aria-label="Nome do Canal"
                       value={newChannel.name}
                       onChange={(e) => setNewChannel(prev => ({ ...prev, name: e.target.value }))}
                       placeholder="Ex: Instagram Principal"

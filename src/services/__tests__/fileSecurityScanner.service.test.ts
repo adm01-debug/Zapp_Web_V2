@@ -23,6 +23,14 @@ describe('scanFileForSecurity (E019)', () => {
     expect(mocks.invoke).toHaveBeenCalledWith('file-security-scanner', { body: anexo });
   });
 
+  it('informa a conversa na chamada, para o registro de bloqueio', async () => {
+    mocks.invoke.mockResolvedValueOnce({ data: { veredito: 'limpo', liberado: true, motivo: null, analise_id: null }, error: null });
+    const anexo = arquivo();
+    await scanFileForSecurity(anexo, 'c-1');
+
+    expect(mocks.invoke).toHaveBeenCalledWith('file-security-scanner?contact_id=c-1', { body: anexo });
+  });
+
   it('veredito limpo libera', async () => {
     mocks.invoke.mockResolvedValueOnce({ data: { veredito: 'limpo', liberado: true, motivo: null, analise_id: null }, error: null });
     await expect(scanFileForSecurity(arquivo())).resolves.toMatchObject({ veredito: 'limpo', liberado: true });

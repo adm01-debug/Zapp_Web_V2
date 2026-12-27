@@ -113,7 +113,7 @@ export function AppRoutes() {
           <Route
             path="/queue/:id"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRoles={["admin", "supervisor"]}>
                 <QueueDetails />
               </ProtectedRoute>
             }
@@ -121,7 +121,7 @@ export function AppRoutes() {
           <Route
             path="/queues/comparison"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRoles={["admin", "supervisor"]}>
                 <QueuesComparison />
               </ProtectedRoute>
             }
@@ -129,7 +129,7 @@ export function AppRoutes() {
           <Route
             path="/sla"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRoles={["admin", "supervisor"]}>
                 <SLADashboard />
               </ProtectedRoute>
             }
@@ -137,7 +137,7 @@ export function AppRoutes() {
           <Route
             path="/sla/history"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRoles={["admin", "supervisor"]}>
                 <SLAHistory />
               </ProtectedRoute>
             }

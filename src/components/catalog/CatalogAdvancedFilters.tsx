@@ -101,7 +101,7 @@ export function CatalogAdvancedFilters({ open, onOpenChange, filters, onApply, o
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-xs text-muted-foreground">Mínimo (R$)</Label>
-                  <Input
+                  <Input aria-label="Mínimo (R$)"
                     type="number" min={0} max={priceCeiling} step={0.01} placeholder="0,00"
                     value={local.priceMin}
                     onChange={(e) => setLocal((p) => ({ ...p, priceMin: e.target.value }))}
@@ -110,7 +110,7 @@ export function CatalogAdvancedFilters({ open, onOpenChange, filters, onApply, o
                 </div>
                 <div className="space-y-1">
                   <Label className="text-xs text-muted-foreground">Máximo (R$)</Label>
-                  <Input
+                  <Input aria-label="Máximo (R$)"
                     type="number" min={0} step={0.01} placeholder={String(priceCeiling)}
                     value={local.priceMax}
                     onChange={(e) => setLocal((p) => ({ ...p, priceMax: e.target.value }))}
