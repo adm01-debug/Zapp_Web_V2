@@ -7666,6 +7666,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-9d8c7181615b8c25",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-template-status-archive.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/talkx-template-status-archive.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-2d1a6e85eee3b974",
       "kind": "legacy",
       "files": [
