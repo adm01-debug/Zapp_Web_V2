@@ -40,7 +40,7 @@ describe('audit logging', () => {
   it('handles RPC error without throwing', async () => {
     mockRpc.mockResolvedValue({ error: new Error('DB error') });
 
-    await expect(logAudit({ action: 'login' })).resolves.not.toThrow();
+    await expect(logAudit({ action: 'login' })).resolves.toBe(false);
   });
 
   it('includes details and user_agent', async () => {

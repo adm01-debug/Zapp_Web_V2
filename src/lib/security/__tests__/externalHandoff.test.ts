@@ -6,6 +6,11 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { rpc: (...args: unknown[]) => rpc(...(args as [])) },
 }));
 
+const avisar = vi.fn();
+const alertar = vi.fn();
+vi.mock('sonner', () => ({ toast: { warning: (...args: unknown[]) => avisar(...args) } }));
+vi.mock('@/lib/errorReporter', () => ({ reportClientError: (...args: unknown[]) => alertar(...args) }));
+
 import {
   EXTERNAL_HANDOFF_ACTION,
   canalDeHandoff,
@@ -15,6 +20,8 @@ import {
 describe('encaminhamento para app externo (SEC-SAIDAS_DE_INFORMACAO-10)', () => {
   beforeEach(() => {
     rpc.mockClear();
+    avisar.mockClear();
+    alertar.mockClear();
   });
 
   it('reconhece WhatsApp, e-mail e telefone pelo link', () => {
@@ -45,5 +52,22 @@ describe('encaminhamento para app externo (SEC-SAIDAS_DE_INFORMACAO-10)', () => 
   it('não lança quando a trilha falha (o clique segue)', async () => {
     rpc.mockRejectedValueOnce(new Error('sem rede'));
     await expect(registrarHandoffExterno('email', 'mailto:a@b.com', 'cartao')).resolves.toBeUndefined();
+  });
+
+  it('gravação recusada: a tela avisa e o alerta registra, sem levar o dado do cliente', async () => {
+    rpc.mockResolvedValueOnce({ error: { message: 'permission denied for table audit_logs' } });
+    await registrarHandoffExterno('email', 'mailto:cliente@empresa.com', 'cartao');
+
+    expect(avisar).toHaveBeenCalledTimes(1);
+    expect(avisar.mock.calls[0][0]).toMatch(/não ficou registrada.*pode continuar/i);
+    expect(alertar).toHaveBeenCalledTimes(1);
+    expect(String(alertar.mock.calls[0][0])).toContain('trilha_nao_gravada: external_handoff');
+    expect(JSON.stringify(alertar.mock.calls[0][1])).not.toContain('cliente@empresa.com');
+  });
+
+  it('gravou: nenhum aviso nem alerta', async () => {
+    await registrarHandoffExterno('whatsapp', 'https://wa.me/5511999999999', 'cartao');
+    expect(avisar).not.toHaveBeenCalled();
+    expect(alertar).not.toHaveBeenCalled();
   });
 });

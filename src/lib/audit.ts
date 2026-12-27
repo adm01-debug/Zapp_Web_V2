@@ -33,7 +33,8 @@ interface AuditLogParams {
   details?: Record<string, unknown>;
 }
 
-export async function logAudit({ action, entityType, entityId, details }: AuditLogParams) {
+/** Devolve `false` quando o registro não foi gravado. Nunca lança. */
+export async function logAudit({ action, entityType, entityId, details }: AuditLogParams): Promise<boolean> {
   try {
     const { error } = await supabase.rpc('log_audit_event', {
       p_action: action,
@@ -47,9 +48,12 @@ export async function logAudit({ action, entityType, entityId, details }: AuditL
 
     if (error) {
       log.warn('Failed to log audit:', error.message);
+      return false;
     }
+    return true;
   } catch (err: unknown) {
     // Silently fail - audit logging should never break the app
     log.warn('Audit log error:', err instanceof Error ? err.message : 'unknown');
+    return false;
   }
 }

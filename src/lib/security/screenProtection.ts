@@ -1,5 +1,5 @@
 import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
-import { logAudit } from '@/lib/audit';
+import { registrarTrilha } from '@/lib/security/trilha';
 
 /**
  * SEC-SAIDAS_DE_INFORMACAO-07: a proteção de tela era um toggle do próprio usuário, sem
@@ -24,11 +24,11 @@ export function gravarProtecaoDeTela(ativa: boolean): void {
 }
 
 /**
- * Trilha best-effort: a mudança local já aconteceu e não é desfeita se o registro falhar
- * (o objetivo é ter o rastro, não bloquear o uso). Nunca lança.
+ * A mudança local já aconteceu e não é desfeita se o registro falhar: a pessoa é avisada e o
+ * alerta de erro registra. Nunca lança.
  */
 export async function registrarMudancaDeProtecao(ativa: boolean, origem: string): Promise<void> {
-  await logAudit({
+  await registrarTrilha({
     action: SCREEN_PROTECTION_ACTION,
     entityType: 'screen_protection',
     details: { enabled: ativa, origin: origem },

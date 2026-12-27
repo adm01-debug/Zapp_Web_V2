@@ -6,6 +6,11 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { rpc: (...args: unknown[]) => rpc(...(args as [])) },
 }));
 
+const avisar = vi.fn();
+const alertar = vi.fn();
+vi.mock('sonner', () => ({ toast: { warning: (...args: unknown[]) => avisar(...args) } }));
+vi.mock('@/lib/errorReporter', () => ({ reportClientError: (...args: unknown[]) => alertar(...args) }));
+
 import {
   SCREEN_PROTECTION_ACTION,
   SCREEN_PROTECTION_CHANGE_EVENT,
@@ -18,6 +23,8 @@ describe('proteção de tela (SEC-SAIDAS_DE_INFORMACAO-07)', () => {
   beforeEach(() => {
     localStorage.clear();
     rpc.mockClear();
+    avisar.mockClear();
+    alertar.mockClear();
   });
 
   it('nasce ligada quando não há preferência salva', () => {
@@ -61,5 +68,7 @@ describe('proteção de tela (SEC-SAIDAS_DE_INFORMACAO-07)', () => {
 
     await expect(alternarProtecaoDeTela('ajustes-seguranca')).resolves.toBe(false);
     expect(localStorage.getItem(SCREEN_PROTECTION_STORAGE_KEY)).toBe('false');
+    expect(avisar).toHaveBeenCalledTimes(1);
+    expect(alertar).toHaveBeenCalledTimes(1);
   });
 });
