@@ -10,7 +10,7 @@ const OPENING = new TextEncoder().encode('"base64":"');
 const QUOTE = 0x22;
 
 /** Copia o JSON trocando o conteúdo de cada `"base64":"…"` pela marca. Base64 não tem aspas nem escapes. */
-export async function stripBase64(body: ReadableStream<Uint8Array>): Promise<string> {
+export async function stripBase64(body: AsyncIterable<Uint8Array>): Promise<string> {
   const mark = new TextEncoder().encode(REMOVED_ATTACHMENT);
   const parts: Uint8Array[] = [];
   let skipping = false;
@@ -39,12 +39,41 @@ export async function stripBase64(body: ReadableStream<Uint8Array>): Promise<str
   return await new Blob(parts as BlobPart[]).text();
 }
 
-/** Aviso normal passa como está; o grande volta sem o anexo. */
+async function* chain(first: Uint8Array[], rest: AsyncIterable<Uint8Array>): AsyncGenerator<Uint8Array> {
+  yield* first;
+  yield* rest;
+}
+
+/** O tamanho não veio no cabeçalho: isto fica no log uma vez por instância, para saber se acontece. */
+let warnedMissingSize = false;
+
+/**
+ * Aviso normal passa como está; o grande volta sem o anexo. Com o tamanho no cabeçalho, a decisão é
+ * imediata. Sem ele, o corpo é lido até o limite e só então se decide — nunca se confia que é pequeno.
+ */
 export async function withoutLargeAttachment(req: Request): Promise<Request> {
-  const size = Number(req.headers.get("content-length"));
-  if (!req.body || !(size > LARGE_BODY_BYTES)) return req;
-  console.warn(`[WEBHOOK] aviso de ${Math.round(size / 1048576)} MB: anexo fora, mensagem segue`);
+  const header = req.headers.get("content-length");
+  const size = header === null ? NaN : Number(header);
+  if (!req.body || size <= LARGE_BODY_BYTES) return req;
+
+  const read: Uint8Array[] = [];
+  let bytes = 0;
+  const rest = req.body[Symbol.asyncIterator]();
+  if (Number.isNaN(size)) {
+    if (!warnedMissingSize) { warnedMissingSize = true; console.warn("[WEBHOOK] aviso sem content-length"); }
+    while (bytes <= LARGE_BODY_BYTES) {
+      const { done, value } = await rest.next();
+      if (done) return rebuilt(req, new Blob(read as BlobPart[]));
+      read.push(value);
+      bytes += value.length;
+    }
+  }
+  console.warn(`[WEBHOOK] aviso de ${size > 0 ? Math.round(size / 1048576) : "mais de 40"} MB: anexo fora, mensagem segue`);
+  return rebuilt(req, await stripBase64(chain(read, { [Symbol.asyncIterator]: () => rest })));
+}
+
+function rebuilt(req: Request, body: string | Blob): Request {
   const headers = new Headers(req.headers);
   headers.delete("content-length");
-  return new Request(req.url, { method: req.method, headers, body: await stripBase64(req.body) });
+  return new Request(req.url, { method: req.method, headers, body });
 }

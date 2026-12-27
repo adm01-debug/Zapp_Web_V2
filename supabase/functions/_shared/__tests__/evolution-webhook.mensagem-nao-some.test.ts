@@ -5,20 +5,33 @@ import { assertEquals, assertMatch } from "https://deno.land/std@0.224.0/assert/
 import { translateGoPayload } from "../evolution-go-adapter.ts";
 import { handleIncomingMessage } from "../evolution-webhook-messages.ts";
 import { REMOVED_ATTACHMENT } from "../large-webhook-body.ts";
+import { forgetLearnedLids } from "../lid-held-messages.ts";
 import { classifyUnreadMessage, openEnvelopes, originalRecord } from "../unread-message-kinds.ts";
 import type { EvolutionDbClient } from "../evolution-types.ts";
 
 type Linha = Record<string, unknown>;
 
 function mundo(lids: Record<string, string> = {}) {
-  const estado = { mensagens: [] as Linha[], falhas: [] as Linha[], rpcs: [] as string[], aoGuardar: (): void => {} };
+  forgetLearnedLids();
+  const estado = { mensagens: [] as Linha[], falhas: [] as Linha[], rpcs: [] as string[], esperaCheia: false, aoGuardar: (): void => {} };
   const from = (tabela: string) => {
     let op = "select"; let valores: Linha = {}; const filtro: Linha = {};
     const resposta = (): { data: unknown; error: null } => {
       if (tabela === "whatsapp_connections") return { data: { id: "con1" }, error: null };
       if (tabela === "contacts") return { data: { id: "c1", assigned_to: "ag1" }, error: null };
-      if (tabela === "contact_identity_map" && op === "select") return { data: lids[String(filtro.lid)] ? { jid: lids[String(filtro.lid)] } : null, error: null };
-      if (tabela === "webhook_failures" && op === "insert") estado.falhas.push(valores);
+      if (tabela === "contact_identity_map") {
+        if (op === "upsert") lids[String(valores.lid)] = String(valores.jid);
+        return { data: op === "select" && lids[String(filtro.lid)] ? { jid: lids[String(filtro.lid)] } : null, error: null };
+      }
+      if (tabela === "webhook_failures") {
+        if (op === "insert" && estado.esperaCheia) return { data: null, error: { code: "53300", message: "sem conexao" } as unknown as null };
+        if (op === "insert") estado.falhas.push({ id: `f${estado.falhas.length + 1}`, resolved: false, ...valores });
+        const alvo = estado.falhas.find((f) => f.id === filtro.id || f.external_id === filtro.external_id);
+        if (op === "update" && alvo) Object.assign(alvo, valores);
+        if (op !== "select") return { data: null, error: null };
+        const lid = filtro["replay_payload->>p_lid"];
+        return lid ? { data: estado.falhas.filter((f) => !f.resolved && (f.replay_payload as Linha | null)?.p_lid === lid), error: null } : { data: alvo ?? null, error: null };
+      }
       if (tabela === "messages") {
         const alvo = estado.mensagens.find((m) => m.id === filtro.id || m.external_id === filtro.external_id);
         if (op === "update" && alvo) Object.assign(alvo, valores);
@@ -42,7 +55,7 @@ function mundo(lids: Record<string, string> = {}) {
       if (nome !== "ingest_inbound_message") return Promise.resolve({ data: null, error: null });
       const antes = estado.mensagens.find((m) => m.external_id === a.p_external_id);
       if (antes) antes.content = a.p_content;
-      else estado.mensagens.push({ id: `m${estado.mensagens.length + 1}`, external_id: a.p_external_id, content: a.p_content, tipo: a.p_message_type, telefone: a.p_phone, media_url: a.p_media_url, media_meta: { outra: 1 } });
+      else estado.mensagens.push({ id: `m${estado.mensagens.length + 1}`, external_id: a.p_external_id, content: a.p_content, tipo: a.p_message_type, telefone: a.p_phone, media_url: a.p_media_url, quando: a.p_created_at, media_meta: { outra: 1 } });
       const id = (antes ?? estado.mensagens.at(-1))!.id;
       return Promise.resolve({ error: null, data: [{ contact_id: "c1", contact_name: "x", assigned_to: "ag1", avatar_url: "https://x/storage/v1/a.jpg", contact_created: false, message_id: id, outcome: antes ? "updated" : "inserted" }] });
     },
@@ -143,6 +156,18 @@ Deno.test("aviso técnico do protocolo não vira linha na conversa nem falha", a
   assertEquals([estado.mensagens.length, estado.falhas.length], [0, 0]);
 });
 
+Deno.test("invólucro de nome desconhecido vale pelo que tem dentro", async () => {
+  const { estado, chega } = mundo();
+  await chega({ botForwardedMessage: { message: { conversation: "encaminhada" } } }, { id: "G1" });
+  await chega({ ephemeralMessage: { message: { nomeNovoMessage: { message: { extendedTextMessage: { text: "dois níveis" } } } } } }, { id: "G2" });
+  await chega({ commentMessage: { message: { conversation: "comentário" }, targetMessageKey: {} } }, { id: "G3" });
+  await chega({ editedMessage: { message: { protocolMessage: { type: 14 } } } }, { id: "G4" });
+  await chega({ groupStatusMentionMessage: { message: { protocolMessage: {} } } }, { id: "G5" });
+  for (const no of ["limitSharingMessage", "chat", "eventCoverImage", "pollCreationOptionImageMessage"]) await chega({ [no]: { message: { imageMessage: {} } } }, { id: no });
+  assertEquals(estado.mensagens.map((m) => m.content), ["encaminhada", "dois níveis", "comentário"]);
+  assertEquals(estado.falhas.length, 0);
+});
+
 Deno.test("texto que acompanha aviso técnico não se perde", async () => {
   const { estado, chega } = mundo();
   await chega({ senderKeyDistributionMessage: {}, conversation: "bom dia" });
@@ -159,15 +184,42 @@ Deno.test("mensagem sem nada dentro fica na lista de falhas, sem linha fantasma"
   assertEquals([estado.mensagens.length, estado.falhas.length], [0, 3]);
 });
 
-Deno.test("remetente só com LID: usa o telefone já conhecido; sem ele, registra a falha", async () => {
-  const conhecido = mundo({ "129700111222333@lid": "5511988887777@s.whatsapp.net" });
-  await conhecido.chega({ conversation: "oi" }, { chat: "129700111222333@lid" });
-  assertEquals([conhecido.estado.mensagens[0].telefone, conhecido.estado.falhas.length], ["5511988887777", 0]);
+const LID = "129700111222333@lid";
 
-  const desconhecido = mundo();
-  await desconhecido.chega({ conversation: "oi" }, { chat: "129700111222333@lid" });
-  assertEquals([desconhecido.estado.mensagens.length, desconhecido.estado.falhas.length], [0, 1]);
-  assertEquals(JSON.stringify(desconhecido.estado.falhas[0]).includes("129700111222333"), false);
+Deno.test("remetente só com LID já conhecido entra direto na conversa do telefone", async () => {
+  const { estado, chega } = mundo({ [LID]: "5511988887777@s.whatsapp.net" });
+  await chega({ conversation: "oi" }, { chat: LID });
+  assertEquals([estado.mensagens[0].telefone, estado.falhas.length], ["5511988887777", 0]);
+});
+
+Deno.test("LID sem telefone: o texto espera inteiro e entra, na hora original, quando o telefone aparece", async () => {
+  const { estado, chega } = mundo();
+  await chega({ conversation: "quero 500 canecas" }, { chat: LID, id: "L1" });
+  await chega({ conversation: "quero 500 canecas" }, { chat: LID, id: "L1" }); // aviso repetido
+  await chega({ documentMessage: { fileName: "arte.pdf", mimetype: "application/pdf" }, base64: PDF }, { chat: LID, id: "L2" });
+  assertEquals([estado.mensagens.length, estado.falhas.length], [0, 2]);
+  assertEquals((estado.falhas[0].replay_payload as Linha).p_content, "quero 500 canecas");
+  // O diagnóstico que o painel mostra continua sem texto nem identificador da pessoa.
+  assertEquals(/canecas|129700/.test(JSON.stringify(estado.falhas[0].payload_truncated)), false);
+
+  await chega({ conversation: "bom dia" }, { id: "N1", evento: { Info: { ID: "N1", Chat: "5511988887777@s.whatsapp.net", SenderAlt: "129700111222333:7@lid", IsFromMe: false, Timestamp: "2026-12-27T10:00:00Z" } } });
+  assertEquals(estado.mensagens.map((m) => [m.external_id, m.content, m.telefone]), [
+    ["L1", "quero 500 canecas", "5511988887777"], ["L2", "arte.pdf", "5511988887777"], ["N1", "bom dia", "5511988887777"],
+  ]);
+  assertEquals(estado.mensagens[0].quando, "2026-12-26T18:02:29.000Z");
+  assertMatch(String(estado.mensagens[1].media_url), /\/storage\/v1\/object\/public\/whatsapp-media\/document\/L2\.pdf$/);
+  assertEquals(estado.falhas.map((f) => f.resolved), [true, true]);
+
+  // Nada é entregue duas vezes, e a mesma mensagem reenviada com telefone não duplica.
+  forgetLearnedLids();
+  await chega({ conversation: "quero 500 canecas" }, { id: "L1", evento: { Info: { ID: "L1", Chat: "5511988887777@s.whatsapp.net", SenderAlt: LID, IsFromMe: false } } });
+  assertEquals(estado.mensagens.length, 3);
+});
+
+Deno.test("se nem a espera couber, o servidor do WhatsApp é avisado para reenviar", async () => {
+  const { estado, chega } = mundo();
+  estado.esperaCheia = true;
+  assertEquals(await chega({ conversation: "oi" }, { chat: LID }), { ok: false, retryable: true });
 });
 
 Deno.test("grupo continua fora, sem encher a lista de falhas", async () => {

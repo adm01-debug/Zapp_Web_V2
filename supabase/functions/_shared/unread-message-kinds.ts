@@ -22,14 +22,9 @@ const TECHNICAL_NODES = new Set([
   "protocolMessage", "senderKeyDistributionMessage", "fastRatchetKeySenderKeyDistributionMessage",
   "reactionMessage", "encReactionMessage", "pollUpdateMessage", "pinInChatMessage", "keepInChatMessage",
   "albumMessage", "associatedChildMessage", "secretEncryptedMessage", "encEventResponseMessage", "encCommentMessage",
-  "callLogMesssage", "call", "bcallMessage", "scheduledCallEditMessage", "stickerSyncRmrMessage", "messageHistoryBundle", "messageHistoryNotice",
+  "callLogMesssage", "call", "bcallMessage", "scheduledCallEditMessage",
+  "limitSharingMessage", "chat", "eventCoverImage", "pollCreationOptionImageMessage", "stickerSyncRmrMessage", "messageHistoryBundle", "messageHistoryNotice",
 ]);
-
-/** Invólucros `{ <nome>: { message: {...} } }` que o interpretador ainda não abre. */
-const ENVELOPES = [
-  "groupMentionedMessage", "botInvokeMessage", "lottieStickerMessage",
-  "statusMentionMessage", "pollCreationMessageV4", "deviceSentMessage",
-];
 
 const KIND_LABELS: Record<string, string> = {
   productMessage: "produto do catálogo",
@@ -49,15 +44,22 @@ const KIND_LABELS: Record<string, string> = {
   view_once: "visualização única",
 };
 
+/** O interpretador trata este por conta própria, com o nome do arquivo e a legenda de dentro. */
+const KEEP_CLOSED = "documentWithCaptionMessage";
+
 /**
- * Abre os invólucros que o interpretador não conhece e trata o recado em vídeo como vídeo. Mantém os
- * nós ao lado (`base64`, `mediaUrl`), que o servidor do WhatsApp põe no nível de fora.
+ * Abre invólucros `{ <nome>: { message: {...} } }`, conhecidos ou não: a mensagem vale pelo que tem
+ * dentro, e o WhatsApp cria nomes novos o tempo todo. Trata o recado em vídeo como vídeo. Mantém os nós
+ * ao lado (`base64`, `mediaUrl`), que o servidor do WhatsApp põe no nível de fora.
  */
 export function openEnvelopes(message: Record<string, unknown> | undefined): Record<string, unknown> | undefined {
   let node = message;
   for (let depth = 0; depth < 6 && node; depth += 1) {
     const current: Record<string, unknown> = node;
-    const name = ENVELOPES.find((key) => isRecord(current[key]) && isRecord((current[key] as Record<string, unknown>).message));
+    const name = Object.keys(current).find((key) =>
+      key !== KEEP_CLOSED && !TECHNICAL_NODES.has(key) && isRecord(current[key]) &&
+      isRecord((current[key] as Record<string, unknown>).message)
+    );
     if (!name) break;
     const { [name]: envelope, ...siblings } = current;
     node = { ...siblings, ...((envelope as Record<string, unknown>).message as Record<string, unknown>) };

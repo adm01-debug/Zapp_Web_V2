@@ -57,3 +57,22 @@ Deno.test("60 MB em fluxo, sem segurar o anexo na memória", async () => {
   });
   assertEquals(JSON.parse(await stripBase64(corpo)), { Message: { base64: REMOVED_ATTACHMENT, conversation: "fim" } });
 });
+
+Deno.test("sem content-length: o pequeno chega inteiro e o grande é cortado do mesmo jeito", async () => {
+  const semTamanho = (corpo: ReadableStream<Uint8Array>) =>
+    new Request("https://x/f", { method: "POST", body: corpo, headers: { "content-type": "application/json" } });
+  const pequeno = JSON.stringify(aviso("QUJD".repeat(1000)));
+  assertEquals(await (await withoutLargeAttachment(semTamanho(emPedacos(pequeno, 97)))).text(), pequeno);
+
+  const pedaco = texto.encode("QUJD".repeat(262144));
+  let n = 0;
+  const grande = new ReadableStream<Uint8Array>({
+    pull(c) {
+      if (n === 0) c.enqueue(texto.encode('{"Message":{"base64":"'));
+      else if (n <= 45) c.enqueue(pedaco);
+      else { c.enqueue(texto.encode('","conversation":"fim"}}')); c.close(); }
+      n += 1;
+    },
+  });
+  assertEquals(await (await withoutLargeAttachment(semTamanho(grande))).json(), { Message: { base64: REMOVED_ATTACHMENT, conversation: "fim" } });
+});

@@ -14,6 +14,7 @@ import {
 import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, parseMessageContent, documentHint, type MediaFailure } from "./evolution-media.ts";
 import { confirmStoredMedia, findStoredMediaUrl, markNotStored, registerNotStoredMedia } from "./media-not-stored.ts";
 import { REMOVED_ATTACHMENT } from "./large-webhook-body.ts";
+import { holdLidMessage, learnLid, phoneFromKnownLid } from "./lid-held-messages.ts";
 import {
   classifyUnreadMessage, openEnvelopes, ORIGINAL_META_KEY, originalRecord, type UnreadMessage,
 } from "./unread-message-kinds.ts";
@@ -1180,14 +1181,6 @@ export async function handleOutgoingWhatsAppMessage(
   await supabase.from('contacts').update({ updated_at: new Date().toISOString() }).eq('id', contact.id);
 }
 
-/** Telefone de quem chegou só com o identificador interno (LID), quando outro aviso já trouxe os dois. */
-async function phoneFromKnownLid(supabase: EvolutionDbClient, jid: string | null): Promise<string | null> {
-  if (!jid?.endsWith('@lid')) return null;
-  const { data: known, error } = await supabase.from('contact_identity_map').select('jid').eq('lid', jid).maybeSingle();
-  if (error) console.warn('[INCOMING] contact_identity_map:', error.code ?? 'erro');
-  return !error && typeof known?.jid === 'string' ? normalizePhone(known.jid) : null;
-}
-
 /** Mensagem de pessoa que não pôde entrar na conversa: fica em `webhook_failures`, nunca só no log. */
 async function recordDroppedMessage(
   supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
@@ -1223,34 +1216,14 @@ export async function handleIncomingMessage(
   const payloadKey = isRecord(data.key) ? data.key : null;
   const bestJid = resolveEventJid(key, payloadKey, data);
 
-  // E32: persistir par LID→JID em contact_identity_map quando ambos chegam no mesmo evento.
-  // Mensagens recebidas também carregam remoteJid/remoteJidAlt com LID e JID real.
-  // Operação fire-and-forget: falha não impede o processamento da mensagem.
-  void (async () => {
-    try {
-      const rawLid = key.remoteJid ?? '';
-      const rawJid = key.remoteJidAlt;
-      const isLidFormat = (s: string) => s.includes('@lid') || /^\d{14,15}$/.test(s.replace(/@.*/, ''));
-      if (rawLid && rawJid && rawLid !== rawJid && isLidFormat(rawLid) && !isLidFormat(rawJid)) {
-        const { error: mapErr } = await supabase.from('contact_identity_map').upsert(
-          { lid: rawLid, jid: rawJid, last_seen: new Date().toISOString(), source: 'evolution-go' },
-          { onConflict: 'lid', ignoreDuplicates: false }
-        );
-        if (mapErr) console.warn('[E32] contact_identity_map upsert failed:', mapErr.code, mapErr.message);
-      }
-    } catch (e) {
-      console.warn('[E32] contact_identity_map unexpected error:', e);
-    }
-  })();
-
-  const phone = normalizePhone(bestJid ?? undefined) ?? await phoneFromKnownLid(supabase, bestJid);
-  if (!phone || bestJid?.includes('@g.us')) {
+  const lid = [bestJid, key.remoteJid, key.remoteJidAlt, data.contactLid]
+    .find((jid): jid is string => typeof jid === 'string' && jid.endsWith('@lid')) ?? null;
+  const phone = normalizePhone(bestJid ?? undefined) ?? await phoneFromKnownLid(supabase, lid);
+  if (bestJid?.includes('@g.us') || (!phone && !lid)) {
     console.log(`[INCOMING] Ignored message ${key.id}: unresolved sender`, { bestJid: maskJidForLog(bestJid) });
-    if (bestJid?.endsWith('@lid')) {
-      await recordDroppedMessage(supabase, instance, data, key, 'remetente_lid', 'remetente so com identificador interno, sem telefone');
-    }
     return INBOUND_OK;
   }
+  if (phone && lid) await learnLid(supabase, lid, phone);
   const message = openEnvelopes(data.message as Record<string, unknown> | undefined);
   const parsed = parseMessageContent(message, data);
   if (parsed.messageType === 'reaction') return INBOUND_OK;
@@ -1302,6 +1275,22 @@ export async function handleIncomingMessage(
 
   const messageCreatedAt = (data.messageTimestamp as number)
     ? new Date((data.messageTimestamp as number) * 1000).toISOString() : new Date().toISOString();
+
+  if (!phone) {
+    // Sem telefone não há conversa certa. A mensagem espera inteira, com o anexo já guardado, e entra
+    // quando um aviso trouxer o telefone deste LID.
+    const fileUrl = mediaRef && !alreadyStoredUrl
+      ? await persistIncomingMedia(supabase, instance, { ...data, message }, messageType, key.id, mediaUrl, undefined, {})
+      : null;
+    const held = await holdLidMessage(supabase, instance, {
+      p_connection_id: connection.id, p_lid: lid as string, p_push_name: (data.pushName as string) || null,
+      p_content: content, p_message_type: messageType, p_media_url: fileUrl ?? mediaUrl,
+      p_external_id: key.id, p_created_at: messageCreatedAt,
+    });
+    console.warn(`[INCOMING] Held message ${key.id}: sender without phone`);
+    // Nem na espera coube: o servidor do WhatsApp guarda e reenvia.
+    return held ? INBOUND_OK : { ok: false, retryable: true };
+  }
 
   // Uma transacao (migration 20260905050000): find-or-create do contato com
   // variantes do 9o digito e relink de conexao + upsert idempotente da mensagem
