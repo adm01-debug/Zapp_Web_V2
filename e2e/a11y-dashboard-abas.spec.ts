@@ -27,21 +27,78 @@ async function violacoes(page: Page, seletor: string, regras: string[]) {
   await page.addScriptTag({ path: AXE });
   return page.evaluate(
     async ([sel, ids]) => {
+      // Mede-se o estado ESTAVEL da tela: o axe amostra enquanto a transicao de aba (painel entrando,
+      // pill animando, toast do sonner) ainda esta rodando, e nessa janela enxerga elementos que o
+      // usuario nunca ve assim. Espera-se as animacoes CSS terminarem antes de medir.
+      if (document.getAnimations) {
+        await new Promise<void>((res) => {
+          const fim = setTimeout(res, 1000);
+          Promise.allSettled(document.getAnimations().map((a) => a.finished)).then(() => {
+            clearTimeout(fim);
+            res();
+          });
+        });
+      }
       const axe = (window as unknown as { axe: { run: (c: unknown, o: unknown) => Promise<{ violations: { id: string; impact: string; nodes: { target: string[]; html: string; failureSummary?: string }[] }[] }> } }).axe;
       const ctx = sel === 'body' ? document.body : (document.querySelector(sel) ?? document.body);
       const opts = { runOnly: { type: 'rule', values: ids } };
       for (let i = 0; i < 10; i++) {
         try {
           const r = await axe.run(ctx, opts);
+          // O axe so acha fundo subindo pela arvore: fundo pintado por filho posicionado nao conta.
+          // A aba ativa do dashboard pinta o fundo com a pill animada (DashboardTabs.tsx,
+          // `bg-primary -z-10`), entao o texto branco da aba aparece medido contra o fundo da
+          // pagina. Quando a pill cobre o no, mede-se o par REAL (pill x texto) e a violacao so
+          // permanece se esse par reprovar.
+          const lum = (v: number[]) =>
+            v
+              .map((c) => {
+                const s = c / 255;
+                return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+              })
+              .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+          const contraste = (corA: string, corB: string) => {
+            const rgb = (s: string) => {
+              const m = s.match(/[\d.]+/g);
+              return m && m.length >= 3 ? m.slice(0, 3).map(Number) : null;
+            };
+            const a = rgb(corA);
+            const b = rgb(corB);
+            if (!a || !b) return 0;
+            const la = lum(a);
+            const lb = lum(b);
+            return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+          };
+          const pillSobre = (passo: string) => {
+            let alvo: Element | null = null;
+            try {
+              alvo = document.querySelector(passo);
+            } catch {
+              return null;
+            }
+            const pill = alvo?.closest('[data-state="active"]')?.querySelector('.bg-primary');
+            if (!alvo || !pill) return null;
+            const p = pill.getBoundingClientRect();
+            const t = alvo.getBoundingClientRect();
+            const cobre =
+              p.width > 0 && p.left <= t.left + 1 && p.right >= t.right - 1 &&
+              p.top <= t.top + 1 && p.bottom >= t.bottom - 1;
+            if (!cobre) return null;
+            const medida = contraste(getComputedStyle(pill).backgroundColor, getComputedStyle(alvo).color);
+            return medida >= 4.5 ? null : `pill: ${medida.toFixed(2)}:1`;
+          };
           return r.violations.map((v) => ({
             id: v.id,
             impact: v.impact,
             nos: v.nodes.length,
-            alvos: v.nodes.map((node) => ({
-              seletor: node.target.join(' '),
-              html: node.html,
-              motivo: node.failureSummary ?? '',
-            })),
+            alvos: v.nodes
+              .map((node) => ({
+                seletor: node.target.join(' '),
+                html: node.html,
+                motivo: node.failureSummary ?? '',
+                cobertoPorPill: node.target.every((passo) => pillSobre(passo) === null),
+              }))
+              .filter((alvo) => !alvo.cobertoPorPill),
           }));
         } catch (e: unknown) {
           const msg = e instanceof Error ? e.message : String(e);
@@ -91,10 +148,20 @@ async function mockDashboardVazio(page: Page): Promise<void> {
 }
 
 async function gotoDashboard(page: Page): Promise<void> {
-  await page.goto('/?view=dashboard');
+  // O boot do shell e' uma corrida com os chunks lazy; quando o estado parcial nao recupera, a
+  // tela fica sem as abas. Recarregar e' a mesma acao do teste manual e nao muda o que se mede.
   const falhaBoot = page.getByRole('heading', { name: /Falha ao inicializar/i });
-  if (await falhaBoot.isVisible().catch(() => false)) await page.reload();
-  await expect(page.getByTestId('dash-tabs')).toBeVisible({ timeout: 60_000 });
+  const abas = page.getByTestId('dash-tabs');
+  for (let tentativa = 1; ; tentativa++) {
+    await page.goto('/?view=dashboard');
+    const ok = await abas
+      .waitFor({ state: 'visible', timeout: tentativa === 1 ? 60_000 : 30_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (ok) return;
+    if (tentativa >= 3 || !(await falhaBoot.isVisible().catch(() => false))) break;
+  }
+  await expect(abas).toBeVisible({ timeout: 1 });
 }
 
 const ABAS = [

@@ -72,7 +72,7 @@ export function WhatsAppTemplatesManager() {
       <div className="flex gap-3 flex-wrap">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <Input placeholder="Buscar templates..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10" />
+          <Input aria-label="Buscar templates" placeholder="Buscar templates..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10" />
         </div>
         <Select value={filterCategory} onValueChange={setFilterCategory}>
           <SelectTrigger className="w-[160px]" aria-label="Filtrar por categoria"><SelectValue placeholder="Categoria" /></SelectTrigger>
@@ -164,7 +164,7 @@ export function WhatsAppTemplatesManager() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Nome do Template</Label>
-                <Input value={editingTemplate.name || ''} onChange={(e) => setEditingTemplate(prev => ({ ...prev, name: e.target.value }))} placeholder="ex: confirmacao_pedido" />
+                <Input aria-label="Nome do Template" value={editingTemplate.name || ''} onChange={(e) => setEditingTemplate(prev => ({ ...prev, name: e.target.value }))} placeholder="ex: confirmacao_pedido" />
                 <p className="text-xs text-muted-foreground">Apenas letras minúsculas e underscores</p>
               </div>
               <div className="space-y-2">
@@ -194,14 +194,14 @@ export function WhatsAppTemplatesManager() {
                 </Select>
               </div>
             </div>
-            <div className="space-y-2"><Label>Cabeçalho (opcional)</Label><Input value={editingTemplate.header_text || ''} onChange={(e) => setEditingTemplate(prev => ({ ...prev, header_text: e.target.value }))} placeholder="Texto do cabeçalho" /></div>
+            <div className="space-y-2"><Label>Cabeçalho (opcional)</Label><Input aria-label="Cabeçalho (opcional)" value={editingTemplate.header_text || ''} onChange={(e) => setEditingTemplate(prev => ({ ...prev, header_text: e.target.value }))} placeholder="Texto do cabeçalho" /></div>
             <div className="space-y-2">
               <Label>Conteúdo do Template</Label>
-              <Textarea value={editingTemplate.content || ''} onChange={(e) => handleContentChange(e.target.value)} rows={6} placeholder="Olá {{1}}, seu pedido {{2}} foi confirmado!" />
+              <Textarea aria-label="Conteúdo do Template" value={editingTemplate.content || ''} onChange={(e) => handleContentChange(e.target.value)} rows={6} placeholder="Olá {{1}}, seu pedido {{2}} foi confirmado!" />
               <div className="flex items-center gap-2 text-xs text-muted-foreground"><Variable className="w-3 h-3" />Use {"{{1}}"}, {"{{2}}"}, etc. para variáveis dinâmicas</div>
               {(editingTemplate.variables?.length || 0) > 0 && <div className="flex gap-1 flex-wrap mt-1">{editingTemplate.variables?.map((v, i) => <Badge key={`${v}-${i}`} variant="secondary" className="text-xs">{v}</Badge>)}</div>}
             </div>
-            <div className="space-y-2"><Label>Rodapé (opcional)</Label><Input value={editingTemplate.footer_text || ''} onChange={(e) => setEditingTemplate(prev => ({ ...prev, footer_text: e.target.value }))} placeholder="Texto do rodapé" /></div>
+            <div className="space-y-2"><Label>Rodapé (opcional)</Label><Input aria-label="Rodapé (opcional)" value={editingTemplate.footer_text || ''} onChange={(e) => setEditingTemplate(prev => ({ ...prev, footer_text: e.target.value }))} placeholder="Texto do rodapé" /></div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsDialogOpen(false)}>Cancelar</Button>
@@ -224,7 +224,7 @@ export function WhatsAppTemplatesManager() {
                   {previewTemplate.variables?.map((v: string, i: number) => (
                     <div key={`${v}-${i}`} className="flex items-center gap-2">
                       <Badge variant="outline" className="shrink-0">{v}</Badge>
-                      <Input value={previewVariables[v] || ''} onChange={(e) => setPreviewVariables(prev => ({ ...prev, [v]: e.target.value }))} placeholder={`Valor para ${v}`} className="flex-1" />
+                      <Input aria-label={`Valor para ${v}`} value={previewVariables[v] || ''} onChange={(e) => setPreviewVariables(prev => ({ ...prev, [v]: e.target.value }))} placeholder={`Valor para ${v}`} className="flex-1" />
                     </div>
                   ))}
                 </div>

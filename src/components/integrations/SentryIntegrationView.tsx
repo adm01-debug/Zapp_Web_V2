@@ -78,7 +78,7 @@ export function SentryIntegrationView() {
         <CardContent className="space-y-4">
           <div>
             <Label>DSN</Label>
-            <Input placeholder="https://...@sentry.io/..." value={config.dsn} onChange={e => setConfig(p => ({ ...p, dsn: e.target.value }))} />
+            <Input aria-label="DSN" placeholder="https://...@sentry.io/..." value={config.dsn} onChange={e => setConfig(p => ({ ...p, dsn: e.target.value }))} />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
@@ -91,7 +91,7 @@ export function SentryIntegrationView() {
             </div>
             <div>
               <Label>Traces Rate</Label>
-              <Input type="number" step="0.01" min="0" max="1" value={config.tracesSampleRate} onChange={e => setConfig(p => ({ ...p, tracesSampleRate: Number(e.target.value) }))} />
+              <Input aria-label="Traces Rate" type="number" step="0.01" min="0" max="1" value={config.tracesSampleRate} onChange={e => setConfig(p => ({ ...p, tracesSampleRate: Number(e.target.value) }))} />
             </div>
             <div className="flex items-center gap-2 mt-auto">
               <Switch checked={config.enablePerformance} onCheckedChange={v => setConfig(p => ({ ...p, enablePerformance: v }))} aria-label="Performance" />

@@ -169,11 +169,11 @@ function AutomationEditorForm({ open, onOpenChange, automation, onSave }: Automa
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label>Nome da Automação</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex: Boas-vindas Automáticas" />
+            <Input aria-label="Nome da Automação" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex: Boas-vindas Automáticas" />
           </div>
           <div className="space-y-2">
             <Label>Descrição</Label>
-            <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descreva o que essa automação faz" />
+            <Input aria-label="Descrição" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descreva o que essa automação faz" />
           </div>
           <div className="space-y-2">
             <Label>Gatilho (Quando executar?)</Label>
@@ -222,7 +222,7 @@ function AutomationEditorForm({ open, onOpenChange, automation, onSave }: Automa
           {editsMessage && (
             <div className="space-y-2">
               <Label>Mensagem</Label>
-              <Input value={messageContent} onChange={(e) => setMessageContent(e.target.value)} placeholder="Digite a mensagem automática..." />
+              <Input aria-label="Mensagem" value={messageContent} onChange={(e) => setMessageContent(e.target.value)} placeholder="Digite a mensagem automática..." />
             </div>
           )}
         </div>

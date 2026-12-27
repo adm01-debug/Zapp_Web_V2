@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, lazy, Suspense, useReducer, useCallback, u
 import { log } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { createStorageObjectId, removeStoredObjectBestEffort, sanitizeStorageFileName } from '@/lib/storage_object_upload';
+import { scanFileForSecurity } from '@/services/fileSecurityScanner.service';
 import { Conversation, Message } from '@/types/chat';
 import { FileUploaderRef } from './FileUploader';
 import { useTypingPresence } from '@/hooks/chat/useTypingPresence';
@@ -456,6 +457,11 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
         // Path canônico do contrato de mídia: primeiro segmento = contact_id, depois
         // um id opaco e o nome sanitizado. O SELECT do Storage autoriza pela pasta do
         // contato, então o anexo agendado não pode ficar fora de `<contact_id>/...`.
+        // E019: mesmo veredito antivirus do envio imediato; bloqueado nao grava nada.
+        const veredito = await scanFileForSecurity(attachment, conversation.contact.id);
+        if (veredito.veredito === 'liberado_com_aviso' && veredito.motivo) {
+          toast({ title: 'Arquivo enviado sem verificacao antivirus', description: veredito.motivo });
+        }
         const filePath = `${conversation.contact.id}/${createStorageObjectId()}-${sanitizeStorageFileName(attachment.name)}`;
         const { error: uploadError } = await supabase.storage.from('whatsapp-media').upload(filePath, attachment);
         if (uploadError) throw uploadError;
@@ -472,6 +478,9 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
       // best-effort e não anuncia sucesso (nenhum closeDialog no caminho de erro).
       if (storagePath) await removeStoredObjectBestEffort('whatsapp-media', storagePath);
       log.error('Failed to schedule message:', err);
+      // O dialogo decide pela rejeicao: sem relancar, ele anunciava sucesso e apagava
+      // texto e anexo de um agendamento que nunca foi gravado (E008).
+      throw err;
     }
   };
 
