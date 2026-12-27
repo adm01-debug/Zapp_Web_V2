@@ -45,7 +45,7 @@ function mundo() {
   };
   return { estado, chama };
 }
-const INICIO = { action: "start", source: "whaticket", source_phone: "551146375517", from: quando(-86400), to: quando(0), max_messages: 200 };
+const INICIO = { action: "start", source: "whaticket", source_phone: "551140000000", from: quando(-86400), to: quando(0), max_messages: 200 };
 const MENSAGEM = { action: "message", run_id: RODADA, source_id: "w-1", phone: "5511988887777", name: "Maria", content: "bom dia", message_type: "text", created_at: quando(0) };
 const FIM = { action: "finish", run_id: RODADA, total: 900, present: 900, missing: 0, not_checked: 0, recovered: 0, already: 0, pending: 0 };
 
@@ -54,7 +54,7 @@ Deno.test("comparação: acha o que falta e não acusa o que só chegou com outr
     [copia("igual", 0, "text", "Bom dia"), copia("atrasada", 400, "text", "Segue o PEDIDO"), copia("falta", 500, "text", "oi"),
       copia("editada", 900, "text", "texto antigo"), copia("produto", 1200, "text", "Caneca")],
     [nosso("a", 1, "text", "bom  dia"), nosso("b", -300, "text", "segue o pedido"), nosso("d", 902, "text", "texto novo"), nosso("e", 1201, "image", "[Imagem]", GUARDADO)],
-  ), { missing: [falta("falta")], without_file: [], doubtful: 0 });
+  ), { missing: [falta("falta", ["a", "b", "d", "e"])], missing_doubtful: [], without_file: [], doubtful: 0 });
 });
 
 Deno.test("comparação: dos dois 'ok', falta o que não tem par no horário, e o outro vai junto como já casado", () => {
@@ -70,6 +70,22 @@ Deno.test("comparação: quando as duas estão no Zapp, nenhuma é dada como per
   assertEquals(matchConversation(copias, [nosso("x", 660, "text", "ok"), nosso("y", 2700, "text", "ok")]).missing, []);
 });
 
+Deno.test("comparação: falta uma foto no meio de outras: vai para dúvida, nunca é adivinhada", () => {
+  const fotos = [0, 2, 4].map((s) => copia(`f${s}`, s, "image", "", true));
+  const com = (...segundos: number[]) => matchConversation(fotos, segundos.map((s) => nosso(`z${s}`, s, "image", "[Imagem]", GUARDADO)));
+  for (const r of [com(0, 4), com(0, 2), com(1, 3), com(3)]) assertEquals([r.missing.length, r.missing_doubtful.length > 0], [0, true]);
+  // Nenhuma chegou, ou a vizinha é reconhecida pelo nome: não há o que adivinhar.
+  assertEquals([com().missing.length, com().missing_doubtful.length], [3, 0]);
+  const docs = matchConversation([copia("a", 0, "document", "a.pdf"), copia("b", 2, "document", "b.pdf")], [nosso("z", 1, "document", "b.pdf")]);
+  assertEquals([docs.missing.map((m) => m.source_id), docs.missing_doubtful], [["a"], []]);
+});
+
+Deno.test("comparação: 3.000 iguais seguidas não derrubam a conferência", () => {
+  const copias = Array.from({ length: 3000 }, (_, i) => copia(`c${i}`, i, "text", "ok"));
+  const r = matchConversation(copias, copias.slice(1).map((c, i) => ({ ...nosso(`n${i}`, 0, "text", "ok"), created_at: c.created_at })));
+  assertEquals(r.missing.length, 1);
+});
+
 Deno.test("comparação: 450 iguais em sequência, com duas faltando, faltam exatamente duas", () => {
   const copias = Array.from({ length: 450 }, (_, i) => copia(`c${i}`, i * 40, "text", "ok"));
   const nossas = copias.filter((_, i) => i !== 100 && i !== 399).map((c, i) => ({ ...nosso(`n${i}`, 0, "text", "ok"), created_at: c.created_at }));
@@ -79,7 +95,7 @@ Deno.test("comparação: 450 iguais em sequência, com duas faltando, faltam exa
 Deno.test("comparação: arquivo que falta só é apontado quando há uma candidata; em rajada, uma pessoa decide", () => {
   const link = "https://mmg.whatsapp.net/1";
   assertEquals(matchConversation([copia("d", 0, "document", "a.pdf", true)], [nosso("m", 0, "document", "a.pdf", link)]),
-    { missing: [], without_file: [{ source_id: "d", message_id: "m" }], doubtful: 0 });
+    { missing: [], missing_doubtful: [], without_file: [{ source_id: "d", message_id: "m" }], doubtful: 0 });
   assertEquals(matchConversation([copia("d", 0, "document", "a.pdf", true)], [nosso("m", 0, "document", "a.pdf", GUARDADO)]).without_file, []);
   const rajada = matchConversation([copia("i1", 0, "image", "", true), copia("i2", 2, "image", "", true)],
     [nosso("m1", 0, "image", "[Imagem]", null), nosso("m2", 2, "image", "[Imagem]", GUARDADO)]);
@@ -91,7 +107,7 @@ Deno.test("rodada inteira: abre, compara, grava e fecha a conta", async () => {
   assertEquals(await chama(INICIO), { codigo: 200, status: "aberta", run_id: RODADA });
   estado.noZapp.push(nosso(RODADA, 0, "text", "ok"));
   const comparada = await chama({ action: "check", run_id: RODADA, phone: "5511988887777", items: [copia("1", 0, "text", "ok"), copia("2", 60, "text", "ok")] });
-  assertEquals(comparada, { codigo: 200, status: "comparado", missing: [falta("2", [RODADA])], without_file: [], doubtful: 0 });
+  assertEquals(comparada, { codigo: 200, status: "comparado", missing: [falta("2", [RODADA])], missing_doubtful: [], without_file: [], doubtful: 0 });
   assertEquals(estado.janela, [quando(-1800), quando(60 + 1800)]);
   assertEquals((await chama({ ...MENSAGEM, source_id: "2", paired_ids: [RODADA] })).status, "recuperada");
   assertEquals(estado.recebidas[0].paired_ids, [RODADA]);
@@ -107,7 +123,7 @@ Deno.test("relatório que não soma é recusado", async () => {
 });
 
 Deno.test("só o dia inteiro conferido e certo fica sem aviso", async () => {
-  const caso = async (r: Record<string, unknown>) => { const m = mundo(); return [(await m.chama({ ...FIM, ...r })).status, m.estado.avisos[0]?.texto ?? null]; };
+  const caso = async (r: Record<string, unknown>): Promise<(string | null | undefined)[]> => { const m = mundo(); const status = (await m.chama({ ...FIM, ...r })).status; return [status, m.estado.avisos[0]?.texto ?? null]; };
   assertEquals(await caso({}), ["nada_a_avisar", null]);
   assertEquals(await caso({ total: 0, present: 0 }), ["avisado", "A conferência de mensagens não encontrou nada para conferir."]);
   assertEquals(await caso({ total: 903, not_checked: 3 }), ["avisado", "3 mensagens não puderam ser conferidas."]);

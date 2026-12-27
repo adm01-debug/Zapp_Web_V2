@@ -25,6 +25,11 @@ export interface MatchResult {
    * com outra da cópia: quem grava não pode confundir o segundo "ok" com o primeiro.
    */
   missing: { source_id: string; paired_ids: string[] }[];
+  /**
+   * Falta uma, mas não dá para saber qual: há outra do mesmo tipo a menos de 20 s e só hora e tipo as
+   * separam. Não se grava; vai para uma pessoa decidir.
+   */
+  missing_doubtful: { source_id: string; paired_ids: string[] }[];
   /** Mensagens que estão, mas sem o arquivo, quando só há uma candidata possível. */
   without_file: { source_id: string; message_id: string }[];
   /** Sem o arquivo e com mais de uma candidata: uma pessoa decide. */
@@ -58,6 +63,8 @@ export function matchConversation(items: CopyItem[], stored: StoredItem[]): Matc
     (_a, _b, gap) => gap <= 5_000,
     (a, b, gap) => a.message_type !== "text" && a.message_type === b.message_type && gap <= 15 * MINUTE,
   ];
+  /** Pares feitos pelo texto, que identifica; os demais são só por hora e tipo. */
+  const byText = new Set<Copy>();
   const pairOf = new Map<Copy, Ours>();
   const holderOf = new Map<Ours, Copy>();
   for (const rule of rules) {
@@ -71,7 +78,10 @@ export function matchConversation(items: CopyItem[], stored: StoredItem[]): Matc
     }
     options.sort((x, y) => x.gap - y.gap || x.a.at - y.a.at || x.b.at - y.b.at);
     const choices = new Map<Copy, Ours[]>();
-    for (const { a, b } of options) choices.set(a, [...(choices.get(a) ?? []), b]);
+    for (const { a, b } of options) {
+      const known = choices.get(a);
+      if (known) known.push(b); else choices.set(a, [b]);
+    }
     for (const { a, b } of options) {
       if (holderOf.has(b) || pairOf.has(a)) continue;
       holderOf.set(b, a);
@@ -79,24 +89,42 @@ export function matchConversation(items: CopyItem[], stored: StoredItem[]): Matc
     }
     // Quem sobrou tenta de novo cedendo lugar: se quem ocupa o par ainda tem outro possível, troca. Sem
     // isso, uma mensagem que está no Zapp seria dada como perdida e entraria repetida.
-    const settle = (a: Copy, seen: Set<Ours>): boolean => (choices.get(a) ?? []).some((b) => {
-      if (seen.has(b)) return false;
-      seen.add(b);
-      const holder = holderOf.get(b);
-      if (holder && !settle(holder, seen)) return false;
-      holderOf.set(b, a);
-      pairOf.set(a, b);
-      return true;
-    });
-    for (const a of choices.keys()) if (!pairOf.has(a)) settle(a, new Set());
+    const settle = (start: Copy) => {
+      const wantedBy = new Map<Ours, Copy>();
+      const queue = [start];
+      for (const a of queue) {
+        for (const b of choices.get(a) ?? []) {
+          if (wantedBy.has(b)) continue;
+          wantedBy.set(b, a);
+          const holder = holderOf.get(b);
+          if (holder) { queue.push(holder); continue; }
+          for (let free: Ours | undefined = b; free;) {
+            const taker: Copy = wantedBy.get(free)!;
+            const left = pairOf.get(taker);
+            holderOf.set(free, taker);
+            pairOf.set(taker, free);
+            free = left;
+          }
+          return;
+        }
+      }
+    };
+    for (const a of choices.keys()) if (!pairOf.has(a)) settle(a);
+    if (rule === rules[0]) for (const a of pairOf.keys()) byText.add(a);
   }
   const pending = copy.filter((a) => !pairOf.has(a));
 
+  const describe = (a: Copy) => ({
+    source_id: a.source_id,
+    paired_ids: ours.filter((b) => holderOf.has(b) && Math.abs(a.at - b.at) <= SAME_TEXT).map((b) => b.id),
+  });
+  // Se a vizinha também falta, ou foi reconhecida pelo texto, não há dúvida: a troca só é possível com
+  // vizinha que casou por hora e tipo.
+  const unsure = (a: Copy) => copy.some((x) =>
+    x !== a && x.message_type === a.message_type && Math.abs(x.at - a.at) <= SAME_BURST && pairOf.has(x) && !byText.has(x));
   const result: MatchResult = {
-    missing: pending.map((a) => ({
-      source_id: a.source_id,
-      paired_ids: ours.filter((b) => holderOf.has(b) && Math.abs(a.at - b.at) <= SAME_TEXT).map((b) => b.id),
-    })),
+    missing: pending.filter((a) => !unsure(a)).map(describe),
+    missing_doubtful: pending.filter(unsure).map(describe),
     without_file: [],
     doubtful: 0,
   };

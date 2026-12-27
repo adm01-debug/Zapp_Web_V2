@@ -76,9 +76,10 @@ COMMENT ON TABLE public.message_recovery_items IS
 
 ALTER TABLE public.message_recovery_runs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.message_recovery_items ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON public.message_recovery_runs, public.message_recovery_items FROM PUBLIC, anon, authenticated;
+-- service_role entra no REVOKE porque o padrão do schema já lhe dá tudo, inclusive apagar.
+REVOKE ALL ON public.message_recovery_runs, public.message_recovery_items FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT ON public.message_recovery_runs, public.message_recovery_items TO authenticated;
-GRANT SELECT, INSERT, UPDATE ON public.message_recovery_runs TO service_role;
+GRANT SELECT, INSERT, UPDATE (recovered, report) ON public.message_recovery_runs TO service_role;
 GRANT SELECT, INSERT ON public.message_recovery_items TO service_role;
 DROP POLICY IF EXISTS message_recovery_runs_admin_le ON public.message_recovery_runs;
 CREATE POLICY message_recovery_runs_admin_le ON public.message_recovery_runs
@@ -86,6 +87,24 @@ CREATE POLICY message_recovery_runs_admin_le ON public.message_recovery_runs
 DROP POLICY IF EXISTS message_recovery_items_admin_le ON public.message_recovery_items;
 CREATE POLICY message_recovery_items_admin_le ON public.message_recovery_items
   FOR SELECT TO authenticated USING (public.is_admin((SELECT auth.uid())));
+
+-- O registro não some nem muda, seja quem for: rodada encerrada e mensagem registrada ficam como estão.
+CREATE OR REPLACE FUNCTION public.message_recovery_record_is_final()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'public', 'pg_temp'
+AS $function$
+BEGIN
+  RAISE EXCEPTION '%: registro de recuperação não se altera nem se apaga', TG_TABLE_NAME USING ERRCODE = '42501';
+END;
+$function$;
+REVOKE ALL ON FUNCTION public.message_recovery_record_is_final() FROM PUBLIC, anon, authenticated;
+CREATE OR REPLACE TRIGGER message_recovery_items_final BEFORE UPDATE OR DELETE ON public.message_recovery_items
+  FOR EACH ROW EXECUTE FUNCTION public.message_recovery_record_is_final();
+CREATE OR REPLACE TRIGGER message_recovery_runs_no_delete BEFORE DELETE ON public.message_recovery_runs
+  FOR EACH ROW EXECUTE FUNCTION public.message_recovery_record_is_final();
+CREATE OR REPLACE TRIGGER message_recovery_runs_closed BEFORE UPDATE ON public.message_recovery_runs
+  FOR EACH ROW WHEN (OLD.report IS NOT NULL) EXECUTE FUNCTION public.message_recovery_record_is_final();
 
 -- Abre a rodada. O número que a cópia diz ter tem de ser o da conexão ligada: cópia de outro número não
 -- entra nesta conversa.

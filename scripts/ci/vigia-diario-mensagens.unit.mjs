@@ -43,7 +43,7 @@ function copia(t, conversas, registro = RODADA) {
 }
 
 const RUN = '11111111-1111-4111-8111-111111111111';
-function funcao({ faltam = [], semArquivo = [], responde = {} } = {}) {
+function funcao({ faltam = [], duvidosas = [], semArquivo = [], responde = {} } = {}) {
   const pedidos = [];
   const fetchFalso = async (url, opcoes) => {
     if (opcoes.method === 'PUT') { for await (const _ of opcoes.body); pedidos.push({ action: 'PUT' }); return new Response('{}'); }
@@ -57,6 +57,7 @@ function funcao({ faltam = [], semArquivo = [], responde = {} } = {}) {
       check: () => [{
         status: 'comparado', doubtful: 0,
         missing: corpo.items?.map((i) => i.source_id).filter((id) => faltam.includes(id)).map((source_id) => ({ source_id, paired_ids: ['par'] })),
+        missing_doubtful: corpo.items?.map((i) => i.source_id).filter((id) => duvidosas.includes(id)).map((source_id) => ({ source_id, paired_ids: ['par'] })),
         without_file: semArquivo.filter((x) => corpo.items?.some((i) => i.source_id === x.source_id)),
       }],
       message: () => [{ status: 'recuperada', message_id: `n-${corpo.source_id}` }],
@@ -123,6 +124,16 @@ test('--limite e --somente deixam o resto como pendente', async (t) => {
   assert.equal(soma((await ronda(f.ctx, root, { limit: 2 })).report).pending, 1);
   assert.equal(soma((await ronda(f.ctx, root, { only: new Set(['c']) })).report).pending, 2);
   assert.deepEqual(f.de('message').map((m) => m.source_id), ['a', 'b', 'c']);
+});
+
+test('foto em dúvida não é gravada: fica pendente e listada, até uma pessoa escolher', async (t) => {
+  const root = copia(t, { c1: { numero: '5511988887777', mensagens: ['a', 'b'].map((id, i) => msg(id, `18:00:0${i}`, { mediaType: 'image', body: '' })) } });
+  const f = funcao({ duvidosas: ['b'] });
+  const registro = [];
+  const { report } = await ronda(f.ctx, root, { log: async (linha) => { registro.push(linha); } });
+  assert.deepEqual([soma(report).missing, report.recovered, report.pending, f.de('message').length], [1, 0, 1, 0]);
+  assert.deepEqual(registro, [{ source_id: 'b', mensagem: 'em_duvida' }]);
+  assert.equal(soma((await ronda(f.ctx, root, { only: new Set(['b']) })).report).recovered, 1);
 });
 
 test('conversa ativa sem arquivo na cópia é problema, e o resto é conferido', async (t) => {

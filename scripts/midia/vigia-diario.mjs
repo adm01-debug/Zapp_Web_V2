@@ -11,6 +11,8 @@
  *
  * Sem --enviar só conta: abre a rodada, compara e não grava nem avisa. O relatório fecha a conta:
  * total = presentes + faltando + não conferidas; faltando = recuperadas + já existentes + pendentes.
+ * Foto que falta no meio de outras iguais no horário fica pendente, com o identificador no registro
+ * (`em_duvida`): só entra quando uma pessoa a escolhe em --somente.
  * Sai com erro se a cópia não estiver em dia, se algo ficou sem conferir ou por recuperar, ou se o aviso
  * aos administradores não puder ser gravado: quem agenda a ronda vê a falha.
  */
@@ -177,15 +179,18 @@ export async function watch(ctx, { root, from, now, limit = 200, only = null, lo
       })),
     }).catch((error) => ({ status: error?.name ?? 'sem_resposta' }));
     const byId = new Map(messages.map((m) => [m.raw.id, m]));
-    if (answer.status !== 'comparado' || ![...answer.missing, ...answer.without_file].every((m) => byId.has(m.source_id))) {
+    if (answer.status !== 'comparado' || ![...answer.missing, ...answer.missing_doubtful, ...answer.without_file].every((m) => byId.has(m.source_id))) {
       report.not_checked += messages.length;
       await log({ comparacao: answer.status, mensagens: messages.length });
       continue;
     }
-    report.missing += answer.missing.length;
-    report.present += messages.length - answer.missing.length;
+    const absent = answer.missing.length + answer.missing_doubtful.length;
+    report.missing += absent;
+    report.present += messages.length - absent;
+    for (const { source_id: id } of answer.missing_doubtful) await log({ source_id: id, mensagem: 'em_duvida' });
     files.em_duvida += answer.doubtful;
-    for (const { source_id: id, paired_ids } of answer.missing) toSave.push({ message: byId.get(id), phone, name, paired_ids });
+    const chosen = answer.missing_doubtful.filter((m) => only?.has(m.source_id));
+    for (const { source_id: id, paired_ids } of [...answer.missing, ...chosen]) toSave.push({ message: byId.get(id), phone, name, paired_ids });
     for (const { source_id: id, message_id } of answer.without_file) toAttach.push(fileItem(byId.get(id), message_id));
   }
   if (report.total === report.not_checked) problems.push('nenhuma mensagem foi conferida');

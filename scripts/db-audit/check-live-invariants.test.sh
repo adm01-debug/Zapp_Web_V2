@@ -267,6 +267,27 @@ assert_mutation_blocked 'comando de cron citando funcao inexistente e bloqueado'
   'DELETE FROM cron.job WHERE jobid = 1' \
   'cron job_zz -> public.zz_cron_inexistente'
 
+# Mensagem recuperada: gatilho novo em public.messages, com qualquer nome, reprova se nao consulta a marca.
+psql_sql "
+  CREATE TABLE public.messages (id int, sender text);
+  ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY;
+  CREATE FUNCTION public.f_gatilho() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RETURN NEW; END';
+" >/dev/null
+assert_mutation_allowed 'sem a recuperacao instalada, gatilho de messages nao e do escopo' \
+  'CREATE TRIGGER zz_antes AFTER INSERT ON public.messages FOR EACH ROW EXECUTE FUNCTION public.f_gatilho()' \
+  'DROP TRIGGER zz_antes ON public.messages'
+psql_sql "CREATE FUNCTION public.import_recovered_message() RETURNS int LANGUAGE sql AS 'SELECT 1'" >/dev/null
+assert_mutation_blocked 'gatilho de mensagem nova sem a marca e bloqueado e nomeado' \
+  "CREATE TRIGGER zz_novo AFTER INSERT OR UPDATE ON public.messages FOR EACH ROW WHEN (NEW.sender = 'contact') EXECUTE FUNCTION public.f_gatilho()" \
+  'DROP TRIGGER zz_novo ON public.messages' \
+  'INV-LIVE (MSG)' 'public.messages: gatilho zz_novo'
+assert_mutation_allowed 'gatilho com a marca, BEFORE ou so de UPDATE passa' \
+  "CREATE TRIGGER zz_marca AFTER INSERT ON public.messages FOR EACH ROW WHEN (current_setting('app.mensagem_recuperada', true) IS DISTINCT FROM 'sim') EXECUTE FUNCTION public.f_gatilho();
+   CREATE TRIGGER zz_before BEFORE INSERT ON public.messages FOR EACH ROW EXECUTE FUNCTION public.f_gatilho();
+   CREATE TRIGGER zz_update AFTER UPDATE ON public.messages FOR EACH ROW EXECUTE FUNCTION public.f_gatilho()" \
+  'DROP TRIGGER zz_marca ON public.messages; DROP TRIGGER zz_before ON public.messages; DROP TRIGGER zz_update ON public.messages'
+psql_sql 'DROP TABLE public.messages; DROP FUNCTION public.f_gatilho(); DROP FUNCTION public.import_recovered_message()' >/dev/null
+
 # ── (b) fora do escopo: continua verde ────────────────────────────────────────
 assert_mutation_allowed 'policy de LEITURA aberta (USING true) nao e do escopo' \
   'CREATE POLICY p_leitura ON public.t_base FOR SELECT TO authenticated USING (true)' \
