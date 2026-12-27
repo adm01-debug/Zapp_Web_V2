@@ -534,3 +534,66 @@ COMMENT ON POLICY "whatsapp media readable via visible message" ON storage.objec
   'aditiva dos dois buckets; so caminho canonico e acervo legado de midia recebida.';
 
 -- <<< PARTE MIDIA_PRIVADA
+
+-- >>> PARTE CONTA_DESATIVADA
+-- PR #4546: conta desativada nao entra; e-mail do perfil muda pelo administrador
+-- (veio de 20261223140000_e003_conta_desativada_ban_e_email.sql)
+-- Desativar o perfil bloqueia o login da conta e reativar libera, na mesma gravacao. O e-mail do
+-- perfil passa a ser alterado por administrador ou supervisor.
+CREATE OR REPLACE FUNCTION public.trg_ban_auth_user_on_profile_active()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF NEW.is_active IS DISTINCT FROM OLD.is_active THEN
+    IF NEW.is_active IS FALSE THEN
+      UPDATE auth.users
+         SET banned_until = now() + interval '100 years'
+       WHERE id = NEW.user_id
+         AND (banned_until IS NULL OR banned_until < now() + interval '100 years');
+    ELSE
+      UPDATE auth.users
+         SET banned_until = NULL
+       WHERE id = NEW.user_id
+         AND banned_until IS NOT NULL;
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_ban_auth_user_on_profile_active ON public.profiles;
+CREATE TRIGGER trg_ban_auth_user_on_profile_active
+  AFTER UPDATE OF is_active ON public.profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION public.trg_ban_auth_user_on_profile_active();
+
+CREATE OR REPLACE FUNCTION public.trg_block_self_profile_email()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF NEW.email IS DISTINCT FROM OLD.email THEN
+    IF auth.uid() IS NOT NULL AND NOT public.is_admin_or_supervisor(auth.uid()) THEN
+      RAISE EXCEPTION 'email do perfil so pode ser alterado por administrador'
+        USING ERRCODE = '42501';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_block_self_profile_email ON public.profiles;
+CREATE TRIGGER trg_block_self_profile_email
+  BEFORE UPDATE OF email ON public.profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION public.trg_block_self_profile_email();
+
+REVOKE ALL ON FUNCTION public.trg_ban_auth_user_on_profile_active() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.trg_block_self_profile_email() FROM PUBLIC, anon, authenticated;
+
+-- <<< PARTE CONTA_DESATIVADA
