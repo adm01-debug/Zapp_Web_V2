@@ -69,6 +69,32 @@ mostra que o decisor de lockout em uso é o `auth-login` via RPC. O fonte public
 arquivado, só como histórico, em `docs/edge-functions-recovered/`; o login foi verificado antes e
 depois da remoção (mesma resposta 200 do `auth-login`).
 
+## Trava progressiva e janela de 60 minutos (E033, 2026-12-24)
+
+O bloqueio deixou de ser fixo. `record_failed_login` conta as falhas dentro de uma janela de
+60 minutos e, a cada falha a partir da quinta, empurra o bloqueio para
+`máximo(atual, agora + min(2^(n-5), 15) minutos)`:
+
+| falha | bloqueio |
+| --- | --- |
+| 1 a 4 | nenhum |
+| 5 | 1 min |
+| 6 | 2 min |
+| 7 | 4 min |
+| 8 | 8 min |
+| 9 em diante | 15 min (teto) |
+
+Regras que o harness `scripts/db-audit/e033-regras-de-rede.test.sh` verifica em PostgreSQL
+descartável:
+
+- bloqueio vencido **não** zera a contagem: quem já atacou não recupera as 5 tentativas de graça;
+- só 60 minutos sem nenhuma falha recomeçam a contagem em 1;
+- um bloqueio vigente nunca encurta (uma falha nova só pode empurrar para frente).
+
+A política de rede (`resolve_network_policy`) também passou a comparar por faixa com `inet <<=`,
+aceitando IPv6 e porta de proxy, com o CHECK `is_valid_inet_cidr` recusando entrada inválida; a
+escrita de `ip_whitelist` e `geo_blocking_settings` ficou restrita ao admin.
+
 ## Consequências
 
 - Positivas: o fluxo oficial da aplicação tem um único decisor de lockout e não o contorna em
@@ -91,3 +117,4 @@ password grant), validada antes de qualquer mudança no provedor de identidade.
   `docs/edge-functions-recovered/check-account-lock/index.ts.txt` (fonte publicado, arquivado;
   as funções foram removidas de produção em 01/10/2026)
 - `supabase/migrations/20260905010000_lockout_hardening.sql`
+- `supabase/migrations/20261224000000_x366_regras_de_rede.sql` (ADR-006 + E033)

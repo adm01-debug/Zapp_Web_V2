@@ -3705,6 +3705,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "verify-release-targets-pausado",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/verify-release-targets-pausado.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/verify-release-targets-pausado.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-84bbe94d0fbad38a",
       "kind": "legacy",
       "files": [
@@ -4892,6 +4908,21 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-c23796c957cb88e5-e033",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e033-regras-de-rede.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e033-regras-de-rede.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referência literal em .github/workflows/db-guard.yml (passo E033). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-ab2adf5fa4f31504",
@@ -11234,14 +11265,89 @@
       "reason": "Auxiliar dos testes de banco: imprime uma parte de uma migration de lote. Nao abre conexao nem escreve arquivo. O dispatcher nao executa esta operacao."
     },
     {
-      "id": "legacy-3d0e5d76d6f2c651",
+      "id": "legacy-643c9c2a5c914d0a",
       "kind": "legacy",
       "files": [
-        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+        "scripts/db-audit/authenticated-sem-papel-nao-le.test.sh"
       ],
       "manual": [
         "bash",
-        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+        "scripts/db-audit/authenticated-sem-papel-nao-le.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-7abc657c0a2b9738",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/gmail-token-columns.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/gmail-token-columns.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-58b250c06f76b2f1",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/storage-media-acl.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/storage-media-acl.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-6a20a616e3e49761",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/conta-desativada.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/conta-desativada.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-64808a6298ef8721",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ai-budget-reserve-reuso.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/ai-budget-reserve-reuso.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-22e5077bb8779455",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/role-oracle.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/role-oracle.test.sh"
       ],
       "triggers": [
         "manual"

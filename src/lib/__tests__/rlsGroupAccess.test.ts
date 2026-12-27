@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import {
   cobreComando,
   comandoProtegido,
-  normSql,
   paridadeDeNomes,
   policiesOn,
   predicadoEfetivo,
@@ -37,6 +36,9 @@ function checaManifest(policies: EffectivePolicy[], tabela: string): void {
 
 const ADMIN_OU_SUPERVISOR = /is_admin_or_supervisor\(\s*auth\.uid\(\)\s*\)/;
 
+/** Membro com qualquer papel em `user_roles` — o gate das tabelas de configuracao. */
+const GATE_DE_PAPEL = /user_has_any_app_role\(\s*\)/;
+
 /**
  * Exclusao de conexao: so admin. A migration 20261126011000 fechou o DELETE em
  * is_admin — apagar a conexao tambem apaga a instancia no provedor (acao
@@ -59,12 +61,18 @@ describe('RLS real: whatsapp_groups (schema resolvido das migrations)', () => {
     checaManifest(policies, 'whatsapp_groups');
   });
 
-  it('SELECT e aberto a todo usuario autenticado', () => {
-    const select = policies.filter((p) => p.command === 'SELECT');
+  it('SELECT exige papel em user_roles — conta sem papel nao le', () => {
+    // A migration 20261012151545 trocou o USING(true) das policies de SELECT TO
+    // authenticated pelo gate de papel. `cobreComando` (e nao `command === 'SELECT'`)
+    // pega tambem um FOR ALL que conceda SELECT pelo USING.
+    const select = policies.filter((p) => cobreComando(p, 'SELECT'));
     expect(select.length).toBeGreaterThan(0);
     for (const p of select) {
       expect(p.roles).toContain('authenticated');
-      expect(normSql(p.using)).toBe('true');
+      // A policy de admin ("Admins can manage whatsapp groups") tem gate proprio e
+      // continua valida; o que nao pode sobrar e leitura liberada para a conta sem papel.
+      const gate = GATE_DE_PAPEL.test(p.using ?? '') || ADMIN_OU_SUPERVISOR.test(p.using ?? '');
+      expect(gate, `${p.name} abriu SELECT para todos`).toBe(true);
     }
   });
 
@@ -120,7 +128,7 @@ describe('RLS real: whatsapp_connections (schema resolvido das migrations)', () 
     }
   });
 
-  it('INSERT/UPDATE exigem admin ou supervisor; DELETE nao existe para ninguem', () => {
+  it('INSERT/UPDATE exigem admin ou supervisor; DELETE, so admin', () => {
     // FOR ALL cobre os quatro comandos: cada comando de escrita precisa de
     // ao menos uma policy cobridora, toda ela com predicado de admin.
     for (const comando of ['INSERT', 'UPDATE'] as ComandoRls[]) {
@@ -129,13 +137,15 @@ describe('RLS real: whatsapp_connections (schema resolvido das migrations)', () 
         `${comando} sem cobertura admin/supervisor`,
       ).toBe(true);
     }
-    // Audit ZAPP-15: excluir a conexao virou DESATIVAR (`removed_at`). O DELETE
-    // fisico e fechado para todo mundo — inclusive admin — pelo privilegio
-    // revogado e pelas policies recriadas com `USING (false)`.
+    // DELETE nunca apaga de verdade: o lote 2 (ZAPP-15) troca por arquivamento
+    // (`whatsapp_connections_remove_sem_apagar`), entao a linha e o historico ficam.
+    // As policies de DELETE sao recriadas dizendo `false` e o privilegio sai, ou
+    // seja: nenhuma delas PODE permitir exclusao (USING (false) fecha a porta,
+    // qualquer outra coisa reabriria).
     const deletePolicies = policies.filter((p) => cobreComando(p, 'DELETE'));
-    expect(deletePolicies.length, 'DELETE sem policy: o privilegio ficaria so com o GRANT').toBeGreaterThan(0);
+    expect(deletePolicies.length, 'DELETE sem policy nenhuma').toBeGreaterThan(0);
     for (const p of deletePolicies) {
-      expect(predicadoEfetivo(p, 'DELETE'), `${p.name} ainda permite DELETE`).toBe('false');
+      expect(predicadoEfetivo(p, 'DELETE'), `${p.name} reabre a exclusao fisica`).toBe('false');
     }
     const escrita = policies.filter((p) => ESCRITA.some((c) => cobreComando(p, c)));
     for (const p of escrita) {
