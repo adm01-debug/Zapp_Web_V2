@@ -195,7 +195,7 @@ function ChatPanelHeaderBase({
   };
 
   return (
-    <div className="flex items-center justify-between px-3 md:px-5 h-[72px] border-b border-border bg-inbox-panel shrink-0">
+    <div className="[container-type:inline-size] flex items-center justify-between px-3 md:px-5 h-[72px] border-b border-border bg-inbox-panel shrink-0">
       <div className="flex items-center gap-2 md:gap-3 min-w-0">
         {isMobile && onBack && (
           <Button variant="ghost" size="icon" className="w-8 h-8 rounded-xl shrink-0 touch-manipulation" onClick={onBack} aria-label="Voltar">
@@ -276,9 +276,12 @@ function ChatPanelHeaderBase({
         <SpeedSelector speed={speed} onSpeedChange={onSpeedChange} className="hidden md:inline-flex" />
         {/* C16 — as mesmas ações do menu "Mais ações", expostas como botões no
             desktop: no celular a barra nao caberia e o menu continua sendo a
-            entrada. Fonte unica das duas: ChatHeaderToolbar. */}
+            entrada. Fonte unica das duas: ChatHeaderToolbar.
+            Decide pela largura do CABECALHO, nao da janela: com a lista e os detalhes
+            abertos sobram ~600px, e a barra (que nao encolhe) deixava o nome do
+            cliente com 0px. Abaixo de 800px as acoes ficam so no menu. */}
         {!isMobile && (
-          <div className="hidden lg:flex items-center gap-1" data-testid="chat-header-toolbar">
+          <div className="hidden [@container(min-width:800px)]:flex items-center gap-1" data-testid="chat-header-toolbar">
             <ChatHeaderToolbar
               activeTool={activeTool}
               showAIAssistant={showAIAssistant}
