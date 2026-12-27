@@ -23,7 +23,9 @@ const PADRAO = { por_dia: 500, por_vez: 8, teto_usd: 4, usd_por_hora: 0.116 };
 const SEGUNDOS_SE_NAO_SOUBER = 60;
 const TRAVA_MS = 5 * 60_000;
 /** Teto da rodada: a função roda em segundo plano e tem tempo limitado. */
-const RODADA_MS = 90_000;
+const RODADA_MS = 60_000;
+/** Em andamento há mais tempo que isto = a função foi encerrada no meio. Uma chamada leva até 80 s. */
+const PRESO_MS = 10 * 60_000;
 const CHEGANDO_MS = 3 * 60_000;
 const PARADOS = ["unavailable", "failed"];
 /** Áudio que falha tantas vezes na retomada sai da busca, mesmo com o serviço atendendo os outros. */
@@ -64,12 +66,12 @@ export async function retomarParados({ db, transcrever, agora = Date.now, sortei
   const flag = linha as { enabled: boolean; metadata: Record<string, unknown> | null; updated_at: string } | null;
   if (flag?.enabled !== true) return 0;
 
-  const m = flag.metadata ?? {};
+  let m = flag.metadata ?? {};
   const numero = (campo: string, padrao: number) => {
     const v = m[campo];
     return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : padrao;
   };
-  const teto = numero("teto_usd", PADRAO.teto_usd);
+  const teto = () => numero("teto_usd", PADRAO.teto_usd);
   const hoje = new Date(inicio).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
   const dias: Record<string, Dia> = structuredClone((m.dias as Record<string, Dia> | undefined) ?? {});
   const doDia = dias[hoje] ??= { ...DIA_VAZIO };
@@ -77,11 +79,11 @@ export async function retomarParados({ db, transcrever, agora = Date.now, sortei
     feitas: t.feitas + d.feitas, com_texto: t.com_texto + d.com_texto, segundos: t.segundos + d.segundos, usd: t.usd + d.usd,
   }), DIA_VAZIO);
   const falhas: Record<string, number> = { ...(m.falhas as Record<string, number> | undefined) };
-  const pararEm = numero("parar_em", Infinity);
+  const pararEm = () => numero("parar_em", Infinity);
   const cabem = Math.min(
-    numero("por_vez", PADRAO.por_vez), numero("por_dia", PADRAO.por_dia) - doDia.feitas, pararEm - total().feitas,
+    numero("por_vez", PADRAO.por_vez), numero("por_dia", PADRAO.por_dia) - doDia.feitas, pararEm() - total().feitas,
   );
-  if (cabem < 1 || total().usd >= teto) return 0;
+  if (cabem < 1 || total().usd >= teto()) return 0;
   if (typeof m.ocupada_ate === "string" && Date.parse(m.ocupada_ate) > inicio) return 0;
 
   // Pega a vez: a gravação só vale se ninguém mexeu na linha desde a leitura.
@@ -94,6 +96,10 @@ export async function retomarParados({ db, transcrever, agora = Date.now, sortei
 
   /** Grava relatório e falhas, mesmo se desligaram no meio. `false` = desligada: para. */
   const gravar = async (ocupada: string | null): Promise<boolean> => {
+    // Relê a configuração: um limite mudado no meio da rodada não pode ser desfeito por esta gravação.
+    const { data: atual, error: erroAoReler } = await flags().select("metadata").eq("key", CHAVE_DA_RETOMADA).maybeSingle();
+    if (erroAoReler) throw erroAoReler;
+    m = (atual as { metadata?: Record<string, unknown> } | null)?.metadata ?? m;
     const { data, error: erro } = await flags().update({ metadata: estado(ocupada), updated_at: iso(agora()) })
       .eq("key", CHAVE_DA_RETOMADA).select("enabled");
     if (erro) throw erro;
@@ -104,6 +110,11 @@ export async function retomarParados({ db, transcrever, agora = Date.now, sortei
   try {
     const ontem = Object.keys(dias).filter((d) => d < hoje && dias[d].feitas > 0).sort().at(-1);
     if (ontem) await avisar(db, "info", `dia:${ontem}`, `Áudios antigos: resumo de ${ontem.split("-").reverse().join("/")}`, resumo(dias[ontem]));
+
+    const { error: erroDosPresos } = await mensagens().update({ transcription_status: "failed" })
+      .eq("message_type", "audio").eq("sender", "contact").eq("transcription_status", "processing")
+      .is("transcription", null).lt("updated_at", iso(agora() - PRESO_MS));
+    if (erroDosPresos) throw erroDosPresos;
 
     const { count, error: erroDaConta } = await mensagens().select("id", { count: "exact", head: true })
       .eq("message_type", "audio").eq("sender", "contact").in("transcription_status", PARADOS)
@@ -120,7 +131,7 @@ export async function retomarParados({ db, transcrever, agora = Date.now, sortei
     if (erroDoLote) throw erroDoLote;
 
     for (const audio of (lote ?? []) as { id: string; media_url: string }[]) {
-      if (total().usd >= teto || agora() - inicio > RODADA_MS) break;
+      if (total().usd >= teto() || total().feitas >= pararEm() || agora() - inicio > RODADA_MS) break;
       const { count: chegando, error: erroChegando } = await mensagens().select("id", { count: "exact", head: true })
         .eq("message_type", "audio").eq("sender", "contact").in("transcription_status", ["pending", "processing"])
         .is("transcription", null).gte("created_at", iso(agora() - CHEGANDO_MS));
@@ -163,11 +174,11 @@ export async function retomarParados({ db, transcrever, agora = Date.now, sortei
   }
 
   const fim = total();
-  const motivo = fim.usd >= teto ? `teto de US$ ${teto.toFixed(2)} atingido` : fim.feitas >= pararEm ? `prova de ${pararEm} áudios concluída` : null;
+  const motivo = fim.usd >= teto() ? `teto de US$ ${teto().toFixed(2)} atingido` : fim.feitas >= pararEm() ? `prova de ${pararEm()} áudios concluída` : null;
   if (motivo) {
     const { error: erroAoParar } = await flags().update({ enabled: false }).eq("key", CHAVE_DA_RETOMADA);
     if (erroAoParar) throw erroAoParar;
-    await avisar(db, "warning", `parou:${teto}:${pararEm}`, `Áudios antigos: ${motivo}`, `A transcrição dos áudios antigos parou. Até aqui: ${resumo(fim)} Os áudios novos continuam normalmente.`);
+    await avisar(db, "warning", `parou:${teto()}:${pararEm()}`, `Áudios antigos: ${motivo}`, `A transcrição dos áudios antigos parou. Até aqui: ${resumo(fim)} Os áudios novos continuam normalmente.`);
   }
   return comTexto;
 }

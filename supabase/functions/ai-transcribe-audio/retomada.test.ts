@@ -4,14 +4,14 @@ import { retomarParados } from "./retomada.ts";
 
 type Msg = {
   id: string; media_url: string | null; transcription_status: string; transcription: string | null;
-  message_type: string; sender: string; created_at: string;
+  message_type: string; sender: string; created_at: string; updated_at: string;
 };
 type Linha = Record<string, unknown>;
 type Dia = { feitas: number; com_texto: number; segundos: number; usd: number };
 const AGORA = Date.parse("2026-12-27T15:00:00Z");
 const antigo = (id: string, mais: Partial<Msg> = {}): Msg => ({
   id, media_url: `https://x/${id}.ogg`, transcription_status: "unavailable", transcription: null,
-  message_type: "audio", sender: "contact", created_at: "2026-12-10T10:00:00.000Z", ...mais,
+  message_type: "audio", sender: "contact", created_at: "2026-12-10T10:00:00.000Z", updated_at: "2026-12-10T10:00:00.000Z", ...mais,
 });
 const antigos = (...ids: string[]) => ids.map((id) => antigo(id));
 const ligada = (metadata: Linha = {}): Linha => ({ key: "ia.transcricao.retomada", enabled: true, updated_at: "t0", metadata });
@@ -44,6 +44,7 @@ function mundo(msgs: Msg[], flag: Linha | null) {
       eq: (c: string, v: unknown) => filtro((l) => l[c] === v),
       is: (c: string, v: unknown) => filtro((l) => l[c] === v),
       in: (c: string, v: unknown[]) => filtro((l) => v.includes(l[c])),
+      lt: (c: string, v: string) => filtro((l) => String(l[c]) < v),
       gte: (c: string, v: string) => filtro((l) => String(l[c]) >= v),
       not: (c: string, _o: string, v: unknown) => filtro((l) => l[c] !== v),
       order: () => q,
@@ -105,7 +106,7 @@ Deno.test("só recebidos de cliente, com arquivo e sem texto; os que falharam en
 });
 
 Deno.test("áudio novo chegando passa na frente", async () => {
-  const novo = antigo("novo", { transcription_status: "processing", created_at: new Date(AGORA - 5_000).toISOString() });
+  const novo = antigo("novo", { transcription_status: "processing", created_at: new Date(AGORA - 5_000).toISOString(), updated_at: new Date(AGORA - 5_000).toISOString() });
   const r = rodada([...antigos("a", "b"), novo], ligada());
   assertEquals(await r.puxar(), 0);
   assertEquals(r.pedidos, []);
@@ -199,6 +200,23 @@ Deno.test("áudio sem fala: não volta, e o relatório conta como sem texto", as
   const r = rodada(antigos("mudo", "bom"), flag, (id) => ({ http: 200, segundos: 5, texto: id === "mudo" ? "" : "oi" }));
   assertEquals([await r.puxar(), await r.puxar()], [1, 0]);
   assertEquals([dias(flag)["2026-12-27"].feitas, dias(flag)["2026-12-27"].com_texto], [2, 1]);
+});
+
+Deno.test("limite mudado no meio da rodada vale na hora e não é desfeito", async () => {
+  const flag = ligada({ teto_usd: 4 });
+  const r = rodada(antigos("a", "b", "c"), flag, () => { meta(flag).teto_usd = 0.2; return { http: 200, segundos: 3600 }; });
+  assertEquals(await r.puxar(), 2, "US$ 0,116 por áudio: o segundo passa de US$ 0,20");
+  assertEquals([meta(flag).teto_usd, flag.enabled, r.titulos()], [0.2, false, ["Áudios antigos: teto de US$ 0.20 atingido"]]);
+});
+
+Deno.test("áudio preso em andamento por queda da função volta; o que está mesmo em andamento, não", async () => {
+  const msgs = [
+    antigo("preso", { transcription_status: "processing", updated_at: new Date(AGORA - 11 * 60_000).toISOString() }),
+    antigo("andando", { transcription_status: "processing", updated_at: new Date(AGORA - 60_000).toISOString() }),
+  ];
+  const r = rodada(msgs, ligada());
+  assertEquals(await r.puxar(), 1);
+  assertEquals([r.pedidos, msgs[1].transcription_status], [["preso"], "processing"]);
 });
 
 Deno.test("desligaram no meio: para no áudio seguinte e o gasto fica gravado", async () => {
