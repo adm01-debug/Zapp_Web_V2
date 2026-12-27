@@ -15,7 +15,7 @@
 -- distintos ja em uso por 12 dos 15 colaboradores de `acesso_usuario`.
 --
 -- O comentario antigo tambem nao registrava que a tabela nascera sem policy de escrita,
--- o impedimento real para qualquer tela. A migration 20261225220000 desta mesma PR abre
+-- o impedimento real para qualquer tela. A migration 20261227050000 desta mesma PR abre
 -- INSERT, UPDATE e DELETE para admin/supervisor.
 
 COMMENT ON TABLE public.tarefa_times_dp IS
@@ -29,7 +29,7 @@ COMMENT ON TABLE public.tarefa_times_dp IS
   '[COM TELA desde 27/12/2026] src/components/settings/TarefaTimesDpPanel.tsx, na aba '
   'Tarefas (adminOnly), via src/hooks/admin/useTarefaTimesDp.ts: lista cada departamento '
   'de origem com quantos colaboradores dependem dele, poe na frente o que falta mapear, e '
-  'cadastra, troca ou remove. Ate 20261225220000 a tabela so tinha a policy de leitura '
+  'cadastra, troca ou remove. Ate 20261227050000 a tabela so tinha a policy de leitura '
   'tarefa_times_dp_ler, entao nenhuma tela conseguia gravar; aquela migration abriu '
   'INSERT, UPDATE e DELETE para is_admin_or_supervisor(auth.uid()). Substitui o texto de '
   '20261225210000, que dizia [SEM TELA: intencional] alegando tarefa_quadros como fonte '
