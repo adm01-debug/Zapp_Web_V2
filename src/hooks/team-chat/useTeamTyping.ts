@@ -25,7 +25,11 @@ export function useTeamTyping(
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
 
   useEffect(() => {
-    const ch = supabase.channel(`team-typing-${conversationId}`);
+    // E035: canal privado — a policy de realtime.messages (20261013210002)
+    // libera `team-typing-<conversa>` só para membro ativo da conversa.
+    const ch = supabase.channel(`team-typing-${conversationId}`, {
+      config: { private: true },
+    });
     const hideTimers = hideTimersRef.current;
     channelRef.current = ch;
     ch.on('broadcast', { event: 'typing' }, ({ payload }) => {

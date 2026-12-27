@@ -88,6 +88,11 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: vi.fn(), storage: { from: vi.fn() } },
 }));
 
+// E035: o painel passou a montar `useTeamPresence` (presenca Realtime privada).
+vi.mock('@/hooks/team-chat/useTeamPresence', () => ({
+  useTeamPresence: () => ({ onlineUsers: [], onlineCount: 0 }),
+}));
+
 function renderPanel(departmentId: string) {
   const conversation = { id: 'conv-a', type: 'group', name: 'Canal', department_id: departmentId } as unknown as TeamConversation;
   return render(

@@ -15,6 +15,11 @@ vi.mock('@/hooks/team-chat/useTeamTyping', () => ({
   useTeamTyping: () => ({ typingLabel: h.typingLabel, sendTyping: h.sendTyping, typingUsers: [] }),
 }));
 
+// E035: o painel passou a montar `useTeamPresence` (presenca Realtime privada).
+vi.mock('@/hooks/team-chat/useTeamPresence', () => ({
+  useTeamPresence: () => ({ onlineUsers: [], onlineCount: 0 }),
+}));
+
 vi.mock('@/hooks/auth/useAuth', () => ({
   useAuth: () => ({ profile: { id: 'user-1', role: 'agent', name: 'Ana' } }),
 }));

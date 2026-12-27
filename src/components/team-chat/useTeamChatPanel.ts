@@ -8,6 +8,7 @@ import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRol
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
 import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
+import { useTeamPresence } from '@/hooks/team-chat/useTeamPresence';
 import {
   useTeamMessageSearch,
   TEAM_MESSAGE_SEARCH_MIN_CHARS,
@@ -67,6 +68,16 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     profile?.id ?? null,
     profile?.name ?? '',
   );
+  // E035: `useTeamPresence` existia, era testado e nunca era montado — o chat de
+  // equipe nao mostrava quem estava online. Agora alimenta o cabecalho.
+  const { onlineUsers } = useTeamPresence(
+    conversation.id,
+    profile?.id ?? null,
+    profile?.name ?? '',
+  );
+  const onlineNames = onlineUsers
+    .filter(u => u.userId !== profile?.id)
+    .map(u => u.name || 'Colega');
   const estavaDigitandoRef = useRef(false);
   useEffect(() => {
     const digitando = text.trim().length > 0;
@@ -83,6 +94,8 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const [showGroupManagement, setShowGroupManagement] = useState(false);
   const [isRecordingAudio, setIsRecordingAudio] = useState(false);
   const [showScrollDown, setShowScrollDown] = useState(false);
+  // Quantas mensagens chegaram fora da tela; zera quando a pessoa volta ao final.
+  const [unreadBelow, setUnreadBelow] = useState(0);
   const [showStats, setShowStats] = useState(false);
   // Arquivos da Equipe: painel dos anexos da conversa (useTeamFiles).
   const [showFiles, setShowFiles] = useState(false);
@@ -332,18 +345,44 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     return buscaServidor.results ?? [];
   }, [messages, searchActive, searchBelowMinChars, isSearching, buscaServidor.results]);
 
+  // Conta só o que chega no FIM da lista enquanto a pessoa lê o histórico. Pelo
+  // tamanho da lista, carregar mensagens antigas (que entram no começo) contaria
+  // como mensagem nova; a mensagem que a própria pessoa envia também não é novidade.
+  const ultimaVistaRef = useRef<{ conversa: string; id: string | null } | null>(null);
+  useEffect(() => {
+    const ultima = messages[messages.length - 1]?.id ?? null;
+    const anterior = ultimaVistaRef.current;
+    ultimaVistaRef.current = { conversa: conversation.id, id: ultima };
+    if (!anterior || anterior.conversa !== conversation.id) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setUnreadBelow(0);
+      return;
+    }
+    if (anterior.id === null || anterior.id === ultima) return;
+    if (isNearBottomRef.current) {
+      setUnreadBelow(0);
+      return;
+    }
+    const posicao = messages.findIndex(m => m.id === anterior.id);
+    if (posicao < 0) return;
+    const chegaram = messages.slice(posicao + 1).filter(m => m.sender_id !== profile?.id).length;
+    if (chegaram > 0) setUnreadBelow(n => n + chegaram);
+  }, [messages, conversation.id, profile?.id]);
+
   const checkNearBottom = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
     const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 100;
     isNearBottomRef.current = nearBottom;
     setShowScrollDown(!nearBottom);
+    if (nearBottom) setUnreadBelow(0);
   }, []);
 
   const scrollToBottom = useCallback(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
       setShowScrollDown(false);
+      setUnreadBelow(0);
     }
   }, []);
 
@@ -486,6 +525,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
 
   return {
     profile,
+    onlineNames,
     messages,
     filteredMessages,
     isSearching,
@@ -534,6 +574,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     isRecordingAudio,
     setIsRecordingAudio,
     showScrollDown,
+    unreadBelow,
     scrollRef,
     searchInputRef,
     isNearBottomRef,

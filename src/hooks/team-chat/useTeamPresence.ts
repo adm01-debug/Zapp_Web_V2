@@ -16,7 +16,7 @@ export function useTeamPresence(
   useEffect(() => {
     if (!currentUserId) return;
     const channel = supabase.channel(`team-presence-${conversationId}`, {
-      config: { presence: { key: currentUserId } },
+      config: { private: true, presence: { key: currentUserId } },
     });
     channel
       .on('presence', { event: 'sync' }, () => {

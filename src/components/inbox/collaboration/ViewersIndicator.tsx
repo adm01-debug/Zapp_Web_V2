@@ -28,8 +28,10 @@ export function useConversationViewers(contactId: string) {
   useEffect(() => {
     if (!user?.id || !contactId) return;
 
+    // E035: canal privado — a policy de realtime.messages (20261013210002)
+    // libera `conversation:<contato>` só para quem vê o contato.
     const channel = supabase.channel(`conversation:${contactId}`, {
-      config: { presence: { key: user.id } },
+      config: { private: true, presence: { key: user.id } },
     });
 
     // Quem está digitando AGORA: o `track` abaixo (status "estou vendo a tela")

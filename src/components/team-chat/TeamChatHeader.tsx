@@ -49,6 +49,12 @@ interface TeamChatHeaderProps {
   showFiles?: boolean;
   isMuted?: boolean;
   canTransfer?: boolean;
+  /**
+   * E035: colegas na conversa agora (presenca Realtime privada). Sem
+   * `useTeamPresence` montado, o chat de equipe nao mostrava quem estava la.
+   */
+  onlineCount?: number;
+  onlineNames?: string[];
   /** Move a conversa de departamento (RPC guardada). Vem de `useTeamChatPanel`. */
   canTransferDepartment?: boolean;
   isGroupCreator?: boolean;
@@ -83,6 +89,8 @@ export function TeamChatHeader({
   showFiles,
   isMuted,
   canTransfer,
+  onlineCount = 0,
+  onlineNames = [],
   canTransferDepartment,
   isGroupCreator,
   onBack,
@@ -122,10 +130,19 @@ export function TeamChatHeader({
         </Avatar>
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold text-[15px] text-foreground truncate">{conversation.name}</h3>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground" data-testid="team-online-status">
             {conversation.type === 'group'
               ? `${conversation.members?.length || 0} membros`
               : 'Chat direto'}
+            {onlineCount > 0 && (
+              <span className="text-emerald-600 dark:text-emerald-400">
+                {' · '}
+                {onlineCount} online
+                {onlineNames.length > 0 && (
+                  <span className="text-muted-foreground"> ({onlineNames.slice(0, 3).join(', ')}{onlineNames.length > 3 ? '…' : ''})</span>
+                )}
+              </span>
+            )}
           </p>
         </div>
       </div>
