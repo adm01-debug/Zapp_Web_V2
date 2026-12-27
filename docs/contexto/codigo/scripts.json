@@ -918,6 +918,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [
+    "ci.yml",
     "db-guard.yml"
    ],
    "orfao": false
@@ -2772,6 +2773,7 @@
     "db:guard"
    ],
    "workflows": [
+    "ci.yml",
     "db-guard.yml",
     "types-sync.yml"
    ],

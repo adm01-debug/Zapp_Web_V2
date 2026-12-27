@@ -10,7 +10,7 @@
    "JavaScript (545)",
    "Shell (273)",
    "Python (125)",
-   "YAML (45)"
+   "YAML (46)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -306,6 +306,8 @@
     "scripts/ci/lint-ratchet.mjs",
     "scripts/ci/render-workflow-docs.mjs",
     "scripts/ci/typecheck-ratchet.mjs",
+    "scripts/db-audit/check-realtime-subscriptions.mjs",
+    "scripts/db-audit/supabase-usage-guard.mjs",
     "scripts/edge-deploy/generate-manifest.mjs",
     "scripts/talkx/v4-status.mjs",
     "scripts/ui-audit/layout-guard.mjs",
@@ -324,6 +326,7 @@
    ],
    "actions": [
     "actions/cache",
+    "actions/cache/save",
     "actions/checkout",
     "actions/setup-node",
     "actions/upload-artifact",
@@ -439,7 +442,9 @@
     "main"
    ],
    "jobs": [
+    "escopo",
     "offline-contract",
+    "registrar-contrato",
     "replay-migrations"
    ],
    "permissoes": [
@@ -678,6 +683,7 @@
    "secrets": [],
    "actions": [
     "actions/cache",
+    "actions/cache/save",
     "actions/checkout",
     "actions/github-script",
     "actions/setup-node",

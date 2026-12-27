@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(ci): verificação pesada só quando a mudança a alcança (#4632)",
    "feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)",
    "fix(email): insere link sem a janela antiga do navegador (#4599)",
    "ci(fila): limita testes de PRs que só receberam a main (#4601)",
-   "fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)",
-   "feat(followup): permite cancelar execuções pendentes ou em andamento (#4607)"
+   "fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

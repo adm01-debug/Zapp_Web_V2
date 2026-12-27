@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f08e0707ac982f1d42905bb0d54124c329214227",
+  "commit": "9975e74aee5e798dd990ee13f97e71162c30ab96",
   "branch": "main",
-  "data_commit": "2026-12-27T00:14:54Z",
+  "data_commit": "2026-12-27T00:23:01Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "9975e74a",
+    "data": "2026-12-27",
+    "assunto": "infra(ci): verificação pesada só quando a mudança a alcança (#4632)"
+   },
    {
     "sha": "f08e0707",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "2f6609c7",
     "data": "2026-12-26",
     "assunto": "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)"
-   },
-   {
-    "sha": "2dede240",
-    "data": "2026-12-26",
-    "assunto": "docs(auditoria): mede as 292 branches remotas e prova que nada está fora de cobertura (#4348)"
    }
   ],
-  "arquivos_mudados_7d": 702,
+  "arquivos_mudados_7d": 708,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 295
+    "mudancas": 294
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -214,12 +214,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
+    "arquivo": ".github/workflows/db-guard.yml",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
+    "arquivo": "docs/talkx/ESTADOS.md",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -270,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 5
+   },
+   {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     "mudancas": 5
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15680,
+  "arquivos_total": 15681,
   "arquivos_codigo": 5758,
   "linhas_codigo": 1058646,
   "rotas": 21,
