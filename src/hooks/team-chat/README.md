@@ -117,6 +117,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.departments.invites(departmentId)`
 - `queryKeys.departments.audit(departmentId)`
 - `queryKeys.departments.whatsapp(departmentId)`
+- `queryKeys.departments.managers(departmentId)` ? gestores do departamento
+  (RPC `tc005_gestores_do_departamento`): quem pode editar membros e convites.
 - `queryKeys.departments.whatsappConexao(instanceId)`
 
 ## Upload de mídia

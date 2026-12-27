@@ -42,7 +42,7 @@ export function DepartmentMembersView({ departmentId, currentUserName, isAdmin }
     <div className="p-4 space-y-4">
       <div className="relative">
         <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input aria-label="Buscar colaboradores"
+        <Input
           placeholder="Buscar colaboradores..."
           value={search}
           onChange={e => setSearch(e.target.value)}
