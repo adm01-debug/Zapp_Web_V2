@@ -245,7 +245,7 @@ assert_eq '4. anon segue sem ler (0 nas ${total} tabelas)' '0' "$green_anon"
 # ── 5) as ${total} politicas passaram a usar o helper ──────────────────────────────
 com_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual LIKE '%user_has_any_app_role%'")"
 assert_eq '5. politicas de SELECT usando o helper' "$total" "$com_gate"
-sem_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual = 'true' AND tablename NOT LIKE 'copilot%'")"
+sem_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual = 'true' AND tablename NOT LIKE 'copilot%' AND tablename NOT IN ('talkx_templates','talkx_template_versions','talkx_template_variants','campaign_ab_variants','crisis_room_alerts')")"
 assert_eq '5. nenhuma politica de SELECT com qual = true sobrou no escopo do gate' '0' "$sem_gate"
 helper_ok="$(psql_val "SELECT has_function_privilege('authenticated', 'public.user_has_any_app_role()', 'EXECUTE')::text")"
 assert_eq '6. authenticated tem EXECUTE no helper' 'true' "$helper_ok"
@@ -266,8 +266,8 @@ assert_eq '9. agente continua lendo as tabelas do complemento' "$total_copilot" 
 assert_eq '9. admin continua lendo as tabelas do complemento' "$total_copilot" "$(conta_total "$admin_session" copilot)"
 assert_eq '9. conta desativada le 0 nas tabelas do complemento' '0' "$(conta_total "$desligado_session" copilot)"
 assert_eq '9. anon segue sem ler as tabelas do complemento' '0' "$(conta_total "$anon_session" copilot)"
-copilot_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename LIKE 'copilot\\_%' AND cmd='SELECT' AND qual='true'")"
-assert_eq '9. nenhuma politica SELECT true sobrou em public.copilot_*' '0' "$copilot_gate"
+copilot_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND cmd='SELECT' AND qual='true'")"
+assert_eq '9. nenhuma politica SELECT true sobrou em tabela nenhuma da fixture' '0' "$copilot_gate"
 psql_exec < "$migration_complemento" >/dev/null || fail 'migration complemento nao reaplicou (idempotencia)'
 pass '9. migration complemento reaplicada sem erro (idempotencia)'
 

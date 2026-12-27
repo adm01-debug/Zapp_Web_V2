@@ -3,13 +3,17 @@
 `ignore-build.sh` decide o que a Vercel monta: só a produção (main); preview de branch é pulado, e na produção mudança só de documentação ou do `graphify-out/` também é pulada.
 `verify-release-targets.mjs` acompanha os três destinos possíveis do domínio principal:
 
-- `v2`: `https://zapp-web-v2.vercel.app`, cujo `buildId` deve ser o SHA atual da `main`;
+- `v2`: `https://zapp-web-v2-rosy.vercel.app` (alias de producao do projeto `zapp-web-v2` no team
+  `promo-brindes-2027`; o nome `zapp-web-v2.vercel.app` ficou no projeto antigo), cujo `buildId`
+  deve ser o SHA atual da `main`;
 - `v3`: `https://zappweb.app.br`, cujo `gitSha` deve coincidir com o `releaseId` da V3;
 - `dominio`: `https://zappweb.app.br` servindo o build do **V2** (virada de produção), com o
   mesmo contrato de `buildId` do alvo `v2`.
 
 O workflow `front-release-targets.yml` roda as trilhas em jobs separados após cada push na
 `main`, de hora em hora e por dispatch. O job V2 espera até cinco minutos pela propagação da Vercel.
+Projeto pausado na Vercel (503 com `x-vercel-error: DEPLOYMENT_PAUSED`) sai como `PAUSADO`, com
+aviso e sem reprovar; qualquer outra falha continua reprovando.
 O job V3 valida a identidade publicada sem compará-la com o SHA deste repositório V2.
 
 A virada do domínio é ligada pela variable `ZAPP_PROD_TARGET=v2` (Settings → Variables):
