@@ -426,7 +426,7 @@ describe('useTalkXTemplates — deleteTemplate', () => {
     });
 
     expect(calls(supabaseRpc)[0]).toEqual(['delete_talkx_template', { p_template_id: 'tpl-1' }]);
-    expect(toastSuccess).toHaveBeenCalledWith('Template excluído');
+    expect(toastSuccess).toHaveBeenCalledWith('Template movido para Arquivados');
   });
 
   it('avisa o erro do banco ao excluir', async () => {
