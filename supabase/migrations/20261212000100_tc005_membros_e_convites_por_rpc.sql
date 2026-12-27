@@ -1,32 +1,35 @@
--- TC-005 — membros e convites do departamento passam a gravar a auditoria por RPC
+-- TC-005 — membros e convite de departamento por RPC, com auditoria.
 --
--- Causa: `20261107143000_reconciliar_rls_department_policies.sql` revogou INSERT em
--- `department_audit_logs` ("logs somente via funcoes SECURITY DEFINER"). O hook
--- `useDepartmentManagement` continuou inserindo auditoria direto pelo cliente em tres
--- mutations (add_member / remove_member / delete_invite). Sem policy de INSERT o
--- PostgREST recusa a linha e o `await` sem checagem de erro engolia a falha: a
--- alteracao de membro era aplicada e o registro de auditoria sumia em silencio.
--- `20261030143745_team_chat_audit_actions_legacy_compat.sql` ja registrou que "o
--- frontend pode migrar depois para as RPCs canonicas": e o que esta migration faz.
+-- RESGATE DE INFORMAÇÃO IRRECUPERÁVEL, não DDL nova.
 --
--- Verbo de auditoria: usa os canonicos 'member_added', 'member_removed' e
--- 'invite_revoked', que ja existem no CHECK de `department_audit_logs` — nenhuma
--- alteracao de constraint. O codigo do convite (credencial de entrada) NAO vai para
--- o details da auditoria de revogacao.
+-- Esta versão (20261212000100) consta como APLICADA em
+-- `supabase_migrations.schema_migrations` do banco oficial
+-- (tnnnlkbymytvtqngbbqh), mas:
+--   1. o arquivo não existia na `main` nem em NENHUMA branch do repositório;
+--   2. a coluna `statements` do ledger está NULL — o SQL original não foi
+--      guardado nem lá.
+-- Ou seja: só sobrava o nome. O corpo abaixo foi extraído do schema vivo com
+-- `pg_get_functiondef` em 18/12/2026, e os GRANTs de
+-- `information_schema.routine_privileges`. É cópia do que está rodando; aplicar
+-- num banco que já as tem não muda nada (CREATE OR REPLACE).
 --
--- Autorizacao igual a das demais RPCs de departamento (F10/F09): papel
--- admin|supervisor lido em `profiles` pelo perfil de quem chama.
+-- ACHADO REGISTRADO, NÃO CORRIGIDO AQUI: as três funções leem o papel de
+-- `profiles.role` (`role IN ('admin','supervisor')`) em vez de usar
+-- `public.is_admin_or_supervisor(auth.uid())` sobre `user_roles` — é exatamente
+-- o antipadrão que o F12/R9 vem eliminando no resto do banco. Trocar isso é
+-- decisão de segurança com efeito em produção, então fica para PR própria: esta
+-- aqui existe só para o repositório parar de mentir sobre o que está aplicado.
 --
--- Rollback: DROP FUNCTION IF EXISTS public.delete_department_invite(uuid);
---   DROP FUNCTION IF EXISTS public.remove_department_member(uuid, uuid);
---   DROP FUNCTION IF EXISTS public.add_department_member(uuid, uuid);
+-- NOTA sobre a UI: em `origin/main`, `src/hooks/team-chat/useDepartmentManagement.ts`
+-- AINDA grava direto do cliente (`.from('department_audit_logs').insert(...)`),
+-- sem usar estas RPCs. Quem liga a tela nelas é a PR #4097, que segue aberta.
 
 CREATE OR REPLACE FUNCTION public.add_department_member(p_department_id uuid, p_profile_id uuid)
-RETURNS jsonb
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $f$
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 DECLARE
   v_caller uuid := public.current_profile_id();
   v_is_gestor boolean;
@@ -63,14 +66,14 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'department_id', p_department_id, 'profile_id', p_profile_id);
 END;
-$f$;
+$function$;
 
 CREATE OR REPLACE FUNCTION public.remove_department_member(p_department_id uuid, p_profile_id uuid)
-RETURNS jsonb
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $f$
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 DECLARE
   v_caller uuid := public.current_profile_id();
   v_is_gestor boolean;
@@ -113,14 +116,14 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'department_id', p_department_id, 'profile_id', p_profile_id);
 END;
-$f$;
+$function$;
 
 CREATE OR REPLACE FUNCTION public.delete_department_invite(p_invite_id uuid)
-RETURNS jsonb
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $f$
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 DECLARE
   v_caller uuid := public.current_profile_id();
   v_is_gestor boolean;
@@ -153,12 +156,9 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'invite_id', p_invite_id, 'department_id', v_invite.department_id);
 END;
-$f$;
+$function$;
 
-REVOKE ALL ON FUNCTION public.add_department_member(uuid, uuid) FROM PUBLIC, anon;
-REVOKE ALL ON FUNCTION public.remove_department_member(uuid, uuid) FROM PUBLIC, anon;
-REVOKE ALL ON FUNCTION public.delete_department_invite(uuid) FROM PUBLIC, anon;
-
+-- GRANTs exatamente como estão em produção (routine_privileges, 18/12/2026).
 GRANT EXECUTE ON FUNCTION public.add_department_member(uuid, uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.remove_department_member(uuid, uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.delete_department_invite(uuid) TO authenticated, service_role;
