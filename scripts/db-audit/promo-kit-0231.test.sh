@@ -59,7 +59,11 @@ CREATE TABLE public.external_collaborators (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), project text NOT NULL, email text NOT NULL,
   full_name text, phone_e164 text, wa_jid text, instance_id text,
   active boolean NOT NULL DEFAULT true, created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now(), UNIQUE (project, email));
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  -- As regras como estao em producao (27/12): sem elas o ensaio nao via o evento ser recusado.
+  CONSTRAINT external_collaborators_phone_e164_check CHECK (phone_e164 IS NULL OR phone_e164 ~ '^[0-9]{12,15}$'),
+  CONSTRAINT external_collaborators_project_check CHECK (project = ANY (ARRAY['promo_gifts','promo_champions','promo_zapp','promo_supply'])),
+  CONSTRAINT external_collaborators_project_email_key UNIQUE (project, email));
 INSERT INTO public.external_collaborators (project, email, full_name)
 VALUES ('promo_gifts', 'ana@exemplo.test', 'Ana'), ('promo_champions', 'ana@exemplo.test', 'Ana');
 -- Porta da venda do Talk X: aqui basta registrar que foi chamada (e poder falhar).
@@ -156,6 +160,44 @@ receber colaborador.desligado "{\"colaborador_id\":\"$PESSOA\",\"nome\":\"Bia\",
 expect 'desligado fica inativo nos dois' 'false|false' \
   "$(sql "SELECT (SELECT active FROM public.external_collaborators WHERE dp_colaborador_id = '$PESSOA') || '|' || (SELECT ativo FROM public.acesso_usuario WHERE dp_colaborador_id = '$PESSOA')")"
 
+# --- Ficha de desligado editada depois, e aviso atrasado, nao reativam. ---
+ficha() { # tipo, id, email, ativo, atualizado_em
+  receber "$1" "{\"colaborador_id\":\"$2\",\"nome\":\"X\",\"email_corporativo\":\"$3\",\"ativo\":$4,\"atualizado_em\":\"$5\"}" "{\"dp_colaborador_id\":\"$2\"}" "${6:-}" >/dev/null
+}
+situacao() { sql "SELECT concat_ws('|', (SELECT active FROM public.external_collaborators WHERE dp_colaborador_id = '$1'), (SELECT ativo FROM public.acesso_usuario WHERE dp_colaborador_id = '$1'))"; }
+ficha colaborador.atualizado "$PESSOA" bia@exemplo.test false 2026-12-27T12:00:00Z
+expect 'ficha de desligado editada continua inativa' 'f|f' "$(situacao "$PESSOA")"
+ficha colaborador.atualizado "$PESSOA" bia@exemplo.test true 2026-12-27T11:00:00Z
+expect 'aviso atrasado nao reativa' 'f|f' "$(situacao "$PESSOA")"
+
+# --- Recontratada: ficha nova no DP, mesmo e-mail. Entra, e a linha antiga fica. ---
+NOVA='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+ficha colaborador.criado "$NOVA" bia@exemplo.test true 2026-12-27T13:00:00Z
+expect 'recontratada entra no espelho' 't|t' "$(situacao "$NOVA")"
+expect 'a linha antiga continua guardada' '2' "$(sql "SELECT count(*) FROM public.external_collaborators WHERE lower(email) = 'bia@exemplo.test'")"
+
+# --- Dois ativos com o mesmo e-mail: a falha aparece, o evento nao conta como tratado. ---
+OUTRA='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'; ED='dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+ficha colaborador.criado "$OUTRA" bia@exemplo.test true 2026-12-27T13:05:00Z "$ED"
+expect 'e-mail repetido fica registrado e aberto' 't|t' \
+  "$(sql "SELECT (e.erro LIKE '%espelho_email_em_uso%') || '|' || (i.processado_em IS NULL) FROM public.evento_inbox_erros e JOIN public.evento_inbox i USING (evento_id) WHERE evento_id = '$ED'" | sed 's/true/t/g')"
+
+# --- Um efeito quebrado nao desfaz o outro. ---
+sql "CREATE FUNCTION public.quebra_espelho() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''espelho_fora''; END'; CREATE TRIGGER quebra BEFORE INSERT OR UPDATE ON public.external_collaborators FOR EACH ROW EXECUTE FUNCTION public.quebra_espelho()" >/dev/null
+EQ='eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'
+ficha colaborador.desligado "$NOVA" bia@exemplo.test false 2026-12-27T14:00:00Z "$EQ"
+expect 'espelho fora: o acesso sai assim mesmo' 'f' "$(sql "SELECT ativo FROM public.acesso_usuario WHERE dp_colaborador_id = '$NOVA'")"
+expect 'e o evento fica aberto para o espelho' 't' "$(sql "SELECT processado_em IS NULL FROM public.evento_inbox WHERE evento_id = '$EQ'")"
+sql 'DROP TRIGGER quebra ON public.external_collaborators' >/dev/null
+sql "SET ROLE service_role; SELECT public.eventos_reprocessar_entrada('$EQ')" >/dev/null
+expect 'na nova tentativa o espelho acompanha' 'f|f' "$(situacao "$NOVA")"
+expect 'e o evento fecha' 't' "$(sql "SELECT processado_em IS NOT NULL FROM public.evento_inbox WHERE evento_id = '$EQ'")"
+
+sql 'ALTER FUNCTION public.tarefas_processar_evento(uuid, text, text, jsonb) RENAME TO tarefas_processar_evento_fora' >/dev/null
+receber pedido.formalizado '{"valor_total":70}' '{"champions_pedido_id":"PED-2"}' >/dev/null
+expect 'tarefas fora: a venda conta assim mesmo' '70' "$(sql "SELECT valor FROM public.vendas_teste WHERE pedido = 'PED-2'")"
+sql 'ALTER FUNCTION public.tarefas_processar_evento_fora(uuid, text, text, jsonb) RENAME TO tarefas_processar_evento' >/dev/null
+
 # --- Venda do Champions continua no Talk X, uma vez so. ---
 receber pedido.formalizado '{"valor_total":150.5}' '{"champions_pedido_id":"PED-1"}' >/dev/null
 expect 'pedido vira venda uma vez' '150.5|1' "$(sql "SELECT valor || '|' || vezes FROM public.vendas_teste WHERE pedido = 'PED-1'")"
@@ -163,8 +205,8 @@ expect 'pedido vira venda uma vez' '150.5|1' "$(sql "SELECT valor || '|' || veze
 # --- Falha deixa de ser so aviso no log: fica registrada e volta. ---
 EF='33333333-3333-4333-8333-333333333333'
 receber pedido.formalizado '{"valor_total":1}' '{"champions_pedido_id":"FALHA"}' "$EF" >/dev/null
-expect 'falha registrada, evento pendente' 'venda_recusada|true' \
-  "$(sql "SELECT e.erro || '|' || (i.processado_em IS NULL) FROM public.evento_inbox_erros e JOIN public.evento_inbox i USING (evento_id) WHERE evento_id = '$EF'")"
+expect 'falha registrada, evento pendente' 't|true' \
+  "$(sql "SELECT CASE WHEN e.erro LIKE '%venda_recusada%' THEN 't' END || '|' || (i.processado_em IS NULL) FROM public.evento_inbox_erros e JOIN public.evento_inbox i USING (evento_id) WHERE evento_id = '$EF'")"
 
 # --- Tipo que ninguem trata: guardado com motivo, sem carimbo de processado. ---
 receber assunto.desconhecido '{}' '{}' >/dev/null
@@ -179,6 +221,18 @@ expect 'publicar sem destino' 'sem_destino_ativo' \
 depara() { psql_in -c "SET ROLE authenticated; SELECT set_config('request.jwt.claim.sub', '$1', false); INSERT INTO public.tarefa_times_dp (dp_departamento, time_id) VALUES ('$2', 'time-x')" >/dev/null 2>&1 && echo gravou || echo recusado; }
 expect 'administrador grava o de-para depois do kit' 'gravou' "$(depara 99999999-9999-4999-8999-999999999999 dep-admin)"
 expect 'quem nao e administrador e recusado' 'recusado' "$(depara 88888888-8888-4888-8888-888888888888 dep-outro)"
+
+# --- Administrador sem ficha no DP enxerga, altera e apaga; os outros nao veem nada. ---
+como() { psql_in -c "SET ROLE authenticated; SELECT set_config('request.jwt.claim.sub', '$1', false); $2" 2>&1 | tail -n1; }
+ADM=99999999-9999-4999-8999-999999999999; COMUM=88888888-8888-4888-8888-888888888888
+expect 'administrador ve o de-para' '1' "$(como $ADM 'SELECT count(*) FROM public.tarefa_times_dp')"
+expect 'quem nao e administrador nao ve' '0' "$(como $COMUM 'SELECT count(*) FROM public.tarefa_times_dp')"
+como $ADM "UPDATE public.tarefa_times_dp SET time_id = 'time-y' WHERE dp_departamento = 'dep-admin'" >/dev/null
+expect 'administrador altera' 'time-y' "$(sql "SELECT time_id FROM public.tarefa_times_dp WHERE dp_departamento = 'dep-admin'")"
+como $COMUM "DELETE FROM public.tarefa_times_dp" >/dev/null
+expect 'quem nao e administrador nao apaga' '1' "$(sql 'SELECT count(*) FROM public.tarefa_times_dp')"
+como $ADM "DELETE FROM public.tarefa_times_dp WHERE dp_departamento = 'dep-admin'" >/dev/null
+expect 'administrador apaga' '0' "$(sql 'SELECT count(*) FROM public.tarefa_times_dp')"
 
 # --- Permissao: usuario do app nao executa o motor nem le a inbox. ---
 expect 'app sem execucao nas funcoes de servidor' '0' "$(sql "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
