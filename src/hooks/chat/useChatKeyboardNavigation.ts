@@ -118,12 +118,11 @@ export function useChatKeyboardNavigation({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
 
-  // Reset selection when messages change
-  useEffect(() => {
-    if (selectedMessageIndex !== null && selectedMessageIndex >= messagesCount) {
-      setSelectedMessageIndex(messagesCount - 1);
-    }
-  }, [messagesCount, selectedMessageIndex]);
+  // Ajusta a seleção quando a lista encolhe (feito no render para não
+  // disparar efeito em cascata; o React re-renderiza antes de pintar).
+  if (selectedMessageIndex !== null && selectedMessageIndex >= messagesCount) {
+    setSelectedMessageIndex(messagesCount > 0 ? messagesCount - 1 : null);
+  }
 
   const exitNavigationMode = useCallback(() => {
     setIsNavigating(false);

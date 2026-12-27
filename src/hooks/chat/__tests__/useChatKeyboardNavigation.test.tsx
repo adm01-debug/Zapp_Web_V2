@@ -69,6 +69,24 @@ describe('useChatKeyboardNavigation', () => {
     textarea.remove();
   });
 
+  it('ajusta a selecao quando a lista encolhe abaixo do indice selecionado', () => {
+    let count = 5;
+    const { result, rerender } = renderHook(() => useChatKeyboardNavigation(props({ messagesCount: count })));
+
+    act(() => {
+      disparar(document.body, 'End');
+    });
+    expect(result.current.selectedMessageIndex).toBe(4);
+
+    count = 3;
+    rerender();
+    expect(result.current.selectedMessageIndex).toBe(2);
+
+    count = 0;
+    rerender();
+    expect(result.current.selectedMessageIndex).toBeNull();
+  });
+
   it('/ foca o campo de mensagem', () => {
     const textarea = document.createElement('textarea');
     document.body.appendChild(textarea);
