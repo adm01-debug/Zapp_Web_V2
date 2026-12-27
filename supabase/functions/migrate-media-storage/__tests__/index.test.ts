@@ -150,6 +150,10 @@ function req(): Request {
   });
 }
 
+function assertEq(actual: unknown, expected: unknown, label: string): void {
+  if (actual !== expected) throw new Error(`${label}: esperado ${expected}, veio ${actual}`);
+}
+
 const cardMessage = (mediaUrl: string) => ({
   id: "30000000-0000-0000-0000-00000000000c",
   media_url: mediaUrl,
@@ -248,4 +252,17 @@ Deno.test("(6) política: aceita subdomínio do CDN e recusa host parecido", () 
   assert(resolveMediaEgressUrl("http://mmg.whatsapp.net/v/a.jpg", MIGRATION_EGRESS_POLICY) === null,
     "http não pode passar");
   assert(MIGRATION_MEDIA_HOSTS.length === 2, "só os dois hosts do CDN");
+});
+
+Deno.test("(7) documento não é baixado do link cifrado do WhatsApp nem perde o link", async () => {
+  const h = harness([{ ...cardMessage("https://mmg.whatsapp.net/v/t62/1_n.enc?oe=6950"), message_type: "document" }]);
+  const res = await handleMigrateMediaStorage(req(), h.deps);
+  assertEq(res.status, 200, "status");
+  assertEq(`${h.fetchCalls.length}/${h.uploads.length}/${h.updates.length}`, "0/0/0", "requisições/uploads/updates");
+});
+
+Deno.test("(8) imagem cifrada não é guardada como imagem", async () => {
+  const h = harness([cardMessage("https://mmg.whatsapp.net/v/t62/2_n.enc?oe=6950")]);
+  await handleMigrateMediaStorage(req(), h.deps);
+  assertEq(`${h.fetchCalls.length}/${h.uploads.length}/${h.updates.length}`, "1/0/0", "requisições/uploads/updates");
 });

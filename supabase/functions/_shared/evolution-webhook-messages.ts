@@ -11,7 +11,8 @@ import {
   isRecord, maskJidForLog, normalizePhone, resolveEventJid,
   getConnectionByInstance, getContactByPhone, fetchProfilePicFromApi, persistProfilePicture,
 } from "./evolution-helpers.ts";
-import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, parseMessageContent } from "./evolution-media.ts";
+import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, parseMessageContent, documentHint, type MediaFailure } from "./evolution-media.ts";
+import { registerNotStoredMedia } from "./media-not-stored.ts";
 import { downloadMediaWithEgressPolicy, SMALL_MEDIA_DOWNLOAD_MAX_BYTES } from "./media-egress.ts";
 import type { EvolutionDbClient, EvolutionRow } from "./evolution-types.ts";
 import {
@@ -265,20 +266,21 @@ function isWhatsAppCdnUrl(url: string | null | undefined): boolean {
 async function persistIncomingMedia(
   supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
   messageType: string, msgId: string, parsedUrl: string | null,
-  contactId?: string,
+  contactId?: string, failure?: MediaFailure,
 ): Promise<string | null> {
   const message = data.message as Record<string, unknown> | undefined;
+  const options = { ...(messageType === 'document' ? documentHint(message) : {}), failure };
   const webhookB64 = (data.base64 as string) || (message?.base64 as string);
   if (typeof webhookB64 === 'string' && webhookB64) {
-    const fromB64 = await persistBase64Media(supabase, webhookB64, '', messageType, msgId, contactId);
+    const fromB64 = await persistBase64Media(supabase, webhookB64, '', messageType, msgId, contactId, options);
     if (fromB64) return fromB64;
   }
   const directUrl = parsedUrl || (data.mediaUrl as string) || (message?.mediaUrl as string) || null;
   if (directUrl && directUrl.startsWith('http')) {
-    const fromUrl = await persistMediaToStorage(supabase, directUrl, messageType, msgId, contactId);
+    const fromUrl = await persistMediaToStorage(supabase, directUrl, messageType, msgId, contactId, options);
     if (fromUrl) return fromUrl;
   }
-  return await persistMediaViaApi(supabase, instance, data, messageType, msgId, contactId);
+  return await persistMediaViaApi(supabase, instance, data, messageType, msgId, contactId, options);
 }
 
 const URL_REGEX = /https?:\/\/[^\s<>"'`]+/i;
@@ -1095,10 +1097,13 @@ export async function handleOutgoingWhatsAppMessage(
   if (!parsed.content && parsed.messageType === 'text') return;
 
   let { mediaUrl } = parsed;
+  let notStored: MediaFailure | null = null;
   if (['image', 'video', 'audio', 'document'].includes(parsed.messageType)) {
     const msgId = key.id.replace(/[^a-zA-Z0-9]/g, '');
-    const permanentUrl = await persistIncomingMedia(supabase, instance, data, parsed.messageType, msgId, mediaUrl, contact.id);
+    const failure: MediaFailure = {};
+    const permanentUrl = await persistIncomingMedia(supabase, instance, data, parsed.messageType, msgId, mediaUrl, contact.id, failure);
     if (permanentUrl) mediaUrl = permanentUrl;
+    else notStored = failure;
   }
 
   const messageCreatedAt = (data.messageTimestamp as number)
@@ -1150,27 +1155,12 @@ export async function handleOutgoingWhatsAppMessage(
   }, { onConflict: 'whatsapp_connection_id,external_id,sender', ignoreDuplicates: true });
 
   if (msgError) { console.error('[FROM_ME] Error inserting outgoing message:', msgError); return; }
-  await supabase.from('contacts').update({ updated_at: new Date().toISOString() }).eq('id', contact.id);
-
-  // IA-108c: chegar aqui significa mensagem digitada no APARELHO — o envio do
-  // sistema sempre deixa a linha 'sending' antes do eco, então esta linha é nova.
-  // É intervenção humana: sem os dois guards acima (`assigned_to`), a conversa
-  // sem atendente continuava com o robô L1 respondendo por cima. Grava a posse
-  // do atendente por 30 min (mesmo prazo do `hold_conversation` da tela).
-  // Nunca lança: a mensagem já está gravada e o webhook não pode cair por isso.
-  try {
-    const { error: posseErr } = await supabase.rpc('hold_conversation_from_device', {
-      p_contact_id: contact.id,
-      p_connection_id: connection.id,
-      p_owner_user_id: contact.assigned_to ?? null,
-      p_minutes: 30,
+  if (notStored) {
+    await registerNotStoredMedia(supabase, {
+      connectionId: connection.id, externalId, sender: 'agent', messageType: parsed.messageType, reason: notStored.reason,
     });
-    if (posseErr) {
-      console.warn('[FROM_ME] posse da conversa nao registrada:', posseErr.code, posseErr.message);
-    }
-  } catch (posseThrew) {
-    console.warn('[FROM_ME] hold_conversation_from_device threw:', posseThrew instanceof Error ? posseThrew.message : String(posseThrew));
   }
+  await supabase.from('contacts').update({ updated_at: new Date().toISOString() }).eq('id', contact.id);
 }
 
 // deno-lint-ignore no-explicit-any
@@ -1235,11 +1225,14 @@ export async function handleIncomingMessage(
     mediaUrl = await handleStickerMedia(supabase, instance, data, message, key);
   }
 
+  let notStored: MediaFailure | null = null;
   if (['image', 'video', 'audio', 'document'].includes(messageType)) {
+    const failure: MediaFailure = {};
     const msgId = key.id || `${Date.now()}`;
     const earlyContact = await getContactByPhone(supabase, phone, connection.id);
-    const permanentUrl = await persistIncomingMedia(supabase, instance, data, messageType, msgId, mediaUrl, earlyContact?.id);
+    const permanentUrl = await persistIncomingMedia(supabase, instance, data, messageType, msgId, mediaUrl, earlyContact?.id, failure);
     if (permanentUrl) mediaUrl = permanentUrl;
+    else notStored = failure;
   }
 
   const messageCreatedAt = (data.messageTimestamp as number)
@@ -1371,6 +1364,11 @@ export async function handleIncomingMessage(
       .update({ caption: parsed.caption ?? null, media_filename: parsed.mediaFilename ?? null })
       .eq('id', tx.message_id);
     if (mediaMetaErr) console.warn('[INCOMING] caption/media_filename nao gravados:', mediaMetaErr.code);
+  }
+  if (notStored) {
+    await registerNotStoredMedia(supabase, {
+      connectionId: connection.id, externalId: key.id, sender: 'contact', messageType, reason: notStored.reason,
+    });
   }
   // X030: opt-out por palavra configurada (talkx_optout_keywords, casada com a
   // MESMA normalização da RPC) OU por resposta de botão/lista com id
