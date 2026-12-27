@@ -1,0 +1,12 @@
+-- LOTE DE BANCO 2: excluir vira arquivar.
+--
+-- Regra do dono (15/12/2026): "nunca excluir, no maximo soft delete". Cada parte (">>> PARTE X" /
+-- "<<< PARTE X") vem de uma PR e troca uma exclusao de verdade por arquivamento, ou tira do app a
+-- permissao de apagar. Um arquivo so porque o caminho oficial de aplicacao
+-- (.github/workflows/db-migrate.yml) aceita uma versao pendente por vez.
+-- Teste de cada parte: scripts/db-audit/parte-da-migration.sh extrai o trecho.
+--
+-- Nao apaga linha de nenhuma tabela. Reaplicavel (ensaiado duas vezes sobre a estrutura real).
+-- Rollback: a volta completa e ensaiada fica com o coordenador. As colunas novas (deleted_at,
+-- archived_at, merged_into_id e outras) ficam na volta, para nao perder o que foi arquivado.
+SET LOCAL lock_timeout = '5s';
