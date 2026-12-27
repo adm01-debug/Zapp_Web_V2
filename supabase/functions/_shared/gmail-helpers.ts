@@ -284,9 +284,11 @@ export async function syncLabels(supabase: SupabaseClient, accountId: string, ac
 
 export async function reconcileEmailThreads(supabase: SupabaseClient, accountId: string, localThreadIds: string[]): Promise<void> {
   for (const threadId of [...new Set(localThreadIds.filter(Boolean))]) {
-    const { data: messages, error } = await supabase.from("email_messages").select("from_name,from_address,subject,snippet,internal_date,label_ids,is_read,is_starred").eq("gmail_account_id", accountId).eq("thread_id", threadId).order("internal_date", { ascending: false });
+    const { data: messages, error } = await supabase.from("email_messages").select("from_name,from_address,subject,snippet,internal_date,label_ids,is_read,is_starred").eq("gmail_account_id", accountId).eq("thread_id", threadId).is("arquivado_em", null).order("internal_date", { ascending: false });
     if (error) throw new Error(`Failed to reconcile local thread ${threadId}`);
     if (!messages?.length) {
+      // O banco troca este DELETE por arquivamento (gatilho email_arquiva_sem_apagar): a conversa
+      // sai das telas e fica guardada.
       const deletion = await supabase.from("email_threads").delete().eq("gmail_account_id", accountId).eq("id", threadId);
       if (deletion.error) throw new Error(`Failed to remove empty local thread ${threadId}`);
       continue;
@@ -328,7 +330,7 @@ export async function persistGmailMessageLabels(
 
   const { data: messages, error: readError } = await supabase.from("email_messages")
     .select("label_ids,is_read,is_starred")
-    .eq("gmail_account_id", accountId).eq("thread_id", localThreadId);
+    .eq("gmail_account_id", accountId).eq("thread_id", localThreadId).is("arquivado_em", null);
   if (readError) return false;
   const rows = (messages || []) as Array<{ label_ids?: string[] | null; is_read?: boolean | null; is_starred?: boolean | null }>;
   const aggregateLabels = [...new Set(rows.flatMap(row => row.label_ids || []))];

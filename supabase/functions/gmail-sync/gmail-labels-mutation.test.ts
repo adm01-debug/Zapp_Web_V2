@@ -27,7 +27,7 @@ function fakeSupabase(chamadas: Chamada[], opts: { erro?: boolean } = {}) {
       const chamada: Chamada = { tabela, ops: [] };
       chamadas.push(chamada);
       const builder: Record<string, unknown> = {};
-      for (const op of ["select", "eq", "in", "upsert", "update", "delete", "ilike", "single", "maybeSingle", "order"]) {
+      for (const op of ["select", "eq", "is", "in", "upsert", "update", "delete", "ilike", "single", "maybeSingle", "order"]) {
         builder[op] = (...args: unknown[]) => {
           chamada.ops.push([op, args]);
           return builder;

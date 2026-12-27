@@ -41,7 +41,7 @@ type Terminal = { data: unknown; error: unknown };
 /** Builder PostgREST falso: registra os métodos e resolve nos terminais. */
 function fakeChain(terminals: { default: Terminal; maybeSingle?: Terminal; single?: Terminal }, onMethod?: (m: string, args: unknown[]) => void) {
   const builder: Record<string, unknown> = {};
-  const passthrough = ["select", "eq", "in", "is", "gt", "lt", "order", "limit", "range", "insert", "update", "upsert", "delete"];
+  const passthrough = ["select", "eq", "is", "in", "is", "gt", "lt", "order", "limit", "range", "insert", "update", "upsert", "delete"];
   for (const m of passthrough) {
     builder[m] = (...args: unknown[]) => {
       onMethod?.(m, args);

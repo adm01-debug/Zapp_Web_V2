@@ -91,7 +91,7 @@ function renderizar() {
   return render(<GmailIntegrationCard />, { wrapper });
 }
 
-const gatilho = () => screen.queryByRole('button', { name: /apagar dados de e-mail/i });
+const gatilho = () => screen.queryByRole('button', { name: /arquivar e-mails guardados/i });
 
 async function abrirDialogo() {
   fireEvent.click(gatilho() as HTMLElement);
@@ -118,7 +118,7 @@ describe('GmailIntegrationCard — limpeza dos dados guardados (PM-48)', () => {
     roleState.isAdmin = false;
     renderizar();
     expect(gatilho()).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /apagar definitivamente/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^arquivar e-mails$/i })).not.toBeInTheDocument();
   });
 
   it('admin abre o dialogo e ve as contagens lidas do banco', async () => {
@@ -139,7 +139,7 @@ describe('GmailIntegrationCard — limpeza dos dados guardados (PM-48)', () => {
 
     expect(await screen.findByText(/N[ãa]o foi poss[íi]vel contar os dados guardados/)).toBeInTheDocument();
     expect(screen.getByLabelText(/para confirmar/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /apagar definitivamente/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /^arquivar e-mails$/i })).toBeDisabled();
   });
 
   it('o foco inicial cai em Cancelar', async () => {
@@ -154,7 +154,7 @@ describe('GmailIntegrationCard — limpeza dos dados guardados (PM-48)', () => {
     await abrirDialogo();
     await screen.findByText('Conversas:');
 
-    const confirmar = screen.getByRole('button', { name: /apagar definitivamente/i });
+    const confirmar = screen.getByRole('button', { name: /^arquivar e-mails$/i });
     const campo = screen.getByLabelText(/para confirmar/i);
     expect(confirmar).toBeDisabled();
 
@@ -178,7 +178,7 @@ describe('GmailIntegrationCard — limpeza dos dados guardados (PM-48)', () => {
     await screen.findByText('Conversas:');
 
     fireEvent.change(screen.getByLabelText(/para confirmar/i), { target: { value: EMAIL_DESCONECTADA } });
-    fireEvent.click(screen.getByRole('button', { name: /apagar definitivamente/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^arquivar e-mails$/i }));
 
     await waitFor(() =>
       expect(supabaseMock.rpc).toHaveBeenCalledWith('purge_gmail_account_data', {
@@ -186,7 +186,7 @@ describe('GmailIntegrationCard — limpeza dos dados guardados (PM-48)', () => {
         p_confirm: EMAIL_DESCONECTADA,
       }),
     );
-    expect(await screen.findByText('Limpeza concluída.')).toBeInTheDocument();
+    expect(await screen.findByText('E-mails arquivados.')).toBeInTheDocument();
     expect(screen.getByText('379')).toBeInTheDocument();
   });
 
@@ -206,9 +206,9 @@ describe('GmailIntegrationCard — limpeza dos dados guardados (PM-48)', () => {
     await screen.findByText('Conversas:');
 
     fireEvent.change(screen.getByLabelText(/para confirmar/i), { target: { value: EMAIL_DESCONECTADA } });
-    fireEvent.click(screen.getByRole('button', { name: /apagar definitivamente/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^arquivar e-mails$/i }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/S[oó] administradores podem apagar os dados de e-mail/i);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/S[oó] administradores podem arquivar os e-mails de uma conta/i);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 });
