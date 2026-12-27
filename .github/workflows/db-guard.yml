@@ -465,6 +465,11 @@ jobs:
           COMMIT_TICK_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/commit-copilot-tick.test.sh
 
+      - name: Provar que o copiloto so analisa conversa aberta no dia
+        env:
+          COPILOTO_ABERTA_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/copiloto-so-conversa-aberta.test.sh
+
       # Guarda geral dos invariantes do banco vivo (nao vacua, nao frouxa): RLS em toda
       # tabela de public, security_invoker em toda view, matview exposta a anon/authenticated,
       # search_path em SECURITY DEFINER, policy de escrita aberta e referencia pendurada em

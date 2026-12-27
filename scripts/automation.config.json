@@ -34,6 +34,21 @@
   },
   "registrations": [
     {
+      "id": "copiloto-so-conversa-aberta",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/copiloto-so-conversa-aberta.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/copiloto-so-conversa-aberta.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste descartável executado pelo db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-check-migrations",
       "kind": "legacy",
       "files": [
