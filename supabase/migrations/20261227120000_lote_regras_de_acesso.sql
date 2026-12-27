@@ -1117,3 +1117,65 @@ comment on function public.ai_budget_reserve(text, uuid, text, integer, integer,
   'IA-044/E011: reserva atomica por dono (advisory lock) e idempotente por p_idempotency_key. Reaproveita so reserva VIVA do MESMO dono; chave morta (settled/released/expired/vencida) conta como nova reserva e reativa a linha; chave de outro dono nega.';
 
 -- <<< PARTE RESERVA_DE_IA
+
+-- >>> PARTE PAPEL_PROPRIO
+-- PR #4569: consulta de papel responde sobre quem pergunta
+-- (veio de 20261223130000_x358_oraculo_papeis_proprio_usuario.sql)
+-- has_role, is_admin e is_admin_or_supervisor respondem sobre quem esta chamando; o servidor segue
+-- consultando qualquer pessoa. O banco oficial ja tem exatamente estes corpos (conferidos em
+-- 26/12/2026), mas nenhuma migration do repositorio os trazia: esta parte registra e nao muda nada la.
+CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  SELECT CASE
+    WHEN auth.role() = 'authenticated' AND _user_id IS DISTINCT FROM auth.uid() THEN false
+    ELSE EXISTS (
+      SELECT 1 FROM public.user_roles
+      WHERE user_id = _user_id AND role = _role
+    )
+  END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION public.is_admin(_user_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  SELECT CASE
+    WHEN auth.role() = 'authenticated' AND _user_id IS DISTINCT FROM auth.uid() THEN false
+    ELSE EXISTS (
+      SELECT 1 FROM public.user_roles
+      WHERE user_id = _user_id AND role = 'admin'::public.app_role
+    )
+  END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.is_admin(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(_user_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  SELECT CASE
+    WHEN auth.role() = 'authenticated' AND _user_id IS DISTINCT FROM auth.uid() THEN false
+    ELSE EXISTS (
+      SELECT 1 FROM public.user_roles
+      WHERE user_id = _user_id AND role IN ('admin'::public.app_role, 'supervisor'::public.app_role)
+    )
+  END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.is_admin_or_supervisor(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_admin_or_supervisor(uuid) TO authenticated, service_role;
+
+-- <<< PARTE PAPEL_PROPRIO
