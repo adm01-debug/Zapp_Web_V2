@@ -58,7 +58,9 @@ export function useDeleteTeamMessage() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ messageId, conversationId }: { messageId: string; conversationId: string }) => {
-      const { error } = await supabase.from('team_messages').delete().eq('id', messageId);
+      // ZAPP-21: mensagem do chat interno nunca e apagada de verdade. A RPC marca
+      // `deleted_at`/`deleted_by` e a pagina passa a devolver "Mensagem apagada".
+      const { error } = await supabase.rpc('soft_delete_team_message', { p_message_id: messageId });
       if (error) throw error;
       return { conversationId };
     },
