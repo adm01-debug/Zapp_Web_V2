@@ -198,7 +198,7 @@ export function ChatInputArea(props: ChatInputAreaProps) {
     : guardrailViolations[0]?.message
       ?? (discountGuard.detected ? discountGuard.warningMessage : undefined);
 
-  const connectionBanner = useConnectionHealthBanner(instanceName);
+  const connectionBanner = useConnectionHealthBanner(instanceName, contactId);
   // E02 — janela de manutenção do WhatsApp: trava o envio com o motivo em vez de
   // deixar o agente apertar Enter e a mensagem sumir sem explicação.
   const manutencao = useMensagemBloqueadaPorManutencao(true);

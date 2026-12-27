@@ -14,14 +14,15 @@ import { useAuth } from '@/hooks/auth/useAuth';
 export const copilotSellerSettingsKey = (userId: string | undefined) =>
   ['copilot-seller-settings', userId] as const;
 
-export function useCopilotSellerSettings() {
+/** `enabled: false` enquanto não há painel para a preferência esconder. */
+export function useCopilotSellerSettings(enabled = true) {
   const { user } = useAuth();
   const userId = user?.id;
   const queryClient = useQueryClient();
 
   const query = useQuery({
     queryKey: copilotSellerSettingsKey(userId),
-    enabled: !!userId,
+    enabled: !!userId && enabled,
     staleTime: 60_000,
     queryFn: async (): Promise<boolean> => {
       const { data, error } = await supabase

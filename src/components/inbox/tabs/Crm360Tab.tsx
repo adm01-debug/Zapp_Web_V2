@@ -8,7 +8,7 @@ import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { formatRelativeTime } from '@/lib/formatters';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
-import { useContactCrm360, useContactLeadScore, useAdvanceDealStage } from '@/hooks/crm/useContactCrm360';
+import { useContactCrm360, useContactLeadScore, useEtapasDoFunil, useAdvanceDealStage } from '@/hooks/crm/useContactCrm360';
 import { useContactEnrichedQuery } from '@/hooks/crm/useContactEnrichedData';
 import { useNextBestAction } from '@/hooks/chat/useNextBestAction';
 import { useMyWorkItems } from '@/integrations/promo-tarefas';
@@ -59,6 +59,7 @@ export function Crm360Tab({ conversation, messages, onTabChange }: Crm360TabProp
   const { data: crm360 } = useContactCrm360(contactId);
   const { actions: nextActions } = useNextBestAction(contactId, contactName);
   const { create: createTask } = useMyWorkItems({ contactId });
+  const { data: etapas } = useEtapasDoFunil(!!crm360 && !crm360.currentDeal);
   const { data: extra } = useContactLeadScore(contactId);
   const advanceStage = useAdvanceDealStage(contactId);
   // Endereço/coordenada não vêm em `conversation.contact`: sem o dado enriquecido o editor abria
@@ -175,7 +176,7 @@ export function Crm360Tab({ conversation, messages, onTabChange }: Crm360TabProp
           ) : (
             <div className="flex flex-col items-center gap-2 py-2">
               <ol className="flex items-center gap-1 opacity-50">
-                {(crm360?.stages ?? []).map((stage, i) => (
+                {(etapas ?? []).map((stage, i) => (
                   <li key={stage.id} className="flex items-center gap-1 shrink-0">
                     {i > 0 && <span className="w-4 h-px bg-border" />}
                     <span className="h-7 px-2.5 rounded-full text-2xs font-medium border bg-muted/40 text-muted-foreground border-border whitespace-nowrap">{stage.name}</span>

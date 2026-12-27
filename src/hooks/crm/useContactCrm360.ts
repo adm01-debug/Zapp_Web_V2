@@ -132,31 +132,48 @@ export function aggregateCrm360(
 
 export const contactCrm360Key = (contactId: string | null | undefined) => ['contact-crm-360', contactId] as const;
 
+const etapasDoFunilQuery = {
+  queryKey: ['sales-pipeline-stages'] as const,
+  queryFn: async (): Promise<Crm360Stage[]> => {
+    const { data, error } = await supabase.from('sales_pipeline_stages').select('id, name, position, is_active').order('position');
+    if (error) throw error;
+    return (data ?? []) as Crm360Stage[];
+  },
+  staleTime: 60_000,
+};
+
+/** Etapas do funil para mostrar sem negócio aberto (com negócio, elas já vêm no CRM 360). */
+export function useEtapasDoFunil(enabled: boolean) {
+  return useQuery({ ...etapasDoFunilQuery, enabled });
+}
+
 export function useContactCrm360(contactId: string | null | undefined) {
   return useQuery({
     queryKey: contactCrm360Key(contactId),
-    queryFn: async (): Promise<Crm360Result> => {
+    queryFn: async ({ client }): Promise<Crm360Result> => {
       const cid = contactId as string;
       const ficha = await daFicha(cid, ['contacts', 'sales_deals', 'conversation_events'], contactCrm360Key(contactId), (f) => {
         const negocios = listaInteira(f.sales_deals);
         return negocios && f.conversation_events ? { negocios, eventos: f.conversation_events, tags: f.tags } : undefined;
       });
-      const [dealsRes, stagesRes, tagsRes] = await Promise.all([
+      const [dealsRes, tagsRes] = await Promise.all([
         ficha
           ? { data: ficha.valor.negocios, error: null }
           : supabase.from('sales_deals').select('id, title, value, status, stage_id, expected_close_date, updated_at').eq('contact_id', cid),
-        supabase.from('sales_pipeline_stages').select('id, name, position, is_active').order('position'),
         ficha ? { data: { tags: ficha.valor.tags }, error: null } : supabase.from('contacts').select('tags').eq('id', cid).maybeSingle(),
       ]);
       if (dealsRes.error) throw dealsRes.error;
-      if (stagesRes.error) throw stagesRes.error;
       if (tagsRes.error) throw tagsRes.error;
 
       const deals = (dealsRes.data ?? []) as Crm360Deal[];
       const dealIds = deals.map((d) => d.id);
-      const activitiesRes = dealIds.length
-        ? await supabase.from('deal_activities').select('id, deal_id, activity_type, description, created_at').in('deal_id', dealIds)
-        : { data: [] as Crm360Activity[], error: null };
+      // Contato sem negócio (a maioria) não precisa das etapas nem das atividades para o resumo.
+      const [stages, activitiesRes] = dealIds.length
+        ? await Promise.all([
+          client.fetchQuery(etapasDoFunilQuery),
+          supabase.from('deal_activities').select('id, deal_id, activity_type, description, created_at').in('deal_id', dealIds),
+        ])
+        : [[] as Crm360Stage[], { data: [] as Crm360Activity[], error: null }];
       if (activitiesRes.error) throw activitiesRes.error;
 
       const eventsRes = ficha ? { data: ficha.valor.eventos, error: null } : await supabase
@@ -172,7 +189,7 @@ export function useContactCrm360(contactId: string | null | undefined) {
 
       return aggregateCrm360({
         deals,
-        stages: (stagesRes.data ?? []) as Crm360Stage[],
+        stages,
         tagNames,
         activities: (activitiesRes.data ?? []) as Crm360Activity[],
         events: (eventsRes.data ?? []) as Crm360Event[],

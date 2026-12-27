@@ -17,13 +17,14 @@ export const HELP_QUEUE_KEY = ['copilot-help-queue'] as const;
 /** Postgres: violação de unicidade (já existe pedido aberto desta conversa). */
 const UNIQUE_VIOLATION = '23505';
 
-export function useRequestHelp(contactId: string) {
+/** `enabled: false` enquanto o botão "Chamar gestor" não está na tela. */
+export function useRequestHelp(contactId: string, enabled = true) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
   const aberto = useQuery({
     queryKey: helpRequestKey(contactId),
-    enabled: !!contactId && !!user?.id,
+    enabled: !!contactId && !!user?.id && enabled,
     queryFn: async (): Promise<boolean> => {
       const { data, error } = await supabase
         .from('copilot_help_requests')

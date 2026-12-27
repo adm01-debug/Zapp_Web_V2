@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useConnectionAlertPreferences } from '@/hooks/system/useConnectionAlertPreferences';
 import { useWhatsAppMaintenanceWindow } from '@/hooks/integrations/useWhatsAppMaintenanceWindow';
+import { conexoesAoAbrir } from '@/lib/conexoesAoAbrir';
 import { APP_TIMEZONE } from '@/lib/localDay';
 
 interface DisconnectedInstance {
@@ -23,17 +24,19 @@ export function EvolutionDisconnectBanner() {
   const reduceMotion = useReducedMotion() ?? false;
   // PD-38: o aviso de conexao caida respeita a preferencia do usuario. O TIPO
   // `alert_on_disconnected` e o interruptor mestre (os canais push/e-mail so escolhem
-  // por onde o aviso sai). Enquanto a leitura esta em voo o padrao e LIGADO, igual a
-  // coluna no banco — assim um aviso real nao e escondido por uma resposta pendente.
-  const { preferences } = useConnectionAlertPreferences();
+  // por onde o aviso sai). A faixa espera essa leitura; se ela falhar, vale o padrao
+  // LIGADO, igual a coluna no banco — um aviso real nao some por causa de um erro.
+  // Sem conexao caida nao ha faixa a esconder: a preferencia so e lida quando ha.
+  const { preferences, isLoading: lendoPreferencia } = useConnectionAlertPreferences(disconnected.length > 0);
   // SL-017: a janela de manutenção (proteção contra bloqueio da Meta) aparece
   // ANTES do clique. Só consulta a edge quando a faixa está visível.
   const janela = useWhatsAppMaintenanceWindow(
     disconnected.length > 0 && !dismissed && preferences.alert_on_disconnected,
   );
 
-  const fetchStatus = async () => {
-    const { data, error } = await supabase
+  const fetchStatus = async (aoAbrir = false) => {
+    const lidas = aoAbrir ? await conexoesAoAbrir((conexao) => conexao.status === 'disconnected') : null;
+    const { data, error } = lidas ? { data: lidas, error: null } : await supabase
       .from('whatsapp_connections')
       .select('id, instance_id, phone_number, status')
       .eq('status', 'disconnected');
@@ -48,7 +51,7 @@ export function EvolutionDisconnectBanner() {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-mount padrão do banner, sem estado derivado de props para sincronizar.
-    void fetchStatus();
+    void fetchStatus(true);
   }, []);
 
   // Real-time das mudanças de status. Antes o canal tinha nome FIXO
@@ -113,7 +116,7 @@ export function EvolutionDisconnectBanner() {
   };
 
   // PD-38: tipo desligado, a faixa nao aparece — independentemente do canal.
-  if (disconnected.length === 0 || dismissed || !preferences.alert_on_disconnected) return null;
+  if (disconnected.length === 0 || dismissed || lendoPreferencia || !preferences.alert_on_disconnected) return null;
 
   return (
     <AnimatePresence>

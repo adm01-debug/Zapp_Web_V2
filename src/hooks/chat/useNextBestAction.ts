@@ -59,14 +59,14 @@ export async function fetchNextBestActionSources(contactId: string): Promise<Nex
   const ficha = await daFicha(contactId, ['conversation_sla', 'conversation_memory', 'conversation_tasks'], nextBestActionKey(contactId), (f) => {
     const tarefas = listaInteira(f.conversation_tasks);
     const ciclos = listaInteira(f.conversation_sla);
-    if (!tarefas || !ciclos || f.conversation_memory === undefined) return undefined;
+    if (!tarefas || !ciclos || f.conversation_memory === undefined || !f.ultima_mensagem) return undefined;
     // O ciclo que importa é o mais recente por `created_at` (ver a consulta própria abaixo).
     const ultimo = [...ciclos].sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? ''))[0] ?? null;
-    return { tarefas: tarefas.length, ultimo, memoria: f.conversation_memory };
+    return { tarefas: tarefas.length, ultimo, memoria: f.conversation_memory, mensagem: f.ultima_mensagem[0] ?? null };
   });
 
   const [lastMsgResult, tasksResult, slaResult, memoryResult] = await Promise.all([
-    supabase
+    ficha ? { data: ficha.valor.mensagem, error: null } : supabase
       .from('messages')
       .select('created_at, sender')
       .eq('contact_id', contactId)

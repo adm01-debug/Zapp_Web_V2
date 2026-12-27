@@ -54,7 +54,8 @@ describe('useConversationActions — uma leitura para todas as instâncias', () 
     const telas = Array.from({ length: 5 }, () => renderHook(() => useConversationActions()));
     await waitFor(() => telas.forEach((t) => expect(t.result.current.isFavorite('c-1')).toBe(true)));
     await waitFor(() => telas.forEach((t) => expect(t.result.current.profileId).toBe('profile-1')));
-    expect(['profiles', 'favorite_contacts', 'pinned_conversations', 'conversation_snoozes'].map(contar)).toEqual([1, 1, 1, 1]);
+    // `profiles` 2 vezes: o perfil da sessão e a ficha do atendente (que aqui vem sem fixadas nem adiadas).
+    expect(['profiles', 'favorite_contacts', 'pinned_conversations', 'conversation_snoozes'].map(contar)).toEqual([2, 1, 1, 1]);
     expect(banco.getUser).not.toHaveBeenCalled();
   });
 

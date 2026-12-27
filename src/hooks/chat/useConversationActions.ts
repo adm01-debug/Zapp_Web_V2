@@ -11,6 +11,7 @@ import {
 } from '@/hooks/inbox/conversationArchive';
 import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
 import { queryClient } from '@/lib/queryClient';
+import { daFichaDoAtendente } from '@/lib/fichaDoAtendente';
 import { obterPerfilDaSessao, obterUsuarioDaSessao } from '@/lib/sessaoDoUsuario';
 
 // Bus de sincronização de favoritos — múltiplas instâncias do hook ficam em sync
@@ -106,10 +107,10 @@ export function useConversationActions() {
   }, []);
 
   const loadPinned = useCallback(async (pid: string) => {
-    const data = await lerGuardado(chaveFixadas(pid), () => supabase
-      .from('pinned_conversations')
-      .select('contact_id')
-      .eq('pinned_by', pid));
+    const data = await lerGuardado(chaveFixadas(pid), async () => {
+      const ficha = await daFichaDoAtendente(pid, ['pinned_conversations'], chaveFixadas(pid), (f) => f.pinned_conversations);
+      return ficha ? { data: ficha.valor } : supabase.from('pinned_conversations').select('contact_id').eq('pinned_by', pid);
+    });
     if (data && mountedRef.current) setPinnedIds(new Set(data.map((p) => p.contact_id)));
   }, []);
 
@@ -124,11 +125,14 @@ export function useConversationActions() {
   }, []);
 
   const loadSnoozed = useCallback(async (pid: string) => {
-    const data = await lerGuardado(chaveAdiadas(pid), () => supabase
-      .from('conversation_snoozes')
-      .select('contact_id, snooze_until')
-      .eq('snoozed_by', pid)
-      .gt('snooze_until', new Date().toISOString()));
+    const data = await lerGuardado(chaveAdiadas(pid), async () => {
+      const ficha = await daFichaDoAtendente(pid, ['conversation_snoozes'], chaveAdiadas(pid), (f) => f.conversation_snoozes);
+      return ficha ? { data: ficha.valor } : supabase
+        .from('conversation_snoozes')
+        .select('contact_id, snooze_until')
+        .eq('snoozed_by', pid)
+        .gt('snooze_until', new Date().toISOString());
+    });
     if (data && mountedRef.current) {
       setSnoozes(new Map(data.map((s) => [s.contact_id, new Date(s.snooze_until).getTime()])));
       setAgora(Date.now());

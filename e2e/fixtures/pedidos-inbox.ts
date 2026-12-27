@@ -156,6 +156,14 @@ function filtrar(linhas: Record<string, unknown>[], params: URLSearchParams): Re
   return saida.slice(0, limite);
 }
 
+/** Leitura conjunta da conversa: o PostgREST devolve as tabelas ligadas dentro do contato. */
+function comTabelasLigadas(contato: Record<string, unknown>): Record<string, unknown> {
+  return {
+    ...contato, conversation_memory: null, csat_surveys: [], sales_deals: [], conversation_events: [],
+    conversation_analyses: [], conversation_tasks: [], conexao: CONEXOES.find((c) => c.id === contato.whatsapp_connection_id) ?? null,
+  };
+}
+
 export function enderecoDe(url: string): string {
   const { pathname } = new URL(url);
   const caminho = pathname.replace(/^\//, '');
@@ -182,10 +190,13 @@ async function responder(route: Route): Promise<void> {
     const { paths = [] } = (pedido.postDataJSON() ?? {}) as { paths?: string[] };
     return json(paths.map((path) => ({ path, error: null, signedURL: `/object/sign/${bucket}/${path}?token=t` })));
   }
+  // CRM externo sem cadastro do contato: resposta válida, para a tela não repetir a consulta.
+  if (caminho === '/functions/v1/crm-integration') return json({ data: { found: false }, meta: { record_count: 0, duration_ms: 4, severity: 'ok' } });
   if (caminho.startsWith('/rest/v1/rpc/')) return json(RPCS[caminho.slice('/rest/v1/rpc/'.length)] ?? null);
   if (caminho.startsWith('/rest/v1/')) {
     if (metodo !== 'GET' && metodo !== 'HEAD') return json([], metodo === 'POST' ? 201 : 200);
-    const linhas = filtrar(TABELAS[caminho.slice('/rest/v1/'.length)] ?? [], url.searchParams);
+    let linhas = filtrar(TABELAS[caminho.slice('/rest/v1/'.length)] ?? [], url.searchParams);
+    if (url.searchParams.get('select')?.includes('conversation_memory(')) linhas = linhas.map(comTabelasLigadas);
     const objeto = (pedido.headers()['accept'] ?? '').includes('pgrst.object');
     if (objeto && linhas.length === 0) return json({ code: 'PGRST116', message: 'no rows', details: 'The result contains 0 rows', hint: null }, 406);
     return json(objeto ? linhas[0] : linhas, 200, { 'content-range': linhas.length ? `0-${linhas.length - 1}/${linhas.length}` : '*/0' });

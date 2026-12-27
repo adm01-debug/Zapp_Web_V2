@@ -22,6 +22,8 @@ function consultaQueResolve(data: unknown[] = []) {
   return builder;
 }
 
+// Aqui interessa a leitura própria; a leitura conjunta da abertura tem teste em `leiturasAoAbrir`.
+vi.mock('@/lib/conexoesAoAbrir', () => ({ conexoesAoAbrir: async () => null }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mockFrom } }));
 vi.mock('@/providers/CallSessionProvider', () => ({
   useCallSession: () => ({ sipStatus: 'idle', sipReason: null, micReason: null }),

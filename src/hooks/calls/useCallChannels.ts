@@ -17,6 +17,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useCallSession } from '@/providers/CallSessionProvider';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { conexoesAoAbrir } from '@/lib/conexoesAoAbrir';
 import { lerPapeisDaSessao } from '@/hooks/system/useAppBootstrap';
 import type { SipStatus } from '@/hooks/sip/useSipConnection';
 import { type ChannelCapability, type CapabilityReason } from '@/lib/calls/capabilities';
@@ -285,6 +286,12 @@ export function useCallChannels(options?: {
       try {
         // T30: dentro do inbox a consulta busca a linha DA CONVERSA — a `is_default`
         // é só o caso de fora do inbox (ou de linha da conversa invisível por RLS).
+        const padrao = connectionId ? null : await conexoesAoAbrir((conexao) =>
+          conexao.is_default === true && !(conexao.name ?? '').toLowerCase().startsWith(PREFIXO_E2E.toLowerCase()));
+        if (padrao) {
+          if (ativo) setWhatsapp(padrao.slice(0, 1));
+          return;
+        }
         const consulta = supabase
           .from('whatsapp_connections')
           .select('id, name, status, is_default')

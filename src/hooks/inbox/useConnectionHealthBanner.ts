@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { daFicha } from '@/lib/fichaDaConversa';
 
 /**
  * Regra dos três níveis (docs/contexto/regras/manual/regras.md §4.2): o atendente
@@ -54,14 +55,21 @@ async function fetchHealth(instanceName: string): Promise<HealthRow | null> {
   return (data as HealthRow | null) ?? null;
 }
 
-export function useConnectionHealthBanner(instanceName: string | undefined): ConnectionBanner {
+/** `contactId`: a primeira leitura, ao abrir a conversa, aproveita a conexão que veio com ela. */
+export function useConnectionHealthBanner(instanceName: string | undefined, contactId?: string): ConnectionBanner {
   const [banner, setBanner] = useState<ConnectionBanner>(OK);
 
   useEffect(() => {
     let active = true;
+    let primeira = true;
     const load = async () => {
       // Sem instância resolvida não há o que consultar: volta ao estado neutro.
-      const row = instanceName ? await fetchHealth(instanceName).catch(() => null) : null;
+      const ficha = primeira && instanceName && contactId
+        ? await daFicha(contactId, ['whatsapp_connections'], ['connection-health', instanceName], (f) =>
+          (f.conexao?.instance_id === instanceName ? f.conexao : undefined))
+        : null;
+      primeira = false;
+      const row = ficha?.valor ?? (instanceName ? await fetchHealth(instanceName).catch(() => null) : null);
       // Leitura que falhou (rede/RLS) devolve null = sem aviso, nunca estado inventado.
       if (active) setBanner(classifyConnectionHealth(row));
     };
@@ -72,7 +80,7 @@ export function useConnectionHealthBanner(instanceName: string | undefined): Con
       active = false;
       clearInterval(timer);
     };
-  }, [instanceName]);
+  }, [instanceName, contactId]);
 
   return banner;
 }

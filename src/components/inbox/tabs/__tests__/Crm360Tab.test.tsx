@@ -28,6 +28,7 @@ vi.mock('../../contact-details/EditContactDialog', () => ({
 vi.mock('@/hooks/crm/useContactCrm360', () => ({
   useContactCrm360: (...args: unknown[]) => mockUseContactCrm360(...args),
   useContactLeadScore: (...args: unknown[]) => mockUseContactLeadScore(...args),
+  useEtapasDoFunil: () => ({ data: [] }),
   useAdvanceDealStage: () => ({ mutate: mockAdvanceMutate, isPending: false }),
 }));
 

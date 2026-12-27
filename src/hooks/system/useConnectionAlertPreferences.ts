@@ -51,7 +51,7 @@ export function shouldNotifyConnectionAlert(
   return kind === 'degraded' ? preferences.alert_on_degraded : preferences.alert_on_disconnected;
 }
 
-export function useConnectionAlertPreferences() {
+export function useConnectionAlertPreferences(enabled = true) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const userId = user?.id ?? null;
@@ -59,7 +59,7 @@ export function useConnectionAlertPreferences() {
 
   const { data: row, isLoading, isError } = useQuery({
     queryKey,
-    enabled: !!userId,
+    enabled: !!userId && enabled,
     queryFn: async () => {
       const { data, error } = await supabase
         .from('connection_alert_preferences')

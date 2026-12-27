@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 import { getLogger } from '@/lib/logger';
+import { descartarFicha } from '@/lib/fichaDaConversa';
 import { MessageRow } from '@/types/chat';
 import { ContactRow } from '@/types/contact';
 import { RealtimeService } from '@/services/realtime.service';
@@ -111,6 +112,7 @@ export function useRealtimeMessages() {
       const newMessage = normalizeMessage(payload.new as RealtimeMessage);
       if (!newMessage.contact_id) return;
 
+      descartarFicha(newMessage.contact_id);
       liveRevisionRef.current += 1;
       const existingConversation = conversationsRef.current.find((c) => c.contact.id === newMessage.contact_id);
       if (!existingConversation) { void hydrateConversationForMessage(newMessage); return; }
@@ -140,6 +142,7 @@ export function useRealtimeMessages() {
     (payload: RealtimePostgresChangesPayload<ConversationContact>) => {
       const updatedContact = payload.new as ConversationContact;
       if (!updatedContact?.id) return;
+      descartarFicha(updatedContact.id, 'contacts');
       // Sem isso, um fetchConversations em voo (disparado por handleSendMessage,
       // por exemplo) sobrescrevia esse UPDATE ao resolver: fetchConversations só
       // preserva eventos ao vivo quando liveRevisionRef mudou durante o request

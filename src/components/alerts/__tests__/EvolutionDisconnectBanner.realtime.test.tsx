@@ -29,6 +29,8 @@ const h = vi.hoisted(() => ({
   linhasDesconectadas: [] as Array<{ id: string; instance_id: string; phone_number: string | null; status: string }>,
 }));
 
+// Aqui interessa a leitura própria; a leitura conjunta da abertura tem teste em `leiturasAoAbrir`.
+vi.mock('@/lib/conexoesAoAbrir', () => ({ conexoesAoAbrir: async () => null }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => {

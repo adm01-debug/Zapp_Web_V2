@@ -37,9 +37,10 @@ export default function RadarLive({ contactId, onDraftText, className, lastConta
   const live = useLiveSuggestions(session?.id ?? null, refreshSession);
   const panel = useRadarPanel(user?.id, contactId);
   // CV-116: opt-out do vendedor esconde o painel (o gatilho do banco já não gera tick).
-  const { optedIn } = useCopilotSellerSettings();
+  // Sem sessão do copiloto não há painel: a preferência e o pedido de ajuda só são lidos com ela.
+  const { optedIn, isLoading: lendoPreferencia } = useCopilotSellerSettings(!!session);
   // CV-123: "Chamar gestor" abre um pedido de ajuda com o briefing do RADAR.
-  const ajuda = useRequestHelp(contactId);
+  const ajuda = useRequestHelp(contactId, !!session);
   // Supervisor/admin é quem atende o pedido: não chama a si mesmo.
   const { isSupervisor } = useUserRole();
 
@@ -74,7 +75,7 @@ export default function RadarLive({ contactId, onDraftText, className, lastConta
     }
   }, [sugestoes, isDnd, pushInsight]);
 
-  if (!optedIn || !session) return null;
+  if (!session || lendoPreferencia || !optedIn) return null;
 
   // "Antes nesta conversa" = o que JA saiu de cena. O que ainda esta no painel nao
   // se repete aqui. O bloco e renderizado DENTRO do RadarPanel: no desktop o painel

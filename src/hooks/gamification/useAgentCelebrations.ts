@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import { getLogger } from '@/lib/logger';
+import { daFichaDoAtendente, JANELA_CONQUISTAS } from '@/lib/fichaDoAtendente';
 import { perfilDaSessaoQuery } from '@/lib/sessaoDoUsuario';
 import { lerAgentStats } from './lerAgentStats';
 import type { Achievement, AgentStats } from './types';
@@ -21,8 +22,6 @@ const log = getLogger('AgentCelebrations');
 
 /** Tópico exclusivo por instância: dois consumidores ao vivo não dividem canal. */
 const CAMAS_BASE = 'agente-celebracoes';
-/** Janela olhada ao ressincronizar: só o que ainda pode virar festa na tela. */
-const JANELA_CONQUISTAS = 20;
 
 export interface AchievementCelebration {
   kind: 'achievement';
@@ -170,8 +169,9 @@ export function useAgentCelebrations(
     const TOLERANCIA_RELOGIO_MS = 2000;
     const marcoMontagem = Date.now();
     void (async () => {
+      const ficha = await daFichaDoAtendente(profileId, ['agent_achievements'], ['agent-achievements-baseline', profileId], (f) => f.agent_achievements);
       const [conquistas, stats] = await Promise.all([
-        supabase
+        ficha ? { data: ficha.valor, error: null } : supabase
           .from('agent_achievements')
           .select('*')
           .eq('profile_id', profileId)
