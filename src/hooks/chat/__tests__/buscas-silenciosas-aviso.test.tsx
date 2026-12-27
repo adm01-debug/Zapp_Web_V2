@@ -27,6 +27,7 @@ function mediaChain(table: string): unknown {
     eq: () => chain,
     order: () => chain,
     limit: () => chain,
+    range: () => chain,
     maybeSingle: () => chain,
     update: () => chain,
     delete: () => chain,
@@ -86,7 +87,7 @@ describe('useForwardMessage — busca de contatos que falha avisa', () => {
 
     await waitFor(() => expect(mocks.toast).toHaveBeenCalled());
     expect(mocks.toast).toHaveBeenCalledWith({
-      title: 'Nao foi possivel carregar os contatos',
+      title: 'Não foi possível carregar os contatos',
       description: 'A lista ficou vazia. Tente novamente.',
       variant: 'destructive',
     });
@@ -135,7 +136,7 @@ describe('useMessageTemplates — busca que falha avisa', () => {
     });
 
     expect(mocks.toast).toHaveBeenCalledWith({
-      title: 'Nao foi possivel carregar os templates',
+      title: 'Não foi possível carregar os templates',
       description: 'A lista ficou vazia. Tente novamente.',
       variant: 'destructive',
     });

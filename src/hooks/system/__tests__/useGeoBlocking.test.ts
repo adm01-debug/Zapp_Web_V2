@@ -460,12 +460,10 @@ describe('useGeoBlocking — handleRemoveCountry', () => {
   });
 });
 
-describe('useGeoBlocking — defeitos encontrados (não corrigidos neste cartão)', () => {
-  // BUG: o PostgREST devolve falha de RLS/leitura em `error`, não como exceção.
-  // `fetchData` só trata exceção (catch), então uma leitura negada por RLS:
-  // (1) não avisa o operador e (2) grava lista vazia por cima da lista já
-  // carregada — a tela passa a dizer "nenhum país" quando a leitura foi barrada.
-  it.fails('erro de RLS na leitura deveria avisar e preservar a lista já carregada', async () => {
+describe('useGeoBlocking — leitura barrada', () => {
+  // O PostgREST devolve falha de RLS/leitura em `error`, não como exceção: a leitura
+  // barrada tem de avisar e não pode gravar lista vazia por cima da já carregada.
+  it('erro de RLS na leitura avisa e preserva a lista já carregada', async () => {
     enfileirarCiclo(SETTINGS, [BRASIL], [EUA]);
     const { result } = await montar();
     expect(result.current.allowedCountries.map((c) => c.id)).toEqual(['ac-1']);

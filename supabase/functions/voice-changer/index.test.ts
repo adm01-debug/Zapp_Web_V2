@@ -5,7 +5,7 @@
 // Refazer 1 (R1): dois testes a mais, um por ponto da recusa —
 //   R1 ponto 1: 200 com corpo que quebra no meio do download -> 500 (nunca 200
 //     vazio) + linha do ledger com status 'error';
-//   R1 ponto 2: campo `audio` como TEXTO -> 400 igual ao ausente.
+//   R1 ponto 2: campo `audio` como TEXTO -> 422 igual ao ausente.
 //
 // IA-009 / SL-010b: kill switch de capacidade de voz lido no SERVIDOR e ANTES de
 // reservar limite ou tocar o provedor — os testes "kill switch" abaixo provam os
@@ -228,7 +228,7 @@ Deno.test("G3: upload maior que o teto no size real -> 413 (content-length mente
   });
 });
 
-Deno.test("G3: arquivo vazio -> 400 e não toca o provedor", async () => {
+Deno.test("G3: arquivo vazio -> 422 e não toca o provedor", async () => {
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_OK);
     try {
@@ -236,7 +236,7 @@ Deno.test("G3: arquivo vazio -> 400 e não toca o provedor", async () => {
       form.append("audio", new File([], "vazio.ogg", { type: "audio/ogg" }));
       form.append("voice_preset", "grave");
       const res = await handleVoiceChanger(makeRequest(form));
-      assert(res.status === 400, `esperado 400, veio ${res.status}`);
+      assert(res.status === 422, `esperado 422, veio ${res.status}`);
       assert(
         callsTo(stub.calls, PROVIDER).length === 0,
         "arquivo vazio não pode chegar ao provedor pago",
@@ -272,12 +272,12 @@ Deno.test("G3: blob que só DIZ ser áudio -> 415 e não toca o provedor", async
   });
 });
 
-Deno.test("G3: preset fora do catálogo -> 400 ANTES do provedor", async () => {
+Deno.test("G3: preset fora do catálogo -> 422 ANTES do provedor", async () => {
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_OK);
     try {
       const res = await handleVoiceChanger(makeRequest(validForm("preset_que_nao_existe")));
-      assert(res.status === 400, `esperado 400, veio ${res.status}`);
+      assert(res.status === 422, `esperado 422, veio ${res.status}`);
       assert(
         callsTo(stub.calls, PROVIDER).length === 0,
         "preset inválido não pode virar chamada paga",
@@ -480,22 +480,22 @@ Deno.test("R1 ponto 1 (variante): 200 com corpo VAZIO -> 500 (nunca 200 vazio) +
   });
 });
 
-Deno.test("R1 ponto 2: campo `audio` como TEXTO -> 400 igual ao ausente (sem 500)", async () => {
+Deno.test("R1 ponto 2: campo `audio` como TEXTO -> 422 igual ao ausente (sem 500)", async () => {
   await withEnv(ENV_OK, async () => {
     // String é truthy: o `!audioFile` antigo deixava passar e o `file.slice`
-    // estourava em 500 genérico. `instanceof File` barra com 400 claro.
+    // estourava em 500 genérico. `instanceof File` barra com 422 claro.
     const stub = withFetch(ROTAS_OK);
     try {
       const form = new FormData();
       form.append("audio", "sou-texto-nao-arquivo");
       form.append("voice_preset", "grave");
       const res = await handleVoiceChanger(makeRequest(form));
-      assert(res.status === 400, `esperado 400, veio ${res.status}`);
-      const body = await res.json() as { error?: string };
+      assert(res.status === 422, `esperado 422, veio ${res.status}`);
+      const body = await res.json() as { error?: { fields?: Array<{ path: string; message: string }> } };
       assert(
-        typeof body.error === "string" &&
-          body.error.includes("Arquivo de áudio é obrigatório"),
-        `esperado 400 claro de áudio obrigatório, veio: ${JSON.stringify(body)}`,
+        body.error?.fields?.[0]?.path === "audio" &&
+          body.error.fields[0].message.includes("Arquivo de áudio é obrigatório"),
+        `esperado 422 claro de áudio obrigatório, veio: ${JSON.stringify(body)}`,
       );
       assert(
         callsTo(stub.calls, PROVIDER).length === 0,
@@ -507,14 +507,14 @@ Deno.test("R1 ponto 2: campo `audio` como TEXTO -> 400 igual ao ausente (sem 500
   });
 });
 
-Deno.test("R1 ponto 2 (ausente): sem campo `audio` -> 400", async () => {
+Deno.test("R1 ponto 2 (ausente): sem campo `audio` -> 422", async () => {
   await withEnv(ENV_OK, async () => {
     const stub = withFetch(ROTAS_OK);
     try {
       const form = new FormData();
       form.append("voice_preset", "grave");
       const res = await handleVoiceChanger(makeRequest(form));
-      assert(res.status === 400, `esperado 400, veio ${res.status}`);
+      assert(res.status === 422, `esperado 422, veio ${res.status}`);
       assert(
         callsTo(stub.calls, PROVIDER).length === 0,
         "sem áudio nada pode chegar ao provedor pago",

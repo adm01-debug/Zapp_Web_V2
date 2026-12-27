@@ -3,6 +3,7 @@ import { render, waitFor } from '@testing-library/react';
 import { EntradaDeepLinkZapp } from '@/components/system/EntradaDeepLinkZapp';
 import { consumirBroadcastPendente, limparBroadcastPendente } from '@/lib/broadcastPendente';
 import { openContactChat } from '@/lib/openContactChat';
+import { buscarRascunhoDoLink } from '@/lib/rascunhoDeepLink';
 
 /**
  * Consumo do link externo (Promo Finance → Zapp).
@@ -25,6 +26,8 @@ vi.mock('@/integrations/supabase/client', () => {
   chain.limit = () => Promise.resolve({ data: linhas, error: null });
   return { supabase: { from: () => chain } };
 });
+
+vi.mock('@/lib/rascunhoDeepLink', () => ({ buscarRascunhoDoLink: vi.fn() }));
 
 vi.mock('@/lib/openContactChat', () => ({ openContactChat: vi.fn() }));
 
@@ -90,6 +93,57 @@ describe('EntradaDeepLinkZapp', () => {
 
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('groups'));
     expect(consumirBroadcastPendente()).toEqual({ grupos: [GRUPO], texto: 'Aviso geral', meta: { origem: 'loggi', ref: 'COT-42' } });
+  });
+
+  // Caso que este teste protege: o emissor manda `draft_url` e espera que o texto
+  // chegue no compositor, sem o conteudo passar pela URL.
+  it('busca o rascunho em draft_url quando o texto nao vem na URL', async () => {
+    linhas = [{ id: CONTATO, phone: '5564999991234' }];
+    vi.mocked(buscarRascunhoDoLink).mockResolvedValue('Ola Joaquim, sua cobranca vence amanha');
+    const rascunho = 'https://finance.example/api/rascunho/42';
+    irPara(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(rascunho)}&origem=finance&ref=42`);
+    render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
+
+    await waitFor(() =>
+      expect(openContactChat).toHaveBeenCalledWith(CONTATO, {
+        rascunho: 'Ola Joaquim, sua cobranca vence amanha',
+      }),
+    );
+    expect(buscarRascunhoDoLink).toHaveBeenCalledWith(rascunho, 'finance', '42');
+    expect(window.location.search).not.toContain('draft_url');
+  });
+
+  it('nao busca o rascunho quando o texto ja veio na URL', async () => {
+    linhas = [{ id: CONTATO, phone: '5564999991234' }];
+    irPara(`?view=inbox&telefone=64999991234&texto=oi&draft_url=${encodeURIComponent('https://finance.example/api/r/1')}`);
+    render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
+
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: 'oi' }));
+    expect(buscarRascunhoDoLink).not.toHaveBeenCalled();
+  });
+
+  it('abre a conversa vazia, sem erro na tela, quando o rascunho falha', async () => {
+    linhas = [{ id: CONTATO, phone: '5564999991234' }];
+    vi.mocked(buscarRascunhoDoLink).mockResolvedValue(null);
+    irPara(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent('https://finance.example/api/r/1')}`);
+    render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
+
+    await waitFor(() => expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: null }));
+    expect(toastErro).not.toHaveBeenCalled();
+  });
+
+  it('leva o rascunho buscado para o broadcast dos grupos', async () => {
+    vi.mocked(buscarRascunhoDoLink).mockResolvedValue('Aviso do rascunho');
+    irPara(`?view=groups&grupos=${GRUPO}&draft_url=${encodeURIComponent('https://finance.example/api/r/2')}&origem=loggi`);
+    const onNavigate = vi.fn();
+    render(<EntradaDeepLinkZapp onNavigate={onNavigate} />);
+
+    await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('groups'));
+    expect(consumirBroadcastPendente()).toEqual({
+      grupos: [GRUPO],
+      texto: 'Aviso do rascunho',
+      meta: { origem: 'loggi', ref: null },
+    });
   });
 
   it('ignora link sem destinatário', async () => {

@@ -1,7 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
+
+// CV-087: o Radar lê o estado do contato (useContactCrmAttributes, React Query)
+// para a estimativa de frete. Dublado para não exigir QueryClientProvider.
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
 
 describe('CV-102/117/121 — tom, viés e supervisor de insights no RADAR fases 8-15', () => {
   it('mensagem do cliente com sinais de raiva mostra o tom detectado', () => {
