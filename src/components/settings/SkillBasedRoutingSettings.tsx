@@ -10,6 +10,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { LoadErrorNotice } from '@/components/ui/load-error-notice';
 import { toast } from '@/hooks/ui/use-toast';
 import { invalidateContactsAggregates } from '@/hooks/crm/contactsAggregates';
 import { Plus, X, Brain, Users, Star, Sparkles, Loader2 } from 'lucide-react';
@@ -29,47 +30,57 @@ export function SkillBasedRoutingSettings() {
   const [newQueueMinLevel, setNewQueueMinLevel] = useState(1);
   const [newSkillLevel, setNewSkillLevel] = useState(3);
 
-  const { data: profiles = [] } = useQuery({
+  const profilesQuery = useQuery({
     queryKey: ['profiles-for-skills'],
     queryFn: async () => {
-      const { data } = await supabase.from('profiles').select('id, name').eq('is_active', true);
+      const { data, error } = await supabase.from('profiles').select('id, name').eq('is_active', true);
+      if (error) throw error;
       return data || [];
     },
-  });
+  });  const profiles = profilesQuery.data ?? [];
 
-  const { data: queues = [] } = useQuery({
+
+  const queuesQuery = useQuery({
     queryKey: ['queues-for-skills'],
     queryFn: async () => {
-      const { data } = await supabase.from('queues').select('id, name, color').eq('is_active', true);
+      const { data, error } = await supabase.from('queues').select('id, name, color').eq('is_active', true);
+      if (error) throw error;
       return data || [];
     },
-  });
+  });  const queues = queuesQuery.data ?? [];
 
-  const { data: agentSkills = [] } = useQuery({
+
+  const agentSkillsQuery = useQuery({
     queryKey: ['agent-skills', selectedProfile],
     queryFn: async () => {
       if (!selectedProfile) return [];
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('agent_skills')
         .select('*')
         .eq('profile_id', selectedProfile);
+      if (error) throw error;
       return data || [];
     },
     enabled: !!selectedProfile,
-  });
+  });  const agentSkills = agentSkillsQuery.data ?? [];
 
-  const { data: queueSkills = [] } = useQuery({
+
+  const queueSkillsQuery = useQuery({
     queryKey: ['queue-skills', selectedQueue],
     queryFn: async () => {
       if (!selectedQueue) return [];
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('queue_skill_requirements')
         .select('*')
         .eq('queue_id', selectedQueue);
+      if (error) throw error;
       return data || [];
     },
     enabled: !!selectedQueue,
-  });
+  });  const queueSkills = queueSkillsQuery.data ?? [];
+
+
+  const failedQueries = [profilesQuery, queuesQuery, agentSkillsQuery, queueSkillsQuery].filter((q) => q.isError);
 
   const addSkill = useMutation({
     mutationFn: async ({ profileId, skillName, level }: { profileId: string; skillName: string; level: number }) => {
@@ -200,6 +211,13 @@ export function SkillBasedRoutingSettings() {
           Configure habilidades dos agentes e requisitos das filas para distribuição inteligente.
         </p>
       </div>
+
+      {failedQueries.length > 0 && (
+        <LoadErrorNotice
+          message="Parte das habilidades não carregou. As listas abaixo podem estar incompletas."
+          onRetry={() => failedQueries.forEach((q) => void q.refetch())}
+        />
+      )}
 
       {/* Agent Skills Section */}
       <Card>
