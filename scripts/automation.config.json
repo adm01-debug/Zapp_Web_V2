@@ -7650,6 +7650,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-f568759d6d9f2f06",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-template-version-guard.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/talkx-template-version-guard.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-b1c8d4fbbba8bfbf",
       "kind": "legacy",
       "files": [

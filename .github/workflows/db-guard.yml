@@ -772,6 +772,17 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-template-second-update-snapshot.test.sh
 
+      # PLPG-01: o gatilho do historico converte a assinatura da RPC canonica para
+      # regprocedure; a x096 mudou a assinatura e o salvar/excluir de modelo passou a
+      # falhar com 42883. O harness descobre sozinho as migrations que definem essas
+      # funcoes, edita pela assinatura atual e prova a checagem de dono no salvamento
+      # com nota.
+      - name: Provar salvar e excluir modelo Talk X com historico (PLPG-01)
+        env:
+          TALKX_VERSION_GUARD_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-template-version-guard.test.sh
+
       - name: Simular correção forward-only da FK saved_by do Talk X
         env:
           TALKX_HISTORY_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}

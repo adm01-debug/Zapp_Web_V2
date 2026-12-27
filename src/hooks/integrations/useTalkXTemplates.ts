@@ -272,7 +272,7 @@ export function useTalkXTemplates() {
       if (error) throw error;
       unwrapTalkXRpc(data);
     },
-    onSuccess: () => { invalidate(); toast.success('Template excluído'); },
+    onSuccess: () => { invalidate(); toast.success('Template movido para Arquivados'); },
     onError: (e: Error) => toast.error(templateDeleteErrorMessage(e)),
   });
 
