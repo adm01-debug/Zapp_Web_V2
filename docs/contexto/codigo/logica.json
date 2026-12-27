@@ -432,6 +432,7 @@
     "build_function_callers",
     "callers_status_table",
     "code",
+    "cron_leitura_restrita",
     "diff_fingerprints",
     "dumps",
     "env_int",
@@ -501,7 +502,7 @@
     "valid_previous_snapshot",
     "write"
    ],
-   "linhas": 1802,
+   "linhas": 1837,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3373,7 +3374,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_modulos": [
     "components/reports",
     "components/settings",
@@ -7588,7 +7589,7 @@
     "hooks/integrations",
     "lib/journey"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   }
  ]

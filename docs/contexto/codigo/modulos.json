@@ -964,7 +964,7 @@
    "modulo": "components/calls",
    "arquivos": 32,
    "testes": 37,
-   "linhas": 3642,
+   "linhas": 3643,
    "itens_menu": [
     "Telefonia"
    ],
@@ -2551,7 +2551,7 @@
    "modulo": "components/email",
    "arquivos": 8,
    "testes": 18,
-   "linhas": 2213,
+   "linhas": 2215,
    "itens_menu": [
     "Email"
    ],
@@ -3027,8 +3027,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 282,
-   "testes": 378,
-   "linhas": 50027,
+   "testes": 379,
+   "linhas": 50103,
    "itens_menu": [
     "Chat"
    ],
@@ -4320,6 +4320,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -4466,6 +4467,7 @@
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
+    "useStableCallback",
     "useStallDetector",
     "useStickerPicker",
     "useSubmitObjectionSuggestion",
@@ -5553,7 +5555,7 @@
    "modulo": "components/multiplix",
    "arquivos": 5,
    "testes": 25,
-   "linhas": 2715,
+   "linhas": 2755,
    "itens_menu": [
     "Multiplix"
    ],
@@ -5563,6 +5565,7 @@
    "rotas_http": [],
    "componentes": 5,
    "hooks_locais": [
+    "useAnimationFrame",
     "useAudienceEstimate",
     "useAudiencePage",
     "useAuth",
@@ -5572,6 +5575,7 @@
     "useContactsSearch",
     "useCreateMultiplixDispatch",
     "useDebouncedCallback",
+    "useIdleCallback",
     "useLayoutContext",
     "useMessageUpdateBatcher",
     "useMultiplixAudienceApply",
@@ -5581,6 +5585,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -5604,6 +5609,7 @@
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
+    "useStableCallback",
     "useTalkXMediaUrl",
     "useTalkXSegments",
     "useTalkXServiceStatus",
@@ -7449,7 +7455,7 @@
    "modulo": "components/queues",
    "arquivos": 17,
    "testes": 18,
-   "linhas": 2525,
+   "linhas": 2534,
    "itens_menu": [
     "Filas",
     "SLA"
@@ -7740,7 +7746,7 @@
    "modulo": "components/security",
    "arquivos": 28,
    "testes": 35,
-   "linhas": 5406,
+   "linhas": 5407,
    "itens_menu": [
     "Auditoria",
     "Segurança"
@@ -8329,7 +8335,7 @@
    "modulo": "components/talkx",
    "arquivos": 143,
    "testes": 216,
-   "linhas": 32980,
+   "linhas": 32989,
    "itens_menu": [
     "Campanhas"
    ],
@@ -8644,7 +8650,7 @@
    "modulo": "components/team-chat",
    "arquivos": 30,
    "testes": 40,
-   "linhas": 5050,
+   "linhas": 5056,
    "itens_menu": [
     "Teams"
    ],
@@ -10638,7 +10644,7 @@
    "modulo": "hooks/chat",
    "arquivos": 54,
    "testes": 57,
-   "linhas": 9633,
+   "linhas": 9636,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14413,6 +14419,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -14578,6 +14585,7 @@
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
+    "useStableCallback",
     "useStallDetector",
     "useStickerPicker",
     "useSubmitObjectionSuggestion",
@@ -17411,6 +17419,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -17568,6 +17577,7 @@
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
+    "useStableCallback",
     "useStallDetector",
     "useStickerPicker",
     "useSubmitObjectionSuggestion",
@@ -19083,6 +19093,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -19246,6 +19257,7 @@
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
+    "useStableCallback",
     "useStallDetector",
     "useStickerPicker",
     "useSubmitObjectionSuggestion",

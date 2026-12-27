@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5081)",
+   "TypeScript (5082)",
    "Markdown (4081)",
    "SQL (3221)",
    "JSON (1945)",
@@ -2061,6 +2061,10 @@
     "arquivos": 7
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 6
+   },
+   {
     "host": "fixture.invalid",
     "arquivos": 6
    },
@@ -2074,10 +2078,6 @@
    },
    {
     "host": "db.invalid",
-    "arquivos": 5
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 5
    },
    {
@@ -3086,11 +3086,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 181
+    "ocorrencias": 182
    },
    {
     "papel": "status",
-    "ocorrencias": 149
+    "ocorrencias": 150
    },
    {
     "papel": "admin",
@@ -3122,7 +3122,7 @@
    },
    {
     "papel": "button",
-    "ocorrencias": 20
+    "ocorrencias": 21
    },
    {
     "papel": "region",
@@ -3225,6 +3225,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "slider",
+    "ocorrencias": 4
+   },
+   {
     "papel": "vendor",
     "ocorrencias": 4
    },
@@ -3258,10 +3262,6 @@
    },
    {
     "papel": "separator",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "slider",
     "ocorrencias": 3
    },
    {

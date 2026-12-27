@@ -968,7 +968,7 @@
    "hooks_exportados": [
     "useFileUploadLogic"
    ],
-   "linhas": 428,
+   "linhas": 451,
    "dominio": "components/inbox",
    "tabelas": [
     "messages"
@@ -4459,7 +4459,7 @@
    "hooks_exportados": [
     "useForwardMessage"
    ],
-   "linhas": 307,
+   "linhas": 310,
    "dominio": "hooks/chat",
    "tabelas": [
     "contacts",
@@ -10378,8 +10378,10 @@
     "useStableCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/multiplix/MultiplixView.tsx"
+   ],
    "coberto_por_testes": 1
   },
   {

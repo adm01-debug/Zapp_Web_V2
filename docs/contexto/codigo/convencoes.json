@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2389)",
+   "co-localizado (__tests__) (2390)",
    "outro (268)",
    "co-localizado (*.test) (235)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(seguranca): antivírus próprio (ClamAV) na varredura de anexos (E019) (#4558)",
-   "feat(seguranca): registra encaminhamento externo de telefone e e-mail do contato (resgate PR #4264) (#4364)",
-   "resgate: fix(ci): secdef guard cria as roles de fixture so quando ausentes (#4497)",
-   "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)",
-   "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)"
+   "fix(e2e): botão de vista de contatos por nome acessível, não por title (#4623)",
+   "O contexto gerado dizia que não há cron nenhum, e há 54 ativos (#4339)",
+   "fix(inbox): falha de agendamento e de anexo nao pode virar sucesso (E008) (#4551)",
+   "fix(inbox): encaminhar acha qualquer contato, não só os 1.000 primeiros (#4595)",
+   "resgate: On main: wip-outra-sessao-202611201739 (#4542)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

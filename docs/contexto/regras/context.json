@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5fa7b86f838af539c3059048d0e6d56a02b99465",
+  "sha": "bf8cd928631b387293b9ac17615c36c4c2709c81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-26 16:48 UTC",
-  "files_total": 15531,
-  "code_files": 8939,
-  "code_lines": 1366126
+  "generated_at": "2026-12-27 00:01 UTC",
+  "files_total": 15532,
+  "code_files": 8940,
+  "code_lines": 1366634
  },
  "version": "1.3.2",
- "facts_hash": "a91b84129200e244",
+ "facts_hash": "f40979c102c97537",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,7 +373,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3221,
-   ".tsx": 2748,
+   ".tsx": 2749,
    ".ts": 2328,
    ".mjs": 515,
    ".py": 125,
@@ -90033,7 +90033,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2534,
+  "components_count": 2535,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -93554,7 +93554,7 @@
   {
    "module": "scripts",
    "files": 525,
-   "lines": 111320,
+   "lines": 111451,
    "tables": [
     "a",
     "alem_do_limite",
@@ -93891,8 +93891,8 @@
   },
   {
    "module": "src/components",
-   "files": 2532,
-   "lines": 427208,
+   "files": 2533,
+   "lines": 427563,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94243,7 +94243,7 @@
   {
    "module": "src/hooks",
    "files": 1220,
-   "lines": 193445,
+   "lines": 193467,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -111332,6 +111332,10 @@
    {
     "file": "src/components/inbox/ConversationSummary.tsx",
     "msg": "O período selecionado precisa ter pelo menos 10 mensagens."
+   },
+   {
+    "file": "src/components/inbox/FileUploader.tsx",
+    "msg": ">\n              <p className="
    },
    {
     "file": "src/components/inbox/ImagePreview.tsx",
@@ -138014,6 +138018,11 @@
     "value": "60"
    },
    {
+    "file": "src/components/inbox/ForwardMessageDialog.tsx",
+    "name": "MAX_VISIBLE_CONTACTS",
+    "value": "100"
+   },
+   {
     "file": "src/components/inbox/MediaVolumeControl.tsx",
     "name": "LOW_VOLUME_THRESHOLD",
     "value": "30"
@@ -149090,6 +149099,36 @@
     "file": "src/components/multiplix/MultiplixView.tsx",
     "field": "status",
     "value": "scheduled",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "field": "status",
+    "value": "saving",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "field": "status",
+    "value": "saved",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/multiplix/MultiplixView.tsx",
+    "field": "status",
+    "value": "idle",
     "kind": "compara"
    },
    {
@@ -164633,6 +164672,10 @@
    {
     "file": "src/components/inbox/TypingIndicator.tsx",
     "line": "transition={reduceMotion ? { duration: 0 } : { duration: 0.8, repeat: Infinity, delay: i * 0.2 }}"
+   },
+   {
+    "file": "src/components/inbox/useFileUploadLogic.ts",
+    "line": "// travada em 0%, o upload roda como indeterminado: fase propria, sem percentual falso."
    },
    {
     "file": "src/components/inbox/chat/MessageBubbleUnsupported.tsx",
@@ -183873,6 +183916,14 @@
     "name": "nunca deixa o botão só de ícone sem nome"
    },
    {
+    "file": "src/components/inbox/__tests__/AudioMessagePlayer.a11y-buttons.test.tsx",
+    "name": "AudioMessagePlayer — avançar e voltar pelo teclado"
+   },
+   {
+    "file": "src/components/inbox/__tests__/AudioMessagePlayer.a11y-buttons.test.tsx",
+    "name": "as setas movem 5 segundos, sem passar do começo nem do fim"
+   },
+   {
     "file": "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
     "name": "selo de transcricao indisponivel (credencial recusada nos dois provedores)"
    },
@@ -184183,6 +184234,14 @@
    {
     "file": "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
     "name": "nome malicioso "
+   },
+   {
+    "file": "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
+    "name": "rejeita quando o upload falha, para o dialogo nao anunciar sucesso"
+   },
+   {
+    "file": "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
+    "name": "rejeita quando a persistencia do agendamento falha"
    },
    {
     "file": "src/components/inbox/__tests__/ChatPanel.typing-presence.test.tsx",
@@ -184851,6 +184910,22 @@
    {
     "file": "src/components/inbox/__tests__/DocumentPreviewDownloadPermission.r2-inb-031.test.tsx",
     "name": "com can_download=true baixa: fetch na URL assinada e anchor com o nome do arquivo"
+   },
+   {
+    "file": "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+    "name": "E008 - envio de anexo: progresso honesto e erro visivel"
+   },
+   {
+    "file": "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+    "name": "mostra barra indeterminada e a fase real, sem percentual durante o upload"
+   },
+   {
+    "file": "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+    "name": "mantem o erro na tela com o arquivo e a legenda quando o envio falha"
+   },
+   {
+    "file": "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+    "name": "tentar de novo reaproveita o arquivo e limpa o erro"
    },
    {
     "file": "src/components/inbox/__tests__/FileUploader.n-039.test.tsx",
@@ -199479,6 +199554,10 @@
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
     "name": "falha no autosave avisa no rodapé e mantém o rascunho na tela"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
+    "name": "status do autosave é anunciado em região viva e o erro sai em cor de alerta"
    },
    {
     "file": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
@@ -225819,6 +225898,10 @@
    {
     "file": "src/hooks/chat/__tests__/useForwardMessage.test.ts",
     "name": "useForwardMessage — filtro de busca"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useForwardMessage.test.ts",
+    "name": "acha contato que está depois dos 1.000 primeiros"
    },
    {
     "file": "src/hooks/chat/__tests__/useForwardMessage.test.ts",
@@ -300214,6 +300297,7 @@
       "compara:src/components/monitoring/hooks/useConnectionIncidents.ts",
       "compara:src/components/multiplix/MultiplixMonitor.tsx",
       "compara:src/components/multiplix/MultiplixReviewPanel.tsx",
+      "compara:src/components/multiplix/MultiplixView.tsx",
       "compara:src/components/security/SecurityOverview.tsx",
       "compara:src/components/settings/ai-providers/AIProviderHealthPanel.tsx",
       "compara:src/components/talkx/segments/SegmentAudienceTabs.tsx",
@@ -300485,6 +300569,7 @@
       "compara:src/components/contacts/ContactForm.tsx",
       "compara:src/components/inbox/LocationPicker.tsx",
       "compara:src/components/monitoring/MonitoringWebhookPanel.tsx",
+      "compara:src/components/multiplix/MultiplixView.tsx",
       "compara:src/hooks/realtime/realtimeStatusStore.ts",
       "compara:src/lib/calls/adapters/CallEngine.ts",
       "compara:src/lib/calls/session.ts",
@@ -300876,6 +300961,12 @@
       "escreve:src/components/talkx/useTalkXLifecycle.tsx",
       "escreve:supabase/functions/csat-dispatch/index.ts",
       "filtra:supabase/functions/talkx-scheduler/index.ts"
+     ],
+     "saving": [
+      "compara:src/components/multiplix/MultiplixView.tsx"
+     ],
+     "saved": [
+      "compara:src/components/multiplix/MultiplixView.tsx"
      ],
      "pending_setup": [
       "compara:src/components/omnichannel/OmnichannelInbox.tsx",
@@ -354469,7 +354560,7 @@
   },
   "scripts/supabase_snapshot/snapshot.py": {
    "path": "scripts/supabase_snapshot/snapshot.py",
-   "lines": 1802,
+   "lines": 1837,
    "exports": [
     "def env_int",
     "def log",
@@ -354512,6 +354603,7 @@
     "def get_grants",
     "def get_roles",
     "def get_realtime",
+    "def cron_leitura_restrita",
     "def get_cron",
     "def get_cron_runs",
     "def get_queues",
@@ -354529,8 +354621,7 @@
     "def api_section",
     "def introspect_api",
     "def run_pg_dump",
-    "def run_gen_types",
-    "def is_caller_source"
+    "def run_gen_types"
    ],
    "rpc": [
     "fn",
@@ -354596,7 +354687,7 @@
   },
   "scripts/supabase_snapshot/test_snapshot.py": {
    "path": "scripts/supabase_snapshot/test_snapshot.py",
-   "lines": 901,
+   "lines": 997,
    "exports": [
     "class OfflineConnection",
     "def function",
@@ -354612,7 +354703,10 @@
     "def source_freshness_case",
     "class SnapshotDBStatsTests",
     "class SnapshotConfigurationTests",
-    "def db_stats_case"
+    "def db_stats_case",
+    "class FakeCronConnection",
+    "def cron_job",
+    "class SnapshotCronRestritoTests"
    ],
    "rpc": [
     "demo"
@@ -359727,7 +359821,7 @@
   },
   "src/components/calls/SelectedCallPanel.tsx": {
    "path": "src/components/calls/SelectedCallPanel.tsx",
-   "lines": 152,
+   "lines": 153,
    "exports": [
     "function SelectedCallPanel"
    ]
@@ -369622,7 +369716,7 @@
   },
   "src/components/email/EmailChatReplyBar.tsx": {
    "path": "src/components/email/EmailChatReplyBar.tsx",
-   "lines": 329,
+   "lines": 331,
    "exports": [
     "function EmailChatReplyBar"
    ],
@@ -371133,7 +371227,7 @@
   },
   "src/components/inbox/AudioMessagePlayer.tsx": {
    "path": "src/components/inbox/AudioMessagePlayer.tsx",
-   "lines": 221,
+   "lines": 240,
    "exports": [
     "function AudioMessagePlayer"
    ],
@@ -371200,7 +371294,7 @@
   },
   "src/components/inbox/ChatPanel.tsx": {
    "path": "src/components/inbox/ChatPanel.tsx",
-   "lines": 603,
+   "lines": 606,
    "exports": [
     "function ChatPanel"
    ],
@@ -371489,10 +371583,13 @@
   },
   "src/components/inbox/FileUploader.tsx": {
    "path": "src/components/inbox/FileUploader.tsx",
-   "lines": 318,
+   "lines": 341,
    "exports": [
     "interface FileUploaderRef",
     "const FileUploader"
+   ],
+   "errors": [
+    ">\n              <p className="
    ],
    "status_values": [
     {
@@ -371554,10 +371651,16 @@
   },
   "src/components/inbox/ForwardMessageDialog.tsx": {
    "path": "src/components/inbox/ForwardMessageDialog.tsx",
-   "lines": 377,
+   "lines": 385,
    "exports": [
     "interface ForwardMessageDialogProps",
     "function ForwardMessageDialog"
+   ],
+   "params": [
+    {
+     "name": "MAX_VISIBLE_CONTACTS",
+     "value": "100"
+    }
    ],
    "status_values": [
     {
@@ -372889,7 +372992,7 @@
   },
   "src/components/inbox/useFileUploadLogic.ts": {
    "path": "src/components/inbox/useFileUploadLogic.ts",
-   "lines": 428,
+   "lines": 451,
    "exports": [
     "function useFileUploadLogic"
    ],
@@ -372968,6 +373071,9 @@
    ],
    "temporal": [
     "// Fecha SÓ quando tudo passou (antes o setTimeout(handleClose, 1000) descartava"
+   ],
+   "percents": [
+    "// travada em 0%, o upload roda como indeterminado: fase propria, sem percentual falso."
    ],
    "pagination": [
     "1"
@@ -373327,14 +373433,16 @@
   },
   "src/components/inbox/__tests__/AudioMessagePlayer.a11y-buttons.test.tsx": {
    "path": "src/components/inbox/__tests__/AudioMessagePlayer.a11y-buttons.test.tsx",
-   "lines": 97,
+   "lines": 114,
    "is_test": true,
    "tests": [
     "AudioMessagePlayer — botão de play com nome acessível (A11Y-13)",
     "nomeia ",
     "nomeia ",
     "nomeia ",
-    "nunca deixa o botão só de ícone sem nome"
+    "nunca deixa o botão só de ícone sem nome",
+    "AudioMessagePlayer — avançar e voltar pelo teclado",
+    "as setas movem 5 segundos, sem passar do começo nem do fim"
    ]
   },
   "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx": {
@@ -373529,7 +373637,7 @@
   },
   "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx": {
    "path": "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
-   "lines": 302,
+   "lines": 324,
    "is_test": true,
    "params": [
     {
@@ -373547,7 +373655,9 @@
     "repassa o locator correspondente ao agendamento",
     "limpa o objeto do storage quando a persistência do agendamento falha",
     "limpa o objeto quando a referência durável (locator) não é gerada",
-    "nome malicioso "
+    "nome malicioso ",
+    "rejeita quando o upload falha, para o dialogo nao anunciar sucesso",
+    "rejeita quando a persistencia do agendamento falha"
    ]
   },
   "src/components/inbox/__tests__/ChatPanel.typing-presence.test.tsx": {
@@ -373903,6 +374013,24 @@
     "com can_download=false não faz fetch nem cria anchor.download e informa o bloqueio",
     "com can_download=false o botão anuncia o bloqueio ao usuário",
     "com can_download=true baixa: fetch na URL assinada e anchor com o nome do arquivo"
+   ]
+  },
+  "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx": {
+   "path": "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+   "lines": 153,
+   "is_test": true,
+   "errors": [
+    ")).toBeTruthy());\n\n    await act(async () => { screen.getByRole("
+   ],
+   "rule_comments": [
+    "* E008 - falha de envio nao pode virar sucesso silencioso."
+   ],
+   "doc": "E008 - falha de envio nao pode virar sucesso silencioso. Comportamentos provados: - a barra de envio e indeterminada (sem percentual) e o texto diz a fase real; nunca aparece \"0%\" parado durante o upload; - quando o upload falha, o erro fica na tela junto com o arquivo e a legenda, e \"Enviar\" reenvi …",
+   "tests": [
+    "E008 - envio de anexo: progresso honesto e erro visivel",
+    "mostra barra indeterminada e a fase real, sem percentual durante o upload",
+    "mantem o erro na tela com o arquivo e a legenda quando o envio falha",
+    "tentar de novo reaproveita o arquivo e limpa o erro"
    ]
   },
   "src/components/inbox/__tests__/FileUploader.n-039.test.tsx": {
@@ -379032,7 +379160,7 @@
   },
   "src/components/inbox/chat/__tests__/forwardChatTransport.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/forwardChatTransport.test.tsx",
-   "lines": 286,
+   "lines": 287,
    "is_test": true,
    "tests": [
     "handleForwardToTargets (caminho do chat) — transporte real",
@@ -387513,7 +387641,7 @@
   },
   "src/components/multiplix/MultiplixView.tsx": {
    "path": "src/components/multiplix/MultiplixView.tsx",
-   "lines": 1471,
+   "lines": 1511,
    "exports": [
     "function MultiplixView"
    ],
@@ -387560,6 +387688,31 @@
     {
      "field": "status",
      "value": "scheduled",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "saving",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "saved",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "idle",
      "kind": "compara"
     }
    ],
@@ -387820,7 +387973,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
-   "lines": 207,
+   "lines": 225,
    "is_test": true,
    "params": [
     {
@@ -387839,6 +387992,7 @@
     "renomear o disparo também grava, mas não força recálculo de prévia e revisão",
     "texto vazio não é autosalvo — apagaria o rascunho bom no servidor",
     "falha no autosave avisa no rodapé e mantém o rascunho na tela",
+    "status do autosave é anunciado em região viva e o erro sai em cor de alerta",
     "grava na hora quando a aba é escondida, sem esperar a pausa"
    ]
   },
@@ -389535,7 +389689,7 @@
   },
   "src/components/queues/QueueAlertsDisplay.tsx": {
    "path": "src/components/queues/QueueAlertsDisplay.tsx",
-   "lines": 105,
+   "lines": 110,
    "exports": [
     "function QueueAlertsDisplay"
    ],
@@ -389568,7 +389722,7 @@
   },
   "src/components/queues/QueueGoalsDialog.tsx": {
    "path": "src/components/queues/QueueGoalsDialog.tsx",
-   "lines": 245,
+   "lines": 249,
    "exports": [
     "function QueueGoalsDialog"
    ]
@@ -390799,7 +390953,7 @@
   },
   "src/components/security/RateLimitConfigPanel.tsx": {
    "path": "src/components/security/RateLimitConfigPanel.tsx",
-   "lines": 307,
+   "lines": 308,
    "exports": [
     "function RateLimitConfigPanel"
    ],
@@ -394755,7 +394909,7 @@
   },
   "src/components/talkx/TalkXMediaDropzone.tsx": {
    "path": "src/components/talkx/TalkXMediaDropzone.tsx",
-   "lines": 286,
+   "lines": 287,
    "exports": [
     "interface TalkXMediaDropzoneProps",
     "function TalkXMediaDropzone"
@@ -395221,7 +395375,7 @@
   },
   "src/components/talkx/TalkXTemplateImportDialog.tsx": {
    "path": "src/components/talkx/TalkXTemplateImportDialog.tsx",
-   "lines": 307,
+   "lines": 315,
    "exports": [
     "function TalkXTemplateImportDialog"
    ],
@@ -403294,7 +403448,7 @@
   },
   "src/components/team-chat/teamChatParts.tsx": {
    "path": "src/components/team-chat/teamChatParts.tsx",
-   "lines": 131,
+   "lines": 137,
    "exports": [
     "function formatTime",
     "function formatDateSep",
@@ -416063,7 +416217,7 @@
   },
   "src/hooks/chat/useForwardMessage.ts": {
    "path": "src/hooks/chat/useForwardMessage.ts",
-   "lines": 307,
+   "lines": 310,
    "exports": [
     "interface ForwardTargetSummary",
     "type ForwardCallback",
@@ -417303,7 +417457,7 @@
   },
   "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx": {
    "path": "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
-   "lines": 158,
+   "lines": 159,
    "is_test": true,
    "doc": "Item 5 da rodada de robustez: as buscas que falhavam em silencio (catch so com log) deixam o usuario com a lista vazia e nenhuma explicacao. Aqui as tres telas citadas passam a avisar — e o aviso NAO repete quando ja existem dados de uma busca anterior na tela.",
    "tests": [
@@ -417852,7 +418006,7 @@
   },
   "src/hooks/chat/__tests__/useForwardMessage.test.ts": {
    "path": "src/hooks/chat/__tests__/useForwardMessage.test.ts",
-   "lines": 723,
+   "lines": 741,
    "is_test": true,
    "rule_comments": [
     "BUG (documentado): a lista do diálogo não pode cair quando um contato vem com",
@@ -417866,6 +418020,7 @@
     "data nulo sem erro (RLS devolve null) deixa a lista vazia, sem quebrar",
     "erro ao buscar grupos não zera os contatos já carregados",
     "useForwardMessage — filtro de busca",
+    "acha contato que está depois dos 1.000 primeiros",
     "filtra contatos por nome sem diferenciar maiúsculas e por telefone",
     "filtra grupos por nome",
     "useForwardMessage — seleção",
@@ -492566,10 +492721,187 @@
   }
  },
  "git": {
-  "sha": "5fa7b86f838af539c3059048d0e6d56a02b99465",
+  "sha": "bf8cd928631b387293b9ac17615c36c4c2709c81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bf8cd928",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): botão de vista de contatos por nome acessível, não por title (#4623)",
+    "files": [
+     "e2e/a11y-contraste.spec.ts",
+     "e2e/a11y-toque-44px.spec.ts",
+     "e2e/contacts-detail.spec.ts",
+     "e2e/contacts-snapshots.spec.ts"
+    ]
+   },
+   {
+    "sha": "4065331c",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "O contexto gerado dizia que não há cron nenhum, e há 54 ativos (#4339)",
+    "files": [
+     "scripts/supabase_snapshot/README.md",
+     "scripts/supabase_snapshot/snapshot.py",
+     "scripts/supabase_snapshot/test_snapshot.py"
+    ]
+   },
+   {
+    "sha": "96b51fa9",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(inbox): falha de agendamento e de anexo nao pode virar sucesso (E008) (#4551)",
+    "files": [
+     "src/components/inbox/ChatPanel.tsx",
+     "src/components/inbox/FileUploader.tsx",
+     "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
+     "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+     "src/components/inbox/useFileUploadLogic.ts"
+    ]
+   },
+   {
+    "sha": "b4dcc259",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(inbox): encaminhar acha qualquer contato, não só os 1.000 primeiros (#4595)",
+    "files": [
+     "src/components/inbox/ForwardMessageDialog.tsx",
+     "src/components/inbox/chat/__tests__/forwardChatTransport.test.tsx",
+     "src/components/inbox/tabs/__tests__/FilesTab.encaminhar-fora-do-filtro.test.tsx",
+     "src/components/inbox/tabs/__tests__/FilesTab.figurinhas.test.tsx",
+     "src/components/inbox/tabs/__tests__/FilesTab.test.tsx",
+     "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
+     "src/hooks/chat/__tests__/useForwardMessage.test.ts",
+     "src/hooks/chat/useForwardMessage.ts"
+    ]
+   },
+   {
+    "sha": "2df05a96",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "resgate: On main: wip-outra-sessao-202611201739 (#4542)",
+    "files": [
+     "analise-prs/dossies/PR-2811.md",
+     "analise-prs/dossies/PR-2813.md",
+     "analise-prs/dossies/PR-2818.md",
+     "analise-prs/dossies/PR-2835.md",
+     "analise-prs/dossies/PR-2838.md",
+     "analise-prs/dossies/PR-2846.md",
+     "analise-prs/dossies/PR-2856.md",
+     "analise-prs/dossies/PR-2859.md",
+     "analise-prs/dossies/PR-2869.md",
+     "analise-prs/dossies/PR-2879.md",
+     "analise-prs/dossies/PR-2880.md",
+     "analise-prs/dossies/PR-2881.md",
+     "analise-prs/dossies/PR-2883.md"
+    ]
+   },
+   {
+    "sha": "5960a594",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): campos com nome e cliques acessíveis pelo teclado (#4598)",
+    "files": [
+     "src/components/admin/SupervisorCopilot.tsx",
+     "src/components/automations/AutomationEditorDialog.tsx",
+     "src/components/calls/DialPad.tsx",
+     "src/components/calls/PostCallSummary.tsx",
+     "src/components/calls/SelectedCallPanel.tsx",
+     "src/components/catalog/CatalogAdvancedFilters.tsx",
+     "src/components/catalog/ContactSelectionStep.tsx",
+     "src/components/catalog/ExternalProductCatalog.tsx",
+     "src/components/catalog/ExternalProductManagement.tsx",
+     "src/components/catalog/WhatsAppTemplatesManager.tsx",
+     "src/components/chatbot/ChatbotFlowsView.tsx",
+     "src/components/chatbot/ChatbotNodeDialogs.tsx",
+     "src/components/connections/BusinessHoursDialog.tsx",
+     "src/components/connections/ConnectionsView.tsx",
+     "src/components/connections/InstanceSettingsDialog.tsx",
+     "src/components/connections/InstanceSettingsTabContent.tsx",
+     "src/components/contacts/AdvancedCRMSearch.tsx",
+     "src/components/contacts/ContactBulkTagDialog.tsx",
+     "src/components/contacts/ContactSearchWithSuggestions.tsx",
+     "src/components/contacts/FilterPresets.tsx",
+     "src/components/crm360/DataExplorerTable.tsx",
+     "src/components/dashboard/ScheduledReportsManager.tsx",
+     "src/components/dashboard/sla/SLAAgentTable.tsx",
+     "src/components/dashboard/sla/SLAConfigTable.tsx",
+     "src/components/docs/SystemFeaturesView.tsx",
+     "src/components/email/EmailChatReplyBar.tsx",
+     "src/components/gamification/AchievementsPanel.tsx",
+     "src/components/gamification/MiniGameDialogs.tsx",
+     "src/components/gmail/GmailInboxView.tsx",
+     "src/components/inbox/AudioMemePicker.tsx",
+     "src/components/inbox/AudioMessagePlayer.tsx",
+     "src/components/inbox/CustomEmojiPicker.tsx",
+     "src/components/inbox/ForwardMessageDialog.tsx",
+     "src/components/inbox/GlobalSearch.tsx",
+     "src/components/inbox/InteractiveMessageBuilder.tsx",
+     "src/components/inbox/LocationPicker.tsx",
+     "src/components/inbox/MessageTemplates.tsx",
+     "src/components/inbox/TemplatesWithVariables.tsx",
+     "src/components/inbox/TransferDialog.tsx",
+     "src/components/inbox/__tests__/AudioMessagePlayer.a11y-buttons.test.tsx",
+     "src/components/inbox/chat/ChatSearchBar.tsx",
+     "src/components/inbox/collaboration/MentionInput.tsx",
+     "src/components/inbox/stickers/PersonalStickers.tsx",
+     "src/components/inbox/tabs/NotesTab.tsx",
+     "src/components/inbox/templates/TemplateEditorDialog.tsx",
+     "src/components/integrations/GoogleCalendarIntegration.tsx",
+     "src/components/integrations/SentryIntegrationView.tsx",
+     "src/components/knowledge/KnowledgeBaseView.tsx",
+     "src/components/mobile/MiniChatPiP.tsx",
+     "src/components/mobile/MobileDrawerMenu.tsx",
+     "src/components/monitoring/MonitoringHealthLogs.tsx",
+     "src/components/notifications/NotificationTypeCards.tsx",
+     "src/components/omnichannel/OmnichannelManager.tsx",
+     "src/components/queues/QueueAlertsDisplay.tsx",
+     "src/components/queues/QueueGoalsDialog.tsx",
+     "src/components/reports/ScheduledReportsManager.tsx",
+     "src/components/security/AuditLogDashboard.tsx",
+     "src/components/security/BlockedIPsPanel.tsx",
+     "src/components/security/CityWhitelistPanel.tsx",
+     "src/components/security/GeoBlockingPanel.tsx",
+     "src/components/security/IPWhitelistPanel.tsx",
+     "src/components/security/PasskeyDialogs.tsx",
+     "src/components/security/PasswordResetRequestsPanel.tsx",
+     "src/components/security/RateLimitConfigPanel.tsx",
+     "src/components/security/RejectResetDialog.tsx",
+     "src/components/settings/FollowUpSequences.tsx",
+     "src/components/settings/SLAConfigurationManager.tsx",
+     "src/components/settings/SkillBasedRoutingSettings.tsx",
+     "src/components/settings/ai-providers/AIProviderFormDialog.tsx",
+     "src/components/settings/sla/SLARuleFormDialog.tsx",
+     "src/components/talkx/TalkXContactSelector.tsx",
+     "src/components/talkx/TalkXMediaDropzone.tsx",
+     "src/components/talkx/TalkXTemplateImportDialog.tsx",
+     "src/components/talkx/TalkXWizardDelivery.tsx",
+     "src/components/talkx/kit/filters.tsx",
+     "src/components/talkx/segments/TalkXSegmentBuilder.tsx",
+     "src/components/talkx/tracking/TalkXLimitsDialog.tsx",
+     "src/components/team-chat/department-management/DepartmentMembersView.tsx",
+     "src/components/team-chat/teamChatParts.tsx",
+     "src/components/transcriptions/TranscriptionsHistoryView.tsx",
+     "src/components/ui/emoji-picker.tsx",
+     "src/components/ui/phone-input.tsx",
+     "src/components/voice/ElevenLabsDialogue.tsx",
+     "src/components/wallet/ClientWalletView.tsx",
+     "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx",
+     "src/pages/admin/RolesPage.tsx"
+    ]
+   },
+   {
+    "sha": "cfb4e2c0",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(multiplix): devolve a integracao do autosave F78 na tela (perda da #4083) (#4119)",
+    "files": [
+     "src/components/multiplix/MultiplixView.tsx",
+     "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx"
+    ]
+   },
    {
     "sha": "5fa7b86f",
     "date": "2026-12-26",
@@ -492860,106 +493192,31 @@
      "scripts/ci/fila-merge.mjs",
      "scripts/ci/fila-merge.unit.mjs"
     ]
-   },
-   {
-    "sha": "d29b2994",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): registra a revisão das duas migrations do cliente.respondeu no banco de teste (#4566)",
-    "files": [
-     "scripts/e2e-isolated/migrations.mjs"
-    ]
-   },
-   {
-    "sha": "6c91bd87",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): separa C-MANTIDO dos orfaos com decisao registrada (#4484)",
-    "files": [
-     "docs/auditoria/orfaos-2026-12-14/RELATORIO.md",
-     "docs/auditoria/orfaos-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "d2562994",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(canal): considera a situação do cadastro ao identificar o sistema chamador (#4565)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/external-send-message/index.test.ts",
-     "supabase/functions/external-send-message/index.ts"
-    ]
-   },
-   {
-    "sha": "ec080f3a",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(copilot): canal do RADAR por instância para o painel voltar a atualizar sozinho (#4560)",
-    "files": [
-     "src/hooks/copilot/useLiveSuggestions.ts",
-     "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx"
-    ]
-   },
-   {
-    "sha": "002c1584",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(canal): resposta separa envio já feito de envio em andamento (#4562)",
-    "files": [
-     "docs/integracoes/canal-mensagens-zapp.md",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/external-send-message/index.test.ts",
-     "supabase/functions/external-send-message/index.ts"
-    ]
-   },
-   {
-    "sha": "5ba8bd81",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(edges): tarefas-api autentica pela assinatura (verify_jwt=false) e ESTADO realinhado (#4559)",
-    "files": [
-     "ESTADO.md",
-     "docs/pendencias/edges-orfas-sem-tela.md",
-     "supabase/config.toml",
-     "supabase/deployment-manifest.json"
-    ]
-   },
-   {
-    "sha": "df312821",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(ia060): telemetria de utilidade da IA e aba Utilidade da IA no admin (#4556)",
-    "files": [
-     "ESTADO.md",
-     "docs/DB-INVENTORY.md",
-     "src/components/inbox/AISuggestions.tsx",
-     "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
-     "src/components/inbox/chat/ChatInputToolbars.tsx",
-     "src/components/inbox/chat/InputExtraTools.tsx",
-     "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
-     "src/hooks/admin/useUtilidadeIa.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/aiSuggestionOutcome.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/UtilidadeIaPanel.tsx",
-     "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
-     "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
-     "supabase/schema-catalog.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/deployment-manifest.json",
-    5
+    "src/components/inbox/ChatPanel.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/useFileUploadLogic.ts",
+    2
+   ],
+   [
+    "src/components/inbox/ForwardMessageDialog.tsx",
+    2
    ],
    [
     "ESTADO.md",
-    4
+    2
    ],
    [
-    "supabase/config.toml",
+    "supabase/deployment-manifest.json",
     2
    ],
    [
@@ -492967,67 +493224,55 @@
     2
    ],
    [
-    "supabase/functions/external-send-message/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/external-send-message/index.ts",
-    2
-   ],
-   [
-    "docs/pendencias/scanner-de-arquivos-virustotal-057.md",
+    "e2e/a11y-contraste.spec.ts",
     1
    ],
    [
-    "docs/plans/pendencias-300/parte-1-E001-E050.md",
+    "e2e/a11y-toque-44px.spec.ts",
     1
    ],
    [
-    "docs/security/clamav/docker-compose.yml",
+    "e2e/contacts-detail.spec.ts",
     1
    ],
    [
-    "docs/security/scanner-de-arquivos-segredo.md",
+    "e2e/contacts-snapshots.spec.ts",
     1
    ],
    [
-    "performance-budget.json",
+    "scripts/supabase_snapshot/README.md",
     1
    ],
    [
-    "public/apple-touch-icon.png",
+    "scripts/supabase_snapshot/snapshot.py",
     1
    ],
    [
-    "public/icons/icon-192x192.png",
+    "scripts/supabase_snapshot/test_snapshot.py",
     1
    ],
    [
-    "public/icons/icon-512x512.png",
+    "src/components/inbox/FileUploader.tsx",
     1
    ],
    [
-    "src/components/inbox/ChatPanel.tsx",
+    "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
     1
    ],
    [
-    "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
+    "src/components/inbox/chat/__tests__/forwardChatTransport.test.tsx",
     1
    ],
    [
-    "src/components/inbox/__tests__/FileUploader.retry-envio.test.tsx",
+    "src/components/inbox/tabs/__tests__/FilesTab.encaminhar-fora-do-filtro.test.tsx",
     1
    ],
    [
-    "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
+    "src/components/inbox/tabs/__tests__/FilesTab.figurinhas.test.tsx",
     1
    ],
    [
-    "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/useFileUploadLogic.ts",
+    "src/components/inbox/tabs/__tests__/FilesTab.test.tsx",
     1
    ]
   ]

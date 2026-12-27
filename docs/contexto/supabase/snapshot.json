@@ -61924,7 +61924,8 @@
     ],
     "cron": {
       "installed": true,
-      "jobs": []
+      "jobs": [],
+      "leitura_restrita": true
     },
     "extensions": [
       {

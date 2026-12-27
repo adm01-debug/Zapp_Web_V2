@@ -5897,6 +5897,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/integrations/useMultiplixAudience.ts",
    "src/hooks/integrations/useMultiplixDispatches.ts",
+   "src/hooks/integrations/useMultiplixDraftAutosave.ts",
    "src/hooks/integrations/useMultiplixPressao.ts",
    "src/hooks/integrations/useMultiplixReview.ts",
    "src/hooks/integrations/useMultiplixSendConnections.ts",
@@ -9379,6 +9380,7 @@
    "src/hooks/chat/useForwardMedia.ts",
    "src/hooks/ui/use-toast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/fetchAllRows.ts",
    "src/lib/forward-limits.ts",
    "src/lib/logger.ts"
   ],

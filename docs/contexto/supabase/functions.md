@@ -11,7 +11,7 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | fonte | estado |
 |---|---|
 | código do repo | coleta atual |
-| cron | coleta atual |
+| cron | indisponível; referências anteriores quando disponíveis |
 | triggers | coleta atual |
 | views | coleta atual |
 | outras funções | coleta atual |

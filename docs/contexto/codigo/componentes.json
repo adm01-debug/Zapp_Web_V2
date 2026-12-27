@@ -1561,7 +1561,7 @@
     "SelectedCallPanel"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 153,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAuth",
@@ -4897,7 +4897,7 @@
     "EmailChatReplyBar"
    ],
    "export_default": null,
-   "linhas": 329,
+   "linhas": 331,
    "dominio": "components/email",
    "hooks_locais": [
     "useGmail"
@@ -5576,7 +5576,7 @@
     "AudioMessagePlayer"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 240,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAudioPlayer"
@@ -6478,7 +6478,7 @@
     "ChatPanel"
    ],
    "export_default": null,
-   "linhas": 603,
+   "linhas": 606,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAmbientColor",
@@ -7501,7 +7501,7 @@
     "FileUploaderRef"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 341,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useFileUploadLogic",
@@ -7519,7 +7519,7 @@
     "ForwardMessageDialogProps"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 385,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useForwardMessage",
@@ -10152,13 +10152,14 @@
     "MultiplixView"
    ],
    "export_default": "MultiplixView",
-   "linhas": 1471,
+   "linhas": 1511,
    "dominio": "components/multiplix",
    "hooks_locais": [
     "useCreateMultiplixDispatch",
     "useDebouncedCallback",
     "useMultiplixCount",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixPressao",
     "useMultiplixRamos",
     "useMultiplixSearch",
@@ -10643,7 +10644,7 @@
     "QueueAlertsDisplay"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 110,
    "dominio": "components/queues",
    "hooks_locais": [],
    "tabelas": [],
@@ -10687,7 +10688,7 @@
     "QueueGoalsDialog"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 249,
    "dominio": "components/queues",
    "hooks_locais": [
     "useQueueGoals"
@@ -11280,7 +11281,7 @@
     "RateLimitConfigPanel"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 308,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [
@@ -13101,7 +13102,7 @@
     "TalkXMediaDropzoneProps"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 287,
    "dominio": "components/talkx",
    "hooks_locais": [
     "useTalkXMediaUpload"
@@ -13285,7 +13286,7 @@
     "TalkXTemplateImportDialog"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 315,
    "dominio": "components/talkx",
    "hooks_locais": [],
    "tabelas": [],
@@ -14150,7 +14151,7 @@
     "MediaTypeIcon"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 137,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useMediaElementVolume",

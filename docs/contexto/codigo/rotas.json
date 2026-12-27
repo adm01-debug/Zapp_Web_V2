@@ -411,6 +411,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -579,6 +580,7 @@
     "useSpeechToText",
     "useSpeedToLead",
     "useSpring",
+    "useStableCallback",
     "useStallDetector",
     "useState",
     "useStickerPicker",
@@ -1087,6 +1089,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -1238,6 +1241,7 @@
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
+    "useStableCallback",
     "useStallDetector",
     "useStickerPicker",
     "useSubmitObjectionSuggestion",
@@ -1848,7 +1852,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1849
+   "arquivos_puxados": 1850
   },
   {
    "protegida": false,
@@ -7150,6 +7154,7 @@
    "arquivo": "src/components/multiplix/MultiplixView.tsx",
    "registrada_em": "src/pages/ViewRouter.tsx",
    "hooks": [
+    "useAnimationFrame",
     "useAudienceEstimate",
     "useAudiencePage",
     "useAuth",
@@ -7162,6 +7167,7 @@
     "useCreateMultiplixDispatch",
     "useDebouncedCallback",
     "useEffect",
+    "useIdleCallback",
     "useImperativeHandle",
     "useLayoutContext",
     "useLayoutEffect",
@@ -7175,6 +7181,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -7205,6 +7212,7 @@
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
+    "useStableCallback",
     "useState",
     "useSyncExternalStore",
     "useTalkXMediaUrl",
@@ -7216,6 +7224,7 @@
     "useVirtualizer"
    ],
    "hooks_locais": [
+    "useAnimationFrame",
     "useAudienceEstimate",
     "useAudiencePage",
     "useAuth",
@@ -7225,6 +7234,7 @@
     "useContactsSearch",
     "useCreateMultiplixDispatch",
     "useDebouncedCallback",
+    "useIdleCallback",
     "useLayoutContext",
     "useMessageUpdateBatcher",
     "useMultiplixAudienceApply",
@@ -7234,6 +7244,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -7257,6 +7268,7 @@
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
+    "useStableCallback",
     "useTalkXMediaUrl",
     "useTalkXSegments",
     "useTalkXServiceStatus",
@@ -7322,7 +7334,7 @@
     "status",
     "transportadora"
    ],
-   "arquivos_puxados": 137
+   "arquivos_puxados": 139
   },
   {
    "id": "nps",
@@ -9977,6 +9989,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -10134,6 +10147,7 @@
     "useSpeechToText",
     "useSpeedToLead",
     "useSpring",
+    "useStableCallback",
     "useStallDetector",
     "useState",
     "useStickerPicker",
@@ -10618,6 +10632,7 @@
     "useMultiplixDispatch",
     "useMultiplixDispatchAction",
     "useMultiplixDispatchesList",
+    "useMultiplixDraftAutosave",
     "useMultiplixEstimate",
     "useMultiplixPressao",
     "useMultiplixRamos",
@@ -10758,6 +10773,7 @@
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
+    "useStableCallback",
     "useStallDetector",
     "useStickerPicker",
     "useSubmitObjectionSuggestion",
@@ -11348,7 +11364,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1744
+   "arquivos_puxados": 1745
   },
   {
    "id": "team-chat",
