@@ -162,3 +162,30 @@ CREATE POLICY "copilot_conversation_scores_select" ON public.copilot_conversatio
   FOR SELECT TO authenticated USING (public.user_has_any_app_role());
 
 -- <<< PARTE LEITURA_COM_PAPEL
+
+-- >>> PARTE PLAYBOOKS
+-- PR #4389: leitura de playbooks e reputacao do numero para admin e supervisor
+-- (veio de 20261217013000_sec15_playbooks_reputation_leitura_admin.sql)
+-- Playbooks e reputacao do numero passam a ser lidos por admin e supervisor, o mesmo criterio que ja
+-- vale para alterar. Fica depois de LEITURA_COM_PAPEL, que cuida das demais tabelas.
+DROP POLICY IF EXISTS "Authenticated can view playbooks" ON public.playbooks;
+
+DROP POLICY IF EXISTS "Admins can view playbooks" ON public.playbooks;
+
+CREATE POLICY "Admins can view playbooks"
+  ON public.playbooks
+  FOR SELECT
+  TO authenticated
+  USING (public.is_admin_or_supervisor((SELECT auth.uid())));
+
+DROP POLICY IF EXISTS "Authenticated can view reputation" ON public.number_reputation;
+
+DROP POLICY IF EXISTS "Admins can view reputation" ON public.number_reputation;
+
+CREATE POLICY "Admins can view reputation"
+  ON public.number_reputation
+  FOR SELECT
+  TO authenticated
+  USING (public.is_admin_or_supervisor((SELECT auth.uid())));
+
+-- <<< PARTE PLAYBOOKS
