@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSupabaseRealtime } from '@/hooks/realtime/useSupabaseRealtime';
 import { ContactService } from '@/services/contact.service';
+import { daFicha } from '@/lib/fichaDaConversa';
 import { log } from '@/lib/logger';
 
 export interface EnrichedContactData {
@@ -44,6 +45,13 @@ export function useContactEnrichedQuery(contactId: string) {
     // cargo/empresa/tipo do painel por causa de uma falha passageira. Lançando,
     // o retry:2 default (src/lib/queryClient.ts) tenta de novo antes de desistir.
     queryFn: async () => {
+      const ficha = await daFicha(contactId, ['contacts'], ['contact-enriched', contactId], (f): EnrichedContactData => ({
+        company: f.company, job_title: f.job_title, nickname: f.nickname, surname: f.surname, contact_type: f.contact_type,
+        ai_sentiment: f.ai_sentiment, ai_priority: f.ai_priority, channel_type: f.channel_type, address: f.address,
+        address_number: f.address_number, city: f.city, neighborhood: f.neighborhood, postal_code: f.postal_code,
+        state: f.state, latitude: f.latitude, longitude: f.longitude,
+      }));
+      if (ficha) return ficha.valor;
       const { data, error } = await ContactService.fetchEnrichedData(contactId);
       if (error) {
         log.error('Error fetching enriched contact data:', error);

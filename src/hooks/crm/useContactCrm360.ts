@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { daFicha, listaInteira } from '@/lib/fichaDaConversa';
 import { getLogger } from '@/lib/logger';
 
 const log = getLogger('contact-crm360');
@@ -136,10 +137,16 @@ export function useContactCrm360(contactId: string | null | undefined) {
     queryKey: contactCrm360Key(contactId),
     queryFn: async (): Promise<Crm360Result> => {
       const cid = contactId as string;
+      const ficha = await daFicha(cid, ['contacts', 'sales_deals', 'conversation_events'], contactCrm360Key(contactId), (f) => {
+        const negocios = listaInteira(f.sales_deals);
+        return negocios && f.conversation_events ? { negocios, eventos: f.conversation_events, tags: f.tags } : undefined;
+      });
       const [dealsRes, stagesRes, tagsRes] = await Promise.all([
-        supabase.from('sales_deals').select('id, title, value, status, stage_id, expected_close_date, updated_at').eq('contact_id', cid),
+        ficha
+          ? { data: ficha.valor.negocios, error: null }
+          : supabase.from('sales_deals').select('id, title, value, status, stage_id, expected_close_date, updated_at').eq('contact_id', cid),
         supabase.from('sales_pipeline_stages').select('id, name, position, is_active').order('position'),
-        supabase.from('contacts').select('tags').eq('id', cid).maybeSingle(),
+        ficha ? { data: { tags: ficha.valor.tags }, error: null } : supabase.from('contacts').select('tags').eq('id', cid).maybeSingle(),
       ]);
       if (dealsRes.error) throw dealsRes.error;
       if (stagesRes.error) throw stagesRes.error;
@@ -152,7 +159,7 @@ export function useContactCrm360(contactId: string | null | undefined) {
         : { data: [] as Crm360Activity[], error: null };
       if (activitiesRes.error) throw activitiesRes.error;
 
-      const eventsRes = await supabase
+      const eventsRes = ficha ? { data: ficha.valor.eventos, error: null } : await supabase
         .from('conversation_events')
         .select('id, event_type, created_at')
         .eq('contact_id', cid)

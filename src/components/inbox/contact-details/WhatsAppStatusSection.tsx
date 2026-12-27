@@ -8,6 +8,7 @@ import { storyKeyOf, storyMediaKind } from './storyUtils';
 
 interface WhatsAppStatusSectionProps {
   phone: string | undefined;
+  contactId?: string;
 }
 
 const MEDIA_ICON = {
@@ -70,8 +71,8 @@ function Thumbnail({
  * tem essa informação). As miniaturas marcam story não visto com anel colorido por
  * token; a mídia só é buscada sob demanda quando o status abre no `StoryViewer`.
  */
-export function WhatsAppStatusSection({ phone }: WhatsAppStatusSectionProps) {
-  const { statusMessages, loading, instanceName } = useWhatsAppStatus(phone);
+export function WhatsAppStatusSection({ phone, contactId }: WhatsAppStatusSectionProps) {
+  const { statusMessages, loading, instanceName } = useWhatsAppStatus(phone, contactId);
   const [seen, setSeen] = useState<ReadonlySet<string>>(() => new Set());
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
