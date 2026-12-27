@@ -833,7 +833,7 @@
     "VisibilityGrantsManager"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 299,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -1212,7 +1212,7 @@
     "CallDialog"
    ],
    "export_default": null,
-   "linhas": 473,
+   "linhas": 475,
    "dominio": "components/calls",
    "hooks_locais": [
     "useCallSession",
@@ -4548,7 +4548,7 @@
     "SLAAgentTable"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 156,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -11961,7 +11961,7 @@
     "SkillBasedRoutingSettings"
    ],
    "export_default": null,
-   "linhas": 419,
+   "linhas": 421,
    "dominio": "components/settings",
    "hooks_locais": [],
    "tabelas": [
@@ -16012,7 +16012,7 @@
     "FlowComponentPreview"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 110,
    "dominio": "components/whatsapp-flows",
    "hooks_locais": [],
    "tabelas": [],

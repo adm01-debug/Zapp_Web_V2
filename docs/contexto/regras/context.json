@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d56a45c7716a3c2055e6c85310d4fb0bf6721fba",
+  "sha": "98c794e4ab037a91ff240ecb7b4d1eac4deb4565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 06:39 UTC",
+  "generated_at": "2026-12-27 06:48 UTC",
   "files_total": 15556,
   "code_files": 8962,
-  "code_lines": 1350405
+  "code_lines": 1350413
  },
  "version": "1.3.2",
- "facts_hash": "6907928535a4e72a",
+ "facts_hash": "8c6d8f40d9e9971e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93958,7 +93958,7 @@
   {
    "module": "src/components",
    "files": 2546,
-   "lines": 429873,
+   "lines": 429881,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -112192,7 +112192,7 @@
    },
    {
     "file": "src/components/monitoring/DeadLetterReplayPanel.tsx",
-    "msg": "Nao foi possivel reprocessar a fila"
+    "msg": "Não foi possível reprocessar a fila"
    },
    {
     "file": "src/components/monitoring/DeviceChatsPanel.tsx",
@@ -113340,11 +113340,11 @@
    },
    {
     "file": "src/hooks/calls/useCallRecording.ts",
-    "msg": "Falha ao buscar a gravacao da chamada"
+    "msg": "Falha ao buscar a gravação da chamada"
    },
    {
     "file": "src/hooks/calls/useCallRecording.ts",
-    "msg": "Sessao invalida para buscar a gravacao"
+    "msg": "Sessão inválida para buscar a gravação"
    },
    {
     "file": "src/hooks/chat/useConversationActions.ts",
@@ -113412,11 +113412,11 @@
    },
    {
     "file": "src/hooks/chat/useForwardMessage.ts",
-    "msg": "Nao foi possivel carregar os contatos"
+    "msg": "Não foi possível carregar os contatos"
    },
    {
     "file": "src/hooks/chat/useForwardMessage.ts",
-    "msg": "Nao foi possivel carregar os grupos"
+    "msg": "Não foi possível carregar os grupos"
    },
    {
     "file": "src/hooks/chat/useForwardMessage.ts",
@@ -113448,7 +113448,7 @@
    },
    {
     "file": "src/hooks/chat/useMessageTemplates.ts",
-    "msg": "Nao foi possivel carregar os templates"
+    "msg": "Não foi possível carregar os templates"
    },
    {
     "file": "src/hooks/chat/useNewConversation.ts",
@@ -179720,7 +179720,7 @@
    },
    {
     "file": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
-    "name": "mostra o funil com a conversao total e o gargalo"
+    "name": "mostra o funil com a conversão total e o gargalo"
    },
    {
     "file": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
@@ -357442,7 +357442,7 @@
   },
   "src/components/admin/VisibilityGrantsManager.tsx": {
    "path": "src/components/admin/VisibilityGrantsManager.tsx",
-   "lines": 298,
+   "lines": 299,
    "exports": [
     "function VisibilityGrantsManager"
    ],
@@ -360172,7 +360172,7 @@
   },
   "src/components/calls/CallDialog.tsx": {
    "path": "src/components/calls/CallDialog.tsx",
-   "lines": 473,
+   "lines": 475,
    "exports": [
     "function CallDialog"
    ],
@@ -367468,7 +367468,7 @@
     "liga o modo treino e mostra a explicacao da sugestao",
     "lista as cinco personas na aba role-play",
     "abre a sessao de role-play ao escolher a persona",
-    "mostra o funil com a conversao total e o gargalo",
+    "mostra o funil com a conversão total e o gargalo",
     "mostra os gaps de melhoria e permite marcar como tratado"
    ]
   },
@@ -369876,7 +369876,7 @@
   },
   "src/components/dashboard/sla/SLAAgentTable.tsx": {
    "path": "src/components/dashboard/sla/SLAAgentTable.tsx",
-   "lines": 154,
+   "lines": 156,
    "exports": [
     "function SLAAgentTable"
    ],
@@ -387123,7 +387123,7 @@
    "errors": [
     ">\n            <span className=",
     ">\n            Falha ao reprocessar ({erroAcao}).\n          </p>\n        )}\n\n        {resultado && !carregando && (\n          <p className=",
-    "Nao foi possivel reprocessar a fila"
+    "Não foi possível reprocessar a fila"
    ],
    "rule_comments": [
     "e a funcao devolve apenas contadores depois de agir. O admin apertava o botao"
@@ -393163,7 +393163,7 @@
   },
   "src/components/settings/SkillBasedRoutingSettings.tsx": {
    "path": "src/components/settings/SkillBasedRoutingSettings.tsx",
-   "lines": 419,
+   "lines": 421,
    "exports": [
     "function SkillBasedRoutingSettings"
    ],
@@ -407789,7 +407789,7 @@
   },
   "src/components/whatsapp-flows/FlowComponentPreview.tsx": {
    "path": "src/components/whatsapp-flows/FlowComponentPreview.tsx",
-   "lines": 109,
+   "lines": 110,
    "exports": [
     "function FlowComponentPreview"
    ],
@@ -416117,8 +416117,8 @@
     "function useCallRecording"
    ],
    "errors": [
-    "Falha ao buscar a gravacao da chamada",
-    "Sessao invalida para buscar a gravacao"
+    "Falha ao buscar a gravação da chamada",
+    "Sessão inválida para buscar a gravação"
    ],
    "hooks": [
     "useCallRecording"
@@ -417322,8 +417322,8 @@
     "Encaminhamento parcial",
     "Erro ao encaminhar",
     "Limite excedido",
-    "Nao foi possivel carregar os contatos",
-    "Nao foi possivel carregar os grupos",
+    "Não foi possível carregar os contatos",
+    "Não foi possível carregar os grupos",
     "O encaminhamento não devolveu o resultado do transporte.",
     "Selecione destinatários"
    ],
@@ -417665,7 +417665,7 @@
     "Erro ao atualizar",
     "Erro ao criar template",
     "Erro ao excluir",
-    "Nao foi possivel carregar os templates"
+    "Não foi possível carregar os templates"
    ],
    "hooks": [
     "useMessageTemplates"
@@ -454755,7 +454755,7 @@
    "lines": 183,
    "is_test": true,
    "errors": [
-    ")).toHaveTextContent(/Nao foi possivel carregar o Zapp/i);\n    expect(screen.getByRole(",
+    ")).toHaveTextContent(/Não foi possível carregar o Zapp/i);\n    expect(screen.getByRole(",
     "AuthProvider quebrou no primeiro render",
     "falha controlada do teste"
    ],
@@ -493914,10 +493914,68 @@
   }
  },
  "git": {
-  "sha": "d56a45c7716a3c2055e6c85310d4fb0bf6721fba",
+  "sha": "98c794e4ab037a91ff240ecb7b4d1eac4deb4565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "98c794e4",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): botões só com ícone passam a ter nome (#4590)",
+    "files": [
+     "src/__tests__/a11y/icon-buttons-baseline.json",
+     "src/components/admin/VisibilityGrantsManager.tsx",
+     "src/components/ai/AutoTicketClassifier.tsx",
+     "src/components/calls/CallDialog.tsx",
+     "src/components/catalog/CatalogBulkBar.tsx",
+     "src/components/cognitive/FeatureSpotlight.tsx",
+     "src/components/contacts/BulkActionsBar.tsx",
+     "src/components/contacts/ContactBulkTagDialog.tsx",
+     "src/components/contacts/FilterPresets.tsx",
+     "src/components/dashboard/SatisfactionMetrics.tsx",
+     "src/components/dashboard/sla/SLAAgentTable.tsx",
+     "src/components/inbox/AudioMemePicker.tsx",
+     "src/components/inbox/CustomEmojiPicker.tsx",
+     "src/components/inbox/LinkPreview.tsx",
+     "src/components/inbox/quick-replies/QuickReplyCardList.tsx",
+     "src/components/inbox/stickers/PersonalStickers.tsx",
+     "src/components/reports/ScheduledReportsManager.tsx",
+     "src/components/settings/SkillBasedRoutingSettings.tsx",
+     "src/components/whatsapp-flows/FlowComponentPreview.tsx",
+     "src/pages/admin/RolesPage.tsx"
+    ]
+   },
+   {
+    "sha": "b4280707",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(front): acentua os textos visíveis escritos sem acento (#4600)",
+    "files": [
+     "src/components/admin/LinkPreviewCachePanel.tsx",
+     "src/components/calls/CallsKpiGrid.tsx",
+     "src/components/calls/__tests__/TelefoniaView.painel.test.tsx",
+     "src/components/contacts/BulkActionsBar.tsx",
+     "src/components/copilot/RadarLearningPanel.tsx",
+     "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
+     "src/components/gmail/GmailInboxView.tsx",
+     "src/components/monitoring/DeadLetterReplayPanel.tsx",
+     "src/components/multiplix/__tests__/MultiplixMonitor.estados.test.tsx",
+     "src/components/talkx/__tests__/TalkXTemplateEditor.variantsBatch.test.tsx",
+     "src/hooks/calls/__tests__/useCallRecording.test.tsx",
+     "src/hooks/calls/useCallRecording.ts",
+     "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
+     "src/hooks/chat/useForwardMessage.ts",
+     "src/hooks/chat/useMessageTemplates.ts",
+     "src/hooks/copilot/radarMockData.ts",
+     "src/hooks/integrations/useMultiplixDispatches.ts",
+     "src/hooks/integrations/useTalkXTemplates.ts",
+     "src/i18n/index.ts",
+     "src/providers/AppProviders.tsx",
+     "src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx",
+     "src/routes/AppRoutes.tsx"
+    ]
+   },
    {
     "sha": "d56a45c7",
     "date": "2026-12-27",
@@ -494410,34 +494468,16 @@
      "supabase/functions/file-security-scanner/index.test.ts",
      "supabase/functions/file-security-scanner/index.ts"
     ]
-   },
-   {
-    "sha": "54bfa748",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): registra encaminhamento externo de telefone e e-mail do contato (resgate PR #4264) (#4364)",
-    "files": [
-     "src/components/contacts/ContactCard.tsx",
-     "src/components/contacts/ContactListItem.tsx",
-     "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
-     "src/lib/security/__tests__/externalHandoff.test.ts",
-     "src/lib/security/externalHandoff.ts"
-    ]
-   },
-   {
-    "sha": "285abb22",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "resgate: fix(ci): secdef guard cria as roles de fixture so quando ausentes (#4497)",
-    "files": [
-     "scripts/db-audit/secdef-guard-check.test.sh"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
     5
+   ],
+   [
+    "src/components/settings/SkillBasedRoutingSettings.tsx",
+    3
    ],
    [
     "supabase/deployment-manifest.json",
@@ -494452,68 +494492,64 @@
     3
    ],
    [
+    "src/components/admin/VisibilityGrantsManager.tsx",
+    2
+   ],
+   [
+    "src/components/contacts/BulkActionsBar.tsx",
+    2
+   ],
+   [
+    "src/components/contacts/ContactBulkTagDialog.tsx",
+    2
+   ],
+   [
+    "src/components/contacts/FilterPresets.tsx",
+    2
+   ],
+   [
+    "src/components/dashboard/sla/SLAAgentTable.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/AudioMemePicker.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/CustomEmojiPicker.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/stickers/PersonalStickers.tsx",
+    2
+   ],
+   [
+    "src/components/reports/ScheduledReportsManager.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/RolesPage.tsx",
+    2
+   ],
+   [
+    "src/components/gmail/GmailInboxView.tsx",
+    2
+   ],
+   [
+    "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/chat/useForwardMessage.ts",
+    2
+   ],
+   [
+    "src/routes/AppRoutes.tsx",
+    2
+   ],
+   [
     "docs/DB-INVENTORY.md",
     2
-   ],
-   [
-    "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
-    2
-   ],
-   [
-    "src/components/settings/FollowUpSequences.tsx",
-    2
-   ],
-   [
-    "src/components/settings/SkillBasedRoutingSettings.tsx",
-    2
-   ],
-   [
-    "src/components/settings/sla/SLARuleFormDialog.tsx",
-    2
-   ],
-   [
-    "docs/security/clamav/docker-compose.yml",
-    2
-   ],
-   [
-    "docs/security/scanner-de-arquivos-segredo.md",
-    2
-   ],
-   [
-    "src/services/__tests__/fileSecurityScanner.service.test.ts",
-    2
-   ],
-   [
-    "src/services/fileSecurityScanner.service.ts",
-    2
-   ],
-   [
-    "supabase/functions/file-security-scanner/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/file-security-scanner/index.ts",
-    2
-   ],
-   [
-    "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/ForwardMessageDialog.tsx",
-    2
-   ],
-   [
-    "src/components/queues/QueuesComparisonDashboard.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useQueuesComparison.test.tsx",
-    1
    ]
   ]
  }

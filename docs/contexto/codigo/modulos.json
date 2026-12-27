@@ -289,7 +289,7 @@
    "modulo": "components/admin",
    "arquivos": 45,
    "testes": 57,
-   "linhas": 8882,
+   "linhas": 8883,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -952,7 +952,7 @@
    "modulo": "components/calls",
    "arquivos": 32,
    "testes": 37,
-   "linhas": 3643,
+   "linhas": 3645,
    "itens_menu": [
     "Telefonia"
    ],
@@ -2109,7 +2109,7 @@
    "modulo": "components/dashboard",
    "arquivos": 82,
    "testes": 66,
-   "linhas": 10929,
+   "linhas": 10931,
    "itens_menu": [
     "Dashboard",
     "Sentimento",
@@ -7840,7 +7840,7 @@
    "modulo": "components/settings",
    "arquivos": 53,
    "testes": 55,
-   "linhas": 9446,
+   "linhas": 9448,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -9311,7 +9311,7 @@
    "modulo": "components/whatsapp-flows",
    "arquivos": 2,
    "testes": 3,
-   "linhas": 433,
+   "linhas": 434,
    "itens_menu": [
     "WhatsApp Flows"
    ],

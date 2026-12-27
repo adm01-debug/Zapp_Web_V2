@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d56a45c7716a3c2055e6c85310d4fb0bf6721fba",
+  "commit": "98c794e4ab037a91ff240ecb7b4d1eac4deb4565",
   "branch": "main",
-  "data_commit": "2026-12-27T06:35:32Z",
+  "data_commit": "2026-12-27T06:40:22Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "98c794e4",
+    "data": "2026-12-27",
+    "assunto": "fix(a11y): botões só com ícone passam a ter nome (#4590)"
+   },
+   {
+    "sha": "b4280707",
+    "data": "2026-12-27",
+    "assunto": "fix(front): acentua os textos visíveis escritos sem acento (#4600)"
+   },
    {
     "sha": "d56a45c7",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "96b51fa9",
     "data": "2026-12-26",
     "assunto": "fix(inbox): falha de agendamento e de anexo nao pode virar sucesso (E008) (#4551)"
-   },
-   {
-    "sha": "b4dcc259",
-    "data": "2026-12-26",
-    "assunto": "fix(inbox): encaminhar acha qualquer contato, não só os 1.000 primeiros (#4595)"
-   },
-   {
-    "sha": "2df05a96",
-    "data": "2026-12-26",
-    "assunto": "resgate: On main: wip-outra-sessao-202611201739 (#4542)"
    }
   ],
-  "arquivos_mudados_7d": 729,
+  "arquivos_mudados_7d": 754,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 781
+    "mudancas": 786
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 416
+    "mudancas": 417
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -173,23 +173,23 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 192
+    "mudancas": 194
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 163
+    "mudancas": 165
+   },
+   {
+    "pasta": "src/components/contacts",
+    "mudancas": 158
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 156
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 154
-   },
-   {
     "pasta": "src/components/settings",
-    "mudancas": 137
+    "mudancas": 138
    },
    {
     "pasta": "src/lib/__tests__",
@@ -226,12 +226,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 7
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15692,
   "arquivos_codigo": 5766,
-  "linhas_codigo": 1059798,
+  "linhas_codigo": 1059806,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2546,
-   "linhas": 429873
+   "linhas": 429881
   },
   "src/config": {
    "arquivos": 3,

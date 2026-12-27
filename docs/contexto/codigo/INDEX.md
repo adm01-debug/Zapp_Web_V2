@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d56a45c7716a3c2055e6c85310d4fb0bf6721fba` (2026-12-27T06:35:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `98c794e4ab037a91ff240ecb7b4d1eac4deb4565` (2026-12-27T06:40:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15692 |
 | arquivos_codigo | 5766 |
-| linhas_codigo | 1059798 |
+| linhas_codigo | 1059806 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106692 nós · 182790 arestas · 9206 comunidades · grafo do commit `d56a45c7`
+- 106692 nós · 182790 arestas · 9206 comunidades · grafo do commit `98c794e4`
 - comunidades maiores: Communities (9461 total, 3741 thin omitted) (5698), vitest (1566), TalkXSuppression.tsx (1105), cn (1105), react (1063), button.tsx (899), badge.tsx (853), ref_node_fs (844), ExternalProductManagement.tsx (761), chat.ts (718), WorkItemSheet.tsx (617), validation.ts (594)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -455,8 +455,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/db-guard.yml (9)
 - docs/talkx/ESTADOS.md (9)
 - supabase/config.toml (9)
-- docs/pendencias/_ordem.md (8)
 - src/integrations/supabase/types.ts (8)
+- docs/pendencias/_ordem.md (7)
 - src/components/inbox/chat/ChatInputArea.tsx (7)
 - supabase/schema-manifest.json (7)
 - docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md (6)
@@ -588,6 +588,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-27 `98c794e4` fix(a11y): botões só com ícone passam a ter nome (#4590)
+- 2026-12-27 `b4280707` fix(front): acentua os textos visíveis escritos sem acento (#4600)
 - 2026-12-27 `d56a45c7` fix(filas): comparação conta todos os contatos e mensagens (#4591)
 - 2026-12-27 `2d318a5a` feat(settings): tela do de-para de departamentos do DP (#4641)
 - 2026-12-27 `3f92e3aa` fix(edge): libera no CORS os três endereços em que o app abre (#4586)
@@ -601,8 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `6c6e2840` fix(email): insere link sem a janela antiga do navegador (#4599)
 - 2026-12-26 `95eebb25` ci(fila): limita testes de PRs que só receberam a main (#4601)
 - 2026-12-26 `5436b16f` fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)
-- 2026-12-26 `b4d55496` feat(followup): permite cancelar execuções pendentes ou em andamento (#4607)
-- 2026-12-26 `d9c2551d` fix(front): avisa quando a leitura falha em vez de parecer vazio (#4597)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
