@@ -23,6 +23,13 @@ interface AgentSLAMetric {
   overallRate: number;
 }
 
+export interface QueueSLAMetric {
+  queueId: string;
+  queueName: string;
+  firstResponse: SLAMetric;
+  overallRate: number;
+}
+
 export interface SLADashboardData {
   overall: {
     firstResponse: SLAMetric;
@@ -33,6 +40,11 @@ export interface SLADashboardData {
     overallRate: number;
   };
   byAgent: AgentSLAMetric[];
+  /**
+   * DASH-022 (eixo fila): mesma conta por FILA do instante do fato. Lista vazia
+   * quando o banco ainda não tem a migration que devolve `byQueue`.
+   */
+  byQueue: QueueSLAMetric[];
 }
 
 /** Resposta da RPC DASH-031: totais do SLA já contados no servidor. */
@@ -51,12 +63,25 @@ interface SLAMetricsRpc {
     breached?: number | null;
     pending?: number | null;
   }> | null;
+  byQueue?: Array<{
+    queueId: string;
+    evaluated?: number | null;
+    onTime?: number | null;
+    breached?: number | null;
+    pending?: number | null;
+  }> | null;
 }
 
 /** Nome e avatar do agente para exibição; sem perfil, o rótulo genérico de antes. */
 function profileOf(profiles: { id: string; name: string | null; avatar_url: string | null }[], agentId: string) {
   const profile = profiles.find(p => p.id === agentId);
   return { agentName: profile?.name || 'Agente', avatarUrl: profile?.avatar_url || undefined };
+}
+
+/** Nome da fila para exibição; sem cadastro legível, o rótulo genérico. */
+function queueNameOf(queues: { id: string; name: string | null }[], queueId: string) {
+  const queue = queues.find(q => q.id === queueId);
+  return queue?.name || 'Fila sem nome';
 }
 
 /** Métrica de 1ª resposta a partir dos contadores prontos (mesma conta do tally). */
@@ -99,15 +124,17 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
   const start = getPeriodStart(period);
   const startIso = start ? start.toISOString() : null;
 
-  const [metricsResult, profilesResult] = await Promise.all([
+  const [metricsResult, profilesResult, queuesResult] = await Promise.all([
     supabase.rpc('sla_first_response_metrics', { p_since: startIso ?? undefined }),
     supabase.from('profiles').select('id, name, avatar_url'),
+    supabase.from('queues').select('id, name'),
   ]);
 
   if (metricsResult.error) throw metricsResult.error;
 
   // Nome/avatar são enfeite: falhar ao ler os perfis não pode esconder o total de SLA.
   const profiles = profilesResult.error ? [] : profilesResult.data || [];
+  const queues = queuesResult.error ? [] : queuesResult.data || [];
   const rpc = (metricsResult.data ?? {}) as SLAMetricsRpc;
   const g = rpc.overall ?? {};
 
@@ -146,7 +173,27 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
     })
     .sort((a, b) => b.overallRate - a.overallRate);
 
-  return { overall, byAgent };
+  // By queue — DASH-022 (eixo fila): a fila é a do instante do fato, resolvida
+  // dentro da RPC. Ausente no retorno (base sem a migration) = lista vazia.
+  const byQueue: QueueSLAMetric[] = (rpc.byQueue ?? [])
+    .filter(row => row.queueId && Number(row.evaluated ?? 0) + Number(row.pending ?? 0) > 0)
+    .map(row => {
+      const firstResponseQueue = metricFromCounts(
+        Number(row.evaluated ?? 0),
+        Number(row.onTime ?? 0),
+        Number(row.breached ?? 0),
+        Number(row.pending ?? 0),
+      );
+      return {
+        queueId: row.queueId,
+        queueName: queueNameOf(queues, row.queueId),
+        firstResponse: firstResponseQueue,
+        overallRate: firstResponseQueue.rate,
+      };
+    })
+    .sort((a, b) => b.overallRate - a.overallRate);
+
+  return { overall, byAgent, byQueue };
 }
 
 export const useSLAMetrics = (period: PeriodFilter = 'today') => {
