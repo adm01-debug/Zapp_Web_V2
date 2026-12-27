@@ -3705,22 +3705,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "verify-release-targets-pausado",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/verify-release-targets-pausado.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/verify-release-targets-pausado.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-84bbe94d0fbad38a",
       "kind": "legacy",
       "files": [
@@ -7697,21 +7681,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-f568759d6d9f2f06",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/talkx-template-version-guard.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/talkx-template-version-guard.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-b1c8d4fbbba8bfbf",
       "kind": "legacy",
       "files": [
@@ -11265,29 +11234,14 @@
       "reason": "Auxiliar dos testes de banco: imprime uma parte de uma migration de lote. Nao abre conexao nem escreve arquivo. O dispatcher nao executa esta operacao."
     },
     {
-      "id": "legacy-9d8c7181615b8c25",
+      "id": "legacy-3d0e5d76d6f2c651",
       "kind": "legacy",
       "files": [
-        "scripts/db-audit/talkx-template-status-archive.test.sh"
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
       ],
       "manual": [
         "bash",
-        "scripts/db-audit/talkx-template-status-archive.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda no db-guard e manualmente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "legacy-f82393c0c2d99107",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/identity-matrix-email-type.test.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/db-audit/identity-matrix-email-type.test.sh"
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
       ],
       "triggers": [
         "manual"
@@ -11494,22 +11448,6 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "legacy-142189199d570af5",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartavel (postgres proprio) do despachante talkx_run_data_jobs (X036 r2): job sem rotina mapeada nao pode ser carimbado, senao a edge responde not_due para sempre. Referencia literal: .github/workflows/db-guard.yml (laco de scripts/db-audit/*.test.mjs). Execucao manual controlada; o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
