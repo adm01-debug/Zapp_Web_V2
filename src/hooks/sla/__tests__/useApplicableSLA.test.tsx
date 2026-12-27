@@ -74,7 +74,6 @@ describe('useApplicableSLA — uma leitura para a lista inteira', () => {
       React.createElement(QueryClientProvider, { client: queryClient }, children);
     const { result, unmount } = renderHook(
       () => Array.from({ length: 20 }, (_, i) =>
-        // eslint-disable-next-line react-hooks/rules-of-hooks -- quantidade fixa: imita as linhas da lista.
         useApplicableSLA({ contactId: `c-${i}`, queueId: i % 2 ? 'fila-1' : 'fila-2' })),
       { wrapper },
     );
