@@ -149,8 +149,12 @@ export function useTarefaTimesDp() {
   /** Remove o de-para: o departamento volta a cair no cru do DP. */
   const remover = useMutation({
     mutationFn: async (origem: string) => {
-      const { error } = await supabase.from('tarefa_times_dp').delete().eq('dp_departamento', origem);
+      // Sem permissão de ver a linha, o banco apaga zero linhas e não dá erro: pedir de volta o
+      // que saiu é o que diferencia "removido" de "nada aconteceu".
+      const { data, error } = await supabase
+        .from('tarefa_times_dp').delete().eq('dp_departamento', origem).select('dp_departamento');
       if (error) throw new Error(describeAccessError(error));
+      if (!data?.length) throw new Error('Nada foi removido: o de-para não existe mais ou você não tem acesso a ele.');
     },
     onSuccess: invalidar,
   });
