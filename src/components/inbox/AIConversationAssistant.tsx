@@ -15,8 +15,10 @@ import {
   RefreshCcw,
   X,
   Minus,
+  History,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useConversationAnalyses } from '@/hooks/chat/useConversationAnalyses';
@@ -25,6 +27,7 @@ import { withRetry } from '@/lib/retry';
 import { VisionIcon } from './ai-tools/VisionIcon';
 import { useAnalysisTts } from './ai-tools/useAnalysisTts';
 import { AnalysisTabs } from './ai-tools/AnalysisTabs';
+import { HistoryTab } from './ai-tools/HistoryTab';
 import { type AnalysisData, type AnalysisMessage, type AiEnvelope, aiEnvelopeErrorMessage, readAiErrorEnvelope, sentimentConfig } from './ai-tools/analysisConfigs';
 import { normalizeScore } from '@/lib/ai-values';
 import { buildPeriodKey, useAiRequestGeneration } from '@/lib/aiRequest/context';
@@ -392,6 +395,25 @@ export function AIConversationAssistant({ messages, contactId, contactName, isOp
       )}
 
       <ImageAnalysisPanel images={imagensDaConversa} conversationContext={contextoDaConversa} />
+
+      {/* IA-069 ? o histórico abre sem passar pelo botão "Analisar": antes ele só existia
+          dentro das abas da análise carregada, então ver uma análise antiga exigia pagar
+          uma nova. Aqui ele aparece sempre que j? h? leitura salva na conversa. */}
+      {!analysis && !isLoading && analyses.length > 0 && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5">
+            <History className="h-3.5 w-3.5 text-muted-foreground" />
+            <span className="text-xs font-medium text-foreground">Análises anteriores</span>
+            <Badge variant="secondary" className="text-3xs">{analyses.length}</Badge>
+          </div>
+          <HistoryTab
+            analyses={analyses}
+            historyLoading={historyLoading}
+            onLoadHistory={setAnalysis}
+            messages={filteredMessages}
+          />
+        </div>
+      )}
 
       {!analysis && !isLoading && canAnalyze && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-8 text-center">
