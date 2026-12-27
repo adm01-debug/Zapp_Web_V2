@@ -40,7 +40,7 @@ export function useUserRole() {
   // único fetch e um único loading state em vez de cada um correr sua
   // própria requisição e seu próprio timer de segurança. A chave e a MESMA
   // que o useAppBootstrap hidrata.
-  const { data: roles = [], isLoading: rolesFetching, isError, isPending, isFetched, refetch } = useQuery<AppRole[]>({
+  const { data: roles = [], isLoading: rolesFetching, isLoadingError, isPending, isFetched, refetch } = useQuery<AppRole[]>({
     queryKey: userRolesQueryKey(user?.id),
     // Deriva o userId da própria queryKey em vez de "user!.id": refetch()
     // chamado manualmente ignora `enabled`, então um non-null assertion
@@ -62,7 +62,7 @@ export function useUserRole() {
   // Nova tentativa depois de falha não volta a tela para "carregando", e continua contando
   // como falha até responder: papel desconhecido nunca vira "sem papel" (fail-closed).
   const isLoading = rolesFetching && !isFetched;
-  const rolesLoadError = isError || (isPending && isFetched);
+  const rolesLoadError = isLoadingError || (isPending && isFetched);
 
   // Permissoes NOMEADAS exigidas pela navegacao (ex.: multiplix.dispatch.create)
   // que o usuario logado possui. Duas fontes, mesma resposta:

@@ -150,13 +150,24 @@ function appBootstrapQuery(queryClient: QueryClient, userId: string | null) {
   };
 }
 
+/** Boot do usuario logado para quem le fora do React; `null` quando a RPC falha. */
+export function lerBootDaSessao(userId: string): Promise<AppBootstrapData | null> {
+  return sessionQueryClient.fetchQuery(appBootstrapQuery(sessionQueryClient, userId)).catch(() => null);
+}
+
+/**
+ * Permissao pela matriz do boot — a MESMA regra de `user_has_permission` (user_roles x
+ * role_permissions). `null` = a matriz nao veio (a RLS so a libera a admin/supervisor): quem
+ * chama consulta o banco.
+ */
+export function permissaoNoBoot(boot: AppBootstrapData | null, permissao: string): boolean | null {
+  if (!boot || boot.role_permissions.length === 0) return null;
+  return boot.role_permissions.some((rp) => boot.roles.includes(rp.role) && rp.permission?.name === permissao);
+}
+
 /** Papeis do usuario logado para quem roda antes da tela (monitores, ligacoes): espera o boot em vez de consultar user_roles por conta propria. */
 export async function lerPapeisDaSessao(userId: string): Promise<AppRole[]> {
-  try {
-    return (await sessionQueryClient.fetchQuery(appBootstrapQuery(sessionQueryClient, userId))).roles;
-  } catch {
-    return RoleService.fetchUserRoles(userId);
-  }
+  return (await lerBootDaSessao(userId))?.roles ?? RoleService.fetchUserRoles(userId);
 }
 
 export function useAppBootstrap() {

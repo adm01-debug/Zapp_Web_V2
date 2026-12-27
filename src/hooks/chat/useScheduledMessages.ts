@@ -35,6 +35,8 @@ export interface ScheduledMessagesWindow {
   from?: string | null;
   /** Fim da faixa (inclusive). Ausente = sem limite superior. */
   to?: string | null;
+  /** `false` = quem chama só agenda; não lê a lista de pendentes. */
+  enabled?: boolean;
 }
 
 /**
@@ -62,6 +64,7 @@ export function useScheduledMessages(
     refetch,
   } = useQuery({
     queryKey: ['scheduled-messages', contactId ?? 'all', from ?? null, to ?? null],
+    enabled: faixa.enabled ?? true,
     queryFn: async (): Promise<ScheduledMessage[]> => {
       const base = () => {
         let query = supabase

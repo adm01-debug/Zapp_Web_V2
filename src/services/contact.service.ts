@@ -299,7 +299,11 @@ export class ContactService {
        .maybeSingle();
    }
 
-  static async fetchStats(contactId: string) {
+  /** `jaLidos`: ciclos e pesquisas que a leitura conjunta da conversa já trouxe inteiros. */
+  static async fetchStats(
+    contactId: string,
+    jaLidos?: { ciclos: { first_message_at: string | null }[]; pesquisas: { rating: number | null }[] },
+  ) {
     const DAY_MS = 24 * 60 * 60 * 1000;
     const windowStart = new Date(Date.now() - 30 * DAY_MS).toISOString();
     const prevWindowStart = new Date(Date.now() - 60 * DAY_MS).toISOString();
@@ -352,12 +356,12 @@ export class ContactService {
         .eq('contact_id', contactId)
         .gte('created_at', prevWindowStart)
         .order('created_at', { ascending: false }),
-      supabase
+      jaLidos ? { data: jaLidos.ciclos, count: jaLidos.ciclos.length, error: null } : supabase
         .from('conversation_sla')
         .select('first_message_at', { count: 'exact' })
         .eq('contact_id', contactId)
         .order('first_message_at', { ascending: false, nullsFirst: false }),
-      supabase.from('csat_surveys').select('rating').eq('contact_id', contactId),
+      jaLidos ? { data: jaLidos.pesquisas } : supabase.from('csat_surveys').select('rating').eq('contact_id', contactId),
     ]);
     if (primeirasMensagens.error) throw primeirasMensagens.error;
     if (mensagensRecentes.error) throw mensagensRecentes.error;

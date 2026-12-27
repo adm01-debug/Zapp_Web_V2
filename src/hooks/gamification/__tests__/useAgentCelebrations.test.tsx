@@ -94,6 +94,7 @@ vi.mock('@/hooks/auth/useAuth', () => ({
 }));
 
 import { useAgentCelebrations } from '@/hooks/gamification/useAgentCelebrations';
+import { queryClient as clienteDoApp } from '@/lib/queryClient';
 
 function criarWrapper() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
@@ -151,6 +152,7 @@ async function entregarConquista(stats: Row = {}) {
 describe('useAgentCelebrations', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    clienteDoApp.clear();
     h.perfis = { data: { id: 'p1' }, error: null };
     h.stats = {
       data: { id: 's1', profile_id: 'p1', xp: 100, level: 3, achievements_count: 2 },
