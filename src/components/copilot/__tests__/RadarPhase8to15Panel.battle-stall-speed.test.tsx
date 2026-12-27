@@ -14,6 +14,12 @@ import { RadarPhase8to15Panel } from '../RadarPhase8to15Panel';
 
 // O painel monta a recomendação por IA (CV-105), que chama a edge ao clicar.
 // Nenhum teste deste arquivo clica nela; o mock só evita rede acidental.
+// CV-087: o Radar lê o estado do contato (useContactCrmAttributes, React Query)
+// para a estimativa de frete. Dublado para não exigir QueryClientProvider.
+vi.mock('@/hooks/crm/useContactCrmAttributes', () => ({
+  useContactCrmAttributes: () => ({ data: null, isLoading: false, isError: false, error: null }),
+}));
+
 vi.mock('@/lib/invokeEdge', () => ({ invokeEdge: vi.fn() }));
 
 const agora = Date.now();

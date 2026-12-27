@@ -31,6 +31,11 @@ const mocks = vi.hoisted(() => ({
   reduceMotion: false,
 }));
 
+// E019: o envio pede o veredito antivirus antes do upload; aqui o anexo e sempre limpo.
+vi.mock('@/services/fileSecurityScanner.service', () => ({
+  scanFileForSecurity: vi.fn(async () => ({ veredito: 'limpo', liberado: true, motivo: null, analise_id: null })),
+}));
+
 vi.mock('framer-motion', async (importOriginal) => {
   const actual = await importOriginal<typeof import('framer-motion')>();
   return { ...actual, useReducedMotion: () => mocks.reduceMotion };

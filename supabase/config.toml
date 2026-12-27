@@ -138,6 +138,12 @@ verify_jwt = false
 [functions.tarefas-inbox]
 verify_jwt = false
 
+# Varredura de antivirus do anexo antes de subir ao bucket (E019). Quem chama e o
+# atendente logado: exige JWT. Segredos: CLAMAV_SCAN_URL e CLAMAV_SCAN_AUTH. Sem eles a edge
+# libera com aviso (nao bloqueia o atendimento por falta de configuracao).
+[functions.file-security-scanner]
+verify_jwt = true
+
 # Leitura/mudanca das tarefas por outro SISTEMA (ex.: "Minhas tarefas" do Zapp), sempre
 # por POST assinado. Mesmo desenho da tarefas-inbox: a autenticacao e a assinatura HMAC
 # (PROMO_TAREFAS_WEBHOOK_SECRETS, fail-closed). Com verify_jwt = true o gateway devolvia
