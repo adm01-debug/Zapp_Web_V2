@@ -159,14 +159,14 @@ Deno.test("selftest: sem credencial da instância não chama o webhook (motivo e
   }
 });
 
-Deno.test("selftest: sem instanceName é 400 (nada a testar)", async () => {
+Deno.test("selftest: sem instanceName é 422 (nada a testar)", async () => {
   resetInstanceTokenCache();
   const res = await handleWebhookDiagnostic(
     selftestRequest({ action: "selftest" }),
     { requireAuthFn: async () => ({ userId: 'admin-1' }), callerClient: makeCallerClient(true), supabase: makeServiceClient({ token: "t" }) },
   );
-  assertEquals(res.status, 400);
-  assertEquals((await res.json()).reason, "sem-instancia");
+  assertEquals(res.status, 422);
+  assertEquals((await res.json()).error.fields[0].path, "instanceName");
 });
 
 // ─── Eventos esperados por flavor (o painel mostrava "0/20" no GO) ────────────

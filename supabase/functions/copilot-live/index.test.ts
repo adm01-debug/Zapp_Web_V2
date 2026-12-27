@@ -324,11 +324,11 @@ Deno.test("copilot-live: usuário sem perfil devolve 403 sem gravar nada", async
   });
 });
 
-Deno.test("copilot-live: tick sem conversation_id devolve 400 sem gravar sessão", async () => {
+Deno.test("copilot-live: tick sem conversation_id devolve 422 sem gravar sessão", async () => {
   await cenario({}, async (calls) => {
     const res = await chamar(pedido({ contact_id: CONTATO_ID }));
     await res.body?.cancel();
-    assertEquals(res.status, 400);
+    assertEquals(res.status, 422);
     assertEquals(escritas(calls, "copilot_sessions").length, 0);
     assertEquals(chamadasAoProvedor(calls).length, 0);
   });
