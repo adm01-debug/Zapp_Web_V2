@@ -154,6 +154,9 @@ Deno.test("mensagem sem nada dentro fica na lista de falhas, sem linha fantasma"
   await chega({ messageContextInfo: { deviceListMetadata: {} } }, { id: "X9" });
   assertEquals(estado.mensagens.length, 0);
   assertEquals([estado.falhas.length, estado.falhas[0].external_id, estado.falhas[0].replay_payload], [1, "X9", null]);
+  await chega({ conversation: "" }, { id: "X10" });
+  await chega({ extendedTextMessage: { text: "" } }, { id: "X11" });
+  assertEquals([estado.mensagens.length, estado.falhas.length], [0, 3]);
 });
 
 Deno.test("remetente só com LID: usa o telefone já conhecido; sem ele, registra a falha", async () => {

@@ -11,8 +11,8 @@ import { isRecord } from "./evolution-helpers.ts";
 
 export const ORIGINAL_META_KEY = "original";
 
-/** Acompanham qualquer mensagem; sozinhos não dizem nada. */
-const CARRIER_NODES = new Set(["messageContextInfo", "base64", "mediaUrl"]);
+/** Acompanham qualquer mensagem; sozinhos não dizem nada. Nó de texto só chega aqui quando veio em branco. */
+const CARRIER_NODES = new Set(["messageContextInfo", "base64", "mediaUrl", "conversation", "extendedTextMessage"]);
 
 /**
  * Avisos do protocolo: nenhum celular mostra como mensagem nova. `associatedChildMessage` é a versão
