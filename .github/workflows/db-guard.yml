@@ -2101,3 +2101,18 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar regras de acesso (lote de banco 3)
+        env:
+          SKIP_DOCKER_SHIM: "1"
+        run: |
+          for t in \
+            scripts/db-audit/authenticated-sem-papel-nao-le.test.sh \
+            scripts/db-audit/gmail-token-columns.test.sh \
+            scripts/db-audit/storage-media-acl.test.sh \
+            scripts/db-audit/conta-desativada.test.sh \
+            scripts/db-audit/e033-regras-de-rede.test.sh \
+            scripts/db-audit/ai-budget-reserve-reuso.test.sh \
+            scripts/db-audit/role-oracle.test.sh; do
+            bash scripts/db-audit/retry-disposable-postgres-test.sh bash "$t"
+          done
