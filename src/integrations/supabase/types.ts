@@ -15720,11 +15720,6 @@ export type Database = {
       }
       apply_zapp_cron_secrets_l5: { Args: never; Returns: undefined }
       archive_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
-      archive_team_conversation: {
-        Args: { p_archived?: boolean; p_conversation_id: string }
-        Returns: Json
-      }
-      soft_delete_team_message: { Args: { p_message_id: string }; Returns: Json }
       archive_talkx_template: {
         Args: { p_archived?: boolean; p_template_id: string }
         Returns: Json
@@ -18525,10 +18520,6 @@ export type Database = {
       set_default_whatsapp_connection: {
         Args: { p_connection_id: string }
         Returns: string
-      }
-      set_department_active: {
-        Args: { p_active: boolean; p_department_id: string }
-        Returns: Json
       }
       set_department_whatsapp_config: {
         Args: {
