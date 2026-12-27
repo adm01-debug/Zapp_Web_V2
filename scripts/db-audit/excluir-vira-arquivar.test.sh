@@ -62,7 +62,7 @@ CREATE FUNCTION public.is_admin(u uuid) RETURNS boolean LANGUAGE sql STABLE SECU
 CREATE FUNCTION public.is_admin_or_supervisor(u uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS \$\$ SELECT public.is_admin(u) \$\$;
 CREATE TABLE public.audit_logs (id bigserial PRIMARY KEY, user_id uuid REFERENCES auth.users(id), action text NOT NULL, entity_type text, entity_id uuid, details jsonb);
 CREATE TABLE public.team_conversations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), type text NOT NULL DEFAULT 'group', name text, department_id uuid, created_by uuid REFERENCES public.profiles(id), updated_at timestamptz DEFAULT now());
-CREATE TABLE public.team_conversation_members (conversation_id uuid REFERENCES public.team_conversations(id) ON DELETE CASCADE, profile_id uuid REFERENCES public.profiles(id), member_role text DEFAULT 'member', is_muted boolean, joined_at timestamptz DEFAULT now(), PRIMARY KEY (conversation_id, profile_id));
+CREATE TABLE public.team_conversation_members (conversation_id uuid REFERENCES public.team_conversations(id) ON DELETE CASCADE, profile_id uuid REFERENCES public.profiles(id), member_role text DEFAULT 'member', is_muted boolean, joined_at timestamptz DEFAULT now(), last_read_at timestamptz, PRIMARY KEY (conversation_id, profile_id));
 CREATE TABLE public.team_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), conversation_id uuid NOT NULL REFERENCES public.team_conversations(id) ON DELETE CASCADE, sender_id uuid NOT NULL REFERENCES public.profiles(id), content text NOT NULL, message_type text NOT NULL DEFAULT 'text', media_url text, media_type text, media_bucket text, media_path text, is_edited boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE public.team_message_receipts (message_id uuid, profile_id uuid, status text);
 CREATE TABLE public.stickers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, image_url text, uploaded_by text);
@@ -143,8 +143,10 @@ eq 'repetir nao duplica' "$(como "$ana" "SELECT public.soft_delete_team_message(
 recusa 'membro comum nao arquiva' "$(como "$beto" "SELECT public.archive_team_conversation('$g');")" 'not_authorized'
 recusa 'arquivar direto pela API e recusado' "$(como "$ana" "UPDATE public.team_conversations SET archived_at=now() WHERE id='$g';")" 'only_via_rpc'
 eq 'grupo aparece na lista dos dois' "$(como "$ana" 'SELECT count(*) FROM public.get_team_inbox();')$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '11'
+eq 'grupo ativo com mensagem nova soma no contador' "$(como "$beto" 'SELECT count(*) FROM public.get_team_unread_counts();')" '1'
 como "$ana" "SELECT public.archive_team_conversation('$g');" >/dev/null
 eq 'arquivado sai da lista dos dois' "$(como "$ana" 'SELECT count(*) FROM public.get_team_inbox();')$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '00'
+eq 'grupo arquivado nao soma no contador de nao lidas' "$(como "$beto" 'SELECT count(*) FROM public.get_team_unread_counts();')" '0'
 eq 'as mensagens continuam' "$(val "SELECT count(*) FROM public.team_messages WHERE conversation_id='$g'")" '1'
 como "$admin" "SELECT public.archive_team_conversation('$g', false);" >/dev/null
 eq 'administrador devolve o grupo' "$(como "$beto" 'SELECT count(*) FROM public.get_team_inbox();')" '1'
