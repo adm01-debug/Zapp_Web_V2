@@ -9,6 +9,9 @@
 --      guard_talkx_template_update recusa (42501). Salvar variantes nao altera o template, entao
 --      o UPDATE saiu: a trava fica como esta e o editor continua com o updated_at que leu
 --      (p_expected_updated_at segue detectando edicao do template feita por outra pessoa).
+-- Passa ainda a aceitar o conjunto de 1 variante (peso 100): e como o teste encolhe de 2 para 1.
+-- Apagar a outra e levar a sobrevivente a 100 em chamadas separadas viola a soma de pesos
+-- (talkx_template_variants_weight_sum, conferida no fim de cada transacao).
 -- Tambem trava a linha do template (FOR NO KEY UPDATE) para duas gravacoes simultaneas nao
 -- colidirem em UNIQUE(template_id,label); vale a ultima. Assinatura, owner e grants nao mudam.
 -- Rollback: reexecutar o CREATE OR REPLACE FUNCTION de
@@ -75,7 +78,7 @@ BEGIN
   END IF;
 
   v_variant_count := jsonb_array_length(p_variants);
-  IF v_variant_count NOT IN (0, 2, 3) THEN
+  IF v_variant_count > 3 THEN
     RETURN jsonb_build_object('ok', false, 'error', 'invalid_variant_count');
   END IF;
 

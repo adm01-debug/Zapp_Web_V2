@@ -13,6 +13,7 @@
 # (u) destinatario com variant_id NULL + []; (v) peso gigante/>100; (w) troca A<->B.
 # (s) remocao sem destinatario; (t) id preservado com label trocado; (x) dois e tres textos;
 # (y) remocao com destinatario na variante que sai x na que fica; (z) duas gravacoes juntas.
+# (ab) encolher de 2 para 1 variante.
 # Salvar variantes nao pode alterar talkx_templates.updated_at (a trava recusaria).
 set -euo pipefail
 
@@ -352,6 +353,23 @@ INSERT INTO public.talkx_recipients (campaign_id, variant_id) VALUES ('$campaign
 SQL
 assert_ok "$(call_rpc "$template_id" "$user_owner" "$(expected_arg)" '[]')" 'destinatario de outro template'
 [[ "$(variant_count)" == 0 ]] || fail 'destinatario de outro template: esperava 0 linhas'
+
+# (ab) a tela encolhe o teste de 2 para 1: em chamadas separadas a soma de pesos recusa
+# (nas duas ordens); o lote de 1 variante apaga a outra e leva a sobrevivente a 100.
+psql_test -Atqc "DELETE FROM public.talkx_template_variants WHERE template_id = '$template_id'" >/dev/null
+assert_ok "$(call_rpc "$template_id" "$user_owner" "$(expected_arg)" '[{"label":"A","content":"texto um","weight":50},{"label":"B","content":"texto dois","weight":50}]')" 'dois para um: montar'
+s_a="$(psql_test -Atqc "SELECT id FROM public.talkx_template_variants WHERE template_id = '$template_id' AND label = 'A'")"
+only_a="$(psql_test -Atqc "UPDATE public.talkx_template_variants SET weight = 100 WHERE id = '$s_a'" 2>&1 || true)"
+[[ "$only_a" == *'sum to 150'* ]] || fail "dois para um: gravar so a sobrevivente deveria somar 150 (got: $only_a)"
+only_del="$(psql_test -Atqc "DELETE FROM public.talkx_template_variants WHERE template_id = '$template_id' AND id <> '$s_a'" 2>&1 || true)"
+[[ "$only_del" == *'sum to 50'* ]] || fail "dois para um: apagar so a outra deveria somar 50 (got: $only_del)"
+assert_err "$(call_rpc "$template_id" "$user_owner" "$(expected_arg)" '[{"id":"'"$s_a"'","label":"A","content":"texto um","weight":50}]')" weights_must_sum_to_100 'uma variante com peso 50'
+r="$(call_rpc "$template_id" "$user_owner" "$(expected_arg)" '[{"id":"'"$s_a"'","label":"A","content":"texto um","weight":100}]')"
+assert_ok "$r" 'dois para um'
+[[ "$r" == *'"removed_count": 1'* ]] || fail "dois para um: esperava removed_count 1 (got: $r)"
+[[ "$(rows)" == 'A:texto um:100' ]] || fail "dois para um: estado inesperado ($(rows))"
+[[ "$(psql_test -Atqc "SELECT id FROM public.talkx_template_variants WHERE template_id = '$template_id'")" == "$s_a" ]] || fail 'dois para um: id da sobrevivente mudou'
+assert_err "$(call_rpc "$template_id" "$user_owner" NULL '[{"label":"A","content":"a","weight":25},{"label":"B","content":"b","weight":25},{"label":"C","content":"c","weight":25},{"label":"C","content":"d","weight":25}]')" invalid_variant_count 'quatro variantes'
 
 # (z) duas gravacoes ao mesmo tempo: a segunda espera a primeira (sem unique_violation)
 concurrent_save() { # $1=rotulo do texto $2=expected_updated_at $3=segundos segurando a transacao

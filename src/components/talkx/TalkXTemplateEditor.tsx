@@ -392,9 +392,10 @@ export function TalkXTemplateEditor({
         })),
         ...(novo ? [novo] : []),
       ];
-      if (payload.length <= 1) {
-        // Conjunto de 1 nao e A/B (a RPC so aceita 0, 2 ou 3): e o primeiro passo do
-        // teste, em que so existe a variante A.
+      if (payload.length <= 1 && variants.length <= 1) {
+        // Primeiro passo do teste (criar ou editar a unica variante). Quando o conjunto
+        // encolhe de 2 para 1, vai ao lote: apagar a outra e levar esta a 100% em
+        // chamadas separadas quebra a soma dos pesos no meio.
         for (const item of payload) {
           await saveVariant(templateId, { template_id: templateId, ...item });
         }

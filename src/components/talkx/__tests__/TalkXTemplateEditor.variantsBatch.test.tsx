@@ -132,20 +132,37 @@ describe('X085 — variantes gravadas em conjunto (uma transacao)', () => {
     expect(payload.map((v: { label: string }) => v.label)).toEqual(['A', 'B']);
   });
 
-  it('remover de duas para uma nao chama o lote: conjunto de 1 nao e A/B', async () => {
+  // O banco cobra soma 100 no fim de cada transacao (talkx_template_variants_weight_sum):
+  // gravar so a sobrevivente com 100, sem apagar a outra, soma 150 e e recusado.
+  it.each([
+    ['B', 1, 'v-a'],
+    ['A', 0, 'v-b'],
+  ])('remover %s de duas para uma vai ao lote, que apaga e reajusta juntos', async (_label, indice, idQueFica) => {
     fetchVariants.mockResolvedValue([variante('v-a', 'A', 'texto A', 50), variante('v-b', 'B', 'texto B', 50)]);
     renderEditor();
     await abrirPainelVariantes();
 
-    const remover = screen.getAllByRole('button', { name: '×' });
-    fireEvent.click(remover[remover.length - 1]);
+    fireEvent.click(screen.getAllByRole('button', { name: '×' })[indice]);
+    await flush();
+
+    expect(saveVariantsBatch).toHaveBeenCalledTimes(1);
+    const [, payload] = saveVariantsBatch.mock.calls[0];
+    expect(payload).toEqual([expect.objectContaining({ id: idQueFica, weight: 100 })]);
+    expect(saveVariant).not.toHaveBeenCalled();
+    expect(deleteVariant).not.toHaveBeenCalled();
+  });
+
+  it('a primeira variante do teste e gravada sozinha, fora do lote', async () => {
+    fetchVariants.mockResolvedValue([]);
+    renderEditor();
+    await abrirPainelVariantes();
+
+    fireEvent.click(screen.getAllByRole('button', { name: /Adicionar variante A/ })[0]);
     await flush();
 
     expect(saveVariantsBatch).not.toHaveBeenCalled();
     expect(saveVariant).toHaveBeenCalledTimes(1);
-    const [, sobrevivente] = saveVariant.mock.calls[0];
-    expect(sobrevivente.id).toBe('v-a');
-    expect(sobrevivente.weight).toBe(100);
+    expect(saveVariant.mock.calls[0][1]).toEqual(expect.objectContaining({ label: 'A', weight: 100 }));
   });
 
   it('erro de negocio do banco aparece traduzido, sem codigo cru na tela', async () => {
