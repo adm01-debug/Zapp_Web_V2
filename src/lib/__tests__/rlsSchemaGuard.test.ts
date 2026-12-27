@@ -119,13 +119,16 @@ describe('Guarda: o resolvedor reflete o schema real (nao e um espelho)', () => 
     }
     let comparadas = 0;
     for (const tabela of [...tabelas].sort()) {
-      if (emTransito.has(`public.${tabela}`)) continue;
-      comparadas += 1;
       const resolvidas = policiesOn(ESTADO, tabela)
         .map((p) => p.name)
         .sort();
       const manifest = manifestPolicyNames(tabela);
-      if (JSON.stringify(resolvidas) !== JSON.stringify(manifest)) {
+      const iguais = JSON.stringify(resolvidas) === JSON.stringify(manifest);
+      // Em transito so sai da conta quando o conjunto de nomes mudou: migration que troca a regra
+      // mantendo o nome da policy continua comparavel, e um lote delas nao esvazia o guarda.
+      if (!iguais && emTransito.has(`public.${tabela}`)) continue;
+      comparadas += 1;
+      if (!iguais) {
         divergencias.push(
           `${tabela}: migrations=${JSON.stringify(resolvidas)} manifest=${JSON.stringify(manifest)}`,
         );
