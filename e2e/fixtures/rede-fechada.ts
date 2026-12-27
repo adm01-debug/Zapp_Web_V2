@@ -1,17 +1,18 @@
 /**
  * Rede fechada para toda spec com sessão FALSA: nada chega à Supabase de produção.
  *
- * Medido em 21 a 26/12/2026: `email-navy-visual.spec.ts` (22 casos em 3 navegadores) e outras
+ * Medido em 21 e 22/12/2026: `email-navy-visual.spec.ts` (31 casos em 3 navegadores) e outras
  * specs simulavam parte das rotas e o resto saía para a produção com um token sem assinatura.
  * Cada caso abria um websocket e pedia `get_team_inbox`, `inbox_unread_total`,
- * `rpc_queue_goal_metrics` e `log_audit_event`, tudo recusado com 401 — milhares por dia,
- * no mesmo banco que atende os clientes.
+ * `rpc_queue_goal_metrics` e `log_audit_event`, tudo recusado com 401. Era a maior parte dos
+ * pedidos de navegador do dia, no mesmo banco que atende os clientes.
  *
  * A trava fica no CONTEXTO: o Playwright consulta antes as rotas da página (`page.route`),
  * então os mocks de cada spec continuam valendo, em qualquer ordem de registro. O que nenhum
- * deles atende para aqui, com o mesmo 401 que a produção devolvia.
+ * deles atende para aqui: chamada conhecida do shell recebe resposta vazia; qualquer outra é
+ * pedido que escapou e REPROVA o teste, com o endereço na mensagem.
  */
-import type { BrowserContext, Page } from '@playwright/test';
+import { expect, type BrowserContext, type Page } from '@playwright/test';
 import { SUPABASE_URL } from './supabase-env';
 
 export interface EscutaTempoReal {
@@ -62,21 +63,39 @@ export async function simularTempoReal(alvo: Page | BrowserContext, opcoes: Opco
   });
 }
 
+/**
+ * O que o shell pede em QUALQUER tela logada e as specs não costumam simular. Resposta vazia,
+ * como a de um usuário sem dados. Spec que precisa de outro valor registra o próprio `page.route`.
+ */
+const SHELL: Record<string, unknown> = {
+  '/auth/v1/health': {},
+  '/rest/v1/rpc/get_team_inbox': [],
+  '/rest/v1/rpc/inbox_unread_total': 0,
+  '/rest/v1/rpc/rpc_queue_goal_metrics': [],
+  '/rest/v1/rpc/log_audit_event': null,
+  '/rest/v1/rpc/evaluate_feature_flags': [],
+};
+
 const contextosFechados = new WeakSet<BrowserContext>();
 
-/** Barra todo pedido à Supabase que a spec não simulou. Chamada por `installFakeSession`. */
+/** Barra todo pedido a qualquer projeto Supabase que a spec não simulou. Chamada por `installFakeSession`. */
 export async function fecharRedeReal(context: BrowserContext): Promise<void> {
   if (contextosFechados.has(context)) return;
   contextosFechados.add(context);
-  await context.route((url) => url.origin === SUPABASE_URL, (route) => {
-    // A sonda de conectividade só quer saber se alguém respondeu.
-    const saude = new URL(route.request().url()).pathname === '/auth/v1/health';
-    return route.fulfill({
-      status: saude ? 200 : 401,
+  const jaAvisados = new Set<string>();
+  await context.route((url) => url.origin === SUPABASE_URL || url.hostname.endsWith('.supabase.co'), async (route) => {
+    const { pathname, origin } = new URL(route.request().url());
+    const conhecido = origin === SUPABASE_URL && pathname in SHELL;
+    await route.fulfill({
+      status: conhecido ? 200 : 401,
       contentType: 'application/json',
       headers: { 'access-control-allow-origin': '*' },
-      body: JSON.stringify(saude ? {} : { code: 'PGRST301', message: 'rede real fechada no E2E', details: null, hint: null }),
-    });
+      body: JSON.stringify(conhecido ? SHELL[pathname] : { code: 'PGRST301', message: 'rede real fechada no E2E', details: null, hint: null }),
+    }).catch(() => undefined); // página fechada no meio do pedido
+    const pedido = `${route.request().method()} ${origin}${pathname}`;
+    if (conhecido || jaAvisados.has(pedido)) return;
+    jaAvisados.add(pedido);
+    expect.soft(pedido, `pedido escapou da simulação e foi barrado: ${pedido}. Simule com page.route na spec.`).toBe('simulado');
   });
   await simularTempoReal(context);
 }

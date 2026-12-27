@@ -42,8 +42,9 @@ test('o detector enxerga a sessão montada à mão e aceita quem usa a trava', (
   assert.deepEqual(violacoes([{ nome: 'le.spec.ts', texto: "localStorage.getItem('sb-abc-auth-token')" }]), []);
 });
 
-test('a trava pega qualquer projeto Supabase, em pedido e em websocket', () => {
+test('websocket, REST, auth, storage e funções entram na trava', () => {
   const texto = readFileSync(join(E2E, 'fixtures', 'rede-fechada.ts'), 'utf8');
-  assert.match(texto, /context\.route\(\(url\) => url\.hostname\.endsWith\('\.supabase\.co'\)/);
-  assert.match(texto, /context\.routeWebSocket\(\(url\) => url\.hostname\.endsWith\('\.supabase\.co'\)/);
+  assert.match(texto, /context\.route\(\(url\) => url\.origin === SUPABASE_URL \|\| url\.hostname\.endsWith\('\.supabase\.co'\)/);
+  assert.match(texto, /await simularTempoReal\(context\)/);
+  assert.match(texto, /expect\.soft\(pedido/);
 });
