@@ -17,6 +17,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useCallSession } from '@/providers/CallSessionProvider';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { lerPapeisDaSessao } from '@/hooks/system/useAppBootstrap';
 import type { SipStatus } from '@/hooks/sip/useSipConnection';
 import { type ChannelCapability, type CapabilityReason } from '@/lib/calls/capabilities';
 import type { CallChannel } from '@/lib/calls/callStatus';
@@ -259,8 +260,7 @@ export function useCallChannels(options?: {
         return;
       }
       try {
-        const { data } = await supabase.from('user_roles').select('role').eq('user_id', user.id);
-        const papeis = (data ?? []).map((linha) => linha.role);
+        const papeis = await lerPapeisDaSessao(user.id);
         if (ativo) setPodeVerWhatsApp(papeis.includes('admin') || papeis.includes('supervisor'));
       } catch {
         if (ativo) setPodeVerWhatsApp(false);
