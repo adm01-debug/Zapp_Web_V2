@@ -164,7 +164,7 @@ export function IPWhitelistPanel() {
         <CardContent className="space-y-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
+            <Input aria-label="Buscar por IP ou descrição"
               placeholder="Buscar por IP ou descrição..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import { useNotificationSettings } from '../system/useNotificationSettings';
 import { showBrowserNotification } from '@/utils/notificationSounds';
 
@@ -121,7 +122,7 @@ export function useWarRoomAlerts(soundEnabled?: boolean) {
   // Real-time subscription for new alerts
   useEffect(() => {
     const channel = supabase
-      .channel('warroom-alerts-realtime')
+      .channel(uniqueRealtimeTopic('warroom-alerts-realtime'))
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'warroom_alerts' },
