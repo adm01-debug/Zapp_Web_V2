@@ -234,7 +234,7 @@ export function useGoalsDashboard() {
     queryKey: ['goals-periodo-anterior', period, profile?.id],
     queryFn: async () => {
       if (!profile?.id) return null;
-      const [{ count: mensagens }, atendidos, encerramentos] = await Promise.all([
+      const [{ count: mensagens, error: erroMensagens }, atendidos, encerramentos] = await Promise.all([
         supabase.from('messages').select('id', { count: 'exact', head: true })
           .eq('agent_id', profile.id).eq('sender', 'agent')
           .gte('created_at', periodoAnterior.from.toISOString())
@@ -242,6 +242,8 @@ export function useGoalsDashboard() {
         contarAtendidosNoPeriodo(profile.id, periodoAnterior.from, periodoAnterior.to),
         contarEncerramentosNoPeriodo(profile.id, periodoAnterior.from, periodoAnterior.to),
       ]);
+      // Falha de leitura não é zero: sem isto a comparação mostraria uma alta que não houve.
+      if (erroMensagens) throw erroMensagens;
       return { messages: mensagens ?? 0, handled: atendidos, closures: encerramentos };
     },
     enabled: !!profile?.id,

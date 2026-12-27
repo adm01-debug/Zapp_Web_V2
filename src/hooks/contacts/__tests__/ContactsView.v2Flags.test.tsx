@@ -172,7 +172,6 @@ vi.mock('@/components/contacts/contactPermissions', () => ({
   canChangeSelectedContactsType: () => true,
   canDeleteSelectedContacts: () => true,
   canMergeContacts: () => true,
-  canOpenContactTrash: (adminAccess: boolean | null | undefined) => adminAccess !== false,
 }));
 vi.mock('@/hooks/crm/useExternalContact360Batch', () => ({ useExternalContact360Batch: () => ({ lookup: () => null }) }));
 vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => true }));

@@ -293,8 +293,8 @@ export function AIProviderHealthPanel() {
                       </td>
                       <td className="px-2 py-1.5 text-right">{p.chamadas}</td>
                       <td className="px-2 py-1.5 text-right">{p.falhas}</td>
-                      <td className={cn('px-2 py-1.5 text-right font-medium', p.disponibilidade >= 95 ? 'text-emerald-500' : p.disponibilidade >= 80 ? 'text-amber-500' : 'text-destructive')}>
-                        {p.disponibilidade}%
+                      <td className={cn('px-2 py-1.5 text-right font-medium', corDaTaxa(p.disponibilidade))}>
+                        {p.disponibilidade === null ? '—' : `${p.disponibilidade}%`}
                       </td>
                       <td className="px-2 py-1.5 text-right text-muted-foreground">
                         {p.p50 === null ? 'sem medição' : `${p.p50}ms`}

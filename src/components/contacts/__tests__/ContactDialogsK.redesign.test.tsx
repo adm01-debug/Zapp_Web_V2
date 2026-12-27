@@ -85,9 +85,9 @@ describe('Fase K — diálogos do redesign', () => {
     const dialogo = screen.getByRole('alertdialog');
     expect(within(dialogo).getByText('Excluir contato')).toBeInTheDocument();
     expect(dialogo).toHaveTextContent('Fulano de Tal');
-    // Exclusão é reversível: vai para a Lixeira por 30 dias (CT-086). Dizer
+    // Exclusão é reversível: vai para a Lixeira, sem prazo (CT-086). Dizer
     // "não pode ser desfeita" contradizia a tela de Lixeira que existe ao lado.
-    expect(dialogo).toHaveTextContent(/Lixeira e fica 30 dias disponível para restauração/i);
+    expect(dialogo).toHaveTextContent(/Lixeira e pode ser restaurado de lá/i);
     expect(dialogo).not.toHaveTextContent(/não pode ser desfeita/i);
     // Os dois caminhos continuam: cancelar não exclui, confirmar exclui.
     expect(within(dialogo).getByRole('button', { name: 'Cancelar' })).toBeInTheDocument();
