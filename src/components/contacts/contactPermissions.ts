@@ -91,3 +91,16 @@ export function canChangeSelectedContactsType(
 ): boolean | undefined {
   return canDeleteSelectedContacts(selectedIds, contacts);
 }
+
+/**
+ * Decide se o botão "Lixeira" aparece na barra do módulo Contatos.
+ *
+ * A lixeira do servidor (`contacts_trash`) é servida a qualquer autenticado, mas
+ * `purge_contacts` recusa quem não é admin/supervisor; o restore usa o mesmo
+ * predicado da exclusão. Mesmo padrão de `canMergeContacts`: o dado vem da RPC
+ * `is_admin_or_supervisor` via `useCRMAdminAccess`, e `null` durante a consulta
+ * não esconde o botão para não piscar.
+ */
+export function canOpenContactTrash(adminAccess: boolean | null | undefined): boolean {
+  return adminAccess !== false;
+}
