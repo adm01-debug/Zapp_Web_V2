@@ -3,9 +3,9 @@
 `ignore-build.sh` decide o que a Vercel monta: só a produção (main); preview de branch é pulado, e na produção mudança só de documentação ou do `graphify-out/` também é pulada.
 `verify-release-targets.mjs` acompanha os três destinos possíveis do domínio principal:
 
-- `v2`: `https://zapp-web-v2-rosy.vercel.app` (alias de producao do projeto `zapp-web-v2` no team
-  `promo-brindes-2027`; o nome `zapp-web-v2.vercel.app` ficou no projeto antigo), cujo `buildId`
-  deve ser o SHA atual da `main`;
+- `v2`: `https://app.zappweb.app.br`, o endereço em uso do projeto `zapp-web-v2` (team
+  `promo-brindes-2027`; o alias `zapp-web-v2.vercel.app` ficou no projeto antigo, pausado),
+  cujo `buildId` deve ser o SHA atual da `main`;
 - `v3`: `https://zappweb.app.br`, cujo `gitSha` deve coincidir com o `releaseId` da V3;
 - `dominio`: `https://zappweb.app.br` servindo o build do **V2** (virada de produção), com o
   mesmo contrato de `buildId` do alvo `v2`.
@@ -18,7 +18,10 @@ O job V3 valida a identidade publicada sem compará-la com o SHA deste repositó
 
 A virada do domínio é ligada pela variable `ZAPP_PROD_TARGET=v2` (Settings → Variables):
 nesse modo o job `v2-dominio` valida `dominio` contra o SHA da `main` e o job `v3-domain` fica
-desligado, de modo que as duas trilhas nunca rodam juntas. Sem a variable, nada muda.
+desligado, de modo que as duas trilhas nunca rodam juntas.
+
+A trilha V3 está desligada desde 27/12/2026, porque `zappweb.app.br` não tem DNS. Para religar,
+crie a variable com `ZAPP_PROD_TARGET=v3`. Sem a variable, só o job V2 roda.
 
 ```sh
 node scripts/vercel/verify-release-targets.mjs --target=v2 --expected-sha="$(git rev-parse HEAD)" --attempts=30 --interval-ms=10000
