@@ -1,5 +1,5 @@
 -- envio_agendadas_automacoes — prova da saída pelo servidor de agendadas e automações
--- (migration 20261226130000_envio_agendadas_automacoes_pelo_servidor.sql).
+-- (migration 20261227061000_envio_agendadas_automacoes_pelo_servidor.sql).
 --
 -- O QUE PROVA:
 --   1) agendada vencida vira mensagem 'sending' com agent_id e fica 'sending' (não 'sent');

@@ -1,4 +1,4 @@
--- 20261226130000_envio_agendadas_automacoes_pelo_servidor
+-- 20261227061000_envio_agendadas_automacoes_pelo_servidor
 --
 -- Agendadas e automações enfileiravam em `messages` e nada no servidor entregava:
 --   * dispatch_scheduled_messages gravava 'sending' e marcava a agendada como 'sent';
@@ -35,7 +35,7 @@
 --      aciona a edge quando há o que entregar. A varredura de 'sending' volta a cobrir as
 --      agendadas. Envio ambíguo fica em 'sending' e nunca é reenviado.
 --
--- Depende de 20261226120000 (segredo do cron e edge followup-dispatch). Aplicar somente
+-- Depende de 20261227060000 (segredo do cron e edge followup-dispatch). Aplicar somente
 -- depois do merge e do deploy da edge (docs/agentes/banco.md).
 --
 -- rollback:

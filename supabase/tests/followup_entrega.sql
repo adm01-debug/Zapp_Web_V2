@@ -1,5 +1,5 @@
 -- followup_entrega — prova da saída do follow-up automático
--- (migration 20261226120000_followup_entrega_pelo_servidor.sql).
+-- (migration 20261227060000_followup_entrega_pelo_servidor.sql).
 --
 -- O QUE PROVA:
 --   1) fechar a conversa inscreve o contato; passo vencido vira mensagem 'sending' com

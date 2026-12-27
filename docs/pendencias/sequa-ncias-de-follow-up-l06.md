@@ -88,4 +88,4 @@ Censo do ledger contra a `main`: estado IMPLEMENTADO registrado pelo agente que 
 
 ## Correcao de 26/12/2026 — o envio nunca saia
 
-O "envio pelo caminho oficial" acima nao procede: a mensagem era gravada `pending` e sem `agent_id`, que nada entrega (`claim_outbound_message` exige `sending`), e `{name}` ia sem substituir. Corrigido pela edge `followup-dispatch` e pela migration `20261226120000_followup_entrega_pelo_servidor.sql` (aguarda merge, deploy e apply).
+O "envio pelo caminho oficial" acima nao procede: a mensagem era gravada `pending` e sem `agent_id`, que nada entrega (`claim_outbound_message` exige `sending`), e `{name}` ia sem substituir. Corrigido pela edge `followup-dispatch` e pela migration `20261227060000_followup_entrega_pelo_servidor.sql` (aguarda merge, deploy e apply).

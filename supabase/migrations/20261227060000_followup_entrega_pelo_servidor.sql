@@ -1,4 +1,4 @@
--- 20261226120000_followup_entrega_pelo_servidor
+-- 20261227060000_followup_entrega_pelo_servidor
 --
 -- Corrige o follow-up automático (L-06, 20261205170000): run_followup_sequences gravava
 -- a mensagem em `messages` com status 'pending' e sem agent_id. Nada entrega 'pending':

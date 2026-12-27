@@ -57,7 +57,7 @@ Nenhuma linha alterada por esta conferencia.
 ## Correção de 26/12/2026 — a agendada não saía
 
 O despacho enfileirava em `messages` e marcava `sent`, mas nada no servidor entregava. Em
-`supabase/migrations/20261226130000_envio_agendadas_automacoes_pelo_servidor.sql` (vale após o
+`supabase/migrations/20261227061000_envio_agendadas_automacoes_pelo_servidor.sql` (vale após o
 apply) a agendada fica `sending` até a edge `followup-dispatch` concluir o envio; vira `sent` ou
 `failed` junto com a mensagem. Falhas, expiradas e envios em andamento aparecem na Agenda
 (`src/components/schedule/ScheduledDeliveryIssues.tsx`). Contato bloqueado não recebe. No resto a
