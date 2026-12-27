@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 102,
-    "source_file_count": 224,
+    "source_file_count": 226,
     "verify_jwt_true": 80,
     "verify_jwt_false": 22
   },
@@ -396,8 +396,8 @@
     },
     {
       "path": "supabase/functions/_shared/pode-fechar.ts",
-      "bytes": 8885,
-      "sha256": "078ab58bbc4e08fb03fa40dcb4510b862de304c127e0942a3d5804256b307887"
+      "bytes": 9014,
+      "sha256": "35348df78051e2e8e0f69beb8deda86a5f9e136db2850fa90571605cfab66a9c"
     },
     {
       "path": "supabase/functions/_shared/postgrest-filters.ts",
@@ -411,8 +411,8 @@
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/api.ts",
-      "bytes": 3127,
-      "sha256": "60edcf34dee299e17a14acacc8612a6bc2e4f68586ec76f93e45b78513376576"
+      "bytes": 5679,
+      "sha256": "3580c8b752bf56c98e890f7dfb6ca99a841453c6e58f829a7dbb72880f46ada5"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
@@ -421,33 +421,33 @@
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/banco.ts",
-      "bytes": 3375,
-      "sha256": "48b02f930ae17c045f7ffb61827479d75969634cae2c4f9a01bcfede1dbf361c"
+      "bytes": 3792,
+      "sha256": "38f0ee297a94a70a9baddfe87d3b5d229527390f6245f8bffa4e32da971a4bd0"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-      "bytes": 1508,
-      "sha256": "8aaa2187cd58f3917ab6c4134851c699c7bff5e2ad26287c474fc1116421a686"
+      "bytes": 1478,
+      "sha256": "2fc59cb3bac3298bd811e05e8cada5df14e4451b0e63d61ac6475931f16477a0"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/contrato.ts",
-      "bytes": 6415,
-      "sha256": "f52d0dfd9690a2d84f14df96e36586a0cd40723f55901d7d1c46abb66b54609f"
+      "bytes": 7296,
+      "sha256": "bb2284bf7d80e8fcfc09470c6f247949e7bc0f33d5c7c1ef1ae3ba3872d4b312"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-      "bytes": 154435,
-      "sha256": "e72950992805d50df48d3362cb1cc0f7b34849f08ac39cbc80cec715eddb3a51"
+      "bytes": 245117,
+      "sha256": "f5eb70c77c05e31f55c67896e77d8d154d1f1468e08a61eed78bf00c94d450ca"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/envelope.ts",
-      "bytes": 6434,
-      "sha256": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88"
+      "bytes": 7560,
+      "sha256": "a07076ca9aa19d942471083471dfd2f100d6df990b5fa6b72de9ea469bf48b88"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-      "bytes": 12551,
-      "sha256": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5"
+      "bytes": 17727,
+      "sha256": "6aa9e00ece37a96d0623afd26b6470ad3d47fe1b2ea8ea7d96189d2b034861e2"
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/http.ts",
@@ -456,8 +456,18 @@
     },
     {
       "path": "supabase/functions/_shared/promo-tarefas/inbox.ts",
-      "bytes": 2301,
-      "sha256": "f9522dac7a88e2b1c4a4814a511f131e557d1b42d7a501b6468cc1f4b2c1250a"
+      "bytes": 4700,
+      "sha256": "d1033881f36c3519d6612974bb6917a59e4825294836264aaefc34eba98439da"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+      "bytes": 9029,
+      "sha256": "5065bdcdee7dd3c02361aeadfd8e88498600b3410f70b480268003af68c800d8"
+    },
+    {
+      "path": "supabase/functions/_shared/promo-tarefas/versionamento.ts",
+      "bytes": 4703,
+      "sha256": "fc3bdb159bba1b281f5452fecf04797b36f101eafc91a0eef96f884475bc31d3"
     },
     {
       "path": "supabase/functions/_shared/qr-attempts.ts",
@@ -821,13 +831,13 @@
     },
     {
       "path": "supabase/functions/eventos-despachante/index.ts",
-      "bytes": 1259,
-      "sha256": "d9bfb8731a141e9a1aded417c4ff0c321e9ad5a3ab32eea23a38adf03a51a0e2"
+      "bytes": 2246,
+      "sha256": "04d6800c1af40196b48e0312d4aa92d1ff1ceec0f48443dcf1308183b30bc363"
     },
     {
       "path": "supabase/functions/eventos-inbox/index.ts",
-      "bytes": 2149,
-      "sha256": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
+      "bytes": 2507,
+      "sha256": "63659efdefab38e29e6ccd0618fea79d21ea00a794275634433489bf8c7cc8fa"
     },
     {
       "path": "supabase/functions/evolution-api/index.ts",
@@ -1091,8 +1101,8 @@
     },
     {
       "path": "supabase/functions/tarefas-inbox/index.ts",
-      "bytes": 1134,
-      "sha256": "8bc01d0fcf6d359c038739f7ef579373aacdaca3ea64f6c1e8ea4a7139339468"
+      "bytes": 1858,
+      "sha256": "08910c44a02d284658f533a006de5d0c0f319b2575added1a7a4e7c2ee6f4485"
     },
     {
       "path": "supabase/functions/voice-agent/index.ts",
@@ -2408,7 +2418,7 @@
       "name": "eventos-despachante",
       "entrypoint": "supabase/functions/eventos-despachante/index.ts",
       "verify_jwt": false,
-      "source_sha256": "b56a526adcda69c6f16aea93f6778949cfdeb867f5cccb327e1a0258229d02ac",
+      "source_sha256": "78ca4c3af04e5d0ad2147ab9bb63864fd0ee62389c5029b3cf7d5626fa78a52b",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2416,6 +2426,8 @@
         "supabase/functions/_shared/promo-tarefas/envelope.ts",
         "supabase/functions/_shared/promo-tarefas/eventos.ts",
         "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/_shared/promo-tarefas/validacao.ts",
+        "supabase/functions/_shared/promo-tarefas/versionamento.ts",
         "supabase/functions/eventos-despachante/index.ts"
       ]
     },
@@ -2423,7 +2435,7 @@
       "name": "eventos-inbox",
       "entrypoint": "supabase/functions/eventos-inbox/index.ts",
       "verify_jwt": false,
-      "source_sha256": "87f475b8730a343dbcbc29878012a28d94e9f1939dde4fb53269b1036a2c534f",
+      "source_sha256": "469fa75ec9ee903626340751136992e09b2612001c7942199b0556d753121043",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -2431,6 +2443,8 @@
         "supabase/functions/_shared/promo-tarefas/envelope.ts",
         "supabase/functions/_shared/promo-tarefas/eventos.ts",
         "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/_shared/promo-tarefas/validacao.ts",
+        "supabase/functions/_shared/promo-tarefas/versionamento.ts",
         "supabase/functions/eventos-inbox/index.ts"
       ]
     },
@@ -3461,13 +3475,14 @@
       "name": "tarefas-api",
       "entrypoint": "supabase/functions/tarefas-api/index.ts",
       "verify_jwt": false,
-      "source_sha256": "934f1f6c92482ed9d618554005a5087751565ddad5d14f0475c5913a1056c315",
+      "source_sha256": "1548db422e444ca54a7d140ab6de626168157f9f52a0df6ece13d0b2830dc3d4",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/api.ts",
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/banco.ts",
         "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
         "supabase/functions/_shared/promo-tarefas/http.ts",
+        "supabase/functions/_shared/promo-tarefas/validacao.ts",
         "supabase/functions/tarefas-api/index.ts"
       ]
     },
@@ -3475,7 +3490,7 @@
       "name": "tarefas-inbox",
       "entrypoint": "supabase/functions/tarefas-inbox/index.ts",
       "verify_jwt": false,
-      "source_sha256": "9eb6f6365f7411fdeac3b26ddee488a80b8cb754104b9caa4092c5f98ff751e6",
+      "source_sha256": "f7b6cabe9a179cfebd0a8294db8ebe528bd8b63e6329372463ba6b42081663db",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/_shared/promo-tarefas/banco.ts",
@@ -3486,6 +3501,8 @@
         "supabase/functions/_shared/promo-tarefas/eventos.ts",
         "supabase/functions/_shared/promo-tarefas/http.ts",
         "supabase/functions/_shared/promo-tarefas/inbox.ts",
+        "supabase/functions/_shared/promo-tarefas/validacao.ts",
+        "supabase/functions/_shared/promo-tarefas/versionamento.ts",
         "supabase/functions/tarefas-inbox/index.ts"
       ]
     },
@@ -3642,7 +3659,7 @@
       "name": "whatsapp-webhook",
       "entrypoint": "supabase/functions/whatsapp-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "e40570b87ece448c2f1d1b2d93616f775cf48d924f9d4581b4010349f941424b",
+      "source_sha256": "bf313a136a19e87a0da5edfe2b001642f77e858fa9f34ebad86042778ebafcb0",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3659,6 +3676,7 @@
         "supabase/functions/_shared/pode-fechar.ts",
         "supabase/functions/_shared/promo-tarefas/contrato.ts",
         "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+        "supabase/functions/_shared/promo-tarefas/validacao.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-contracts.ts",
@@ -3670,5 +3688,5 @@
       ]
     }
   ],
-  "manifest_sha256": "1b478e6379a21ecc0b81496acc1c24d596697c51314987826162fa714a4e548d"
+  "manifest_sha256": "755dace3cae335334febb99f2ea17f0c75fbeae1b4e8410493cdc47c4178fd73"
 }
