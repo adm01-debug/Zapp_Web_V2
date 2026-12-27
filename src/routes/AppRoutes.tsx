@@ -69,7 +69,7 @@ function RotaErrorBoundary({ children }: { children: ReactNode }) {
         >
           <div className="max-w-md space-y-4">
             <p className="text-muted-foreground">
-              Nao foi possivel carregar esta tela. Tente de novo ou va para outra area.
+              Não foi possível carregar esta tela. Tente de novo ou vá para outra área.
             </p>
             <button
               onClick={() => setTentativa((n) => n + 1)}

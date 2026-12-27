@@ -152,14 +152,14 @@ describe('X085 — variantes gravadas em conjunto (uma transacao)', () => {
     const { toast } = await import('sonner');
     const erro = vi.spyOn(toast, 'error').mockImplementation(() => 'id' as never);
     fetchVariants.mockResolvedValue([variante('v-a', 'A', 'texto A', 50), variante('v-b', 'B', 'texto B', 50)]);
-    saveVariantsBatch.mockRejectedValue(new Error('Uma variante que ja recebeu envios nao pode ser removida.'));
+    saveVariantsBatch.mockRejectedValue(new Error('Uma variante que já recebeu envios não pode ser removida.'));
     renderEditor();
     await abrirPainelVariantes();
 
     fireEvent.click(screen.getAllByRole('button', { name: /Adicionar variante C/ })[0]);
     await flush();
 
-    expect(erro).toHaveBeenCalledWith(expect.stringContaining('ja recebeu envios'));
+    expect(erro).toHaveBeenCalledWith(expect.stringContaining('já recebeu envios'));
     erro.mockRestore();
   });
 });

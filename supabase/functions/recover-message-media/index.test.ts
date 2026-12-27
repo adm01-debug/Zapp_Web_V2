@@ -246,12 +246,12 @@ Deno.test("negado — mensagem apagada: recusada mesmo com tipo de mídia", asyn
   assertEquals(chamadas.fetch, 0);
 });
 
-Deno.test("negado — message_id inválido: 400, nenhuma leitura", async () => {
+Deno.test("negado — message_id inválido: 422, nenhuma leitura", async () => {
   const { ports, chamadas } = dublês();
   const res = await handleRecoverMessageMedia(pedido("não-é-uuid"), { authorize: AUTORIZADO, ports, now: new Date() });
 
-  assertEquals(res.status, 400);
-  assertEquals((await res.json()).status, "negado");
+  assertEquals(res.status, 422);
+  assertEquals((await res.json()).error.fields[0].path, "message_id");
   assertEquals(chamadas.acesso, 0);
 });
 

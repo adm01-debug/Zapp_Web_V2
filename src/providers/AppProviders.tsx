@@ -36,7 +36,7 @@ function TelaMinimaDeErro() {
       role="alert"
     >
       <div className="max-w-md space-y-4">
-        <h1 className="text-xl font-bold text-foreground">Nao foi possivel carregar o Zapp</h1>
+        <h1 className="text-xl font-bold text-foreground">Não foi possível carregar o Zapp</h1>
         <p className="text-muted-foreground">
           Um erro inesperado interrompeu o aplicativo. Recarregue para tentar de novo.
         </p>

@@ -526,6 +526,39 @@ Deno.test("POST sem source grava com 'deal' (venda fechada informada por sistema
   assert(SOURCES_ACEITAS_NO_BANCO.includes(call!.args.p_source as string), "default fora da lista do banco");
 });
 
+Deno.test("POST v2: payload inválido devolve 422 no envelope único, só depois da assinatura", async () => {
+  const supabase = makeFakeSupabase({
+    recipientRow: { campaign_id: "camp-1" },
+    conversionResult: { status: "recorded", id: "conv-1" },
+  });
+  const valido = { action: "convert", recipient_id: "22222222-2222-4222-8222-222222222222", external_ref: "venda-9", value: 10 };
+  const v2 = async (body: Record<string, unknown>, opts: { signature?: string } = {}) => {
+    const req = await makePost(body, opts);
+    req.headers.set("x-contract-version", "2");
+    return handleTalkxLink(req, { supabase, env: makeEnv() });
+  };
+  const casos: Array<[Record<string, unknown>, string]> = [
+    [{ ...valido, action: "outra" }, "action"],
+    [{ ...valido, recipient_id: "" }, "recipient_id"],
+    [{ ...valido, external_ref: "" }, "external_ref"],
+    [{ ...valido, value: "10" }, "value"],
+    [{ ...valido, source: "webhook" }, "source"],
+  ];
+  for (const [body, campo] of casos) {
+    const res = await v2(body);
+    assert(res.status === 422, `${campo}: status ${res.status} != 422`);
+    const erro = (await res.json()).error;
+    assert(erro.code === "VALIDATION_ERROR" && erro.fields[0].path === campo, `${campo}: ${JSON.stringify(erro)}`);
+  }
+  const semAssinatura = await v2({ ...valido, action: "outra" }, { signature: "00" });
+  assert(semAssinatura.status === 401, `assinatura errada: ${semAssinatura.status} != 401`);
+  await semAssinatura.body?.cancel();
+  assert(!supabase.rpcCalls.some((c) => c.fn === "record_talkx_conversion"), "payload recusado não grava");
+  const ok = await v2(valido);
+  assert(ok.status === 200, `válido: ${ok.status} != 200`);
+  await ok.body?.cancel();
+});
+
 Deno.test("POST com source inválido devolve 400 com a lista aceita, sem chamar a RPC", async () => {
   const supabase = makeFakeSupabase({ recipientRow: { campaign_id: "camp-1" } });
   for (const source of ["webhook", "", 42]) {

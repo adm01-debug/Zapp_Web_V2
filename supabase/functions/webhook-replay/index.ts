@@ -1,5 +1,7 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.87.1";
 import { getCorsHeaders, handleCors, internalErrorResponse } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { WebhookReplaySchema, readOptionalJsonBody } from "../_shared/request-contracts.ts";
 import { decideControlAuthz } from "../_shared/evolution-control-authz.ts";
 import { WEBHOOK_DEAD_LETTER_ENDPOINT } from "../_shared/webhook-dead-letter.ts";
 
@@ -106,11 +108,10 @@ export async function handleWebhookReplay(req: Request, _injected?: WebhookRepla
       });
     }
 
-    const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-    const limit = clampLimit(body.limit);
-    const endpoint = typeof body.endpoint === "string" && body.endpoint.trim()
-      ? body.endpoint.trim()
-      : WEBHOOK_DEAD_LETTER_ENDPOINT;
+    const parsed = parseOrReject(req, await readOptionalJsonBody(req), WebhookReplaySchema);
+    if (parsed.ok === false) return parsed.response;
+    const limit = clampLimit(parsed.data.limit ?? undefined);
+    const endpoint = parsed.data.endpoint ?? WEBHOOK_DEAD_LETTER_ENDPOINT;
 
     const { data: rows, error: readError } = await supabase
       .from("webhook_failures")

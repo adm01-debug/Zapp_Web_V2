@@ -198,7 +198,7 @@ export function ContactBulkTagDialog({
               placeholder="Nova tag..."
               className="h-8 text-xs flex-1"
             />
-            <Button variant="outline" size="sm" onClick={addNewTag} disabled={!newTag.trim()}>
+            <Button aria-label="Adicionar etiqueta" variant="outline" size="sm" onClick={addNewTag} disabled={!newTag.trim()}>
               <Plus className="w-3.5 h-3.5" />
             </Button>
           </div>
