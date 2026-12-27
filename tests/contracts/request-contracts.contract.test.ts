@@ -92,6 +92,12 @@ const CASOS: Record<string, Caso> = {
   RecoverMessageMediaSchema: {
     valido: { message_id: UUID }, ausente: [{}, 'message_id'], tipo: [{ message_id: 1 }, 'message_id'], vazio: [{ message_id: '' }, 'message_id'],
   },
+  ImportArchivedMediaSchema: {
+    valido: { action: 'record', message_id: UUID, source: 'whaticket', result: 'em_duvida' },
+    ausente: [{ action: 'record', source: 'whaticket', result: 'erro' }, 'message_id'],
+    tipo: [{ action: 'record', message_id: 1, source: 'whaticket', result: 'erro' }, 'message_id'],
+    vazio: [{ action: 'record', message_id: '', source: 'whaticket', result: 'erro' }, 'message_id'],
+  },
   VoiceAgentTranscriptSchema: {
     valido: { transcript: 'abrir inbox' }, ausente: [{}, 'transcript'], tipo: [{ transcript: 42 }, 'transcript'], vazio: [{ transcript: '  ' }, 'transcript'],
   },
