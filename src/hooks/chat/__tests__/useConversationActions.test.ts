@@ -9,6 +9,7 @@ function resultChain(result: Record<string, unknown>) {
   obj.select = vi.fn(() => obj);
   obj.in = vi.fn(() => obj);
   obj.single = vi.fn(() => obj);
+  obj.maybeSingle = vi.fn(() => obj);
   obj.then = (resolve: (v: unknown) => void, reject?: (e: unknown) => void) =>
     Promise.resolve(result).then(resolve, reject);
   return obj;
@@ -50,7 +51,7 @@ let fakeFavoriteRows: Array<{ contact_id: string }> = [];
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    auth: { getUser: vi.fn(async () => ({ data: { user: { id: 'user-1' } } })) },
+    auth: { getSession: vi.fn(async () => ({ data: { session: { user: { id: 'user-1' } } }, error: null })) },
     rpc: vi.fn((name: string, args: Record<string, unknown>) => {
       if (name === 'set_conversations_status') {
         archiveRpcCalls.push({ name, args });
@@ -152,6 +153,7 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.f
 vi.mock('@/lib/undoToast', () => ({ undoToast: vi.fn() }));
 
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
+import { queryClient } from '@/lib/queryClient';
 import { toast } from 'sonner';
 import { undoToast } from '@/lib/undoToast';
 import { WAITING_CANNOT_ARCHIVE_MESSAGE } from '@/hooks/inbox/conversationArchive';
@@ -171,6 +173,7 @@ async function withProfileReady() {
 
 describe('useConversationActions', () => {
   beforeEach(() => {
+    queryClient.clear();
     vi.clearAllMocks();
     contactsSelectResult = { data: { assigned_to: 'agent-original' }, error: null };
     contactsUpdateResult = { error: null };

@@ -17,6 +17,7 @@ function resultChain(result: Record<string, unknown>) {
   obj.select = vi.fn(() => obj);
   obj.in = vi.fn(() => obj);
   obj.single = vi.fn(() => obj);
+  obj.maybeSingle = vi.fn(() => obj);
   obj.then = (resolve: (v: unknown) => void, reject?: (e: unknown) => void) =>
     Promise.resolve(result).then(resolve, reject);
   return obj;
@@ -27,7 +28,7 @@ let reopenResult: Record<string, unknown> = { data: null, error: null };
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    auth: { getUser: vi.fn(async () => ({ data: { user: { id: 'user-1' } } })) },
+    auth: { getSession: vi.fn(async () => ({ data: { session: { user: { id: 'user-1' } } }, error: null })) },
     rpc: vi.fn((name: string, args: Record<string, unknown>) => {
       rpcCalls.push({ name, args });
       if (name === 'reopen_conversation') return Promise.resolve(reopenResult);
@@ -40,6 +41,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 
 import { useConversationActions } from '../useConversationActions';
+import { queryClient } from '@/lib/queryClient';
 import { toast } from 'sonner';
 
 const LINHA_REABERTA = {
@@ -51,6 +53,7 @@ const LINHA_REABERTA = {
 };
 
 beforeEach(() => {
+  queryClient.clear();
   rpcCalls.length = 0;
   vi.clearAllMocks();
   reopenResult = { data: [LINHA_REABERTA], error: null };
