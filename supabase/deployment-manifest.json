@@ -941,8 +941,8 @@
     },
     {
       "path": "supabase/functions/migrate-media-storage/index.ts",
-      "bytes": 14723,
-      "sha256": "03f3a2cd16f47d5840613eb0ad0f97bf32544fe20b552e42a9017e6733f153b7"
+      "bytes": 15373,
+      "sha256": "b505630c130cd5f8cf97e685cc5de97a254b90c8f4595bbd6d329ec15e4a024c"
     },
     {
       "path": "supabase/functions/multiplix-audience/index.ts",
@@ -2935,12 +2935,15 @@
       "name": "migrate-media-storage",
       "entrypoint": "supabase/functions/migrate-media-storage/index.ts",
       "verify_jwt": true,
-      "source_sha256": "c0b8adc5240794b50fe857c422eb22f6698d0f7d6e303b6a51ea73ccfb688075",
+      "source_sha256": "8aa7ec8f1ead819d394161bfe781760d9d0481d57199697fe41abf9b1f4ad3b5",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
+        "supabase/functions/_shared/evolution-helpers.ts",
+        "supabase/functions/_shared/evolution-media.ts",
         "supabase/functions/_shared/evolution-send.ts",
+        "supabase/functions/_shared/evolution-types.ts",
         "supabase/functions/_shared/hmac-validation.ts",
         "supabase/functions/_shared/media-egress.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
@@ -3678,5 +3681,5 @@
       ]
     }
   ],
-  "manifest_sha256": "54a9a98671fa6e20e5686677ffa222a0bbbd00b52a49a578d892e061a47c701f"
+  "manifest_sha256": "7c777e8c6d95018089333b9402878056ec84a1fc1f79acfb9a66ff449db8f5e5"
 }

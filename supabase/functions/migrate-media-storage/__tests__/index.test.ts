@@ -249,3 +249,16 @@ Deno.test("(6) política: aceita subdomínio do CDN e recusa host parecido", () 
     "http não pode passar");
   assert(MIGRATION_MEDIA_HOSTS.length === 2, "só os dois hosts do CDN");
 });
+
+Deno.test("(7) documento não é baixado do link cifrado do WhatsApp nem perde o link", async () => {
+  const h = harness([{ ...cardMessage("https://mmg.whatsapp.net/v/t62/1_n.enc?oe=6950"), message_type: "document" }]);
+  const res = await handleMigrateMediaStorage(req(), h.deps);
+  assertEquals(res.status, 200);
+  assertEquals([h.fetchCalls.length, h.uploads.length, h.updates.length], [0, 0, 0]);
+});
+
+Deno.test("(8) imagem cifrada não é guardada como imagem", async () => {
+  const h = harness([cardMessage("https://mmg.whatsapp.net/v/t62/2_n.enc?oe=6950")]);
+  await handleMigrateMediaStorage(req(), h.deps);
+  assertEquals([h.fetchCalls.length, h.uploads.length, h.updates.length], [1, 0, 0]);
+});
