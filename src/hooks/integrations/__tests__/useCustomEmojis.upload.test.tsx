@@ -77,6 +77,8 @@ beforeEach(() => {
   mocks.tableFrom.mockImplementation(() => ({
     select: () => {
       const q: Record<string, unknown> = {
+        // ZAPP-14: a listagem filtra `archived_at IS NULL`.
+        is: () => q,
         order: () => q,
         range: (_from: number, to: number) =>
           Promise.resolve({ data: [emoji()].slice(0, to + 1), error: null }),

@@ -26,6 +26,7 @@ type Builder = {
   update: (payload: Row) => Builder;
   eq: (coluna: string, valor: unknown) => Builder;
   order: (...args: unknown[]) => Builder;
+  is: (coluna: string, valor: unknown) => Builder;
   limit: (...args: unknown[]) => Builder;
   insert: (payload: Row) => Promise<{ error: unknown }>;
   maybeSingle: () => Promise<{ data: Row | null; error: unknown }>;
@@ -104,6 +105,8 @@ function makeBuilder(table: string): Builder {
       return builder;
     }),
     order: vi.fn(() => builder),
+    // ZAPP-14: a listagem filtra `archived_at IS NULL`.
+    is: vi.fn(() => builder),
     limit: vi.fn(() => builder),
     insert: vi.fn(async () => ({ error: null })),
     maybeSingle: vi.fn(async () => ({ data: applyFilters()[0] ?? null, error: null })),
