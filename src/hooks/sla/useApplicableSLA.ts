@@ -110,12 +110,14 @@ export function useApplicableSLA(params: ContactSLAParams) {
       if (match) return match;
 
       // Global fallback from sla_configurations
-      const { data: configs } = await supabase
+      const { data: configs, error: configsError } = await supabase
         .from('sla_configurations')
         .select('name, first_response_minutes, resolution_minutes')
         .eq('is_active', true)
         .eq('is_default', true)
         .limit(1);
+
+      if (configsError) throw configsError;
 
       if (configs && configs.length > 0) {
         return {

@@ -73,6 +73,8 @@ function multipartEmFluxo(primeiro: Uint8Array, resto: ReadableStreamDefaultRead
 }
 
 interface Consulta {
+  /** Nome da assinatura encontrada, para o registro do bloqueio. */
+  assinatura?: string;
   veredito: Veredito;
   deteccoes: RespostaScanner["deteccoes"];
   analise_id: string | null;
@@ -89,7 +91,9 @@ function lerVarredura(status: number, json: unknown): Consulta | null {
   const situacoes = json.map((item) => (item as { Status?: unknown } | null)?.Status);
   const infectados = situacoes.filter((s) => s === "FOUND").length;
   if (infectados > 0) {
-    return { veredito: "malicioso", deteccoes: { malicioso: infectados, suspeito: 0, suspeito_total: infectados }, analise_id: null };
+    const achado = json.find((item) => (item as { Status?: unknown } | null)?.Status === "FOUND") as { Description?: unknown };
+    const assinatura = String(achado.Description ?? "").slice(0, 120);
+    return { assinatura, veredito: "malicioso", deteccoes: { malicioso: infectados, suspeito: 0, suspeito_total: infectados }, analise_id: null };
   }
   if (status === 200 && situacoes.every((s) => s === "OK")) {
     return { veredito: "limpo", deteccoes: { malicioso: 0, suspeito: 0, suspeito_total: 0 }, analise_id: null };
@@ -98,6 +102,40 @@ function lerVarredura(status: number, json: unknown): Consulta | null {
 }
 
 export { lerVarredura, multipartEmFluxo };
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Deixa rastro de quem tentou enviar um arquivo infectado, quando e em qual
+ * conversa. Nunca muda o veredito: se gravar falhar, o envio continua bloqueado.
+ * Nome do arquivo e conteúdo não entram no registro.
+ */
+async function registrarBloqueio(
+  req: Request,
+  userId: string,
+  contatoInformado: string | null,
+  assinatura: string | undefined,
+  log: Logger,
+) {
+  try {
+    const { createClient } = await import("npm:@supabase/supabase-js@2.87.1");
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+      auth: { persistSession: false },
+    });
+    const contato = contatoInformado && UUID.test(contatoInformado) ? contatoInformado : null;
+    const { error } = await admin.from("audit_logs").insert({
+      user_id: userId,
+      action: "attachment_blocked_by_antivirus",
+      entity_type: "contact",
+      entity_id: contato,
+      details: { assinatura: assinatura || null, bytes: Number(req.headers.get("content-length")) || null },
+      user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
+    }).abortSignal(AbortSignal.timeout(5_000));
+    if (error) log.error("bloqueio não registrado", { code: error.code });
+  } catch (err) {
+    log.error("bloqueio não registrado", { error: err instanceof Error ? err.message : String(err) });
+  }
+}
 
 Deno.serve(async (req) => {
   const cors = handleCors(req);
@@ -180,6 +218,9 @@ Deno.serve(async (req) => {
     if (!consulta) {
       log.error("resposta inesperada do antivírus", { status: res.status });
       return responder("indisponivel", null);
+    }
+    if (consulta.veredito === "malicioso") {
+      await registrarBloqueio(req, auth.userId, new URL(req.url).searchParams.get("contact_id"), consulta.assinatura, log);
     }
     return responder(consulta.veredito, consulta);
   } catch (err) {
