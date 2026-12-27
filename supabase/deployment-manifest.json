@@ -856,8 +856,8 @@
     },
     {
       "path": "supabase/functions/file-security-scanner/index.ts",
-      "bytes": 8294,
-      "sha256": "777cd6c19c0c87f43dcc93c5edd42cba5169259b2129bbe8377b9d11e25bd879"
+      "bytes": 10193,
+      "sha256": "ce19af1df16ce46e22e544965335fd4feb37fb7e1dd0cec96f5d25002ab6ec99"
     },
     {
       "path": "supabase/functions/get-call-recording/index.ts",
@@ -2564,7 +2564,7 @@
       "name": "file-security-scanner",
       "entrypoint": "supabase/functions/file-security-scanner/index.ts",
       "verify_jwt": true,
-      "source_sha256": "8659b3382d908c10d82f222f8e222108b91db60238b07462ed572719584db031",
+      "source_sha256": "cad3c5d9ea2751fc1b46cbd4c448fe862b3e8b56c55a5d8f5494ff20d1f19cf5",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3490,5 +3490,5 @@
       ]
     }
   ],
-  "manifest_sha256": "82d3bc8c1b4621b35ea128ebc6b844c4a15d19d460c900ea96b5f53595688746"
+  "manifest_sha256": "2017776efe06d7a461b7b08fb008db4f5a5d9ad3b6df540bd180ba02de71a2a7"
 }

@@ -16,7 +16,8 @@ vi.mock('@/integrations/supabase/client', () => {
   chain.select = vi.fn(() => chain);
   chain.eq = vi.fn(() => chain);
   chain.update = vi.fn(() => chain);
-  chain.order = vi.fn(() => Promise.resolve({ data: [], error: null }));
+  chain.order = vi.fn(() => chain);
+  chain.range = vi.fn(() => Promise.resolve({ data: [], error: null }));
   chain.maybeSingle = vi.fn(() => Promise.resolve({ data: null, error: null }));
   chain.single = vi.fn(() => Promise.resolve({ data: null, error: null }));
   chain.then = (resolve: (value: unknown) => void, reject?: (e: unknown) => void) =>

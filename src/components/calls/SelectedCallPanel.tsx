@@ -134,6 +134,7 @@ export function SelectedCallPanel({ call, onClose }: SelectedCallPanelProps) {
       <div className="space-y-1.5">
         <p className="text-xs font-medium text-foreground">Anotações</p>
         <Textarea
+          aria-label="Anotações da chamada"
           value={valor}
           onChange={(e) => setRascunho({ callId: call.id, texto: e.target.value })}
           placeholder={podeAnotar ? 'Adicionar anotação sobre esta chamada...' : 'Somente supervisores podem anotar'}
