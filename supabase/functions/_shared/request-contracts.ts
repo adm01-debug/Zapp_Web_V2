@@ -116,48 +116,76 @@ const importArchivedMediaFile = {
 };
 
 export const ImportArchivedMediaSchema = z.discriminatedUnion('action', [
-  // Mensagem que o Zapp nunca recebeu: entra na data original (RPC import_recovered_message).
-  z.object({
-    action: z.literal('message'),
-    source: importArchivedMediaBase.source,
-    source_id: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/, 'source_id inválido'),
-    connection_id: z.string().uuid('connection_id inválido'),
-    phone: z.string().regex(/^\d{8,15}$/, 'phone inválido'),
-    name: z.string().trim().max(200).nullish(),
-    content: texto(20_000),
-    message_type: z.enum(['text', 'image', 'audio', 'video', 'document']),
-    created_at: z.string().datetime({ offset: true, message: 'created_at inválido' }),
-  }).strict(),
-  // Compara uma conversa da cópia com a do Zapp; o texto vem só como assinatura.
-  z.object({
-    action: z.literal('check'),
-    source: importArchivedMediaBase.source,
-    phone: z.string().regex(/^\d{8,15}$/, 'phone inválido'),
-    items: z.array(z.object({
-      source_id: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/, 'source_id inválido'),
-      created_at: z.string().datetime({ offset: true }),
-      message_type: z.enum(['text', 'image', 'audio', 'video', 'document']),
-      text_hash: z.string().regex(/^[0-9a-f]{64}$/, 'text_hash inválido'),
-      has_file: z.boolean().optional(),
-    }).strict()).min(1).max(500),
-  }).strict(),
-  // Resultado da ronda diária: vira aviso para os administradores.
-  z.object({
-    action: z.literal('report'),
-    source: importArchivedMediaBase.source,
-    day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'day inválido'),
-    checked: z.number().int().min(0),
-    missing: z.number().int().min(0),
-    recovered: z.number().int().min(0),
-    failures: z.number().int().min(0),
-    problem: z.string().trim().max(200).optional(),
-  }).strict(),
   z.object({ action: z.literal('prepare'), ...importArchivedMediaFile }).strict(),
   z.object({ action: z.literal('confirm'), ...importArchivedMediaFile }).strict(),
   z.object({
     action: z.literal('record'), ...importArchivedMediaBase, result: z.enum(['nao_encontrado', 'em_duvida', 'erro']),
   }).strict(),
 ]);
+
+const recoveryInstant = z.string().datetime({ offset: true, message: 'data inválida' });
+const recoverySourceId = z.string().regex(/^[A-Za-z0-9_-]{1,80}$/, 'source_id inválido');
+const recoveryPhone = z.string().regex(/^\d{8,15}$/, 'phone inválido');
+const recoveryKind = z.enum(['text', 'image', 'audio', 'video', 'document']);
+const recoveryCount = z.number().int().min(0).max(1_000_000);
+
+/** Rodada de recuperação de mensagem: abrir, comparar conversa por conversa, gravar o que falta, fechar. `alert` é a rodada que nem abriu. */
+export const ImportRecoveredMessagesSchema = z.discriminatedUnion('action', [
+  z.object({
+    action: z.literal('start'),
+    source: z.string().regex(/^[a-z0-9_-]{1,30}$/, 'source inválido'),
+    source_phone: recoveryPhone,
+    from: recoveryInstant,
+    to: recoveryInstant,
+    max_messages: z.number().int().min(1).max(300),
+  }).strict(),
+  z.object({
+    action: z.literal('check'),
+    run_id: z.string().uuid('run_id inválido'),
+    phone: recoveryPhone,
+    items: z.array(z.object({
+      source_id: recoverySourceId,
+      created_at: recoveryInstant,
+      message_type: recoveryKind,
+      // O texto não sai da cópia para comparar: só a assinatura.
+      text_hash: z.string().regex(/^[0-9a-f]{64}$/, 'text_hash inválido'),
+      has_file: z.boolean().optional(),
+    }).strict()).min(1).max(3_000),
+  }).strict(),
+  z.object({
+    action: z.literal('message'),
+    run_id: z.string().uuid('run_id inválido'),
+    source_id: recoverySourceId,
+    phone: recoveryPhone,
+    name: z.string().trim().max(200).nullish(),
+    content: texto(20_000),
+    message_type: recoveryKind,
+    created_at: recoveryInstant,
+    paired_ids: z.array(z.string().uuid()).max(3_000).optional(),
+  }).strict(),
+  z.object({
+    action: z.literal('finish'),
+    run_id: z.string().uuid('run_id inválido'),
+    total: recoveryCount,
+    present: recoveryCount,
+    missing: recoveryCount,
+    not_checked: recoveryCount,
+    recovered: recoveryCount,
+    already: recoveryCount,
+    pending: recoveryCount,
+    problem: z.string().trim().min(1).max(200).optional(),
+  }).strict(),
+  z.object({ action: z.literal('alert'), problem: z.string().trim().min(1).max(200) }).strict(),
+]).superRefine((r, ctx) => {
+  // A conta tem de fechar: relatório que não soma esconde mensagem que ninguém conferiu.
+  if (r.action !== 'finish') return;
+  if (r.total !== r.present + r.missing + r.not_checked) {
+    ctx.addIssue({ code: 'custom', path: ['total'], message: 'conferidas, faltando e não conferidas não somam o total' });
+  }
+  if (r.missing !== r.recovered + r.already + r.pending) {
+    ctx.addIssue({ code: 'custom', path: ['missing'], message: 'recuperadas, já existentes e pendentes não somam o que faltava' });
+  }
+});
 
 export const VoiceAgentTranscriptSchema = z.object({
   transcript: texto(2000),

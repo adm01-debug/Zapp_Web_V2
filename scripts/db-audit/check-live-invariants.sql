@@ -11,7 +11,11 @@
 --   (5) POL  — nenhuma policy de ESCRITA com USING(true)/WITH CHECK(true) para
 --              authenticated/PUBLIC fora da allowlist documentada abaixo;
 --   (6) REF  — funcoes de public e comandos de cron.job que citam public.<algo>
---              inexistente (funcao/tabela/view/matview/particao/foreign table).
+--              inexistente (funcao/tabela/view/matview/particao/foreign table);
+--   (7) MSG  — todo gatilho que age DEPOIS de entrar linha em public.messages
+--              consulta a marca app.mensagem_recuperada (so onde existe
+--              public.import_recovered_message): mensagem antiga recuperada
+--              nao pode disparar automacao, robo, prazo nem aviso.
 --
 -- Motivacao: o estado medido em 12/10/2026 esta limpo para RLS, security_invoker,
 -- search_path de SECURITY DEFINER e exposicao de matview (as policies de escrita
@@ -295,6 +299,22 @@ BEGIN
     IF v_faltas IS NOT NULL THEN
       RAISE EXCEPTION E'INV-LIVE (REF): comando de cron.job cita funcao/objeto inexistente:\n  %', v_faltas
         USING HINT = 'O job vai falhar toda execucao. Corrija o comando (cron.alter_job) ou crie o objeto.';
+    END IF;
+  END IF;
+
+  -- ── (7) gatilho de mensagem nova que dispararia para mensagem recuperada
+  -- Sem lista de nomes: enumera o catalogo, entao gatilho novo tambem entra.
+  IF to_regclass('public.messages') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'import_recovered_message' AND pronamespace = 'public'::regnamespace) THEN
+    SELECT string_agg('public.messages: gatilho ' || tg.tgname, E'\n  ' ORDER BY tg.tgname)
+      INTO v_faltas
+      FROM pg_trigger tg
+     WHERE tg.tgrelid = 'public.messages'::regclass AND NOT tg.tgisinternal
+       AND (tg.tgtype & 4) <> 0 AND (tg.tgtype & 2) = 0
+       AND pg_get_triggerdef(tg.oid) NOT LIKE '%app.mensagem_recuperada%';
+    IF v_faltas IS NOT NULL THEN
+      RAISE EXCEPTION E'INV-LIVE (MSG): gatilho dispararia para mensagem recuperada:\n  %', v_faltas
+        USING HINT = 'Acrescente ao WHEN do gatilho: current_setting(''app.mensagem_recuperada'', true) IS DISTINCT FROM ''sim''.';
     END IF;
   END IF;
 

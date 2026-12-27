@@ -159,3 +159,9 @@ verify_jwt = false
 # "desligada" (503) e nao le nem grava nada: apagar o segredo encerra a recuperacao.
 [functions.import-archived-media]
 verify_jwt = false
+
+# Recuperacao de mensagem de cliente que nunca entrou no Zapp, a partir da copia de outro canal. Quem
+# chama e scripts/midia/vigia-diario.mjs, com assinatura HMAC, sem JWT. Segredo PROPRIO, que nao e o da
+# midia: MESSAGE_RECOVERY_SECRET. Sem ele a edge responde "desligada" (503) e nao le nem grava nada.
+[functions.import-recovered-messages]
+verify_jwt = false
