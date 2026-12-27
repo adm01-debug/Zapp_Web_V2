@@ -4,7 +4,7 @@
  * (`github-settings-baseline.json`) e restaura o que sabe restaurar.
  *
  * Política esperada (baseline):
- *   - branch protection da main: strict=true, enforce_admins=true
+ *   - branch protection da main: strict=false (desde 26/12/2026), enforce_admins=true
  *   - repo: allow_auto_merge=true, squash-only, delete_branch_on_merge
  *   - actions: allowed_actions=selected, sha_pinning_required=true
  *
@@ -172,8 +172,9 @@ async function checarBranchProtection() {
       campo: 'branch_protection_main.strict',
       esperado: esperado.strict,
       encontrado: checksDesligados ? 'required_status_checks desligado' : strict,
-      // Sem o bloco de checks o PATCH do sub-recurso nao tem o que atualizar.
-      restauravel: !checksDesligados,
+      // Sem o bloco de checks o PATCH do sub-recurso nao tem o que atualizar. E o guard so
+      // restaura para o lado mais rigido: afrouxar a protecao sozinho nunca e papel dele.
+      restauravel: !checksDesligados && esperado.strict === true,
     });
   }
 
