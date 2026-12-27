@@ -39,7 +39,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 import { AuthProvider, useAuth } from '../useAuth';
 import { queryClient } from '@/lib/queryClient';
-import { obterPerfilDaSessao } from '@/lib/sessaoDoUsuario';
 
 /** Objeto NOVO a cada chamada, como o supabase-js entrega. */
 function sessao(id: string, token = `token-${id}`) {
@@ -70,9 +69,6 @@ describe('AuthProvider — evento de sessão repetido', () => {
     for (let n = 0; n < 10; n += 1) await emitir('SIGNED_IN', sessao('user-a'));
     expect(result.current.user).toBe(usuario);
     expect(h.leiturasDePerfil).toEqual(['user-a']);
-    // Quem lê o perfil fora do contexto aproveita a mesma leitura.
-    expect((await obterPerfilDaSessao())?.name).toBe('Ana');
-    expect(h.leiturasDePerfil).toHaveLength(1);
   });
 
   it('usuário alterado (metadados) e token novo passam adiante', async () => {

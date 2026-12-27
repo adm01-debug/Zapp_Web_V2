@@ -1,30 +1,7 @@
-import type { AuthError, User } from '@supabase/supabase-js';
-import { supabase } from '@/integrations/supabase/client';
-import { log } from '@/lib/logger';
-import { queryClient } from '@/lib/queryClient';
 import { AuthService } from '@/services/auth.service';
 import type { Profile } from '@/types';
 
-/**
- * Quem está logado, sem ir à rede: lê a sessão que o supabase-js já guarda.
- *
- * Mesmo formato de `supabase.auth.getUser()`, que faz um GET em `/auth/v1/user` a CADA
- * chamada (120 em 100 s por um único login em 22/12/2026). Serve a quem só quer o id: a
- * autorização de verdade é da RLS, com o mesmo token. Onde a confirmação do servidor
- * importa (troca de senha, 2º fator, reautenticação) continue com `getUser()`.
- */
-export async function obterUsuarioDaSessao(): Promise<{ data: { user: User | null }; error: AuthError | null }> {
-  try {
-    const { data, error } = await supabase.auth.getSession();
-    return { data: { user: data?.session?.user ?? null }, error: error ?? null };
-  } catch (falha) {
-    // Quem chama costuma ser efeito de tela, sem quem trate a rejeição: sessão ilegível = sem usuário.
-    log.warn('Sessão local ilegível:', falha);
-    return { data: { user: null }, error: falha as AuthError };
-  }
-}
-
-/** Perfil do usuário logado: uma leitura para o app inteiro (AuthProvider e hooks sem contexto). */
+/** Perfil do usuário logado: uma leitura para todos os eventos de sessão, que se repetem. */
 export function perfilDaSessaoQuery(userId: string) {
   return {
     queryKey: ['session-profile', userId] as const,
@@ -36,11 +13,4 @@ export function perfilDaSessaoQuery(userId: string) {
     },
     staleTime: 5 * 60 * 1000,
   };
-}
-
-/** Perfil do usuário logado, ou `null` sem sessão/sem leitura. */
-export async function obterPerfilDaSessao(): Promise<Profile | null> {
-  const { data: { user } } = await obterUsuarioDaSessao();
-  if (!user) return null;
-  return queryClient.fetchQuery(perfilDaSessaoQuery(user.id)).catch(() => null);
 }
