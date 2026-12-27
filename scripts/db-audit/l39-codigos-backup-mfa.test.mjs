@@ -125,29 +125,20 @@ after(() => {
   psql('SELECT count(*) FROM pg_roles');
 });
 
-// O `pg_isready` responde durante o initdb, no socket temporario que o proprio
-// initdb apaga logo depois; o psql que chega nesse intervalo morre com
-// "connection to server on socket ... failed". Exigir duas consultas reais
-// seguidas garante que o servidor definitivo esta de pe.
 function dormir(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
-// O `docker exec` sai 0 mas o servidor ainda esta em initdb: no CI o script de
-// entrada da imagem roda uma segunda instancia que fica de pe no socket Unix e
-// e derrubada logo depois. "SELECT 1" responde nesse intervalo e o psql seguinte
-// morre com "connection to server on socket ... failed" -- foi assim que o teste
-// A falhou na PR #4002, com o log mostrando esse psql imediatamente apos o
-// IA-118 passar. Ler o catalogo do usuario resolve so quando o initdb terminou
-// de criar o cluster de verdade; exigir duas respostas seguidas cobre o reinicio.
+// O servidor temporario do initdb so atende no socket Unix; em 127.0.0.1 so responde o definitivo.
+// Contar respostas seguidas no socket nao basta: as duas cabem antes de o temporario cair
+// (DB Guard 52117679464, na main).
 function iniciarBanco() {
-  let pronto = 0;
-  for (let i = 0; i < 90 && pronto < 2; i += 1) {
-    const r = psql('SELECT count(*) FROM pg_roles');
-    if (r.status === 0 && /^\d+$/.test(r.stdout.trim())) pronto += 1;
-    else { pronto = 0; dormir(1000); }
+  for (let i = 0; i < 90; i += 1) {
+    const tcp = docker(['exec', CONTAINER, 'pg_isready', '-q', '-h', '127.0.0.1', '-U', 'postgres']);
+    if (tcp.status === 0 && psql('SELECT 1').status === 0) return;
+    dormir(1000);
   }
-  assert.ok(pronto >= 2, 'postgres descartavel nao ficou pronto de forma estavel');
+  assert.fail('postgres descartavel nao ficou pronto');
 }
 
 test('A — aplica a migration sobre a base montada', () => {
