@@ -42,6 +42,8 @@ export interface EvolutionDbError {
 export interface EvolutionQueryResult<T = unknown> {
   data: T | null;
   error: EvolutionDbError | null;
+  /** Presente quando a consulta pede `count`. */
+  count?: number | null;
 }
 
 /** Builder encadeavel depois de select/insert/update/upsert/delete. */
