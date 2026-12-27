@@ -18,6 +18,7 @@ import type { QueueAlert } from '@/hooks/business/useQueueGoals';
  */
 
 /** Tipo de alerta aceito pelo CHECK de `queue_alert_dismissals.alert_type`. */
+
 export type QueueAlertType = QueueAlert['type'];
 
 export type QueueAlertSeverity = QueueAlert['severity'];
@@ -48,10 +49,11 @@ interface ConsultaCrua extends PromiseLike<RespostaCrua> {
 /** Uma porta só para `queue_alert_dismissals`, ainda ausente do tipo gerado. */
 const bancoDasDispensas = supabase as unknown as { from(tabela: string): ConsultaCrua };
 
-/** Aliases usados pelo `QueuesView` e pelos testes de contrato da tela. */
-export const chaveDoAlerta = (...args: Parameters<typeof chaveDaDispensa>) => chaveDaDispensa(...args);
+/** Alias usado pelo `QueuesView` e pelos testes de contrato da tela. */
+export const chaveDoAlerta = chaveDaDispensa;
 
-export const alertaDispensado = (...args: Parameters<typeof silenciaAlerta>) => silenciaAlerta(...args);
+/** Aliases usados pelo `QueuesView` e pelos testes. */
+export const alertaDispensado = silenciaAlerta;
 
 export function chaveDaDispensa(queueId: string, alertType: QueueAlertType): string {
   return `${queueId}-${alertType}`;
@@ -86,7 +88,10 @@ export function mapDismissalRows(rows: LinhaDeDispensa[] | null): Record<string,
  * severidade atual: dispensa de `critical` cobre tudo; dispensa de `warning` NÃO cobre
  * `critical`.
  */
-export function silenciaAlerta(estado: EstadoDaDispensa | undefined, severity: QueueAlertSeverity): boolean {
+export function silenciaAlerta(
+  estado: Pick<EstadoDaDispensa, 'kind' | 'severity'> | undefined,
+  severity: QueueAlertSeverity,
+): boolean {
   if (!estado || estado.kind !== 'dismiss') return false;
   if (estado.severity === 'critical') return true;
   return severity !== 'critical';

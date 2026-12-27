@@ -426,7 +426,7 @@ describe('useTalkXTemplates — deleteTemplate', () => {
     });
 
     expect(calls(supabaseRpc)[0]).toEqual(['delete_talkx_template', { p_template_id: 'tpl-1' }]);
-    expect(toastSuccess).toHaveBeenCalledWith('Template excluído');
+    expect(toastSuccess).toHaveBeenCalledWith('Template movido para Arquivados');
   });
 
   it('avisa o erro do banco ao excluir', async () => {
@@ -692,6 +692,15 @@ describe('useTalkXTemplates — variantes A/B', () => {
       template_id: 'tpl-1', label: 'B', content: 'b',
       media_url: null, media_type: null, weight: 50,
     })).rejects.toThrow('violacao de check');
+  });
+
+  it('saveVariantsBatch traduz a recusa de variante sem texto', async () => {
+    supabaseRpc.mockResolvedValue({ data: { ok: false, error: 'variant_content_required' }, error: null });
+    const { result } = renderHook(() => useTalkXTemplates(), { wrapper: wrapper() });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await expect(result.current.saveVariantsBatch('tpl-1', []))
+      .rejects.toThrow('Todas as variantes precisam ter texto.');
   });
 
   it('deleteVariant exclui pelo id', async () => {

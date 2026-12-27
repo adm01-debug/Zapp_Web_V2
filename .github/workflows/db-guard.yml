@@ -801,6 +801,17 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-template-second-update-snapshot.test.sh
 
+      # PLPG-01: o gatilho do historico converte a assinatura da RPC canonica para
+      # regprocedure; a x096 mudou a assinatura e o salvar/excluir de modelo passou a
+      # falhar com 42883. O harness descobre sozinho as migrations que definem essas
+      # funcoes, edita pela assinatura atual e prova a checagem de dono no salvamento
+      # com nota.
+      - name: Provar salvar e excluir modelo Talk X com historico (PLPG-01)
+        env:
+          TALKX_VERSION_GUARD_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/talkx-template-version-guard.test.sh
+
       - name: Simular correção forward-only da FK saved_by do Talk X
         env:
           TALKX_HISTORY_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
@@ -1840,6 +1851,7 @@ jobs:
             scripts/db-audit/talkx-overview-stats.test.sh
             scripts/db-audit/talkx-purge-nao-falsa-falha.test.sh
             scripts/db-audit/talkx-segment-library-stats.test.sh
+            scripts/db-audit/talkx-template-status-archive.test.sh
             scripts/db-audit/talkx-v23-draft-step.test.sh
             scripts/db-audit/talkx-v25-owner.test.sh
             scripts/db-audit/talkx-v26-template-version.test.sh
@@ -2101,3 +2113,8 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar get_identity_matrix (PLPG-04, e-mail varchar x text)
+        env:
+          IDENTITY_MATRIX_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/identity-matrix-email-type.test.sh
