@@ -26,6 +26,7 @@ import {
   recordWebhookFailure,
   type ReplayArgs,
 } from "./webhook-dead-letter.ts";
+import { findEncryptedMedia } from "./whatsapp-large-media.ts";
 
 /** Desfecho do processamento de uma mensagem recebida. */
 export interface InboundResult {
@@ -1592,7 +1593,13 @@ export async function handleIncomingMessage(
       mediaUrl = permanentUrl;
       await confirmStoredMedia(supabase, mediaRef, permanentUrl);
     } else {
-      await registerNotStoredMedia(supabase, { ...mediaRef, messageType, reason: failure.reason });
+      await registerNotStoredMedia(supabase, {
+        ...mediaRef, messageType, reason: failure.reason,
+        received: {
+          contactId: tx.contact_id, contactName: tx.contact_name, assignedTo: tx.assigned_to,
+          fileName: documentHint(message).fileName, bytes: findEncryptedMedia(message)?.bytes,
+        },
+      });
     }
   }
   if (messageType === 'audio' && mediaUrl) await handleAudioTranscription(supabase, tx.contact_id, tx.message_id, mediaUrl, supabaseUrl, supabaseServiceKey);

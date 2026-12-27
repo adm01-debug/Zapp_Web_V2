@@ -15,7 +15,7 @@ type Linha = Record<string, unknown>;
 
 function mundo(lids: Record<string, string> = {}) {
   forgetLearnedLids();
-  const estado = { mensagens: [] as Linha[], falhas: [] as Linha[], rpcs: [] as string[], esperaCheia: false, falhaEm: [] as string[], aoGuardar: (): void => {} };
+  const estado = { mensagens: [] as Linha[], falhas: [] as Linha[], rpcs: [] as string[], esperaCheia: false, falhaEm: [] as string[], avisos: [] as Linha[], aoGuardar: (): void => {} };
   const from = (tabela: string) => {
     let op = "select"; let valores: Linha = {}; const filtro: Linha = {}; let limite = 1_000;
     const resposta = (): { data: unknown; error: null } => {
@@ -39,6 +39,12 @@ function mundo(lids: Record<string, string> = {}) {
         const alvo = estado.mensagens.find((m) => m.id === filtro.id || m.external_id === filtro.external_id);
         if (op === "update" && alvo) Object.assign(alvo, valores);
         return { data: op === "select" ? alvo ?? null : null, error: null };
+      }
+      if (tabela === "user_roles") return { data: [{ user_id: "adm" }], error: null };
+      if (tabela === "profiles") return { data: filtro.id === "ag1" ? { user_id: "atendente" } : null, error: null };
+      if (tabela === "notifications" && op === "insert") {
+        if (estado.avisos.some((a) => a.user_id === valores.user_id && a.dedupe_key === valores.dedupe_key)) return { data: null, error: { code: "23505" } as unknown as null };
+        estado.avisos.push(valores);
       }
       return { data: [], error: null };
     };
@@ -303,6 +309,21 @@ Deno.test("anexo grande com a chave no aviso: o arquivo vai para o Storage em fl
   assertEquals([guardado, marca], ["%PDF-1.7 arte grande", "arquivo_grande"]);
   assertMatch(String(estado.mensagens[0].media_url), /\/storage\/v1\/.*\.pdf$/);
   assertEquals((estado.mensagens[0].media_meta as Linha | null)?.arquivo, undefined);
+});
+
+Deno.test("arquivo acima do limite: quem atende e o administrador são avisados uma vez, com o nome do arquivo", async () => {
+  const { estado, chega } = mundo();
+  const chave = btoa("k".repeat(32));
+  const grande = {
+    documentMessage: { fileName: "fachada.cdr", mimetype: "application/octet-stream", URL: "https://mmg.whatsapp.net/1", mediaKey: chave, fileSHA256: chave, fileLength: 130 * 1048576 },
+    base64: REMOVED_ATTACHMENT,
+  };
+  await chega(grande, { id: "G1" });
+  await chega(grande, { id: "G1" });
+  assertEquals(((estado.mensagens[0].media_meta as Linha).arquivo as Linha).motivo, "arquivo_acima_do_limite");
+  assertEquals(estado.avisos.map((a) => a.user_id), ["adm", "atendente"]);
+  assertEquals(estado.avisos[1].message, 'O arquivo "fachada.cdr" (130 MB), de x, é grande demais e não ficou guardado no Zapp. Baixe pelo celular ou peça ao cliente por outro caminho, como e-mail ou link.');
+  assertEquals(estado.avisos[1].metadata, { contact_id: "c1", contact_name: "x" });
 });
 
 const DO_TELEFONE = (id: string) => ({ id, evento: { Info: { ID: id, Chat: "5511988887777@s.whatsapp.net", SenderAlt: LID, IsFromMe: false, Timestamp: "2026-12-27T10:00:00Z" } } });

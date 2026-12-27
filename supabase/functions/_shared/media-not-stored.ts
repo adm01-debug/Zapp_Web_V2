@@ -6,6 +6,8 @@
 //   * `messages.media_meta.arquivo` = { status: 'nao_guardado', motivo, em } — sem nome, telefone
 //     nem conteúdo;
 //   * um aviso por dia para cada administrador, com a contagem do dia, que cresce no mesmo aviso.
+// Arquivo grande demais tem aviso próprio, na hora, para os administradores e para quem atende o
+// contato, com o nome do arquivo: é preciso pedir ao cliente de outro jeito.
 // Nada aqui derruba o webhook: a mensagem já está gravada.
 import { isRecord } from "./evolution-helpers.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
@@ -25,7 +27,12 @@ export interface MediaMessageRef {
 export interface NotStoredMedia extends MediaMessageRef {
   messageType: string;
   reason?: string;
+  /** Só no recebimento: quem mandou o quê, e quem atende (perfil), para o aviso de arquivo grande. */
+  received?: { contactId: string; contactName?: string | null; assignedTo?: string | null; fileName?: string | null; bytes?: number };
 }
+
+/** Motivos que tentar de novo não resolve: o arquivo passa do que o Zapp ou o Storage aceita. */
+const TOO_LARGE_REASONS = new Set(["arquivo_grande", "arquivo_acima_do_limite", "armazenamento_recusou_413"]);
 
 /** Endereço do nosso Storage, e não o link temporário do WhatsApp. */
 export function isStoredMediaUrl(url: unknown): url is string {
@@ -89,6 +96,39 @@ export function notStoredMessage(count: number): string {
     : `Hoje, ${count} arquivos recebidos ou enviados pelo WhatsApp não ficaram guardados no Zapp. O link do WhatsApp vence em poucas semanas.`;
 }
 
+async function adminUserIds(supabase: EvolutionDbClient): Promise<string[]> {
+  const { data, error } = await supabase.from("user_roles").select("user_id").eq("role", "admin");
+  if (error) throw new Error(`administradores: ${error.code ?? "erro"}`);
+  return ((data ?? []) as { user_id: string }[]).map((admin) => admin.user_id);
+}
+
+export function largeFileMessage({ fileName, bytes, contactName }: NonNullable<NotStoredMedia["received"]>): string {
+  const size = bytes ? ` (${Math.ceil(bytes / 1048576)} MB)` : "";
+  return `O arquivo ${fileName ? `"${fileName}"` : "recebido"}${size}${contactName ? `, de ${contactName},` : ""} é grande demais e não ficou guardado no Zapp. ` +
+    "Baixe pelo celular ou peça ao cliente por outro caminho, como e-mail ou link.";
+}
+
+/** Avisa na hora quem pode pedir o arquivo de novo. Repetição do mesmo aviso do servidor não avisa outra vez. */
+async function notifyLargeFile(supabase: EvolutionDbClient, media: NotStoredMedia, received: NonNullable<NotStoredMedia["received"]>): Promise<void> {
+  const recipients = new Set(await adminUserIds(supabase));
+  if (received.assignedTo) {
+    const { data, error } = await supabase.from("profiles").select("user_id").eq("id", received.assignedTo).maybeSingle();
+    if (error) console.error(`[MEDIA] atendente do aviso: ${error.code ?? "erro"}`);
+    else if (data?.user_id) recipients.add(data.user_id as string);
+  }
+  for (const userId of recipients) {
+    const { error } = await supabase.from("notifications").insert({
+      user_id: userId,
+      title: "Arquivo grande demais para o Zapp",
+      type: NOTIFICATION_TYPE,
+      dedupe_key: `large-file:${media.connectionId}:${media.externalId}`,
+      message: largeFileMessage(received),
+      metadata: { contact_id: received.contactId, contact_name: received.contactName ?? null },
+    });
+    if (error && error.code !== "23505") throw new Error(`aviso: ${error.code ?? "erro"}`);
+  }
+}
+
 async function notifyAdmins(supabase: EvolutionDbClient, now: Date): Promise<void> {
   const { day, startIso } = businessDay(now);
   const { count, error: countError } = await supabase.from("messages")
@@ -99,14 +139,11 @@ async function notifyAdmins(supabase: EvolutionDbClient, now: Date): Promise<voi
   if (countError) throw new Error(`contagem: ${countError.code ?? "erro"}`);
   const total = Math.max(1, count ?? 1);
 
-  const { data: admins, error: adminsError } = await supabase.from("user_roles").select("user_id").eq("role", "admin");
-  if (adminsError) throw new Error(`administradores: ${adminsError.code ?? "erro"}`);
-
   const dedupeKey = `media-not-stored:${day}`;
-  for (const admin of (admins ?? []) as { user_id: string }[]) {
+  for (const userId of await adminUserIds(supabase)) {
     const notice = { message: notStoredMessage(total), metadata: { day, count: total } };
     const { error } = await supabase.from("notifications").insert({
-      user_id: admin.user_id,
+      user_id: userId,
       title: "Arquivos que não ficaram guardados",
       type: NOTIFICATION_TYPE,
       dedupe_key: dedupeKey,
@@ -116,7 +153,7 @@ async function notifyAdmins(supabase: EvolutionDbClient, now: Date): Promise<voi
     // 23505: o aviso de hoje já existe — só a contagem muda, sem avisar de novo.
     if (error.code !== "23505") throw new Error(`aviso: ${error.code ?? "erro"}`);
     const { error: updateError } = await supabase.from("notifications").update(notice)
-      .eq("user_id", admin.user_id).eq("dedupe_key", dedupeKey);
+      .eq("user_id", userId).eq("dedupe_key", dedupeKey);
     if (updateError) throw new Error(`aviso: ${updateError.code ?? "erro"}`);
   }
 }
@@ -155,7 +192,7 @@ export async function markNotStored(
   }
 }
 
-/** Marca a mensagem e avisa os administradores. */
+/** Marca a mensagem e avisa os administradores; arquivo grande avisa também quem atende. */
 export async function registerNotStoredMedia(
   supabase: EvolutionDbClient,
   media: NotStoredMedia,
@@ -164,7 +201,8 @@ export async function registerNotStoredMedia(
   if (!(await markNotStored(supabase, media, now))) return;
   console.error(`[MEDIA] nao_guardado tipo=${media.messageType} motivo=${media.reason ?? "desconhecido"}`);
   try {
-    await notifyAdmins(supabase, now);
+    if (media.received && TOO_LARGE_REASONS.has(media.reason ?? "")) await notifyLargeFile(supabase, media, media.received);
+    else await notifyAdmins(supabase, now);
   } catch (err) {
     console.error("[MEDIA] aviso de arquivo nao guardado falhou:", err instanceof Error ? err.message : "erro");
   }
