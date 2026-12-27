@@ -89,7 +89,8 @@ async function mount() {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.select.mockReturnValue({ order: mocks.order });
+  // Audit ZAPP-15: a listagem filtra desativadas com `.is('removed_at', null)`.
+  mocks.select.mockReturnValue({ is: () => ({ order: mocks.order }), order: mocks.order });
   mocks.order.mockResolvedValue({ data: [A, B], error: null });
   mocks.updateFn.mockReturnValue({ neq: mocks.neq, eq: mocks.eqUpdate });
   mocks.neq.mockResolvedValue({ error: null });

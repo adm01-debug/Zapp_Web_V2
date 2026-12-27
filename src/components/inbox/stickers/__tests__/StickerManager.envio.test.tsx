@@ -84,6 +84,8 @@ function makeBuilder(table: string) {
     return builder;
   });
   builder.order = vi.fn(() => builder);
+  // ZAPP-14: o catalogo filtra `archived_at IS NULL`.
+  builder.is = vi.fn(() => builder);
   builder.range = vi.fn(async () => ({ data: apply(), error: null }));
   builder.maybeSingle = vi.fn(async () => {
     const rows = apply();

@@ -25,6 +25,8 @@ vi.mock('@/integrations/supabase/client', () => {
       return c;
     };
     c.eq = () => c;
+    // Audit ZAPP-18: nota arquivada sai do histórico (`is('deleted_at', null)`).
+    c.is = () => c;
     c.order = () => c;
     c.limit = () => c;
     c.gte = () => c;

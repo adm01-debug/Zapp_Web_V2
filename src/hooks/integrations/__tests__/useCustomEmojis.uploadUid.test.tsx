@@ -85,6 +85,8 @@ beforeEach(() => {
     // precisa da mesma cadeia, senão `fetchEmojis` quebra sem erro visível.
     select: () => {
       const builder: Record<string, (...args: unknown[]) => unknown> = {};
+      // ZAPP-14: a listagem filtra `archived_at IS NULL`.
+      builder.is = () => builder;
       builder.order = () => builder;
       builder.range = () => Promise.resolve({ data: [emoji()], error: null });
       return builder;
@@ -274,6 +276,7 @@ describe('CustomEmojiPicker — fechar com prévia pendente não deixa órfão (
     mocks.tableFrom.mockImplementation(() => ({
       select: () => {
         const montador: Record<string, (...args: unknown[]) => unknown> = {};
+        montador.is = () => montador;
         montador.order = () => montador;
         montador.range = () => Promise.resolve({ data: [emoji()], error: null });
         return montador;
