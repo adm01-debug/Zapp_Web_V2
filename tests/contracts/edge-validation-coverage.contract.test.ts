@@ -22,6 +22,7 @@ const ISENTAS: Record<string, string> = {
   'elevenlabs-scribe-token': SEM_CORPO,
   'eventos-despachante': KIT_TAREFAS,
   'eventos-inbox': KIT_TAREFAS,
+  'followup-dispatch': 'cron: o corpo só escolhe a fila; ausente ou ilegível = follow-up',
   'file-security-scanner': 'corpo é o arquivo em binário; valida com 400 porque 422 já é o veredito de vírus',
   'get-mapbox-token': SEM_CORPO,
   'get-sip-password': SEM_CORPO,
