@@ -307,46 +307,75 @@ export class ContactService {
     const headCount = async (
       table: 'messages' | 'conversation_sla',
       dateColumn: 'created_at' | 'first_message_at',
-      gte?: string,
+      gte: string,
       lt?: string,
     ) => {
-      let q = supabase.from(table).select('id', { count: 'exact', head: true }).eq('contact_id', contactId);
-      if (gte) q = q.gte(dateColumn, gte);
+      let q = supabase.from(table).select('id', { count: 'exact', head: true }).eq('contact_id', contactId).gte(dateColumn, gte);
       if (lt) q = q.lt(dateColumn, lt);
       const { count, error } = await q;
       if (error) throw error;
       return count ?? 0;
     };
 
-    const [
-      messageCount,
-      recentMessageCount,
-      prevMessageCount,
-      conversationCount,
-      recentConversationCount,
-      prevConversationCount,
-    ] = await Promise.all([
-      headCount('messages', 'created_at'),
-      headCount('messages', 'created_at', windowStart),
-      headCount('messages', 'created_at', prevWindowStart, windowStart),
-      headCount('conversation_sla', 'first_message_at'),
-      headCount('conversation_sla', 'first_message_at', windowStart),
-      headCount('conversation_sla', 'first_message_at', prevWindowStart, windowStart),
-    ]);
+    /**
+     * Últimos 30 dias e os 30 anteriores contados pelas próprias datas, num pedido só (eram
+     * 3 contagens por tabela a cada conversa aberta). Se a resposta não trouxe todas as
+     * linhas dos 60 dias, volta às contagens exatas do banco.
+     */
+    const contarJanelas = async (
+      table: 'messages' | 'conversation_sla',
+      dateColumn: 'created_at' | 'first_message_at',
+      linhas: unknown[] | null,
+      total: number | null,
+    ) => {
+      const datas = ((linhas ?? []) as Record<string, string | null>[]).map((linha) => Date.parse(linha[dateColumn] ?? ''));
+      if (datas.length < (total ?? 0) && !datas.some((data) => data < Date.parse(prevWindowStart))) {
+        return Promise.all([headCount(table, dateColumn, windowStart), headCount(table, dateColumn, prevWindowStart, windowStart)]);
+      }
+      return [
+        datas.filter((data) => data >= Date.parse(windowStart)).length,
+        datas.filter((data) => data >= Date.parse(prevWindowStart) && data < Date.parse(windowStart)).length,
+      ];
+    };
 
-    const { data: csatData } = await supabase.from('csat_surveys').select('rating').eq('contact_id', contactId);
+    const [primeirasMensagens, mensagensRecentes, ciclos, csat] = await Promise.all([
+      // Total de mensagens (contagem exata) junto com as 200 primeiras, que dão o tempo de resposta.
+      supabase
+        .from('messages')
+        .select('created_at, sender', { count: 'exact' })
+        .eq('contact_id', contactId)
+        .order('created_at', { ascending: true })
+        .limit(200),
+      supabase
+        .from('messages')
+        .select('created_at', { count: 'exact' })
+        .eq('contact_id', contactId)
+        .gte('created_at', prevWindowStart)
+        .order('created_at', { ascending: false }),
+      supabase
+        .from('conversation_sla')
+        .select('first_message_at', { count: 'exact' })
+        .eq('contact_id', contactId)
+        .order('first_message_at', { ascending: false, nullsFirst: false }),
+      supabase.from('csat_surveys').select('rating').eq('contact_id', contactId),
+    ]);
+    if (primeirasMensagens.error) throw primeirasMensagens.error;
+    if (mensagensRecentes.error) throw mensagensRecentes.error;
+    if (ciclos.error) throw ciclos.error;
+
+    const [[recentMessageCount, prevMessageCount], [recentConversationCount, prevConversationCount]] = await Promise.all([
+      contarJanelas('messages', 'created_at', mensagensRecentes.data, mensagensRecentes.count),
+      contarJanelas('conversation_sla', 'first_message_at', ciclos.data, ciclos.count),
+    ]);
+    const messageCount = primeirasMensagens.count ?? 0;
+    const conversationCount = ciclos.count ?? 0;
+    const agentMessages = primeirasMensagens.data;
+    const csatData = csat.data;
     // convite agendado ainda não tem nota (rating nulo): entra só a pesquisa respondida
     const csatRatings = (csatData ?? [])
       .map((s) => s.rating)
       .filter((r): r is number => r !== null);
     const csatAvg = csatRatings.length > 0 ? csatRatings.reduce((sum, r) => sum + r, 0) / csatRatings.length : null;
-
-    const { data: agentMessages } = await supabase
-      .from('messages')
-      .select('created_at, sender')
-      .eq('contact_id', contactId)
-      .order('created_at', { ascending: true })
-      .limit(200);
 
     let totalResponseTime = 0;
     let responseCount = 0;
