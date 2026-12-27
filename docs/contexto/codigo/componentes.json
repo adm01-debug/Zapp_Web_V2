@@ -10653,7 +10653,7 @@
     "PeriodSelector"
    ],
    "export_default": null,
-   "linhas": 201,
+   "linhas": 207,
    "dominio": "components/queues",
    "hooks_locais": [],
    "tabelas": [],

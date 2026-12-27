@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(queues): popover de periodo personalizado nao fecha no proprio clique (#4373)",
    "fix(copilot): radar não mostra mais números simulados como reais (#4589)",
    "fix(gravacoes): falha ao salvar deixa de aparecer como sucesso (#4593)",
    "fix(nav): esc com janela ou menu aberto não troca mais de tela (#4588)",
-   "chore(db): sincronizar artefatos derivados do banco (#4647)",
-   "feat(edge): recusa de payload única em 422 e contratos para as funções (#4587)"
+   "chore(db): sincronizar artefatos derivados do banco (#4647)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

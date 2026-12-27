@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "630b9694d4cd9b6e797b2934000d8d009f7eb51b",
+  "sha": "f8188b4cb9338c8ad9e323a3b1cbf59256f9675f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 06:59 UTC",
+  "generated_at": "2026-12-27 07:06 UTC",
   "files_total": 15561,
   "code_files": 8967,
-  "code_lines": 1351518
+  "code_lines": 1351529
  },
  "version": "1.3.2",
- "facts_hash": "072423b695511a13",
+ "facts_hash": "1ca06ba61a517af0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93958,7 +93958,7 @@
   {
    "module": "src/components",
    "files": 2546,
-   "lines": 429951,
+   "lines": 429962,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -390924,7 +390924,7 @@
   },
   "src/components/queues/PeriodSelector.tsx": {
    "path": "src/components/queues/PeriodSelector.tsx",
-   "lines": 201,
+   "lines": 207,
    "exports": [
     "type PeriodOption",
     "function PeriodSelector"
@@ -391140,7 +391140,7 @@
   },
   "src/components/queues/__tests__/PeriodSelector.test.tsx": {
    "path": "src/components/queues/__tests__/PeriodSelector.test.tsx",
-   "lines": 101,
+   "lines": 106,
    "is_test": true,
    "rule_comments": [
     "Tenta definir o INÍCIO em 14/10 (posterior ao fim). Deve estar bloqueado.",
@@ -494645,10 +494645,20 @@
   }
  },
  "git": {
-  "sha": "630b9694d4cd9b6e797b2934000d8d009f7eb51b",
+  "sha": "f8188b4cb9338c8ad9e323a3b1cbf59256f9675f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f8188b4c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(queues): popover de periodo personalizado nao fecha no proprio clique (#4373)",
+    "files": [
+     "src/components/queues/PeriodSelector.tsx",
+     "src/components/queues/__tests__/PeriodSelector.test.tsx"
+    ]
+   },
    {
     "sha": "630b9694",
     "date": "2026-12-27",
@@ -495166,17 +495176,6 @@
      "e2e/contacts-detail.spec.ts",
      "e2e/contacts-snapshots.spec.ts"
     ]
-   },
-   {
-    "sha": "4065331c",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "O contexto gerado dizia que não há cron nenhum, e há 54 ativos (#4339)",
-    "files": [
-     "scripts/supabase_snapshot/README.md",
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py"
-    ]
    }
   ],
   "hot_files": [
@@ -495229,6 +495228,14 @@
     2
    ],
    [
+    "src/components/queues/PeriodSelector.tsx",
+    1
+   ],
+   [
+    "src/components/queues/__tests__/PeriodSelector.test.tsx",
+    1
+   ],
+   [
     "src/hooks/__tests__/useSavedFilters.test.tsx",
     1
    ],
@@ -495250,14 +495257,6 @@
    ],
    [
     "src/hooks/groups/actions.ts",
-    1
-   ],
-   [
-    "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/ui/useKeyboardNavigation.ts",
     1
    ]
   ]

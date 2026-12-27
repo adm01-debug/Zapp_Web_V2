@@ -7399,7 +7399,7 @@
    "modulo": "components/queues",
    "arquivos": 17,
    "testes": 18,
-   "linhas": 2543,
+   "linhas": 2549,
    "itens_menu": [
     "Filas",
     "SLA"

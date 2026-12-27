@@ -12688,7 +12688,7 @@
   {
    "arquivo": "src/components/queues/__tests__/PeriodSelector.test.tsx",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 106,
    "testa": [
     "src/components/queues/PeriodSelector.tsx"
    ],

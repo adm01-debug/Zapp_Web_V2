@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "630b9694d4cd9b6e797b2934000d8d009f7eb51b",
+  "commit": "f8188b4cb9338c8ad9e323a3b1cbf59256f9675f",
   "branch": "main",
-  "data_commit": "2026-12-27T06:58:33Z",
+  "data_commit": "2026-12-27T07:04:03Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f8188b4c",
+    "data": "2026-12-27",
+    "assunto": "fix(queues): popover de periodo personalizado nao fecha no proprio clique (#4373)"
+   },
    {
     "sha": "630b9694",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "616a57a8",
     "data": "2026-12-26",
     "assunto": "fix(realtime): cada tela abre o próprio canal de atualização (#4592)"
-   },
-   {
-    "sha": "e949f4bf",
-    "data": "2026-12-26",
-    "assunto": "feat(seguranca): fila de denúncias de mensagens na Central de Segurança (#4609)"
    }
   ],
-  "arquivos_mudados_7d": 853,
+  "arquivos_mudados_7d": 855,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 787
+    "mudancas": 772
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15697,
   "arquivos_codigo": 5771,
-  "linhas_codigo": 1060911,
+  "linhas_codigo": 1060922,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2546,
-   "linhas": 429951
+   "linhas": 429962
   },
   "src/config": {
    "arquivos": 3,
