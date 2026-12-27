@@ -7,8 +7,7 @@ import { logAudit } from '@/lib/audit';
  * (action `external_handoff`), visível só para admin/supervisor. Sem trilha ou rede a
  * navegação segue normalmente: o registro é best-effort e nunca bloqueia o clique.
  *
- * Grava pela RPC `log_audit_event` (`logAudit`): o INSERT direto em `audit_logs` é recusado
- * pela policy do banco, e até 27/12/2026 nenhum disparo tinha sido registrado.
+ * Grava pela RPC `log_audit_event` (`logAudit`): `audit_logs` não aceita INSERT direto da tela.
  */
 export const EXTERNAL_HANDOFF_ACTION = 'external_handoff' as const;
 
