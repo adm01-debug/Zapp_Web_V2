@@ -70,9 +70,7 @@
     "get_inbox_contact_summaries"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -171,9 +169,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "PROD"
@@ -293,7 +289,7 @@
    "modulo": "components/admin",
    "arquivos": 45,
    "testes": 57,
-   "linhas": 8874,
+   "linhas": 8882,
    "itens_menu": [
     "Admin",
     "Consumo IA",
@@ -448,10 +444,7 @@
     "warroom_queue_stats"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "PROD",
@@ -609,10 +602,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -761,9 +751,7 @@
     "get_inbox_contact_summaries"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -841,9 +829,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -927,9 +913,7 @@
     "get_inbox_contact_summaries"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -1058,11 +1042,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}",
-    "termino-remoto-${callIdEmCurso}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -1210,9 +1190,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -1418,9 +1396,7 @@
     "log_audit_event"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -1532,9 +1508,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -1594,7 +1568,7 @@
    "modulo": "components/contacts",
    "arquivos": 61,
    "testes": 72,
-   "linhas": 11512,
+   "linhas": 11514,
    "itens_menu": [
     "Contatos"
    ],
@@ -1740,10 +1714,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "MODE",
@@ -1837,8 +1808,8 @@
   {
    "modulo": "components/copilot",
    "arquivos": 24,
-   "testes": 10,
-   "linhas": 2909,
+   "testes": 11,
+   "linhas": 2972,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1852,6 +1823,7 @@
     "useBattleCard",
     "useBiasChecker",
     "useCoachingTip",
+    "useContactCrmAttributes",
     "useContinuousImprovement",
     "useConversionFunnelAnalysis",
     "useCopilotFeedback",
@@ -1861,11 +1833,13 @@
     "useFirstResponseScript",
     "useFollowUpContent",
     "useFollowUpTiming",
+    "useFreightEstimate",
     "useGuardrails",
     "useHonestUrgency",
     "useLeadThermometer",
     "useLossRiskDetector",
     "useMessageUpdateBatcher",
+    "useMinQuantityAlternative",
     "useMockupTrigger",
     "useNegotiationGuard",
     "useNotificationSettings",
@@ -1889,6 +1863,7 @@
     "useSubmitObjectionSuggestion",
     "useTeamAlertsPreference",
     "useToast",
+    "useTradeOffer",
     "useTrainingMode",
     "useUpsellSuggestion",
     "useVoiceDictation"
@@ -1915,9 +1890,7 @@
    "buckets": [
     "audio-messages"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "VITE_RADAR_MOCK"
@@ -1944,6 +1917,7 @@
     "components/ui",
     "hooks/chat",
     "hooks/copilot",
+    "hooks/crm",
     "lib"
    ],
    "pacotes_externos": [
@@ -2010,9 +1984,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "VITE_CRM_INTEGRATION_ENABLED"
@@ -2100,9 +2072,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -2293,11 +2263,7 @@
     "warroom_queue_stats"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
-    "warroom-alerts-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "NODE_ENV",
@@ -2630,10 +2596,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "VITE_CRM_INTEGRATION_ENABLED"
@@ -2823,9 +2786,7 @@
     "get_inbox_contact_summaries"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -2858,8 +2819,8 @@
   {
    "modulo": "components/gmail",
    "arquivos": 6,
-   "testes": 8,
-   "linhas": 1540,
+   "testes": 9,
+   "linhas": 1581,
    "itens_menu": [
     "Gmail"
    ],
@@ -2911,10 +2872,7 @@
     "search_email_threads"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -3027,8 +2985,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 282,
-   "testes": 379,
-   "linhas": 50103,
+   "testes": 380,
+   "linhas": 50168,
    "itens_menu": [
     "Chat"
    ],
@@ -3076,6 +3034,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -3488,8 +3447,6 @@
     "whatsapp-media"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}"
    ],
    "env": [
@@ -3724,10 +3681,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -3858,9 +3812,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -4052,6 +4004,7 @@
     "useCatalogStats",
     "useCelebration",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -4294,6 +4247,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -4312,6 +4266,8 @@
     "useMonitoringData",
     "useMonitoringNotifications",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -4994,22 +4950,14 @@
     "whatsapp-media"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
-    "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "multiplix-mon-${dispatchId}",
     "notifications-changes",
-    "talkx-logs-${campaignId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "team-typing-${conversationId}",
-    "warroom-alerts-realtime"
+    "team-typing-${conversationId}"
    ],
    "env": [
     "DEV",
@@ -5169,9 +5117,7 @@
     "get_team_profiles"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -5368,7 +5314,6 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
     "notifications-changes"
    ],
    "env": [
@@ -5415,7 +5360,7 @@
    "modulo": "components/monitoring",
    "arquivos": 26,
    "testes": 21,
-   "linhas": 4318,
+   "linhas": 4319,
    "itens_menu": [
     "Monitor Evolution"
    ],
@@ -5493,7 +5438,6 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
     "monitoring-status-${Math.random().toString(36).slice(2)}"
    ],
    "env": [
@@ -5555,7 +5499,7 @@
    "modulo": "components/multiplix",
    "arquivos": 5,
    "testes": 25,
-   "linhas": 2755,
+   "linhas": 2862,
    "itens_menu": [
     "Multiplix"
    ],
@@ -5579,6 +5523,8 @@
     "useLayoutContext",
     "useMessageUpdateBatcher",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -5654,10 +5600,7 @@
     "search_contacts"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "multiplix-mon-${dispatchId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -5787,7 +5730,6 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
     "notifications-changes"
    ],
    "env": [
@@ -5934,6 +5876,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -5941,6 +5884,7 @@
     "useCoachingTip",
     "useConnectionHealthBanner",
     "useContactCrm360",
+    "useContactCrmAttributes",
     "useContactLeadScore",
     "useContactMedia",
     "useContactMediaCounts",
@@ -6249,11 +6193,7 @@
     "stickers",
     "whatsapp-media"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "PROD",
@@ -6389,9 +6329,7 @@
     "get_inbox_contact_summaries"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -6476,9 +6414,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -6585,6 +6521,7 @@
     "useCatalogStats",
     "useCelebration",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -6793,6 +6730,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -7267,11 +7205,7 @@
     "whatsapp-media"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}",
-    "gmail-threads-realtime",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
@@ -7423,9 +7357,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -7611,10 +7543,7 @@
     "messages_heatmap_day_hour"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -7708,10 +7637,7 @@
     "get_inbox_contact_summaries"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -7744,9 +7670,9 @@
   },
   {
    "modulo": "components/security",
-   "arquivos": 28,
-   "testes": 35,
-   "linhas": 5407,
+   "arquivos": 29,
+   "testes": 36,
+   "linhas": 5690,
    "itens_menu": [
     "Auditoria",
     "Segurança"
@@ -7756,7 +7682,7 @@
     "security"
    ],
    "rotas_http": [],
-   "componentes": 27,
+   "componentes": 28,
    "hooks_locais": [
     "useAppBootstrap",
     "useAuditLogDashboard",
@@ -7772,10 +7698,12 @@
     "useLimpezaSeguranca",
     "useLoginBlockedLog",
     "useMFA",
+    "useMessageReports",
     "useMessageUpdateBatcher",
     "useMfaFactors",
     "useMyContactProtectionPolicy",
     "useMyNetworkStatus",
+    "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
     "usePasswordResetRequests",
@@ -7788,6 +7716,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReauthentication",
+    "useReportMessage",
     "useSaldoCodigosBackup",
     "useSaveContactProtectionPolicy",
     "useSecurityPushNotifications",
@@ -7817,6 +7746,7 @@
     "contacts",
     "geo_blocking_settings",
     "ip_whitelist",
+    "message_reports",
     "messages",
     "passkey_credentials",
     "password_reset_requests_safe",
@@ -7838,12 +7768,11 @@
     "mfa_gerar_codigos_backup",
     "my_active_sessions",
     "my_network_status",
+    "report_message",
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -7898,8 +7827,8 @@
   {
    "modulo": "components/settings",
    "arquivos": 52,
-   "testes": 53,
-   "linhas": 9146,
+   "testes": 54,
+   "linhas": 9286,
    "itens_menu": [
     "Configurações",
     "Skins"
@@ -8041,9 +7970,7 @@
     "avatars",
     "stickers"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -8242,9 +8169,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -8335,7 +8260,7 @@
    "modulo": "components/talkx",
    "arquivos": 143,
    "testes": 216,
-   "linhas": 32989,
+   "linhas": 32991,
    "itens_menu": [
     "Campanhas"
    ],
@@ -8551,10 +8476,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "talkx-logs-${campaignId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "NODE_ENV",
@@ -8817,9 +8739,6 @@
     "stickers"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
@@ -9046,13 +8965,13 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 83,
+   "arquivos": 84,
    "testes": 38,
-   "linhas": 9269,
+   "linhas": 9293,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 76,
+   "componentes": 77,
    "hooks_locais": [
     "useAccessibleToast",
     "useAnnounce",
@@ -9109,9 +9028,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "PROD"
@@ -9804,9 +9721,7 @@
     "search_insights"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -9907,7 +9822,7 @@
    "modulo": "hooks/analytics",
    "arquivos": 21,
    "testes": 24,
-   "linhas": 3508,
+   "linhas": 3511,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10043,10 +9958,7 @@
     "goal_target_at_period"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "PROD"
@@ -10169,9 +10081,7 @@
     "search_contacts"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -10272,9 +10182,7 @@
     "update_own_profile"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -10323,6 +10231,7 @@
     "hooks/gamification",
     "hooks/inbox",
     "hooks/integrations",
+    "hooks/security",
     "hooks/sla",
     "hooks/system",
     "hooks/team-chat",
@@ -10350,7 +10259,7 @@
    "modulo": "hooks/business",
    "arquivos": 18,
    "testes": 12,
-   "linhas": 3486,
+   "linhas": 3487,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10451,11 +10360,7 @@
     "warroom_queue_stats"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
-    "warroom-alerts-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -10522,7 +10427,7 @@
    "modulo": "hooks/calls",
    "arquivos": 8,
    "testes": 10,
-   "linhas": 1019,
+   "linhas": 1021,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10594,11 +10499,7 @@
     "search_my_calls"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}",
-    "termino-remoto-${callIdEmCurso}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -10643,8 +10544,8 @@
   {
    "modulo": "hooks/chat",
    "arquivos": 54,
-   "testes": 57,
-   "linhas": 9636,
+   "testes": 58,
+   "linhas": 9640,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10891,8 +10792,6 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-read-state-${conversationId}"
    ],
@@ -10971,6 +10870,7 @@
     "hooks/inbox",
     "hooks/integrations",
     "hooks/realtime",
+    "hooks/security",
     "hooks/system",
     "pages",
     "services"
@@ -11092,9 +10992,7 @@
    "buckets": [
     "audio-memes"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -11299,9 +11197,7 @@
     "search_contacts"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "MODE",
@@ -11605,9 +11501,7 @@
    "buckets": [
     "audio-messages"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "VITE_RADAR_MOCK"
@@ -11660,7 +11554,7 @@
    "modulo": "hooks/crm",
    "arquivos": 32,
    "testes": 26,
-   "linhas": 3024,
+   "linhas": 3025,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11808,10 +11702,7 @@
     "sincronizar_promessas_da_memoria"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "VITE_CRM_INTEGRATION_ENABLED"
@@ -11851,6 +11742,7 @@
     "components/admin",
     "components/agents",
     "components/contacts",
+    "components/copilot",
     "components/dashboard",
     "components/email",
     "components/inbox",
@@ -11964,10 +11856,7 @@
     "sentiment_trend"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -12231,10 +12120,7 @@
     "get_team_profiles"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -12561,10 +12447,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -12659,7 +12542,7 @@
    "modulo": "hooks/integrations",
    "arquivos": 90,
    "testes": 83,
-   "linhas": 15972,
+   "linhas": 16005,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12716,6 +12599,8 @@
     "useMetaCAPIData",
     "useModuleCommandItems",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -12862,6 +12747,8 @@
     "useMultiplixDraftAutosave",
     "useMultiplixPressao",
     "useMultiplixReplies",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixSavedAudiences",
     "useMultiplixSendConnections",
     "usePersonalStickers",
@@ -13029,10 +12916,7 @@
     "custom-emojis",
     "stickers"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "VITE_CRM_INTEGRATION_ENABLED"
@@ -13529,9 +13413,7 @@
     "get_inbox_contact_summaries"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -13578,23 +13460,36 @@
   },
   {
    "modulo": "hooks/security",
-   "arquivos": 6,
+   "arquivos": 7,
    "testes": 1,
-   "linhas": 1217,
+   "linhas": 1349,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
     "useAuditLogDashboard",
+    "useAuth",
     "useCityWhitelist",
     "useContactAuditTrail",
     "useContactProtectionPolicies",
     "useDeleteContactProtectionPolicy",
     "useLimpezaSeguranca",
+    "useMessageReports",
+    "useMessageUpdateBatcher",
     "useMyContactProtectionPolicy",
+    "useNotificationSettings",
+    "useOfflineCache",
     "usePasswordResetRequests",
-    "useSaveContactProtectionPolicy"
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useReportMessage",
+    "useSaveContactProtectionPolicy",
+    "useTeamAlertsPreference",
+    "useToast"
    ],
    "hooks_definidos": [
     "useAuditLogDashboard",
@@ -13605,11 +13500,14 @@
     "useMyContactProtectionPolicy",
     "useSaveContactProtectionPolicy",
     "useLimpezaSeguranca",
+    "useMessageReports",
     "usePasswordResetRequests"
    ],
    "edges": [
     "approve-password-reset",
-    "cleanup-rate-limit-logs"
+    "auth-login",
+    "cleanup-rate-limit-logs",
+    "detect-new-device"
    ],
    "tabelas": [
     "audit_logs",
@@ -13617,11 +13515,18 @@
     "contact_protection_policy",
     "contacts",
     "geo_blocking_settings",
+    "message_reports",
+    "messages",
     "password_reset_requests_safe",
-    "profiles"
+    "profiles",
+    "user_settings"
    ],
    "rpcs": [
-    "get_my_protection_policy"
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "get_my_protection_policy",
+    "report_message"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -13641,6 +13546,7 @@
      "contact_protection_policy",
      "contacts",
      "geo_blocking_settings",
+     "message_reports",
      "password_reset_requests_safe",
      "profiles"
     ],
@@ -13652,6 +13558,8 @@
     "components/security"
    ],
    "depende_de_modulos": [
+    "hooks/auth",
+    "hooks/chat",
     "integrations/supabase",
     "lib"
    ],
@@ -13799,7 +13707,7 @@
    "modulo": "hooks/sla",
    "arquivos": 19,
    "testes": 13,
-   "linhas": 2546,
+   "linhas": 2548,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13890,9 +13798,7 @@
     "sla_first_response_metrics"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -14047,7 +13953,7 @@
    "modulo": "hooks/system",
    "arquivos": 46,
    "testes": 24,
-   "linhas": 6660,
+   "linhas": 6665,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14138,6 +14044,7 @@
     "useCatalogStats",
     "useCelebration",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -14393,6 +14300,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -14411,6 +14319,8 @@
     "useMonitoringData",
     "useMonitoringNotifications",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -15190,22 +15100,14 @@
     "whatsapp-media"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
-    "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "multiplix-mon-${dispatchId}",
     "notifications-changes",
-    "talkx-logs-${campaignId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "team-typing-${conversationId}",
-    "warroom-alerts-realtime"
+    "team-typing-${conversationId}"
    ],
    "env": [
     "DEV",
@@ -15435,9 +15337,7 @@
     "get_inbox_contact_summaries"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -15464,7 +15364,7 @@
    "modulo": "hooks/team-chat",
    "arquivos": 23,
    "testes": 34,
-   "linhas": 2789,
+   "linhas": 2790,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15615,8 +15515,6 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-presence-${conversationId}",
     "team-reactions-${conversationId}",
@@ -15816,9 +15714,7 @@
     "my_active_sessions"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -16044,9 +15940,7 @@
     "search_contacts"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -16267,10 +16161,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "NODE_ENV",
@@ -16639,9 +16530,7 @@
     "search_my_calls"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "calls-kpi-realtime"
-   ],
+   "canais_realtime": [],
    "env": [],
    "flags": [],
    "papeis": [
@@ -16799,9 +16688,7 @@
     "search_contacts"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -17032,7 +16919,7 @@
    "modulo": "pages",
    "arquivos": 18,
    "testes": 0,
-   "linhas": 3275,
+   "linhas": 3278,
    "itens_menu": [
     "Tarefas",
     "Telemetria BD"
@@ -17144,6 +17031,7 @@
     "useCatalogStats",
     "useCelebration",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -17393,6 +17281,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -17411,6 +17300,8 @@
     "useMonitoringData",
     "useMonitoringNotifications",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -18118,22 +18009,14 @@
     "whatsapp-media"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
-    "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "multiplix-mon-${dispatchId}",
     "notifications-changes",
-    "talkx-logs-${campaignId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "team-typing-${conversationId}",
-    "warroom-alerts-realtime"
+    "team-typing-${conversationId}"
    ],
    "env": [
     "DEV",
@@ -18417,9 +18300,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -18648,9 +18529,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV",
     "PROD"
@@ -18815,6 +18694,7 @@
     "useCatalogStats",
     "useCelebration",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -19067,6 +18947,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -19085,6 +18966,8 @@
     "useMonitoringData",
     "useMonitoringNotifications",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -19805,22 +19688,14 @@
     "whatsapp-media"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
-    "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "multiplix-mon-${dispatchId}",
     "notifications-changes",
-    "talkx-logs-${campaignId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "team-typing-${conversationId}",
-    "warroom-alerts-realtime"
+    "team-typing-${conversationId}"
    ],
    "env": [
     "DEV",
@@ -19922,7 +19797,7 @@
   {
    "modulo": "routes/__tests__",
    "arquivos": 0,
-   "testes": 1,
+   "testes": 2,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -20007,7 +19882,7 @@
    "modulo": "services",
    "arquivos": 20,
    "testes": 0,
-   "linhas": 2955,
+   "linhas": 2960,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -20071,9 +19946,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],

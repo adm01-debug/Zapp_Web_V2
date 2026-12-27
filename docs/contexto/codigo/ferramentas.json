@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5082)",
+   "TypeScript (5092)",
    "Markdown (4081)",
    "SQL (3221)",
    "JSON (1945)",
-   "JavaScript (543)",
+   "JavaScript (545)",
    "Shell (273)",
    "Python (125)",
    "YAML (45)"
@@ -159,11 +159,13 @@
     "main"
    ],
    "jobs": [
-    "update-behind-branches"
+    "update-behind-branches",
+    "freio-atualizacoes"
    ],
    "permissoes": [],
    "scripts_usados": [
-    "scripts/ci/fila-merge.mjs"
+    "scripts/ci/fila-merge.mjs",
+    "scripts/ci/freio-atualizacoes.mjs"
    ],
    "npm_scripts": [],
    "secrets": [
@@ -1268,7 +1270,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Zapp Web V2",
-   "linhas": 121
+   "linhas": 122
   },
   {
    "arquivo": "AUDIT-A-PROCESSAR-261031.md",
@@ -2165,6 +2167,10 @@
     "arquivos": 3
    },
    {
+    "host": "exemplo.com.br",
+    "arquivos": 3
+   },
+   {
     "host": "finance.example",
     "arquivos": 3
    },
@@ -2566,10 +2572,6 @@
    },
    {
     "host": "example.test",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.com.br",
     "arquivos": 1
    },
    {
@@ -3060,33 +3062,24 @@
    "whatsapp-webhook"
   ],
   "realtime": [
-   "agent-presence-changes",
-   "calls-kpi-realtime",
-   "chat-reactions:${messageId}",
    "conversation:${contactId}",
    "diagnostics-realtime-probe",
-   "gmail-threads-realtime",
    "monitoring-status-${Math.random().toString(36).slice(2)}",
-   "multiplix-mon-${dispatchId}",
    "notifications-changes",
    "smoke-messages",
-   "talkx-logs-${campaignId}",
-   "team-chat-updates",
    "team-messages-${conversationId}",
    "team-presence-${conversationId}",
    "team-reactions-${conversationId}",
    "team-read-state-${conversationId}",
    "team-typing-${conversationId}",
-   "termino-remoto-${callIdEmCurso}",
-   "typing:${contact.id}",
-   "warroom-alerts-realtime"
+   "typing:${contact.id}"
   ]
  },
  "permissoes": {
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 182
+    "ocorrencias": 186
    },
    {
     "papel": "status",

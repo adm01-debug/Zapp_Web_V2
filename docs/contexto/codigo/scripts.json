@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 477,
+ "total": 478,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -363,6 +363,22 @@
     "GITHUB_OUTPUT",
     "GITHUB_REPOSITORY",
     "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "auto-update-pr-branch.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/freio-atualizacoes.mjs",
+   "descricao": "Freio de atualização em massa: adia a bateria pesada de PRs que só receberam a `main`. Medido em 23-24/12/2026 (Zapp, Fast, Gifts e Finance): 716 de 1.276 baterias de PR em 24 h",
+   "linhas": 177,
+   "env": [
+    "GITHUB_API_URL",
+    "SIMULAR",
+    "VAGAS",
+    "WORKFLOWS"
    ],
    "npm_scripts": [],
    "workflows": [

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf8cd92863` · branch `main` · 2026-12-27 00:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f08e0707ac` · branch `main` · 2026-12-27 00:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `CHAVE_LINK_PREVIEW_CACHE_METRICS` (TS) | 'admin-link-preview-cache-metrics' |  | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | `CHAVE_RETENCAO_LGPD` (TS) | 'admin-retencao-lgpd' |  | `src/components/admin/useRetencaoLgpd.ts` |
 | `CHAVE_TAREFAS_AGENDADAS` (TS) | 'admin-cron-jobs' |  | `src/components/admin/useTarefasAgendadas.ts` |
-| … +540 linhas — lista completa em `context.json` | | | |
+| … +541 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -376,6 +376,7 @@
 | status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/realtime/useSupabaseRealtime.ts` |
 | status | valor `request_error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/ai-usage.ts` |
 | status | valor `approved_email_failed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/approve-password-reset/index.ts` |
+| status | valor `FOUND` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/file-security-scanner/index.ts` |
 | status | valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/health/index.ts` |
 | status | valor `selectContact` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/catalog/CatalogBulkSendDialog.tsx`<br>`compara:src/components/catalog/SendProductDialog.tsx`<br>`compara:src/components/catalog/useSendProduct.ts` |
 | status | valor `configure` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/catalog/SendProductDialog.tsx`<br>`escreve:src/components/catalog/useSendProduct.ts` |

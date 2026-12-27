@@ -111,6 +111,7 @@
     "useCelebration",
     "useChart",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -381,6 +382,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -403,6 +405,8 @@
     "useMotionValue",
     "useMotionValueEvent",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -814,6 +818,7 @@
     "useCatalogStats",
     "useCelebration",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -1063,6 +1068,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -1081,6 +1087,8 @@
     "useMonitoringData",
     "useMonitoringNotifications",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -1768,22 +1776,14 @@
     "webhook-replay"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
-    "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "multiplix-mon-${dispatchId}",
     "notifications-changes",
-    "talkx-logs-${campaignId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "team-typing-${conversationId}",
-    "warroom-alerts-realtime"
+    "team-typing-${conversationId}"
    ],
    "flags": [
     "FEATURE_CTA",
@@ -1852,7 +1852,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1850
+   "arquivos_puxados": 1854
   },
   {
    "protegida": false,
@@ -1956,14 +1956,12 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": false,
@@ -2068,16 +2066,14 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,
@@ -2154,16 +2150,14 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -2248,16 +2242,14 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,
@@ -2338,16 +2330,14 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 70
+   "arquivos_puxados": 71
   },
   {
    "protegida": true,
@@ -2439,9 +2429,7 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -2449,7 +2437,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 71
+   "arquivos_puxados": 73
   },
   {
    "protegida": false,
@@ -2525,14 +2513,12 @@
     "detect-new-device",
     "webauthn"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 65
+   "arquivos_puxados": 66
   },
   {
    "protegida": false,
@@ -2610,6 +2596,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -2617,6 +2604,7 @@
     "useCoachingTip",
     "useConnectionHealthBanner",
     "useContactCrm360",
+    "useContactCrmAttributes",
     "useContactLeadScore",
     "useContactMedia",
     "useContactMediaCounts",
@@ -2846,6 +2834,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -2853,6 +2842,7 @@
     "useCoachingTip",
     "useConnectionHealthBanner",
     "useContactCrm360",
+    "useContactCrmAttributes",
     "useContactLeadScore",
     "useContactMedia",
     "useContactMediaCounts",
@@ -3135,10 +3125,7 @@
     "sentiment-alert",
     "voice-changer"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
     "crm.integration"
@@ -3185,7 +3172,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 544
+   "arquivos_puxados": 546
   },
   {
    "protegida": false,
@@ -3252,14 +3239,12 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": false,
@@ -3389,9 +3374,7 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert",
@@ -3399,7 +3382,7 @@
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -3470,14 +3453,12 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 63
   },
   {
    "protegida": false,
@@ -3672,8 +3653,6 @@
     "detect-new-device"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
     "notifications-changes"
    ],
    "flags": [],
@@ -3833,8 +3812,6 @@
     "detect-new-device"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
     "notifications-changes"
    ],
    "flags": [],
@@ -4217,15 +4194,13 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "button",
     "status"
    ],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 64
   },
   {
    "id": "admin",
@@ -4343,9 +4318,7 @@
     "external-db-proxy",
     "revoke-auth-sessions"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
     "crm.integration"
@@ -4361,7 +4334,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 111
   },
   {
    "id": "agents",
@@ -4456,10 +4429,7 @@
     "detect-new-device",
     "invite-user"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -4470,7 +4440,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 93
   },
   {
    "id": "ai-usage",
@@ -4602,14 +4572,12 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "id": "catalog",
@@ -4728,9 +4696,7 @@
     "detect-new-device",
     "promogifts-catalog"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert",
@@ -4745,7 +4711,7 @@
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 142
   },
   {
    "id": "chatbot",
@@ -4933,9 +4899,7 @@
     "detect-new-device",
     "evolution-sync"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -5181,10 +5145,7 @@
     "get-mapbox-token",
     "promogifts-catalog"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
     "crm.integration"
@@ -5218,7 +5179,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 268
+   "arquivos_puxados": 269
   },
   {
    "id": "copilot-retention",
@@ -5286,9 +5247,7 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -5296,7 +5255,7 @@
     "group",
     "supervisor"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 56
   },
   {
    "id": "crm360",
@@ -5383,9 +5342,7 @@
     "detect-new-device",
     "external-db-proxy"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
     "crm.integration"
@@ -5397,7 +5354,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 83
   },
   {
    "id": "dashboard",
@@ -5617,10 +5574,7 @@
     "detect-new-device",
     "send-scheduled-report"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_CTA",
     "FEATURE_TILE"
@@ -5818,10 +5772,7 @@
     "crm-integration",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
     "crm.integration"
@@ -5835,7 +5786,7 @@
     "supervisor",
     "toolbar"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "id": "evolution-monitor",
@@ -5940,7 +5891,6 @@
     "webhook-replay"
    ],
    "canais_realtime": [
-    "chat-reactions:${messageId}",
     "monitoring-status-${Math.random().toString(36).slice(2)}"
    ],
    "flags": [],
@@ -5955,7 +5905,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 111
   },
   {
    "id": "gmail",
@@ -6036,10 +5986,7 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert",
@@ -6047,7 +5994,7 @@
     "status",
     "toolbar"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "id": "gmail-webhook",
@@ -6205,6 +6152,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -6518,6 +6466,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -6895,8 +6844,6 @@
     "voice-changer"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}"
    ],
    "flags": [
@@ -6950,7 +6897,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 775
+   "arquivos_puxados": 776
   },
   {
    "id": "integrations",
@@ -7036,17 +6983,14 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 76
+   "arquivos_puxados": 77
   },
   {
    "id": "knowledge",
@@ -7175,6 +7119,8 @@
     "useMemo",
     "useMessageUpdateBatcher",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -7238,6 +7184,8 @@
     "useLayoutContext",
     "useMessageUpdateBatcher",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -7311,10 +7259,7 @@
     "multiplix-dispatch",
     "multiplix-send"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "multiplix-mon-${dispatchId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert",
@@ -7334,7 +7279,7 @@
     "status",
     "transportadora"
    ],
-   "arquivos_puxados": 139
+   "arquivos_puxados": 140
   },
   {
    "id": "nps",
@@ -7412,6 +7357,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -7419,6 +7365,7 @@
     "useCoachingTip",
     "useConnectionHealthBanner",
     "useContactCrm360",
+    "useContactCrmAttributes",
     "useContactLeadScore",
     "useContactMedia",
     "useContactMediaCounts",
@@ -7656,6 +7603,7 @@
     "useCatalogSendReadiness",
     "useCatalogStats",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -7663,6 +7611,7 @@
     "useCoachingTip",
     "useConnectionHealthBanner",
     "useContactCrm360",
+    "useContactCrmAttributes",
     "useContactLeadScore",
     "useContactMedia",
     "useContactMediaCounts",
@@ -7960,11 +7909,7 @@
     "sentiment-alert",
     "voice-changer"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
-    "gmail-threads-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
     "crm.integration"
@@ -8012,7 +7957,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 579
+   "arquivos_puxados": 581
   },
   {
    "id": "omnichannel",
@@ -8111,9 +8056,7 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -8121,7 +8064,7 @@
     "group",
     "supervisor"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "id": "performance",
@@ -8181,12 +8124,10 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 53
   },
   {
    "id": "privacy",
@@ -8244,12 +8185,10 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "id": "public-api",
@@ -8411,16 +8350,13 @@
     "detect-new-device",
     "send-scheduled-report"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert",
     "status"
    ],
-   "arquivos_puxados": 79
+   "arquivos_puxados": 80
   },
   {
    "id": "schedule",
@@ -8496,17 +8432,14 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "link",
     "presentation",
     "status"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "id": "search-insights",
@@ -8550,14 +8483,18 @@
     "useEffect",
     "useGeoBlocking",
     "useHasVerifiedTotp",
+    "useLayoutEffect",
     "useLimpezaSeguranca",
     "useLoginBlockedLog",
     "useMFA",
     "useMemo",
+    "useMessageReports",
     "useMessageUpdateBatcher",
     "useMfaFactors",
+    "useMutation",
     "useMyNetworkStatus",
     "useNavigate",
+    "useNavigationHistory",
     "useNotificationLeader",
     "useNotificationSettings",
     "useOfflineCache",
@@ -8573,6 +8510,7 @@
     "useRealtimeStatus",
     "useReauthentication",
     "useRef",
+    "useReportMessage",
     "useSaldoCodigosBackup",
     "useSecurityPushNotifications",
     "useState",
@@ -8595,9 +8533,11 @@
     "useLimpezaSeguranca",
     "useLoginBlockedLog",
     "useMFA",
+    "useMessageReports",
     "useMessageUpdateBatcher",
     "useMfaFactors",
     "useMyNetworkStatus",
+    "useNavigationHistory",
     "useNotificationSettings",
     "useOfflineCache",
     "usePasswordResetRequests",
@@ -8609,6 +8549,7 @@
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
     "useReauthentication",
+    "useReportMessage",
     "useSaldoCodigosBackup",
     "useSecurityPushNotifications",
     "useTeamAlertsPreference",
@@ -8626,6 +8567,7 @@
     "contacts",
     "geo_blocking_settings",
     "ip_whitelist",
+    "message_reports",
     "messages",
     "passkey_credentials",
     "password_reset_requests_safe",
@@ -8646,6 +8588,7 @@
     "mfa_gerar_codigos_backup",
     "my_active_sessions",
     "my_network_status",
+    "report_message",
     "user_has_permission"
    ],
    "edges": [
@@ -8657,9 +8600,7 @@
     "revoke-auth-sessions",
     "webauthn"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -8667,7 +8608,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 128
   },
   {
    "id": "sentiment",
@@ -8892,9 +8833,7 @@
     "elevenlabs-voice-design",
     "revoke-auth-sessions"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -8913,7 +8852,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 187
+   "arquivos_puxados": 188
   },
   {
    "id": "sla",
@@ -9122,10 +9061,7 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -9478,10 +9414,7 @@
     "talkx-report",
     "talkx-send"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}",
-    "talkx-logs-${campaignId}"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_FLAGS_QUERY_KEY",
     "crm.integration"
@@ -9591,9 +9524,7 @@
     "crm-integration",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert",
@@ -9606,7 +9537,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 87
   },
   {
    "id": "tasks",
@@ -9700,6 +9631,7 @@
     "useCelebration",
     "useChart",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -9959,6 +9891,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -9981,6 +9914,8 @@
     "useMotionValue",
     "useMotionValueEvent",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -10368,6 +10303,7 @@
     "useCatalogStats",
     "useCelebration",
     "useChatInputLogic",
+    "useChatKeyboardNavigation",
     "useChatMediaSending",
     "useChatMessageNavigation",
     "useChatPanelHandlers",
@@ -10606,6 +10542,7 @@
     "useMessageFavorites",
     "useMessagePins",
     "useMessageReactions",
+    "useMessageReports",
     "useMessageSendAttempts",
     "useMessageSignature",
     "useMessageTemplates",
@@ -10624,6 +10561,8 @@
     "useMonitoringData",
     "useMonitoringNotifications",
     "useMultiplixAudienceApply",
+    "useMultiplixAudienceDelete",
+    "useMultiplixAudienceRename",
     "useMultiplixAudienceSave",
     "useMultiplixAudienceSelect",
     "useMultiplixCount",
@@ -11282,21 +11221,13 @@
     "webhook-replay"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}",
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
-    "gmail-threads-realtime",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "multiplix-mon-${dispatchId}",
-    "talkx-logs-${campaignId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
-    "team-typing-${conversationId}",
-    "warroom-alerts-realtime"
+    "team-typing-${conversationId}"
    ],
    "flags": [
     "FEATURE_CTA",
@@ -11364,7 +11295,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1745
+   "arquivos_puxados": 1749
   },
   {
    "id": "team-chat",
@@ -11615,9 +11546,6 @@
     "voice-changer"
    ],
    "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
-    "team-chat-updates",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
@@ -11940,10 +11868,7 @@
     "get-call-recording",
     "get-sip-password"
    ],
-   "canais_realtime": [
-    "calls-kpi-realtime",
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
@@ -11960,7 +11885,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 140
+   "arquivos_puxados": 141
   },
   {
    "id": "wa-flows",
@@ -12081,16 +12006,14 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "chat-reactions:${messageId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 76
+   "arquivos_puxados": 77
   },
   {
    "id": "wallet",
@@ -12216,18 +12139,14 @@
     "auth-login",
     "detect-new-device"
    ],
-   "canais_realtime": [
-    "agent-presence-changes",
-    "chat-reactions:${messageId}",
-    "warroom-alerts-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert",
     "log",
     "status"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 65
   }
  ],
  "menu": [

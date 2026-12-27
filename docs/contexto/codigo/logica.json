@@ -920,7 +920,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 476,
+   "usado_por": 477,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -4749,10 +4749,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/admin",
     "components/catalog",
+    "components/security",
     "components/system",
     "components/talkx",
     "hooks/system",
@@ -5100,20 +5101,25 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 32,
    "usado_por_modulos": [
     "components/inbox",
+    "components/multiplix",
+    "components/talkx",
     "hooks/analytics",
     "hooks/business",
+    "hooks/calls",
     "hooks/chat",
     "hooks/communication",
     "hooks/copilot",
+    "hooks/crm",
     "hooks/gamification",
     "hooks/gmail",
     "hooks/inbox",
     "hooks/integrations",
     "hooks/sla",
-    "hooks/team-chat"
+    "hooks/team-chat",
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -6252,7 +6258,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 495,
+   "usado_por": 496,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -6994,7 +7000,7 @@
     "scanFileForSecurity"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 72,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -7268,7 +7274,7 @@
     "RealtimeService"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 228,
    "tabelas": [
     "contacts",
     "messages"

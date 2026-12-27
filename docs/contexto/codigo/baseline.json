@@ -2,11 +2,66 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bf8cd928631b387293b9ac17615c36c4c2709c81",
+  "commit": "f08e0707ac982f1d42905bb0d54124c329214227",
   "branch": "main",
-  "data_commit": "2026-12-26T22:15:51Z",
+  "data_commit": "2026-12-27T00:14:54Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f08e0707",
+    "data": "2026-12-27",
+    "assunto": "feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)"
+   },
+   {
+    "sha": "6c6e2840",
+    "data": "2026-12-27",
+    "assunto": "fix(email): insere link sem a janela antiga do navegador (#4599)"
+   },
+   {
+    "sha": "95eebb25",
+    "data": "2026-12-26",
+    "assunto": "ci(fila): limita testes de PRs que só receberam a main (#4601)"
+   },
+   {
+    "sha": "5436b16f",
+    "data": "2026-12-26",
+    "assunto": "fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)"
+   },
+   {
+    "sha": "b4d55496",
+    "data": "2026-12-26",
+    "assunto": "feat(followup): permite cancelar execuções pendentes ou em andamento (#4607)"
+   },
+   {
+    "sha": "d9c2551d",
+    "data": "2026-12-26",
+    "assunto": "fix(front): avisa quando a leitura falha em vez de parecer vazio (#4597)"
+   },
+   {
+    "sha": "616a57a8",
+    "data": "2026-12-26",
+    "assunto": "fix(realtime): cada tela abre o próprio canal de atualização (#4592)"
+   },
+   {
+    "sha": "e949f4bf",
+    "data": "2026-12-26",
+    "assunto": "feat(seguranca): fila de denúncias de mensagens na Central de Segurança (#4609)"
+   },
+   {
+    "sha": "ebe526f5",
+    "data": "2026-12-26",
+    "assunto": "feat(multiplix): permite renomear e excluir público salvo (#4608)"
+   },
+   {
+    "sha": "311ad0a2",
+    "data": "2026-12-26",
+    "assunto": "feat(chat): navega mensagens pelo teclado (j/k, Home/End, responder e reagir) (#4371)"
+   },
+   {
+    "sha": "45672a91",
+    "data": "2026-12-26",
+    "assunto": "feat(seguranca): registro de anexo bloqueado, aviso de verificação e saúde do antivírus (#4580)"
+   },
    {
     "sha": "bf8cd928",
     "data": "2026-12-26",
@@ -76,64 +131,9 @@
     "sha": "2dede240",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): mede as 292 branches remotas e prova que nada está fora de cobertura (#4348)"
-   },
-   {
-    "sha": "2990c586",
-    "data": "2026-12-26",
-    "assunto": "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)"
-   },
-   {
-    "sha": "924204d8",
-    "data": "2026-12-26",
-    "assunto": "feat(copilot): liga guarda de negociação e urgência honesta do RADAR (CV-084/116) (#3964)"
-   },
-   {
-    "sha": "336c4419",
-    "data": "2026-12-26",
-    "assunto": "feat(talkx): import de TXT na lista de supressao (resgate X183/w4116) (#4604)"
-   },
-   {
-    "sha": "04a78d2d",
-    "data": "2026-12-25",
-    "assunto": "fix(e2e): estabiliza o teste de acessibilidade do dashboard (#4490)"
-   },
-   {
-    "sha": "7aaa6e37",
-    "data": "2026-12-25",
-    "assunto": "fix(inbox): atendente comum não conseguia salvar figurinha recebida (#4334)"
-   },
-   {
-    "sha": "26584e79",
-    "data": "2026-12-25",
-    "assunto": "chore(db): pausa rotinas de expurgo (#4576)"
-   },
-   {
-    "sha": "c371e83a",
-    "data": "2026-12-25",
-    "assunto": "fix(e2e): testes usam os textos atuais da busca global e do botão de tema (#4578)"
-   },
-   {
-    "sha": "f9015e4e",
-    "data": "2026-12-25",
-    "assunto": "fix(warroom): o alerta de SLA mostrava 3.453 onde há 923 conversas (#4323)"
-   },
-   {
-    "sha": "af2ac27e",
-    "data": "2026-12-25",
-    "assunto": "docs(pendencias): veredito de cada consumo de CPU do banco, com o mínimo que a média escondia (#4318)"
-   },
-   {
-    "sha": "c95f488d",
-    "data": "2026-12-25",
-    "assunto": "feat(ia): busca da base de conhecimento compartilhada e ciente de SKU (IA-084) (#3887)"
-   },
-   {
-    "sha": "d45bc253",
-    "data": "2026-12-25",
-    "assunto": "docs(auditoria): refaz a auditoria técnica de 20 dimensões em 25/12 (#4572)"
    }
   ],
-  "arquivos_mudados_7d": 641,
+  "arquivos_mudados_7d": 702,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 811
+    "mudancas": 823
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 298
+    "mudancas": 295
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -173,19 +173,19 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 211
+    "mudancas": 214
    },
    {
     "pasta": "src/components/dashboard",
     "mudancas": 174
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/contacts",
     "mudancas": 156
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 155
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 156
    },
    {
     "pasta": "src/lib/__tests__",
@@ -193,36 +193,28 @@
    },
    {
     "pasta": "src/components/settings",
-    "mudancas": 125
+    "mudancas": 133
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 18
+    "mudancas": 27
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 16
    },
    {
     "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 10
    },
    {
@@ -242,11 +234,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
    {
     "arquivo": "docs/agentes/vercel-deploy.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 7
    },
    {
@@ -259,6 +255,18 @@
    },
    {
     "arquivo": "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/copilot/RadarPhase8to15Panel.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/inbox/ChatPanel.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/talkx/useCampaignEditor.ts",
     "mudancas": 6
    },
    {
@@ -288,14 +296,6 @@
    {
     "arquivo": "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/db-audit/dashboard-rls-authorization.test.sh",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/db-audit/grants-baseline.json",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15668,
-  "arquivos_codigo": 5746,
-  "linhas_codigo": 1056386,
+  "arquivos_total": 15680,
+  "arquivos_codigo": 5758,
+  "linhas_codigo": 1058646,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 154,
-  "componentes": 999,
-  "hooks": 621,
+  "componentes": 1001,
+  "hooks": 622,
   "edge_functions": 102,
   "tabelas": 279,
   "migrations": 1310,
   "cron_jobs": 56,
-  "testes": 3168,
+  "testes": 3176,
   "workflows": 26,
-  "scripts": 477,
+  "scripts": 478,
   "docs_md": 4081
  },
  "por_pasta": {
@@ -488,7 +488,7 @@
   },
   "e2e/email-navy-visual.spec.ts": {
    "arquivos": 1,
-   "linhas": 793
+   "linhas": 794
   },
   "e2e/files-tab.spec.ts": {
    "arquivos": 1,
@@ -659,8 +659,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 238,
-   "linhas": 51512
+   "arquivos": 240,
+   "linhas": 51794
   },
   "scripts/db": {
    "arquivos": 2,
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2533,
-   "linhas": 427563
+   "arquivos": 2540,
+   "linhas": 429092
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1220,
-   "linhas": 193467
+   "arquivos": 1222,
+   "linhas": 193781
   },
   "src/i18n": {
    "arquivos": 2,
@@ -808,15 +808,15 @@
   },
   "src/pages": {
    "arquivos": 102,
-   "linhas": 15513
+   "linhas": 15516
   },
   "src/providers": {
    "arquivos": 10,
    "linhas": 2841
   },
   "src/routes": {
-   "arquivos": 2,
-   "linhas": 252
+   "arquivos": 3,
+   "linhas": 277
   },
   "src/segments": {
    "arquivos": 2,
@@ -824,7 +824,7 @@
   },
   "src/services": {
    "arquivos": 43,
-   "linhas": 6382
+   "linhas": 6395
   },
   "src/styles": {
    "arquivos": 10,
@@ -844,7 +844,7 @@
   },
   "supabase/functions": {
    "arquivos": 518,
-   "linhas": 154277
+   "linhas": 154370
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -906,7 +906,7 @@
   },
   {
    "arquivo": "src/components/talkx/useCampaignEditor.ts",
-   "linhas": 1414
+   "linhas": 1415
   },
   {
    "arquivo": "docs/reconciliation/reaudit/2026-10-03/reports/database/build_report.py",
@@ -971,11 +971,11 @@
  ],
  "qualidade": {
   "any": 435,
-  "console_log": 521,
+  "console_log": 522,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
-  "arquivos_acima_500_linhas": 121
+  "arquivos_acima_500_linhas": 123
  },
  "todos": [
   {

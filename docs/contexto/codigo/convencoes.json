@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (950)",
+   "src/components (952)",
    "src/pages (40)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (533)",
+   "src/hooks (534)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,15 +22,15 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2390)",
-   "outro (268)",
+   "co-localizado (__tests__) (2397)",
+   "outro (269)",
    "co-localizado (*.test) (235)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/db-audit (325)",
-   "scripts/ci (43)",
+   "scripts/ci (44)",
    "scripts/e2e-isolated (41)"
   ],
   "docs": [
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (999)"
+  ".tsx (1001)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(e2e): botão de vista de contatos por nome acessível, não por title (#4623)",
-   "O contexto gerado dizia que não há cron nenhum, e há 54 ativos (#4339)",
-   "fix(inbox): falha de agendamento e de anexo nao pode virar sucesso (E008) (#4551)",
-   "fix(inbox): encaminhar acha qualquer contato, não só os 1.000 primeiros (#4595)",
-   "resgate: On main: wip-outra-sessao-202611201739 (#4542)"
+   "feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)",
+   "fix(email): insere link sem a janela antiga do navegador (#4599)",
+   "ci(fila): limita testes de PRs que só receberam a main (#4601)",
+   "fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)",
+   "feat(followup): permite cancelar execuções pendentes ou em andamento (#4607)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

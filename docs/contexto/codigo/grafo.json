@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2671,
- "arestas": 9336,
+ "nos": 2675,
+ "arestas": 9374,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 522
+   "importado_por": 523
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 497
+   "importado_por": 498
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 471
+   "importado_por": 474
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 261
+   "importado_por": 262
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 236
+   "importado_por": 237
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 190
+   "importado_por": 191
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -42,11 +42,11 @@
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
-   "importado_por": 137
+   "importado_por": 138
   },
   {
    "arquivo": "src/types/chat.ts",
-   "importado_por": 134
+   "importado_por": 135
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -62,27 +62,27 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 99
+   "importado_por": 100
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
    "importado_por": 81
   },
   {
+   "arquivo": "src/hooks/ui/use-toast.ts",
+   "importado_por": 78
+  },
+  {
    "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 77
   },
   {
-   "arquivo": "src/hooks/ui/use-toast.ts",
-   "importado_por": 77
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 67
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
    "importado_por": 65
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 64
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -130,7 +130,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "src/hooks/integrations/useGmail.ts",
@@ -577,12 +577,12 @@
   {
    "modulo": "hooks/auth",
    "depende_de": 6,
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "modulo": "hooks/chat",
    "depende_de": 23,
-   "importado_por": 17
+   "importado_por": 18
   },
   {
    "modulo": "components/layout",
@@ -600,14 +600,14 @@
    "importado_por": 7
   },
   {
+   "modulo": "hooks/crm",
+   "depende_de": 10,
+   "importado_por": 23
+  },
+  {
    "modulo": "components/dashboard",
    "depende_de": 20,
    "importado_por": 12
-  },
-  {
-   "modulo": "hooks/crm",
-   "depende_de": 10,
-   "importado_por": 22
   },
   {
    "modulo": "hooks/inbox",

@@ -2192,16 +2192,20 @@
    "nome": "file-security-scanner",
    "entrada": "supabase/functions/file-security-scanner/index.ts",
    "arquivos": 1,
-   "linhas": 190,
+   "linhas": 231,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "audit_logs"
+   ],
    "rpcs": [],
    "env": [
     "CLAMAV_SCAN_AUTH",
-    "CLAMAV_SCAN_URL"
+    "CLAMAV_SCAN_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],

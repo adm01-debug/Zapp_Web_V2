@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bf8cd928631b387293b9ac17615c36c4c2709c81",
+  "sha": "f08e0707ac982f1d42905bb0d54124c329214227",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 00:01 UTC",
-  "files_total": 15532,
-  "code_files": 8940,
-  "code_lines": 1366634
+  "generated_at": "2026-12-27 00:25 UTC",
+  "files_total": 15544,
+  "code_files": 8952,
+  "code_lines": 1368894
  },
  "version": "1.3.2",
- "facts_hash": "f40979c102c97537",
+ "facts_hash": "c70803a2a480a032",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,9 +373,9 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3221,
-   ".tsx": 2749,
-   ".ts": 2328,
-   ".mjs": 515,
+   ".tsx": 2758,
+   ".ts": 2329,
+   ".mjs": 517,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -88032,11 +88032,14 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "audit_logs",
      "profiles"
     ],
     "env": [
      "CLAMAV_SCAN_AUTH",
-     "CLAMAV_SCAN_URL"
+     "CLAMAV_SCAN_URL",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
     ],
     "external": [],
     "invokes": [],
@@ -90033,7 +90036,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2535,
+  "components_count": 2542,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -91896,6 +91899,14 @@
     "file": "src/hooks/integrations/useMultiplixSavedAudiences.ts"
    },
    {
+    "name": "useMultiplixAudienceRename",
+    "file": "src/hooks/integrations/useMultiplixSavedAudiences.ts"
+   },
+   {
+    "name": "useMultiplixAudienceDelete",
+    "file": "src/hooks/integrations/useMultiplixSavedAudiences.ts"
+   },
+   {
     "name": "useMultiplixSendConnections",
     "file": "src/hooks/integrations/useMultiplixSendConnections.ts"
    },
@@ -92318,6 +92329,10 @@
    {
     "name": "useLimpezaSeguranca",
     "file": "src/hooks/security/useLimpezaSeguranca.ts"
+   },
+   {
+    "name": "useMessageReports",
+    "file": "src/hooks/security/useMessageReports.ts"
    },
    {
     "name": "usePasswordResetRequests",
@@ -93397,7 +93412,7 @@
   {
    "module": "e2e",
    "files": 84,
-   "lines": 19875,
+   "lines": 19876,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -93553,8 +93568,8 @@
   },
   {
    "module": "scripts",
-   "files": 525,
-   "lines": 111451,
+   "files": 527,
+   "lines": 111733,
    "tables": [
     "a",
     "alem_do_limite",
@@ -93633,6 +93648,7 @@
     "db-inventory-doc.unit.mjs: DOC, CATALOGO, DIRS_PRODUTO, DIRS_FERRAMENTA, DIRS, LIMITE_ESPELHO",
     "edge-coverage-authz.unit.mjs: MIN_LINE_COVERAGE_PCT, HELPERS, TEST_FILES, TESTES_AUTH_FORA_DA_MEDICAO, SHARED_DIR_REL, TESTS_DIR_REL",
     "fila-merge.mjs: erroTransitorio, checksObrigatorios, estadoDoCheck, classificar, decidir, confirmarCandidato",
+    "freio-atualizacoes.mjs: TENTATIVAS_MAX, ehAtualizacao, ehProtegido, ordenar, planejar, executar",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, montarMatriz, renderizar, main",
     "github-settings-guard.mjs: assinaturaDe",
     "ia-metas-qualidade-docs.unit.mjs: cumpridasSemMedicao",
@@ -93641,8 +93657,7 @@
     "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta",
     "lint-ratchet.mjs: createBaseline, stripVolatilePosition, compareBaseline, stagedLintableFiles, stagedRemovedFiles, changedLintableFiles",
     "mapa-bundle-raw-doc.unit.mjs: DOC, VITE_CONFIG, BUDGET, CARREGADOR, numeroPtBr, comPontos",
-    "marcador-specs.mjs: PREFIXO, nomesDeTestResults, marcadorDe, corpoDe, eLoginFalhou, tituloDe",
-    "matriz-oth013-validar.py: fail, no_duplicate_keys, walk, pending_entry, matrix_row, main"
+    "marcador-specs.mjs: PREFIXO, nomesDeTestResults, marcadorDe, corpoDe, eLoginFalhou, tituloDe"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -93891,8 +93906,8 @@
   },
   {
    "module": "src/components",
-   "files": 2533,
-   "lines": 427563,
+   "files": 2540,
+   "lines": 429092,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94242,8 +94257,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1220,
-   "lines": 193467,
+   "files": 1222,
+   "lines": 193781,
    "tables": [
     "agent_achievements",
     "agent_stats",
@@ -94789,7 +94804,7 @@
   {
    "module": "src/pages",
    "files": 102,
-   "lines": 15513,
+   "lines": 15516,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -95002,8 +95017,8 @@
   },
   {
    "module": "src/routes",
-   "files": 2,
-   "lines": 252,
+   "files": 3,
+   "lines": 277,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AppRoutes"
@@ -95022,7 +95037,8 @@
    ],
    "file_list": [
     "src/routes/AppRoutes.tsx",
-    "src/routes/__tests__/AppRoutes.multiplixCurta.test.tsx"
+    "src/routes/__tests__/AppRoutes.multiplixCurta.test.tsx",
+    "src/routes/__tests__/AppRoutes.papeis.test.tsx"
    ]
   },
   {
@@ -95048,7 +95064,7 @@
   {
    "module": "src/services",
    "files": 43,
-   "lines": 6382,
+   "lines": 6395,
    "tables": [
     "ai_conversation_tags",
     "audit_logs",
@@ -95368,7 +95384,7 @@
   {
    "module": "supabase/functions",
    "files": 518,
-   "lines": 154277,
+   "lines": 154370,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -96126,6 +96142,7 @@
     ],
     "ref": [
      "src/components/dashboard/useSentimentData.ts",
+     "supabase/functions/file-security-scanner/index.ts",
      "tests/contracts/ai-endpoints-auth.contract.test.ts",
      "tests/contracts/sentiment-alert-security.contract.test.ts"
     ],
@@ -97079,6 +97096,9 @@
    "followup_executions": {
     "select": [
      "src/components/settings/FollowUpExecutionsHistory.tsx"
+    ],
+    "update": [
+     "src/components/settings/FollowUpExecutionsHistory.tsx"
     ]
    },
    "followup_sequences": {
@@ -97306,7 +97326,14 @@
    },
    "message_reports": {
     "select": [
-     "src/hooks/chat/useReportMessage.ts"
+     "src/hooks/chat/useReportMessage.ts",
+     "src/hooks/security/useMessageReports.ts"
+    ],
+    "ref": [
+     "src/hooks/security/useMessageReports.ts"
+    ],
+    "update": [
+     "src/hooks/security/useMessageReports.ts"
     ]
    },
    "message_templates": {
@@ -97450,10 +97477,14 @@
      "src/hooks/integrations/useMultiplixSavedAudiences.ts",
      "supabase/functions/multiplix-dispatch/actions/audience.ts"
     ],
-    "insert": [
-     "supabase/functions/multiplix-dispatch/actions/audience.ts"
+    "update": [
+     "src/hooks/integrations/useMultiplixSavedAudiences.ts"
     ],
     "delete": [
+     "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+     "supabase/functions/multiplix-dispatch/actions/audience.ts"
+    ],
+    "insert": [
      "supabase/functions/multiplix-dispatch/actions/audience.ts"
     ]
    },
@@ -97757,6 +97788,7 @@
      "src/hooks/reactions/useBatchReactions.ts",
      "src/hooks/security/useAuditLogDashboard.ts",
      "src/hooks/security/useContactAuditTrail.ts",
+     "src/hooks/security/useMessageReports.ts",
      "src/hooks/sla/useSLAMetrics.ts",
      "src/hooks/sla/useSLAScopeNames.ts",
      "src/hooks/sla/useSlaViolations.ts",
@@ -99310,6 +99342,10 @@
     "updated_at",
     "updated_by"
    ],
+   "followup_executions": [
+    "id",
+    "status"
+   ],
    "followup_sequences": [
     "id"
    ],
@@ -99406,7 +99442,9 @@
     "user_id"
    ],
    "message_reports": [
-    "message_id"
+    "id",
+    "message_id",
+    "status"
    ],
    "message_templates": [
     "id",
@@ -100423,6 +100461,7 @@
    "GITHUB_API_URL": [
     "analise-prs/resgate-regra8-261118/scripts/ci/ga25-ddl-check.mjs",
     "scripts/ci/actions-kpi.mjs",
+    "scripts/ci/freio-atualizacoes.mjs",
     "scripts/edge-deploy/api-traversal.unit.mjs",
     "scripts/edge-deploy/register-deployment.mjs"
    ],
@@ -100950,6 +100989,9 @@
    "SETTINGS_GUARD_AUTOR": [
     "scripts/ci/github-settings-guard.mjs"
    ],
+   "SIMULAR": [
+    "scripts/ci/freio-atualizacoes.mjs"
+   ],
    "SIP_PASSWORD": [
     "supabase/functions/get-sip-password/index.ts"
    ],
@@ -101078,6 +101120,7 @@
     "supabase/functions/evolution-api/index.ts",
     "supabase/functions/evolution-webhook/index.ts",
     "supabase/functions/fetch-link-preview/index.ts",
+    "supabase/functions/file-security-scanner/index.ts",
     "supabase/functions/gmail-sync/gmail-labels-mutation.test.ts",
     "supabase/functions/multiplix-send/index.test.ts",
     "supabase/functions/multiplix-send/index.ts",
@@ -101127,6 +101170,7 @@
     "supabase/functions/evolution-webhook/index.ts",
     "supabase/functions/external-db-proxy/index.ts",
     "supabase/functions/fetch-link-preview/index.ts",
+    "supabase/functions/file-security-scanner/index.ts",
     "supabase/functions/gmail-sync/gmail-labels-mutation.test.ts",
     "supabase/functions/multiplix-send/index.test.ts",
     "supabase/functions/multiplix-send/index.ts",
@@ -101245,6 +101289,9 @@
     "src/test/global-setup-tz.ts",
     "vitest.config.ts"
    ],
+   "VAGAS": [
+    "scripts/ci/freio-atualizacoes.mjs"
+   ],
    "VERCEL_GIT_COMMIT_SHA": [
     "vite.config.ts"
    ],
@@ -101327,6 +101374,9 @@
    ],
    "WHATSAPP_VERIFY_TOKEN": [
     "supabase/functions/whatsapp-webhook/index.ts"
+   ],
+   "WORKFLOWS": [
+    "scripts/ci/freio-atualizacoes.mjs"
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
@@ -102739,15 +102789,6 @@
    ]
   },
   "realtime": {
-   "agent-presence-changes": [
-    "src/hooks/crm/useAgentPresence.ts"
-   ],
-   "calls-kpi-realtime": [
-    "src/hooks/calls/useCallsKpi.ts"
-   ],
-   "chat-reactions:${messageId}": [
-    "src/services/realtime.service.ts"
-   ],
    "conversation:${contactId}": [
     "src/components/inbox/collaboration/ViewersIndicator.tsx"
    ],
@@ -102757,26 +102798,14 @@
    "diagnostics-realtime-probe": [
     "src/hooks/system/useDiagnosticsData.ts"
    ],
-   "gmail-threads-realtime": [
-    "src/hooks/integrations/useGmail.ts"
-   ],
    "monitoring-status-${Math.random().toString(36).slice(2)}": [
     "src/components/monitoring/hooks/useEvolutionMonitoring.ts"
-   ],
-   "multiplix-mon-${dispatchId}": [
-    "src/components/multiplix/MultiplixMonitor.tsx"
    ],
    "notifications-changes": [
     "src/hooks/system/useNotifications.ts"
    ],
    "smoke-messages": [
     "src/__tests__/smoke.test.ts"
-   ],
-   "talkx-logs-${campaignId}": [
-    "src/components/talkx/TalkXCampaignRunning.tsx"
-   ],
-   "team-chat-updates": [
-    "src/hooks/team-chat/useTeamConversations.ts"
    ],
    "team-messages-${conversationId}": [
     "src/hooks/team-chat/useTeamMessages.ts"
@@ -102793,17 +102822,11 @@
    "team-typing-${conversationId}": [
     "src/hooks/team-chat/useTeamTyping.ts"
    ],
-   "termino-remoto-${callIdEmCurso}": [
-    "src/hooks/calls/useTerminoRemoto.ts"
-   ],
    "typing:": [
     "src/hooks/__tests__/useTypingPresence.viewersIndicator.test.tsx"
    ],
    "typing:${contact.id}": [
     "supabase/functions/_shared/evolution-webhook-handlers.ts"
-   ],
-   "warroom-alerts-realtime": [
-    "src/hooks/business/useWarRoomAlerts.ts"
    ]
   },
   "external": {
@@ -106239,6 +106262,11 @@
     "file": "src/hooks/security/useContactProtectionPolicy.ts",
     "name": "MY_CONTACT_PROTECTION_QUERY_KEY",
     "values": "'my-contact-protection-policy'"
+   },
+   {
+    "file": "src/hooks/security/useMessageReports.ts",
+    "name": "MessageReportStatus",
+    "values": "open | resolved | dismissed"
    },
    {
     "file": "src/hooks/settings/useTarefasConfigAdmin.ts",
@@ -110962,6 +110990,10 @@
     "msg": "Erro ao importar contato"
    },
    {
+    "file": "src/components/contacts/ContactCRMDialog.tsx",
+    "msg": "Não foi possível verificar se o contato já existe. Tente de novo."
+   },
+   {
     "file": "src/components/contacts/ContactForm.tsx",
     "msg": ">\n                <AlertCircle className="
    },
@@ -111192,6 +111224,10 @@
    {
     "file": "src/components/gmail/EmailComposer.tsx",
     "msg": "Revise os destinatários inválidos: ${invalid.join("
+   },
+   {
+    "file": "src/components/gmail/EmailRichTextEditor.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/gmail/EmailThreadView.tsx",
@@ -111536,6 +111572,10 @@
    {
     "file": "src/components/inbox/WhisperMode.tsx",
     "msg": "\n                data-testid="
+   },
+   {
+    "file": "src/components/inbox/WhisperMode.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/inbox/WhisperMode.tsx",
@@ -112102,6 +112142,10 @@
     "msg": "Erro: "
    },
    {
+    "file": "src/components/monitoring/hooks/useMonitoringActions.ts",
+    "msg": "Não foi possível confirmar se a mensagem de teste chegou (${motivoDeErro(msgError)})"
+   },
+   {
     "file": "src/components/multiplix/MultiplixConnectionPicker.tsx",
     "msg": " className="
    },
@@ -112254,6 +112298,10 @@
     "msg": "Informe o endereço IP"
    },
    {
+    "file": "src/components/security/MessageReportsPanel.tsx",
+    "msg": ">\n          <AlertTriangle className="
+   },
+   {
     "file": "src/components/security/RateLimitConfigPanel.tsx",
     "msg": "Erro ao salvar regras"
    },
@@ -112307,11 +112355,19 @@
    },
    {
     "file": "src/components/settings/CSATAutoConfig.tsx",
+    "msg": "A configuração atual ainda não foi carregada."
+   },
+   {
+    "file": "src/components/settings/CSATAutoConfig.tsx",
     "msg": "Conexão obrigatória para ativar o CSAT automático."
    },
    {
     "file": "src/components/settings/CSATAutoConfig.tsx",
     "msg": "Erro ao salvar"
+   },
+   {
+    "file": "src/components/settings/ChatbotL1Config.tsx",
+    "msg": "A configuração atual ainda não foi carregada."
    },
    {
     "file": "src/components/settings/ChatbotL1Config.tsx",
@@ -112328,6 +112384,14 @@
    {
     "file": "src/components/settings/EmailSignaturesSettings.tsx",
     "msg": " className="
+   },
+   {
+    "file": "src/components/settings/FollowUpExecutionsHistory.tsx",
+    "msg": "A execução já terminou ou você não tem permissão para cancelá-la."
+   },
+   {
+    "file": "src/components/settings/FollowUpExecutionsHistory.tsx",
+    "msg": "Não foi possível cancelar"
    },
    {
     "file": "src/components/settings/GlobalSettingsSection.tsx",
@@ -112480,6 +112544,10 @@
    {
     "file": "src/components/settings/media-library/useMediaUpload.ts",
     "msg": "Sessão expirada: entre novamente para importar arquivos"
+   },
+   {
+    "file": "src/components/settings/sla/SLARuleFormDialog.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/settings/sla/ScopeRulesList.tsx",
@@ -112876,6 +112944,10 @@
    {
     "file": "src/components/ui/form.tsx",
     "msg": "useFormField should be used within <FormField>"
+   },
+   {
+    "file": "src/components/ui/load-error-notice.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/voice/ElevenLabsDialogue.tsx",
@@ -113288,6 +113360,14 @@
    {
     "file": "src/hooks/chat/useNewConversation.ts",
     "msg": "Nenhuma conexão WhatsApp conectada para iniciar a conversa"
+   },
+   {
+    "file": "src/hooks/chat/useNewConversation.ts",
+    "msg": "Não foi possível buscar os contatos. Tente de novo."
+   },
+   {
+    "file": "src/hooks/chat/useNewConversation.ts",
+    "msg": "Não foi possível verificar se o contato já existe. Tente de novo."
    },
    {
     "file": "src/hooks/chat/useNewConversation.ts",
@@ -121824,6 +121904,14 @@
    {
     "file": "src/hooks/security/useLimpezaSeguranca.ts",
     "text": "NENHUMA TELA: `grep -rn \"cleanup-rate-limit-logs\" src/` não achava nada, então o"
+   },
+   {
+    "file": "src/hooks/security/useMessageReports.ts",
+    "text": "* A RLS libera ler tudo e tratar apenas para admin/supervisor (`is_admin_or_supervisor`);"
+   },
+   {
+    "file": "src/hooks/security/useMessageReports.ts",
+    "text": "`isPending`, não `isLoading`: sem rede a consulta pausa e não pode parecer fila vazia."
    },
    {
     "file": "src/hooks/settings/useTarefasConfigAdmin.ts",
@@ -140093,6 +140181,11 @@
     "value": "3"
    },
    {
+    "file": "src/hooks/integrations/useMultiplixSavedAudiences.ts",
+    "name": "MULTIPLIX_AUDIENCE_UNCHANGED",
+    "value": "'multiplix_audience_unchanged'"
+   },
+   {
     "file": "src/hooks/integrations/useQuarantineMedia.ts",
     "name": "PAGE_LIMIT",
     "value": "200"
@@ -140431,6 +140524,11 @@
     "file": "src/hooks/security/useContactProtectionPolicy.ts",
     "name": "CONTACT_PROTECTION_GLOBAL_LABEL",
     "value": "'Padrão do sistema (todos os papéis)'"
+   },
+   {
+    "file": "src/hooks/security/useMessageReports.ts",
+    "name": "MESSAGE_REPORTS_PAGE",
+    "value": "100"
    },
    {
     "file": "src/hooks/sip/useSipConnection.ts",
@@ -146168,6 +146266,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/gmail/EmailRichTextEditor.tsx",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/gmail/EmailRichTextEditor.tsx",
+    "field": "type",
+    "value": "link",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/inbox/AIConversationAssistant.tsx",
     "field": "status",
     "value": "error",
@@ -149378,6 +149488,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/security/MessageReportsPanel.tsx",
+    "field": "status",
+    "value": "open",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/security/MessageReportsPanel.tsx",
+    "field": "status",
+    "value": "open",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/security/PasswordResetRequestsPanel.tsx",
     "field": "status",
     "value": "pending",
@@ -149490,6 +149612,12 @@
     "field": "status",
     "value": "disabled",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/FollowUpExecutionsHistory.tsx",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "escreve"
    },
    {
     "file": "src/components/settings/MediaLibraryAdmin.tsx",
@@ -154470,6 +154598,12 @@
     "field": "status",
     "value": "number",
     "kind": "compara"
+   },
+   {
+    "file": "src/hooks/security/useMessageReports.ts",
+    "field": "status",
+    "value": "open",
+    "kind": "filtra"
    },
    {
     "file": "src/hooks/security/usePasswordResetRequests.ts",
@@ -159686,6 +159820,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/file-security-scanner/index.ts",
+    "field": "status",
+    "value": "FOUND",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/get-call-recording/index.ts",
     "field": "recording_status",
     "value": "available",
@@ -161152,6 +161292,12 @@
     "body": "if (index < 3) { return <Medal className={cn('w-5 h-5 shrink-0', MEDAL_CLASS[index])} />; } return <span className=\"w-5 h-5 flex items-center justify-center text-xs font-semibold text-muted-foreground shrink-0\">{index + 1}</span>;"
    },
    {
+    "file": "src/components/gmail/EmailRichTextEditor.tsx",
+    "name": "applyLink",
+    "params": "",
+    "body": "const href = normalizeLink(linkDraft ?? ''); if (!href) { setLinkInvalid(true); return; } if (editor.state.selection.empty && !editor.isActive('link')) { editor.chain().focus().insertContent({ type: 'text', text: href, marks: [{ type: 'link', attrs: { href } }] }).run(); } else { editor.chain().focus().extendMarkRange('link').setLink({ href }).run(); } setLinkDraft(null); setLinkInvalid(false);"
+   },
+   {
     "file": "src/components/groups/GroupEvolutionDialogs.tsx",
     "name": "aplicar",
     "params": "",
@@ -162174,8 +162320,8 @@
    {
     "file": "src/services/fileSecurityScanner.service.ts",
     "name": "scanFileForSecurity",
-    "params": "file: Blob",
-    "body": "// Um Blob no corpo sai como application/octet-stream. const { data, error } = await supabase.functions.invoke('file-security-scanner', { body: file }); if (error) { // 422 vem com veredito no corpo; o SDK embrulha o erro e nem sempre expoe o // payload, entao a mensagem de bloqueio e generica de proposito. const contexto = (error as { context?: { status?: number } }).context; const status = contexto?.status; if (status === 422) throw new FileSecurityError('O arquivo foi bloqueado pela verificac …"
+    "params": "file: Blob, contactId?: string",
+    "body": "// Um Blob no corpo sai como application/octet-stream. // A conversa vai so para o registro de um eventual bloqueio. O nome da funcao fica // escrito por extenso: a guarda do ESTADO.md procura o chamador por ele. const { data, error } = contactId ? await supabase.functions.invoke(`file-security-scanner?contact_id=${encodeURIComponent(contactId)}`, { body: file }) : await supabase.functions.invoke('file-security-scanner', { body: file }); if (error) { // 422 vem com veredito no corpo; o SDK embru …"
    },
    {
     "file": "src/services/instance-pauses.service.ts",
@@ -179492,6 +179638,26 @@
     "name": "mensagem recém-chegada (0 dias) não dispara follow-up nem script de 1ª mensagem"
    },
    {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
+    "name": "RadarPhase8to15Panel — logística e oferta (CV-076/078/087)"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
+    "name": "pedido de desconto vira oferta de troca com script e botão"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
+    "name": "pedido abaixo do mínimo vira alternativa de quantidade com botão"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
+    "name": "contato com UF cadastrada mostra frete estimado"
+   },
+   {
+    "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
+    "name": "sem contato e sem gatilho nenhum dos três cards aparece"
+   },
+   {
     "file": "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
     "name": "CV-084/116 — guarda de negociação e urgência honesta no RADAR fases 8-15"
    },
@@ -182998,6 +183164,18 @@
    {
     "file": "src/components/gmail/__tests__/EmailComposer.test.tsx",
     "name": "não devolve o foco se o trigger saiu do DOM"
+   },
+   {
+    "file": "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx",
+    "name": "EmailRichTextEditor — inserir link"
+   },
+   {
+    "file": "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx",
+    "name": "insere o link pelo campo da própria tela, sem janela do navegador"
+   },
+   {
+    "file": "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx",
+    "name": "endereço inválido avisa e não altera a mensagem"
    },
    {
     "file": "src/components/gmail/__tests__/EmailThreadView.test.tsx",
@@ -189077,6 +189255,10 @@
    },
    {
     "file": "src/components/inbox/__tests__/useChatMediaSending.resolve-e-autosave.test.ts",
+    "name": "falha ao ler a conexao do contato nao envia por outro numero"
+   },
+   {
+    "file": "src/components/inbox/__tests__/useChatMediaSending.resolve-e-autosave.test.ts",
     "name": "erro de leitura no auto-save e registrado sem tentar inserir"
    },
    {
@@ -190054,6 +190236,22 @@
    {
     "file": "src/components/inbox/chat/__tests__/ChatMessagesArea.movimento-reduzido.test.tsx",
     "name": "entrada do grupo e selo aparecem sem deslocamento (so opacidade)"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx",
+    "name": "ChatMessagesArea — navegação por teclado"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx",
+    "name": "↑ destaca a última mensagem, ↑ de novo sobe e "
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx",
+    "name": "Esc apaga o destaque"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx",
+    "name": "digitar no campo de mensagem não move a navegação"
    },
    {
     "file": "src/components/inbox/chat/__tests__/ChatMessagesArea.pagination.test.tsx",
@@ -199468,6 +199666,22 @@
     "name": "falha ao aplicar vira aviso e não mexe na seleção"
    },
    {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "renomear grava só o nome do público e invalida a lista"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "excluir só apaga depois da confirmação e invalida a lista"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "0 linhas afetadas (RLS) vira erro visível, ao excluir e ao renomear"
+   },
+   {
+    "file": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+    "name": "quem não pode salvar não renomeia nem exclui"
+   },
+   {
     "file": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
     "name": "MultiplixView — contador e validação da mensagem (F76)"
    },
@@ -202112,6 +202326,50 @@
     "name": "erro de leitura mostra aviso, não uma lista vazia silenciosa"
    },
    {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "MessageReportsPanel"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "lista motivo, observação, denunciante e trecho, e abre a conversa"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "filtra por status"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "%s só grava depois da confirmação"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "UPDATE que afeta 0 linhas (RLS) vira erro visível"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "clique repetido em Confirmar grava uma vez só"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "localização aparece como rótulo, não como o JSON das coordenadas"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "mostra o estado vazio"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "mostra o erro de carregamento com nova tentativa"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "rebusca ao voltar para a aba, apesar do cache longo do app"
+   },
+   {
+    "file": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+    "name": "sem rede não afirma que a fila está vazia"
+   },
+   {
     "file": "src/components/security/__tests__/MfaAdminNudge.test.tsx",
     "name": "MfaAdminNudge"
    },
@@ -202513,7 +202771,7 @@
    },
    {
     "file": "src/components/security/__tests__/SecurityView.a11y.test.tsx",
-    "name": "todas as 11 abas têm nome acessível mesmo com o rótulo escondido no celular"
+    "name": "todas as 12 abas têm nome acessível mesmo com o rótulo escondido no celular"
    },
    {
     "file": "src/components/security/__tests__/SecurityView.a11y.test.tsx",
@@ -202534,6 +202792,18 @@
    {
     "file": "src/components/security/__tests__/SecurityView.supervisor.test.tsx",
     "name": "agente sem papel de admin/supervisor não vê o painel"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityView.supervisor.test.tsx",
+    "name": "SecurityView — aba de denúncias (mesma regra da RLS de message_reports)"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityView.supervisor.test.tsx",
+    "name": "%s vê a aba"
+   },
+   {
+    "file": "src/components/security/__tests__/SecurityView.supervisor.test.tsx",
+    "name": "agente comum não vê a aba"
    },
    {
     "file": "src/components/security/__tests__/rate-limit-alert-sound.test.ts",
@@ -202713,6 +202983,10 @@
    },
    {
     "file": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
+    "name": "leitura que falha avisa e bloqueia o salvar, para não criar outra configuração"
+   },
+   {
+    "file": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
     "name": "mostra no formulário os valores da configuração carregada"
    },
    {
@@ -202842,6 +203116,30 @@
    {
     "file": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
     "name": "excluir pede confirmação antes de remover"
+   },
+   {
+    "file": "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx",
+    "name": "FollowUpExecutionsHistory — cancelamento"
+   },
+   {
+    "file": "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx",
+    "name": "rotula pending/running e oferece cancelar só neles"
+   },
+   {
+    "file": "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx",
+    "name": "grava cancelled somente enquanto ainda pending/running"
+   },
+   {
+    "file": "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx",
+    "name": "não grava nada se o usuário voltar na confirmação"
+   },
+   {
+    "file": "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx",
+    "name": "avisa quando o update não afeta nenhuma linha"
+   },
+   {
+    "file": "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx",
+    "name": "mostra erro com nova tentativa em vez de lista vazia"
    },
    {
     "file": "src/components/settings/__tests__/FollowUpSequences.a11y.test.tsx",
@@ -225008,6 +225306,30 @@
     "name": "texto "
    },
    {
+    "file": "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+    "name": "useChatKeyboardNavigation"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+    "name": "j e k navegam quando o foco esta fora de um campo"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+    "name": "Ctrl+K nao e sequestrado pela navegacao"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+    "name": "Esc com foco no textarea nao tira o foco do compositor"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+    "name": "ajusta a selecao quando a lista encolhe abaixo do indice selecionado"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+    "name": "/ foca o campo de mensagem"
+   },
+   {
     "file": "src/hooks/chat/__tests__/useContactMedia.sticker.test.tsx",
     "name": "M05 — classify de figurinha (message_type = sticker)"
    },
@@ -226394,6 +226716,10 @@
    {
     "file": "src/hooks/chat/__tests__/useNewConversation.test.tsx",
     "name": "não cria contato duplicado quando já existe um com o telefone"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useNewConversation.test.tsx",
+    "name": "não cria contato quando a verificação de duplicidade falha"
    },
    {
     "file": "src/hooks/chat/__tests__/useNextBestAction.test.tsx",
@@ -237457,7 +237783,11 @@
    },
    {
     "file": "src/hooks/system/__tests__/useGeoBlocking.test.ts",
-    "name": "useGeoBlocking — defeitos encontrados (não corrigidos neste cartão)"
+    "name": "useGeoBlocking — leitura barrada"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useGeoBlocking.test.ts",
+    "name": "erro de RLS na leitura avisa e preserva a lista já carregada"
    },
    {
     "file": "src/hooks/system/__tests__/useGeoBlocking.test.ts",
@@ -249948,6 +250278,14 @@
     "name": "não altera a URL canônica /?view=multiplix"
    },
    {
+    "file": "src/routes/__tests__/AppRoutes.papeis.test.tsx",
+    "name": "AppRoutes — papéis das telas de gestão"
+   },
+   {
+    "file": "src/routes/__tests__/AppRoutes.papeis.test.tsx",
+    "name": "%s segue o menu: só administrador e supervisor"
+   },
+   {
     "file": "src/segments/__tests__/segmentRules.test.ts",
     "name": "normalizeRules"
    },
@@ -250562,6 +250900,10 @@
    {
     "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
     "name": "envia só os bytes do arquivo, sem nome nem caminho"
+   },
+   {
+    "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    "name": "informa a conversa na chamada, para o registro de bloqueio"
    },
    {
     "file": "src/services/__tests__/fileSecurityScanner.service.test.ts",
@@ -260050,6 +260392,22 @@
    {
     "file": "supabase/functions/file-security-scanner/index.test.ts",
     "name": "file-security-scanner: a credencial nunca sai na resposta"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: bloqueio fica registrado com usuario, conversa e assinatura"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: conversa invalida no pedido nao entra no registro"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: falha ao registrar nao libera o arquivo"
+   },
+   {
+    "file": "supabase/functions/file-security-scanner/index.test.ts",
+    "name": "file-security-scanner: arquivo limpo nao gera registro"
    },
    {
     "file": "supabase/functions/get-call-recording/index.test.ts",
@@ -298530,6 +298888,7 @@
       "compara:supabase/functions/ai-proxy/index.ts",
       "escreve:analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts",
       "escreve:src/components/catalog/sendTemplatePayload.ts",
+      "escreve:src/components/gmail/EmailRichTextEditor.tsx",
       "escreve:src/components/inbox/AdvancedMessageMenu.tsx",
       "escreve:src/components/inbox/MessagePreview.tsx",
       "escreve:src/components/inbox/interactive-builder/useInteractiveMessage.ts",
@@ -298866,6 +299225,14 @@
      "level_up": [
       "escreve:src/components/gamification/AchievementToast.tsx"
      ],
+     "link": [
+      "compara:src/components/inbox/MessagePreview.tsx",
+      "compara:src/components/talkx/TalkXInteractiveEditor.tsx",
+      "compara:src/components/talkx/talkxInteractive.ts",
+      "compara:supabase/functions/_shared/talkx-interactive-send.ts",
+      "escreve:src/components/gmail/EmailRichTextEditor.tsx",
+      "escreve:src/components/inbox/MessagePreview.tsx"
+     ],
      "image": [
       "compara:src/components/inbox/AIConversationAssistant.tsx",
       "compara:src/components/inbox/ForwardMessageDialog.tsx",
@@ -299048,13 +299415,6 @@
      ],
      "code": [
       "compara:src/components/inbox/MessagePreview.tsx",
-      "escreve:src/components/inbox/MessagePreview.tsx"
-     ],
-     "link": [
-      "compara:src/components/inbox/MessagePreview.tsx",
-      "compara:src/components/talkx/TalkXInteractiveEditor.tsx",
-      "compara:src/components/talkx/talkxInteractive.ts",
-      "compara:supabase/functions/_shared/talkx-interactive-send.ts",
       "escreve:src/components/inbox/MessagePreview.tsx"
      ],
      "location": [
@@ -300160,6 +300520,7 @@
       "filtra:src/hooks/system/useDiagnosticsData.ts"
      ],
      "open": [
+      "compara:src/components/security/MessageReportsPanel.tsx",
       "compara:src/hooks/crm/useContactCrm360.ts",
       "compara:src/hooks/inbox/conversationArchive.ts",
       "compara:src/services/evolution.service.ts",
@@ -300167,6 +300528,7 @@
       "escreve:src/hooks/gmail/gmailTypes.ts",
       "escreve:src/pages/ChatPopup.tsx",
       "escreve:src/types/chat.ts",
+      "filtra:src/hooks/security/useMessageReports.ts",
       "filtra:src/lib/assistant/dailyBrief.ts",
       "filtra:supabase/functions/assistant-gateway/index.ts"
      ],
@@ -300941,6 +301303,7 @@
       "compara:src/hooks/assistant/useContactAgenda.ts",
       "compara:src/lib/calls/callStatus.ts",
       "compara:supabase/functions/_shared/ai-usage.ts",
+      "escreve:src/components/settings/FollowUpExecutionsHistory.tsx",
       "escreve:src/hooks/chat/useScheduledMessages.ts",
       "escreve:supabase/functions/_shared/ai-conversation-pipeline.ts",
       "escreve:supabase/functions/_shared/schemas.ts"
@@ -301297,6 +301660,9 @@
      ],
      "linked": [
       "escreve:supabase/functions/crm-integration/index.ts"
+     ],
+     "FOUND": [
+      "compara:supabase/functions/file-security-scanner/index.ts"
      ],
      "unhealthy": [
       "escreve:supabase/functions/health/index.ts"
@@ -306086,6 +306452,7 @@
    "supabase/functions/fetch-link-preview/index.test.ts",
    "supabase/functions/fetch-link-preview/index.ts",
    "supabase/functions/file-security-scanner/index.test.ts",
+   "supabase/functions/file-security-scanner/index.ts",
    "supabase/functions/get-mapbox-token/index.test.ts",
    "supabase/functions/get-sip-password/index.ts",
    "supabase/functions/gmail-cron-sync/index.ts",
@@ -330059,6 +330426,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `FOUND` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/file-security-scanner/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/health/index.ts"
@@ -342632,7 +343006,7 @@
   },
   "e2e/email-navy-visual.spec.ts": {
    "path": "e2e/email-navy-visual.spec.ts",
-   "lines": 793,
+   "lines": 794,
    "is_test": true,
    "params": [
     {
@@ -347303,6 +347677,38 @@
    "rule_comments": [
     "Numero parecido no texto nao pode virar retry: PR 4502, 5040 commits, etc."
    ]
+  },
+  "scripts/ci/freio-atualizacoes.mjs": {
+   "path": "scripts/ci/freio-atualizacoes.mjs",
+   "lines": 177,
+   "exports": [
+    "const TENTATIVAS_MAX",
+    "function ehAtualizacao",
+    "function ehProtegido",
+    "function ordenar",
+    "function planejar",
+    "function executar"
+   ],
+   "env": [
+    "GITHUB_API_URL",
+    "SIMULAR",
+    "VAGAS",
+    "WORKFLOWS"
+   ],
+   "params": [
+    {
+     "name": "TENTATIVAS_MAX",
+     "value": "4"
+    }
+   ],
+   "rule_comments": [
+    "3. Entre as atualizações, no máximo VAGAS PRs por vez. As demais são adiadas."
+   ],
+   "doc": "!/usr/bin/env node Freio de atualização em massa: adia a bateria pesada de PRs que só receberam a `main`. Medido em 23-24/12/2026 (Zapp, Fast, Gifts e Finance): 716 de 1.276 baterias de PR em 24 h eram commits \"Merge branch 'main'\", em rajadas de até 165 por hora, para 41 merges. Com `strict=true` s …"
+  },
+  "scripts/ci/freio-atualizacoes.unit.mjs": {
+   "path": "scripts/ci/freio-atualizacoes.unit.mjs",
+   "lines": 105
   },
   "scripts/ci/front-release-targets.unit.mjs": {
    "path": "scripts/ci/front-release-targets.unit.mjs",
@@ -356736,7 +357142,7 @@
   },
   "src/components/admin/VisibilityGrantsManager.tsx": {
    "path": "src/components/admin/VisibilityGrantsManager.tsx",
-   "lines": 290,
+   "lines": 298,
    "exports": [
     "function VisibilityGrantsManager"
    ],
@@ -364227,7 +364633,7 @@
   },
   "src/components/contacts/ContactCRMDialog.tsx": {
    "path": "src/components/contacts/ContactCRMDialog.tsx",
-   "lines": 63,
+   "lines": 65,
    "exports": [
     "function ContactCRMDialog"
    ],
@@ -364247,7 +364653,8 @@
     ]
    },
    "errors": [
-    "Erro ao importar contato"
+    "Erro ao importar contato",
+    "Não foi possível verificar se o contato já existe. Tente de novo."
    ],
    "pagination": [
     "1"
@@ -366538,7 +366945,7 @@
   },
   "src/components/copilot/RadarPhase8to15Panel.tsx": {
    "path": "src/components/copilot/RadarPhase8to15Panel.tsx",
-   "lines": 483,
+   "lines": 546,
    "exports": [
     "function RadarPhase8to15Panel"
    ],
@@ -366727,7 +367134,7 @@
   },
   "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx": {
    "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
-   "lines": 56,
+   "lines": 62,
    "is_test": true,
    "tests": [
     "CV-102/117/121 — tom, viés e supervisor de insights no RADAR fases 8-15",
@@ -366739,7 +367146,7 @@
   },
   "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx": {
    "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
-   "lines": 101,
+   "lines": 107,
    "is_test": true,
    "rule_comments": [
     "* Aqui os hooks são os REAIS (a regra é local, sem rede): o teste prova que"
@@ -366761,7 +367168,7 @@
   },
   "src/components/copilot/__tests__/RadarPhase8to15Panel.cv105.test.tsx": {
    "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.cv105.test.tsx",
-   "lines": 98,
+   "lines": 104,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
@@ -366776,7 +367183,7 @@
   },
   "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx": {
    "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
-   "lines": 57,
+   "lines": 63,
    "is_test": true,
    "tests": [
     "CV-094/095/096 — follow-up e script de primeira resposta no RADAR fases 8-15",
@@ -366785,9 +367192,21 @@
     "mensagem recém-chegada (0 dias) não dispara follow-up nem script de 1ª mensagem"
    ]
   },
+  "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx": {
+   "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "RadarPhase8to15Panel — logística e oferta (CV-076/078/087)",
+    "pedido de desconto vira oferta de troca com script e botão",
+    "pedido abaixo do mínimo vira alternativa de quantidade com botão",
+    "contato com UF cadastrada mostra frete estimado",
+    "sem contato e sem gatilho nenhum dos três cards aparece"
+   ]
+  },
   "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx": {
    "path": "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
-   "lines": 60,
+   "lines": 66,
    "is_test": true,
    "tests": [
     "CV-084/116 — guarda de negociação e urgência honesta no RADAR fases 8-15",
@@ -370656,9 +371075,31 @@
   },
   "src/components/gmail/EmailRichTextEditor.tsx": {
    "path": "src/components/gmail/EmailRichTextEditor.tsx",
-   "lines": 93,
+   "lines": 134,
    "exports": [
     "function EmailRichTextEditor"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "link",
+     "kind": "escreve"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "applyLink",
+     "params": "",
+     "body": "const href = normalizeLink(linkDraft ?? ''); if (!href) { setLinkInvalid(true); return; } if (editor.state.selection.empty && !editor.isActive('link')) { editor.chain().focus().insertContent({ type: 'text', text: href, marks: [{ type: 'link', attrs: { href } }] }).run(); } else { editor.chain().focus().extendMarkRange('link').setLink({ href }).run(); } setLinkDraft(null); setLinkInvalid(false);"
+    }
    ]
   },
   "src/components/gmail/EmailThreadView.tsx": {
@@ -370766,6 +371207,19 @@
    ],
    "side_effects": [
     "sendEmail"
+   ]
+  },
+  "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx": {
+   "path": "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx",
+   "lines": 38,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "EmailRichTextEditor — inserir link",
+    "insere o link pelo campo da própria tela, sem janela do navegador",
+    "endereço inválido avisa e não altera a mensagem"
    ]
   },
   "src/components/gmail/__tests__/EmailThreadView.test.tsx": {
@@ -372757,7 +373211,7 @@
   },
   "src/components/inbox/WhisperMode.tsx": {
    "path": "src/components/inbox/WhisperMode.tsx",
-   "lines": 712,
+   "lines": 715,
    "exports": [
     "function WhisperMode"
    ],
@@ -372801,6 +373255,7 @@
    },
    "errors": [
     "\n                data-testid=",
+    " className=",
     "Não foi possível marcar os sussurros como lidos."
    ],
    "params": [
@@ -372915,7 +373370,7 @@
   },
   "src/components/inbox/useChatMediaSending.ts": {
    "path": "src/components/inbox/useChatMediaSending.ts",
-   "lines": 210,
+   "lines": 215,
    "exports": [
     "function useChatMediaSending"
    ],
@@ -372992,7 +373447,7 @@
   },
   "src/components/inbox/useFileUploadLogic.ts": {
    "path": "src/components/inbox/useFileUploadLogic.ts",
-   "lines": 451,
+   "lines": 458,
    "exports": [
     "function useFileUploadLogic"
    ],
@@ -373583,7 +374038,7 @@
   },
   "src/components/inbox/__tests__/ChatPanel.atalhos-busca.test.tsx": {
    "path": "src/components/inbox/__tests__/ChatPanel.atalhos-busca.test.tsx",
-   "lines": 234,
+   "lines": 237,
    "is_test": true,
    "rule_comments": [
     "O listener de document (busca global da Inbox) não pode agir no mesmo pressionamento."
@@ -373615,7 +374070,7 @@
   },
   "src/components/inbox/__tests__/ChatPanel.ghost-text.test.tsx": {
    "path": "src/components/inbox/__tests__/ChatPanel.ghost-text.test.tsx",
-   "lines": 217,
+   "lines": 220,
    "is_test": true,
    "tests": [
     "ChatPanel — ghost text ligado ao composer (CV-061/CV-062)",
@@ -376463,7 +376918,7 @@
   },
   "src/components/inbox/__tests__/useChatMediaSending.resolve-e-autosave.test.ts": {
    "path": "src/components/inbox/__tests__/useChatMediaSending.resolve-e-autosave.test.ts",
-   "lines": 169,
+   "lines": 180,
    "is_test": true,
    "doc": "Robustez do envio de midia no inbox (itens 4 da rodada de robustez). 1) `resolveInstance` engolia o erro de leitura e devolvia '' — a mesma resposta de \"sem conexao\". Falha de rede virava ausencia de instancia. 2) O auto-save de figurinha rodava num `.then(async ...)` sem catch: uma falha ali virava …",
    "tests": [
@@ -376471,6 +376926,7 @@
     "rejeita quando a leitura do contato falha (antes: devolvia ",
     "useChatMediaSending — auto-save de figurinha",
     "falha no auto-save nao vira rejeicao nao tratada e o envio segue confirmado",
+    "falha ao ler a conexao do contato nao envia por outro numero",
     "erro de leitura no auto-save e registrado sem tentar inserir",
     "useChatMediaSending — P0-1: conexão do contato caída não troca de número",
     "avisa ",
@@ -377149,7 +377605,7 @@
   },
   "src/components/inbox/chat/ChatMessagesArea.tsx": {
    "path": "src/components/inbox/chat/ChatMessagesArea.tsx",
-   "lines": 498,
+   "lines": 536,
    "exports": [
     "interface ChatMessagesAreaRef",
     "const ChatMessagesArea"
@@ -377458,7 +377914,7 @@
   },
   "src/components/inbox/chat/MessageBubble.tsx": {
    "path": "src/components/inbox/chat/MessageBubble.tsx",
-   "lines": 442,
+   "lines": 454,
    "exports": [
     "const MessageBubble"
    ],
@@ -378242,7 +378698,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatInputArea.limite-enter.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatInputArea.limite-enter.test.tsx",
-   "lines": 481,
+   "lines": 484,
    "is_test": true,
    "rule_comments": [
     "* R2-INB-016 (item 312 do BACKLOG_VERIFICADO) — \"Enter contorna limite de caracteres",
@@ -378268,7 +378724,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
-   "lines": 227,
+   "lines": 232,
    "is_test": true,
    "rule_comments": [
     "── Mocks idênticos ao ChatInputArea.limite-enter.test.tsx ──────────────────",
@@ -378389,6 +378845,24 @@
    "tests": [
     "ChatMessagesArea — movimento reduzido",
     "entrada do grupo e selo aparecem sem deslocamento (so opacidade)"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx",
+   "lines": 182,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ALTURA_ITEM",
+     "value": "120"
+    }
+   ],
+   "doc": "C-16: navegação por teclado nas mensagens. O hook `useChatKeyboardNavigation` existia pronto e testado, mas a lista não destacava a mensagem sob o cursor — `r` responderia a uma mensagem invisível. Este teste cobre o consumidor real (ChatMessagesArea): - a seleção aquece na última mensagem e destaca …",
+   "tests": [
+    "ChatMessagesArea — navegação por teclado",
+    "↑ destaca a última mensagem, ↑ de novo sobe e ",
+    "Esc apaga o destaque",
+    "digitar no campo de mensagem não move a navegação"
    ]
   },
   "src/components/inbox/chat/__tests__/ChatMessagesArea.pagination.test.tsx": {
@@ -387254,7 +387728,7 @@
   },
   "src/components/monitoring/hooks/useMonitoringActions.ts": {
    "path": "src/components/monitoring/hooks/useMonitoringActions.ts",
-   "lines": 106,
+   "lines": 107,
    "exports": [
     "function useMonitoringActions"
    ],
@@ -387283,7 +387757,8 @@
     "Erro ao executar health check (${motivoDeErro(err)})",
     "Erro ao verificar webhook (${motivoDeErro(err)})",
     "Erro no diagnóstico (",
-    "Erro: "
+    "Erro: ",
+    "Não foi possível confirmar se a mensagem de teste chegou (${motivoDeErro(msgError)})"
    ],
    "status_values": [
     {
@@ -387467,12 +387942,9 @@
   },
   "src/components/multiplix/MultiplixMonitor.tsx": {
    "path": "src/components/multiplix/MultiplixMonitor.tsx",
-   "lines": 655,
+   "lines": 656,
    "exports": [
     "function MultiplixMonitor"
-   ],
-   "channels": [
-    "multiplix-mon-${dispatchId}"
    ],
    "errors": [
     " className="
@@ -387621,7 +388093,7 @@
   },
   "src/components/multiplix/MultiplixSavedAudiences.tsx": {
    "path": "src/components/multiplix/MultiplixSavedAudiences.tsx",
-   "lines": 186,
+   "lines": 292,
    "exports": [
     "function MultiplixSavedAudiences"
    ],
@@ -387902,7 +388374,7 @@
   },
   "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx": {
    "path": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
-   "lines": 120,
+   "lines": 190,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
@@ -387910,7 +388382,7 @@
    "rule_comments": [
     "para `static_list` e `rule`; (2) aplicar manda as exclusões e devolve os"
    ],
-   "doc": "F75 — públicos salvos do Multiplix. Prova: (1) salvar manda o payload certo para `static_list` e `rule`; (2) aplicar manda as exclusões e devolve os company_ids únicos; (3) erro de leitura não vira lista vazia; (4) sem papel de staff o botão \"Salvar público\" não aparece.",
+   "doc": "F75 — públicos salvos do Multiplix. Prova: (1) salvar manda o payload certo para `static_list` e `rule`; (2) aplicar manda as exclusões e devolve os company_ids únicos; (3) erro de leitura não vira lista vazia; (4) sem papel de staff não há salvar/renomear/excluir; (5) renomear/excluir com 0 linhas …",
    "tests": [
     "MultiplixSavedAudiences",
     "aplicar manda as exclusões e devolve os company_ids únicos",
@@ -387918,7 +388390,11 @@
     "regra sem filtro não deixa salvar",
     "erro de leitura não vira lista vazia",
     "sem papel de staff não mostra ",
-    "falha ao aplicar vira aviso e não mexe na seleção"
+    "falha ao aplicar vira aviso e não mexe na seleção",
+    "renomear grava só o nome do público e invalida a lista",
+    "excluir só apaga depois da confirmação e invalida a lista",
+    "0 linhas afetadas (RLS) vira erro visível, ao excluir e ao renomear",
+    "quem não pode salvar não renomeia nem exclui"
    ]
   },
   "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx": {
@@ -390847,6 +391323,28 @@
     "function LoginBlockedLogPanel"
    ]
   },
+  "src/components/security/MessageReportsPanel.tsx": {
+   "path": "src/components/security/MessageReportsPanel.tsx",
+   "lines": 268,
+   "exports": [
+    "function MessageReportsPanel"
+   ],
+   "errors": [
+    ">\n          <AlertTriangle className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "open",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "open",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/security/MfaAdminNudge.tsx": {
    "path": "src/components/security/MfaAdminNudge.tsx",
    "lines": 82,
@@ -391179,7 +391677,7 @@
   },
   "src/components/security/SecurityView.tsx": {
    "path": "src/components/security/SecurityView.tsx",
-   "lines": 287,
+   "lines": 302,
    "exports": [
     "function SecurityView"
    ],
@@ -391544,6 +392042,27 @@
     "erro de leitura mostra aviso, não uma lista vazia silenciosa"
    ]
   },
+  "src/components/security/__tests__/MessageReportsPanel.test.tsx": {
+   "path": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+   "lines": 183,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "MessageReportsPanel",
+    "lista motivo, observação, denunciante e trecho, e abre a conversa",
+    "filtra por status",
+    "%s só grava depois da confirmação",
+    "UPDATE que afeta 0 linhas (RLS) vira erro visível",
+    "clique repetido em Confirmar grava uma vez só",
+    "localização aparece como rótulo, não como o JSON das coordenadas",
+    "mostra o estado vazio",
+    "mostra o erro de carregamento com nova tentativa",
+    "rebusca ao voltar para a aba, apesar do cache longo do app",
+    "sem rede não afirma que a fila está vazia"
+   ]
+  },
   "src/components/security/__tests__/MfaAdminNudge.test.tsx": {
    "path": "src/components/security/__tests__/MfaAdminNudge.test.tsx",
    "lines": 81,
@@ -391784,20 +392303,20 @@
   },
   "src/components/security/__tests__/SecurityView.a11y.test.tsx": {
    "path": "src/components/security/__tests__/SecurityView.a11y.test.tsx",
-   "lines": 81,
+   "lines": 82,
    "is_test": true,
    "rule_comments": [
     "* O jsdom não carrega o CSS do Tailwind, então injetamos a regra `.hidden` do próprio Tailwind"
    ],
    "tests": [
     "a11y: abas da Central de Segurança (SHELL-01)",
-    "todas as 11 abas têm nome acessível mesmo com o rótulo escondido no celular",
+    "todas as 12 abas têm nome acessível mesmo com o rótulo escondido no celular",
     "axe não acusa aba sem nome (regra button-name)"
    ]
   },
   "src/components/security/__tests__/SecurityView.supervisor.test.tsx": {
    "path": "src/components/security/__tests__/SecurityView.supervisor.test.tsx",
-   "lines": 65,
+   "lines": 83,
    "is_test": true,
    "role_checks": [
     "admin"
@@ -391806,7 +392325,10 @@
     "SecurityView — gate do painel de alertas em tempo real",
     "supervisor vê o painel (paridade com RateLimitDashboard)",
     "admin continua vendo o painel",
-    "agente sem papel de admin/supervisor não vê o painel"
+    "agente sem papel de admin/supervisor não vê o painel",
+    "SecurityView — aba de denúncias (mesma regra da RLS de message_reports)",
+    "%s vê a aba",
+    "agente comum não vê a aba"
    ]
   },
   "src/components/security/__tests__/rate-limit-alert-sound.test.ts": {
@@ -391926,7 +392448,7 @@
   },
   "src/components/settings/CSATAutoConfig.tsx": {
    "path": "src/components/settings/CSATAutoConfig.tsx",
-   "lines": 198,
+   "lines": 213,
    "exports": [
     "function CSATAutoConfig"
    ],
@@ -391960,6 +392482,7 @@
    },
    "errors": [
     " className=",
+    "A configuração atual ainda não foi carregada.",
     "Conexão obrigatória para ativar o CSAT automático.",
     "Erro ao salvar"
    ],
@@ -391972,7 +392495,7 @@
   },
   "src/components/settings/ChatbotL1Config.tsx": {
    "path": "src/components/settings/ChatbotL1Config.tsx",
-   "lines": 253,
+   "lines": 266,
    "exports": [
     "function ChatbotL1Config"
    ],
@@ -392008,6 +392531,7 @@
     "chatbot-l1"
    ],
    "errors": [
+    "A configuração atual ainda não foi carregada.",
     "Status"
    ],
    "side_effects": [
@@ -392055,7 +392579,7 @@
   },
   "src/components/settings/FollowUpExecutionsHistory.tsx": {
    "path": "src/components/settings/FollowUpExecutionsHistory.tsx",
-   "lines": 91,
+   "lines": 168,
    "exports": [
     "function FollowUpExecutionsHistory"
    ],
@@ -392063,6 +392587,27 @@
     {
      "table": "followup_executions",
      "op": "select"
+    },
+    {
+     "table": "followup_executions",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "followup_executions": [
+     "id",
+     "status"
+    ]
+   },
+   "errors": [
+    "A execução já terminou ou você não tem permissão para cancelá-la.",
+    "Não foi possível cancelar"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "escreve"
     }
    ],
    "pagination": [
@@ -392071,7 +392616,7 @@
   },
   "src/components/settings/FollowUpSequences.tsx": {
    "path": "src/components/settings/FollowUpSequences.tsx",
-   "lines": 266,
+   "lines": 270,
    "exports": [
     "function FollowUpSequences"
    ],
@@ -392257,7 +392802,7 @@
   },
   "src/components/settings/SkillBasedRoutingSettings.tsx": {
    "path": "src/components/settings/SkillBasedRoutingSettings.tsx",
-   "lines": 401,
+   "lines": 419,
    "exports": [
     "function SkillBasedRoutingSettings"
    ],
@@ -392548,14 +393093,16 @@
   },
   "src/components/settings/__tests__/CSATAutoConfig.test.tsx": {
    "path": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
-   "lines": 192,
+   "lines": 212,
    "is_test": true,
    "errors": [
+    ")).not.toBeInTheDocument();\n    expect(banco.inserts).toHaveLength(0);\n  });\n\n  it(",
     ")).not.toBeInTheDocument();\n  });\n\n  it(",
     ")).toHaveTextContent("
    ],
    "tests": [
     "CSATAutoConfig — sincronização do formulário com a configuração carregada",
+    "leitura que falha avisa e bloqueia o salvar, para não criar outra configuração",
     "mostra no formulário os valores da configuração carregada",
     "salva os valores carregados em vez dos padrões",
     "mantém os padrões quando ainda não existe configuração salva",
@@ -392616,6 +393163,20 @@
     "HTML acima de 20000 caracteres é recusado com mensagem",
     "editar chama update com o id da assinatura",
     "excluir pede confirmação antes de remover"
+   ]
+  },
+  "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx": {
+   "path": "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx",
+   "lines": 136,
+   "is_test": true,
+   "doc": "Histórico de follow-up: cancelamento de execuções pending/running. O cron `run_followup_sequences` só envia esses dois estados, então o update precisa continuar filtrado por eles e tratar \"0 linhas\" como erro visível.",
+   "tests": [
+    "FollowUpExecutionsHistory — cancelamento",
+    "rotula pending/running e oferece cancelar só neles",
+    "grava cancelled somente enquanto ainda pending/running",
+    "não grava nada se o usuário voltar na confirmação",
+    "avisa quando o update não afeta nenhuma linha",
+    "mostra erro com nova tentativa em vez de lista vazia"
    ]
   },
   "src/components/settings/__tests__/FollowUpSequences.a11y.test.tsx": {
@@ -393812,7 +394373,7 @@
   },
   "src/components/settings/sla/SLARuleFormDialog.tsx": {
    "path": "src/components/settings/sla/SLARuleFormDialog.tsx",
-   "lines": 294,
+   "lines": 307,
    "exports": [
     "function SLARuleFormDialog"
    ],
@@ -393856,6 +394417,9 @@
      "name"
     ]
    },
+   "errors": [
+    " className="
+   ],
    "rhf": [
     {
      "field": "priority",
@@ -394597,12 +395161,9 @@
   },
   "src/components/talkx/TalkXCampaignRunning.tsx": {
    "path": "src/components/talkx/TalkXCampaignRunning.tsx",
-   "lines": 951,
+   "lines": 952,
    "exports": [
     "function TalkXCampaignRunning"
-   ],
-   "channels": [
-    "talkx-logs-${campaignId}"
    ],
    "errors": [
     "Campanha cancelada."
@@ -396003,7 +396564,7 @@
   },
   "src/components/talkx/useCampaignEditor.ts": {
    "path": "src/components/talkx/useCampaignEditor.ts",
-   "lines": 1414,
+   "lines": 1415,
    "exports": [
     "const VARIABLES",
     "const MORE_VARIABLES",
@@ -405223,6 +405784,16 @@
     "const LiquidMetalButton"
    ]
   },
+  "src/components/ui/load-error-notice.tsx": {
+   "path": "src/components/ui/load-error-notice.tsx",
+   "lines": 24,
+   "exports": [
+    "function LoadErrorNotice"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/ui/message-reactions.tsx": {
    "path": "src/components/ui/message-reactions.tsx",
    "lines": 216,
@@ -411775,7 +412346,7 @@
   },
   "src/hooks/analytics/useAIStats.ts": {
    "path": "src/hooks/analytics/useAIStats.ts",
-   "lines": 227,
+   "lines": 229,
    "exports": [
     "type PeriodOption",
     "interface TrendData",
@@ -411831,7 +412402,7 @@
   },
   "src/hooks/analytics/useAIUsageDashboard.ts": {
    "path": "src/hooks/analytics/useAIUsageDashboard.ts",
-   "lines": 361,
+   "lines": 362,
    "exports": [
     "type TimeFilter",
     "interface UsageLog",
@@ -414544,7 +415115,7 @@
   },
   "src/hooks/business/useWarRoomAlerts.ts": {
    "path": "src/hooks/business/useWarRoomAlerts.ts",
-   "lines": 238,
+   "lines": 239,
    "exports": [
     "function useWarRoomAlerts"
    ],
@@ -414582,9 +415153,6 @@
      "is_read"
     ]
    },
-   "channels": [
-    "warroom-alerts-realtime"
-   ],
    "params": [
     {
      "name": "SLA_BREACH_PAGE",
@@ -415051,7 +415619,7 @@
   },
   "src/hooks/calls/useCallsKpi.ts": {
    "path": "src/hooks/calls/useCallsKpi.ts",
-   "lines": 124,
+   "lines": 125,
    "exports": [
     "interface CallsKpi",
     "const KPI_ZERADO",
@@ -415061,9 +415629,6 @@
    ],
    "rpc": [
     "my_calls_kpi"
-   ],
-   "channels": [
-    "calls-kpi-realtime"
    ],
    "rule_comments": [
     "* T37 — periodo -> intervalo ISO. Regra PURA (sem I/O), por isso testavel direto:",
@@ -415133,12 +415698,9 @@
   },
   "src/hooks/calls/useTerminoRemoto.ts": {
    "path": "src/hooks/calls/useTerminoRemoto.ts",
-   "lines": 70,
+   "lines": 71,
    "exports": [
     "function useTerminoRemoto"
-   ],
-   "channels": [
-    "termino-remoto-${callIdEmCurso}"
    ],
    "rule_comments": [
     "filtro e `id=eq.<callId em curso>`, que e o que a regra decide (so a MESMA chamada",
@@ -415457,7 +416019,7 @@
   },
   "src/hooks/chat/useChatKeyboardNavigation.ts": {
    "path": "src/hooks/chat/useChatKeyboardNavigation.ts",
-   "lines": 148,
+   "lines": 149,
    "exports": [
     "function useChatKeyboardNavigation",
     "const chatKeyboardShortcuts"
@@ -416623,7 +417185,7 @@
   },
   "src/hooks/chat/useNewConversation.ts": {
    "path": "src/hooks/chat/useNewConversation.ts",
-   "lines": 183,
+   "lines": 185,
    "exports": [
     "function useNewConversation"
    ],
@@ -416672,6 +417234,8 @@
     "Já existe um contato com este número de telefone.",
     "Já existe um contato com este número: ${existing.name}",
     "Nenhuma conexão WhatsApp conectada para iniciar a conversa",
+    "Não foi possível buscar os contatos. Tente de novo.",
+    "Não foi possível verificar se o contato já existe. Tente de novo.",
     "Selecione um contato"
    ],
    "status_values": [
@@ -417085,7 +417649,7 @@
   },
   "src/hooks/chat/useScheduledMessages.ts": {
    "path": "src/hooks/chat/useScheduledMessages.ts",
-   "lines": 164,
+   "lines": 165,
    "exports": [
     "type ScheduledMessageStatus",
     "interface ScheduledMessage",
@@ -417588,6 +418152,23 @@
     "mutação do array devolvido não contamina o cache entre montagens",
     "reconhece o 429 pelo status no topo do erro (não só em context.status)",
     "texto "
+   ]
+  },
+  "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx": {
+   "path": "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "rule_comments": [
+    "Ctrl/Cmd+K nao pode ser sequestrado (a chave e da busca global) e o Esc com",
+    "foco no compositor nao pode tirar o foco de quem esta digitando."
+   ],
+   "tests": [
+    "useChatKeyboardNavigation",
+    "j e k navegam quando o foco esta fora de um campo",
+    "Ctrl+K nao e sequestrado pela navegacao",
+    "Esc com foco no textarea nao tira o foco do compositor",
+    "ajusta a selecao quando a lista encolhe abaixo do indice selecionado",
+    "/ foca o campo de mensagem"
    ]
   },
   "src/hooks/chat/__tests__/useContactMedia.sticker.test.tsx": {
@@ -418267,7 +418848,7 @@
   },
   "src/hooks/chat/__tests__/useNewConversation.test.tsx": {
    "path": "src/hooks/chat/__tests__/useNewConversation.test.tsx",
-   "lines": 140,
+   "lines": 161,
    "is_test": true,
    "rule_comments": [
     "telefone FORMATADO — o cleanedNewPhone deve ser só dígitos ('11999990000')"
@@ -418275,7 +418856,8 @@
    "tests": [
     "useNewConversation — criação de contato e invalidação de contadores",
     "cria contato com telefone normalizado, invalida os contadores e envia a mensagem",
-    "não cria contato duplicado quando já existe um com o telefone"
+    "não cria contato duplicado quando já existe um com o telefone",
+    "não cria contato quando a verificação de duplicidade falha"
    ]
   },
   "src/hooks/chat/__tests__/useNextBestAction.test.tsx": {
@@ -422520,7 +423102,7 @@
   },
   "src/hooks/crm/useAgentPresence.ts": {
    "path": "src/hooks/crm/useAgentPresence.ts",
-   "lines": 194,
+   "lines": 195,
    "exports": [
     "type PresenceStatus",
     "function setMyPresenceStatus",
@@ -422529,9 +423111,6 @@
     "function useAgentPresenceMap"
    ],
    "dyn_from": 2,
-   "channels": [
-    "agent-presence-changes"
-   ],
    "enums": [
     {
      "name": "PresenceStatus",
@@ -428563,7 +429142,7 @@
   },
   "src/hooks/integrations/useGmail.ts": {
    "path": "src/hooks/integrations/useGmail.ts",
-   "lines": 648,
+   "lines": 649,
    "exports": [
     "type EmailThreadStatusFilter",
     "interface EmailThreadListQueryWithStatus",
@@ -428631,9 +429210,6 @@
    "rpc": [
     "get_own_gmail_accounts",
     "search_email_threads"
-   ],
-   "channels": [
-    "gmail-threads-realtime"
    ],
    "errors": [
     "Erro ao conectar Gmail: ${error.message}",
@@ -429324,13 +429900,18 @@
   },
   "src/hooks/integrations/useMultiplixSavedAudiences.ts": {
    "path": "src/hooks/integrations/useMultiplixSavedAudiences.ts",
-   "lines": 66,
+   "lines": 98,
    "exports": [
     "interface MultiplixSavedAudience",
     "interface MultiplixSavedAudiencesData",
     "const MULTIPLIX_SAVED_AUDIENCES_KEY",
     "function fetchMultiplixSavedAudiences",
-    "function useMultiplixSavedAudiences"
+    "function useMultiplixSavedAudiences",
+    "const MULTIPLIX_AUDIENCE_UNCHANGED",
+    "function renameMultiplixAudience",
+    "function deleteMultiplixAudience",
+    "function useMultiplixAudienceRename",
+    "function useMultiplixAudienceDelete"
    ],
    "tables": [
     {
@@ -429340,6 +429921,14 @@
     {
      "table": "multiplix_audiences",
      "op": "select"
+    },
+    {
+     "table": "multiplix_audiences",
+     "op": "select,update"
+    },
+    {
+     "table": "multiplix_audiences",
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -429364,8 +429953,16 @@
      "values": "'multiplix-saved-audiences'"
     }
    ],
+   "params": [
+    {
+     "name": "MULTIPLIX_AUDIENCE_UNCHANGED",
+     "value": "'multiplix_audience_unchanged'"
+    }
+   ],
    "hooks": [
-    "useMultiplixSavedAudiences"
+    "useMultiplixSavedAudiences",
+    "useMultiplixAudienceRename",
+    "useMultiplixAudienceDelete"
    ]
   },
   "src/hooks/integrations/useMultiplixSendConnections.ts": {
@@ -435078,6 +435675,68 @@
     "invoke("
    ]
   },
+  "src/hooks/security/useMessageReports.ts": {
+   "path": "src/hooks/security/useMessageReports.ts",
+   "lines": 132,
+   "exports": [
+    "const MESSAGE_REPORTS_PAGE",
+    "type MessageReportStatus",
+    "type MessageReportFilter",
+    "const REPORT_REASON_LABELS",
+    "interface MessageReport",
+    "function useMessageReports"
+   ],
+   "tables": [
+    {
+     "table": "message_reports",
+     "op": "ref"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "message_reports",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "name",
+     "user_id"
+    ],
+    "message_reports": [
+     "id",
+     "status"
+    ]
+   },
+   "enums": [
+    {
+     "name": "MessageReportStatus",
+     "values": "open | resolved | dismissed"
+    }
+   ],
+   "params": [
+    {
+     "name": "MESSAGE_REPORTS_PAGE",
+     "value": "100"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "open",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* A RLS libera ler tudo e tratar apenas para admin/supervisor (`is_admin_or_supervisor`);",
+    "`isPending`, não `isLoading`: sem rede a consulta pausa e não pode parecer fila vazia."
+   ],
+   "hooks": [
+    "useMessageReports"
+   ]
+  },
   "src/hooks/security/usePasswordResetRequests.ts": {
    "path": "src/hooks/security/usePasswordResetRequests.ts",
    "lines": 92,
@@ -435467,7 +436126,7 @@
   },
   "src/hooks/sla/useApplicableSLA.ts": {
    "path": "src/hooks/sla/useApplicableSLA.ts",
-   "lines": 144,
+   "lines": 146,
    "exports": [
     "interface ApplicableSLA",
     "function useApplicableSLA"
@@ -437268,7 +437927,7 @@
   },
   "src/hooks/system/useGeoBlocking.ts": {
    "path": "src/hooks/system/useGeoBlocking.ts",
-   "lines": 213,
+   "lines": 218,
    "exports": [
     "type MotivoRecusaTrocaDeModo",
     "type AvaliacaoTrocaDeModo",
@@ -438703,7 +439362,7 @@
   },
   "src/hooks/system/__tests__/useGeoBlocking.test.ts": {
    "path": "src/hooks/system/__tests__/useGeoBlocking.test.ts",
-   "lines": 600,
+   "lines": 598,
    "is_test": true,
    "errors": [
     "handleModeChange não devolveu avaliação"
@@ -438713,7 +439372,8 @@
     "Settings é lido pelo caminho `limit(1).single()` (uma linha só).",
     "O país do admin vai confirmado: a regra de recusa (PM-32) só deixa ativar",
     "Escrita falhou: o retorno não pode dizer que a troca foi permitida.",
-    "Estado otimista não pode mentir: o modo continua o que veio do banco."
+    "Estado otimista não pode mentir: o modo continua o que veio do banco.",
+    "barrada tem de avisar e não pode gravar lista vazia por cima da já carregada."
    ],
    "doc": "Testes de `src/hooks/system/useGeoBlocking.ts` (bloqueio geográfico). A fronteira dublada é o cliente Supabase (rede/banco). O CÓDIGO REAL do hook é exercitado: o duplo só reproduz o encadeamento do PostgREST (`select().limit().single()`, `update().eq()`, `insert()`, `delete().eq()`) e devolve, por …",
    "tests": [
@@ -438736,7 +439396,8 @@
     "remove da whitelist pelo id, limpa a seleção e relê a lista",
     "remove da blacklist usando a tabela da aba ativa",
     "erro ao remover mantém o alvo selecionado e não relê a lista",
-    "useGeoBlocking — defeitos encontrados (não corrigidos neste cartão)",
+    "useGeoBlocking — leitura barrada",
+    "erro de RLS na leitura avisa e preserva a lista já carregada",
     "useGeoBlocking — ativação que trancaria o próprio admin (recusada)",
     "(a) país do próprio admin não confirmado: recusa ativar e não grava nada",
     "(b) whitelist sem o país do admin: recusa ativar e não grava",
@@ -439527,7 +440188,7 @@
   },
   "src/hooks/team-chat/useTeamConversations.ts": {
    "path": "src/hooks/team-chat/useTeamConversations.ts",
-   "lines": 140,
+   "lines": 141,
    "exports": [
     "function useTeamConversations"
    ],
@@ -439551,9 +440212,6 @@
    },
    "rpc": [
     "get_team_inbox"
-   ],
-   "channels": [
-    "team-chat-updates"
    ],
    "status_values": [
     {
@@ -440031,7 +440689,7 @@
   },
   "src/hooks/team-chat/__tests__/contratosModulo.test.ts": {
    "path": "src/hooks/team-chat/__tests__/contratosModulo.test.ts",
-   "lines": 214,
+   "lines": 218,
    "is_test": true,
    "errors": [
     "README sem a seção ",
@@ -451217,7 +451875,7 @@
   },
   "src/pages/ChatPopup.tsx": {
    "path": "src/pages/ChatPopup.tsx",
-   "lines": 372,
+   "lines": 375,
    "exports": [
     "function ChatPopup"
    ],
@@ -453917,6 +454575,15 @@
     "não altera a URL canônica /?view=multiplix"
    ]
   },
+  "src/routes/__tests__/AppRoutes.papeis.test.tsx": {
+   "path": "src/routes/__tests__/AppRoutes.papeis.test.tsx",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "AppRoutes — papéis das telas de gestão",
+    "%s segue o menu: só administrador e supervisor"
+   ]
+  },
   "src/segments/segmentRules.ts": {
    "path": "src/segments/segmentRules.ts",
    "lines": 248,
@@ -454437,7 +455104,7 @@
   },
   "src/services/fileSecurityScanner.service.ts": {
    "path": "src/services/fileSecurityScanner.service.ts",
-   "lines": 68,
+   "lines": 72,
    "exports": [
     "const FILE_SECURITY_CONTRACT",
     "type FileSecurityVerdict",
@@ -454468,8 +455135,8 @@
    "calc_fns": [
     {
      "name": "scanFileForSecurity",
-     "params": "file: Blob",
-     "body": "// Um Blob no corpo sai como application/octet-stream. const { data, error } = await supabase.functions.invoke('file-security-scanner', { body: file }); if (error) { // 422 vem com veredito no corpo; o SDK embrulha o erro e nem sempre expoe o // payload, entao a mensagem de bloqueio e generica de proposito. const contexto = (error as { context?: { status?: number } }).context; const status = contexto?.status; if (status === 422) throw new FileSecurityError('O arquivo foi bloqueado pela verificac …"
+     "params": "file: Blob, contactId?: string",
+     "body": "// Um Blob no corpo sai como application/octet-stream. // A conversa vai so para o registro de um eventual bloqueio. O nome da funcao fica // escrito por extenso: a guarda do ESTADO.md procura o chamador por ele. const { data, error } = contactId ? await supabase.functions.invoke(`file-security-scanner?contact_id=${encodeURIComponent(contactId)}`, { body: file }) : await supabase.functions.invoke('file-security-scanner', { body: file }); if (error) { // 422 vem com veredito no corpo; o SDK embru …"
     }
    ],
    "side_effects": [
@@ -454879,7 +455546,7 @@
   },
   "src/services/realtime.service.ts": {
    "path": "src/services/realtime.service.ts",
-   "lines": 227,
+   "lines": 228,
    "exports": [
     "class RealtimeService"
    ],
@@ -454913,9 +455580,6 @@
    },
    "rpc": [
     "get_inbox_contact_summaries"
-   ],
-   "channels": [
-    "chat-reactions:${messageId}"
    ],
    "params": [
     {
@@ -455209,11 +455873,12 @@
   },
   "src/services/__tests__/fileSecurityScanner.service.test.ts": {
    "path": "src/services/__tests__/fileSecurityScanner.service.test.ts",
-   "lines": 54,
+   "lines": 62,
    "is_test": true,
    "tests": [
     "scanFileForSecurity (E019)",
     "envia só os bytes do arquivo, sem nome nem caminho",
+    "informa a conversa na chamada, para o registro de bloqueio",
     "veredito limpo libera",
     "veredito não liberado lança FileSecurityError com o motivo da edge",
     "HTTP 422 vira bloqueio, não erro técnico",
@@ -473655,7 +474320,7 @@
   },
   "supabase/functions/file-security-scanner/index.test.ts": {
    "path": "supabase/functions/file-security-scanner/index.test.ts",
-   "lines": 296,
+   "lines": 348,
    "is_test": true,
    "errors": [
     "index.ts nao registrou handler via Deno.serve"
@@ -473668,6 +474333,10 @@
     {
      "name": "CHAVE",
      "value": "\"usuario:senha-sintetica-nao-vazar\""
+    },
+    {
+     "name": "CONTATO",
+     "value": "\"99999999-8888-4777-8666-555555555555\""
     }
    ],
    "rule_comments": [
@@ -473688,20 +474357,32 @@
     "file-security-scanner: antivirus fora do ar (fetch lanca) falha fechado",
     "file-security-scanner: URL sem HTTPS bloqueia e nao envia o arquivo",
     "file-security-scanner: sem configuracao libera com aviso e nao envia o arquivo",
-    "file-security-scanner: a credencial nunca sai na resposta"
+    "file-security-scanner: a credencial nunca sai na resposta",
+    "file-security-scanner: bloqueio fica registrado com usuario, conversa e assinatura",
+    "file-security-scanner: conversa invalida no pedido nao entra no registro",
+    "file-security-scanner: falha ao registrar nao libera o arquivo",
+    "file-security-scanner: arquivo limpo nao gera registro"
    ],
    "uses_service_role": true
   },
   "supabase/functions/file-security-scanner/index.ts": {
    "path": "supabase/functions/file-security-scanner/index.ts",
-   "lines": 190,
+   "lines": 231,
    "exports": [
     "type Veredito",
     "interface RespostaScanner"
    ],
+   "tables": [
+    {
+     "table": "audit_logs",
+     "op": "ref"
+    }
+   ],
    "env": [
     "CLAMAV_SCAN_AUTH",
-    "CLAMAV_SCAN_URL"
+    "CLAMAV_SCAN_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
    ],
    "enums": [
     {
@@ -473715,6 +474396,13 @@
      "value": "120"
     }
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "FOUND",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
     "Abaixo do limite de ociosidade da Edge (150 s).",
     "1. Autenticação antes de qualquer efeito (rate limit, Storage, auditoria).",
@@ -473722,7 +474410,8 @@
    ],
    "side_effects": [
     "enqueue("
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/get-call-recording/index.test.ts": {
    "path": "supabase/functions/get-call-recording/index.test.ts",
@@ -492721,10 +493410,187 @@
   }
  },
  "git": {
-  "sha": "bf8cd928631b387293b9ac17615c36c4c2709c81",
+  "sha": "f08e0707ac982f1d42905bb0d54124c329214227",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f08e0707",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)",
+    "files": [
+     "src/components/copilot/RadarPhase8to15Panel.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.cv105.test.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
+     "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
+     "src/components/inbox/__tests__/ChatPanel.atalhos-busca.test.tsx",
+     "src/components/inbox/__tests__/ChatPanel.ghost-text.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatInputArea.limite-enter.test.tsx",
+     "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx"
+    ]
+   },
+   {
+    "sha": "6c6e2840",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(email): insere link sem a janela antiga do navegador (#4599)",
+    "files": [
+     "e2e/email-navy-visual.spec.ts",
+     "src/components/gmail/EmailRichTextEditor.tsx",
+     "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx"
+    ]
+   },
+   {
+    "sha": "95eebb25",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "ci(fila): limita testes de PRs que só receberam a main (#4601)",
+    "files": [
+     ".github/workflows/auto-update-pr-branch.yml",
+     "AGENTS.md",
+     "scripts/automation.config.json",
+     "scripts/ci/freio-atualizacoes.mjs",
+     "scripts/ci/freio-atualizacoes.unit.mjs"
+    ]
+   },
+   {
+    "sha": "5436b16f",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)",
+    "files": [
+     "inventario/estado/rotas.json",
+     "src/routes/AppRoutes.tsx",
+     "src/routes/__tests__/AppRoutes.papeis.test.tsx"
+    ]
+   },
+   {
+    "sha": "b4d55496",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(followup): permite cancelar execuções pendentes ou em andamento (#4607)",
+    "files": [
+     "src/components/settings/FollowUpExecutionsHistory.tsx",
+     "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx"
+    ]
+   },
+   {
+    "sha": "d9c2551d",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(front): avisa quando a leitura falha em vez de parecer vazio (#4597)",
+    "files": [
+     "ESTADO.md",
+     "src/components/admin/VisibilityGrantsManager.tsx",
+     "src/components/contacts/ContactCRMDialog.tsx",
+     "src/components/inbox/WhisperMode.tsx",
+     "src/components/inbox/__tests__/useChatMediaSending.resolve-e-autosave.test.ts",
+     "src/components/inbox/useChatMediaSending.ts",
+     "src/components/monitoring/hooks/useMonitoringActions.ts",
+     "src/components/settings/CSATAutoConfig.tsx",
+     "src/components/settings/ChatbotL1Config.tsx",
+     "src/components/settings/FollowUpSequences.tsx",
+     "src/components/settings/SkillBasedRoutingSettings.tsx",
+     "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
+     "src/components/settings/sla/SLARuleFormDialog.tsx",
+     "src/components/talkx/useCampaignEditor.ts",
+     "src/components/ui/load-error-notice.tsx",
+     "src/hooks/analytics/useAIStats.ts",
+     "src/hooks/analytics/useAIUsageDashboard.ts",
+     "src/hooks/chat/__tests__/useNewConversation.test.tsx",
+     "src/hooks/chat/useNewConversation.ts",
+     "src/hooks/chat/useScheduledMessages.ts",
+     "src/hooks/sla/useApplicableSLA.ts",
+     "src/hooks/system/__tests__/useGeoBlocking.test.ts",
+     "src/hooks/system/useGeoBlocking.ts",
+     "src/pages/ChatPopup.tsx"
+    ]
+   },
+   {
+    "sha": "616a57a8",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(realtime): cada tela abre o próprio canal de atualização (#4592)",
+    "files": [
+     "ESTADO.md",
+     "docs/talkx/ESTADOS.md",
+     "src/components/multiplix/MultiplixMonitor.tsx",
+     "src/components/talkx/TalkXCampaignRunning.tsx",
+     "src/hooks/business/useWarRoomAlerts.ts",
+     "src/hooks/calls/useCallsKpi.ts",
+     "src/hooks/calls/useTerminoRemoto.ts",
+     "src/hooks/crm/useAgentPresence.ts",
+     "src/hooks/integrations/__tests__/useGmail.test.ts",
+     "src/hooks/integrations/useGmail.ts",
+     "src/hooks/team-chat/__tests__/contratosModulo.test.ts",
+     "src/hooks/team-chat/__tests__/useTeamChatRealtimeChannelErrors.test.tsx",
+     "src/hooks/team-chat/useTeamConversations.ts",
+     "src/services/realtime.service.ts"
+    ]
+   },
+   {
+    "sha": "e949f4bf",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): fila de denúncias de mensagens na Central de Segurança (#4609)",
+    "files": [
+     "src/components/security/MessageReportsPanel.tsx",
+     "src/components/security/SecurityView.tsx",
+     "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+     "src/components/security/__tests__/SecurityView.a11y.test.tsx",
+     "src/components/security/__tests__/SecurityView.supervisor.test.tsx",
+     "src/hooks/security/useMessageReports.ts"
+    ]
+   },
+   {
+    "sha": "ebe526f5",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(multiplix): permite renomear e excluir público salvo (#4608)",
+    "files": [
+     "docs/pendencias/exclusa-es-e-pa-blicos-salvos-f75.md",
+     "src/components/multiplix/MultiplixSavedAudiences.tsx",
+     "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
+     "src/hooks/integrations/useMultiplixSavedAudiences.ts"
+    ]
+   },
+   {
+    "sha": "311ad0a2",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(chat): navega mensagens pelo teclado (j/k, Home/End, responder e reagir) (#4371)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "ESTADO.md",
+     "src/components/inbox/chat/ChatMessagesArea.tsx",
+     "src/components/inbox/chat/MessageBubble.tsx",
+     "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx",
+     "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+     "src/hooks/chat/useChatKeyboardNavigation.ts"
+    ]
+   },
+   {
+    "sha": "45672a91",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): registro de anexo bloqueado, aviso de verificação e saúde do antivírus (#4580)",
+    "files": [
+     "ESTADO.md",
+     "docs/security/clamav/docker-compose.yml",
+     "docs/security/scanner-de-arquivos-segredo.md",
+     "src/components/inbox/ChatPanel.tsx",
+     "src/components/inbox/useFileUploadLogic.ts",
+     "src/services/__tests__/fileSecurityScanner.service.test.ts",
+     "src/services/fileSecurityScanner.service.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/file-security-scanner/index.test.ts",
+     "supabase/functions/file-security-scanner/index.ts"
+    ]
+   },
    {
     "sha": "bf8cd928",
     "date": "2026-12-26",
@@ -493059,160 +493925,59 @@
      "src/components/inbox/chat/MessageBubble.tsx",
      "src/components/inbox/chat/__tests__/MessageBubble.saveReceivedSticker.test.tsx"
     ]
-   },
-   {
-    "sha": "26584e79",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(db): pausa rotinas de expurgo (#4576)",
-    "files": [
-     "supabase/deployment-manifest.json",
-     "supabase/functions/connection-health-check/index.ts",
-     "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql"
-    ]
-   },
-   {
-    "sha": "c371e83a",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): testes usam os textos atuais da busca global e do botão de tema (#4578)",
-    "files": [
-     "e2e/navegacao-modulos.spec.ts",
-     "e2e/quick-controls-volume.spec.ts",
-     "e2e/talkx.spec.ts"
-    ]
-   },
-   {
-    "sha": "f9015e4e",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(warroom): o alerta de SLA mostrava 3.453 onde há 923 conversas (#4323)",
-    "files": [
-     "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
-     "src/hooks/business/useWarRoomAlerts.ts"
-    ]
-   },
-   {
-    "sha": "af2ac27e",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): veredito de cada consumo de CPU do banco, com o mínimo que a média escondia (#4318)",
-    "files": [
-     "docs/pendencias/consumo-de-banco-vereditos.md"
-    ]
-   },
-   {
-    "sha": "c95f488d",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(ia): busca da base de conhecimento compartilhada e ciente de SKU (IA-084) (#3887)",
-    "files": [
-     "docs/pendencias/melhorar-busca-textual-ia084.md"
-    ]
-   },
-   {
-    "sha": "d45bc253",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): refaz a auditoria técnica de 20 dimensões em 25/12 (#4572)",
-    "files": [
-     "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md",
-     "docs/audits/AUDITORIA_TECNICA_20_DIMENSOES_2026-12-25.md",
-     "docs/audits/PLANO_REMOCAO_BITRIX24_2026-11-28.md",
-     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/A-arquitetura-manutenibilidade-qualidade.md",
-     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/B-tipagem-validacao-negocio.md",
-     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/C-autenticacao-autorizacao-seguranca.md",
-     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/D-testes-cicd-operacoes.md",
-     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/E-integridade-logs-observabilidade-operacionalidade.md",
-     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/F-performance-documentacao-infraestrutura.md",
-     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/G-banco-de-dados-ao-vivo.md",
-     "docs/audits/auditoria-tecnica-20-dimensoes-anexos/README.md"
-    ]
-   },
-   {
-    "sha": "ac527161",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(plans): plano de execução em 200 etapas do inventário de pendências de 28/11 (#4573)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
-     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-     "docs/plano-execucao-2026-12-25/etapas/E001-E005_preparacao.md",
-     "docs/plano-execucao-2026-12-25/etapas/E006-E029_onda-01.md",
-     "docs/plano-execucao-2026-12-25/etapas/E030-E050_onda-02.md",
-     "docs/plano-execucao-2026-12-25/etapas/E051-E069_onda-03.md",
-     "docs/plano-execucao-2026-12-25/etapas/E070-E088_onda-04.md",
-     "docs/plano-execucao-2026-12-25/etapas/E089-E102_onda-05.md",
-     "docs/plano-execucao-2026-12-25/etapas/E103-E119_onda-06.md",
-     "docs/plano-execucao-2026-12-25/etapas/E120-E140_onda-07.md",
-     "docs/plano-execucao-2026-12-25/etapas/E141-E157_onda-08.md",
-     "docs/plano-execucao-2026-12-25/etapas/E158-E168_onda-09.md",
-     "docs/plano-execucao-2026-12-25/etapas/E169-E190_onda-10.md",
-     "docs/plano-execucao-2026-12-25/etapas/E191-E200_fechamento.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
-   },
-   {
-    "sha": "9d44599d",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(copilot): liga tom, viés e supervisor de insights do RADAR (CV-102/117/121) (#3965)",
-    "files": [
-     "src/components/copilot/RadarPhase8to15Panel.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx"
-    ]
-   },
-   {
-    "sha": "5c74bde0",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(chat): recolhe sugestões do RADAR e tira o aviso fixo sobre as mensagens (#4483)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/inbox/chat/ChatInputArea.tsx",
-     "src/components/inbox/chat/ChatMessagesArea.tsx"
-    ]
-   },
-   {
-    "sha": "d85cd2f7",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(etiquetas): E27 cor derivada do nome (fim do indigo unico no filtro) (#3941)",
-    "files": [
-     "src/lib/__tests__/tag-colors.test.ts",
-     "src/lib/tag-colors.ts"
-    ]
-   },
-   {
-    "sha": "7e7c35f2",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(ci): fila de merge volta a rodar (consulta leve e teto de PRs abertas maior) (#4567)",
-    "files": [
-     "scripts/ci/fila-merge.mjs",
-     "scripts/ci/fila-merge.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/inbox/ChatPanel.tsx",
-    2
+    "ESTADO.md",
+    6
    ],
    [
-    "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
-    2
+    "src/components/inbox/ChatPanel.tsx",
+    3
    ],
    [
     "src/components/inbox/useFileUploadLogic.ts",
+    3
+   ],
+   [
+    "src/components/copilot/RadarPhase8to15Panel.tsx",
     2
    ],
    [
-    "src/components/inbox/ForwardMessageDialog.tsx",
+    "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
     2
    ],
    [
-    "ESTADO.md",
+    "src/components/settings/FollowUpSequences.tsx",
+    2
+   ],
+   [
+    "src/components/settings/SkillBasedRoutingSettings.tsx",
+    2
+   ],
+   [
+    "src/components/settings/sla/SLARuleFormDialog.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/chat/MessageBubble.tsx",
+    2
+   ],
+   [
+    "docs/security/clamav/docker-compose.yml",
+    2
+   ],
+   [
+    "docs/security/scanner-de-arquivos-segredo.md",
+    2
+   ],
+   [
+    "src/services/__tests__/fileSecurityScanner.service.test.ts",
+    2
+   ],
+   [
+    "src/services/fileSecurityScanner.service.ts",
     2
    ],
    [
@@ -493220,59 +493985,27 @@
     2
    ],
    [
-    "src/components/copilot/RadarPhase8to15Panel.tsx",
+    "supabase/functions/file-security-scanner/index.test.ts",
     2
    ],
    [
-    "e2e/a11y-contraste.spec.ts",
+    "supabase/functions/file-security-scanner/index.ts",
+    2
+   ],
+   [
+    "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/ForwardMessageDialog.tsx",
+    2
+   ],
+   [
+    "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
     1
    ],
    [
-    "e2e/a11y-toque-44px.spec.ts",
-    1
-   ],
-   [
-    "e2e/contacts-detail.spec.ts",
-    1
-   ],
-   [
-    "e2e/contacts-snapshots.spec.ts",
-    1
-   ],
-   [
-    "scripts/supabase_snapshot/README.md",
-    1
-   ],
-   [
-    "scripts/supabase_snapshot/snapshot.py",
-    1
-   ],
-   [
-    "scripts/supabase_snapshot/test_snapshot.py",
-    1
-   ],
-   [
-    "src/components/inbox/FileUploader.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/chat/__tests__/forwardChatTransport.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/__tests__/FilesTab.encaminhar-fora-do-filtro.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/__tests__/FilesTab.figurinhas.test.tsx",
-    1
-   ],
-   [
-    "src/components/inbox/tabs/__tests__/FilesTab.test.tsx",
+    "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
     1
    ]
   ]
