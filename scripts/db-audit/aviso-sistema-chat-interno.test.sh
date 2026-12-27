@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Aviso de sistema no chat interno (20261225160000), em PostgreSQL descartavel.
+# Aviso de sistema no chat interno (20261227150000), em PostgreSQL descartavel.
 #
 # Pre-estado minimo com o formato de producao (espelho SEM dp_colaborador_id), a
 # migration aplicada duas vezes (idempotente) e o contrato: entrega, duplicado, sem
@@ -9,7 +9,7 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-migration="$repo_root/supabase/migrations/20261225160000_aviso_sistema_chat_interno.sql"
+migration="$repo_root/supabase/migrations/20261227150000_aviso_sistema_chat_interno.sql"
 postgres_image="${AVISO_SISTEMA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-aviso-sistema-test-$$"
 
@@ -77,6 +77,12 @@ INSERT INTO public.profiles (user_id, email) SELECT id, email FROM auth.users;
 UPDATE public.profiles SET email = 'ana@example.com' WHERE user_id = '00000000-0000-0000-0000-0000000000b2';
 SQL
 
+# Sem o lote que arquiva grupo (20261227110000), a migration se recusa a entrar.
+if saida="$(psql_in < "$migration" 2>&1)"; then fail 'aplicou sem a coluna archived_at'; fi
+[[ "$saida" == *'aplique antes a 20261227110000'* ]] || fail "recusa sem o motivo: $saida"
+printf '[PASS] recusa entrar antes do lote que arquiva grupo\n'
+psql_in -c 'ALTER TABLE public.team_conversations ADD COLUMN archived_at timestamptz, ADD COLUMN archived_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL' >/dev/null
+
 psql_in < "$migration" >/dev/null
 psql_in < "$migration" >/dev/null 2>&1 || fail 'migration nao e reaplicavel'
 printf '[PASS] migration aplica e reaplica\n'
@@ -108,5 +114,24 @@ expect 'outra pessoa nao ve o aviso alheio' 1 "$(as_user "$BIA" 'SELECT count(*)
 expect_error 'mensagem sem remetente so como aviso' team_messages_sem_remetente_so_aviso sql "INSERT INTO public.team_messages (conversation_id, content) SELECT id, 'x' FROM public.team_conversations LIMIT 1"
 expect_error 'canal nao pode ser apagado' canal_de_avisos_nao_pode_ser_apagado sql 'DELETE FROM public.team_conversations'
 expect_error 'canal e individual' canal_de_avisos_e_individual sql "INSERT INTO public.team_conversation_members (conversation_id, profile_id) SELECT c.conversation_id, p.id FROM public.team_notice_channels c JOIN public.profiles p ON p.id <> c.profile_id LIMIT 1"
+
+# O canal de avisos nao some da lista: arquivar e sair sao recusados; se alguem arquivar por
+# fora, o proximo aviso reabre.
+expect_error 'canal nao se arquiva' canal_de_avisos_nao_pode_ser_arquivado sql 'UPDATE public.team_conversations SET archived_at = now()'
+expect_error 'ninguem sai do canal' canal_de_avisos_nao_permite_sair sql 'DELETE FROM public.team_conversation_members'
+expect 'aviso ainda nao lido' entregue "$(aviso k5 ana@example.com)"
+contador() { as_user "$ANA" 'SELECT coalesce(sum(unread_count),0) FROM public.get_team_unread_counts()' | tail -n1; }
+expect 'conta na lista e no contador' '1|1' "$(nao_lidas "$ANA")|$(contador)"
+sql "ALTER TABLE public.team_conversations DISABLE TRIGGER team_notice_channel_block_archive_trig; UPDATE public.team_conversations SET archived_at = now(); ALTER TABLE public.team_conversations ENABLE TRIGGER team_notice_channel_block_archive_trig" >/dev/null
+expect 'arquivado por fora some da lista e do contador' '0|0' "$(nao_lidas "$ANA")|$(contador)"
+expect 'aviso novo entrega' entregue "$(aviso k6 ana@example.com)"
+expect 'e reabre o canal com os dois avisos' '2|2' "$(nao_lidas "$ANA")|$(contador)"
+
+# Grupo comum continua podendo ser arquivado e abandonado.
+sql "INSERT INTO public.team_conversations (id, type, name) VALUES ('00000000-0000-0000-0000-00000000c001','group','Obra')" >/dev/null
+sql "INSERT INTO public.team_conversation_members (conversation_id, profile_id) SELECT '00000000-0000-0000-0000-00000000c001', id FROM public.profiles" >/dev/null
+sql "DELETE FROM public.team_conversation_members WHERE conversation_id = '00000000-0000-0000-0000-00000000c001' AND profile_id = (SELECT id FROM public.profiles WHERE user_id = '$ANA')" >/dev/null
+sql "UPDATE public.team_conversations SET archived_at = now() WHERE id = '00000000-0000-0000-0000-00000000c001'" >/dev/null
+expect 'grupo comum arquiva e deixa sair' "2|t" "$(sql "SELECT (SELECT count(*) FROM public.team_conversation_members WHERE conversation_id = c.id) || '|' || CASE WHEN archived_at IS NOT NULL THEN 't' ELSE 'f' END FROM public.team_conversations c WHERE id = '00000000-0000-0000-0000-00000000c001'")"
 
 printf 'aviso de sistema no chat interno: contrato OK\n'

@@ -42,6 +42,9 @@ Consultar estado (não grava): `{"acao":"consultar","chave_de_repeticao":"...","
 | 401 | `nao_autorizado` | assinatura, carimbo (±5 min) ou sistema |
 | 503 | `indisponivel` | repita depois, com a mesma chave |
 
+`entregue` quer dizer que a pessoa tem onde ver: o canal "Avisos do sistema" não pode ser arquivado nem
+abandonado, e um aviso novo o reabre se alguém o arquivar direto no banco.
+
 Repetir a chamada é seguro. A cada tentativa gere carimbo e assinatura novos.
 
 ## Segredo
