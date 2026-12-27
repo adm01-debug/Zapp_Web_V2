@@ -36,6 +36,7 @@ test.describe('Rede fechada com sessão falsa', () => {
       expect(resposta.status, caminho).toBe(401);
       expect(resposta.corpo, caminho).toContain(REDE_FECHADA);
     }
+    expect(await page.evaluate(PEDIR, `${SUPABASE_URL}/auth/v1/health`)).toEqual({ status: 200, corpo: JSON.stringify({ description: REDE_FECHADA }) });
     expect(test.info().annotations).toContainEqual({ type: 'pedido barrado', description: 'GET /rest/v1/tabela_nova' });
   });
 

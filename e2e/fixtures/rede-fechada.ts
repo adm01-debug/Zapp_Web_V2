@@ -1,12 +1,13 @@
 /**
  * Rede fechada para toda spec com sessão FALSA: nada chega à Supabase de produção.
  *
- * Medido em 21 e 22/12/2026: parte das specs simulava só algumas rotas, e o resto saía para a produção
- * com um token sem assinatura. Voltava tudo 401, mas cada caso abria um websocket e gastava conexão no
- * mesmo banco que atende os clientes.
+ * Medido em 22/12/2026, nos registros da produção: 129.614 pedidos do dia vieram de `localhost:5173`,
+ * mais da metade do total. Parte das specs simulava só algumas rotas, e o resto saía com um token sem
+ * assinatura. Voltava tudo 401, e cada caso ainda abria um websocket no mesmo banco que atende os
+ * clientes.
  *
- * A resposta aqui é a que a produção já dava a esse token: 401. A spec não vê diferença; só o pedido
- * deixa de sair. A trava fica no CONTEXTO: o Playwright consulta antes as rotas da página
+ * A resposta aqui é a que a produção já dava a esse token: 401, e 200 na sonda de saúde. A spec não vê
+ * diferença; só o pedido deixa de sair. A trava fica no CONTEXTO: o Playwright consulta antes as rotas da página
  * (`page.route`), então os mocks de cada spec continuam valendo, em qualquer ordem de registro.
  */
 import { test, type BrowserContext } from '@playwright/test';
@@ -23,12 +24,14 @@ export async function fecharRedeReal(context: BrowserContext): Promise<void> {
   const anotados = new Set<string>();
   const { annotations } = test.info();
   await context.route((url) => url.hostname.endsWith('.supabase.co'), async (route) => {
-    const pedido = `${route.request().method()} ${new URL(route.request().url()).pathname}`;
+    const { pathname } = new URL(route.request().url());
+    const saude = pathname === '/auth/v1/health';
+    const pedido = `${route.request().method()} ${pathname}`;
     await route.fulfill({
-      status: 401,
+      status: saude ? 200 : 401,
       contentType: 'application/json',
       headers: { 'access-control-allow-origin': '*' },
-      body: JSON.stringify({ code: 'PGRST301', message: REDE_FECHADA, details: null, hint: null }),
+      body: JSON.stringify(saude ? { description: REDE_FECHADA } : { code: 'PGRST301', message: REDE_FECHADA, details: null, hint: null }),
     }).catch(() => undefined); // página fechada no meio do pedido
     if (anotados.has(pedido)) return;
     anotados.add(pedido);
