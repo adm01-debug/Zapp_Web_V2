@@ -48,8 +48,8 @@ export interface DesempenhoPorProvedor {
   sucessos: number;
   falhas: number;
   fallbacks: number;
-  /** Sucessos / (sucessos + falhas). Fallback conta como atendimento, não como desfecho próprio. */
-  disponibilidade: number;
+  /** Sucessos / (sucessos + falhas). Fallback conta como atendimento, não como desfecho próprio; só fallback = `null`, não 0%. */
+  disponibilidade: number | null;
   p50: number | null;
   semMedicao: number;
 }
@@ -82,7 +82,7 @@ export function agregarPorProvedor(logs: UsageLog[]): DesempenhoPorProvedor[] {
         sucessos,
         falhas,
         fallbacks,
-        disponibilidade: comDesfecho > 0 ? Math.round((sucessos / comDesfecho) * 100) : 0,
+        disponibilidade: comDesfecho > 0 ? Math.round((sucessos / comDesfecho) * 100) : null,
         p50: percentil(duracoes, 0.5),
         semMedicao: itens.length - duracoes.length,
       };

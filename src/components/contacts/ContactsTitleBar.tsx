@@ -64,7 +64,7 @@ export function ContactsTitleBar({
         {onOpenTrash && (
           <Button
             onClick={onOpenTrash}
-            title="Contatos excluídos nos últimos 30 dias"
+            title="Contatos excluídos, que podem ser restaurados"
             className="h-10 rounded-lg text-sm font-medium gap-2 bg-transparent border border-[hsl(var(--contacts-line))] text-foreground hover:bg-[hsl(var(--contacts-raised))]"
           >
             <Trash2 className="w-[18px] h-[18px]" aria-hidden="true" />

@@ -85,6 +85,14 @@ describe('IA-057 — desempenho por provedor', () => {
     expect(semDuracao[0].disponibilidade).toBe(0);
   });
 
+  it('provedor que só atendeu como reserva não vira 0% de disponibilidade', () => {
+    const soReserva = agregarPorProvedor([
+      { ...chamada('10', 'google', 'fallback', 120), metadata: { provider_type: 'google' } },
+    ] as unknown as Log[]);
+    expect(soReserva[0].fallbacks).toBe(1);
+    expect(soReserva[0].disponibilidade).toBeNull();
+  });
+
   it('mostra a tabela por provedor no painel', async () => {
     renderizar();
     const tabela = await screen.findByRole('table');
