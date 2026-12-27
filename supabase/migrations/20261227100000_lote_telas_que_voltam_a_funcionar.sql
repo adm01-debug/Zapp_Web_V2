@@ -1235,9 +1235,7 @@ $agenda$;
 --
 -- MEDIDO EM PRODUCAO (21/12/2026, so leitura)
 --   email_attachments: 84.790 linhas para 245 e-mails = 346,1 por mensagem
---   pior mensagem: 485e1be4-e154-41ec-ade4-e15b14b64ccc, 10.328 linhas para 2
---     arquivos
---   outra: 4e1d6b46..., 5.233 copias de cada um dos 3 arquivos
+--   a pior mensagem tem 10.328 linhas para 2 arquivos
 --
 -- O `partId` da parte MIME, ao contrario, e fixo para a mensagem: identifica a
 -- posicao da parte na arvore MIME, que nao muda depois que a mensagem foi
@@ -1275,7 +1273,7 @@ ALTER TABLE public.email_attachments
   ADD COLUMN IF NOT EXISTS gmail_part_id text;
 
 COMMENT ON COLUMN public.email_attachments.gmail_part_id IS
-  'partId da parte MIME no Gmail: fixo para a mensagem, ao contrario de gmail_attachment_id, que muda a cada messages.get. E a chave de upsert dos anexos. NULL nas linhas gravadas antes de 20261219346000.';
+  'partId da parte MIME no Gmail: fixo para a mensagem, ao contrario de gmail_attachment_id, que muda a cada messages.get. E a chave de upsert dos anexos. NULL nas linhas gravadas antes de 20261227100000.';
 
 CREATE UNIQUE INDEX IF NOT EXISTS email_attachments_part_unico
   ON public.email_attachments (email_message_id, gmail_part_id);
