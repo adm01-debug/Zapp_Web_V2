@@ -31,9 +31,13 @@ export function perfilDaSessaoQuery(userId: string) {
   };
 }
 
+/** Perfil do usuário logado quando o id já é conhecido (`useAuth`); `null` se a leitura falhar. */
+export function lerPerfilDaSessao(userId: string): Promise<Profile | null> {
+  return queryClient.fetchQuery(perfilDaSessaoQuery(userId)).catch(() => null);
+}
+
 /** Perfil do usuário logado, ou `null` sem sessão/sem leitura. */
 export async function obterPerfilDaSessao(): Promise<Profile | null> {
   const { data: { user } } = await obterUsuarioDaSessao();
-  if (!user) return null;
-  return queryClient.fetchQuery(perfilDaSessaoQuery(user.id)).catch(() => null);
+  return user ? lerPerfilDaSessao(user.id) : null;
 }

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, lazy, Suspense, useReducer, useCallback, useMemo, startTransition } from 'react';
 import { log } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
+import { lerPerfilDaSessao } from '@/lib/sessaoDoUsuario';
 import { createStorageObjectId, removeStoredObjectBestEffort, sanitizeStorageFileName } from '@/lib/storage_object_upload';
 import { scanFileForSecurity } from '@/services/fileSecurityScanner.service';
 import { Conversation, Message } from '@/types/chat';
@@ -149,8 +150,8 @@ function useLoggedAgentIdentity(): { identity: LoggedAgentIdentity | null; resol
         setResolved(true);
       }
       try {
-        const { data } = await supabase.from('profiles').select('name').eq('user_id', userId).maybeSingle();
-        const name = data?.name || fallbackName;
+        const perfil = await lerPerfilDaSessao(userId);
+        const name = perfil?.name || fallbackName;
         if (!cancelled && mine === seq) {
           setIdentity((prev) => (prev?.userId === userId && prev.name === name ? prev : { userId, name }));
         }

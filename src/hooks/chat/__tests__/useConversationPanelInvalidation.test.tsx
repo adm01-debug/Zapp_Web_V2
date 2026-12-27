@@ -176,6 +176,28 @@ describe('useConversationPanelInvalidation', () => {
     expect(spy).toHaveBeenCalledTimes(4);
   });
 
+  it('recibo (status/is_read) de mensagem já carregada não refaz o painel; edição refaz', async () => {
+    const { spy, wrapper } = setup();
+    h.fetchMessages.mockResolvedValue({ data: [messageRow()], error: null });
+    const { result } = renderHook(() => useMessages({ contactId: CONTACT }), { wrapper });
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(result.current.messages).toHaveLength(1);
+
+    act(() => {
+      realtimeConfig().onUpdate(payload('UPDATE', { id: 'm1' }, messageRow({ status: 'delivered' })));
+      realtimeConfig().onUpdate(payload('UPDATE', { id: 'm1' }, messageRow({ status: 'read', is_read: true })));
+      vi.advanceTimersByTime(CONVERSATION_PANEL_INVALIDATION_WINDOW_MS);
+    });
+    expect(spy).not.toHaveBeenCalled();
+    expect(result.current.messages[0].status).toBe('read');
+
+    act(() => {
+      realtimeConfig().onUpdate(payload('UPDATE', { id: 'm1' }, messageRow({ content: 'corrigida', is_edited: true })));
+      vi.advanceTimersByTime(CONVERSATION_PANEL_INVALIDATION_WINDOW_MS);
+    });
+    expect(sorted(invalidatedKeys(spy))).toEqual(expectedFor(CONTACT));
+  });
+
   it('UPDATE e DELETE também invalidam (DELETE sem colunas além da PK usa o contato aberto)', () => {
     const { spy, wrapper } = setup();
     h.fetchMessages.mockResolvedValue({ data: [], error: null });
