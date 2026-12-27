@@ -107,7 +107,7 @@ export const PRESETS_DO_PRODUTO = {
   excluirTemplate: {
     title: 'Excluir Template', subtitle: 'Excluir template',
     description: 'Tem certeza que deseja excluir o template {nome}?',
-    consequence: 'O template será excluído permanentemente.',
+    consequence: 'O template sai da lista e fica em Arquivados, com o histórico. Dá para restaurar.',
     tone: 'danger', icon: Trash2, iconColor: 'red',
     confirmLabel: 'Excluir', cancelLabel: 'Cancelar',
   },
