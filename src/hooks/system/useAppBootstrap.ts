@@ -3,7 +3,8 @@ import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-quer
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { configuracoesQuery } from '@/lib/configuracoesDoUsuario';
-import type { AppRole } from '@/services/role.service';
+import { queryClient as sessionQueryClient } from '@/lib/queryClient';
+import { RoleService, type AppRole } from '@/services/role.service';
 
 /**
  * Boot do app em UMA chamada (RPC `app_bootstrap`, migration 20261015223614).
@@ -129,28 +130,43 @@ export function seedAppBootstrapCaches(
   }
 }
 
+/** Consulta do boot: uma só para os hooks e para quem lê fora do React. */
+function appBootstrapQuery(queryClient: QueryClient, userId: string | null) {
+  return {
+    queryKey: appBootstrapQueryKey(userId),
+    queryFn: async (): Promise<AppBootstrapData> => {
+      const data = await fetchAppBootstrap();
+      // Hidrata ANTES de resolver: quando o consumidor vir o `data` do boot, a
+      // chave ['user-roles', userId] ja esta fresca e nao dispara a leitura
+      // direta de user_roles (era essa a segunda requisicao do boot).
+      if (userId) seedAppBootstrapCaches(queryClient, userId, data);
+      return data;
+    },
+    staleTime: APP_BOOTSTRAP_STALE_TIME_MS,
+    // Sem retry: o boot nao segura a tela. Se o RPC falhar, o caminho antigo
+    // (leitura direta + checagens nomeadas) assume na hora e o erro fica
+    // exposto em `bootstrapError`.
+    retry: 0,
+  };
+}
+
+/** Papeis do usuario logado para quem roda antes da tela (monitores, ligacoes): espera o boot em vez de consultar user_roles por conta propria. */
+export async function lerPapeisDaSessao(userId: string): Promise<AppRole[]> {
+  try {
+    return (await sessionQueryClient.fetchQuery(appBootstrapQuery(sessionQueryClient, userId))).roles;
+  } catch {
+    return RoleService.fetchUserRoles(userId);
+  }
+}
+
 export function useAppBootstrap() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const userId = user?.id ?? null;
 
   const query = useQuery({
-    queryKey: appBootstrapQueryKey(userId),
-    queryFn: async ({ queryKey }) => {
-      const data = await fetchAppBootstrap();
-      // Hidrata ANTES de resolver: quando o consumidor vir o `data` do boot, a
-      // chave ['user-roles', userId] ja esta fresca e nao dispara a leitura
-      // direta de user_roles (era essa a segunda requisicao do boot).
-      const alvo = queryKey[1];
-      if (typeof alvo === 'string') seedAppBootstrapCaches(queryClient, alvo, data);
-      return data;
-    },
+    ...appBootstrapQuery(queryClient, userId),
     enabled: !!userId,
-    staleTime: APP_BOOTSTRAP_STALE_TIME_MS,
-    // Sem retry: o boot nao segura a tela. Se o RPC falhar, o caminho antigo
-    // (leitura direta + checagens nomeadas) assume na hora e o erro fica
-    // exposto em `bootstrapError`.
-    retry: 0,
     // Sem isto, cada componente que monta refaz a consulta que falhou: a rota voltava para
     // "Verificando acesso", desmontava a tela, montava de novo e pedia tudo outra vez — um
     // laço (197 montagens por minuto) justamente quando o banco está lento.
