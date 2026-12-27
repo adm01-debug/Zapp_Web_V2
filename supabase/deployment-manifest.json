@@ -676,8 +676,8 @@
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/retomada.ts",
-      "bytes": 10263,
-      "sha256": "3e84167ba87c4b426d902c18a90a94940c0002db0a625728c98950d2a76e16d7"
+      "bytes": 11135,
+      "sha256": "411d90f27cfdcb14b84e61c30ccbbfebb3a332d7ecef3ee31df9822dccb6a5d1"
     },
     {
       "path": "supabase/functions/ai-usage-outbox-drain/index.ts",
@@ -1690,7 +1690,7 @@
       "name": "ai-transcribe-audio",
       "entrypoint": "supabase/functions/ai-transcribe-audio/index.ts",
       "verify_jwt": true,
-      "source_sha256": "174735c0d7870adc6896aa76ea6a693084384717594e43d38ae0be1377b8acf5",
+      "source_sha256": "689b0bdabe4be065394591246a437a1753ee374e7c1ff20508427b78a8d5647a",
       "source_files": [
         "supabase/functions/_shared/ai-audio-authz.ts",
         "supabase/functions/_shared/ai-auth.ts",
@@ -3684,5 +3684,5 @@
       ]
     }
   ],
-  "manifest_sha256": "cc56edde4ceba7e6dea374fcbe29576b8c82cfa69bd5d36d2a5a16c7b593d2ca"
+  "manifest_sha256": "506b3c091be64a2010cac33d1419fbc3767d46318f17b696683fc4b37138ca3b"
 }
