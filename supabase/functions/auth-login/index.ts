@@ -5,9 +5,9 @@ import {
   jsonResponse,
   requireEnv,
   Logger,
-  getClientIP,
   sanitizeString,
 } from "../_shared/validation.ts";
+import { getRealClientIp } from "../_shared/client-ip.ts";
 import {
   resolveNetworkPolicy,
   networkPolicyDenialResponse,
@@ -111,7 +111,9 @@ export interface AuthLoginDeps {
 }
 
 // Limites hardcoded atuais (fallback quando não há regra ativa de rate limit).
-const IP_LIMIT_DEFAULT_MAX = 10; // requisições por IP
+// 60/min: o escritório inteiro sai por um IP só. Quem segura a adivinhação de
+// senha é o lockout por e-mail (5 falhas).
+const IP_LIMIT_DEFAULT_MAX = 60; // requisições por IP
 const IP_LIMIT_DEFAULT_WINDOW_SECONDS = 60; // 60_000 ms
 const EMAIL_LIMIT_MAX = 20; // requisições por e-mail (guarda de lockout por conta)
 const EMAIL_LIMIT_WINDOW_SECONDS = 60;
@@ -222,7 +224,7 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
       // painel "Bloqueios de login". Só a negação por política (403) loga; o 503 de
       // decisão não. Best-effort: falha de log não muda a resposta ao cliente.
       if (policy.status === 403) {
-        const blockIp = getClientIP(req);
+        const blockIp = getRealClientIp(req);
         const { error: logBlockError } = await deps.admin.rpc("log_login_block", {
           p_email: null,
           p_ip: blockIp === "unknown" ? null : blockIp,
@@ -235,7 +237,7 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
       return networkPolicyDenialResponse(policy, req);
     }
 
-    const ip = getClientIP(req);
+    const ip = getRealClientIp(req);
 
     // Corpo lido depois da política e antes do gate: corpo inválido conta só o
     // IP (p_email=null), como o rate limit por IP que já corria antes do parse.
@@ -268,7 +270,7 @@ export async function handleLogin(req: Request, deps: AuthLoginDeps): Promise<Re
     // Uma ida ao banco: a RPC decide bloqueio da conta ANTES de consumir
     // contadores, depois aplica o teto de IP e o de e-mail na mesma transação.
     // O limite configurável de `auth-login` prevalece; os defaults passados à
-    // política (10/60s) e o hardcoded de e-mail (20/60s) são os parâmetros.
+    // política (60/60s) e o hardcoded de e-mail (20/60s) são os parâmetros.
     const { data: gateData, error: gateError } = await deps.admin.rpc("consume_login_gate", {
       p_email: invalidBody ? null : email,
       p_ip: ip,

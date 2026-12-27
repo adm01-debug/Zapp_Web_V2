@@ -123,7 +123,7 @@ export function ElevenLabsDialogue() {
                       ))}
                     </SelectContent>
                   </Select>
-                  <Textarea
+                  <Textarea aria-label="Digite a fala do personagem"
                     value={line.text}
                     onChange={e => updateLine(line.id, 'text', e.target.value)}
                     placeholder="Digite a fala do personagem..."

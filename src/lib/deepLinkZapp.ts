@@ -11,6 +11,12 @@
 /** Teto do texto que o emissor codifica na URL. */
 export const DEEP_LINK_TEXTO_MAX = 2000;
 
+/** Teto do endereço que entrega o rascunho (`draft_url`). */
+export const DEEP_LINK_RASCUNHO_URL_MAX = 2000;
+
+/** Espera máxima pelo rascunho: o link não pode travar a abertura da conversa. */
+export const DEEP_LINK_RASCUNHO_TIMEOUT_MS = 5000;
+
 /** Teto de grupos por link: um broadcast maior que isso é erro do emissor. */
 export const DEEP_LINK_GRUPOS_MAX = 50;
 
@@ -20,6 +26,8 @@ export interface DestinoDeepLinkZapp {
   /** Ids (`whatsapp_groups.id`) do broadcast, já validados e sem repeti??o. */
   grupos: string[];
   texto: string | null;
+  /** Endereço de onde o Zapp busca o rascunho — só usado quando não há `texto`. */
+  rascunhoUrl: string | null;
   origem: string | null;
   ref: string | null;
 }
@@ -59,13 +67,36 @@ export function normalizarTextoDeepLink(bruto: string | null | undefined): strin
   return texto.slice(0, DEEP_LINK_TEXTO_MAX);
 }
 
+/**
+ * Endereço de onde buscar o rascunho: `draft_url` (ou `rascunho_url`).
+ *
+ * Só HTTPS, com teto de tamanho. O texto integral na URL vaza o conteúdo da
+ * cobrança para o histórico do navegador e para o log de quem clica — o emissor
+ * (Promo Finance) troca o `texto` por um endereço que devolve `{ texto }` para
+ * quem está autenticado. A validação de host fica com quem faz o pedido
+ * (`EntradaDeepLinkZapp`), que conhece a origem do link.
+ */
+export function normalizarRascunhoUrlDeepLink(bruto: string | null | undefined): string | null {
+  const valor = String(bruto ?? '').trim();
+  if (!valor || valor.length > DEEP_LINK_RASCUNHO_URL_MAX) return null;
+  let url: URL;
+  try {
+    url = new URL(valor);
+  } catch {
+    return null;
+  }
+  return url.protocol === 'https:' ? url.toString() : null;
+}
+
 /** Destino completo a partir da query (`window.location.search` ou só `?a=b`). */
 export function lerDestinoDeepLink(search: string): DestinoDeepLinkZapp {
   const params = new URLSearchParams(search.startsWith('?') ? search : `?${search}`);
+  const rascunhoUrl = normalizarRascunhoUrlDeepLink(params.get('draft_url') ?? params.get('rascunho_url'));
   return {
     telefone: normalizarTelefoneDeepLink(params.get('telefone')),
     grupos: normalizarGruposDeepLink(params.get('grupos')),
     texto: normalizarTextoDeepLink(params.get('texto')),
+    rascunhoUrl,
     origem: params.get('origem')?.trim() || null,
     ref: params.get('ref')?.trim() || null,
   };
@@ -85,6 +116,8 @@ export function temDestinoDeepLink(search: string): boolean {
  */
 export function urlSemDestinoDeepLink(href: string): string {
   const url = new URL(href);
-  for (const chave of ['telefone', 'grupos', 'texto', 'origem', 'ref']) url.searchParams.delete(chave);
+  for (const chave of ['telefone', 'grupos', 'texto', 'draft_url', 'rascunho_url', 'origem', 'ref']) {
+    url.searchParams.delete(chave);
+  }
   return url.toString();
 }

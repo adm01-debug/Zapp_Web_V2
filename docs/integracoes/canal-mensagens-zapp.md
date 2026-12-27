@@ -119,11 +119,15 @@ consumidor ve na resposta o que nao saiu e por que.
 `external_message_log (request_id, recipient_ref)` e unico. A primeira chamada
 reivindica a linha (lease de 5 min) e envia; repetir com o mesmo `request_id`:
 
-| Estado da linha | Resultado |
+| Estado da linha | Resultado no destinatario |
 |---|---|
-| `sent` | `duplicate` / `sent_before` — nao reenvia |
-| `sending` recente | `failed` / `in_flight` — outra chamada esta enviando |
+| `sent` | `failed`, `error_code: "duplicate"`, `duplicate_state: "sent"` — ja enviada, nao reenvia |
+| `sending` recente | `failed`, `error_code: "duplicate"`, `duplicate_state: "sending"` — outra chamada esta enviando |
 | `failed` ou lease vencido | a **mesma** linha e reaberta e o envio acontece |
+
+So de como entregue o `duplicate_state: "sent"`; com `"sending"`, pergunte de
+novo depois. O contador `duplicate` do topo da resposta fica em 0: as repeticoes
+contam em `failed`.
 
 Sem `request_id` a edge gera um e a retentativa duplica — mande sempre um id
 estavel (id do orcamento, id do alerta, data do fechamento).

@@ -87,13 +87,17 @@ export default defineConfig(({ mode }) => {
               // (jspdf, mapbox) o arrasta e o entry passa a pre-carregar esse grupo.
               { name: "vendor-core", priority: 100,
                 test: /(node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run)[\\/]|vite[\\/]preload-helper)/ },
-              // lucide-react NAO tem grupo proprio de proposito: um grupo unico
-              // funde icones alcancados estaticamente (entry) com os alcancados
-              // so por import() dinamico no MESMO chunk - qualquer icone estatico
-              // torna o chunk inteiro inicial e import() de mapas de icones
-              // (catalogCategoryIcons.ts) arrastaria tudo para o first paint
-              // (152 KB gzip; estourou o budget de 350 KB no PR #415). Sem grupo,
-              // cada icone segue a alcancabilidade do seu importador.
+              // Icones (lucide-react): DOIS grupos, separados por alcancabilidade.
+              // Um grupo unico funde os icones do entry com os que so telas lazy usam e
+              // leva todos para o first paint (152 KB gzip no PR #415); sem grupo, cada
+              // icone vira um arquivo de ~200 bytes que mal comprime (222 arquivos).
+              // `$initial` = alcancado estaticamente pelo entry: so esses vao no boot; o
+              // resto e um arquivo unico, baixado na primeira tela e depois do cache.
+              // Medido em 27/12/2026: total 4281,2 -> 4200,5 KB e JS inicial 300,7 ->
+              // 297,8 KB gzip. `vendor-icons-lazy` nao pode aparecer entre os iniciais do
+              // bundle-budget.
+              { name: "vendor-icons", priority: 51, tags: ["$initial"], test: /node_modules[\\/]lucide-react[\\/]/ },
+              { name: "vendor-icons-lazy", priority: 50, test: /node_modules[\\/]lucide-react[\\/]/ },
               // Data layer
               { name: "vendor-data", priority: 90,
                 test: /node_modules[\\/](@tanstack[\\/]react-query|@supabase[\\/]supabase-js)[\\/]/ },

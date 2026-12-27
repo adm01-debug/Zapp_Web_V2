@@ -9,6 +9,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 
 export type SuggestionPath = 'avancar' | 'descobrir' | 'relacionar';
 
@@ -118,7 +119,7 @@ export function useLiveSuggestions(sessionId: string | null, onNewInsight?: () =
   useEffect(() => {
     if (!sessionId) return;
     const channel = supabase
-      .channel(`copilot_insights:${sessionId}`)
+      .channel(uniqueRealtimeTopic(`copilot_insights:${sessionId}`))
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'copilot_insights', filter: `session_id=eq.${sessionId}` },
