@@ -5185,7 +5185,7 @@
   {
    "arquivo": "scripts/vercel/verify-release-targets.mjs",
    "descricao": null,
-   "linhas": 259,
+   "linhas": 272,
    "env": [],
    "npm_scripts": [],
    "workflows": [

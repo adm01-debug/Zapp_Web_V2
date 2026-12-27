@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "87c6814e8e6cc38d0d1fb41680e08cb8ec041037",
+  "sha": "0306a25cc698649c992ea956a67119597c9ca727",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 07:12 UTC",
-  "files_total": 15561,
-  "code_files": 8967,
-  "code_lines": 1351536
+  "generated_at": "2026-12-27 16:11 UTC",
+  "files_total": 15562,
+  "code_files": 8968,
+  "code_lines": 1351615
  },
  "version": "1.3.2",
- "facts_hash": "e9e55e4ac9e7f278",
+ "facts_hash": "aefe317bce565e3d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -375,7 +375,7 @@
    ".sql": 3224,
    ".tsx": 2766,
    ".ts": 2334,
-   ".mjs": 517,
+   ".mjs": 518,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -93619,8 +93619,8 @@
   },
   {
    "module": "scripts",
-   "files": 527,
-   "lines": 111733,
+   "files": 528,
+   "lines": 111812,
    "tables": [
     "a",
     "alem_do_limite",
@@ -109337,6 +109337,14 @@
    {
     "file": "scripts/ci/verify-release-targets-dominio.unit.mjs",
     "msg": "url inesperada: ${url}"
+   },
+   {
+    "file": "scripts/ci/verify-release-targets-pausado.unit.mjs",
+    "msg": "fetch failed"
+   },
+   {
+    "file": "scripts/ci/verify-release-targets-pausado.unit.mjs",
+    "msg": "nao deveria esperar"
    },
    {
     "file": "scripts/ci/verify-release-targets-sucessor.unit.mjs",
@@ -350121,6 +350129,14 @@
     "Headers que o projeto V2 publica (vercel.json). A virada do dominio nao pode"
    ]
   },
+  "scripts/ci/verify-release-targets-pausado.unit.mjs": {
+   "path": "scripts/ci/verify-release-targets-pausado.unit.mjs",
+   "lines": 66,
+   "errors": [
+    "fetch failed",
+    "nao deveria esperar"
+   ]
+  },
   "scripts/ci/verify-release-targets-sucessor.unit.mjs": {
    "path": "scripts/ci/verify-release-targets-sucessor.unit.mjs",
    "lines": 52,
@@ -356136,7 +356152,7 @@
   },
   "scripts/vercel/verify-release-targets.mjs": {
    "path": "scripts/vercel/verify-release-targets.mjs",
-   "lines": 259,
+   "lines": 272,
    "exports": [
     "const TARGETS",
     "function parseArgs",
@@ -494645,10 +494661,22 @@
   }
  },
  "git": {
-  "sha": "87c6814e8e6cc38d0d1fb41680e08cb8ec041037",
+  "sha": "0306a25cc698649c992ea956a67119597c9ca727",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0306a25c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): verificação de publicação olha o projeto certo e diz quando está pausado (#4650)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/ci/verify-release-targets-pausado.unit.mjs",
+     "scripts/vercel/README.md",
+     "scripts/vercel/verify-release-targets.mjs"
+    ]
+   },
    {
     "sha": "87c6814e",
     "date": "2026-12-27",
@@ -495163,27 +495191,16 @@
      "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
      "src/hooks/integrations/useMultiplixSavedAudiences.ts"
     ]
-   },
-   {
-    "sha": "311ad0a2",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(chat): navega mensagens pelo teclado (j/k, Home/End, responder e reagir) (#4371)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "ESTADO.md",
-     "src/components/inbox/chat/ChatMessagesArea.tsx",
-     "src/components/inbox/chat/MessageBubble.tsx",
-     "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx",
-     "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
-     "src/hooks/chat/useChatKeyboardNavigation.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "ESTADO.md",
-    4
+    3
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "src/components/automations/AutomationsManager.tsx",
@@ -495238,27 +495255,23 @@
     2
    ],
    [
+    "scripts/ci/verify-release-targets-pausado.unit.mjs",
+    1
+   ],
+   [
+    "scripts/vercel/README.md",
+    1
+   ],
+   [
+    "scripts/vercel/verify-release-targets.mjs",
+    1
+   ],
+   [
     "src/components/admin/AdminView.tsx",
     1
    ],
    [
     "src/components/ai/ChurnPredictionDashboard.tsx",
-    1
-   ],
-   [
-    "src/components/contacts/ContactsTitleBar.tsx",
-    1
-   ],
-   [
-    "src/components/queues/SLADashboard.tsx",
-    1
-   ],
-   [
-    "src/components/admin/GmailWebhookMonitor.tsx",
-    1
-   ],
-   [
-    "src/components/admin/SearchInsightsView.tsx",
     1
    ]
   ]

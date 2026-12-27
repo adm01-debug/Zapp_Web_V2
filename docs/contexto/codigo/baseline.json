@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "87c6814e8e6cc38d0d1fb41680e08cb8ec041037",
+  "commit": "0306a25cc698649c992ea956a67119597c9ca727",
   "branch": "main",
-  "data_commit": "2026-12-27T07:09:41Z",
+  "data_commit": "2026-12-27T13:45:33Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0306a25c",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): verificação de publicação olha o projeto certo e diz quando está pausado (#4650)"
+   },
    {
     "sha": "87c6814e",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "5436b16f",
     "data": "2026-12-26",
     "assunto": "fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)"
-   },
-   {
-    "sha": "b4d55496",
-    "data": "2026-12-26",
-    "assunto": "feat(followup): permite cancelar execuções pendentes ou em andamento (#4607)"
    }
   ],
-  "arquivos_mudados_7d": 867,
+  "arquivos_mudados_7d": 835,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15697,
-  "arquivos_codigo": 5771,
-  "linhas_codigo": 1060929,
+  "arquivos_total": 15698,
+  "arquivos_codigo": 5772,
+  "linhas_codigo": 1061008,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1313,
   "cron_jobs": 56,
-  "testes": 3184,
+  "testes": 3185,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -659,8 +659,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 240,
-   "linhas": 51794
+   "arquivos": 241,
+   "linhas": 51860
   },
   "scripts/db": {
    "arquivos": 2,
@@ -752,7 +752,7 @@
   },
   "scripts/vercel": {
    "arquivos": 2,
-   "linhas": 349
+   "linhas": 362
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -971,7 +971,7 @@
  ],
  "qualidade": {
   "any": 435,
-  "console_log": 522,
+  "console_log": 523,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,

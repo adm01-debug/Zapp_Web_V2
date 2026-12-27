@@ -7,7 +7,7 @@
    "Markdown (4081)",
    "SQL (3224)",
    "JSON (1945)",
-   "JavaScript (545)",
+   "JavaScript (546)",
    "Shell (273)",
    "Python (125)",
    "YAML (46)"
@@ -1946,7 +1946,7 @@
    },
    {
     "host": "zapp-web-v2.vercel.app",
-    "arquivos": 24
+    "arquivos": 23
    },
    {
     "host": "example.invalid",
@@ -2158,6 +2158,10 @@
    },
    {
     "host": "x.test",
+    "arquivos": 4
+   },
+   {
+    "host": "zapp-web-v2-rosy.vercel.app",
     "arquivos": 4
    },
    {
@@ -2398,10 +2402,6 @@
    },
    {
     "host": "zapp-test.supabase.co",
-    "arquivos": 2
-   },
-   {
-    "host": "zapp-web-v2-rosy.vercel.app",
     "arquivos": 2
    },
    {

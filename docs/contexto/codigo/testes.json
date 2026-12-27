@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3184,
+ "total": 3185,
  "por_tipo": {
   "contrato": 123,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2874
+  "unit": 2875
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 269
+   "arquivos": 270
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2329,6 +2329,15 @@
     "scripts/vercel/verify-release-targets.mjs"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "scripts/ci/verify-release-targets-pausado.unit.mjs",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "scripts/vercel/verify-release-targets.mjs"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "scripts/ci/verify-release-targets-sucessor.unit.mjs",
@@ -29184,7 +29193,7 @@
   "scripts/talkx/v4-status.mjs": 1,
   "scripts/ui-audit/width-check.mjs": 1,
   "scripts/ui-audit/width-regression.mjs": 1,
-  "scripts/vercel/verify-release-targets.mjs": 5,
+  "scripts/vercel/verify-release-targets.mjs": 6,
   "src/App.tsx": 4,
   "src/adapters/evolutionAdapter.ts": 2,
   "src/adapters/inboxAdapter.ts": 2,
