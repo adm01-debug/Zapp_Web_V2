@@ -10741,7 +10741,7 @@
     "QueuesComparisonDashboard"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 305,
    "dominio": "components/queues",
    "hooks_locais": [
     "useQueuesComparison"

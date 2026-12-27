@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2d318a5a4ccfaf37a869b0085308d396ffd63da8",
+  "sha": "d56a45c7716a3c2055e6c85310d4fb0bf6721fba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 06:28 UTC",
+  "generated_at": "2026-12-27 06:39 UTC",
   "files_total": 15556,
   "code_files": 8962,
-  "code_lines": 1350436
+  "code_lines": 1350405
  },
  "version": "1.3.2",
- "facts_hash": "5e2bea6d8d982205",
+ "facts_hash": "6907928535a4e72a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93958,7 +93958,7 @@
   {
    "module": "src/components",
    "files": 2546,
-   "lines": 429864,
+   "lines": 429873,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94309,7 +94309,7 @@
   {
    "module": "src/hooks",
    "files": 1224,
-   "lines": 194017,
+   "lines": 193977,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -112321,6 +112321,10 @@
    {
     "file": "src/components/queues/EditQueueDialog.tsx",
     "msg": " : undefined}>\n            {availableQueues === undefined\n              ? "
+   },
+   {
+    "file": "src/components/queues/QueuesComparisonDashboard.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/reports/ConversationHeatmap.tsx",
@@ -390583,13 +390587,16 @@
   },
   "src/components/queues/QueuesComparisonDashboard.tsx": {
    "path": "src/components/queues/QueuesComparisonDashboard.tsx",
-   "lines": 296,
+   "lines": 305,
    "exports": [
     "function QueuesComparisonDashboard"
    ],
    "navigates": [
     "/",
     "/queue/"
+   ],
+   "errors": [
+    " className="
    ],
    "rule_comments": [
     "R2-QUE-008: mesma regra do QueuesComparisonCharts — a série do radar é"
@@ -410228,7 +410235,7 @@
   },
   "src/hooks/__tests__/useQueuesComparison.race.test.tsx": {
    "path": "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
-   "lines": 165,
+   "lines": 159,
    "is_test": true,
    "errors": [
     "consulta a messages não esperada no teste"
@@ -410251,7 +410258,7 @@
   },
   "src/hooks/__tests__/useQueuesComparison.test.tsx": {
    "path": "src/hooks/__tests__/useQueuesComparison.test.tsx",
-   "lines": 125,
+   "lines": 117,
    "is_test": true,
    "tests": [
     "useQueuesComparison",
@@ -415561,7 +415568,7 @@
   },
   "src/hooks/business/useQueuesComparison.ts": {
    "path": "src/hooks/business/useQueuesComparison.ts",
-   "lines": 172,
+   "lines": 146,
    "exports": [
     "function useQueuesComparison"
    ],
@@ -415571,11 +415578,15 @@
      "op": "select"
     },
     {
+     "table": "queue_members",
+     "op": "select"
+    },
+    {
      "table": "contacts",
      "op": "select"
     },
     {
-     "table": "queue_members",
+     "table": "contacts",
      "op": "select"
     },
     {
@@ -415590,20 +415601,19 @@
      "is_active",
      "name"
     ],
-    "contacts": [
-     "assigned_to",
-     "created_at",
-     "id",
-     "queue_id"
-    ],
     "queue_members": [
      "is_active",
      "profile_id",
      "queue_id"
     ],
+    "contacts": [
+     "assigned_to",
+     "id",
+     "queue_id"
+    ],
     "messages": [
-     "contact_id",
-     "created_at"
+     "created_at",
+     "id"
     ]
    },
    "hooks": [
@@ -493904,10 +493914,22 @@
   }
  },
  "git": {
-  "sha": "2d318a5a4ccfaf37a869b0085308d396ffd63da8",
+  "sha": "d56a45c7716a3c2055e6c85310d4fb0bf6721fba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d56a45c7",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(filas): comparação conta todos os contatos e mensagens (#4591)",
+    "files": [
+     "src/components/queues/QueuesComparisonDashboard.tsx",
+     "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
+     "src/hooks/__tests__/useQueuesComparison.test.tsx",
+     "src/hooks/business/useQueuesComparison.ts"
+    ]
+   },
    {
     "sha": "2d318a5a",
     "date": "2026-12-27",
@@ -494410,19 +494432,6 @@
     "files": [
      "scripts/db-audit/secdef-guard-check.test.sh"
     ]
-   },
-   {
-    "sha": "dd4dc0f0",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(obs): transporte de erros para Sentry no front (resgate #4264) (#4357)",
-    "files": [
-     "src/lib/__tests__/sentryTransport.test.ts",
-     "src/lib/errorReporter.ts",
-     "src/lib/sentryTransport.ts",
-     "supabase/functions/_shared/sentry-transport.test.ts",
-     "supabase/functions/_shared/sentry-transport.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494495,15 +494504,15 @@
     2
    ],
    [
-    "src/components/settings/SettingsView.tsx",
+    "src/components/queues/QueuesComparisonDashboard.tsx",
     1
    ],
    [
-    "src/components/settings/TarefaTimesDpPanel.tsx",
+    "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
     1
    ],
    [
-    "src/components/settings/__tests__/SettingsView.test.tsx",
+    "src/hooks/__tests__/useQueuesComparison.test.tsx",
     1
    ]
   ]

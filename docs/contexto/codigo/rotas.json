@@ -3463,6 +3463,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "status"
    ],
    "arquivos_puxados": 63

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2d318a5a4ccfaf37a869b0085308d396ffd63da8",
+  "commit": "d56a45c7716a3c2055e6c85310d4fb0bf6721fba",
   "branch": "main",
-  "data_commit": "2026-12-27T03:18:48-03:00",
+  "data_commit": "2026-12-27T06:35:32Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d56a45c7",
+    "data": "2026-12-27",
+    "assunto": "fix(filas): comparação conta todos os contatos e mensagens (#4591)"
+   },
    {
     "sha": "2d318a5a",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "2df05a96",
     "data": "2026-12-26",
     "assunto": "resgate: On main: wip-outra-sessao-202611201739 (#4542)"
-   },
-   {
-    "sha": "5960a594",
-    "data": "2026-12-26",
-    "assunto": "fix(a11y): campos com nome e cliques acessíveis pelo teclado (#4598)"
    }
   ],
-  "arquivos_mudados_7d": 725,
+  "arquivos_mudados_7d": 729,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -180,11 +180,11 @@
     "mudancas": 163
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 154
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 156
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/contacts",
     "mudancas": 154
    },
    {
@@ -242,10 +242,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/vercel-deploy.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     "mudancas": 6
    },
@@ -260,6 +256,10 @@
    {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/agentes/vercel-deploy.md",
+    "mudancas": 5
    },
    {
     "arquivo": "docs/pendencias/e2e-telefonia-no-ci-t86.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15692,
   "arquivos_codigo": 5766,
-  "linhas_codigo": 1059829,
+  "linhas_codigo": 1059798,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2546,
-   "linhas": 429864
+   "linhas": 429873
   },
   "src/config": {
    "arquivos": 3,
@@ -788,7 +788,7 @@
   },
   "src/hooks": {
    "arquivos": 1224,
-   "linhas": 194017
+   "linhas": 193977
   },
   "src/i18n": {
    "arquivos": 2,

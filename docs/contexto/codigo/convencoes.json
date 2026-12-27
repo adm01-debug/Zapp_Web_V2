@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(filas): comparação conta todos os contatos e mensagens (#4591)",
    "feat(settings): tela do de-para de departamentos do DP (#4641)",
    "fix(edge): libera no CORS os três endereços em que o app abre (#4586)",
    "feat(chat): segura recarga automatica com texto digitado no compositor (#4372)",
-   "chore(db): sincronizar artefatos derivados do banco (#4550)",
-   "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)"
+   "chore(db): sincronizar artefatos derivados do banco (#4550)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

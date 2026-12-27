@@ -3675,7 +3675,7 @@
    "hooks_exportados": [
     "useQueuesComparison"
    ],
-   "linhas": 172,
+   "linhas": 146,
    "dominio": "hooks/business",
    "tabelas": [
     "contacts",

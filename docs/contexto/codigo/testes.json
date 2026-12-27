@@ -17858,7 +17858,7 @@
   {
    "arquivo": "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 159,
    "testa": [
     "src/hooks/business/useQueuesComparison.ts"
    ],
@@ -17867,7 +17867,7 @@
   {
    "arquivo": "src/hooks/__tests__/useQueuesComparison.test.tsx",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 117,
    "testa": [
     "src/hooks/business/useQueuesComparison.ts"
    ],
