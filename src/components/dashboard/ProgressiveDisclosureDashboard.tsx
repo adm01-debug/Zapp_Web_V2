@@ -1,5 +1,5 @@
 import { useState, useMemo, useSyncExternalStore } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { notifyManager, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Gamepad2, TrendingUp, Maximize2, Minimize2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -46,7 +46,9 @@ export function EnhancedProgressiveDisclosure({ sections, renderWidget, onRefres
   // `dataUpdatedAt` mais recente do cache do React Query e acompanha o cache,
   // para o carimbo virar de verdade a cada resposta.
   const lastUpdatedMs = useSyncExternalStore(
-    (onCacheChange) => queryClient.getQueryCache().subscribe(onCacheChange),
+    // `batchCalls` tira o aviso de dentro do desenho: o cache avisa na hora em que um widget registra
+    // uma busca nova, e o React recusa atualizar esta tela enquanto desenha outra.
+    (onCacheChange) => queryClient.getQueryCache().subscribe(notifyManager.batchCalls(onCacheChange)),
     () =>
       queryClient
         .getQueryCache()
