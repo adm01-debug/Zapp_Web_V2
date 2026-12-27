@@ -86,14 +86,16 @@ CREATE TABLE public.profiles (
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   email text,
   role text DEFAULT 'agent',
+  access_level text DEFAULT 'basic',
+  permissions jsonb DEFAULT '{}'::jsonb,
   is_active boolean DEFAULT true
 );
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
 -- Policy de leitura: no stack real `profiles` e legivel pelos autenticados.
 -- Necessaria aqui so porque os testes rodam com FORCE ROW LEVEL SECURITY.
-CREATE POLICY "Authenticated can read profiles" ON public.profiles
-  FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Users can view own profile" ON public.profiles
+  FOR SELECT TO authenticated USING (user_id = (SELECT auth.uid()));
 ALTER TABLE public.profiles FORCE ROW LEVEL SECURITY;
 
 INSERT INTO auth.users (id, email) VALUES
@@ -109,7 +111,7 @@ psql_file "$tmp_dir/pre.sql"
 
 # Isolante da autorizacao: a policy de escrita nao faz parte desta etapa.
 psql_sql "CREATE OR REPLACE FUNCTION public.is_admin_or_supervisor(p_user_id uuid)
-RETURNS boolean LANGUAGE sql STABLE AS \$\$
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER AS \$\$
   SELECT COALESCE((SELECT p.role IN ('admin','supervisor') FROM public.profiles p WHERE p.user_id = p_user_id), false);
 \$\$;" >/dev/null
 
@@ -128,6 +130,8 @@ psql_sql "CREATE POLICY \"Users can update own non-sensitive profile fields\" ON
 psql_sql "CREATE POLICY \"Admins can update any profile\" ON public.profiles
   FOR UPDATE TO authenticated USING (public.is_admin_or_supervisor(auth.uid()))
   WITH CHECK (public.is_admin_or_supervisor(auth.uid()));" >/dev/null
+psql_sql "CREATE POLICY \"Admin supervisor can view all profiles\" ON public.profiles
+  FOR SELECT TO authenticated USING (public.is_admin_or_supervisor((SELECT auth.uid())));" >/dev/null
 
 
 tgt="11111111-1111-1111-1111-111111111111"
@@ -142,6 +146,17 @@ as_user "$tgt" "UPDATE public.profiles SET email = 'outro@example.com' WHERE use
 expect_value 'A2 sem a migration, o proprio usuario troca o e-mail (falha RED esperada)' 'outro@example.com' \
   "SELECT email FROM public.profiles WHERE user_id = '$tgt';"
 psql_sql "UPDATE public.profiles SET email = 'agente@example.com' WHERE user_id = '$tgt';" >/dev/null
+
+# A politica restritiva como esta em producao: consulta a propria tabela e o Postgres recusa todo
+# UPDATE vindo do app, inclusive o do administrador.
+psql_sql "CREATE POLICY \"Block sensitive field changes by non-admins\" ON public.profiles
+  AS RESTRICTIVE FOR UPDATE TO authenticated WITH CHECK (
+    public.is_admin_or_supervisor((SELECT auth.uid()))
+    OR (role = (SELECT p.role FROM public.profiles p WHERE p.user_id = (SELECT auth.uid()))
+        AND is_active = (SELECT p.is_active FROM public.profiles p WHERE p.user_id = (SELECT auth.uid()))));" >/dev/null
+red="$(as_user "$adm" "UPDATE public.profiles SET is_active = false WHERE user_id = '$tgt';" 2>&1 || true)"
+[[ "$red" == *'infinite recursion detected in policy'* ]] || fail "A3 esperava a recusa por recursao, veio: $red"
+printf '[PASS] A3 sem a migration, nem o administrador altera um perfil pelo app\n'
 
 echo
 echo '-- Aplicando a migration --'
@@ -187,6 +202,22 @@ fi
 psql_sql "UPDATE public.profiles SET email = 'agente@example.com' WHERE user_id = '$tgt';" >/dev/null
 expect_value 'E5 service_role (sem JWT) troca o e-mail' '1' \
   "UPDATE public.profiles SET email = 'svc@example.com' WHERE user_id = '$tgt'; SELECT 1;"
+
+psql_sql "UPDATE public.profiles SET email = 'agente@example.com' WHERE user_id = '$tgt';" >/dev/null
+
+echo
+echo '-- BLOCO F: alteracao de perfil pelo app --'
+as_user "$adm" "UPDATE public.profiles SET is_active = false WHERE user_id = '$tgt';" >/dev/null 2>&1 || fail 'F1 admin nao desativou pelo app'
+expect_value 'F1 administrador desativa pelo app e o login bloqueia' '1' \
+  "SELECT count(*) FROM auth.users WHERE id = '$tgt' AND banned_until > now() + interval '1 year';"
+as_user "$adm" "UPDATE public.profiles SET is_active = true WHERE user_id = '$tgt';" >/dev/null 2>&1 || fail 'F2 admin nao reativou pelo app'
+for campo in "role = 'admin'" "access_level = 'full'" "permissions = '{\"x\": true}'" "is_active = false"; do
+  if as_user "$tgt" "UPDATE public.profiles SET $campo WHERE user_id = '$tgt';" >/dev/null 2>&1; then
+    fail "F3 o proprio usuario alterou campo protegido: $campo"
+  fi
+done
+expect_value 'F3 campos protegidos seguem iguais' 'agent|basic|{}|t' \
+  "SELECT concat_ws('|', role, access_level, permissions, is_active) FROM public.profiles WHERE user_id = '$tgt';"
 
 echo
 echo "OK: conta desativada (E003)"
