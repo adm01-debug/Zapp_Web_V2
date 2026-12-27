@@ -1254,3 +1254,54 @@ ON CONFLICT (key) DO UPDATE
   WHERE s.value IS DISTINCT FROM EXCLUDED.value;
 
 -- <<< PARTE GUARDA_DO_TALKX
+
+-- >>> PARTE ARQUIVO_EM_USO
+-- Completa as PRs #4399, #4398 e #4404: o arquivo do que foi arquivado tambem fica
+-- O arquivo tambem fica: hoje quem usa o app consegue remover do armazenamento um arquivo que uma
+-- mensagem, figurinha, audio, emoji ou artigo ainda usa, e arquivar a linha nao adiantaria.
+-- Continua permitido remover arquivo que nenhuma linha cita (envio cancelado antes de salvar).
+-- Uma politica restritiva so, por cima das que existem: nenhuma delas muda.
+-- Rollback: DROP POLICY "arquivo em uso nao se apaga" ON storage.objects;
+--           DROP FUNCTION public.arquivo_em_uso(text, text);
+
+CREATE OR REPLACE FUNCTION public.arquivo_em_uso(p_bucket text, p_nome text)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $f$
+  WITH alvo AS (
+    SELECT '/' || p_bucket || '/' || p_nome AS cru,
+           '/' || p_bucket || '/' || replace(p_nome, ' ', '%20') AS codificado
+  )
+  SELECT EXISTS (
+    SELECT 1 FROM alvo a WHERE
+         EXISTS (SELECT 1 FROM public.messages m WHERE m.media_url IS NOT NULL AND (position(a.cru IN m.media_url) > 0 OR position(a.codificado IN m.media_url) > 0))
+      OR EXISTS (SELECT 1 FROM public.scheduled_messages s WHERE position(a.cru IN s.media_url) > 0 OR position(a.codificado IN s.media_url) > 0)
+      OR EXISTS (SELECT 1 FROM public.whisper_messages w WHERE w.audio_path = p_nome OR position(a.cru IN w.audio_path) > 0)
+      OR EXISTS (SELECT 1 FROM public.stickers x WHERE position(a.cru IN x.image_url) > 0 OR position(a.codificado IN x.image_url) > 0)
+      OR EXISTS (SELECT 1 FROM public.audio_memes x WHERE position(a.cru IN x.audio_url) > 0 OR position(a.codificado IN x.audio_url) > 0)
+      OR EXISTS (SELECT 1 FROM public.custom_emojis x WHERE position(a.cru IN x.image_url) > 0 OR position(a.codificado IN x.image_url) > 0)
+      OR EXISTS (SELECT 1 FROM public.knowledge_base_files k WHERE position(a.cru IN k.file_url) > 0 OR position(a.codificado IN k.file_url) > 0 OR k.file_url = p_nome)
+      OR EXISTS (SELECT 1 FROM public.multiplix_blocks b WHERE position(a.cru IN b.media_url) > 0 OR position(a.codificado IN b.media_url) > 0)
+      OR EXISTS (SELECT 1 FROM public.multiplix_dispatches d WHERE position(a.cru IN d.media_url) > 0 OR position(a.codificado IN d.media_url) > 0)
+      OR EXISTS (SELECT 1 FROM public.team_messages t WHERE (t.media_bucket = p_bucket AND t.media_path = p_nome) OR position(a.cru IN t.media_url) > 0)
+      OR EXISTS (SELECT 1 FROM public.team_messages_apagadas t WHERE (t.media_bucket = p_bucket AND t.media_path = p_nome) OR position(a.cru IN t.media_url) > 0)
+  );
+$f$;
+
+REVOKE ALL ON FUNCTION public.arquivo_em_uso(text, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.arquivo_em_uso(text, text) TO authenticated, service_role;
+COMMENT ON FUNCTION public.arquivo_em_uso(text, text) IS
+  'Diz se alguma linha do app cita o arquivo do armazenamento. Usada pela politica que impede apagar arquivo em uso.';
+
+DROP POLICY IF EXISTS "arquivo em uso nao se apaga" ON storage.objects;
+CREATE POLICY "arquivo em uso nao se apaga" ON storage.objects
+  AS RESTRICTIVE FOR DELETE TO authenticated
+  USING (
+    bucket_id NOT IN ('whatsapp-media', 'audio-messages', 'team-chat-files', 'stickers', 'audio-memes', 'custom-emojis')
+    OR NOT public.arquivo_em_uso(bucket_id, name)
+  );
+
+-- <<< PARTE ARQUIVO_EM_USO
