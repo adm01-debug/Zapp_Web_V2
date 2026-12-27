@@ -273,7 +273,7 @@ export const TeamMessageItem = memo(function TeamMessageItem({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir mensagem?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação não pode ser desfeita. A mensagem será removida permanentemente.
+              No lugar dela aparece "Mensagem apagada" para todos. O original fica guardado e só o administrador vê.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
