@@ -1235,9 +1235,7 @@ $agenda$;
 --
 -- MEDIDO EM PRODUCAO (21/12/2026, so leitura)
 --   email_attachments: 84.790 linhas para 245 e-mails = 346,1 por mensagem
---   pior mensagem: 485e1be4-e154-41ec-ade4-e15b14b64ccc, 10.328 linhas para 2
---     arquivos
---   outra: 4e1d6b46..., 5.233 copias de cada um dos 3 arquivos
+--   a pior mensagem tem 10.328 linhas para 2 arquivos
 --
 -- O `partId` da parte MIME, ao contrario, e fixo para a mensagem: identifica a
 -- posicao da parte na arvore MIME, que nao muda depois que a mensagem foi
