@@ -127,6 +127,7 @@ export function useChatInputLogic({
   // o texto gravado antes deste cartão não pertence a ninguém identificável.
   useEffect(() => { purgeLegacyInboxDrafts(); }, []);
 
+<<<<<<< ours
   // Texto digitado e ainda nao enviado segura a recarga automatica de deploy: a atualizacao
   // recarrega a pagina e o compositor nao guarda o que estava nele. Espacos sozinhos nao contam.
   const temTextoDigitado = inputValue.trim().length > 0;
@@ -134,6 +135,16 @@ export function useChatInputLogic({
     if (!temTextoDigitado) return;
     return registrarBloqueioRecarga('texto-no-compositor');
   }, [temTextoDigitado]);
+=======
+  // Texto escrito e ainda nao enviado (inclusive a edicao de uma mensagem ja enviada, que nao
+  // vira rascunho) segura o recarregamento silencioso do monitor de versao enquanto existir.
+  // A dependencia booleana mantem UM bloqueio por vez; esvaziar o campo ou desmontar libera.
+  const mensagemEmEdicao = inputValue.trim().length > 0;
+  useEffect(() => {
+    if (!mensagemEmEdicao) return;
+    return registrarBloqueioRecarga('mensagem-em-edicao');
+  }, [mensagemEmEdicao]);
+>>>>>>> theirs
 
   // Auto-save drafts
   useEffect(() => {
