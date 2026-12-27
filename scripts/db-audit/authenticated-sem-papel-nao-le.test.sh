@@ -108,7 +108,7 @@ PARES=(
 )
 total="${#PARES[@]}"
 
-# 7 tabelas public.copilot_* que nasceram depois do levantamento (migration complemento x359).
+# Complemento: 7 tabelas public.copilot_* (x359) e as 5 que a conferencia do lote achou abertas.
 PARES_COPILOT=(
   'copilot_outcomes|copilot_outcomes_select'
   'copilot_objection_catalog|copilot_objection_catalog_select'
@@ -117,6 +117,12 @@ PARES_COPILOT=(
   'copilot_help_requests|copilot_help_requests_select'
   'copilot_learning_moments|copilot_learning_moments_select'
   'copilot_conversation_scores|copilot_conversation_scores_select'
+  # Modelos do Talk X, teste A/B e alertas de crise (conferencia do lote, 27/12/2026).
+  'talkx_templates|talkx_templates_select'
+  'talkx_template_versions|talkx_template_versions_select'
+  'talkx_template_variants|talkx_template_variants_select'
+  'campaign_ab_variants|Authenticated can view AB variants'
+  'crisis_room_alerts|Authenticated can view crisis alerts'
 )
 total_copilot="${#PARES_COPILOT[@]}"
 
@@ -125,6 +131,7 @@ user_roleless='a0000000-0000-0000-0000-00000000000a'
 user_agent='a0000000-0000-0000-0000-00000000000b'
 user_admin='a0000000-0000-0000-0000-00000000000c'
 user_super='a0000000-0000-0000-0000-00000000000d'
+user_desligado='a0000000-0000-0000-0000-00000000000e'
 linha_id='22222222-2222-2222-2222-222222222222'
 
 # ── fixture ───────────────────────────────────────────────────────────────────
@@ -146,6 +153,12 @@ CREATE TABLE public.user_roles (
   PRIMARY KEY (user_id, role)
 );
 ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE public.profiles (
+  user_id uuid PRIMARY KEY,
+  is_active boolean
+);
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 SQL
 
 # 27 tabelas: 1 linha cada, RLS ligada, SELECT USING(true) para authenticated (estado atual).
@@ -160,7 +173,12 @@ for par in "${PARES_COPILOT[@]}"; do
 done
 
 psql_exec >/dev/null <<SQL
+ALTER TABLE public.talkx_template_versions ADD COLUMN template_id uuid NOT NULL DEFAULT '$linha_id';
+INSERT INTO public.profiles (user_id, is_active) VALUES
+  ('$user_roleless', true), ('$user_agent', true), ('$user_admin', true), ('$user_super', true),
+  ('$user_desligado', false);
 INSERT INTO public.user_roles (user_id, role) VALUES
+  ('$user_desligado', 'agent'),
   ('$user_agent', 'agent'),
   ('$user_admin', 'admin'),
   ('$user_super', 'supervisor');
@@ -181,6 +199,7 @@ conta_total() {
 roleless_session="SET ROLE authenticated; SET request.jwt.claim.role = 'authenticated'; SET request.jwt.claim.sub = '$user_roleless';"
 agent_session="SET ROLE authenticated; SET request.jwt.claim.role = 'authenticated'; SET request.jwt.claim.sub = '$user_agent';"
 admin_session="SET ROLE authenticated; SET request.jwt.claim.role = 'authenticated'; SET request.jwt.claim.sub = '$user_admin';"
+desligado_session="SET ROLE authenticated; SET request.jwt.claim.role = 'authenticated'; SET request.jwt.claim.sub = '$user_desligado';"
 super_session="SET ROLE authenticated; SET request.jwt.claim.role = 'authenticated'; SET request.jwt.claim.sub = '$user_super';"
 svc_session="SET ROLE service_role; SET request.jwt.claim.role = 'service_role'; SET request.jwt.claim.sub = '$user_agent';"
 anon_session="SET ROLE anon; SET request.jwt.claim.role = 'anon';"
@@ -204,6 +223,8 @@ green_roleless="$(conta_total "$roleless_session")"
 assert_eq '1. authenticated sem papel le 0 nas ${total} tabelas' '0' "$green_roleless"
 roleless_one="$(psql_val "$roleless_session SELECT count(*) FROM public.departments")"
 assert_eq '1. amostra: sem papel nao le departments' '0' "$roleless_one"
+
+assert_eq '1. conta desativada, mesmo com papel, le 0 nas ${total} tabelas' '0' "$(conta_total "$desligado_session")"
 
 # ── 2) authenticated com papel -> acesso de antes ────────────────────────────
 green_agent="$(conta_total "$agent_session")"
@@ -234,16 +255,17 @@ helper_pub="$(psql_val "SELECT EXISTS (SELECT 1 FROM aclexplode(coalesce((SELECT
 assert_eq '6. PUBLIC sem EXECUTE no helper' 'false' "$helper_pub"
 
 # ── 7) idempotencia ──────────────────────────────────────────────────────────
-# ── 9) complemento x359: as 7 tabelas public.copilot_* tambem fecham ─────────
+# ── 9) complemento: Copiloto, modelos do Talk X, teste A/B e crise tambem fecham ─
 red_copilot="$(conta_total "$roleless_session" copilot)"
-assert_eq 'RED: sem papel le as 7 tabelas copilot (defeito vivo)' "$total_copilot" "$red_copilot"
+assert_eq 'RED: sem papel le as tabelas do complemento (defeito vivo)' "$total_copilot" "$red_copilot"
 [[ -n "$migration_complemento" && -f "$migration_complemento" ]] || fail 'migration complemento nao encontrada'
 psql_exec < "$migration_complemento" >/dev/null || fail 'migration complemento nao aplicou'
 pass "migration complemento aplicada ($(basename "$migration_complemento"))"
-assert_eq '9. sem papel le 0 nas 7 tabelas copilot' '0' "$(conta_total "$roleless_session" copilot)"
-assert_eq '9. agente continua lendo as 7 tabelas copilot' "$total_copilot" "$(conta_total "$agent_session" copilot)"
-assert_eq '9. admin continua lendo as 7 tabelas copilot' "$total_copilot" "$(conta_total "$admin_session" copilot)"
-assert_eq '9. anon segue sem ler as 7 tabelas copilot' '0' "$(conta_total "$anon_session" copilot)"
+assert_eq '9. sem papel le 0 nas tabelas do complemento' '0' "$(conta_total "$roleless_session" copilot)"
+assert_eq '9. agente continua lendo as tabelas do complemento' "$total_copilot" "$(conta_total "$agent_session" copilot)"
+assert_eq '9. admin continua lendo as tabelas do complemento' "$total_copilot" "$(conta_total "$admin_session" copilot)"
+assert_eq '9. conta desativada le 0 nas tabelas do complemento' '0' "$(conta_total "$desligado_session" copilot)"
+assert_eq '9. anon segue sem ler as tabelas do complemento' '0' "$(conta_total "$anon_session" copilot)"
 copilot_gate="$(psql_val "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename LIKE 'copilot\\_%' AND cmd='SELECT' AND qual='true'")"
 assert_eq '9. nenhuma politica SELECT true sobrou em public.copilot_*' '0' "$copilot_gate"
 psql_exec < "$migration_complemento" >/dev/null || fail 'migration complemento nao reaplicou (idempotencia)'

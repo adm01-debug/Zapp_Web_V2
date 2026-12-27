@@ -13,7 +13,7 @@ SET LOCAL lock_timeout = '5s';
 -- PR #4570: leitura das tabelas de configuracao exige papel no app
 -- (veio de 20261012151545_authenticated_sem_papel_nao_le.sql, 20261223140000_x359_sem_papel_copilot.sql)
 -- As tabelas de configuracao e as do Copiloto passam a exigir papel atribuido em user_roles para
--- leitura. Quem tem papel (admin, supervisor, atendente) le exatamente o que lia.
+-- leitura. Quem tem papel (admin, supervisor, atendente) e conta ativa le exatamente o que lia.
 CREATE OR REPLACE FUNCTION public.user_has_any_app_role()
 RETURNS boolean
 LANGUAGE sql
@@ -22,7 +22,11 @@ SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
   SELECT EXISTS (
-    SELECT 1 FROM public.user_roles WHERE user_id = auth.uid()
+    SELECT 1
+      FROM public.user_roles AS papel
+      JOIN public.profiles AS perfil ON perfil.user_id = papel.user_id
+     WHERE papel.user_id = auth.uid()
+       AND perfil.is_active IS TRUE
   );
 $$;
 
@@ -161,6 +165,28 @@ DROP POLICY IF EXISTS "copilot_conversation_scores_select" ON public.copilot_con
 CREATE POLICY "copilot_conversation_scores_select" ON public.copilot_conversation_scores
   FOR SELECT TO authenticated USING (public.user_has_any_app_role());
 
+-- Modelos do Talk X (com versoes e variantes), teste A/B de campanha e alertas de crise.
+DROP POLICY IF EXISTS talkx_templates_select ON public.talkx_templates;
+CREATE POLICY talkx_templates_select ON public.talkx_templates
+  FOR SELECT TO authenticated USING (public.user_has_any_app_role());
+
+DROP POLICY IF EXISTS talkx_template_versions_select ON public.talkx_template_versions;
+CREATE POLICY talkx_template_versions_select ON public.talkx_template_versions
+  FOR SELECT TO authenticated USING (public.user_has_any_app_role()
+    AND EXISTS (SELECT 1 FROM public.talkx_templates AS template WHERE template.id = talkx_template_versions.template_id));
+
+DROP POLICY IF EXISTS talkx_template_variants_select ON public.talkx_template_variants;
+CREATE POLICY talkx_template_variants_select ON public.talkx_template_variants
+  FOR SELECT TO authenticated USING (public.user_has_any_app_role());
+
+DROP POLICY IF EXISTS "Authenticated can view AB variants" ON public.campaign_ab_variants;
+CREATE POLICY "Authenticated can view AB variants" ON public.campaign_ab_variants
+  FOR SELECT TO authenticated USING (public.user_has_any_app_role());
+
+DROP POLICY IF EXISTS "Authenticated can view crisis alerts" ON public.crisis_room_alerts;
+CREATE POLICY "Authenticated can view crisis alerts" ON public.crisis_room_alerts
+  FOR SELECT TO authenticated USING (public.user_has_any_app_role());
+
 -- <<< PARTE LEITURA_COM_PAPEL
 
 -- >>> PARTE PLAYBOOKS
@@ -251,23 +277,17 @@ AS $function$
 $function$;
 
 COMMENT ON FUNCTION public.is_canonical_outbound_media_locator(text) IS
-  'Formato aceito para caminho de midia de saida nos buckets internos: <contact_uuid>/<arquivo>, sem ., .., % nem ?. Usado pelo enqueue_outbound_message e pelas policies de storage.objects.';
+  'Formato aceito para caminho de midia de saida nos buckets internos: <contact_uuid>/<arquivo>, sem ., .., % nem ?. Usado pelas policies de storage.objects.';
 
 REVOKE ALL ON FUNCTION public.is_canonical_outbound_media_locator(text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.is_canonical_outbound_media_locator(text) TO authenticated, service_role;
-CREATE OR REPLACE FUNCTION public.enqueue_outbound_message(
-  p_contact_id uuid,
-  p_client_message_id uuid,
-  p_content text,
-  p_message_type text DEFAULT 'text',
-  p_media_url text DEFAULT NULL,
-  p_reply_to_id uuid DEFAULT NULL,
-  p_whatsapp_connection_id uuid DEFAULT NULL,
-  p_caption text DEFAULT NULL
-) RETURNS public.messages
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public, pg_temp
+-- Envio: o corpo e o que esta em producao em 27/12/2026 (a conexao continua escolhida por
+-- resolve_outbound_whatsapp_connection); muda so a conferencia do caminho da midia.
+CREATE OR REPLACE FUNCTION public.enqueue_outbound_message(p_contact_id uuid, p_client_message_id uuid, p_content text, p_message_type text DEFAULT 'text'::text, p_media_url text DEFAULT NULL::text, p_reply_to_id uuid DEFAULT NULL::uuid, p_whatsapp_connection_id uuid DEFAULT NULL::uuid, p_caption text DEFAULT NULL::text)
+ RETURNS public.messages
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE
   v_profile_id uuid;
@@ -282,11 +302,9 @@ BEGIN
   IF COALESCE(auth.role(), '') <> 'authenticated' OR auth.uid() IS NULL THEN
     RAISE EXCEPTION 'authentication_required' USING ERRCODE = '42501';
   END IF;
-
   IF public.user_has_permission(auth.uid(), 'send_messages') IS NOT TRUE THEN
     RAISE EXCEPTION 'send_messages_permission_required' USING ERRCODE = '42501';
   END IF;
-
   IF p_contact_id IS NULL OR p_client_message_id IS NULL
      OR p_content IS NULL OR length(p_content) > 65536
      OR v_message_type NOT IN ('text', 'image', 'audio', 'video', 'document', 'sticker', 'location')
@@ -297,7 +315,6 @@ BEGIN
      OR (v_message_type = 'location' AND p_media_url IS NOT NULL) THEN
     RAISE EXCEPTION 'invalid_outbound_message' USING ERRCODE = '22023';
   END IF;
-
   IF p_media_url IS NOT NULL
      AND (p_media_url LIKE '%/whatsapp-media/%' OR p_media_url LIKE '%/audio-messages/%')
      AND p_media_url !~ '^https://[^/]+/storage/v1/(object|render/image)/(public|sign|authenticated)/(whatsapp-media|audio-messages)/' THEN
@@ -305,21 +322,33 @@ BEGIN
   END IF;
   IF p_media_url IS NOT NULL
      AND p_media_url ~ '^https://[^/]+/storage/v1/(object|render/image)/(public|sign|authenticated)/(whatsapp-media|audio-messages)/' THEN
-    v_media_path := regexp_replace(
-      p_media_url,
-      '^https://[^/]+/storage/v1/(object|render/image)/(public|sign|authenticated)/(whatsapp-media|audio-messages)/',
-      ''
+    v_media_path := split_part(
+      regexp_replace(
+        p_media_url,
+        '^https://[^/]+/storage/v1/(object|render/image)/(public|sign|authenticated)/(whatsapp-media|audio-messages)/',
+        ''
+      ),
+      '?', 1
     );
-    IF public.is_canonical_outbound_media_locator(v_media_path) IS NOT TRUE THEN
+    -- Caminho disfarcado. Nenhum dos 15.593 enderecos guardados em 27/12/2026 usa "%" ou "//".
+    IF v_media_path = ''
+       OR split_part(v_media_path, '/', 2) = ''
+       OR v_media_path LIKE '%..%'
+       OR v_media_path LIKE '%//%'
+       OR position('%' IN v_media_path) > 0
+       OR position(chr(92) IN v_media_path) > 0
+       OR v_media_path ~ '(^|/)\.(/|$)' THEN
       RAISE EXCEPTION 'invalid_outbound_media_url' USING ERRCODE = '22023';
     END IF;
     v_media_owner := split_part(v_media_path, '/', 1);
     IF v_media_owner <> p_contact_id::text
-       AND public.is_contact_visible_to_user(v_media_owner::uuid, auth.uid()) IS NOT TRUE THEN
+       AND NOT (
+         v_media_owner ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+         AND public.is_contact_visible_to_user(v_media_owner::uuid, auth.uid()) IS TRUE
+       ) THEN
       RAISE EXCEPTION 'media_url_out_of_contact_scope' USING ERRCODE = '42501';
     END IF;
   END IF;
-
   SELECT contact.whatsapp_connection_id INTO v_assigned_connection_id
   FROM public.contacts AS contact
   WHERE contact.id = p_contact_id
@@ -327,34 +356,9 @@ BEGIN
   IF NOT FOUND THEN
     RAISE EXCEPTION 'message_contact_not_authorized' USING ERRCODE = '42501';
   END IF;
-  IF p_whatsapp_connection_id IS NOT NULL THEN
-    SELECT connection.id INTO v_connection_id
-    FROM public.whatsapp_connections AS connection
-    WHERE connection.id = p_whatsapp_connection_id
-      AND connection.status = 'connected'
-      AND NULLIF(connection.instance_id, '') IS NOT NULL;
-    IF v_connection_id IS NULL THEN
-      RAISE EXCEPTION 'selected_whatsapp_connection_unavailable' USING ERRCODE = '22023';
-    END IF;
-  ELSIF v_assigned_connection_id IS NOT NULL THEN
-    SELECT connection.id INTO v_connection_id
-    FROM public.whatsapp_connections AS connection
-    WHERE connection.id = v_assigned_connection_id
-      AND connection.status = 'connected'
-      AND NULLIF(connection.instance_id, '') IS NOT NULL;
-  END IF;
-  IF v_connection_id IS NULL THEN
-    SELECT connection.id INTO v_connection_id
-    FROM public.whatsapp_connections AS connection
-    WHERE connection.status = 'connected'
-      AND NULLIF(connection.instance_id, '') IS NOT NULL
-    ORDER BY connection.updated_at DESC, connection.id
-    LIMIT 1;
-  END IF;
-  IF v_connection_id IS NULL THEN
-    RAISE EXCEPTION 'no_connected_whatsapp_connection' USING ERRCODE = '22023';
-  END IF;
-
+  v_connection_id := public.resolve_outbound_whatsapp_connection(
+    p_whatsapp_connection_id, v_assigned_connection_id
+  );
   IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE
      AND v_connection_id IS DISTINCT FROM v_assigned_connection_id
      AND EXISTS (
@@ -390,11 +394,9 @@ BEGIN
       RAISE EXCEPTION 'reply_message_contact_mismatch' USING ERRCODE = '22023';
     END IF;
   END IF;
-
   PERFORM pg_advisory_xact_lock(
     hashtextextended(p_contact_id::text || ':' || p_client_message_id::text, 0)
   );
-
   INSERT INTO public.messages (
     contact_id, client_message_id, whatsapp_connection_id, agent_id,
     sender, content, message_type, media_url, caption, reply_to_id,
@@ -407,7 +409,6 @@ BEGIN
   ON CONFLICT (contact_id, client_message_id)
     WHERE client_message_id IS NOT NULL
   DO NOTHING RETURNING * INTO v_message;
-
   IF v_message.id IS NULL THEN
     SELECT * INTO v_message
     FROM public.messages AS message
@@ -666,6 +667,10 @@ begin
   if pg_catalog.strpos(p_value, '/') = 0 then
     return true;
   end if;
+  -- Prefixo 0 e "a internet inteira": bloquearia ou liberaria todos de uma vez.
+  if pg_catalog.masklen((p_value)::inet) = 0 then
+    return false;
+  end if;
 
   return (p_value)::inet::text = pg_catalog.network((p_value)::inet)::text;
 exception when others then
@@ -674,7 +679,7 @@ end
 $$;
 
 comment on function public.is_valid_inet_cidr(text) is
-  'E033: aceita IPv4/IPv6 puro ou em CIDR com prefixo coerente e valor canônico (10.0.0.0/8 sim, 10.0.0.1/8 não). Espaco nas pontas recusado para nao esconder erro de digitacao.';
+  'E033: aceita IPv4/IPv6 puro ou em CIDR com prefixo coerente e valor canônico (10.0.0.0/8 sim, 10.0.0.1/8 não). Prefixo /0 recusado (pegaria todos). Espaco nas pontas recusado para nao esconder erro de digitacao.';
 
 revoke all on function public.is_valid_inet_cidr(text) from public, anon;
 grant execute on function public.is_valid_inet_cidr(text) to authenticated, service_role;
@@ -895,7 +900,7 @@ create or replace function public.record_failed_login(p_email text, p_ip_address
 returns table(is_locked boolean, locked_until timestamp with time zone, attempts integer)
 language plpgsql
 security definer
-set search_path to 'public'
+set search_path = public, pg_temp
 as $function$
 declare
   v_new_count     INTEGER;
@@ -1047,7 +1052,7 @@ create or replace function public.ai_budget_reserve(
 returns table (id uuid, allowed boolean, used_tokens integer, limit_tokens integer)
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
   v_id uuid;
