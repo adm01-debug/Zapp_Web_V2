@@ -130,6 +130,12 @@ interface MessageBubbleProps {
   ttsMessageId: string | null;
   highlightedMessageIds?: Set<string>;
   activeHighlightId?: string | null;
+  /**
+   * C16: mensagem selecionada pela navegação por teclado (j/k, ↑/↓, Home/End). Destaque
+   * PRÓPRIO, separado do par `highlightedMessageIds`/`activeHighlightId` — que é da busca
+   * e do "abrir mensagem a partir de Arquivos": os dois podem estar ativos ao mesmo tempo.
+   */
+  selectedMessageId?: string | null;
   searchQuery?: string;
   onSpeak: (messageId: string, text: string) => void;
   onStop: () => void;
@@ -148,7 +154,7 @@ import { memo } from 'react';
 
 export const MessageBubble = memo(function MessageBubble({
   message, isFirstInGroup, isLastInGroup, contactAvatar, instanceName, contactJid,
-  ttsLoading, ttsPlaying, ttsMessageId, highlightedMessageIds, activeHighlightId, searchQuery,
+  ttsLoading, ttsPlaying, ttsMessageId, highlightedMessageIds, activeHighlightId, selectedMessageId, searchQuery,
   onSpeak, onStop, onReply, onForward, onCopy, onScrollToMessage, onInteractiveButtonClick,
   onInteractiveListItemClick, onEditStart, onMessageDeleted, registerRef,
 }: MessageBubbleProps) {
@@ -161,6 +167,7 @@ export const MessageBubble = memo(function MessageBubble({
   const tentativas = tentativasDeEnvio(message);
   const senderName = isSent ? 'Você' : message.senderName || 'Contato';
   const agentInitials = profile?.name ? profile.name.slice(0, 2).toUpperCase() : 'EU';
+  const selecionadaPorTeclado = !!selectedMessageId && selectedMessageId === message.id;
 
   return (
       <SwipeableMessage onSwipeRight={() => onReply(message)} onSwipeLeft={() => onForward(message)}>
@@ -168,6 +175,8 @@ export const MessageBubble = memo(function MessageBubble({
           ref={registerRef}
           data-testid="message-group"
           data-search-highlight={highlightedMessageIds?.has(message.id) ? 'true' : undefined}
+          data-keyboard-selected={selecionadaPorTeclado ? 'true' : undefined}
+          aria-current={selecionadaPorTeclado ? 'true' : undefined}
           className={cn(
             'flex group gap-2.5 transition-all duration-300',
             isSent ? 'justify-end' : 'justify-start',
@@ -175,6 +184,9 @@ export const MessageBubble = memo(function MessageBubble({
             highlightedMessageIds?.has(message.id) && 'relative',
             activeHighlightId === message.id && 'ring-2 ring-[hsl(var(--warning))] ring-offset-1 ring-offset-background rounded-2xl animate-[pulse_1.5s_ease-in-out_1]',
             highlightedMessageIds?.has(message.id) && activeHighlightId !== message.id && 'bg-[hsl(var(--warning)/0.08)] rounded-2xl',
+            // Anel próprio da navegação por teclado (cor primária): não se confunde com o
+            // anel âmbar da busca nem o substitui quando os dois coincidem.
+            selecionadaPorTeclado && 'ring-2 ring-primary ring-offset-1 ring-offset-background rounded-2xl',
           )}
         >
           {/* Avatar — received */}
