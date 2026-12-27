@@ -9,7 +9,7 @@ import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 
-const banco = vi.hoisted(() => ({ boot: 0, papeis: 0, papeisFalham: false, papeisDoUsuario: ['agent'] }));
+const banco = vi.hoisted(() => ({ boot: 0, papeis: 0, papeisFalham: false, papeisDoUsuario: ['agent'] as string[] }));
 const USUARIO = vi.hoisted(() => ({ id: 'u-1', email: 'a@b.c' }));
 
 vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ user: USUARIO, loading: false }) }));
@@ -95,6 +95,10 @@ describe('ProtectedRoute com o boot falhando', () => {
     expect(banco.papeis).toBeGreaterThan(lidas);
     expect(screen.getByText('tela pronta')).toBeInTheDocument();
     expect(montagens.tela).toBe(1);
+    // Só a falha mantém: quando a leitura volta e diz que o papel saiu, a tela fecha.
+    Object.assign(banco, { papeisFalham: false, papeisDoUsuario: ['agent'] });
+    await passar(61);
+    expect(screen.queryByText('tela pronta')).toBeNull();
   });
 
   it('papel nunca confirmado: a tela restrita não abre, e abre sozinha quando a leitura volta', async () => {
@@ -108,13 +112,15 @@ describe('ProtectedRoute com o boot falhando', () => {
     expect(screen.getByText('tela pronta')).toBeInTheDocument();
   });
 
-  it('releitura que traz papel menor fecha a tela restrita', async () => {
+  it.each([['rebaixado', ['agent']], ['sem nenhum papel', []]])('papel retirado (%s): a releitura fecha a tela restrita na hora', async (_nome, papeis) => {
     banco.papeisDoUsuario = ['admin'];
     telaDoAdministrador();
     await passar(5);
-    banco.papeisDoUsuario = ['agent'];
+    expect(screen.getByText('tela pronta')).toBeInTheDocument();
+    banco.papeisDoUsuario = papeis;
     void queryClient.refetchQueries({ queryKey: userRolesQueryKey('u-1') });
-    await passar(5);
+    // A leitura simulada leva 300 ms: em um segundo a tela já não existe.
+    await passar(1);
     expect(screen.queryByText('tela pronta')).toBeNull();
   });
 });
