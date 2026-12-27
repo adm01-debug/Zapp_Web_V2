@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 102,
-    "source_file_count": 225,
+    "source_file_count": 227,
     "verify_jwt_true": 80,
     "verify_jwt_false": 22
   },
@@ -231,8 +231,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-go-adapter.ts",
-      "bytes": 16412,
-      "sha256": "72416f1af683287c1a37aad1a4044c05c82d007d057ccceca4e978876df7b3c1"
+      "bytes": 16599,
+      "sha256": "4985c6094eb48edbf8bd6494c15f669fbf5c293fe8f4ba89224040231ec74532"
     },
     {
       "path": "supabase/functions/_shared/evolution-go-routes.ts",
@@ -286,8 +286,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-      "bytes": 82269,
-      "sha256": "28db19c799946fa1666243b230e9f922b71721891c72265986f9f6689b18e8aa"
+      "bytes": 86219,
+      "sha256": "b170cd8c70024c6832b7ffc5609916b3d138644c7ca2bca5d7928ad46b33c3fd"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -325,14 +325,19 @@
       "sha256": "9ba9a6da9ba6667e5857b288435239bb0db22806a71d03ebbdbe4e6d1143f0b3"
     },
     {
+      "path": "supabase/functions/_shared/large-webhook-body.ts",
+      "bytes": 2158,
+      "sha256": "9363732857dfe992cf221bdb75002823099f5dbaf78028e08d180da47120e210"
+    },
+    {
       "path": "supabase/functions/_shared/media-egress.ts",
       "bytes": 9251,
       "sha256": "34b05e8b43243148f90a9775003f5088dd0092556013a61e5eabaf6d6b25cf78"
     },
     {
       "path": "supabase/functions/_shared/media-not-stored.ts",
-      "bytes": 7061,
-      "sha256": "2f3fdad4ba7c25b1a8e0538a061ab230ccb62310d042835a60eaf9798b117f64"
+      "bytes": 7649,
+      "sha256": "6b5fb039dc2a70fb9a1e8492bc23253903b9382c9082272727d1d191d18e2e62"
     },
     {
       "path": "supabase/functions/_shared/messaging/eligibility.ts",
@@ -543,6 +548,11 @@
       "path": "supabase/functions/_shared/talkx-window.ts",
       "bytes": 16374,
       "sha256": "8087f4ceee8690b4cf95e160d70e4202f61d415d8d261115b2c6712e1cc65bb7"
+    },
+    {
+      "path": "supabase/functions/_shared/unread-message-kinds.ts",
+      "bytes": 7727,
+      "sha256": "15bd0e9ee3905a72bef2dac9bae71e63d8e8e348d3ed34a53219de85990da094"
     },
     {
       "path": "supabase/functions/_shared/validation.ts",
@@ -846,8 +856,8 @@
     },
     {
       "path": "supabase/functions/evolution-webhook/index.ts",
-      "bytes": 19335,
-      "sha256": "741450b111c017680440ccc7ce6b5470486e7922097795b9eb0f0702fb771e80"
+      "bytes": 19440,
+      "sha256": "725b0a819234c9db0e13429d9c396f832b3e4841b5ac51efc12facfe0e26157f"
     },
     {
       "path": "supabase/functions/external-db-bridge/index.ts",
@@ -2503,7 +2513,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "0dac326861ba5f8c979b95507a7c46aff5be0ab2bee2ab6d87a6fad3d08cc959",
+      "source_sha256": "25ab4509264238a623fc2ce66840b0ca22d687c7c71e644fd4ee0aca7792186a",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2523,6 +2533,7 @@
         "supabase/functions/_shared/evolution-webhook-messages.ts",
         "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
         "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/large-webhook-body.ts",
         "supabase/functions/_shared/media-egress.ts",
         "supabase/functions/_shared/media-not-stored.ts",
         "supabase/functions/_shared/notification-events.ts",
@@ -2533,6 +2544,7 @@
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/talkx-reply.ts",
+        "supabase/functions/_shared/unread-message-kinds.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/_shared/webhook-dead-letter.ts",
         "supabase/functions/evolution-webhook/index.ts"
@@ -3149,7 +3161,7 @@
       "name": "recover-message-media",
       "entrypoint": "supabase/functions/recover-message-media/index.ts",
       "verify_jwt": true,
-      "source_sha256": "d0cc5d026184ac65dc43966a4c00cd9dbc017b18cdc23a171dfb137fbecba038",
+      "source_sha256": "a81f2b0c01764329ba41d574ddc4a1273f7da0146adb40995daf3ce0191b60c3",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3682,5 +3694,5 @@
       ]
     }
   ],
-  "manifest_sha256": "e01ac93226cdef1de75158b8f4362ddaec55d9edae899e390adc5e102beee0a4"
+  "manifest_sha256": "ecfd8ae5f45f7627b15277cca636fee9e77f9283a262ca2a1be5faa8046cc9c6"
 }

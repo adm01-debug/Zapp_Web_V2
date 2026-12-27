@@ -12,7 +12,11 @@ import {
   getConnectionByInstance, getContactByPhone, fetchProfilePicFromApi, persistProfilePicture,
 } from "./evolution-helpers.ts";
 import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, parseMessageContent, documentHint, type MediaFailure } from "./evolution-media.ts";
-import { confirmStoredMedia, findStoredMediaUrl, registerNotStoredMedia } from "./media-not-stored.ts";
+import { confirmStoredMedia, findStoredMediaUrl, markNotStored, registerNotStoredMedia } from "./media-not-stored.ts";
+import { REMOVED_ATTACHMENT } from "./large-webhook-body.ts";
+import {
+  classifyUnreadMessage, openEnvelopes, ORIGINAL_META_KEY, originalRecord, type UnreadMessage,
+} from "./unread-message-kinds.ts";
 import { downloadMediaWithEgressPolicy, SMALL_MEDIA_DOWNLOAD_MAX_BYTES } from "./media-egress.ts";
 import type { EvolutionDbClient, EvolutionRow } from "./evolution-types.ts";
 import {
@@ -27,6 +31,9 @@ export interface InboundResult {
   ok: boolean;
   retryable: boolean;
 }
+
+/** Cerca de 20 MB de arquivo: daqui para cima a função pode estourar a memória ao guardar. */
+const HEAVY_BASE64_CHARS = 28_000_000;
 
 const INBOUND_OK: InboundResult = { ok: true, retryable: false };
 import { capabilityFlagKeyForFunction, isAiBotPaused } from "./ai-feature-flags.ts";
@@ -271,6 +278,11 @@ async function persistIncomingMedia(
   const message = data.message as Record<string, unknown> | undefined;
   const options = { ...(messageType === 'document' ? documentHint(message) : {}), failure };
   const webhookB64 = (data.base64 as string) || (message?.base64 as string);
+  if (webhookB64 === REMOVED_ATTACHMENT) {
+    // Pedir de novo ao servidor traria o mesmo arquivo inteiro para a memória.
+    if (failure) failure.reason = 'arquivo_grande';
+    return null;
+  }
   if (typeof webhookB64 === 'string' && webhookB64) {
     const fromB64 = await persistBase64Media(supabase, webhookB64, '', messageType, msgId, contactId, options);
     if (fromB64) return fromB64;
@@ -1168,6 +1180,40 @@ export async function handleOutgoingWhatsAppMessage(
   await supabase.from('contacts').update({ updated_at: new Date().toISOString() }).eq('id', contact.id);
 }
 
+/** Telefone de quem chegou só com o identificador interno (LID), quando outro aviso já trouxe os dois. */
+async function phoneFromKnownLid(supabase: EvolutionDbClient, jid: string | null): Promise<string | null> {
+  if (!jid?.endsWith('@lid')) return null;
+  const { data: known, error } = await supabase.from('contact_identity_map').select('jid').eq('lid', jid).maybeSingle();
+  if (error) console.warn('[INCOMING] contact_identity_map:', error.code ?? 'erro');
+  return !error && typeof known?.jid === 'string' ? normalizePhone(known.jid) : null;
+}
+
+/** Mensagem de pessoa que não pôde entrar na conversa: fica em `webhook_failures`, nunca só no log. */
+async function recordDroppedMessage(
+  supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
+  key: { id: string; fromMe: boolean }, messageType: string, reason: string,
+): Promise<void> {
+  await recordWebhookFailure(supabase, {
+    externalId: key.id, eventType: 'messages.upsert', instance, errorMessage: reason,
+    snapshot: buildDeadLetterSnapshot({
+      event: 'messages.upsert', instance, messageId: key.id, fromMe: key.fromMe, messageType,
+      messageTimestamp: data.messageTimestamp,
+    }),
+    replayArgs: null,
+  });
+}
+
+/** Guarda o conteúdo bruto ao lado do que a mensagem já tiver. Falha só vai para o log: ela já entrou. */
+async function keepOriginalMessage(
+  supabase: EvolutionDbClient, messageId: string, unread: UnreadMessage, message: Record<string, unknown> | undefined,
+): Promise<void> {
+  const { data: row, error } = await supabase.from('messages').select('media_meta').eq('id', messageId).maybeSingle();
+  const meta = !error && isRecord(row?.media_meta) ? row.media_meta : {};
+  const { error: saveError } = error ? { error } : await supabase.from('messages')
+    .update({ media_meta: { ...meta, [ORIGINAL_META_KEY]: originalRecord(unread, message) } }).eq('id', messageId);
+  if (saveError) console.error('[INCOMING] conteudo bruto nao gravado:', saveError.code ?? 'erro');
+}
+
 // deno-lint-ignore no-explicit-any
 export async function handleIncomingMessage(
   supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
@@ -1197,12 +1243,15 @@ export async function handleIncomingMessage(
     }
   })();
 
-  const phone = normalizePhone(bestJid ?? undefined);
+  const phone = normalizePhone(bestJid ?? undefined) ?? await phoneFromKnownLid(supabase, bestJid);
   if (!phone || bestJid?.includes('@g.us')) {
     console.log(`[INCOMING] Ignored message ${key.id}: unresolved sender`, { bestJid: maskJidForLog(bestJid) });
+    if (bestJid?.endsWith('@lid')) {
+      await recordDroppedMessage(supabase, instance, data, key, 'remetente_lid', 'remetente so com identificador interno, sem telefone');
+    }
     return INBOUND_OK;
   }
-  const message = data.message as Record<string, unknown> | undefined;
+  const message = openEnvelopes(data.message as Record<string, unknown> | undefined);
   const parsed = parseMessageContent(message, data);
   if (parsed.messageType === 'reaction') return INBOUND_OK;
 
@@ -1216,11 +1265,23 @@ export async function handleIncomingMessage(
   const interactiveResponseId = extractInteractiveResponseId(message);
   if (!content && interactiveResponseId) content = interactiveResponseId;
 
-  // Texto sem conteúdo e sem mídia (undecryptable/protocol residual) viraria
-  // linha fantasma vazia — mesmo guard que o caminho de saída já tem.
+  // Sem texto e sem mídia não é motivo para descartar: tipo que o interpretador não conhece entra na
+  // conversa com o texto que trouxer ou como "não reconhecida, veja no celular". Só aviso técnico do
+  // protocolo fica de fora, e o log diz qual foi.
+  let unread: UnreadMessage | null = null;
   if (!content && messageType === 'text' && !mediaUrl) {
-    console.log(`[INCOMING] Ignored empty message ${key.id}`);
-    return INBOUND_OK;
+    unread = classifyUnreadMessage(message, data.unavailableType);
+    if (unread.destiny === 'technical') {
+      console.log(`[INCOMING] Ignored technical message ${key.id} (${unread.kind})`);
+      return INBOUND_OK;
+    }
+    if (unread.destiny === 'empty') {
+      console.warn(`[INCOMING] Empty message ${key.id}`);
+      await recordDroppedMessage(supabase, instance, data, key, unread.kind, 'mensagem chegou sem conteudo');
+      return INBOUND_OK;
+    }
+    content = unread.content;
+    console.warn(`[INCOMING] ${unread.destiny} message ${key.id} (${unread.kind})`);
   }
 
   const connection = await getConnectionByInstance(supabase, instance);
@@ -1230,17 +1291,14 @@ export async function handleIncomingMessage(
     mediaUrl = await handleStickerMedia(supabase, instance, data, message, key);
   }
 
-  let notStored: MediaFailure | null = null;
-  if (['image', 'video', 'audio', 'document'].includes(messageType)) {
-    const failure: MediaFailure = {};
-    const msgId = key.id || `${Date.now()}`;
-    const earlyContact = await getContactByPhone(supabase, phone, connection.id);
-    const permanentUrl = await persistIncomingMedia(supabase, instance, data, messageType, msgId, mediaUrl, earlyContact?.id, failure);
-    const storedUrl = permanentUrl ??
-      await findStoredMediaUrl(supabase, { connectionId: connection.id, externalId: key.id, sender: 'contact' });
-    if (storedUrl) mediaUrl = storedUrl;
-    else notStored = failure;
-  }
+  // A mensagem entra primeiro e o anexo depois: guardar o arquivo pode falhar, demorar ou estourar a
+  // memória da função, e a mensagem do cliente não pode ir junto. Repetição do aviso mantém o endereço
+  // que já estiver guardado — a gravação abaixo troca `media_url` pelo que receber.
+  const mediaRef = ['image', 'video', 'audio', 'document'].includes(messageType)
+    ? { connectionId: connection.id, externalId: key.id, sender: 'contact' as const }
+    : null;
+  const alreadyStoredUrl = mediaRef ? await findStoredMediaUrl(supabase, mediaRef) : null;
+  if (alreadyStoredUrl) mediaUrl = alreadyStoredUrl;
 
   const messageCreatedAt = (data.messageTimestamp as number)
     ? new Date((data.messageTimestamp as number) * 1000).toISOString() : new Date().toISOString();
@@ -1356,7 +1414,12 @@ export async function handleIncomingMessage(
     }
   }
 
-  if (messageType === 'audio' && mediaUrl) await handleAudioTranscription(supabase, tx.contact_id, tx.message_id, mediaUrl, supabaseUrl, supabaseServiceKey);
+  if (unread) {
+    await keepOriginalMessage(supabase, tx.message_id, unread, message);
+    // O texto é nosso, não do cliente: não aciona robô, ausência, opt-out nem conta como resposta.
+    if (unread.destiny === 'unrecognized') return INBOUND_OK;
+  }
+
   if (tx.outcome === 'inserted' && messageType === 'text' && content) {
     void enrichIncomingLinkPreview(supabase, tx.message_id, content, supabaseUrl, supabaseServiceKey);
   }
@@ -1371,14 +1434,6 @@ export async function handleIncomingMessage(
       .update({ caption: parsed.caption ?? null, media_filename: parsed.mediaFilename ?? null })
       .eq('id', tx.message_id);
     if (mediaMetaErr) console.warn('[INCOMING] caption/media_filename nao gravados:', mediaMetaErr.code);
-  }
-  if (notStored) {
-    await registerNotStoredMedia(supabase, {
-      connectionId: connection.id, externalId: key.id, sender: 'contact', messageType, reason: notStored.reason,
-    });
-  } else if (tx.outcome === 'updated' && mediaUrl && ['image', 'video', 'audio', 'document'].includes(messageType)) {
-    // Repetição que guardou o que a primeira não tinha conseguido: sai a marca de não guardado.
-    await confirmStoredMedia(supabase, { connectionId: connection.id, externalId: key.id, sender: 'contact' }, mediaUrl);
   }
   // X030: opt-out por palavra configurada (talkx_optout_keywords, casada com a
   // MESMA normalização da RPC) OU por resposta de botão/lista com id
@@ -1525,6 +1580,25 @@ export async function handleIncomingMessage(
       }, supabaseUrl);
     }
   }
+
+  // Por último, o anexo: se ele derrubar a função, tudo acima já aconteceu.
+  if (mediaRef && !alreadyStoredUrl) {
+    const embedded = data.base64;
+    if (typeof embedded === 'string' && embedded.length > HEAVY_BASE64_CHARS) {
+      await markNotStored(supabase, { ...mediaRef, messageType, reason: 'arquivo_grande' });
+    }
+    const failure: MediaFailure = {};
+    const permanentUrl = await persistIncomingMedia(
+      supabase, instance, { ...data, message }, messageType, key.id || `${Date.now()}`, mediaUrl, tx.contact_id, failure,
+    );
+    if (permanentUrl) {
+      mediaUrl = permanentUrl;
+      await confirmStoredMedia(supabase, mediaRef, permanentUrl);
+    } else {
+      await registerNotStoredMedia(supabase, { ...mediaRef, messageType, reason: failure.reason });
+    }
+  }
+  if (messageType === 'audio' && mediaUrl) await handleAudioTranscription(supabase, tx.contact_id, tx.message_id, mediaUrl, supabaseUrl, supabaseServiceKey);
   return INBOUND_OK;
 }
 

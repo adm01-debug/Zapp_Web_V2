@@ -121,16 +121,20 @@ async function notifyAdmins(supabase: EvolutionDbClient, now: Date): Promise<voi
   }
 }
 
-/** Marca a mensagem e avisa. Mensagem que já tem o arquivo guardado (reenvio do webhook) fica como está. */
-export async function registerNotStoredMedia(
+/**
+ * Só marca a mensagem. Devolve false se não havia o que marcar: a mensagem já tem o arquivo guardado
+ * (reenvio do webhook) ou não existe. Arquivo grande é marcado ANTES de tentar guardar — se a função
+ * cair no meio, a marca é o que resta.
+ */
+export async function markNotStored(
   supabase: EvolutionDbClient,
   media: NotStoredMedia,
   now: Date = new Date(),
-): Promise<void> {
+): Promise<boolean> {
   try {
     const { data: row, error } = await selectMessage(supabase, media);
     if (error) throw new Error(`mensagem: ${error.code ?? "erro"}`);
-    if (!row || isStoredMediaUrl(row.media_url)) return;
+    if (!row || isStoredMediaUrl(row.media_url)) return false;
 
     const meta = isRecord(row.media_meta) ? row.media_meta : {};
     const { error: markError } = await supabase.from("messages").update({
@@ -144,10 +148,24 @@ export async function registerNotStoredMedia(
       },
     }).eq("id", row.id);
     if (markError) throw new Error(`marca: ${markError.code ?? "erro"}`);
-
-    console.error(`[MEDIA] nao_guardado tipo=${media.messageType} motivo=${media.reason ?? "desconhecido"}`);
-    await notifyAdmins(supabase, now);
+    return true;
   } catch (err) {
     console.error("[MEDIA] registro de arquivo nao guardado falhou:", err instanceof Error ? err.message : "erro");
+    return false;
+  }
+}
+
+/** Marca a mensagem e avisa os administradores. */
+export async function registerNotStoredMedia(
+  supabase: EvolutionDbClient,
+  media: NotStoredMedia,
+  now: Date = new Date(),
+): Promise<void> {
+  if (!(await markNotStored(supabase, media, now))) return;
+  console.error(`[MEDIA] nao_guardado tipo=${media.messageType} motivo=${media.reason ?? "desconhecido"}`);
+  try {
+    await notifyAdmins(supabase, now);
+  } catch (err) {
+    console.error("[MEDIA] aviso de arquivo nao guardado falhou:", err instanceof Error ? err.message : "erro");
   }
 }

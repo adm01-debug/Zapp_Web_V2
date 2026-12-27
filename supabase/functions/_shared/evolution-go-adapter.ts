@@ -222,6 +222,8 @@ export function translateGoPayload(payload: Record<string, unknown>): Record<str
       ...(str(msgNode.base64) ? { base64: msgNode.base64 } : {}),
       ...(str(msgNode.mediaUrl) ? { mediaUrl: msgNode.mediaUrl } : {}),
       ...(ts && Number.isFinite(ts) ? { messageTimestamp: ts } : {}),
+      // Visualização única: o servidor só avisa que existe (UnavailableType), sem o conteúdo.
+      ...(str(data.UnavailableType) ? { unavailableType: data.UnavailableType } : {}),
       source: 'evolution-go',
     };
   }
