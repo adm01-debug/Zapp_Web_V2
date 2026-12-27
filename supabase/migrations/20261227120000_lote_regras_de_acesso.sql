@@ -330,11 +330,12 @@ BEGIN
       ),
       '?', 1
     );
-    -- Caminho disfarcado (ponto, barra ou contrabarra codificados, segmento "." ou "..").
+    -- Caminho disfarcado. Nenhum dos 15.593 enderecos guardados em 27/12/2026 usa "%" ou "//".
     IF v_media_path = ''
        OR split_part(v_media_path, '/', 2) = ''
        OR v_media_path LIKE '%..%'
-       OR lower(v_media_path) ~ '%(2e|2f|5c)'
+       OR v_media_path LIKE '%//%'
+       OR position('%' IN v_media_path) > 0
        OR position(chr(92) IN v_media_path) > 0
        OR v_media_path ~ '(^|/)\.(/|$)' THEN
       RAISE EXCEPTION 'invalid_outbound_media_url' USING ERRCODE = '22023';
