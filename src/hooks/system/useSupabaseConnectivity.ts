@@ -156,6 +156,8 @@ export function useSupabaseConnectivity(): UseSupabaseConnectivityResult {
   const inFlightRef = useRef<number | null>(null);
   const generationRef = useRef(0);
   const failuresRef = useRef(0);
+  /** Fim da última sonda: a volta da aba só sonda de novo se o heartbeat já venceu. */
+  const lastProbeAtRef = useRef<number | null>(null);
   const runProbeRef = useRef<() => void>(() => {});
 
   const clearTimer = useCallback(() => {
@@ -212,6 +214,7 @@ export function useSupabaseConnectivity(): UseSupabaseConnectivityResult {
     if (!mountedRef.current || generation !== generationRef.current) return;
 
     const checkedAt = Date.now();
+    lastProbeAtRef.current = checkedAt;
     if (reachable) {
       failuresRef.current = 0;
       const status: SupabaseConnectivityStatus =
@@ -252,7 +255,8 @@ export function useSupabaseConnectivity(): UseSupabaseConnectivityResult {
     runProbeRef.current();
   }, [browserOnline, clearTimer, commit]);
 
-  // Aba oculta pausa o ciclo; ao voltar, sonda imediatamente.
+  // Aba oculta pausa o ciclo; ao voltar, sonda na hora se o heartbeat venceu (ou se a última
+  // sonda falhou) e, senão, só retoma o que falta dele.
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const handleVisibility = () => {
@@ -260,11 +264,15 @@ export function useSupabaseConnectivity(): UseSupabaseConnectivityResult {
         clearTimer();
         return;
       }
-      runProbeRef.current();
+      const falta = lastProbeAtRef.current === null
+        ? 0
+        : lastProbeAtRef.current + CONNECTIVITY_BASE_INTERVAL_MS - Date.now();
+      if (falta > 0 && failuresRef.current === 0) schedule(falta);
+      else runProbeRef.current();
     };
     document.addEventListener('visibilitychange', handleVisibility);
     return () => document.removeEventListener('visibilitychange', handleVisibility);
-  }, [clearTimer]);
+  }, [clearTimer, schedule]);
 
   // Limpeza ao desmontar: para o timer e descarta respostas em voo.
   useEffect(() => {
