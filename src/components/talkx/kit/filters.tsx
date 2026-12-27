@@ -92,7 +92,7 @@ export function TalkXFilterBar({
         {onSearch !== undefined && (
           <div className='relative'>
             <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none' />
-            <Input value={local} onChange={(e) => setLocal(e.target.value)} placeholder={placeholder}
+            <Input aria-label={placeholder} value={local} onChange={(e) => setLocal(e.target.value)} placeholder={placeholder}
               className='h-9 pl-8 pr-3 w-52 text-xs bg-input/40 border-border/70 rounded-lg' />
           </div>
         )}

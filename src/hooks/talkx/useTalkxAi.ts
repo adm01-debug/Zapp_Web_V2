@@ -63,7 +63,11 @@ export function mensagemDaRecusa(code: string): string {
 /** `error` de `invokeEdge` (EdgeFunctionError) -> recusa legível. */
 export function recusaDoErro(erro: unknown): RecusaTalkxAi {
   const e = erro as Partial<EdgeFunctionError> | null;
-  const code = typeof e?.code === 'string' && e.code !== '' ? e.code : 'desconhecido';
+  // No 422 o motivo vem no campo recusado (invalid_kind, invalid_input...).
+  const campo = e?.code === 'VALIDATION_ERROR'
+    ? (e.raw as { error?: { fields?: Array<{ code?: string }> } } | null)?.error?.fields?.[0]?.code
+    : undefined;
+  const code = campo || (typeof e?.code === 'string' && e.code !== '' ? e.code : 'desconhecido');
   return {
     code,
     message: mensagemDaRecusa(code),

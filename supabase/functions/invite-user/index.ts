@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { z } from "npm:zod@3.23.8";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { InviteUserSchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { handleCors, errorResponse, internalErrorResponse, jsonResponse, requireEnv, Logger, checkRateLimit, getClientIP } from "../_shared/validation.ts";
 
 /**
@@ -54,13 +55,6 @@ export interface InviteUserDeps {
   admin?: InviteUserAdminClient;
 }
 
-const INVITABLE_ROLES = ["admin", "supervisor", "agent"] as const;
-
-const bodySchema = z.object({
-  email: z.string().email("Email inválido").max(255),
-  role: z.enum(INVITABLE_ROLES).optional().default("agent"),
-}).strict();
-
 export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps = {}): Promise<Response> {
   const cors = handleCors(req);
   if (cors) return cors;
@@ -110,11 +104,8 @@ export async function handleInviteUserRequest(req: Request, deps: InviteUserDeps
       return errorResponse("Apenas administradores e supervisores podem convidar usuários", 403, req);
     }
 
-    const parsed = bodySchema.safeParse(await req.json());
-    if (!parsed.success) {
-      const errors = parsed.error.flatten().fieldErrors;
-      return errorResponse(Object.values(errors).flat().join("; "), 400, req);
-    }
+    const parsed = parseOrReject(req, await readJsonBody(req), InviteUserSchema);
+    if (parsed.ok === false) return parsed.response;
     const { email, role } = parsed.data;
 
     // Supervisor so convida 'agent'; qualquer outro papel exige admin.

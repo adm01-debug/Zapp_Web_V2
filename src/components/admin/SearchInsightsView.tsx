@@ -63,7 +63,7 @@ export function SearchInsightsView() {
 
   return (
     <div className="w-full min-w-0 space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-foreground">
             <SearchCheck className="h-6 w-6 text-primary" aria-hidden="true" />

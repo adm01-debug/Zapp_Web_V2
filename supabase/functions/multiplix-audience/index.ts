@@ -4,6 +4,8 @@ import {
   enforceRateLimit, errorResponse, getClientIP, handleCors, jsonResponse, requireAuth, requireEnv,
 } from '../_shared/validation.ts';
 import { isExpectedExternalServerKey, isExpectedExternalUrl } from '../_shared/crm-integration-contract.ts';
+import { rejectField } from '../_shared/request-contracts.ts';
+import { validationErrorResponse } from '../_shared/schemas.ts';
 import { fromSinguEligibility, type MultiplixEligibility } from '../_shared/multiplix-eligibility.ts';
 
 // Ponte Singu do Multiplix (ADR-007 D1 / docs/multiplix/PERMISSOES.md). Reusa os
@@ -481,10 +483,10 @@ export async function handleMultiplixAudienceRequest(
   try {
     rawBody = await req.json();
   } catch {
-    return errorResponse('Invalid JSON body', 400, req);
+    return rejectField(req, '(root)', 'JSON inválido');
   }
   const parsed = RequestSchema.safeParse(rawBody);
-  if (!parsed.success) return errorResponse('Invalid request', 400, req);
+  if (!parsed.success) return validationErrorResponse(parsed.error, req);
   const { action, params } = parsed.data;
   const started = performance.now();
   // F26: so list_ramos/list_ufs tem cache; as demais acoes ficam com o header
@@ -508,7 +510,7 @@ export async function handleMultiplixAudienceRequest(
       cacheStatus = result.cache;
     } else if (action === 'search') {
       const filters = SearchParamsSchema.safeParse(params);
-      if (!filters.success) return errorResponse('Invalid search parameters', 400, req);
+      if (!filters.success) return validationErrorResponse(filters.error, req);
       const f = filters.data;
       const result = await withTimeout(externalClient.rpc('multiplix_search_audience', {
         p_roles: f.roles ?? null,
@@ -524,7 +526,7 @@ export async function handleMultiplixAudienceRequest(
       data = result.data;
     } else if (action === 'count') {
       const filters = FiltersSchema.safeParse(params);
-      if (!filters.success) return errorResponse('Invalid search parameters', 400, req);
+      if (!filters.success) return validationErrorResponse(filters.error, req);
       const f = filters.data;
       const result = await withTimeout(externalClient.rpc('multiplix_count_audience', {
         p_roles: f.roles ?? null,
@@ -538,7 +540,7 @@ export async function handleMultiplixAudienceRequest(
       data = result.data;
     } else if (action === 'resolve') {
       const resolveParams = ResolveParamsSchema.safeParse(params);
-      if (!resolveParams.success) return errorResponse('Invalid resolve parameters', 400, req);
+      if (!resolveParams.success) return validationErrorResponse(resolveParams.error, req);
       const p = resolveParams.data;
       // F27: o pedido pode ter ate RESOLVE_POLICY_MAX_IDS ids; a edge fatia em
       // lotes de 1.000 (teto medido do PostgREST) e concatena na mesma resposta.
@@ -560,7 +562,7 @@ export async function handleMultiplixAudienceRequest(
       data = resolvedRows.map((row) => redactResolvedRecipient(row));
     } else if (action === 'create_draft') {
       const draftParams = CreateDraftParamsSchema.safeParse(params);
-      if (!draftParams.success) return errorResponse('Invalid create_draft parameters', 400, req);
+      if (!draftParams.success) return validationErrorResponse(draftParams.error, req);
       const p = draftParams.data;
 
       // Quem cria precisa existir em profiles: multiplix_create_draft exige
@@ -624,7 +626,7 @@ export async function handleMultiplixAudienceRequest(
         created: created?.created !== false,
       };
     } else {
-      return errorResponse('Action is not allowed', 400, req);
+      return rejectField(req, 'action', 'Action is not allowed');
     }
 
     const duration = Math.round(performance.now() - started);

@@ -261,6 +261,7 @@ export function TalkXMediaDropzone({ value, onChange, disabled = false, classNam
       {useLink && (
         <Input
           data-testid="talkx-media-link-input"
+          aria-label="Link do arquivo"
           value={linkUrl}
           disabled={disabled}
           placeholder="https://…/catalogo.pdf"

@@ -67,7 +67,7 @@ export default function RolesPage() {
         <TabsContent value="users" className="space-y-4 mt-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input placeholder="Buscar usuários..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10 max-w-sm" />
+            <Input aria-label="Buscar usuários" placeholder="Buscar usuários..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10 max-w-sm" />
           </div>
 
           {loading ? (
@@ -118,7 +118,7 @@ export default function RolesPage() {
                                 <p className="text-xs text-muted-foreground truncate">{user.profile?.email}</p>
                               </div>
                             </div>
-                            <Button variant="ghost" size="sm" onClick={() => setUserToRemove(user)} className="text-destructive hover:text-destructive hover:bg-destructive/10 flex-shrink-0">
+                            <Button aria-label="Remover papel" variant="ghost" size="sm" onClick={() => setUserToRemove(user)} className="text-destructive hover:text-destructive hover:bg-destructive/10 flex-shrink-0">
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </motion.div>
