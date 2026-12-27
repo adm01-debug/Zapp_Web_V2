@@ -50,7 +50,7 @@ CREATE TABLE public.copilot_sessions (id uuid PRIMARY KEY DEFAULT gen_random_uui
   last_contact_message_at timestamptz, last_processed_message_at timestamptz);
 CREATE TABLE public.ai_jobs (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), idempotency_key text NOT NULL UNIQUE, kind text, function_name text, user_id uuid,
   payload jsonb, priority int, status text NOT NULL DEFAULT 'queued', available_at timestamptz, max_attempts int);
-CREATE TABLE public.messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, sender text NOT NULL DEFAULT 'contact', created_at timestamptz NOT NULL DEFAULT now());
 CREATE FUNCTION public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid) RETURNS boolean LANGUAGE sql STABLE AS \$\$ SELECT _user_id <> '$FORA'::uuid \$\$;
 INSERT INTO public.profiles VALUES ('00000000-0000-0000-0000-0000000000f1', '$VEND');
 INSERT INTO public.contacts VALUES ('$CLI', '00000000-0000-0000-0000-0000000000f1', NULL, false, 'cliente');
@@ -86,6 +86,27 @@ sql "INSERT INTO public.copilot_seller_settings VALUES ('$VEND', false)" >/dev/n
 expect 'quem desligou o copiloto nao gera pedido' desligado "$(abrir "$VEND")"
 sql "DELETE FROM public.copilot_seller_settings; INSERT INTO public.feature_flags VALUES ('ai.capability.copilot_live', false)" >/dev/null
 expect 'capacidade desligada continua valendo' desligado "$(abrir "$GEST")"
+# Conversa da fila: sem dono nao ha sessao; ao assumir, a analise comeca na hora.
+sql 'UPDATE public.feature_flags SET enabled = true' >/dev/null
+FILA=00000000-0000-0000-0000-00000000c002
+sql "INSERT INTO public.contacts VALUES ('$FILA', NULL, NULL, false, 'cliente'); INSERT INTO public.messages (contact_id) VALUES ('$FILA')" >/dev/null
+CLI_ANTES=$CLI; CLI=$FILA
+expect 'conversa na fila ainda nao tem sessao' sem_sessao "$(abrir "$VEND")"
+sql "UPDATE public.contacts SET assigned_to = '00000000-0000-0000-0000-0000000000f1' WHERE id = '$FILA'" >/dev/null
+expect 'assumiu: a analise e pedida na hora' pedida "$(abrir "$VEND")"
+expect 'em nome de quem assumiu' "$VEND" "$(sql "SELECT user_id FROM public.ai_jobs WHERE payload ->> 'contact_id' = '$FILA'")"
+sql "INSERT INTO public.contacts VALUES ('00000000-0000-0000-0000-00000000c003', '00000000-0000-0000-0000-0000000000f1', NULL, false, 'fornecedor'); INSERT INTO public.messages (contact_id) VALUES ('00000000-0000-0000-0000-00000000c003')" >/dev/null
+CLI=00000000-0000-0000-0000-00000000c003
+expect 'fornecedor continua fora' sem_sessao "$(abrir "$VEND")"
+CLI=$CLI_ANTES
+
+# O vendedor altera a propria sessao, mas nao quem paga a analise.
+sql "GRANT SELECT, INSERT, UPDATE ON public.copilot_sessions TO authenticated; GRANT SELECT, INSERT, UPDATE ON public.copilot_sessions TO service_role" >/dev/null
+antes="$(sql 'SELECT aberta_por || '"'|'"' || aberta_em FROM public.copilot_sessions WHERE conversation_id = contact_id ORDER BY conversation_id LIMIT 1')"
+psql_in -c "SET ROLE authenticated; UPDATE public.copilot_sessions SET aberta_por = '$FORA', aberta_em = '2099-01-01', profile_id = '$VEND'" >/dev/null
+expect 'vendedor nao troca o dono nem a data da abertura' "$antes" "$(sql 'SELECT aberta_por || '"'|'"' || aberta_em FROM public.copilot_sessions WHERE conversation_id = contact_id ORDER BY conversation_id LIMIT 1')"
+psql_in -c "SET ROLE authenticated; INSERT INTO public.copilot_sessions (conversation_id, aberta_por, aberta_em) VALUES ('$FORA', '$FORA', '2099-01-01')" >/dev/null
+expect 'nem criando a sessao' '|' "$(sql "SELECT coalesce(aberta_por::text, '') || '|' || coalesce(aberta_em::text, '') FROM public.copilot_sessions WHERE conversation_id = '$FORA'")"
 expect 'visitante sem acesso a funcao' f "$(sql "SELECT has_function_privilege('anon', 'public.copilot_conversa_aberta(uuid)', 'execute')")"
 
 printf 'copiloto so em conversa aberta: contrato OK\n'

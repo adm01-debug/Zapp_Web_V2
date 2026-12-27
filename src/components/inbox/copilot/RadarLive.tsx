@@ -30,9 +30,11 @@ export interface RadarLiveProps {
    * pode ter acabado de nascer: ver o efeito de descoberta abaixo.
    */
   lastContactMessageId?: string;
+  /** Quem atende o contato; muda quando a conversa é assumida ou transferida. */
+  donoId?: string | null;
 }
 
-export default function RadarLive({ contactId, onDraftText, className, lastContactMessageId }: RadarLiveProps) {
+export default function RadarLive({ contactId, onDraftText, className, lastContactMessageId, donoId }: RadarLiveProps) {
   const { user } = useAuth();
   const { session, loading: sessionLoading, refresh: refreshSession } = useCopilotSession(contactId);
   const live = useLiveSuggestions(session?.id ?? null, refreshSession);
@@ -40,7 +42,12 @@ export default function RadarLive({ contactId, onDraftText, className, lastConta
   // CV-116: opt-out do vendedor esconde o painel (o gatilho do banco já não gera tick).
   const { optedIn } = useCopilotSellerSettings();
   // Só conversa aberta por alguém no dia é analisada, em nome de quem abriu.
-  useAvisarConversaAberta(contactId, optedIn, lastContactMessageId);
+  useAvisarConversaAberta(contactId, optedIn, {
+    lastContactMessageId,
+    donoId,
+    // A sessão pode ter nascido agora (conversa que estava na fila): sem ela o painel não aparece.
+    aoRegistrar: () => { if (!session) refreshSession(); },
+  });
   // CV-123: "Chamar gestor" abre um pedido de ajuda com o briefing do RADAR.
   const ajuda = useRequestHelp(contactId);
   // Supervisor/admin é quem atende o pedido: não chama a si mesmo.
