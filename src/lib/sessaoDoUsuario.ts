@@ -28,6 +28,8 @@ export function perfilDaSessaoQuery(userId: string) {
       return perfil;
     },
     staleTime: 5 * 60 * 1000,
+    // `AuthService.fetchProfile` já renova a sessão e tenta de novo; quem falhou aqui falha na hora.
+    retry: false,
   };
 }
 
