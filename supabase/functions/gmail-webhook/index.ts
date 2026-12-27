@@ -310,13 +310,16 @@ export async function handleGmailWebhook(req: Request): Promise<Response> {
         // notificado responde sempre 404. Persistimos cada anexo do payload com o
         // FK da mensagem, igual a syncMessageIds em _shared/gmail-helpers.ts.
         for (const attachment of attachments) {
+          // Chave de conflito pelo `partId` (fixo), nao pelo `attachmentId`, que a
+          // API renova a cada `messages.get`. Mesma correcao de gmail-helpers.ts.
           const { error: attachmentError } = await supabase.from("email_attachments").upsert({
             email_message_id: savedMessage.id,
             gmail_attachment_id: attachment.attachmentId,
+            gmail_part_id: attachment.partId,
             filename: attachment.filename,
             mime_type: attachment.mimeType,
             size_bytes: attachment.size,
-          }, { onConflict: "email_message_id,gmail_attachment_id" });
+          }, { onConflict: "email_message_id,gmail_part_id" });
           if (attachmentError) throw new Error(`Failed to persist attachment ${attachment.attachmentId}`);
         }
 
