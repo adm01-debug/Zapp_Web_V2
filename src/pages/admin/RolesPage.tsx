@@ -118,7 +118,7 @@ export default function RolesPage() {
                                 <p className="text-xs text-muted-foreground truncate">{user.profile?.email}</p>
                               </div>
                             </div>
-                            <Button variant="ghost" size="sm" onClick={() => setUserToRemove(user)} className="text-destructive hover:text-destructive hover:bg-destructive/10 flex-shrink-0">
+                            <Button aria-label="Remover papel" variant="ghost" size="sm" onClick={() => setUserToRemove(user)} className="text-destructive hover:text-destructive hover:bg-destructive/10 flex-shrink-0">
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </motion.div>

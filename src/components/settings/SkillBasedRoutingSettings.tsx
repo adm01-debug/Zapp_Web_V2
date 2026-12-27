@@ -293,6 +293,7 @@ export function SkillBasedRoutingSettings() {
                   </SelectContent>
                 </Select>
                 <Button
+                  aria-label="Adicionar habilidade ao atendente"
                   size="sm"
                   onClick={() => {
                     if (newSkill.trim()) {
@@ -380,6 +381,7 @@ export function SkillBasedRoutingSettings() {
                   </SelectContent>
                 </Select>
                 <Button
+                  aria-label="Adicionar habilidade à fila"
                   size="sm"
                   onClick={() => {
                     if (newQueueSkill.trim()) {
