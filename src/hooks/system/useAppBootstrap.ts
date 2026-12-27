@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { configuracoesQuery } from '@/lib/configuracoesDoUsuario';
 import type { AppRole } from '@/services/role.service';
 
 /**
@@ -119,6 +120,12 @@ export function seedAppBootstrapCaches(
       id: profile.id,
       name: profile.name ?? null,
     });
+  }
+  // A linha inteira de user_settings vem no boot. Só na primeira vez: um boot revalidado
+  // depois não pode repor um valor que o usuário acabou de gravar.
+  const { queryKey } = configuracoesQuery(userId);
+  if (data.user_settings !== undefined && queryClient.getQueryData(queryKey) === undefined) {
+    queryClient.setQueryData(queryKey, data.user_settings);
   }
 }
 
