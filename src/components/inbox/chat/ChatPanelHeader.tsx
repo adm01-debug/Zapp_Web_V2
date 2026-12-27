@@ -27,7 +27,6 @@ import { VisionIcon } from '../ai-tools/VisionIcon';
 import { openChatPopup } from '@/lib/popupManager';
 import { ChatHeaderToolbar } from './ChatHeaderToolbar';
 import { PinnedConversationsStack, PinnedChatItem } from './PinnedConversationsStack';
-import { ChatWhatsAppChatMenu } from './ChatWhatsAppChatMenu';
 import { CrmBadges } from './CrmBadges';
 import { useExternalContact360 } from '@/hooks/crm/useExternalContact360';
 import { canArchiveConversation } from '@/hooks/inbox/conversationArchive';
@@ -73,8 +72,6 @@ interface ChatPanelHeaderProps {
   onReturnToQueue?: (contactId: string) => void | Promise<void>;
   /** profiles.id do usuário logado — decide entre "Assumir" e "Já é minha". */
   currentProfileId?: string | null;
-  /** Instância Evolution da conversa: habilita fixar/silenciar no aparelho (GO-10). */
-  evolutionInstanceName?: string;
   lastMessages?: string[];
   allMessages?: ChatMessage[];
   onSelectSuggestion?: (text: string) => void;
@@ -89,7 +86,7 @@ function ChatPanelHeaderBase({
   conversation, isContactTyping, showAIAssistant, showDetails, showSummaryPanel,
   onToggleAIAssistant, onToggleDetails, onOpenSearch, onOpenTransfer, onOpenSchedule,
   onBack, onGenerateSummary, isSummaryLoading, onCloseConversation, onArchive, onReopenConversation, activeTool, onSetActiveTool,
-  onAssumeConversation, onReturnToQueue, currentProfileId, evolutionInstanceName,
+  onAssumeConversation, onReturnToQueue, currentProfileId,
   speed, onSpeedChange,
   isFavorite, onToggleFavorite, pinnedConversations, onSelectPinned,
 }: ChatPanelHeaderProps) {
@@ -198,7 +195,7 @@ function ChatPanelHeaderBase({
   };
 
   return (
-    <div className="flex items-center justify-between px-3 md:px-5 h-[72px] border-b border-border bg-inbox-panel shrink-0">
+    <div className="[container-type:inline-size] flex items-center justify-between px-3 md:px-5 h-[72px] border-b border-border bg-inbox-panel shrink-0">
       <div className="flex items-center gap-2 md:gap-3 min-w-0">
         {isMobile && onBack && (
           <Button variant="ghost" size="icon" className="w-8 h-8 rounded-xl shrink-0 touch-manipulation" onClick={onBack} aria-label="Voltar">
@@ -279,9 +276,12 @@ function ChatPanelHeaderBase({
         <SpeedSelector speed={speed} onSpeedChange={onSpeedChange} className="hidden md:inline-flex" />
         {/* C16 — as mesmas ações do menu "Mais ações", expostas como botões no
             desktop: no celular a barra nao caberia e o menu continua sendo a
-            entrada. Fonte unica das duas: ChatHeaderToolbar. */}
+            entrada. Fonte unica das duas: ChatHeaderToolbar.
+            Decide pela largura do CABECALHO, nao da janela: com a lista e os detalhes
+            abertos sobram ~600px, e a barra (que nao encolhe) deixava o nome do
+            cliente com 0px. Abaixo de 800px as acoes ficam so no menu. */}
         {!isMobile && (
-          <div className="hidden lg:flex items-center gap-1" data-testid="chat-header-toolbar">
+          <div className="hidden [@container(min-width:800px)]:flex items-center gap-1" data-testid="chat-header-toolbar">
             <ChatHeaderToolbar
               activeTool={activeTool}
               showAIAssistant={showAIAssistant}
@@ -373,10 +373,6 @@ function ChatPanelHeaderBase({
             )}
             <DropdownMenuItem onClick={onOpenTransfer}><ArrowRight className="w-4 h-4 mr-2" />Transferir</DropdownMenuItem>
             <DropdownMenuItem onClick={onOpenSchedule}><Clock className="w-4 h-4 mr-2" />Agendar mensagem</DropdownMenuItem>
-            {/* GO-10: fixar/silenciar no aparelho (exclusivo da Evolution GO). */}
-            {evolutionInstanceName && conversation.contact.phone && (
-              <ChatWhatsAppChatMenu instanceName={evolutionInstanceName} phone={conversation.contact.phone} />
-            )}
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={onCloseConversation}><CheckCircle className="w-4 h-4 mr-2" />Marcar como resolvido</DropdownMenuItem>
             {/* Decisão do dono (2026-11-13): conversa aguardando não é arquivada; já arquivada também não. */}
