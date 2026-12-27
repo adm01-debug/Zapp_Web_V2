@@ -391,6 +391,7 @@ export function CallDialog({
             {status === 'ringing' && direction === 'inbound' && (
               <motion.div whileHover={reduzirMovimento ? undefined : { scale: 1.1 }} whileTap={toque}>
                 <Button
+                  aria-label="Atender chamada"
                   size="icon"
                   className="w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsapp-dark"
                   onClick={handleAnswer}
@@ -402,6 +403,7 @@ export function CallDialog({
 
             <motion.div whileHover={reduzirMovimento ? undefined : { scale: 1.1 }} whileTap={toque}>
               <Button
+                aria-label="Desligar chamada"
                 size="icon"
                 className="w-14 h-14 rounded-full bg-destructive hover:bg-destructive/90"
                 onClick={handleEnd}

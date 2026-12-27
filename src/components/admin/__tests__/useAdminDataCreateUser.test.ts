@@ -223,6 +223,20 @@ describe('useAdminData.handleCreateUser — camada de Edge padrão', () => {
     expect(result.current.createUserError).toBeNull();
   });
 
+  it.each([
+    ['password', 'Deve conter número', { field: 'password', message: 'Senha: Deve conter número' }],
+    ['email', 'Email inválido', { field: 'email', message: 'Informe um e-mail válido.' }],
+    ['role', 'Papel fora da lista', { field: null, message: 'Erro ao criar usuário' }],
+  ])('envelope 422 no campo %s aponta o campo certo na tela', async (path, message, esperado) => {
+    mockInvokeEdge.mockRejectedValueOnce(httpError(422, JSON.stringify({
+      error: { code: 'VALIDATION_ERROR', message: 'Payload inválido', fields: [{ path, message, code: 'custom' }] },
+    })));
+    const { result } = renderHook(() => useAdminData('users'));
+
+    expect(await cria(result)).toBe(false);
+    await waitFor(() => expect(result.current.createUserError).toEqual(esperado));
+  });
+
   it('mapCreateUserError classifica sem mostrar a mensagem crua do servidor', () => {
     expect(mapCreateUserError('Email inválido')).toEqual({
       field: 'email',

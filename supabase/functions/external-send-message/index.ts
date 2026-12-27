@@ -36,6 +36,9 @@ import {
   jsonResponse,
   requireEnv,
 } from "../_shared/validation.ts";
+import { parseOrReject, withContractHeaders } from "../_shared/contract-kit.ts";
+import { getContractVersion } from "../_shared/contracts.ts";
+import { ExternalSendMessageV2Schema } from "../_shared/request-contracts.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
@@ -349,20 +352,23 @@ export function resolveInstance(
 
 // So sobe servidor quando executada pela plataforma: os testes importam este
 // modulo e um `Deno.serve` no topo abriria porta inexistente na CI.
-if (import.meta.main) Deno.serve(handleRequest);
+if (import.meta.main) Deno.serve(async (req) => withContractHeaders(req, await handleRequest(req)));
 
-async function handleRequest(req: Request): Promise<Response> {
+export async function handleRequest(req: Request): Promise<Response> {
   const preflight = handleCors(req);
   if (preflight) return preflight;
   if (req.method !== "POST") return errorResponse("metodo nao permitido", 405, req);
 
+  // v2 (`x-contract-version: 2`) recusa payload no envelope 422; a v1 dos sistemas
+  // ja integrados segue com 400 e `{ error: "texto" }`.
+  const v2 = getContractVersion(req) === 2;
   let raw: unknown;
   try {
     raw = await req.json();
   } catch {
-    return errorResponse("JSON invalido", 400, req);
+    if (!v2) return errorResponse("JSON invalido", 400, req);
   }
-  if (typeof raw !== "object" || raw === null) return errorResponse("payload invalido", 400, req);
+  if (!v2 && (typeof raw !== "object" || raw === null)) return errorResponse("payload invalido", 400, req);
 
   let supabaseUrl: string;
   let serviceKey: string;
@@ -397,6 +403,10 @@ async function handleRequest(req: Request): Promise<Response> {
   const recusa = await recusaPorCadastro(identity, supabase, req);
   if (recusa !== null) return recusa;
 
+  if (v2) {
+    const parsed = parseOrReject(req, raw, ExternalSendMessageV2Schema);
+    if (parsed.ok === false) return parsed.response;
+  }
   const payload = raw as SendPayload;
 
   try {

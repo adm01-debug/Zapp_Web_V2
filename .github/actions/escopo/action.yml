@@ -1,0 +1,83 @@
+# Arquivo compartilhado: a mesma lógica em todos os repositórios que o usam. Mudou aqui, mude nos outros.
+# Na dúvida, roda: falha ao listar os arquivos, regra ausente ou regex inválida devolvem rodar=true.
+name: Escopo da mudança
+description: Diz se uma verificação se aplica aos arquivos da PR. Fora de PR, roda sempre.
+
+inputs:
+  exige:
+    description: Regex (grep -E) dos caminhos que exigem a verificação. Roda se algum arquivo casar.
+    default: ''
+  dispensa:
+    description: Regex dos caminhos que não importam para ela. Só pula se todos casarem e nenhum estiver em exige.
+    default: ''
+  prova:
+    description: >-
+      Nome da verificação, só para as que NÃO são obrigatórias. Se ela já passou nesta PR com exatamente
+      a mesma mudança (a PR só recebeu a main), não repete. Quem usa grava a chave ao terminar verde.
+    default: ''
+
+outputs:
+  rodar:
+    description: "'true' quando a verificação precisa rodar"
+    value: ${{ steps.decide.outputs.rodar == 'true' && steps.feita.outputs.cache-hit != 'true' }}
+  chave:
+    description: Chave de actions/cache/save que registra a prova (vazia quando não há o que registrar)
+    value: ${{ steps.decide.outputs.chave }}
+
+runs:
+  using: composite
+  steps:
+    - id: decide
+      shell: bash
+      env:
+        EVENTO: ${{ github.event_name }}
+        EXIGE: ${{ inputs.exige }}
+        DISPENSA: ${{ inputs.dispensa }}
+        PROVA: ${{ inputs.prova }}
+      # Precisa de checkout do commit de merge da PR com fetch-depth 2 ou mais:
+      # HEAD^1 é a main, HEAD^2 é a PR, e a diferença entre HEAD^1 e HEAD é só o que a PR muda.
+      run: |
+        rodar=true
+        chave=''
+        motivo='fora de PR: roda sempre'
+        if [ "$EVENTO" = pull_request ]; then
+          motivo='não deu para listar os arquivos da PR: roda tudo'
+          if git rev-parse -q --verify 'HEAD^2' >/dev/null &&
+            arquivos=$(git -c core.quotepath=off diff --name-only --no-renames 'HEAD^1' HEAD) &&
+            [ -n "$arquivos" ]; then
+            codigo=2
+            if [ -z "$EXIGE$DISPENSA" ] && [ -n "$PROVA" ]; then codigo=0; fi
+            if [ -n "$EXIGE" ]; then
+              codigo=0; grep -qE -e "$EXIGE" <<<"$arquivos" || codigo=$?
+            fi
+            if [ -n "$DISPENSA" ] && { [ -z "$EXIGE" ] || [ "$codigo" = 1 ]; }; then
+              codigo=0; grep -qvE -e "$DISPENSA" <<<"$arquivos" || codigo=$?
+            fi
+            case "$codigo" in
+              0) motivo='a PR muda arquivos que exigem a verificação' ;;
+              1) rodar=false; motivo='nenhum arquivo da PR exige a verificação' ;;
+              *) motivo='regra de escopo ausente ou inválida: roda tudo' ;;
+            esac
+            if [ -n "$PROVA" ] && [ "$codigo" = 0 ]; then
+              # Impressão digital da mudança: o conteúdo do diff, sem número de linha nem id de objeto.
+              resumo=$(git diff --no-renames --binary 'HEAD^1' HEAD |
+                sed -E '/^index /d; s/^@@ -[0-9,]+ \+[0-9,]+ @@.*/@@/' | sha256sum | cut -c1-40)
+              chave="prova-$PROVA-$resumo"
+            fi
+          fi
+        fi
+        { echo "rodar=$rodar"; echo "chave=$chave"; } >> "$GITHUB_OUTPUT"
+        echo "rodar=$rodar: $motivo" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    - id: feita
+      if: steps.decide.outputs.chave != ''
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .escopo-prova
+        key: ${{ steps.decide.outputs.chave }}
+        lookup-only: true
+
+    - if: steps.feita.outputs.cache-hit == 'true'
+      shell: bash
+      run: |
+        echo 'rodar=false: já passou nesta PR com exatamente a mesma mudança' | tee -a "$GITHUB_STEP_SUMMARY"

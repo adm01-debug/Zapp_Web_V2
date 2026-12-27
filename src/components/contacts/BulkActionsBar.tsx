@@ -196,7 +196,7 @@ export function BulkActionsBar({
       // -- antes o toast anunciava só o que saiu e parecia sucesso total.
       if (data < count) {
         toast.warning(`${data} de ${count} contatos removidos`, {
-          description: 'Os demais nao puderam ser excluidos (sem permissao para esses contatos).',
+          description: 'Os demais não puderam ser excluídos (sem permissão para esses contatos).',
         });
       } else {
         toast.success(`${data} contato${data > 1 ? 's' : ''} removido${data > 1 ? 's' : ''}`);
@@ -303,7 +303,7 @@ export function BulkActionsBar({
         </Button>
 
         {/* Close */}
-        <Button size="icon" variant="ghost" className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20" onClick={onClearSelection}>
+        <Button aria-label="Limpar seleção" size="icon" variant="ghost" className="h-7 w-7 text-primary-foreground hover:bg-primary-foreground/20" onClick={onClearSelection}>
           <X className="w-4 h-4" />
         </Button>
       </motion.div>
