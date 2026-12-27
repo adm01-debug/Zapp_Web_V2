@@ -117,4 +117,8 @@ test('sem --enviar a mensagem também não sai, e arquivo que falha fica registr
   assert.deepEqual((await runPlan({ ...ctx, send: false }, [item])).totals, { conferido: 1 });
   assert.equal(chamadas.length, 0);
   assert.deepEqual((await runPlan(ctx, [item])).totals, { 'mensagem_entrou_sem_arquivo:envio_recusado_413': 1 });
+  // Arquivo que não serve não segura a mensagem.
+  chamadas.length = 0;
+  assert.deepEqual((await runPlan(ctx, [{ ...item, bytes: 1 }])).totals, { 'mensagem_entrou_sem_arquivo:copia_com_outro_tamanho': 1 });
+  assert.deepEqual(chamadas.map((c) => c[0]), ['message']);
 });

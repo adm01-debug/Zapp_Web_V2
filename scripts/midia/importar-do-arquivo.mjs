@@ -61,11 +61,9 @@ export async function checkLocalFile(item, root) {
   }
 }
 
-async function callFunction(ctx, action, item) {
-  const { message_id, source, source_id, sha256, bytes, file_name, mimetype } = item;
-  const body = JSON.stringify(action === 'message'
-    ? { action, source, source_id, ...item.mensagem }
-    : { action, message_id, source, source_id, sha256, bytes, file_name, mimetype: mimetype ?? null });
+/** Chamada assinada à função. Resposta sem corpo vira o código HTTP, nunca sucesso. */
+export async function postAction(ctx, payload) {
+  const body = JSON.stringify(payload);
   const response = await ctx.fetch(`${ctx.url}/functions/v1/import-archived-media`, {
     method: 'POST', headers: signedHeaders(ctx.secret, body, ctx.now?.()), body, signal: AbortSignal.timeout(120_000),
   });
@@ -73,15 +71,26 @@ async function callFunction(ctx, action, item) {
   return { code: response.status, ...result, status: result.status ?? `http_${response.status}` };
 }
 
-/** Grava a mensagem que faltava e, se ela tiver arquivo, segue como qualquer outra. */
+function callFunction(ctx, action, item) {
+  const { message_id, source, source_id, sha256, bytes, file_name, mimetype } = item;
+  return postAction(ctx, action === 'message'
+    ? { action, source, source_id, ...item.mensagem }
+    : { action, message_id, source, source_id, sha256, bytes, file_name, mimetype: mimetype ?? null });
+}
+
+/**
+ * Grava a mensagem que faltava e, se ela tiver arquivo, segue como qualquer outra. Arquivo que não pode
+ * ir (grande demais, alterado na cópia) não segura a mensagem.
+ */
 async function importMessage(ctx, item) {
   const local = item.arquivo ? await checkLocalFile(item, ctx.root) : { status: 'conferido' };
-  if (!ctx.send || local.status !== 'conferido') return { status: local.status, code: 0 };
+  if (!ctx.send) return { status: local.status, code: 0 };
   const saved = await callFunction(ctx, 'message', item);
   // `ja_existe` é a mensagem que chegou pelo caminho normal: o arquivo dela não é assunto daqui.
   if (!item.arquivo || !['recuperada', 'ja_importada'].includes(saved.status)) return saved;
+  if (local.status !== 'conferido') return { status: `mensagem_entrou_sem_arquivo:${local.status}`, code: 0, message_id: saved.message_id };
   const attached = await importItem(ctx, { ...item, mensagem: undefined, message_id: saved.message_id });
-  return FINISHED.has(attached.status) ? saved : { ...attached, status: `mensagem_entrou_sem_arquivo:${attached.status}` };
+  return FINISHED.has(attached.status) ? saved : { ...attached, message_id: saved.message_id, status: `mensagem_entrou_sem_arquivo:${attached.status}` };
 }
 
 export async function importItem(ctx, item) {

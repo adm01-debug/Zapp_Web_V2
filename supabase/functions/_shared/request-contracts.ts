@@ -128,6 +128,30 @@ export const ImportArchivedMediaSchema = z.discriminatedUnion('action', [
     message_type: z.enum(['text', 'image', 'audio', 'video', 'document']),
     created_at: z.string().datetime({ offset: true, message: 'created_at inválido' }),
   }).strict(),
+  // Compara uma conversa da cópia com a do Zapp; o texto vem só como assinatura.
+  z.object({
+    action: z.literal('check'),
+    source: importArchivedMediaBase.source,
+    phone: z.string().regex(/^\d{8,15}$/, 'phone inválido'),
+    items: z.array(z.object({
+      source_id: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/, 'source_id inválido'),
+      created_at: z.string().datetime({ offset: true }),
+      message_type: z.enum(['text', 'image', 'audio', 'video', 'document']),
+      text_hash: z.string().regex(/^[0-9a-f]{64}$/, 'text_hash inválido'),
+      has_file: z.boolean().optional(),
+    }).strict()).min(1).max(500),
+  }).strict(),
+  // Resultado da ronda diária: vira aviso para os administradores.
+  z.object({
+    action: z.literal('report'),
+    source: importArchivedMediaBase.source,
+    day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'day inválido'),
+    checked: z.number().int().min(0),
+    missing: z.number().int().min(0),
+    recovered: z.number().int().min(0),
+    failures: z.number().int().min(0),
+    problem: z.string().trim().max(200).optional(),
+  }).strict(),
   z.object({ action: z.literal('prepare'), ...importArchivedMediaFile }).strict(),
   z.object({ action: z.literal('confirm'), ...importArchivedMediaFile }).strict(),
   z.object({
