@@ -139,13 +139,14 @@ describe('RLS real: whatsapp_connections (schema resolvido das migrations)', () 
     }
     // DELETE nunca apaga de verdade: o lote 2 (ZAPP-15) troca por arquivamento
     // (`whatsapp_connections_remove_sem_apagar`), entao a linha e o historico ficam.
-    // Quando ainda existe policy de DELETE, ela tem de ser so admin.
-    const deleteAdmin = comandoProtegido(policies, 'DELETE', ADMIN);
-    const semDelete = !policies.some((p) => cobreComando(p, 'DELETE'));
-    expect(
-      deleteAdmin || semDelete,
-      'DELETE sem cobertura admin e sem arquivamento',
-    ).toBe(true);
+    // As policies de DELETE sao recriadas dizendo `false` e o privilegio sai, ou
+    // seja: nenhuma delas PODE permitir exclusao (USING (false) fecha a porta,
+    // qualquer outra coisa reabriria).
+    const deletePolicies = policies.filter((p) => cobreComando(p, 'DELETE'));
+    expect(deletePolicies.length, 'DELETE sem policy nenhuma').toBeGreaterThan(0);
+    for (const p of deletePolicies) {
+      expect(predicadoEfetivo(p, 'DELETE'), `${p.name} reabre a exclusao fisica`).toBe('false');
+    }
     const escrita = policies.filter((p) => ESCRITA.some((c) => cobreComando(p, c)));
     for (const p of escrita) {
       expect(p.roles).toContain('authenticated');
