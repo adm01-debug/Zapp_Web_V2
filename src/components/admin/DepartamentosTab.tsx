@@ -9,6 +9,17 @@
  */
 import { useMemo, useState } from 'react';
 import { AlertCircle, RefreshCw, ShieldAlert } from 'lucide-react';
+import { toast } from 'sonner';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -19,6 +30,8 @@ import {
   useVisaoGeralDeDepartamentos,
   type DepartamentoVisaoGeral,
 } from '@/hooks/admin/useVisaoGeralDeDepartamentos';
+import { useSituacaoDoDepartamento } from '@/hooks/admin/useSituacaoDoDepartamento';
+import { describeAccessError } from '@/lib/rlsError';
 
 function Indicador({ titulo, valor, testId, alerta }: { titulo: string; valor: number; testId: string; alerta?: boolean }) {
   return (
@@ -49,6 +62,8 @@ function Situacao({ departamento }: { departamento: DepartamentoVisaoGeral }) {
 
 export function DepartamentosTab() {
   const { departamentos, resumo, carregando, erro, recarregar } = useVisaoGeralDeDepartamentos(true);
+  const situacao = useSituacaoDoDepartamento();
+  const [aDesativar, setADesativar] = useState<DepartamentoVisaoGeral | null>(null);
   const [termo, setTermo] = useState('');
   const [soPendencias, setSoPendencias] = useState(false);
 
@@ -60,6 +75,20 @@ export function DepartamentosTab() {
       return (departamento.name ?? '').toLowerCase().includes(busca);
     });
   }, [departamentos, soPendencias, termo]);
+
+  const mudarSituacao = (departamento: DepartamentoVisaoGeral, ativo: boolean) => {
+    const nome = departamento.name ?? 'Departamento';
+    situacao.mutate(
+      { departmentId: departamento.department_id, ativo },
+      {
+        onSuccess: () => {
+          setADesativar(null);
+          toast.success(ativo ? `${nome} foi reativado.` : `${nome} foi desativado.`);
+        },
+        onError: (falha) => toast.error(describeAccessError(falha)),
+      },
+    );
+  };
 
   if (erro) {
     return (
@@ -129,12 +158,13 @@ export function DepartamentosTab() {
             <TableHead className="text-right">Filas</TableHead>
             <TableHead className="text-right">Conversas</TableHead>
             <TableHead>Situação</TableHead>
+            <TableHead className="text-right">Ação</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {visiveis.length === 0 && (
             <TableRow>
-              <TableCell colSpan={5} className="py-8 text-center text-muted-foreground">
+              <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
                 {departamentos.length === 0
                   ? 'Nenhum departamento cadastrado neste ambiente.'
                   : 'Nenhum departamento encontrado com esse filtro.'}
@@ -148,10 +178,49 @@ export function DepartamentosTab() {
               <TableCell className="text-right">{departamento.queue_count}</TableCell>
               <TableCell className="text-right">{departamento.conversation_count}</TableCell>
               <TableCell><Situacao departamento={departamento} /></TableCell>
+              <TableCell className="text-right">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={situacao.isPending}
+                  aria-label={`${departamento.is_active === true ? 'Desativar' : 'Reativar'} ${departamento.name ?? 'departamento sem nome'}`}
+                  onClick={() => {
+                    if (departamento.is_active === true) setADesativar(departamento);
+                    else mudarSituacao(departamento, true);
+                  }}
+                >
+                  {departamento.is_active === true ? 'Desativar' : 'Reativar'}
+                </Button>
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
+
+      <AlertDialog open={aDesativar !== null} onOpenChange={(aberto) => { if (!aberto) setADesativar(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Desativar {aDesativar?.name ?? 'departamento'}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Ele sai das listas de escolha, mas nada é apagado: {aDesativar?.member_count ?? 0} pessoa(s) e{' '}
+              {aDesativar?.conversation_count ?? 0} conversa(s) de equipe continuam vinculadas. Você pode reativar quando quiser.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={situacao.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={situacao.isPending}
+              onClick={(evento) => {
+                // O diálogo só fecha quando o banco confirma.
+                evento.preventDefault();
+                if (aDesativar) mudarSituacao(aDesativar, false);
+              }}
+            >
+              {situacao.isPending ? 'Desativando...' : 'Desativar'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
