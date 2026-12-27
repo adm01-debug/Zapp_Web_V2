@@ -430,6 +430,9 @@ REVOKE DELETE ON public.contact_notes FROM authenticated, anon;
 --   ALTER TABLE public.contact_notes DROP COLUMN IF EXISTS deleted_by, DROP COLUMN IF EXISTS deleted_at;
 --   GRANT DELETE ON public.contact_notes TO authenticated;
 
+-- Ajuste do lote: funcao de gatilho nao e chamada por ninguem (exigencia de check-secdef-public-execute).
+REVOKE ALL ON FUNCTION public.contact_notes_marca_arquivamento() FROM PUBLIC, anon, authenticated;
+
 -- <<< PARTE NOTA_DE_CONTATO
 
 -- >>> PARTE BASE_DE_CONHECIMENTO
@@ -531,6 +534,9 @@ $$;
 --   ALTER TABLE public.knowledge_base_articles DROP COLUMN IF EXISTS deleted_by, DROP COLUMN IF EXISTS deleted_at;
 --   ALTER TABLE public.knowledge_base_files DROP COLUMN IF EXISTS deleted_by, DROP COLUMN IF EXISTS deleted_at;
 
+-- Ajuste do lote: funcao de gatilho nao e chamada por ninguem (exigencia de check-secdef-public-execute).
+REVOKE ALL ON FUNCTION public.knowledge_base_marca_arquivamento() FROM PUBLIC, anon, authenticated;
+
 -- <<< PARTE BASE_DE_CONHECIMENTO
 
 -- >>> PARTE CONEXAO_WHATSAPP
@@ -611,6 +617,9 @@ CREATE POLICY "Admins can delete connections"
 CREATE POLICY "Supervisors can delete connections"
   ON public.whatsapp_connections FOR DELETE TO authenticated
   USING (false);
+
+-- Ajuste do lote: funcao de gatilho nao e chamada por ninguem (exigencia de check-secdef-public-execute).
+REVOKE ALL ON FUNCTION public.whatsapp_connections_marca_remocao() FROM PUBLIC, anon, authenticated;
 
 -- <<< PARTE CONEXAO_WHATSAPP
 
@@ -747,6 +756,13 @@ AS $function$
 $function$;
 
 GRANT EXECUTE ON FUNCTION public.fn_list_audio_memes_for_user(text, boolean, text) TO authenticated;
+
+-- As funcoes que ja existiam seguem fechadas a visitante, como em producao.
+REVOKE ALL ON FUNCTION public.fn_list_audio_memes_for_user(text, boolean, text)
+  FROM PUBLIC, anon;
+
+GRANT EXECUTE ON FUNCTION public.fn_list_audio_memes_for_user(text, boolean, text)
+  TO authenticated, service_role;
 
 -- <<< PARTE MIDIA
 
@@ -1142,6 +1158,18 @@ BEGIN
 END;
 $function$;
 
+-- As funcoes que ja existiam seguem fechadas a visitante, como em producao.
+REVOKE ALL ON FUNCTION public.team_messages_edit_guard(),
+  public.leave_team_group(uuid),
+  public.remove_team_member(uuid, uuid),
+  public.get_team_inbox()
+  FROM PUBLIC, anon;
+
+GRANT EXECUTE ON FUNCTION public.leave_team_group(uuid),
+  public.remove_team_member(uuid, uuid),
+  public.get_team_inbox()
+  TO authenticated, service_role;
+
 -- <<< PARTE CHAT_INTERNO
 
 -- >>> PARTE TENTATIVAS_DE_LOGIN
@@ -1235,6 +1263,15 @@ BEGIN
   END IF;
 END
 $rotina$;
+
+-- As funcoes que ja existiam seguem fechadas a visitante, como em producao.
+REVOKE ALL ON FUNCTION public.clear_login_attempts(text),
+  public.admin_unlock_login(text)
+  FROM PUBLIC, anon;
+
+GRANT EXECUTE ON FUNCTION public.clear_login_attempts(text),
+  public.admin_unlock_login(text)
+  TO authenticated, service_role;
 
 -- <<< PARTE TENTATIVAS_DE_LOGIN
 
