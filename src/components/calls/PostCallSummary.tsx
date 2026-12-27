@@ -81,7 +81,7 @@ export function PostCallSummary({ segundos }: { segundos: number }) {
 
         {podeAnotar && idDaChamada && (
           <div className="w-full space-y-1.5">
-            <Textarea
+            <Textarea aria-label="Anotação rápida sobre esta ligação"
               value={anotacao}
               onChange={(e) => setAnotacao(e.target.value)}
               placeholder="Anotação rápida sobre esta ligação..."

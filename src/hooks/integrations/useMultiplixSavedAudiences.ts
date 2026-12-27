@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
 /**
@@ -61,5 +61,37 @@ export function useMultiplixSavedAudiences() {
     queryKey: MULTIPLIX_SAVED_AUDIENCES_KEY,
     queryFn: fetchMultiplixSavedAudiences,
     staleTime: 30_000,
+  });
+}
+
+/** A RLS filtra sem erro: 0 linhas afetadas precisa virar falha visível. */
+export const MULTIPLIX_AUDIENCE_UNCHANGED = 'multiplix_audience_unchanged';
+
+export async function renameMultiplixAudience({ id, name }: { id: string; name: string }): Promise<void> {
+  const { data, error } = await supabase.from('multiplix_audiences').update({ name }).eq('id', id).select('id');
+  if (error) throw error;
+  if (!data?.length) throw new Error(MULTIPLIX_AUDIENCE_UNCHANGED);
+}
+
+/** Os membros caem junto (FK `ON DELETE CASCADE` em `multiplix_audience_members`). */
+export async function deleteMultiplixAudience(id: string): Promise<void> {
+  const { data, error } = await supabase.from('multiplix_audiences').delete().eq('id', id).select('id');
+  if (error) throw error;
+  if (!data?.length) throw new Error(MULTIPLIX_AUDIENCE_UNCHANGED);
+}
+
+export function useMultiplixAudienceRename() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: renameMultiplixAudience,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: MULTIPLIX_SAVED_AUDIENCES_KEY }),
+  });
+}
+
+export function useMultiplixAudienceDelete() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteMultiplixAudience,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: MULTIPLIX_SAVED_AUDIENCES_KEY }),
   });
 }

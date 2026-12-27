@@ -28,6 +28,7 @@ vi.mock('../PasswordResetRequestsPanel', () => ({ PasswordResetRequestsPanel: ()
 vi.mock('../RateLimitConfigPanel', () => ({ RateLimitConfigPanel: () => <div /> }));
 vi.mock('../AuditLogDashboard', () => ({ AuditLogDashboard: () => <div /> }));
 vi.mock('../QuarantinePanel', () => ({ QuarantinePanel: () => <div /> }));
+vi.mock('../MessageReportsPanel', () => ({ MessageReportsPanel: () => <div /> }));
 vi.mock('../RateLimitRealtimeAlerts', () => ({
   RateLimitRealtimeAlerts: () => <div>painel-alertas-marker</div>,
 }));
@@ -60,5 +61,22 @@ describe('SecurityView — gate do painel de alertas em tempo real', () => {
   it('agente sem papel de admin/supervisor não vê o painel', () => {
     montar();
     expect(screen.queryByText('painel-alertas-marker')).not.toBeInTheDocument();
+  });
+});
+
+describe('SecurityView — aba de denúncias (mesma regra da RLS de message_reports)', () => {
+  it.each([
+    ['admin', true, false],
+    ['supervisor', false, true],
+  ])('%s vê a aba', (_papel, isAdmin, isSupervisor) => {
+    papel.isAdmin = isAdmin;
+    papel.isSupervisor = isSupervisor;
+    montar();
+    expect(screen.getByRole('tab', { name: 'Denúncias' })).toBeInTheDocument();
+  });
+
+  it('agente comum não vê a aba', () => {
+    montar();
+    expect(screen.queryByRole('tab', { name: 'Denúncias' })).not.toBeInTheDocument();
   });
 });

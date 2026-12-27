@@ -67,7 +67,7 @@ export default function RolesPage() {
         <TabsContent value="users" className="space-y-4 mt-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input placeholder="Buscar usuários..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10 max-w-sm" />
+            <Input aria-label="Buscar usuários" placeholder="Buscar usuários..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-10 max-w-sm" />
           </div>
 
           {loading ? (

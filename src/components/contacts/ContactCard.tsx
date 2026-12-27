@@ -17,6 +17,7 @@ import { canDeleteContact } from './contactPermissions';
 import { calculateContactHealth, type ContactHealth, type ContactHealthInput } from '@/lib/contactHealth';
 import { ContactPortrait } from './ContactPortrait';
 import { ContactTypeBadge } from './ContactTypeBadge';
+import { registrarHandoffExterno } from '@/lib/security/externalHandoff';
 import { toContactDisplay } from './contactDisplay';
 import type { ContactItemProps } from './types';
 
@@ -252,7 +253,9 @@ export function ContactCard({
             <div className="flex items-center gap-2 text-xs text-[hsl(var(--contacts-ink))] min-w-0 max-[559px]:text-[13px] 2xl:text-[13px]" onClick={(e) => e.stopPropagation()}>
               <Phone className="w-[13px] h-[13px] shrink-0 text-[hsl(var(--contacts-quiet))]" />
               <a href={`https://wa.me/${contact.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer"
-                className="truncate hover:text-primary transition-colors">
+                className="truncate hover:text-primary transition-colors"
+                title={`${display.telefone} — abre o WhatsApp (app externo)`}
+                onClick={() => registrarHandoffExterno('whatsapp', `https://wa.me/${contact.phone.replace(/\D/g, '')}`, 'cartao-de-contato')}>
                 {display.telefone}
               </a>
             </div>
@@ -260,7 +263,9 @@ export function ContactCard({
           {display.email && (
             <div className="flex items-center gap-2 text-xs text-[hsl(var(--contacts-ink))] min-w-0 max-[559px]:text-[13px] 2xl:text-[13px]" onClick={(e) => e.stopPropagation()}>
               <Mail className="w-[13px] h-[13px] shrink-0 text-[hsl(var(--contacts-quiet))]" />
-              <a href={`mailto:${display.email}`} className="truncate text-muted-foreground hover:text-primary transition-colors">
+              <a href={`mailto:${display.email}`} className="truncate text-muted-foreground hover:text-primary transition-colors"
+                title={`${display.email} — abre o app de e-mail (externo)`}
+                onClick={() => registrarHandoffExterno('email', `mailto:${display.email}`, 'cartao-de-contato')}>
                 {display.email}
               </a>
             </div>
