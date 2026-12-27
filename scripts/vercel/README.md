@@ -18,10 +18,7 @@ O job V3 valida a identidade publicada sem compará-la com o SHA deste repositó
 
 A virada do domínio é ligada pela variable `ZAPP_PROD_TARGET=v2` (Settings → Variables):
 nesse modo o job `v2-dominio` valida `dominio` contra o SHA da `main` e o job `v3-domain` fica
-desligado, de modo que as duas trilhas nunca rodam juntas.
-
-A trilha V3 está desligada desde 27/12/2026, porque `zappweb.app.br` não tem DNS. Para religar,
-crie a variable com `ZAPP_PROD_TARGET=v3`. Sem a variable, só o job V2 roda.
+desligado, de modo que as duas trilhas nunca rodam juntas. Sem a variable, nada muda.
 
 ```sh
 node scripts/vercel/verify-release-targets.mjs --target=v2 --expected-sha="$(git rev-parse HEAD)" --attempts=30 --interval-ms=10000
