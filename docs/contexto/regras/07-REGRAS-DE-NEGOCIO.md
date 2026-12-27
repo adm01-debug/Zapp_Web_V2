@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9975e74aee` · branch `main` · 2026-12-27 00:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c4211cd6a` · branch `main` · 2026-12-27 04:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5555,6 +5555,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A regra e travada por scripts/ci/playwright-config-e81.unit.mjs. | `playwright.config.ts` |
 | outro SO não pode ser comparada com o render do Linux do `e2e-logado.yml`. | `playwright.config.ts` |
 | a propria porta e' o comportamento util. O que nao pode acontecer e' | `playwright.config.ts` |
+| 297,8 KB gzip. `vendor-icons-lazy` nao pode aparecer entre os iniciais do | `vite.config.ts` |
 | bundle-budget lista os chunks iniciais; vendor-radix nao pode | `vite.config.ts` |
 | sem esta regra cai num chunk "dist-*" importado pelo ChatPanel. | `vite.config.ts` |
 | carga 33 e mais de 5 s com a maquina em carga 46-51 — ou seja, reprovava por PRAZO e nao | `vitest.contracts.config.ts` |
@@ -5846,5 +5847,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | editar" e não sabia se era prazo, permissão ou mensagem apagada. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2081 linhas — lista completa em `context.json` | |
+| … +2082 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9975e74aee5e798dd990ee13f97e71162c30ab96",
+  "sha": "8c4211cd6a8e095a976f7a90c3bc02273fddb93a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 00:31 UTC",
+  "generated_at": "2026-12-27 04:32 UTC",
   "files_total": 15545,
   "code_files": 8952,
-  "code_lines": 1368894
+  "code_lines": 1368914
  },
  "version": "1.3.2",
- "facts_hash": "c70803a2a480a032",
+ "facts_hash": "ca8c744772711d2a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -93083,7 +93083,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1321,
+   "lines": 1325,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -93907,7 +93907,7 @@
   {
    "module": "src/components",
    "files": 2540,
-   "lines": 429092,
+   "lines": 429108,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -102650,6 +102650,7 @@
     "src/lib/externalProxy.ts"
    ],
    "file-security-scanner": [
+    "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
     "src/services/fileSecurityScanner.service.ts"
    ],
    "fixture-edge": [
@@ -117308,6 +117309,10 @@
    {
     "file": "playwright.config.ts",
     "text": "a propria porta e' o comportamento util. O que nao pode acontecer e'"
+   },
+   {
+    "file": "vite.config.ts",
+    "text": "297,8 KB gzip. `vendor-icons-lazy` nao pode aparecer entre os iniciais do"
    },
    {
     "file": "vite.config.ts",
@@ -331846,7 +331851,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 166,
+   "lines": 170,
    "exports": [
     "default defineConfig"
    ],
@@ -331862,6 +331867,7 @@
     }
    ],
    "rule_comments": [
+    "297,8 KB gzip. `vendor-icons-lazy` nao pode aparecer entre os iniciais do",
     "bundle-budget lista os chunks iniciais; vendor-radix nao pode",
     "sem esta regra cai num chunk \"dist-*\" importado pelo ChatPanel."
    ],
@@ -374472,8 +374478,11 @@
   },
   "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx": {
    "path": "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
-   "lines": 153,
+   "lines": 169,
    "is_test": true,
+   "invokes": [
+    "file-security-scanner"
+   ],
    "errors": [
     ")).toBeTruthy());\n\n    await act(async () => { screen.getByRole("
    ],
@@ -374486,6 +374495,9 @@
     "mostra barra indeterminada e a fase real, sem percentual durante o upload",
     "mantem o erro na tela com o arquivo e a legenda quando o envio falha",
     "tentar de novo reaproveita o arquivo e limpa o erro"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/inbox/__tests__/FileUploader.n-039.test.tsx": {
@@ -493410,10 +493422,20 @@
   }
  },
  "git": {
-  "sha": "9975e74aee5e798dd990ee13f97e71162c30ab96",
+  "sha": "8c4211cd6a8e095a976f7a90c3bc02273fddb93a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "8c4211cd",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): destrava a main (teste do anexo e 80 KB a menos no pacote) (#4644)",
+    "files": [
+     "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "9975e74a",
     "date": "2026-12-26",
@@ -493920,15 +493942,6 @@
      "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
      "src/components/talkx/suppression/talkxSuppressionFile.ts"
     ]
-   },
-   {
-    "sha": "04a78d2d",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): estabiliza o teste de acessibilidade do dashboard (#4490)",
-    "files": [
-     "e2e/a11y-dashboard-abas.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -493943,6 +493956,10 @@
    [
     "src/components/inbox/useFileUploadLogic.ts",
     3
+   ],
+   [
+    "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+    2
    ],
    [
     "src/components/copilot/RadarPhase8to15Panel.tsx",
@@ -494001,15 +494018,11 @@
     2
    ],
    [
+    "vite.config.ts",
+    1
+   ],
+   [
     ".github/actions/escopo/action.yml",
-    1
-   ],
-   [
-    ".github/workflows/automation-local.yml",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9975e74aee5e798dd990ee13f97e71162c30ab96` (2026-12-27T00:23:01Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c4211cd6a8e095a976f7a90c3bc02273fddb93a` (2026-12-27T04:31:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15681 |
 | arquivos_codigo | 5758 |
-| linhas_codigo | 1058646 |
+| linhas_codigo | 1058666 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106651 nós · 182659 arestas · 9262 comunidades · grafo do commit `9975e74a`
+- 106651 nós · 182660 arestas · 9262 comunidades · grafo do commit `8c4211cd`
 - comunidades maiores: Communities (9461 total, 3741 thin omitted) (5696), TalkXSuppression.tsx (1385), react (1225), cn (1145), client.ts (985), vitest (978), sonner (772), @tanstack/react-query (627), ref_node_fs (572), validation.ts (563), chat.ts (535), ref_https (495)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts), getCorsHeaders() (supabase/functions/_shared/validation.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -588,6 +588,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-27 `8c4211cd` fix(ci): destrava a main (teste do anexo e 80 KB a menos no pacote) (#4644)
 - 2026-12-27 `9975e74a` infra(ci): verificação pesada só quando a mudança a alcança (#4632)
 - 2026-12-27 `f08e0707` feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)
 - 2026-12-27 `6c6e2840` fix(email): insere link sem a janela antiga do navegador (#4599)
@@ -602,7 +603,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `45672a91` feat(seguranca): registro de anexo bloqueado, aviso de verificação e saúde do antivírus (#4580)
 - 2026-12-26 `bf8cd928` fix(e2e): botão de vista de contatos por nome acessível, não por title (#4623)
 - 2026-12-26 `4065331c` O contexto gerado dizia que não há cron nenhum, e há 54 ativos (#4339)
-- 2026-12-26 `96b51fa9` fix(inbox): falha de agendamento e de anexo nao pode virar sucesso (E008) (#4551)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

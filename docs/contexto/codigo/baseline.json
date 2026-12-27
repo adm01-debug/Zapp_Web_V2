@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9975e74aee5e798dd990ee13f97e71162c30ab96",
+  "commit": "8c4211cd6a8e095a976f7a90c3bc02273fddb93a",
   "branch": "main",
-  "data_commit": "2026-12-27T00:23:01Z",
+  "data_commit": "2026-12-27T04:31:03Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "8c4211cd",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): destrava a main (teste do anexo e 80 KB a menos no pacote) (#4644)"
+   },
    {
     "sha": "9975e74a",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "7651f16d",
     "data": "2026-12-26",
     "assunto": "feat(voice): resgata escrita de voz, consulta de conversa e conversaEmFoco (resgate w4471) (#4617)"
-   },
-   {
-    "sha": "2f6609c7",
-    "data": "2026-12-26",
-    "assunto": "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)"
    }
   ],
-  "arquivos_mudados_7d": 708,
+  "arquivos_mudados_7d": 709,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 823
+    "mudancas": 824
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/pendencias/alertas-operacionais-conexa-es-disco-backup-erro-ce35.md",
     "mudancas": 5
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15681,
   "arquivos_codigo": 5758,
-  "linhas_codigo": 1058646,
+  "linhas_codigo": 1058666,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -768,7 +768,7 @@
   },
   "src/components": {
    "arquivos": 2540,
-   "linhas": 429092
+   "linhas": 429108
   },
   "src/config": {
    "arquivos": 3,
@@ -856,7 +856,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 166
+   "linhas": 170
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -1268,7 +1268,7 @@
   },
   {
    "arquivo": "vite.config.ts",
-   "linha": 103,
+   "linha": 107,
    "tipo": "TODO",
    "texto": "modulo dele vira peso de first"
   },

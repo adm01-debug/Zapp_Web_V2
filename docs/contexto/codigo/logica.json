@@ -7015,7 +7015,7 @@
    "usado_por_modulos": [
     "components/inbox"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

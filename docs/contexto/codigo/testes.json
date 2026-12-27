@@ -8111,10 +8111,11 @@
   {
    "arquivo": "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
    "tipo": "unit",
-   "linhas": 153,
+   "linhas": 169,
    "testa": [
     "src/components/inbox/FileUploader.tsx",
     "src/components/ui/tooltip.tsx",
+    "src/services/fileSecurityScanner.service.ts",
     "src/utils/whatsappFileTypes.ts"
    ],
    "casos": 3
@@ -30678,7 +30679,7 @@
   "src/services/crm/singu-adapter.mock.ts": 1,
   "src/services/crm/singu-adapter.ts": 1,
   "src/services/evolution.service.ts": 1,
-  "src/services/fileSecurityScanner.service.ts": 2,
+  "src/services/fileSecurityScanner.service.ts": 3,
   "src/services/inbox.service.ts": 1,
   "src/services/instance-pauses.service.ts": 1,
   "src/services/navigation.service.ts": 13,
