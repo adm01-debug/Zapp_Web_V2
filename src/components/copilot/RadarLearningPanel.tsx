@@ -4,7 +4,8 @@
  * Reune as quatro frentes de desenvolvimento do vendedor que estavam sem tela:
  * treino (por que a sugestao apareceu), role-play (personas), funil de
  * conversao e melhoria continua. Alimentado pelos hooks de `@/hooks/copilot`;
- * com `VITE_RADAR_MOCK` ativa (padrao) os numeros vem de `radarMockData`.
+ * o backend dessas frentes ainda nao existe, entao o conteudo so aparece com
+ * `VITE_RADAR_MOCK=true` (demonstracao, com aviso de dados simulados).
  */
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -15,6 +16,7 @@ import { useRolePlaySimulator } from '@/hooks/copilot/useRolePlaySimulator';
 import type { RolePlayCharacter } from '@/hooks/copilot/useRolePlaySimulator';
 import { useConversionFunnelAnalysis } from '@/hooks/copilot/useConversionFunnelAnalysis';
 import { useContinuousImprovement } from '@/hooks/copilot/useContinuousImprovement';
+import { radarMockEnabled } from '@/hooks/copilot/radarMockData';
 
 type Aba = 'treino' | 'roleplay' | 'funil' | 'melhoria';
 
@@ -65,8 +67,19 @@ export interface RadarLearningPanelProps {
 export function RadarLearningPanel({ vendorId = 'default', className }: RadarLearningPanelProps) {
   const [aba, setAba] = useState<Aba>('treino');
 
+  if (!radarMockEnabled()) {
+    return (
+      <div className={cn('rounded-md border bg-card py-1', className)}>
+        <EstadoVazio texto="O treino, o role-play e o funil do RADAR ainda não estão disponíveis." />
+      </div>
+    );
+  }
+
   return (
     <div className={cn('rounded-md border bg-card', className)}>
+      <p className="border-b bg-warning/10 px-3 py-1.5 text-xs text-foreground">
+        Demonstração: os dados abaixo são simulados.
+      </p>
       <div role="tablist" aria-label="Aprendizado do RADAR" className="flex gap-1 border-b px-2 py-1.5">
         {ABAS.map(({ id, rotulo, Icone }) => (
           <button
