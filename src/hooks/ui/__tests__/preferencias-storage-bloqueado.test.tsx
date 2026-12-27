@@ -9,7 +9,7 @@
  * tema cai no padrão do sistema e a navegação continua funcionando.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, renderHook, act, screen, fireEvent } from '@testing-library/react';
+import { render, renderHook, act, screen, fireEvent, waitFor } from '@testing-library/react';
 
 // `useScreenProtection` só precisa de um usuário para reexecutar o efeito.
 vi.mock('@/hooks/auth/useAuth', () => ({
@@ -81,11 +81,17 @@ describe('preferências com armazenamento local bloqueado', () => {
     expect(getByLabelText('Desativar alto contraste')).toBeTruthy();
   });
 
-  it('useScreenProtection lê o padrão (ligado) e alterna sem exceção', () => {
+  // SEC-SAIDAS_DE_INFORMACAO-07: alternar agora também tenta gravar a trilha em
+  // audit_logs, então o toggle devolve uma Promise. O que importa aqui é que, com o
+  // armazenamento bloqueado, nada explode e o estado da tela vira "desligado".
+  it('useScreenProtection lê o padrão (ligado) e alterna sem exceção', async () => {
     const { result } = renderHook(() => useScreenProtection());
 
     expect(result.current.enabled).toBe(true);
-    expect(() => act(() => result.current.toggle())).not.toThrow();
+    await act(async () => {
+      result.current.toggle();
+    });
+    await waitFor(() => expect(result.current.enabled).toBe(false));
   });
 
   it('a paleta abre e navegar por um módulo funciona mesmo com o storage bloqueado', async () => {

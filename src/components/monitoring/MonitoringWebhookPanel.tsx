@@ -7,6 +7,7 @@ import { CrossTabDedupePanel } from '@/components/admin/CrossTabDedupePanel';
 import { DeadLetterReplayPanel } from './DeadLetterReplayPanel';
 import { toast } from 'sonner';
 import type { ConnectionInfo, WebhookTestResult, WebhookConfig } from './hooks/useEvolutionMonitoring';
+import { copiarTexto } from '@/lib/clipboard';
 
 interface Props {
   connections: ConnectionInfo[];
@@ -39,8 +40,7 @@ export function MonitoringWebhookPanel({ connections, webhookTest, webhookConfig
   const configuredEvents = webhookConfig?.events || [];
 
   const copyUrl = (url: string) => {
-    void navigator.clipboard.writeText(url);
-    toast.success('URL copiada!');
+    void copiarTexto(url).then((ok) => (ok ? toast.success('URL copiada!') : toast.error('Erro ao copiar')));
   };
 
   return (
