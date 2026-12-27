@@ -180,20 +180,16 @@ async function readBodyCapped(resp: Response, maxBytes: number): Promise<Uint8Ar
 }
 
 /**
- * Baixa `rawUrl` respeitando a política de egress: valida o destino antes de
- * cada requisição (incluindo cada redirect), lê o corpo com teto de bytes e
- * devolve null em qualquer reprovação — o chamador trata como "mídia não
- * obtida" e cai no fallback via API da Evolution, como já fazia.
+ * Abre `rawUrl` respeitando a política de egress: valida o destino antes de cada requisição (incluindo
+ * cada redirect) e devolve a resposta sem ler o corpo, ou null em qualquer reprovação. Quem chama lê ou
+ * cancela o corpo, com o teto que lhe couber.
  */
-export async function downloadMediaWithEgressPolicy(
+export async function openMediaWithEgressPolicy(
   rawUrl: string,
   options: MediaEgressDownloadOptions = {},
-): Promise<MediaEgressDownload | null> {
+): Promise<{ response: Response; finalUrl: string } | null> {
   const policy = options.policy ?? mediaEgressPolicyFromEnv();
   const fetcher = options.fetcher ?? ((input, init) => fetch(input, init));
-  const maxBytes = options.maxBytes && options.maxBytes > 0
-    ? Math.floor(options.maxBytes)
-    : DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES;
   const maxRedirects = typeof options.maxRedirects === "number" && options.maxRedirects >= 0
     ? Math.floor(options.maxRedirects)
     : MEDIA_EGRESS_MAX_REDIRECTS;
@@ -247,11 +243,27 @@ export async function downloadMediaWithEgressPolicy(
       return null;
     }
 
-    const bytes = await readBodyCapped(resp, maxBytes);
-    if (!bytes) {
-      console.warn(`[${tag}] corpo excede o teto de ${maxBytes} bytes ou falhou na leitura`);
-      return null;
-    }
-    return { bytes, contentType: resp.headers.get("content-type"), finalUrl: current.toString() };
+    return { response: resp, finalUrl: current.toString() };
   }
+}
+
+/**
+ * Baixa `rawUrl` pela política de egress, com teto de bytes, e devolve null em qualquer reprovação — o
+ * chamador trata como "mídia não obtida" e cai no fallback via API da Evolution, como já fazia.
+ */
+export async function downloadMediaWithEgressPolicy(
+  rawUrl: string,
+  options: MediaEgressDownloadOptions = {},
+): Promise<MediaEgressDownload | null> {
+  const maxBytes = options.maxBytes && options.maxBytes > 0
+    ? Math.floor(options.maxBytes)
+    : DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES;
+  const opened = await openMediaWithEgressPolicy(rawUrl, options);
+  if (!opened) return null;
+  const bytes = await readBodyCapped(opened.response, maxBytes);
+  if (!bytes) {
+    console.warn(`[${options.logTag ?? "MEDIA-EGRESS"}] corpo excede o teto de ${maxBytes} bytes ou falhou na leitura`);
+    return null;
+  }
+  return { bytes, contentType: opened.response.headers.get("content-type"), finalUrl: opened.finalUrl };
 }

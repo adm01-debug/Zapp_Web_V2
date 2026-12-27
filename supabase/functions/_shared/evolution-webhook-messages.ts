@@ -11,7 +11,7 @@ import {
   isRecord, maskJidForLog, normalizePhone, resolveEventJid,
   getConnectionByInstance, getContactByPhone, fetchProfilePicFromApi, persistProfilePicture,
 } from "./evolution-helpers.ts";
-import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, parseMessageContent, documentHint, type MediaFailure } from "./evolution-media.ts";
+import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, persistLargeMedia, parseMessageContent, documentHint, type MediaFailure } from "./evolution-media.ts";
 import { confirmStoredMedia, findStoredMediaUrl, markNotStored, registerNotStoredMedia } from "./media-not-stored.ts";
 import { REMOVED_ATTACHMENT } from "./large-webhook-body.ts";
 import { holdLidMessage, learnLid, phoneFromKnownLid } from "./lid-held-messages.ts";
@@ -279,10 +279,11 @@ async function persistIncomingMedia(
   const message = data.message as Record<string, unknown> | undefined;
   const options = { ...(messageType === 'document' ? documentHint(message) : {}), failure };
   const webhookB64 = (data.base64 as string) || (message?.base64 as string);
-  if (webhookB64 === REMOVED_ATTACHMENT) {
+  const attachmentRemoved = webhookB64 === REMOVED_ATTACHMENT;
+  if (attachmentRemoved || (typeof webhookB64 === 'string' && webhookB64.length > HEAVY_BASE64_CHARS)) {
+    const streamed = await persistLargeMedia(supabase, message, messageType, msgId, contactId, options);
     // Pedir de novo ao servidor traria o mesmo arquivo inteiro para a memória.
-    if (failure) failure.reason = 'arquivo_grande';
-    return null;
+    if (streamed || attachmentRemoved) return streamed;
   }
   if (typeof webhookB64 === 'string' && webhookB64) {
     const fromB64 = await persistBase64Media(supabase, webhookB64, '', messageType, msgId, contactId, options);
@@ -1580,7 +1581,7 @@ export async function handleIncomingMessage(
   // Por último, o anexo: se ele derrubar a função, tudo acima já aconteceu.
   if (mediaRef && !alreadyStoredUrl) {
     const embedded = data.base64;
-    if (typeof embedded === 'string' && embedded.length > HEAVY_BASE64_CHARS) {
+    if (embedded === REMOVED_ATTACHMENT || (typeof embedded === 'string' && embedded.length > HEAVY_BASE64_CHARS)) {
       await markNotStored(supabase, { ...mediaRef, messageType, reason: 'arquivo_grande' });
     }
     const failure: MediaFailure = {};

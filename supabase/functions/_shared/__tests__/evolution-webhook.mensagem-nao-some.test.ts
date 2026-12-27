@@ -2,6 +2,8 @@
 // interpretação → gravação, contra banco em memória. Cada tipo tem de terminar na conversa, na lista
 // de falhas ou (aviso técnico do protocolo) no log com o nome.
 import { assertEquals, assertMatch } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { Buffer } from "node:buffer";
+import { createCipheriv, createHash, createHmac, hkdfSync } from "node:crypto";
 import { translateGoPayload } from "../evolution-go-adapter.ts";
 import { handleIncomingMessage } from "../evolution-webhook-messages.ts";
 import { REMOVED_ATTACHMENT } from "../large-webhook-body.ts";
@@ -262,6 +264,45 @@ Deno.test("aviso que chegou sem o anexo por ser grande: a mensagem entra marcada
   await chega({ documentMessage: { fileName: "arte.cdr", mimetype: "application/octet-stream", url: "https://mmg.whatsapp.net/1" }, base64: REMOVED_ATTACHMENT });
   assertEquals([estado.mensagens[0].content, estado.mensagens[0].media_url, tentou], ["arte.cdr", "https://mmg.whatsapp.net/1", false]);
   assertEquals(((estado.mensagens[0].media_meta as Linha).arquivo as Linha).motivo, "arquivo_grande");
+});
+
+Deno.test("anexo grande com a chave no aviso: o arquivo vai para o Storage em fluxo e a mensagem fica com o endereço", async () => {
+  const chave = new Uint8Array(32).fill(5);
+  const claro = new TextEncoder().encode("%PDF-1.7 arte grande");
+  const k = new Uint8Array(hkdfSync("sha256", chave, new Uint8Array(0), "WhatsApp Document Keys", 112));
+  const c = createCipheriv("aes-256-cbc", k.subarray(16, 48), k.subarray(0, 16));
+  const corpo = Buffer.concat([c.update(claro), c.final()]);
+  const cifrado = Buffer.concat([corpo, createHmac("sha256", k.subarray(48, 80)).update(k.subarray(0, 16)).update(corpo).digest().subarray(0, 10)]);
+  const { estado, chega } = mundo();
+  const original = globalThis.fetch;
+  const ambiente = Deno.env.get("SUPABASE_URL");
+  let guardado = "";
+  let marca: unknown = null;
+  Deno.env.set("SUPABASE_URL", "https://p.supabase.co");
+  globalThis.fetch = ((alvo: string | URL, init: RequestInit = {}) => {
+    if (String(alvo).startsWith("https://mmg.whatsapp.net/")) return Promise.resolve(new Response(cifrado));
+    if (init.method === "POST" && String(alvo).endsWith("/upload/resumable")) {
+      marca = ((estado.mensagens[0]?.media_meta as Linha)?.arquivo as Linha)?.motivo;
+      return Promise.resolve(new Response("", { status: 201, headers: { location: "/storage/v1/upload/resumable/1" } }));
+    }
+    if (init.method === "PATCH") { guardado = new TextDecoder().decode(init.body as Uint8Array); return Promise.resolve(new Response(null, { status: 204 })); }
+    return Promise.resolve(new Response("{}", { status: 404 }));
+  }) as typeof fetch;
+  try {
+    await chega({
+      documentMessage: {
+        fileName: "arte.pdf", mimetype: "application/pdf", URL: "https://mmg.whatsapp.net/1", fileLength: claro.length,
+        mediaKey: Buffer.from(chave).toString("base64"), fileSHA256: createHash("sha256").update(claro).digest("base64"),
+      },
+      base64: REMOVED_ATTACHMENT,
+    });
+  } finally {
+    globalThis.fetch = original;
+    if (ambiente === undefined) Deno.env.delete("SUPABASE_URL"); else Deno.env.set("SUPABASE_URL", ambiente);
+  }
+  assertEquals([guardado, marca], ["%PDF-1.7 arte grande", "arquivo_grande"]);
+  assertMatch(String(estado.mensagens[0].media_url), /\/storage\/v1\/.*\.pdf$/);
+  assertEquals((estado.mensagens[0].media_meta as Linha | null)?.arquivo, undefined);
 });
 
 const DO_TELEFONE = (id: string) => ({ id, evento: { Info: { ID: id, Chat: "5511988887777@s.whatsapp.net", SenderAlt: LID, IsFromMe: false, Timestamp: "2026-12-27T10:00:00Z" } } });
