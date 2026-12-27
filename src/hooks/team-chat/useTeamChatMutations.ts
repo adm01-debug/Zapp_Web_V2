@@ -278,6 +278,7 @@ export const LEAVE_GROUP_ERROR_MESSAGES: Record<string, string> = {
   conversation_not_found: 'Este grupo não existe mais.',
   not_a_group_conversation: 'Só é possível sair de grupos.',
   not_a_member: 'Você já não faz parte deste grupo.',
+  canal_de_avisos_nao_permite_sair: 'Não dá para sair do canal de avisos do sistema.',
 };
 
 export function leaveGroupErrorMessage(error: unknown): string {

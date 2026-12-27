@@ -10,7 +10,20 @@
 --  * idempotencia em `team_system_notices` (sistema, chave, destinatario).
 --  * leitura: os mesmos recibos do chat (`team_message_receipts`); por isso as tres
 --    contagens passam a usar IS DISTINCT FROM (com remetente nulo, `<>` excluia o aviso).
+--  * o canal nao se arquiva nem se abandona: aviso entregue tem de aparecer para a pessoa.
 -- Contrato dos emissores: docs/integracoes/avisos-de-sistema.md.
+-- Entra depois da 20261227110000 (grupo arquivado): get_team_inbox e get_team_unread_counts
+-- partem do texto dela.
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'team_conversations' AND column_name = 'archived_at'
+  ) THEN
+    RAISE EXCEPTION 'aplique antes a 20261227110000 (team_conversations.archived_at)';
+  END IF;
+END $$;
 
 -- O espelho de producao nasceu sem esta coluna (CREATE TABLE IF NOT EXISTS pulou).
 ALTER TABLE public.external_collaborators ADD COLUMN IF NOT EXISTS dp_colaborador_id text;
@@ -90,12 +103,48 @@ BEGIN
 END;
 $$;
 
+-- Arquivado, o canal some da lista e o aviso ficaria "entregue" sem ninguem ver.
+CREATE OR REPLACE FUNCTION public.team_notice_channel_block_archive()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'pg_temp'
+AS $$
+BEGIN
+  IF NEW.archived_at IS NOT NULL
+     AND EXISTS (SELECT 1 FROM public.team_notice_channels WHERE conversation_id = NEW.id) THEN
+    RAISE EXCEPTION 'canal_de_avisos_nao_pode_ser_arquivado' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+-- Sair do canal (ou ser removido dele) tem o mesmo efeito. A excecao e a exclusao do proprio
+-- perfil: ai a linha some em cascata e nao ha mais a quem avisar.
+CREATE OR REPLACE FUNCTION public.team_notice_channel_block_leave()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'pg_temp'
+AS $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM public.team_notice_channels
+              WHERE conversation_id = OLD.conversation_id AND profile_id = OLD.profile_id)
+     AND EXISTS (SELECT 1 FROM public.profiles WHERE id = OLD.profile_id) THEN
+    RAISE EXCEPTION 'canal_de_avisos_nao_permite_sair' USING ERRCODE = '42501';
+  END IF;
+  RETURN OLD;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.team_notice_channel_block_archive() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.team_notice_channel_block_leave() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.team_notice_channel_block_delete() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.team_notice_channel_single_member() FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE TRIGGER team_notice_channel_block_delete_trig
   BEFORE DELETE ON public.team_conversations
   FOR EACH ROW EXECUTE FUNCTION public.team_notice_channel_block_delete();
+CREATE OR REPLACE TRIGGER team_notice_channel_block_archive_trig
+  BEFORE UPDATE OF archived_at ON public.team_conversations
+  FOR EACH ROW EXECUTE FUNCTION public.team_notice_channel_block_archive();
+CREATE OR REPLACE TRIGGER team_notice_channel_block_leave_trig
+  BEFORE DELETE ON public.team_conversation_members
+  FOR EACH ROW EXECUTE FUNCTION public.team_notice_channel_block_leave();
 CREATE OR REPLACE TRIGGER team_notice_channel_single_member_trig
   BEFORE INSERT OR UPDATE OF conversation_id, profile_id ON public.team_conversation_members
   FOR EACH ROW EXECUTE FUNCTION public.team_notice_channel_single_member();
@@ -177,6 +226,10 @@ BEGIN
     VALUES ('group', 'Avisos do sistema', NULL, jsonb_build_object('aviso_sistema', true))
     RETURNING id INTO v_conversa;
     INSERT INTO public.team_notice_channels (profile_id, conversation_id) VALUES (v_perfil, v_conversa);
+  ELSE
+    -- Arquivado por fora das recusas acima (carga, correcao no banco): reabre antes de entregar.
+    UPDATE public.team_conversations SET archived_at = NULL, archived_by = NULL
+     WHERE id = v_conversa AND archived_at IS NOT NULL;
   END IF;
 
   INSERT INTO public.team_conversation_members (conversation_id, profile_id, member_role, last_read_at)
@@ -198,7 +251,8 @@ $$;
 REVOKE ALL ON FUNCTION public.enviar_aviso_sistema(text, text, text, text, text, text, boolean) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.enviar_aviso_sistema(text, text, text, text, text, text, boolean) TO service_role;
 
--- Contagens e marcacao de leitura (corpo de producao; muda so a comparacao com o remetente).
+-- Contagens e marcacao de leitura: muda so a comparacao com o remetente. As duas primeiras sao
+-- as da 20261227110000 (com o filtro de grupo arquivado); a terceira e a de producao.
 
 CREATE OR REPLACE FUNCTION public.get_team_inbox()
  RETURNS TABLE(conversation_id uuid, conversation_type text, conversation_name text, department_id uuid, last_message_at timestamp with time zone, last_message_text text, last_sender_id uuid, unread_count bigint, is_muted boolean, member_count bigint)
@@ -252,6 +306,8 @@ BEGIN
       FROM public.team_conversation_members mc2
      WHERE mc2.conversation_id = c.id
   ) mc ON true
+  -- Grupo arquivado sai da lista.
+  WHERE c.archived_at IS NULL
   ORDER BY c.updated_at DESC NULLS LAST;
 END;
 $function$;
@@ -272,6 +328,11 @@ AS $function$
     mem.profile_id = (SELECT id FROM public.profiles WHERE user_id = auth.uid())
     AND (mem.last_read_at IS NULL OR m.created_at > mem.last_read_at)
     AND m.sender_id IS DISTINCT FROM (SELECT id FROM public.profiles WHERE user_id = auth.uid())
+    -- Grupo arquivado saiu da lista: nao soma no contador.
+    AND NOT EXISTS (
+      SELECT 1 FROM public.team_conversations c
+       WHERE c.id = m.conversation_id AND c.archived_at IS NOT NULL
+    )
   GROUP BY m.conversation_id;
 $function$;
 
