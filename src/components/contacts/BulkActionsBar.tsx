@@ -196,7 +196,7 @@ export function BulkActionsBar({
       // -- antes o toast anunciava só o que saiu e parecia sucesso total.
       if (data < count) {
         toast.warning(`${data} de ${count} contatos removidos`, {
-          description: 'Os demais nao puderam ser excluidos (sem permissao para esses contatos).',
+          description: 'Os demais não puderam ser excluídos (sem permissão para esses contatos).',
         });
       } else {
         toast.success(`${data} contato${data > 1 ? 's' : ''} removido${data > 1 ? 's' : ''}`);

@@ -235,7 +235,7 @@ export function useMultiplixDispatch(dispatchId: string | null) {
       });
       const found = readMultiplixList<MultiplixDispatch>(data).rows.find((d) => d.id === dispatchId);
       if (!found) {
-        throw new MultiplixDispatchEdgeError('multiplix_dispatch_not_found', 'Disparo nao encontrado');
+        throw new MultiplixDispatchEdgeError('multiplix_dispatch_not_found', 'Disparo não encontrado');
       }
       return found;
     },

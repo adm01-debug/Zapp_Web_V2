@@ -34,7 +34,7 @@ export const MOCK_FUNNEL_STAGES: FunnelStage[] = [
     convertedToNext: 318,
     conversionRate: 75.7,
     avgTimeInStageMs: 1000 * 60 * 42,
-    topDropOffReason: 'Nao respondeu a primeira mensagem',
+    topDropOffReason: 'Não respondeu a primeira mensagem',
   },
   {
     stage: 'diagnostico',
@@ -43,7 +43,7 @@ export const MOCK_FUNNEL_STAGES: FunnelStage[] = [
     convertedToNext: 214,
     conversionRate: 67.3,
     avgTimeInStageMs: 1000 * 60 * 90,
-    topDropOffReason: 'Cliente parou de responder apos o briefing',
+    topDropOffReason: 'Cliente parou de responder após o briefing',
   },
   {
     stage: 'proposta',
@@ -61,7 +61,7 @@ export const MOCK_FUNNEL_STAGES: FunnelStage[] = [
     convertedToNext: 94,
     conversionRate: 77.7,
     avgTimeInStageMs: 1000 * 60 * 60 * 40,
-    topDropOffReason: 'Comparou com concorrente no preco',
+    topDropOffReason: 'Comparou com concorrente no preço',
   },
   {
     stage: 'fechado',
@@ -79,7 +79,7 @@ export const MOCK_IMPROVEMENT_GAPS: ImprovementGap[] = [
     gapId: 'gap-prazo',
     area: 'Prazo de producao',
     description:
-      'Clientes que perguntam prazo antes do preco convertem 2,1x menos. O prazo de 25 dias uteis nao esta sendo antecipado na primeira resposta.',
+      'Clientes que perguntam prazo antes do preço convertem 2,1x menos. O prazo de 25 dias úteis não está sendo antecipado na primeira resposta.',
     impactScore: 9,
     effortScore: 3,
     priority: 92,
@@ -97,7 +97,7 @@ export const MOCK_IMPROVEMENT_GAPS: ImprovementGap[] = [
     effortScore: 2,
     priority: 81,
     suggestedAction:
-      'Fazer o RADAR sugerir as perguntas de evento + data + publico antes de falar de quantidade.',
+      'Fazer o RADAR sugerir as perguntas de evento + data + público antes de falar de quantidade.',
     expectedUpliftPct: 7.2,
     detectedAt: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(),
   },
@@ -110,7 +110,7 @@ export const MOCK_IMPROVEMENT_GAPS: ImprovementGap[] = [
     effortScore: 4,
     priority: 74,
     suggestedAction:
-      'Ligar o follow-up automatico a 24h e 72h com conteudo de valor (mockup, referencia).',
+      'Ligar o follow-up automático a 24h e 72h com conteúdo de valor (mockup, referência).',
     expectedUpliftPct: 9.8,
     detectedAt: new Date(Date.now() - 1000 * 60 * 60 * 52).toISOString(),
   },
@@ -118,7 +118,7 @@ export const MOCK_IMPROVEMENT_GAPS: ImprovementGap[] = [
     gapId: 'gap-concorrente',
     area: 'Competicao',
     description:
-      'Quando o cliente cita concorrente, a resposta nao traz diferencial concreto em 68% dos casos.',
+      'Quando o cliente cita concorrente, a resposta não traz diferencial concreto em 68% dos casos.',
     impactScore: 6,
     effortScore: 3,
     priority: 61,
@@ -131,26 +131,26 @@ export const MOCK_IMPROVEMENT_GAPS: ImprovementGap[] = [
 
 export const MOCK_CHARACTER_DESCRIPTIONS: Record<RolePlayCharacter, string> = {
   'hr-budget-constrained':
-    'RH com orcamento apertado: pergunta preco cedo, reclama do custo e pede desconto.',
+    'RH com orçamento apertado: pergunta preço cedo, reclama do custo e pede desconto.',
   'marketing-deadline-pressure':
-    'Marketing com evento marcado: pressa, prazo curto e cobranca por confirmacao.',
+    'Marketing com evento marcado: pressa, prazo curto e cobrança por confirmação.',
   'procurement-skeptical':
     'Compras cetico: questiona qualidade, pede amostra e compara fornecedores.',
   'ceo-time-limited':
-    'CEO sem tempo: respostas curtas, quer o resultado e nao quer detalhe.',
+    'CEO sem tempo: respostas curtas, quer o resultado e não quer detalhe.',
   'reseller-price-hunter':
     'Revendedor caçando preco: pede tabela, quantidade alta e margem.',
 };
 
 const MOCK_FIRST_REPLIES: Record<RolePlayCharacter, string> = {
   'hr-budget-constrained':
-    'Bom dia. Preciso de brindes para 300 pessoas, mas nosso orcamento esta curto. Quanto sai?',
+    'Bom dia. Preciso de brindes para 300 pessoas, mas nosso orçamento está curto. Quanto sai?',
   'marketing-deadline-pressure':
-    'Oi! Tenho um evento dia 12 e ainda nao fechei os brindes. Voces entregam ate la?',
+    'Oi! Tenho um evento dia 12 e ainda não fechei os brindes. Vocês entregam até lá?',
   'procurement-skeptical':
-    'Antes de falar de preco: como funciona a garantia? Ja tivemos problema com impressao borrada.',
+    'Antes de falar de preço: como funciona a garantia? Já tivemos problema com impressão borrada.',
   'ceo-time-limited':
-    'Direto ao ponto: voces fazem caneca com logo para 1000 unidades? Preco e prazo.',
+    'Direto ao ponto: vocês fazem caneca com logo para 1000 unidades? Preço e prazo.',
   'reseller-price-hunter':
     'Trabalho com revenda. Preciso de tabela para 5000 pecas e saber qual a margem.',
 };
@@ -168,7 +168,7 @@ export function mockStartRolePlay(character: RolePlayCharacter): RolePlaySession
     characterDescription: MOCK_CHARACTER_DESCRIPTIONS[character],
     messages: [buyer],
     radarHints: [
-      'Descubra o evento e a data antes de falar de preco.',
+      'Descubra o evento e a data antes de falar de preço.',
       'Pergunte quantidade e prazo de entrega nesta primeira resposta.',
     ],
     startedAt: now,
@@ -181,7 +181,7 @@ export function mockRolePlayReply(session: RolePlaySession, vendorText: string):
   const buyerReplies = [
     'Entendi. E se eu fechar em 48h, consegue melhorar o valor?',
     'Preciso mesmo para antes do dia 12. Tem como garantir?',
-    'Achei um pouco caro comparado ao que vi. Qual o diferencial de voces?',
+    'Achei um pouco caro comparado ao que vi. Qual o diferencial de vocês?',
     'Ok. Manda a proposta por escrito com prazo e forma de pagamento.',
     'Antes de decidir preciso ver como fica a arte na peca.',
   ];
