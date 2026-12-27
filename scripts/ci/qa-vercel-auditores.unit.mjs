@@ -2,3 +2,4 @@
 // registram as suites nos mesmos processos do node:test, sem duplicar os casos.
 import '../qa/contatos-redesign-baseline.unit.mjs';
 import '../qa/contraste-auditores.unit.mjs';
+import '../qa/reconciliar-ledger.unit.mjs';
