@@ -153,6 +153,8 @@ recusa 'atendente nao destrava' "$(como "$ana" "SELECT public.admin_unlock_login
 como "$admin" "SELECT public.admin_unlock_login('P@q.r');" >/dev/null
 eq 'destravar zera o contador e guarda a linha' "$(val "SELECT concat_ws('|',attempt_count,locked_until IS NULL,cleared_reason) FROM public.login_attempts WHERE email='p@q.r'")" '0|t|admin_unlock'
 
+eq 'nenhuma funcao nova com privilegio de dono fica aberta a visitante' "$(val "SELECT coalesce(string_agg(p.proname, ','), '') FROM pg_proc p WHERE p.pronamespace='public'::regnamespace AND p.prosecdef AND has_function_privilege('anon', p.oid, 'EXECUTE') AND p.proname NOT IN ('current_profile_id','get_profile_id_for_user','is_admin','is_admin_or_supervisor')")" ''
+
 antes="$(val "SELECT md5(string_agg(pg_get_functiondef(p.oid),'' ORDER BY p.oid::regprocedure::text)) FROM pg_proc p WHERE pronamespace='public'::regnamespace")"
 psql_test < "$sql_dir/partes.sql" >/dev/null 2>&1 || fail 'o lote nao reaplica'
 eq 'reaplicar nao muda nada' "$(val "SELECT md5(string_agg(pg_get_functiondef(p.oid),'' ORDER BY p.oid::regprocedure::text)) FROM pg_proc p WHERE pronamespace='public'::regnamespace")" "$antes"
