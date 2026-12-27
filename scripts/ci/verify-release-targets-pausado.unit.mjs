@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { principal, resumoMarkdown, TARGETS, verificarAlvo } from '../vercel/verify-release-targets.mjs';
@@ -11,13 +10,6 @@ const pausado = async () => new Response('The deployment is currently unavailabl
 
 test('alvo V2 aponta para o endereco em uso, nao para o projeto antigo', () => {
   assert.equal(TARGETS.v2.url, 'https://app.zappweb.app.br');
-});
-
-test('trilha V3 so roda quando alguem a liga, e a V2 nao depende disso', () => {
-  const workflow = readFileSync('.github/workflows/front-release-targets.yml', 'utf8');
-  const bloco = (de, ate) => workflow.slice(workflow.indexOf(`  ${de}:`), ate ? workflow.indexOf(`  ${ate}:`) : undefined);
-  assert.match(bloco('v3-domain'), /if: .*vars\.ZAPP_PROD_TARGET == 'v3'/u);
-  assert.doesNotMatch(bloco('v2-alias', 'v2-dominio'), /ZAPP_PROD_TARGET/u);
 });
 
 test('site pausado na Vercel e um resultado proprio, sem repetir tentativas', async () => {

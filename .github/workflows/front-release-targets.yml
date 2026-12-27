@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push na main; schedule de hora em hora (minuto 17); dispatch
-#   prova: V2 no endereço em uso corresponde ao SHA da main; a V3 só é conferida com ZAPP_PROD_TARGET=v3
+#   prova: V2 no endereço em uso corresponde ao SHA da main e V3 no domínio publica uma release V3 íntegra
 #   falha: a trilha divergente fica vermelha e a automação de falhas abre uma issue
 #   avisa: equipe de operação, por meio do check separado e da issue de falha na main
 
@@ -52,7 +52,7 @@ jobs:
   v2-dominio:
     name: V2 - dominio principal (cutover)
     # Virada de producao: ativado pela variable ZAPP_PROD_TARGET=v2, depois de mover
-    # zappweb.app.br para o projeto V2 na Vercel. Sem a variable, so a trilha v2-alias roda.
+    # zappweb.app.br para o projeto V2 na Vercel. Sem a variable, a trilha V3 continua.
     if: github.ref == 'refs/heads/main' && vars.ZAPP_PROD_TARGET == 'v2'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -77,10 +77,7 @@ jobs:
 
   v3-domain:
     name: V3 · domínio principal
-    # DESLIGADO desde 27/12/2026: zappweb.app.br nao tem registro de DNS, e o endereco da V3
-    # se decide no lancamento dela. Religar: criar a variable ZAPP_PROD_TARGET=v3 no
-    # repositorio (e acertar a url do alvo v3 em verify-release-targets.mjs, se mudar).
-    if: github.ref == 'refs/heads/main' && vars.ZAPP_PROD_TARGET == 'v3'
+    if: github.ref == 'refs/heads/main' && vars.ZAPP_PROD_TARGET != 'v2'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
