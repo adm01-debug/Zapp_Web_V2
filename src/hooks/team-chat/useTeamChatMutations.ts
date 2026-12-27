@@ -58,7 +58,8 @@ export function useDeleteTeamMessage() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ messageId, conversationId }: { messageId: string; conversationId: string }) => {
-      const { error } = await supabase.from('team_messages').delete().eq('id', messageId);
+      // ZAPP-21: nada é apagado do banco; a RPC congela a versão e marca a mensagem como apagada.
+      const { error } = await supabase.rpc('soft_delete_team_message', { p_message_id: messageId });
       if (error) throw error;
       return { conversationId };
     },
@@ -66,7 +67,7 @@ export function useDeleteTeamMessage() {
       queryClient.invalidateQueries({ queryKey: queryKeys.messages(data.conversationId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
     },
-    onError: () => { toast({ title: 'Erro ao excluir mensagem', variant: 'destructive' }); },
+    onError: () => { toast({ title: 'Erro ao apagar mensagem', variant: 'destructive' }); },
   });
 }
 
