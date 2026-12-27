@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3185,
+ "total": 3188,
  "por_tipo": {
-  "contrato": 123,
+  "contrato": 124,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2875
+  "unit": 2877
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2403
+   "arquivos": 2405
   },
   {
    "padrao": "outro",
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 103
+   "arquivos": 104
   },
   {
    "padrao": "e2e/",
@@ -7555,6 +7555,17 @@
     "src/hooks/integrations/useGmail.ts"
    ],
    "casos": 27
+  },
+  {
+   "arquivo": "src/components/gmail/__tests__/GmailLabelsDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 152,
+   "testa": [
+    "src/components/gmail/GmailLabelSidebar.tsx",
+    "src/hooks/gmail/gmailApi.ts",
+    "src/hooks/integrations/useGmail.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/components/gmail/__tests__/GmailLabelSidebar.test.tsx",
@@ -20039,6 +20050,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/hooks/crm/__tests__/useAdvancedContactSearch.error.test.tsx",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/hooks/crm/useAdvancedContactSearch.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/crm/__tests__/useAdvancedContactSearch.filters.test.ts",
    "tipo": "unit",
    "linhas": 16,
@@ -27006,12 +27026,12 @@
   {
    "arquivo": "supabase/functions/ai-usage-outbox-drain/index.test.ts",
    "tipo": "unit",
-   "linhas": 265,
+   "linhas": 350,
    "testa": [
     "supabase/functions/_shared/ai-usage.ts",
     "supabase/functions/ai-usage-outbox-drain/index.ts"
    ],
-   "casos": 9
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/approve-password-reset/index.test.ts",
@@ -28543,7 +28563,7 @@
   {
    "arquivo": "tests/contracts/edge-validation-coverage.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 66,
+   "linhas": 65,
    "testa": [],
    "casos": 6
   },
@@ -28831,6 +28851,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/contracts/payload-cases.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 180,
+   "testa": [
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/contracts/pdfjs-sob-demanda.contract.test.ts",
    "tipo": "contrato",
    "linhas": 326,
@@ -28867,7 +28896,7 @@
   {
    "arquivo": "tests/contracts/schemas.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 315,
+   "linhas": 327,
    "testa": [
     "supabase/functions/_shared/schemas.ts"
    ],
@@ -29470,7 +29499,7 @@
   "src/components/gmail/EmailRichTextEditor.tsx": 1,
   "src/components/gmail/EmailThreadView.tsx": 1,
   "src/components/gmail/GmailInboxView.tsx": 3,
-  "src/components/gmail/GmailLabelSidebar.tsx": 1,
+  "src/components/gmail/GmailLabelSidebar.tsx": 2,
   "src/components/gmail/ThreadListItem.tsx": 1,
   "src/components/groups/GroupEvolutionDialogs.tsx": 1,
   "src/components/groups/GroupsView.tsx": 4,
@@ -30256,7 +30285,7 @@
   "src/hooks/copilot/useTrainingMode.ts": 1,
   "src/hooks/copilot/useUpsellSuggestion.ts": 1,
   "src/hooks/crm/contactsAggregates.ts": 1,
-  "src/hooks/crm/useAdvancedContactSearch.ts": 1,
+  "src/hooks/crm/useAdvancedContactSearch.ts": 2,
   "src/hooks/crm/useAgentPresence.ts": 3,
   "src/hooks/crm/useAgentReassignment.ts": 1,
   "src/hooks/crm/useAgents.ts": 3,
@@ -30299,7 +30328,7 @@
   "src/hooks/gamification/useAgentCelebrations.ts": 1,
   "src/hooks/gamification/useAgentGamification.ts": 3,
   "src/hooks/gamification/useLeaderboard.ts": 4,
-  "src/hooks/gmail/gmailApi.ts": 8,
+  "src/hooks/gmail/gmailApi.ts": 9,
   "src/hooks/gmail/gmailTypes.ts": 2,
   "src/hooks/gmail/useContactUnreadEmails.ts": 2,
   "src/hooks/gmail/useUnreadEmailCount.ts": 1,
@@ -30344,7 +30373,7 @@
   "src/hooks/integrations/useEvolutionContactProfile.ts": 1,
   "src/hooks/integrations/useExternalCatalog.ts": 38,
   "src/hooks/integrations/useExternalDB.ts": 1,
-  "src/hooks/integrations/useGmail.ts": 30,
+  "src/hooks/integrations/useGmail.ts": 31,
   "src/hooks/integrations/useGmailDataPurge.ts": 1,
   "src/hooks/integrations/useGmailLabels.ts": 1,
   "src/hooks/integrations/useGmailOAuth.ts": 1,
@@ -30883,7 +30912,7 @@
   "supabase/functions/_shared/redact-pii.ts": 1,
   "supabase/functions/_shared/request-contracts.ts": 2,
   "supabase/functions/_shared/request-policy.ts": 3,
-  "supabase/functions/_shared/schemas.ts": 15,
+  "supabase/functions/_shared/schemas.ts": 16,
   "supabase/functions/_shared/secure-egress.ts": 1,
   "supabase/functions/_shared/sentry-transport.ts": 1,
   "supabase/functions/_shared/ssrf.ts": 1,
@@ -31115,6 +31144,7 @@
    "src/hooks/integrations/useCatalogContactPreset.ts",
    "src/hooks/integrations/useCatalogQuickSearch.ts",
    "src/hooks/integrations/useExternalEvolution.ts",
+   "src/hooks/integrations/useGmailLabelsList.ts",
    "src/hooks/integrations/useMetaCAPIData.ts",
    "src/hooks/integrations/useQuarantineForMessage.ts",
    "src/hooks/integrations/useSyncToCRM.ts",

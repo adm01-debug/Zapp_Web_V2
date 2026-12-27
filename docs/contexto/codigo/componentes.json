@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1003,
+ "total": 1004,
  "orfaos": 17,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -2368,7 +2368,7 @@
     "AdvancedCRMSearch"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 153,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useAdvancedContactSearch",
@@ -5243,12 +5243,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/gmail/GmailLabelsDialog.tsx",
+   "exports": [
+    "GmailLabelsDialog"
+   ],
+   "export_default": null,
+   "linhas": 310,
+   "dominio": "components/gmail",
+   "hooks_locais": [
+    "useGmail",
+    "useGmailLabelsList"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/gmail/GmailLabelSidebar.tsx",
    "exports": [
     "GmailLabelSidebar"
    ],
    "export_default": "GmailLabelSidebar",
-   "linhas": 166,
+   "linhas": 187,
    "dominio": "components/gmail",
    "hooks_locais": [],
    "tabelas": [],
@@ -14534,7 +14551,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -14623,7 +14640,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 472,
+   "usado_por": 474,
    "orfao": false
   },
   {
@@ -14798,7 +14815,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 105,
+   "usado_por": 106,
    "orfao": false
   },
   {
@@ -15089,7 +15106,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 192,
+   "usado_por": 193,
    "orfao": false
   },
   {

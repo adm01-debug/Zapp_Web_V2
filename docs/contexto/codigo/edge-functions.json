@@ -884,7 +884,7 @@
    "nome": "ai-usage-outbox-drain",
    "entrada": "supabase/functions/ai-usage-outbox-drain/index.ts",
    "arquivos": 1,
-   "linhas": 159,
+   "linhas": 176,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -901,6 +901,7 @@
    "usa_shared": [
     "ai-usage.ts",
     "cron-secret-auth.ts",
+    "schemas.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [],

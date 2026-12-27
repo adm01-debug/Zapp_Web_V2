@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 624,
+ "total": 625,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -7679,7 +7679,7 @@
    "hooks_exportados": [
     "useAdvancedContactSearch"
    ],
-   "linhas": 124,
+   "linhas": 126,
    "dominio": "hooks/crm",
    "tabelas": [],
    "rpcs": [],
@@ -7695,7 +7695,7 @@
     "src/components/contacts/AdvancedCRMSearch.tsx",
     "src/hooks/crm/index.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/crm/useAgentPresence.ts",
@@ -10146,7 +10146,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_arquivos": [
     "src/components/email/EmailAttachmentPreviewDialog.tsx",
     "src/components/email/EmailChatBubble.tsx",
@@ -10159,12 +10159,13 @@
     "src/components/gmail/EmailThreadView.tsx",
     "src/components/gmail/GmailInboxView.tsx",
     "src/components/gmail/GmailLabelSidebar.tsx",
+    "src/components/gmail/GmailLabelsDialog.tsx",
     "src/components/gmail/ThreadListItem.tsx",
     "src/components/integrations/GmailIntegrationCard.tsx",
     "src/hooks/integrations/index.ts",
     "src/lib/emailContactIdentity.ts"
    ],
-   "coberto_por_testes": 30
+   "coberto_por_testes": 31
   },
   {
    "arquivo": "src/hooks/integrations/useGmailDataPurge.ts",
@@ -10199,7 +10200,7 @@
    "hooks_exportados": [
     "useGmailLabelsManagement"
    ],
-   "linhas": 237,
+   "linhas": 255,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
@@ -10210,11 +10211,34 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/hooks/integrations/useGmail.ts"
+    "src/hooks/integrations/useGmail.ts",
+    "src/hooks/integrations/useGmailLabelsList.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/integrations/useGmailLabelsList.ts",
+   "hooks_exportados": [
+    "useGmailLabelsList"
+   ],
+   "linhas": 21,
+   "dominio": "hooks/integrations",
+   "tabelas": [
+    "email_labels"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/gmail/GmailLabelsDialog.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/integrations/useGmailOAuth.ts",

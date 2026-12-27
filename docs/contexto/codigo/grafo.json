@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2680,
- "arestas": 9490,
+ "nos": 2682,
+ "arestas": 9502,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 525
+   "importado_por": 526
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 476
+   "importado_por": 478
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 192
+   "importado_por": 193
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 111
+   "importado_por": 112
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -78,11 +78,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "importado_por": 70
+   "importado_por": 72
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
@@ -129,12 +129,12 @@
    "importado_por": 47
   },
   {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 46
+   "arquivo": "src/hooks/integrations/useGmail.ts",
+   "importado_por": 47
   },
   {
-   "arquivo": "src/hooks/integrations/useGmail.ts",
-   "importado_por": 45
+   "arquivo": "src/components/ui/tabs.tsx",
+   "importado_por": 46
   },
   {
    "arquivo": "src/components/ui/popover.tsx",

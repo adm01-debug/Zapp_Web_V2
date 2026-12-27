@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0306a25cc698649c992ea956a67119597c9ca727",
+  "commit": "82dcf28449cecf9d2fc51fb84b6372600ee5e909",
   "branch": "main",
-  "data_commit": "2026-12-27T13:45:33Z",
+  "data_commit": "2026-12-27T13:34:48-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "82dcf284",
+    "data": "2026-12-27",
+    "assunto": "fix(contratos): erro visível na busca do CRM e validação de payload do dreno da outbox de IA (#4652)"
+   },
+   {
+    "sha": "d937eb03",
+    "data": "2026-12-27",
+    "assunto": "feat(gmail): tela para criar, renomear e apagar marcadores (#4610)"
+   },
    {
     "sha": "0306a25c",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "6c6e2840",
     "data": "2026-12-27",
     "assunto": "fix(email): insere link sem a janela antiga do navegador (#4599)"
-   },
-   {
-    "sha": "95eebb25",
-    "data": "2026-12-26",
-    "assunto": "ci(fila): limita testes de PRs que só receberam a main (#4601)"
-   },
-   {
-    "sha": "5436b16f",
-    "data": "2026-12-26",
-    "assunto": "fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)"
    }
   ],
-  "arquivos_mudados_7d": 835,
+  "arquivos_mudados_7d": 803,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 195
+    "mudancas": 197
    },
    {
     "pasta": "src/components/dashboard",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 154
+    "mudancas": 155
    },
    {
     "pasta": "src/components/settings",
@@ -206,12 +206,12 @@
     "mudancas": 27
    },
    {
-    "arquivo": "docs/DB-INVENTORY.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "arquivo": "docs/DB-INVENTORY.md",
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15698,
-  "arquivos_codigo": 5772,
-  "linhas_codigo": 1061008,
+  "arquivos_total": 15703,
+  "arquivos_codigo": 5777,
+  "linhas_codigo": 1061912,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 155,
-  "componentes": 1003,
-  "hooks": 624,
+  "componentes": 1004,
+  "hooks": 625,
   "edge_functions": 102,
   "tabelas": 279,
   "migrations": 1313,
   "cron_jobs": 56,
-  "testes": 3185,
+  "testes": 3188,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2546,
-   "linhas": 429969
+   "arquivos": 2548,
+   "linhas": 430461
   },
   "src/config": {
    "arquivos": 3,
@@ -787,8 +787,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1226,
-   "linhas": 194184
+   "arquivos": 1228,
+   "linhas": 194290
   },
   "src/i18n": {
    "arquivos": 2,
@@ -844,15 +844,15 @@
   },
   "supabase/functions": {
    "arquivos": 519,
-   "linhas": 154836
+   "linhas": 154951
   },
   "tailwind.config.ts": {
    "arquivos": 1,
    "linhas": 441
   },
   "tests/contracts": {
-   "arquivos": 103,
-   "linhas": 22490
+   "arquivos": 104,
+   "linhas": 22681
   },
   "vite.config.ts": {
    "arquivos": 1,

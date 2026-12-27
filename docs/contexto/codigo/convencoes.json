@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (954)",
+   "src/components (955)",
    "src/pages (40)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (536)",
+   "src/hooks (537)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2403)",
+   "co-localizado (__tests__) (2405)",
    "outro (270)",
    "co-localizado (*.test) (235)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (1003)"
+  ".tsx (1004)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(contratos): erro visível na busca do CRM e validação de payload do dreno da outbox de IA (#4652)",
+   "feat(gmail): tela para criar, renomear e apagar marcadores (#4610)",
    "fix(ci): verificação de publicação olha o projeto certo e diz quando está pausado (#4650)",
    "fix(front): topo de cinco telas cabe no celular (#4602)",
-   "fix(celular): botões do topo deixam de sair da tela (#4594)",
-   "fix(queues): popover de periodo personalizado nao fecha no proprio clique (#4373)",
-   "fix(copilot): radar não mostra mais números simulados como reais (#4589)"
+   "fix(celular): botões do topo deixam de sair da tela (#4594)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

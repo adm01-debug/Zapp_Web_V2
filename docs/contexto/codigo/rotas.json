@@ -299,6 +299,7 @@
     "useGlobalSearchShortcut",
     "useGlobalSettings",
     "useGmail",
+    "useGmailLabelsList",
     "useGmailLabelsManagement",
     "useGmailOAuth",
     "useGmailStoredDataCounts",
@@ -1000,6 +1001,7 @@
     "useGlobalSearchShortcut",
     "useGlobalSettings",
     "useGmail",
+    "useGmailLabelsList",
     "useGmailLabelsManagement",
     "useGmailOAuth",
     "useGmailStoredDataCounts",
@@ -1859,7 +1861,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1858
+   "arquivos_puxados": 1860
   },
   {
    "protegida": false,
@@ -5933,6 +5935,7 @@
     "useEffect",
     "useEmailSignatures",
     "useGmail",
+    "useGmailLabelsList",
     "useGmailLabelsManagement",
     "useId",
     "useLayoutEffect",
@@ -5962,6 +5965,7 @@
     "useDownloadPermission",
     "useEmailSignatures",
     "useGmail",
+    "useGmailLabelsList",
     "useGmailLabelsManagement",
     "useMessageUpdateBatcher",
     "useNavigationHistory",
@@ -6006,7 +6010,7 @@
     "status",
     "toolbar"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 87
   },
   {
    "id": "gmail-webhook",
@@ -9830,6 +9834,7 @@
     "useGlobalSearchShortcut",
     "useGlobalSettings",
     "useGmail",
+    "useGmailLabelsList",
     "useGmailLabelsManagement",
     "useGmailStoredDataCounts",
     "useGoalsDashboard",
@@ -10496,6 +10501,7 @@
     "useGlobalSearchShortcut",
     "useGlobalSettings",
     "useGmail",
+    "useGmailLabelsList",
     "useGmailLabelsManagement",
     "useGmailStoredDataCounts",
     "useGoalsDashboard",
@@ -11318,7 +11324,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1753
+   "arquivos_puxados": 1755
   },
   {
    "id": "team-chat",

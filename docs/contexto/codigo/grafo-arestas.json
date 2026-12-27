@@ -3144,9 +3144,19 @@
    "src/lib/emailThreadQuery.ts"
   ],
   "src/components/gmail/GmailLabelSidebar.tsx": [
+   "src/components/gmail/GmailLabelsDialog.tsx",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/hooks/integrations/useGmail.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/gmail/GmailLabelsDialog.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/integrations/useGmail.ts",
+   "src/hooks/integrations/useGmailLabelsList.ts"
   ],
   "src/components/gmail/ThreadListItem.tsx": [
    "src/components/ui/avatar.tsx",
@@ -10487,6 +10497,11 @@
    "src/hooks/gmail/gmailApi.ts",
    "src/hooks/gmail/gmailTypes.ts"
   ],
+  "src/hooks/integrations/useGmailLabelsList.ts": [
+   "src/hooks/gmail/gmailTypes.ts",
+   "src/hooks/integrations/useGmailLabels.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/integrations/useGmailOAuth.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/gmailOAuth.ts"
@@ -12891,6 +12906,7 @@
   "supabase/functions/ai-usage-outbox-drain/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/cron-secret-auth.ts",
+   "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/approve-password-reset/index.ts": [
