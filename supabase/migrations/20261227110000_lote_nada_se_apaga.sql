@@ -1143,3 +1143,97 @@ END;
 $function$;
 
 -- <<< PARTE CHAT_INTERNO
+
+-- >>> PARTE TENTATIVAS_DE_LOGIN
+-- PR #4407: destravar o login registra em vez de apagar
+-- Tentativas de login: destravar passa a zerar o contador e registrar, sem apagar a linha.
+--
+-- Origem: PR #4407. Diferencas: os corpos partem dos que estao em producao (a PR partia de versoes
+-- mais antigas) e record_failed_login nao vem aqui, porque a PR a repetia sem mudanca.
+-- A rotina de 90 dias ja esta desligada desde a 20261225200000; aqui o comando dela deixa de apagar.
+-- Rollback: voltar clear_login_attempts e admin_unlock_login de antes; as colunas ficam.
+
+ALTER TABLE public.login_attempts
+  ADD COLUMN IF NOT EXISTS cleared_at timestamptz,
+  ADD COLUMN IF NOT EXISTS cleared_reason text;
+COMMENT ON COLUMN public.login_attempts.cleared_at IS
+  'Quando o contador foi zerado. A linha nunca e apagada.';
+COMMENT ON COLUMN public.login_attempts.cleared_reason IS
+  'Quem zerou: papel que chamou clear_login_attempts ou admin_unlock.';
+
+DROP POLICY IF EXISTS "Only admins can delete login attempts" ON public.login_attempts;
+REVOKE DELETE ON TABLE public.login_attempts FROM anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.clear_login_attempts(p_email text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+BEGIN
+  -- Guard: service_role/postgres/supabase_admin podem limpar qualquer email.
+  -- authenticated so pode limpar o proprio email (via compare case-insensitive).
+  -- cron (session_user='postgres') cai no primeiro ramo e passa.
+  -- CORRIGIDO: ->>> nao existe; operador correto e ->>'email' (double arrow).
+  IF NOT (
+       coalesce(auth.role(), session_user)
+         IN ('service_role', 'postgres', 'supabase_admin')
+  )
+  AND NOT (
+       auth.role() = 'authenticated'
+       AND LOWER(auth.jwt()->>'email') = LOWER(p_email)
+  )
+  THEN
+    RAISE EXCEPTION 'clear_login_attempts: operacao nao autorizada para role=% email=%',
+      coalesce(auth.role(),'none'), p_email;
+  END IF;
+
+  UPDATE public.login_attempts
+     SET cleared_at = now(),
+         cleared_reason = coalesce(nullif(auth.role(), ''), session_user::text),
+         locked_until = NULL,
+         attempt_count = 0,
+         updated_at = now()
+   WHERE email = LOWER(p_email);
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.admin_unlock_login(p_email text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_email text := lower(btrim(p_email));
+  v_attempt_id uuid;
+  v_attempts integer;
+  v_locked_until timestamptz;
+BEGIN
+  IF NOT public.is_admin(v_actor) THEN RAISE EXCEPTION 'admin_required' USING ERRCODE = '42501'; END IF;
+  IF v_email IS NULL OR v_email = '' THEN RAISE EXCEPTION 'invalid_email' USING ERRCODE = '22023'; END IF;
+  SELECT la.id, la.attempt_count, la.locked_until INTO v_attempt_id, v_attempts, v_locked_until
+    FROM public.login_attempts la WHERE la.email = v_email FOR UPDATE;
+  IF NOT FOUND THEN RETURN; END IF;
+  UPDATE public.login_attempts
+     SET cleared_at = now(), cleared_reason = 'admin_unlock', locked_until = NULL, attempt_count = 0, updated_at = now()
+   WHERE id = v_attempt_id;
+  INSERT INTO public.audit_logs (user_id, action, entity_type, entity_id, details)
+  VALUES (v_actor, 'login_unlock', 'login_attempts', v_attempt_id,
+    jsonb_build_object('email_masked', CASE WHEN position('@' IN v_email)>0 THEN left(split_part(v_email,'@',1),1)||'***@'||split_part(v_email,'@',2) ELSE '***' END, 'attempts',v_attempts,'was_locked',(v_locked_until IS NOT NULL AND v_locked_until>now())));
+END;
+$function$;
+
+DO $rotina$
+DECLARE v_job bigint;
+BEGIN
+  IF to_regclass('cron.job') IS NULL THEN RETURN; END IF;
+  SELECT jobid INTO v_job FROM cron.job WHERE jobname = 'login-attempts-retention-90d' AND command ILIKE '%delete%';
+  IF v_job IS NOT NULL THEN
+    PERFORM cron.alter_job(v_job, command := $c$SELECT 1 /* desligada: tentativa de login nao se apaga */$c$, active := false);
+  END IF;
+END
+$rotina$;
+
+-- <<< PARTE TENTATIVAS_DE_LOGIN
