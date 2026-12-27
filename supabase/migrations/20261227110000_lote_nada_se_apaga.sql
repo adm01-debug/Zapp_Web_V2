@@ -835,9 +835,11 @@ CREATE INDEX IF NOT EXISTS team_conversations_archived_at_idx
   ON public.team_conversations (archived_at) WHERE archived_at IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS public.team_messages_apagadas (
-  message_id uuid PRIMARY KEY REFERENCES public.team_messages(id) ON DELETE RESTRICT,
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  message_id uuid NOT NULL REFERENCES public.team_messages(id) ON DELETE RESTRICT,
+  motivo text NOT NULL DEFAULT 'apagada' CHECK (motivo IN ('apagada', 'editada')),
   conversation_id uuid NOT NULL,
-  sender_id uuid NOT NULL,
+  sender_id uuid,
   content text,
   message_type text,
   media_url text,
@@ -847,8 +849,10 @@ CREATE TABLE IF NOT EXISTS public.team_messages_apagadas (
   deleted_by uuid,
   deleted_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX IF NOT EXISTS team_messages_apagadas_message_idx
+  ON public.team_messages_apagadas (message_id, deleted_at DESC);
 COMMENT ON TABLE public.team_messages_apagadas IS
-  'Texto e midia originais das mensagens apagadas do chat interno. So administrador le; so a funcao soft_delete_team_message grava.';
+  'Texto e midia originais das mensagens apagadas ou editadas do chat interno. So administrador le; so soft_delete_team_message e o gatilho team_messages_guarda_versao gravam. deleted_at e deleted_by sao de quando e por quem a mensagem mudou.';
 ALTER TABLE public.team_messages_apagadas ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.team_messages_apagadas FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON TABLE public.team_messages_apagadas TO authenticated;
@@ -905,7 +909,7 @@ BEGIN
   IF OLD.deleted_at IS NULL AND NEW.deleted_at IS NOT NULL THEN
     RETURN NEW;
   END IF;
-  IF OLD.sender_id <> public.current_profile_id() THEN
+  IF OLD.sender_id IS DISTINCT FROM public.current_profile_id() THEN
     RAISE EXCEPTION 'only sender can edit message';
   END IF;
   IF OLD.created_at < now() - interval '48 hours' THEN
@@ -916,6 +920,41 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
+
+-- Editar tambem guarda o que estava escrito, como no atendimento. Vem depois das travas de autoria
+-- e prazo (team_messages_edit_guard_trig, team_messages_guarda_marcas).
+CREATE OR REPLACE FUNCTION public.team_messages_guarda_versao()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $f$
+BEGIN
+  INSERT INTO public.team_messages_apagadas (
+    message_id, motivo, conversation_id, sender_id, content, message_type,
+    media_url, media_type, media_bucket, media_path, deleted_by
+  ) VALUES (
+    OLD.id, 'editada', OLD.conversation_id, OLD.sender_id, OLD.content, OLD.message_type,
+    OLD.media_url, OLD.media_type, OLD.media_bucket, OLD.media_path, public.current_profile_id()
+  );
+  RETURN NEW;
+END;
+$f$;
+REVOKE ALL ON FUNCTION public.team_messages_guarda_versao() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS team_messages_guarda_versao ON public.team_messages;
+CREATE TRIGGER team_messages_guarda_versao
+  BEFORE UPDATE OF content, media_url, media_bucket, media_path ON public.team_messages
+  FOR EACH ROW
+  WHEN (
+    OLD.deleted_at IS NULL AND NEW.deleted_at IS NULL
+    AND (
+      NEW.content IS DISTINCT FROM OLD.content
+      OR (OLD.media_url IS NOT NULL AND NEW.media_url IS DISTINCT FROM OLD.media_url)
+      OR (OLD.media_path IS NOT NULL
+          AND (NEW.media_path, NEW.media_bucket) IS DISTINCT FROM (OLD.media_path, OLD.media_bucket))
+    )
+  )
+  EXECUTE FUNCTION public.team_messages_guarda_versao();
 
 CREATE OR REPLACE FUNCTION public.soft_delete_team_message(p_message_id uuid)
 RETURNS jsonb
@@ -931,7 +970,7 @@ BEGIN
 
   SELECT * INTO v_row FROM public.team_messages WHERE id = p_message_id FOR UPDATE;
   -- Mensagem alheia responde igual a inexistente.
-  IF NOT FOUND OR v_row.sender_id <> v_profile_id THEN
+  IF NOT FOUND OR v_row.sender_id IS DISTINCT FROM v_profile_id THEN
     RAISE EXCEPTION 'not_found_or_not_author' USING ERRCODE = '42501';
   END IF;
 
@@ -1195,6 +1234,33 @@ END;
 $function$;
 
 -- As funcoes que ja existiam seguem fechadas a visitante, como em producao.
+-- Corpo de producao de 27/12/2026 com um filtro a mais.
+CREATE OR REPLACE FUNCTION public.get_team_unread_counts()
+ RETURNS TABLE(conversation_id uuid, unread_count bigint)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  SELECT
+    m.conversation_id,
+    count(*) AS unread_count
+  FROM public.team_messages m
+  JOIN public.team_conversation_members mem
+    ON mem.conversation_id = m.conversation_id
+  WHERE
+    mem.profile_id = (SELECT id FROM public.profiles WHERE user_id = auth.uid())
+    AND (mem.last_read_at IS NULL OR m.created_at > mem.last_read_at)
+    AND m.sender_id <> (SELECT id FROM public.profiles WHERE user_id = auth.uid())
+    -- Grupo arquivado saiu da lista: nao soma no contador.
+    AND NOT EXISTS (
+      SELECT 1 FROM public.team_conversations c
+       WHERE c.id = m.conversation_id AND c.archived_at IS NOT NULL
+    )
+  GROUP BY m.conversation_id;
+$function$;
+REVOKE ALL ON FUNCTION public.get_team_unread_counts() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_team_unread_counts() TO authenticated, service_role;
+
 REVOKE ALL ON FUNCTION public.team_messages_edit_guard(),
   public.leave_team_group(uuid),
   public.remove_team_member(uuid, uuid),
@@ -1496,6 +1562,8 @@ CREATE TRIGGER email_conversa_acompanha AFTER INSERT OR UPDATE ON public.email_m
 
 DROP POLICY IF EXISTS "Users can delete threads of own accounts" ON public.email_threads;
 REVOKE DELETE ON public.email_threads, public.email_messages, public.email_attachments FROM authenticated, anon;
+-- Nem reescrever: so a sincronizacao (service_role) grava e-mail. Nenhuma tela usa o UPDATE direto.
+REVOKE UPDATE ON public.email_threads, public.email_messages FROM authenticated, anon;
 DROP POLICY IF EXISTS "e-mail arquivado sai das telas" ON public.email_threads;
 CREATE POLICY "e-mail arquivado sai das telas" ON public.email_threads
   AS RESTRICTIVE FOR SELECT TO authenticated USING (arquivado_em IS NULL);
