@@ -286,8 +286,8 @@
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-      "bytes": 81428,
-      "sha256": "2a5ea2991a1305e9efdb5c76db728e7a9eaafb0c521e01ff1af52241df0e23dd"
+      "bytes": 82269,
+      "sha256": "28db19c799946fa1666243b230e9f922b71721891c72265986f9f6689b18e8aa"
     },
     {
       "path": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -331,8 +331,8 @@
     },
     {
       "path": "supabase/functions/_shared/media-not-stored.ts",
-      "bytes": 4695,
-      "sha256": "5b47cbd768ca02287c214c480f8556af66d77782df256c5feea18c9a99e04df8"
+      "bytes": 7061,
+      "sha256": "2f3fdad4ba7c25b1a8e0538a061ab230ccb62310d042835a60eaf9798b117f64"
     },
     {
       "path": "supabase/functions/_shared/messaging/eligibility.ts",
@@ -1011,8 +1011,8 @@
     },
     {
       "path": "supabase/functions/recover-message-media/index.ts",
-      "bytes": 14285,
-      "sha256": "dead1af47e62172dea1dcdf9b258f7644bed0b6e024fc8651405c96aa50d2950"
+      "bytes": 14460,
+      "sha256": "3f626107802bebf284a58c9132c8882b7d8a52d5ac8fcc2503be42d6dd5f790b"
     },
     {
       "path": "supabase/functions/revoke-auth-sessions/index.ts",
@@ -2503,7 +2503,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "bef217f5e620616866a9fcfca1af58928968c38feebd65ef20f2ba169548412e",
+      "source_sha256": "0dac326861ba5f8c979b95507a7c46aff5be0ab2bee2ab6d87a6fad3d08cc959",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -3149,7 +3149,7 @@
       "name": "recover-message-media",
       "entrypoint": "supabase/functions/recover-message-media/index.ts",
       "verify_jwt": true,
-      "source_sha256": "54a43adb2d1bc773621fb2793d7fc927ba00d19ee2376d6af2de91af462ad1f9",
+      "source_sha256": "d0cc5d026184ac65dc43966a4c00cd9dbc017b18cdc23a171dfb137fbecba038",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3163,6 +3163,7 @@
         "supabase/functions/_shared/evolution-types.ts",
         "supabase/functions/_shared/hmac-validation.ts",
         "supabase/functions/_shared/media-egress.ts",
+        "supabase/functions/_shared/media-not-stored.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
         "supabase/functions/_shared/request-contracts.ts",
@@ -3681,5 +3682,5 @@
       ]
     }
   ],
-  "manifest_sha256": "7c777e8c6d95018089333b9402878056ec84a1fc1f79acfb9a66ff449db8f5e5"
+  "manifest_sha256": "e01ac93226cdef1de75158b8f4362ddaec55d9edae899e390adc5e102beee0a4"
 }

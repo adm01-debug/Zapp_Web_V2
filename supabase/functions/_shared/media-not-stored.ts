@@ -15,12 +15,66 @@ export const STORED_FILE_META_KEY = "arquivo";
 export const NOT_STORED_STATUS = "nao_guardado";
 const NOTIFICATION_TYPE = "media_not_stored";
 
-export interface NotStoredMedia {
+/** A mensagem no banco: conexão + identificador do WhatsApp + direção (índice único real). */
+export interface MediaMessageRef {
   connectionId: string;
   externalId: string;
   sender: "agent" | "contact";
+}
+
+export interface NotStoredMedia extends MediaMessageRef {
   messageType: string;
   reason?: string;
+}
+
+/** Endereço do nosso Storage, e não o link temporário do WhatsApp. */
+export function isStoredMediaUrl(url: unknown): url is string {
+  return typeof url === "string" && url.includes("/storage/v1/");
+}
+
+/** `media_meta` sem a marca de não guardado; o resto fica como está. */
+export function withoutNotStoredMark(meta: unknown): Record<string, unknown> {
+  if (!isRecord(meta)) return {};
+  const { [STORED_FILE_META_KEY]: _mark, ...rest } = meta;
+  return rest;
+}
+
+function selectMessage(supabase: EvolutionDbClient, ref: MediaMessageRef) {
+  return supabase.from("messages").select("id, media_url, media_meta")
+    .eq("whatsapp_connection_id", ref.connectionId).eq("external_id", ref.externalId).eq("sender", ref.sender)
+    .maybeSingle();
+}
+
+/**
+ * O servidor do WhatsApp repete o aviso da mesma mensagem. Se a repetição não conseguir guardar o
+ * arquivo, vale o endereço que a primeira já guardou — a gravação da mensagem troca `media_url`
+ * pelo que receber. Falha de leitura devolve null: segue como se não houvesse arquivo.
+ */
+export async function findStoredMediaUrl(supabase: EvolutionDbClient, ref: MediaMessageRef): Promise<string | null> {
+  try {
+    const { data: row, error } = await selectMessage(supabase, ref);
+    return !error && row && isStoredMediaUrl(row.media_url) ? row.media_url : null;
+  } catch {
+    return null;
+  }
+}
+
+/** O arquivo ficou guardado: tira a marca de uma tentativa anterior e garante o endereço. */
+export async function confirmStoredMedia(supabase: EvolutionDbClient, ref: MediaMessageRef, url: string): Promise<void> {
+  try {
+    const { data: row, error } = await selectMessage(supabase, ref);
+    if (error) throw new Error(`mensagem: ${error.code ?? "erro"}`);
+    if (!row) return;
+    const marked = isRecord(row.media_meta) && STORED_FILE_META_KEY in row.media_meta;
+    if (!marked && isStoredMediaUrl(row.media_url)) return;
+    const { error: updateError } = await supabase.from("messages").update({
+      ...(isStoredMediaUrl(row.media_url) ? {} : { media_url: url }),
+      ...(marked ? { media_meta: withoutNotStoredMark(row.media_meta) } : {}),
+    }).eq("id", row.id);
+    if (updateError) throw new Error(`mensagem: ${updateError.code ?? "erro"}`);
+  } catch (err) {
+    console.error("[MEDIA] confirmacao de arquivo guardado falhou:", err instanceof Error ? err.message : "erro");
+  }
 }
 
 /** Dia no fuso da empresa (UTC-3, sem horário de verão): `yyyy-mm-dd` e o início em UTC. */
@@ -40,6 +94,7 @@ async function notifyAdmins(supabase: EvolutionDbClient, now: Date): Promise<voi
   const { count, error: countError } = await supabase.from("messages")
     .select("id", { count: "exact", head: true })
     .eq(`media_meta->${STORED_FILE_META_KEY}->>status`, NOT_STORED_STATUS)
+    .not("media_url", "like", "%/storage/v1/%")
     .gte("created_at", startIso);
   if (countError) throw new Error(`contagem: ${countError.code ?? "erro"}`);
   const total = Math.max(1, count ?? 1);
@@ -73,11 +128,9 @@ export async function registerNotStoredMedia(
   now: Date = new Date(),
 ): Promise<void> {
   try {
-    const { data: row, error } = await supabase.from("messages").select("id, media_url, media_meta")
-      .eq("whatsapp_connection_id", media.connectionId).eq("external_id", media.externalId).eq("sender", media.sender)
-      .maybeSingle();
+    const { data: row, error } = await selectMessage(supabase, media);
     if (error) throw new Error(`mensagem: ${error.code ?? "erro"}`);
-    if (!row || (typeof row.media_url === "string" && row.media_url.includes("/storage/v1/"))) return;
+    if (!row || isStoredMediaUrl(row.media_url)) return;
 
     const meta = isRecord(row.media_meta) ? row.media_meta : {};
     const { error: markError } = await supabase.from("messages").update({

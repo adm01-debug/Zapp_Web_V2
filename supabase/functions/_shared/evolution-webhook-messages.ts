@@ -12,7 +12,7 @@ import {
   getConnectionByInstance, getContactByPhone, fetchProfilePicFromApi, persistProfilePicture,
 } from "./evolution-helpers.ts";
 import { persistMediaToStorage, persistMediaViaApi, persistBase64Media, parseMessageContent, documentHint, type MediaFailure } from "./evolution-media.ts";
-import { registerNotStoredMedia } from "./media-not-stored.ts";
+import { confirmStoredMedia, findStoredMediaUrl, registerNotStoredMedia } from "./media-not-stored.ts";
 import { downloadMediaWithEgressPolicy, SMALL_MEDIA_DOWNLOAD_MAX_BYTES } from "./media-egress.ts";
 import type { EvolutionDbClient, EvolutionRow } from "./evolution-types.ts";
 import {
@@ -1098,10 +1098,12 @@ export async function handleOutgoingWhatsAppMessage(
 
   let { mediaUrl } = parsed;
   let notStored: MediaFailure | null = null;
+  let storedUrl: string | null = null;
   if (['image', 'video', 'audio', 'document'].includes(parsed.messageType)) {
     const msgId = key.id.replace(/[^a-zA-Z0-9]/g, '');
     const failure: MediaFailure = {};
     const permanentUrl = await persistIncomingMedia(supabase, instance, data, parsed.messageType, msgId, mediaUrl, contact.id, failure);
+    storedUrl = permanentUrl;
     if (permanentUrl) mediaUrl = permanentUrl;
     else notStored = failure;
   }
@@ -1159,6 +1161,9 @@ export async function handleOutgoingWhatsAppMessage(
     await registerNotStoredMedia(supabase, {
       connectionId: connection.id, externalId, sender: 'agent', messageType: parsed.messageType, reason: notStored.reason,
     });
+  } else if (storedUrl) {
+    // O upsert acima ignora a repetição: sem isto a mensagem ficaria com o link da primeira tentativa.
+    await confirmStoredMedia(supabase, { connectionId: connection.id, externalId, sender: 'agent' }, storedUrl);
   }
   await supabase.from('contacts').update({ updated_at: new Date().toISOString() }).eq('id', contact.id);
 }
@@ -1231,7 +1236,9 @@ export async function handleIncomingMessage(
     const msgId = key.id || `${Date.now()}`;
     const earlyContact = await getContactByPhone(supabase, phone, connection.id);
     const permanentUrl = await persistIncomingMedia(supabase, instance, data, messageType, msgId, mediaUrl, earlyContact?.id, failure);
-    if (permanentUrl) mediaUrl = permanentUrl;
+    const storedUrl = permanentUrl ??
+      await findStoredMediaUrl(supabase, { connectionId: connection.id, externalId: key.id, sender: 'contact' });
+    if (storedUrl) mediaUrl = storedUrl;
     else notStored = failure;
   }
 
@@ -1369,6 +1376,9 @@ export async function handleIncomingMessage(
     await registerNotStoredMedia(supabase, {
       connectionId: connection.id, externalId: key.id, sender: 'contact', messageType, reason: notStored.reason,
     });
+  } else if (tx.outcome === 'updated' && mediaUrl && ['image', 'video', 'audio', 'document'].includes(messageType)) {
+    // Repetição que guardou o que a primeira não tinha conseguido: sai a marca de não guardado.
+    await confirmStoredMedia(supabase, { connectionId: connection.id, externalId: key.id, sender: 'contact' }, mediaUrl);
   }
   // X030: opt-out por palavra configurada (talkx_optout_keywords, casada com a
   // MESMA normalização da RPC) OU por resposta de botão/lista com id
