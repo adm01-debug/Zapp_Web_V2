@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a0179ab796729a5464f7ae00105593c0d1a5aa66",
+  "commit": "e3bf800f263d9dec3ff11c93f1006174bd452ea9",
   "branch": "main",
-  "data_commit": "2026-12-27T05:19:55Z",
+  "data_commit": "2026-12-27T05:37:12Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e3bf800f",
+    "data": "2026-12-27",
+    "assunto": "feat(chat): segura recarga automatica com texto digitado no compositor (#4372)"
+   },
+   {
+    "sha": "e923bdbb",
+    "data": "2026-12-27",
+    "assunto": "chore(db): sincronizar artefatos derivados do banco (#4550)"
+   },
    {
     "sha": "a0179ab7",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "5fa7b86f",
     "data": "2026-12-26",
     "assunto": "feat(seguranca): antivírus próprio (ClamAV) na varredura de anexos (E019) (#4558)"
-   },
-   {
-    "sha": "54bfa748",
-    "data": "2026-12-26",
-    "assunto": "feat(seguranca): registra encaminhamento externo de telefone e e-mail do contato (resgate PR #4264) (#4364)"
-   },
-   {
-    "sha": "285abb22",
-    "data": "2026-12-26",
-    "assunto": "resgate: fix(ci): secdef guard cria as roles de fixture so quando ausentes (#4497)"
    }
   ],
-  "arquivos_mudados_7d": 715,
+  "arquivos_mudados_7d": 717,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 779
+    "mudancas": 781
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 193
+    "mudancas": 192
    },
    {
     "pasta": "src/components/dashboard",
@@ -230,6 +230,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 7
    },
@@ -238,7 +242,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 7
    },
    {
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "supabase/schema-catalog.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/schema-manifest.json",
     "mudancas": 6
    },
    {
@@ -286,26 +286,26 @@
     "mudancas": 5
    },
    {
+    "arquivo": "scripts/db-audit/grants-baseline.json",
+    "mudancas": 5
+   },
+   {
     "arquivo": "src/components/talkx/useCampaignEditor.ts",
     "mudancas": 5
    },
    {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 5
-   },
-   {
-    "arquivo": ".env.example",
-    "mudancas": 4
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 294
+    "commits": 293
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 5
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15686,
-  "arquivos_codigo": 5762,
-  "linhas_codigo": 1059071,
+  "arquivos_total": 15687,
+  "arquivos_codigo": 5763,
+  "linhas_codigo": 1059299,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1311,
   "cron_jobs": 56,
-  "testes": 3178,
+  "testes": 3179,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -767,8 +767,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2543,
-   "linhas": 429449
+   "arquivos": 2544,
+   "linhas": 429524
   },
   "src/config": {
    "arquivos": 3,
@@ -796,7 +796,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 20198
+   "linhas": 20351
   },
   "src/lib": {
    "arquivos": 347,
@@ -870,7 +870,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 19697
+   "linhas": 19850
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

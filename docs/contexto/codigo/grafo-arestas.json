@@ -4444,6 +4444,7 @@
    "src/hooks/ui/use-mobile.tsx",
    "src/lib/inboxDraftSession.ts",
    "src/lib/logger.ts",
+   "src/lib/reload-blockers.ts",
    "src/services/auth.service.ts"
   ],
   "src/components/inbox/chat/useChatPanelHandlers.ts": [

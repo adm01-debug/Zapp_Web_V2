@@ -4543,6 +4543,24 @@
     "created_by->auth"
    ],
    "criada_em": "20261222030000_ia060_utilidade_da_ia.sql",
+   "colunas_types": {
+    "capability": "string",
+    "contact_id": "string | null",
+    "created_at": "string",
+    "created_by": "string",
+    "discard_reason": "string | null",
+    "event": "string",
+    "id": "string",
+    "latency_ms": "number | null",
+    "request_id": "string",
+    "suggestion_count": "number | null",
+    "suggestion_index": "number | null",
+    "suggestion_type": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
@@ -30420,6 +30438,26 @@
     "zapp_contact_id->contacts"
    ],
    "criada_em": "20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "campaign_id": "string | null",
+    "champions_pedido_id": "string",
+    "conversion_id": "string | null",
+    "criado_em": "string",
+    "evento_id": "string | null",
+    "formalizado_em": "string | null",
+    "motivo": "string | null",
+    "recipient_id": "string | null",
+    "singu_contato_id": "string | null",
+    "singu_empresa_id": "string | null",
+    "status": "string",
+    "valor": "number | null",
+    "zapp_contact_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],

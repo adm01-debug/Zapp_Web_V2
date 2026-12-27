@@ -3175,7 +3175,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 546
+   "arquivos_puxados": 547
   },
   {
    "protegida": false,
@@ -6904,7 +6904,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 776
+   "arquivos_puxados": 777
   },
   {
    "id": "integrations",
@@ -7964,7 +7964,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 581
+   "arquivos_puxados": 582
   },
   {
    "id": "omnichannel",

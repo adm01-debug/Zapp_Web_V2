@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3178,
+ "total": 3179,
  "por_tipo": {
   "contrato": 121,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2870
+  "unit": 2871
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2399
+   "arquivos": 2400
   },
   {
    "padrao": "outro",
@@ -10095,6 +10095,16 @@
     "src/lib/inboxDraftSession.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/components/inbox/chat/useChatInputLogic.ts",
+    "src/lib/reload-blockers.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/useChatPanelHandlers.assinatura-retry.test.tsx",
@@ -29515,7 +29525,7 @@
   "src/components/inbox/chat/mentions.ts": 2,
   "src/components/inbox/chat/messageSendTimeline.ts": 2,
   "src/components/inbox/chat/motion/index.ts": 2,
-  "src/components/inbox/chat/useChatInputLogic.ts": 2,
+  "src/components/inbox/chat/useChatInputLogic.ts": 3,
   "src/components/inbox/chat/useChatPanelHandlers.ts": 14,
   "src/components/inbox/collaboration/HandoffDialog.tsx": 2,
   "src/components/inbox/collaboration/InternalNotesPanel.tsx": 3,
@@ -30605,7 +30615,7 @@
   "src/lib/rascunhoExterno.ts": 2,
   "src/lib/realtimeTopic.ts": 1,
   "src/lib/redactPII.ts": 1,
-  "src/lib/reload-blockers.ts": 4,
+  "src/lib/reload-blockers.ts": 5,
   "src/lib/retry.ts": 1,
   "src/lib/rlsError.ts": 8,
   "src/lib/runGuard.ts": 1,

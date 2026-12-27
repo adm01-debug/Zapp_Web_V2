@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a0179ab796729a5464f7ae00105593c0d1a5aa66",
+  "sha": "e3bf800f263d9dec3ff11c93f1006174bd452ea9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 05:22 UTC",
-  "files_total": 15550,
+  "generated_at": "2026-12-27 05:38 UTC",
+  "files_total": 15551,
   "code_files": 8957,
-  "code_lines": 1369448
+  "code_lines": 1349826
  },
  "version": "1.3.2",
- "facts_hash": "3ce1a5721b57bdea",
+ "facts_hash": "62bebd4ab591ae37",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,7 +373,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3222,
-   ".tsx": 2761,
+   ".tsx": 2762,
    ".ts": 2330,
    ".mjs": 517,
    ".py": 125,
@@ -86206,7 +86206,7 @@
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 50
+    "deps_count": 49
    },
    {
     "path": "",
@@ -86237,7 +86237,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 71
+    "deps_count": 70
    },
    {
     "path": "*",
@@ -86296,7 +86296,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 189
+    "deps_count": 188
    },
    {
     "path": "/2fa",
@@ -86316,7 +86316,7 @@
      "mfa_consumir_codigo_backup",
      "mfa_gerar_codigos_backup"
     ],
-    "deps_count": 42
+    "deps_count": 41
    },
    {
     "path": "/auth",
@@ -86333,7 +86333,7 @@
     "rpc_transitive": [
      "clear_login_attempts"
     ],
-    "deps_count": 44
+    "deps_count": 43
    },
    {
     "path": "/auth/callback",
@@ -86342,7 +86342,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 7
+    "deps_count": 6
    },
    {
     "path": "/chat-popup/:contactId",
@@ -86374,7 +86374,7 @@
      "get_last_message_dates",
      "search_contacts"
     ],
-    "deps_count": 51
+    "deps_count": 50
    },
    {
     "path": "/forgot-password",
@@ -86391,7 +86391,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 42
+    "deps_count": 41
    },
    {
     "path": "/install",
@@ -86420,7 +86420,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 69
+    "deps_count": 68
    },
    {
     "path": "/queues/comparison",
@@ -86439,7 +86439,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 47
+    "deps_count": 46
    },
    {
     "path": "/reset-password",
@@ -86452,7 +86452,7 @@
      "mfa_consumir_codigo_backup",
      "mfa_gerar_codigos_backup"
     ],
-    "deps_count": 19
+    "deps_count": 18
    },
    {
     "path": "/sla",
@@ -86487,7 +86487,7 @@
      "sla_first_response_metrics",
      "user_has_permission"
     ],
-    "deps_count": 108
+    "deps_count": 107
    },
    {
     "path": "/sla/history",
@@ -86524,7 +86524,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 100
+    "deps_count": 99
    },
    {
     "path": "/verify-email",
@@ -86533,7 +86533,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 8
+    "deps_count": 7
    }
   ],
   "edge_functions": [
@@ -90039,7 +90039,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2545,
+  "components_count": 2546,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -93913,8 +93913,8 @@
   },
   {
    "module": "src/components",
-   "files": 2543,
-   "lines": 429449,
+   "files": 2544,
+   "lines": 429524,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94586,13 +94586,12 @@
   },
   {
    "module": "src/integrations",
-   "files": 7,
-   "lines": 20198,
+   "files": 6,
+   "lines": 501,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
-    "externalClient.ts: parseCRMIntegrationBuildFlag, isExternalConfigured",
-    "types.ts: Json, Database, Tables, TablesInsert, TablesUpdate, Enums"
+    "externalClient.ts: parseCRMIntegrationBuildFlag, isExternalConfigured"
    ],
    "docs": [
     "externalClient.ts: O CRM externo e acessado exclusivamente pela Edge Function autenticada `crm-integration`. Nenhuma URL ou chave do projeto externo e enviada ao navegador."
@@ -94619,7 +94618,6 @@
     "src/integrations/promo-tarefas/__tests__/zen.tarefas.test.tsx",
     "src/integrations/supabase/client.ts",
     "src/integrations/supabase/externalClient.ts",
-    "src/integrations/supabase/types.ts",
     "src/integrations/supabase/__tests__/externalClient.test.ts"
    ]
   },
@@ -191917,6 +191915,22 @@
     "name": "com a sessão indisponível não grava rascunho nenhum (falha fechada)"
    },
    {
+    "file": "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+    "name": "useChatInputLogic — trava de recarga"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+    "name": "campo vazio ou só com espaços não bloqueia a recarga"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+    "name": "texto escrito bloqueia; esvaziar o campo libera"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+    "name": "desmontar o compositor com texto libera o bloqueio"
+   },
+   {
     "file": "src/components/inbox/chat/__tests__/useChatPanelHandlers.assinatura-retry.test.tsx",
     "name": "useChatPanelHandlers — retry de texto não duplica a assinatura (R2-INB-007)"
    },
@@ -269491,26 +269505,6 @@
    {
     "file": "src/hooks/ui/useUniversityHelp.ts",
     "call": "invoke("
-   },
-   {
-    "file": "src/integrations/supabase/types.ts",
-    "call": "notify_due_reminders"
-   },
-   {
-    "file": "src/integrations/supabase/types.ts",
-    "call": "notify_due_tasks"
-   },
-   {
-    "file": "src/integrations/supabase/types.ts",
-    "call": "notify_searchbox_budget"
-   },
-   {
-    "file": "src/integrations/supabase/types.ts",
-    "call": "notify_sla_violations"
-   },
-   {
-    "file": "src/integrations/supabase/types.ts",
-    "call": "notify_team_mentions"
    },
    {
     "file": "src/lib/avisoDispositivo.ts",
@@ -378635,7 +378629,7 @@
   },
   "src/components/inbox/chat/useChatInputLogic.ts": {
    "path": "src/components/inbox/chat/useChatInputLogic.ts",
-   "lines": 214,
+   "lines": 223,
    "exports": [
     "const CHAR_LIMIT",
     "interface AssinaturaDeTexto",
@@ -379878,6 +379872,18 @@
     "grava o rascunho na chave do dono e o devolve só para esse atendente",
     "devolve ao próprio dono o rascunho que ele deixou na conversa",
     "com a sessão indisponível não grava rascunho nenhum (falha fechada)"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "doc": "Trava de recarga no compositor VIVO. O monitor de versão recarrega a aba oculta em silêncio quando sai deploy novo (`src/lib/deployment-update.ts`). O rascunho só é gravado 500 ms depois da digitação e nunca durante a edição de uma mensagem já enviada, então texto no campo precisa segurar a recarga. …",
+   "tests": [
+    "useChatInputLogic — trava de recarga",
+    "campo vazio ou só com espaços não bloqueia a recarga",
+    "texto escrito bloqueia; esvaziar o campo libera",
+    "desmontar o compositor com texto libera o bloqueio"
    ]
   },
   "src/components/inbox/chat/__tests__/useChatPanelHandlers.assinatura-retry.test.tsx": {
@@ -442816,27 +442822,6 @@
    ],
    "doc": "O CRM externo e acessado exclusivamente pela Edge Function autenticada `crm-integration`. Nenhuma URL ou chave do projeto externo e enviada ao navegador."
   },
-  "src/integrations/supabase/types.ts": {
-   "path": "src/integrations/supabase/types.ts",
-   "lines": 19697,
-   "exports": [
-    "type Json",
-    "type Database",
-    "type Tables",
-    "type TablesInsert",
-    "type TablesUpdate",
-    "type Enums",
-    "type CompositeTypes",
-    "const Constants"
-   ],
-   "side_effects": [
-    "notify_due_reminders",
-    "notify_due_tasks",
-    "notify_searchbox_budget",
-    "notify_sla_violations",
-    "notify_team_mentions"
-   ]
-  },
   "src/integrations/supabase/__tests__/externalClient.test.ts": {
    "path": "src/integrations/supabase/__tests__/externalClient.test.ts",
    "lines": 12,
@@ -493601,10 +493586,31 @@
   }
  },
  "git": {
-  "sha": "a0179ab796729a5464f7ae00105593c0d1a5aa66",
+  "sha": "e3bf800f263d9dec3ff11c93f1006174bd452ea9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e3bf800f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(chat): segura recarga automatica com texto digitado no compositor (#4372)",
+    "files": [
+     "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+     "src/components/inbox/chat/useChatInputLogic.ts"
+    ]
+   },
+   {
+    "sha": "e923bdbb",
+    "date": "2026-12-27",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar artefatos derivados do banco (#4550)",
+    "files": [
+     "scripts/db-audit/grants-baseline.json",
+     "src/integrations/supabase/types.ts",
+     "supabase/schema-manifest.json"
+    ]
+   },
    {
     "sha": "a0179ab7",
     "date": "2026-12-27",
@@ -494099,30 +494105,6 @@
     "author": "adm01-debug",
     "subject": "feat(talkx): registro de etapas canceladas no placar V4 (D3/D9) (#4351)",
     "files": []
-   },
-   {
-    "sha": "2dede240",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): mede as 292 branches remotas e prova que nada está fora de cobertura (#4348)",
-    "files": [
-     "analise-prs/AUDITORIA-BRANCHES-261221.md"
-    ]
-   },
-   {
-    "sha": "2990c586",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(link): Zapp busca o rascunho do deep link em draft_url (#4086) (#4344)",
-    "files": [
-     ".env.example",
-     "src/components/system/EntradaDeepLinkZapp.tsx",
-     "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
-     "src/lib/__tests__/deepLinkZapp.test.ts",
-     "src/lib/__tests__/rascunhoDeepLink.test.ts",
-     "src/lib/deepLinkZapp.ts",
-     "src/lib/rascunhoDeepLink.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494191,19 +494173,19 @@
     2
    ],
    [
-    "docs/DB-INVENTORY.md",
+    "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
     1
    ],
    [
-    "src/components/automations/AutomationExecutionsPanel.tsx",
+    "src/components/inbox/chat/useChatInputLogic.ts",
     1
    ],
    [
-    "src/components/automations/AutomationsManager.tsx",
+    "scripts/db-audit/grants-baseline.json",
     1
    ],
    [
-    "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+    "src/integrations/supabase/types.ts",
     1
    ]
   ]

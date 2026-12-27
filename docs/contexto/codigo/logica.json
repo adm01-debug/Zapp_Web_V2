@@ -1037,7 +1037,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 19697,
+   "linhas": 19850,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5173,13 +5173,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/inbox",
     "lib",
     "providers"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

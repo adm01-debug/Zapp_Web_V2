@@ -704,7 +704,7 @@
    "hooks_exportados": [
     "useChatInputLogic"
    ],
-   "linhas": 214,
+   "linhas": 223,
    "dominio": "components/inbox",
    "tabelas": [],
    "rpcs": [],
@@ -722,7 +722,7 @@
     "src/components/inbox/chat/ChatInputArea.tsx",
     "src/components/inbox/chat/useChatPanelHandlers.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/components/inbox/chat/useChatPanelHandlers.ts",

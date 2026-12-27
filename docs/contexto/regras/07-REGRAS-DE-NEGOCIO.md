@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a0179ab796` · branch `main` · 2026-12-27 05:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3bf800f26` · branch `main` · 2026-12-27 05:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5004,7 +5004,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25915 testes em 2772 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (25919 testes em 2773 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5308,7 +5308,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
 | `src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx` | 17 | LiveSuggestions CV-041 · renderiza 3 cartões de sugestão · exibe labels de caminho corretos · chama onUse com o texto correto ao clicar em Usar … |
 | `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
-| … +2472 linhas — lista completa em `context.json` | | |
+| … +2473 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5439,11 +5439,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `.add('theme-transitioning'` | `src/hooks/ui/useTheme.ts` |
 | `notify` | `src/hooks/ui/useTheme.ts` |
 | `invoke(` | `src/hooks/ui/useUniversityHelp.ts` |
-| `notify_due_reminders` | `src/integrations/supabase/types.ts` |
-| `notify_due_tasks` | `src/integrations/supabase/types.ts` |
-| `notify_searchbox_budget` | `src/integrations/supabase/types.ts` |
-| `notify_sla_violations` | `src/integrations/supabase/types.ts` |
-| `notify_team_mentions` | `src/integrations/supabase/types.ts` |
 | `invoke(` | `src/lib/avisoDispositivo.ts` |
 | `invoke(` | `src/lib/crmIntegration.ts` |
 | `publish(` | `src/lib/crossTabDrainLock.ts` |

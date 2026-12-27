@@ -2989,8 +2989,8 @@
   {
    "modulo": "components/inbox",
    "arquivos": 282,
-   "testes": 380,
-   "linhas": 50168,
+   "testes": 381,
+   "linhas": 50177,
    "itens_menu": [
     "Chat"
    ],
@@ -16029,7 +16029,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 19758,
+   "linhas": 19911,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
