@@ -14,6 +14,8 @@
   declara esses campos em `nao_verificavel_automaticamente` — a cobertura não é fingida.
 - **Reverificado (09/12/2026)**: o alarme falso foi eliminado (`scripts/ci/github-settings-guard.mjs:212-229` trata campo `null` como ponto cego; `node --test scripts/ci/github-settings-guard.unit.mjs`: 24/24) e o PAT `SETTINGS_GUARD_TOKEN` está ativo (`.github/workflows/settings-guard.yml:62`; log do run 48142486729 de 08/12: "Leitura administrativa: SETTINGS_GUARD_TOKEN", branch protection OK).
   Lacuna: `merge/repo` segue ponto cego, pois o token não lê esses campos (`github-settings-guard.mjs:226-227 (a mensagem está na linha 227)`: "o token nao tem permissao push/admin para le-los"); uma regressão de squash only ou auto-merge (baseline em `scripts/ci/github-settings-baseline.json`, chave `merge`) não é detectada. O texto abaixo é o da auditoria original e pode estar defasado em relação a este parágrafo.
+- **Reverificado (28/12/2026)**: `merge/repo` deixa de ser ponto cego quando o GraphQL responde: o guard lê os 7 campos `merge.*` por `Repository.squashMergeAllowed` e afins, só no que o REST não devolveu. A conferência de secret scanning (W14) passa a rodar sempre; antes a cegueira parcial a pulava em silêncio.
+  Lacuna que permanece: `security_and_analysis` não existe no GraphQL e exige token com push/admin; sem esse escopo os 2 campos seguem declarados como ponto cego.
 - **Prioridade**: P1
 - **Anexo**: 07 · **Seção**: 3.1 PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01 (vigente)
 
