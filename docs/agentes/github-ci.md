@@ -29,7 +29,7 @@ o baseline e divergência é regressão.
 | Campo | Estado canônico | Verificado por |
 |---|---|---|
 | Branch protection — required checks | **4**: `✅ CI Gate (required check)` · `🏗️ Build` · `🔎 TypeCheck` · `Replay local das migrations` | `settings-guard` ⚠ |
-| Branch protection — `strict` | **`true`** (política vigente; `false` foi **revogado**) | `settings-guard` ⚠ |
+| Branch protection — `strict` | **`true`** (política vigente). Desligado por ora: autorizado pelo dono em 28/12/2026, revisar em 15/01/2027 (`strict_dispensado_ate` no baseline; até lá o guard não religa nem avisa, depois volta a cobrar) | `settings-guard` ⚠ |
 | Regra de proteção da `main` | **1**, ligada: `NAO DESLIGAR - ordem do dono 27-12 - trava de banco …`, exige `Liberacao de banco` | `settings-guard` (nome, situação, ramo, exceções e verificação) |
 | Branch protection — `enforce_admins` | `true` | `settings-guard` ⚠ |
 | Branch protection — histórico linear | `true` | `settings-guard` ⚠ |
