@@ -146,10 +146,7 @@
       "componente": "QueueDetails",
       "arquivo": "src/pages/QueueDetails.tsx",
       "protegida": true,
-      "papeis": [
-        "admin",
-        "supervisor"
-      ],
+      "papeis": [],
       "redireciona": null
     },
     {
@@ -157,10 +154,7 @@
       "componente": "QueuesComparison",
       "arquivo": "src/pages/QueuesComparison.tsx",
       "protegida": true,
-      "papeis": [
-        "admin",
-        "supervisor"
-      ],
+      "papeis": [],
       "redireciona": null
     },
     {
@@ -176,10 +170,7 @@
       "componente": "SLADashboard",
       "arquivo": "src/pages/SLADashboard.tsx",
       "protegida": true,
-      "papeis": [
-        "admin",
-        "supervisor"
-      ],
+      "papeis": [],
       "redireciona": null
     },
     {
@@ -187,10 +178,7 @@
       "componente": "SLAHistory",
       "arquivo": "src/pages/SLAHistory.tsx",
       "protegida": true,
-      "papeis": [
-        "admin",
-        "supervisor"
-      ],
+      "papeis": [],
       "redireciona": null
     },
     {
@@ -6129,7 +6117,7 @@
       "especial": false,
       "menu": {
         "rotulo": "Telefonia",
-        "secao": "primary",
+        "secao": "hidden",
         "grupo": null,
         "papeis": [],
         "permissao": null,

@@ -82,7 +82,7 @@ describe('AutomationCard — status reflete o motor real (L-05)', () => {
     );
 
     const title = screen.getByText('Ativa').getAttribute('title') ?? '';
-    expect(title).toMatch(/dispara sozinha/i);
+    expect(title).toMatch(/gatilhos do banco executam/i);
     expect(title).not.toMatch(/ainda não está disponível/i);
   });
 
@@ -98,7 +98,7 @@ describe('AutomationCard — status reflete o motor real (L-05)', () => {
     );
 
     const title = screen.getByText('Pausada').getAttribute('title') ?? '';
-    expect(title).toMatch(/nenhum gatilho dispara/i);
+    expect(title).toMatch(/gatilhos ignoram esta automa/i);
     expect(title).not.toMatch(/ainda não está disponível/i);
   });
 });
