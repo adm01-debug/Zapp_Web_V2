@@ -117,7 +117,7 @@ describe('MultiplixMonitor — estado de erro do disparo (F80)', () => {
     h.dispatchQuery = {
       data: undefined,
       isError: true,
-      error: new MultiplixDispatchEdgeError('multiplix_dispatch_not_found', 'Disparo nao encontrado'),
+      error: new MultiplixDispatchEdgeError('multiplix_dispatch_not_found', 'Disparo não encontrado'),
       isFetching: false,
     };
 

@@ -4,11 +4,12 @@ import {
   errorResponse,
   getClientIP,
   handleCors,
-  isValidUUID,
   jsonResponse,
   requireAuth,
   requireEnv,
 } from '../_shared/validation.ts';
+import { parseOrReject } from '../_shared/contract-kit.ts';
+import { MessageDeliverySchema, readJsonBody } from '../_shared/request-contracts.ts';
 import { resolvePrivateBucketUrl } from '../_shared/evolution-api-proxy.ts';
 import { evoFetch, extractMessageId } from '../_shared/evolution-send.ts';
 import { AUTO_PAUSE_MINUTES, AUTO_PAUSE_REASON } from '../_shared/instance-pause-actions.ts';
@@ -222,17 +223,10 @@ function asRecord(value: unknown): Record<string, unknown> | null {
     : null;
 }
 
-async function readMessageId(req: Request): Promise<string | null> {
+async function readBoundedBody(req: Request): Promise<unknown> {
   const declaredLength = Number(req.headers.get('content-length') || '0');
-  if (Number.isFinite(declaredLength) && declaredLength > MAX_REQUEST_BYTES) return null;
-  let payload: unknown;
-  try {
-    payload = await req.json();
-  } catch {
-    return null;
-  }
-  const body = asRecord(payload);
-  return isValidUUID(body?.messageId) ? body?.messageId as string : null;
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_REQUEST_BYTES) return undefined;
+  return await readJsonBody(req);
 }
 
 export function providerPayload(
@@ -654,8 +648,9 @@ export async function handleMessageDeliveryRequest(
   const rate = await rateLimitFn(`message-delivery:${auth.userId}:${getClientIP(req)}`, 60, 60_000);
   if (!rate.allowed) return deliveryFailureResponse(EDGE_RATE_LIMITED_FAILURE, req);
 
-  const messageId = await readMessageId(req);
-  if (!messageId) return errorResponse('messageId must be a UUID', 400, req);
+  const parsed = parseOrReject(req, await readBoundedBody(req), MessageDeliverySchema);
+  if (parsed.ok === false) return parsed.response;
+  const { messageId } = parsed.data;
 
   let supabaseUrl: string;
   let serviceRoleKey: string;

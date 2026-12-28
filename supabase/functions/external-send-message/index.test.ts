@@ -9,7 +9,10 @@ import {
   authorize,
   claimAttempt,
   destinationFor,
+  handleRequest,
   identifySystem,
+  loadProjectKeys,
+  recusaPorCadastro,
   instanceByConnectionFor,
   isDeliverableNumber,
   mirrorRowFrom,
@@ -18,6 +21,7 @@ import {
   parseProject,
   projetoDaChave,
   recipientFromMirror,
+  refusedClaimResult,
   sha256Hex,
   resolveInstance,
   sendThroughTransport,
@@ -407,4 +411,115 @@ Deno.test("supply entra no mesmo canal (projeto finalizado de outro agente)", ()
   const catalogo = new Set(["promo_supply", "promo_gifts"]);
   assertEquals(parseProject("promo_supply", catalogo), "promo_supply");
   assertEquals(parseProject("promo_gifts", catalogo), "promo_gifts");
+});
+
+/** Cliente minimo: so o `select().eq()` das duas tabelas de cadastro. */
+function cadastroFalso(tabelas: Record<string, Array<Record<string, unknown>>>) {
+  return {
+    from(tabela: string) {
+      const consulta = {
+        select: () => consulta,
+        eq: (coluna: string, valor: unknown) =>
+          Promise.resolve({ data: tabelas[tabela].filter((l) => l[coluna] === valor), error: null }),
+      };
+      return consulta;
+    },
+  } as unknown as Parameters<typeof loadProjectKeys>[0];
+}
+
+Deno.test("so entram as chaves ligadas no cadastro", async () => {
+  const cliente = cadastroFalso({
+    external_project_keys: [
+      { project: "promo_gifts", api_key_hash: "a".repeat(64), active: true },
+      { project: "promo_supply", api_key_hash: "b".repeat(64), active: false },
+    ],
+  });
+  assertEquals(await loadProjectKeys(cliente, Date.now(), 0), [
+    { project: "promo_gifts", api_key_hash: "a".repeat(64) },
+  ]);
+});
+
+Deno.test("sistema desligado no cadastro nao opera com a chave dele", async () => {
+  const cliente = cadastroFalso({
+    external_projects: [
+      { slug: "promo_gifts", ativo: true },
+      { slug: "promo_supply", ativo: false },
+    ],
+  });
+  const req = reqWith({});
+  assertEquals(await recusaPorCadastro({ project: "promo_gifts", legacy: false }, cliente, req), null);
+  assertEquals(await recusaPorCadastro({ project: null, legacy: true }, cliente, req), null);
+  const recusa = await recusaPorCadastro({ project: "promo_supply", legacy: false }, cliente, req);
+  assertEquals(recusa?.status, 403);
+});
+
+Deno.test("repeticao recusada diz se a primeira ja saiu ou ainda esta saindo", () => {
+  const base = { ref: "a@promobrindes.com.br", status: "failed" };
+  assertEquals(refusedClaimResult(base.ref, "sent_before"), {
+    ...base,
+    error_code: "duplicate",
+    duplicate_state: "sent",
+  });
+  assertEquals(refusedClaimResult(base.ref, "in_flight"), {
+    ...base,
+    error_code: "duplicate",
+    duplicate_state: "sending",
+  });
+  // Erro de banco nao e repeticao: sem duplicate_state.
+  assertEquals(refusedClaimResult(base.ref, "error"), { ...base, error_code: "claim_failed" });
+});
+
+/** Handler real com o cadastro do canal servido por um PostgREST falso. */
+async function chamarPorta(corpo: string, headers: Record<string, string>) {
+  const env: Record<string, string> = {
+    SUPABASE_URL: "https://stub.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: SERVICE,
+    EVOLUTION_API_URL: "https://evo.local",
+    EVOLUTION_API_KEY: "k",
+  };
+  const antes = Object.keys(env).map((k) => [k, Deno.env.get(k)] as const);
+  for (const [k, v] of Object.entries(env)) Deno.env.set(k, v);
+  const hash = await sha256Hex("g".repeat(40));
+  const fetchOriginal = globalThis.fetch;
+  globalThis.fetch = ((input: string | URL | Request) => {
+    const url = String(input instanceof Request ? input.url : input);
+    const linhas = url.includes("/external_project_keys")
+      ? [{ project: "promo_gifts", api_key_hash: hash, active: true }]
+      : url.includes("/external_projects")
+      ? [{ slug: "promo_gifts", ativo: true }]
+      : null;
+    if (linhas === null) throw new Error(`chamada inesperada: ${url}`);
+    return Promise.resolve(new Response(JSON.stringify(linhas), { headers: { "content-type": "application/json" } }));
+  }) as typeof fetch;
+  try {
+    const res = await handleRequest(
+      new Request("https://zapp.local/external-send-message", { method: "POST", headers, body: corpo }),
+    );
+    return { status: res.status, body: await res.json() };
+  } finally {
+    globalThis.fetch = fetchOriginal;
+    for (const [k, v] of antes) {
+      if (v === undefined) Deno.env.delete(k);
+      else Deno.env.set(k, v);
+    }
+  }
+}
+
+Deno.test("payload invalido: v1 segue 400 com texto; v2 responde 422 com os campos", async () => {
+  const chave = { "x-cron-secret": "g".repeat(40) };
+  for (const corpo of ["{quebrado", "null", JSON.stringify({ action: "nao_existe" })]) {
+    const v1 = await chamarPorta(corpo, chave);
+    assertEquals(v1.status, 400, corpo);
+    assertEquals(typeof v1.body.error, "string");
+
+    const v2 = await chamarPorta(corpo, { ...chave, "x-contract-version": "2" });
+    assertEquals(v2.status, 422, corpo);
+    assertEquals(v2.body.error.code, "VALIDATION_ERROR");
+    assertEquals(v2.body.error.fields.length > 0, true);
+  }
+});
+
+Deno.test("v2 com chave errada continua 401, sem revelar o contrato", async () => {
+  const res = await chamarPorta("{}", { "x-cron-secret": "z".repeat(40), "x-contract-version": "2" });
+  assertEquals(res.status, 401);
 });

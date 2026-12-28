@@ -1,7 +1,8 @@
 import { handleCors, errorResponse, jsonResponse, requireEnv, Logger, getCorsHeaders, requireAuth, enforceRateLimit } from "../_shared/validation.ts";
 import { logAiUsageDetached } from "../_shared/ai-usage.ts";
 import { aiCapabilityFlagKey, readCapabilityFlag } from "../_shared/ai-feature-flags.ts";
-import { resolveElevenLabsStsInputs } from "../_shared/schemas.ts";
+import { rejectField } from "../_shared/request-contracts.ts";
+import { ELEVENLABS_MODEL_NOT_ALLOWED, resolveElevenLabsStsInputs } from "../_shared/schemas.ts";
 
 /**
  * IA-122/IA-128 (Bloco 13 — Voz, transcrição, TTS e comandos).
@@ -82,9 +83,9 @@ export async function handleElevenLabsSts(req: Request): Promise<Response> {
     }
 
     const formData = await req.formData();
-    const audioFile = formData.get('audio') as File | null;
+    const audioFile = formData.get('audio');
 
-    if (!audioFile) return errorResponse('Audio file is required', 400, req);
+    if (!(audioFile instanceof File)) return rejectField(req, 'audio', 'Arquivo de áudio é obrigatório');
 
     const uploadRejection = await validateStsUpload(audioFile);
     if (uploadRejection) {
@@ -92,6 +93,7 @@ export async function handleElevenLabsSts(req: Request): Promise<Response> {
         status: uploadRejection.status,
         size: audioFile.size,
       });
+      if (uploadRejection.status === 400) return rejectField(req, 'audio', uploadRejection.error);
       return errorResponse(uploadRejection.error, uploadRejection.status, req);
     }
 
@@ -99,7 +101,9 @@ export async function handleElevenLabsSts(req: Request): Promise<Response> {
     // escolhe voz fora do catálogo nem modelo. Antes `voiceId` era livre (≤100
     // caracteres), então dava para acionar uma voz clonada da conta compartilhada.
     const inputs = resolveElevenLabsStsInputs(formData.get('voiceId'), formData.get('modelId'));
-    if (!inputs.ok) return errorResponse(inputs.error, 400, req);
+    if (!inputs.ok) {
+      return rejectField(req, inputs.error === ELEVENLABS_MODEL_NOT_ALLOWED ? 'modelId' : 'voiceId', inputs.error);
+    }
     const { voiceId, modelId: selectedModel } = inputs;
 
     log.info("Converting audio", { size: audioFile.size, voiceId, model: selectedModel });

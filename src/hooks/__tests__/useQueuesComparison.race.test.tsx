@@ -19,6 +19,7 @@ import { useQueuesComparison } from '@/hooks/business/useQueuesComparison';
 
 interface Resposta {
   data: unknown;
+  count?: number | null;
   error: unknown;
 }
 
@@ -63,10 +64,7 @@ function responderTabelasComuns() {
     }
     if (tabela === 'contacts') {
       return cadeia(
-        Promise.resolve({
-          data: [{ id: 'c1', queue_id: 'q1', assigned_to: 'p1', created_at: '2024-01-15' }],
-          error: null,
-        }),
+        Promise.resolve({ data: null, count: 1, error: null }),
       );
     }
     if (tabela === 'queue_members') {
@@ -86,10 +84,6 @@ function responderTabelasComuns() {
 
 function totalMensagens(result: { current: { queuesPerformance: Array<{ totalMessages: number }> } }) {
   return result.current.queuesPerformance[0]?.totalMessages ?? 0;
-}
-
-function mensagensIguais(quantidade: number) {
-  return Array.from({ length: quantidade }, () => ({ contact_id: 'c1' }));
 }
 
 describe('useQueuesComparison — troca de período (R2-QUE-010)', () => {
@@ -118,14 +112,14 @@ describe('useQueuesComparison — troca de período (R2-QUE-010)', () => {
 
     // A resposta do período RECENTE chega primeiro (1 mensagem).
     await act(async () => {
-      recente.resolve({ data: mensagensIguais(1), error: null });
+      recente.resolve({ data: null, count: 1, error: null });
     });
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(totalMensagens(result)).toBe(1);
 
     // A resposta do período ANTIGO chega depois (5 mensagens): não pode sobrescrever.
     await act(async () => {
-      antigo.resolve({ data: mensagensIguais(5), error: null });
+      antigo.resolve({ data: null, count: 5, error: null });
     });
 
     expect(totalMensagens(result)).toBe(1);
@@ -149,14 +143,14 @@ describe('useQueuesComparison — troca de período (R2-QUE-010)', () => {
 
     // Ordem invertida: a resposta ANTIGA chega com a consulta recente ainda em voo.
     await act(async () => {
-      antigo.resolve({ data: mensagensIguais(5), error: null });
+      antigo.resolve({ data: null, count: 5, error: null });
     });
 
     expect(result.current.queuesPerformance).toEqual([]);
     expect(result.current.loading).toBe(true);
 
     await act(async () => {
-      recente.resolve({ data: mensagensIguais(1), error: null });
+      recente.resolve({ data: null, count: 1, error: null });
     });
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(totalMensagens(result)).toBe(1);

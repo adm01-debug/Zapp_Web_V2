@@ -478,7 +478,7 @@ test.describe('controles de volume da sidebar — prova local autenticada', () =
     { botao: p.getByRole('button', { name: /^Notificações: (ligadas|desligadas)/ }), texto: /Notificações:/ },
     { botao: gatilhoSom(p), texto: /Volume dos alertas|Sons de alerta mudos/ },
     { botao: gatilhoMidia(p), texto: /Volume dos áudios e vídeos|Áudios e vídeos mudos/ },
-    { botao: p.getByRole('button', { name: /^Modo (claro|escuro)$/ }), texto: /Modo (claro|escuro)/ },
+    { botao: p.getByRole('button', { name: /^Tema: (claro|escuro)/ }), texto: /Tema: (claro|escuro)/ },
     { botao: p.getByRole('button', { name: 'Configurações de acessibilidade' }), texto: /Acessibilidade/ },
   ];
 

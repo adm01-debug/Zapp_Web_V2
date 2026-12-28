@@ -212,11 +212,11 @@ Deno.test('CT-77 sem Authorization devolve 401 e nem toca no client externo', as
   assertEquals(ext.calls.length, 0);
 });
 
-Deno.test('CT-77 ação desconhecida devolve 400 Invalid request', async () => {
+Deno.test('CT-77 ação desconhecida devolve 422 no envelope único', async () => {
   const ext = new MockCatalogClient();
   const { status, body } = await invoke({ action: 'nao_existe' }, deps(ext));
-  assertEquals(status, 400);
-  assertEquals(body.error, 'Invalid request');
+  assertEquals(status, 422);
+  assertEquals((body.error as { code?: string }).code, 'VALIDATION_ERROR');
 });
 
 Deno.test('CT-77 sem secrets do catálogo (e sem client injetado) devolve 503 CATALOG_NOT_CONFIGURED', async () => {
@@ -290,11 +290,11 @@ Deno.test('CT-77 list_products credencial inválida (42501) vira 503 CATALOG_CRE
   assertEquals(body.code, 'CATALOG_CREDENTIALS_INVALID');
 });
 
-Deno.test('CT-77 list_products parâmetro inválido (limit fora do range) devolve 400', async () => {
+Deno.test('CT-77 list_products parâmetro inválido (limit fora do range) devolve 422', async () => {
   const ext = new MockCatalogClient();
   const { status, body } = await invoke({ action: 'list_products', params: { limit: 0 } }, deps(ext));
-  assertEquals(status, 400);
-  assertEquals(body.error, 'Invalid parameters');
+  assertEquals(status, 422);
+  assertEquals((body.error as { code?: string }).code, 'VALIDATION_ERROR');
 });
 
 // ─── get_product ────────────────────────────────────────────────
@@ -324,11 +324,11 @@ Deno.test('CT-77 get_product inexistente devolve 404 Product not found', async (
   assertEquals(body.error, 'Product not found');
 });
 
-Deno.test('CT-77 get_product id fora do formato UUID devolve 400 antes de consultar', async () => {
+Deno.test('CT-77 get_product id fora do formato UUID devolve 422 antes de consultar', async () => {
   const ext = new MockCatalogClient();
   const { status, body } = await invoke({ action: 'get_product', params: { product_id: 'nao-uuid' } }, deps(ext));
-  assertEquals(status, 400);
-  assertEquals(body.error, 'Invalid parameters');
+  assertEquals(status, 422);
+  assertEquals((body.error as { code?: string }).code, 'VALIDATION_ERROR');
   assertEquals(ext.calls.length, 0);
 });
 
@@ -593,29 +593,29 @@ Deno.test('CT-19 fail-closed: corpo com ação inexistente consome o teto global
 
   for (let i = 0; i < RATE_LIMIT; i++) {
     const { status, body } = await invoke({ action: 'nao_existe' }, d);
-    assertEquals(status, 400, `corpo inválido ${i + 1}/${RATE_LIMIT} deveria devolver 400`);
-    assertEquals(body.error, 'Invalid request');
+    assertEquals(status, 422, `corpo inválido ${i + 1}/${RATE_LIMIT} deveria devolver 422`);
+    assertEquals((body.error as { code?: string }).code, 'VALIDATION_ERROR');
   }
 
   const { status } = await invoke({ action: 'nao_existe' }, d);
   assertEquals(status, 429, 'corpo inválido não pode ficar fora do rate limit (bypass)');
 });
 
-Deno.test('CT-19 fail-closed: JSON malformado devolve 500, consome o teto global e a 61ª vira 429', async () => {
+Deno.test('CT-19 fail-closed: JSON malformado devolve 422, consome o teto global e a 61ª vira 429', async () => {
   const ext = new MockCatalogClient();
   const d = deps(ext, novoUsuario('ct19-json-malformado'));
 
   for (let i = 0; i < RATE_LIMIT; i++) {
     const { status, body } = await invokeRaw('{ "action": ', d);
-    assertEquals(status, 500, `JSON malformado ${i + 1}/${RATE_LIMIT} deveria devolver 500`);
-    assertEquals(body.code, 'CATALOG_INTERNAL_ERROR');
+    assertEquals(status, 422, `JSON malformado ${i + 1}/${RATE_LIMIT} deveria devolver 422`);
+    assertEquals((body.error as { code?: string }).code, 'VALIDATION_ERROR');
   }
 
   const { status } = await invokeRaw('{ "action": ', d);
   assertEquals(status, 429, 'JSON malformado não pode ficar fora do rate limit (bypass)');
 });
 
-Deno.test('CT-19 ordem: ação válida acima do teto global continua passando; inválida abaixo dele devolve 400', async () => {
+Deno.test('CT-19 ordem: ação válida acima do teto global continua passando; inválida abaixo dele devolve 422', async () => {
   const ext = new MockCatalogClient({}, { zapp_catalog_stats: [] });
   const d = deps(ext, novoUsuario('ct19-ordem'));
 
@@ -626,7 +626,7 @@ Deno.test('CT-19 ordem: ação válida acima do teto global continua passando; i
   }
   // ...e o corpo inválido do MESMO usuário segue no balde global, com 60/min.
   const invalido = await invoke({ action: 'nao_existe' }, d);
-  assertEquals(invalido.status, 400, 'o balde global (corpo inválido) é separado do balde de list_products');
+  assertEquals(invalido.status, 422, 'o balde global (corpo inválido) é separado do balde de list_products');
 });
 
 // ─── CT-35: full_path_readable no embed de categorias do produto ─────

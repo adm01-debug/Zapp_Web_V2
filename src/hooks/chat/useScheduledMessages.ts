@@ -105,11 +105,12 @@ export function useScheduledMessages(
       mediaUrl?: string;
       connectionId?: string;
     }) => {
-      const { data: profile } = await supabase
+      const { data: profile, error: profileError } = await supabase
         .from('profiles')
         .select('id')
         .eq('user_id', user?.id ?? '')
         .maybeSingle();
+      if (profileError) throw profileError;
 
       const { data: msg, error } = await supabase
         .from('scheduled_messages')

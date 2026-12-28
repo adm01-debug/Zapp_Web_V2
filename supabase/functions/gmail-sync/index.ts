@@ -3,6 +3,8 @@ import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { z } from "npm:zod@3.23.8";
 import { handleCors, errorResponse, jsonResponse, Logger, requireEnv } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { readJsonBody, rejectField } from "../_shared/request-contracts.ts";
 import { claimGmailAccountSync, ensureValidToken, gmailFetch, GMAIL_REAUTH_HTTP_STATUS, gmailReauthErrorPayload, isGmailReauthError, reconcileEmailThreads, recordGmailAccountFailure, runGmailFullSync, sanitizeGmailErrorMessage, syncLabels, syncMessageIds, type GmailSyncClaim } from "../_shared/gmail-helpers.ts";
 
 const GMAIL_RESOURCE_ID_RE = /^[0-9A-Za-z_-]{1,200}$/;
@@ -281,13 +283,10 @@ export async function handleGmailSync(req: Request): Promise<Response> {
     const { data: { user } } = await userClient.auth.getUser();
     if (!user) throw new Error("Unauthorized");
 
-    const rawBody = await req.json();
-    const parsed = GmailSyncActionSchema.safeParse(rawBody);
-    if (!parsed.success) {
-      const errors = parsed.error.flatten();
-      const msg = Object.entries(errors.fieldErrors).map(([k, v]) => `${k}: ${(v as string[]).join(', ')}`).join('; ');
-      log.done(400);
-      return errorResponse(msg || "Invalid request", 400, req);
+    const parsed = parseOrReject(req, await readJsonBody(req), GmailSyncActionSchema);
+    if (parsed.ok === false) {
+      log.done(422);
+      return parsed.response;
     }
 
     const body = parsed.data;
@@ -442,7 +441,7 @@ export async function handleGmailSync(req: Request): Promise<Response> {
       // FIX E40: get-attachment - download de anexo sob demanda
       case "get-attachment": {
         const { message_id, attachment_id } = body;
-        if (!message_id || !attachment_id) return errorResponse("Missing message_id or attachment_id", 400, req);
+        if (!message_id || !attachment_id) return rejectField(req, message_id ? "attachment_id" : "message_id", "Missing message_id or attachment_id");
         const { data: ownedMessage } = await supabase.from("email_messages").select("id").eq("gmail_account_id", account.id).eq("gmail_message_id", message_id).maybeSingle();
         if (!ownedMessage) return errorResponse("Message not found for this account", 404, req);
         const { data: ownedAttachment } = await supabase.from("email_attachments").select("id").eq("email_message_id", ownedMessage.id).eq("gmail_attachment_id", attachment_id).maybeSingle();

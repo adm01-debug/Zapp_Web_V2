@@ -36,6 +36,8 @@ import {
   internalErrorResponse,
   jsonResponse,
 } from "../_shared/validation.ts";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { ClienteRespondeuDestinoSchema, readJsonBody } from "../_shared/request-contracts.ts";
 
 export const LIMITE_PADRAO = 100;
 export const LIMITE_MAXIMO = 200;
@@ -361,49 +363,15 @@ async function limiteDaRequisicao(req: Request): Promise<number> {
 }
 
 /**
- * Corpo do cadastro de consumidor. Devolve `{ sistema, url, segredo }` ou a mensagem de
- * recusa. PURA e exportada para o teste provar as recusas sem rede.
- */
-export function validarDestino(
-  corpo: unknown,
-): { ok: true; destino: Destino } | { ok: false; erro: string } {
-  if (corpo === null || typeof corpo !== "object") {
-    return { ok: false, erro: "Corpo deve ser um objeto JSON." };
-  }
-  const c = corpo as Record<string, unknown>;
-  const sistema = typeof c.sistema === "string" ? c.sistema.trim() : "";
-  const url = typeof c.url === "string" ? c.url.trim() : "";
-  const segredo = typeof c.segredo === "string" ? c.segredo : "";
-  if (!/^[a-z][a-z0-9_-]{1,40}$/.test(sistema)) {
-    return {
-      ok: false,
-      erro: "sistema deve casar ^[a-z][a-z0-9_-]{1,40}$ (minimo 2 caracteres).",
-    };
-  }
-  if (!/^https:\/\//.test(url)) return { ok: false, erro: "url deve comecar com https://." };
-  if (segredo.length < 32) return { ok: false, erro: "segredo deve ter ao menos 32 caracteres." };
-  return {
-    ok: true,
-    destino: { sistema, url, segredo_vault_nome: `${sistema}_cliente_respondeu_secret` },
-  };
-}
-
-/**
  * Ativa um consumidor do evento. Faz as duas escritas que a ativacao exigia a mao:
  * guarda o segredo no Vault (nome derivado do sistema) e faz upsert em
  * `cliente_respondeu_endpoints`. O segredo nunca volta na resposta.
  */
 async function cadastrarDestino(req: Request): Promise<Response> {
-  let corpo: unknown;
-  try {
-    corpo = await req.json();
-  } catch {
-    return errorResponse("JSON invalido", 400, req);
-  }
-  const validado = validarDestino(corpo);
-  if (!validado.ok) return errorResponse(validado.erro, 400, req);
-  const { sistema, url, segredo_vault_nome } = validado.destino;
-  const segredo = (corpo as Record<string, unknown>).segredo as string;
+  const validado = parseOrReject(req, await readJsonBody(req), ClienteRespondeuDestinoSchema);
+  if (validado.ok === false) return validado.response;
+  const { sistema, url, segredo } = validado.data;
+  const segredo_vault_nome = `${sistema}_cliente_respondeu_secret`;
 
   try {
     const gravado = await cadastrarDestinoNoBanco({ sistema, url, segredo_vault_nome, segredo });
