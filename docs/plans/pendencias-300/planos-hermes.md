@@ -161,7 +161,7 @@ Em 2026-12-24 foram conferidos os planos do Hermes que viviam fora do repositór
 - h 157 → E706
 - h 158 → E700
 - h 159 → E747
-- h 160 descartado: Ferramental de agentes, não é produto: são conectores do claude.ai da conta do dono (estado em docs/audits/mcps-status-2026-09-29.md), sem arquivo do app; mesmo critério de descarte de D:\Backups\plano-zapp-261223\INSTRUCOES.md.
+- h 160 descartado: Ferramental de agentes, não é produto: são conectores do claude.ai da conta do dono (estado em docs/audits/mcps-status-2026-09-29.md), sem arquivo do app; mesmo critério de descarte das instruções do plano.
 - h 161 → E702
 - h 162 → E744
 - h 163 → E744

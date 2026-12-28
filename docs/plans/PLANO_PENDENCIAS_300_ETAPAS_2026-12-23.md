@@ -7,20 +7,20 @@ Auditoria por leitura de código de 4.418 serviços pedidos a agentes: 1.503 nã
 Destino: **300 etapas** cobrindo 927 itens · [destino dos adiados](pendencias-300/adiados.md) · [56 descartados](pendencias-300/descartados.md).
 Prioridades: P0 21 · P1 170 · P2 104 · P3 5. 142 etapas pedem o dono antes de alguma ação.
 
-`n 123` é o número do item na auditoria (planilha fora do repositório, em `/mnt/d/Backups/auditoria-zapp-261223/`).
+`n 123` é o número do item na auditoria (planilha fora do repositório, com a coordenação).
 
-**Segunda rodada:** os 520 itens que estavam adiados foram resolvidos: 335 etapas novas (E301 a E635), 22 já cobertos, 20 descartados. 50 perguntas em [decisões do dono](pendencias-300/decisoes-do-dono.md): etapa que depende de pergunta sem resposta não é executada; siga para a próxima. Faça primeiro as etapas P0 e P1 de todo o plano.
+**Segunda rodada:** os 520 itens que estavam adiados foram resolvidos: 335 etapas novas (E301 a E635), 22 já cobertos, 20 descartados. 50 perguntas ao dono (decisão registrada na coordenação): etapa que depende de pergunta sem resposta não é executada; siga para a próxima. Faça primeiro as etapas P0 e P1 de todo o plano.
 
 **Terceira rodada:** os planos do Hermes que estavam fora do repositório viraram as etapas E636 a E755 ([destino de cada item](pendencias-300/planos-hermes.md)). As perguntas D51 a D74 foram respondidas em 2026-12-24 (D67: não exportar).
 
 ## Como entregar este plano ao agente executor
 Copie o texto abaixo para o agente:
 
-> Execute o plano `docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md` do Zapp Web V2 (vai até a E755), começando pelas etapas P0 e P1 e seguindo as regras do próprio plano. As respostas do dono estão em `docs/plans/pendencias-300/decisoes-do-dono.md`. Para as etapas com cadeado, leia `/mnt/d/Backups/plano-zapp-261223/ANEXO-PRIVADO.md` e não copie o conteúdo para o GitHub.
+> Execute o plano `docs/plans/PLANO_PENDENCIAS_300_ETAPAS_2026-12-23.md` do Zapp Web V2 (vai até a E755), começando pelas etapas P0 e P1 e seguindo as regras do próprio plano. As respostas do dono são decisão registrada na coordenação; peça ao coordenador. Para as etapas com cadeado, peça ao coordenador o anexo privado e não copie o conteúdo para o GitHub.
 
 ## Anexo privado (obrigatório para as etapas 🔒)
 Este repositório é **público**. As etapas marcadas 🔒 descrevem falhas ainda abertas e por isso não são detalhadas aqui.
-Anexo, somente na máquina do dono: `/mnt/d/Backups/plano-zapp-261223/ANEXO-PRIVADO.md`.
+Anexo privado, fora do repositório: peça ao coordenador.
 Sem acesso a ele, pule a etapa 🔒 e avise o dono. Nunca copie o conteúdo do anexo para o GitHub.
 
 ## Regras de execução
