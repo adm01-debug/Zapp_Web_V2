@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `478dcf68259c13a5d345dce48e600560766947c9` (2026-12-28T21:20:44Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d65a2de7bd41b45b1cb2908c333b4193c683179` (2026-12-28T21:42:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5118), Markdown (4081), SQL (3233), JSON (1945), JavaScript (546), Shell (273), Python (125), YAML (46)
+- linguagens: TypeScript (5120), Markdown (4081), SQL (3233), JSON (1945), JavaScript (547), Shell (273), Python (125), YAML (46)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15720 |
-| arquivos_codigo | 5785 |
-| linhas_codigo | 1063456 |
+| arquivos_total | 15723 |
+| arquivos_codigo | 5788 |
+| linhas_codigo | 1063699 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 279 |
 | migrations | 1322 |
 | cron_jobs | 57 |
-| testes | 3192 |
+| testes | 3195 |
 | workflows | 26 |
 | scripts | 478 |
 | docs_md | 4081 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (955), src/pages (40), src/features (2)
 - hooks: src/hooks (537), src/components (75), src/contexts (2)
 - servicos_logica: src/lib (181), src/services (23), src/utils (9)
-- testes: co-localizado (__tests__) (2409), outro (270), co-localizado (*.test) (235)
+- testes: co-localizado (__tests__) (2409), outro (271), co-localizado (*.test) (235)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (325), scripts/ci (44), scripts/e2e-isolated (41)
@@ -443,18 +443,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106922 nós · 183648 arestas · 9207 comunidades · grafo do commit `478dcf68`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5695), cn (1349), react (1298), lucide-react (1050), vitest (1012), validation.ts (697), DashboardView.tsx (696), TalkXSuppression.tsx (619), ref_node_fs (615), ref_https (576), ExternalProductManagement.tsx (575), select.tsx (549)
+- 106936 nós · 183680 arestas · 9437 comunidades · grafo do commit `3d65a2de`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5698), lucide-react (1549), react (1420), TalkXSuppression.tsx (1314), cn (1215), vitest (887), DashboardView.tsx (817), validation.ts (753), ref_node_assert (715), ref_https (568), catalogShared.tsx (496), ref_node_fs (474)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/deployment-manifest.json (35)
+- supabase/deployment-manifest.json (34)
 - ESTADO.md (28)
 - scripts/automation.config.json (16)
-- docs/DB-INVENTORY.md (15)
-- .github/workflows/db-guard.yml (9)
+- docs/DB-INVENTORY.md (14)
 - supabase/config.toml (9)
+- .github/workflows/db-guard.yml (8)
 - docs/pendencias/_ordem.md (7)
 - src/components/inbox/chat/ChatInputArea.tsx (7)
 - src/integrations/supabase/types.ts (7)
@@ -589,6 +589,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-28 `3d65a2de` test(e2e): sessão falsa não alcança a produção, e a guarda do GitHub confere cada regra (#4676)
 - 2026-12-28 `478dcf68` fix(whatsapp): mensagem recebida entra sempre na conversa, com ou sem anexo (#4668)
 - 2026-12-27 `04fcf643` fix(ci): portão obrigatório reprova em rascunho sem testes e build (#4672)
 - 2026-12-27 `73f6d3f0` fix(ci): endereço da V3 retirado de propósito não é falha (#4670)
@@ -603,7 +604,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `dfd51cde` fix(gravacoes): falha ao salvar deixa de aparecer como sucesso (#4593)
 - 2026-12-27 `a8f0aa8b` fix(nav): esc com janela ou menu aberto não troca mais de tela (#4588)
 - 2026-12-27 `676bc853` chore(db): sincronizar artefatos derivados do banco (#4647)
-- 2026-12-27 `49f80015` feat(edge): recusa de payload única em 422 e contratos para as funções (#4587)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

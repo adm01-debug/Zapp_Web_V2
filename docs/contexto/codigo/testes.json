@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3192,
+ "total": 3195,
  "por_tipo": {
   "contrato": 124,
-  "e2e": 81,
+  "e2e": 83,
   "pytest": 3,
   "qa": 10,
-  "unit": 2881
+  "unit": 2882
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 270
+   "arquivos": 271
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -32,7 +32,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 81
+   "arquivos": 83
   }
  ],
  "arquivos": [
@@ -488,6 +488,13 @@
    "casos": 0
   },
   {
+   "arquivo": "e2e/fixtures/rede-fechada.ts",
+   "tipo": "e2e",
+   "linhas": 42,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "e2e/fixtures/seed-files-tab.mjs",
    "tipo": "e2e",
    "linhas": 295,
@@ -504,7 +511,7 @@
   {
    "arquivo": "e2e/fixtures/talkx-demo.ts",
    "tipo": "e2e",
-   "linhas": 451,
+   "linhas": 454,
    "testa": [],
    "casos": 0
   },
@@ -633,6 +640,13 @@
    "arquivo": "e2e/reactions.spec.ts",
    "tipo": "e2e",
    "linhas": 166,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "e2e/rede-fechada.spec.ts",
+   "tipo": "e2e",
+   "linhas": 55,
    "testa": [],
    "casos": 3
   },
@@ -1325,7 +1339,7 @@
   {
    "arquivo": "scripts/ci/e2e-isolated-fixtures.unit.mjs",
    "tipo": "unit",
-   "linhas": 167,
+   "linhas": 169,
    "testa": [],
    "casos": 7
   },
@@ -1389,12 +1403,12 @@
   {
    "arquivo": "scripts/ci/e2e-isolated-migrations.unit.mjs",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 149,
    "testa": [
     "scripts/e2e-isolated/migrations.mjs",
     "scripts/e2e-isolated/runtime-contract.mjs"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "scripts/ci/e2e-isolated-network-contexts.unit.mjs",
@@ -1630,6 +1644,13 @@
    "casos": 3
   },
   {
+   "arquivo": "scripts/ci/e2e-rede-fechada.unit.mjs",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [],
+   "casos": 8
+  },
+  {
    "arquivo": "scripts/ci/e2e-tarefas-project.unit.mjs",
    "tipo": "unit",
    "linhas": 63,
@@ -1721,11 +1742,11 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
    "tipo": "unit",
-   "linhas": 452,
+   "linhas": 504,
    "testa": [
     "scripts/ci/github-settings-guard.mjs"
    ],
-   "casos": 24
+   "casos": 26
   },
   {
    "arquivo": "scripts/ci/gitleaks-config.unit.mjs",

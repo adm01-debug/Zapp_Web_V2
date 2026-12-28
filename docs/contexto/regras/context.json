@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "478dcf68259c13a5d345dce48e600560766947c9",
+  "sha": "3d65a2de7bd41b45b1cb2908c333b4193c683179",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-28 22:32 UTC",
-  "files_total": 15584,
-  "code_files": 8990,
-  "code_lines": 1354986
+  "generated_at": "2026-12-28 22:51 UTC",
+  "files_total": 15587,
+  "code_files": 8993,
+  "code_lines": 1355229
  },
  "version": "1.3.2",
- "facts_hash": "287ceebdde981f90",
+ "facts_hash": "53006e15130c68d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,8 +374,8 @@
   "languages": {
    ".sql": 3233,
    ".tsx": 2769,
-   ".ts": 2344,
-   ".mjs": 518,
+   ".ts": 2346,
+   ".mjs": 519,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -93753,8 +93753,8 @@
   },
   {
    "module": "e2e",
-   "files": 84,
-   "lines": 19876,
+   "files": 86,
+   "lines": 19976,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -93773,6 +93773,7 @@
     "mapa-mocks.ts: SUPABASE_HOST, Registro, fixtureMapbox, json, querObjetoUnico, mockAppShell",
     "onboarding-isolated.ts: withFreshOnboardingUser, test, gotoOnboardingContacts",
     "onboarding.ts: OVERLAY_ONBOARDING, TITULO_ONBOARDING, dispensarOnboarding",
+    "rede-fechada.ts: REDE_FECHADA, fecharRedeReal",
     "supabase-env.ts: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_STORAGE_KEY",
     "talkx-demo.ts: ESCRITA_NAO_PREVISTA, TalkXDemoData, RPCS_LEITURA_FIXTURE, FixtureVaziaError, loadDemoData, fixturesComDados",
     "dados.ts: E2E_ARQUIVOS, caminhoObjeto, locatorObjeto",
@@ -93785,7 +93786,7 @@
     "a11y-tarefas-dashboard.spec.ts: N-079 — E2E a11y: button-name e aria-progressbar-name em ?view=tasks e ?view=dashboard em 390 e 1280. Spec mockada (sessão falsa, app shell mockado, rede real bloqueada). O teste falha sem a correção (Y16: aria-label em botões e progressbar) e passa com ela (zero violações).",
     "a11y-telefonia.spec.ts: T84 — a11y: contraste e nome acessível na tela OCIOSA de Telefonia. Mesmo padrão deslogado/mockado de `e2e/a11y-contraste.spec.ts` e `e2e/telefonia.spec.ts` (sessão FALSA, backend mockado, SIP sem provedor via 503). Mede só a tela OCIOSA (KPIs, toolbar, teclado do painel de nova ligação e histórico …",
     "inbox-contraste.spec.ts: E100-2 · contraste do inbox, medido no NAVEGADOR REAL. O teste de a11y do banner (`EvolutionDisconnectBanner.a11y.test.tsx`) roda em jsdom, que nao tem layout e portanto nao calcula contraste — a regra `color-contrast` fica de fora por limitacao tecnica. Resultado: o banner era testado em tudo, meno …",
-    "talkx-kit.spec.ts: X055 — Prancha de referência TalkXKit: smoke E2E. Requer `VITE_TALKX_KIT=1` no ambiente de build (já definido no CI via `e2e-talkx.yml` para runs de E2E). Em DEV a trava abre automaticamente."
+    "rede-fechada.spec.ts: A sessão falsa nunca alcança a Supabase de produção (ver fixtures/rede-fechada.ts). Se alguém tirar a trava de `installFakeSession`, estes casos caem."
    ],
    "deps": [
     "@playwright/test",
@@ -93860,6 +93861,7 @@
     "e2e/quarantine.unit.mjs",
     "e2e/quick-controls-volume.spec.ts",
     "e2e/reactions.spec.ts",
+    "e2e/rede-fechada.spec.ts",
     "e2e/skins-e2e.spec.ts",
     "e2e/talk-me.spec.ts",
     "e2e/talkx-demo.spec.ts",
@@ -93885,11 +93887,10 @@
     "e2e/fixtures/mapa-mocks.ts",
     "e2e/fixtures/onboarding-isolated.ts",
     "e2e/fixtures/onboarding.ts",
+    "e2e/fixtures/rede-fechada.ts",
     "e2e/fixtures/seed-files-tab.mjs",
     "e2e/fixtures/seed-talk-me.sql",
-    "e2e/fixtures/seed-talkx-segment.sql",
-    "e2e/fixtures/supabase-env.ts",
-    "e2e/fixtures/talkx-demo.ts"
+    "e2e/fixtures/seed-talkx-segment.sql"
    ]
   },
   {
@@ -93910,8 +93911,8 @@
   },
   {
    "module": "scripts",
-   "files": 528,
-   "lines": 111887,
+   "files": 529,
+   "lines": 112030,
    "tables": [
     "a",
     "alem_do_limite",
@@ -93988,6 +93989,7 @@
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
     "complete-system-features-doc.unit.mjs: secoesFaltantes, funcoesFaltantes, arquivosCitadosInexistentes",
     "db-inventory-doc.unit.mjs: DOC, CATALOGO, DIRS_PRODUTO, DIRS_FERRAMENTA, DIRS, LIMITE_ESPELHO",
+    "e2e-rede-fechada.unit.mjs: violacoes",
     "edge-coverage-authz.unit.mjs: MIN_LINE_COVERAGE_PCT, HELPERS, TEST_FILES, TESTES_AUTH_FORA_DA_MEDICAO, SHARED_DIR_REL, TESTS_DIR_REL",
     "fila-merge.mjs: erroTransitorio, checksObrigatorios, estadoDoCheck, classificar, decidir, confirmarCandidato",
     "freio-atualizacoes.mjs: TENTATIVAS_MAX, ehAtualizacao, ehProtegido, ordenar, planejar, executar",
@@ -93998,8 +94000,7 @@
     "inventario-rotas.unit.mjs: AppRoutes, AView, BView, Sumida, ViewRouter, NavigationService",
     "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta",
     "lint-ratchet.mjs: createBaseline, stripVolatilePosition, compareBaseline, stagedLintableFiles, stagedRemovedFiles, changedLintableFiles",
-    "mapa-bundle-raw-doc.unit.mjs: DOC, VITE_CONFIG, BUDGET, CARREGADOR, numeroPtBr, comPontos",
-    "marcador-specs.mjs: PREFIXO, nomesDeTestResults, marcadorDe, corpoDe, eLoginFalhou, tituloDe"
+    "mapa-bundle-raw-doc.unit.mjs: DOC, VITE_CONFIG, BUDGET, CARREGADOR, numeroPtBr, comPontos"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -109455,6 +109456,10 @@
    {
     "file": "scripts/ci/github-settings-guard.mjs",
     "msg": "GitHub API ${method} ${path} → ${res.status}: ${text}"
+   },
+   {
+    "file": "scripts/ci/github-settings-guard.unit.mjs",
+    "msg": "a guarda nao escreve em regra"
    },
    {
     "file": "scripts/ci/implicit-any-ratchet.mjs",
@@ -167098,6 +167103,22 @@
    {
     "file": "e2e/reactions.spec.ts",
     "name": "clicking a reaction badge toggles it off"
+   },
+   {
+    "file": "e2e/rede-fechada.spec.ts",
+    "name": "Rede fechada com sessão falsa"
+   },
+   {
+    "file": "e2e/rede-fechada.spec.ts",
+    "name": "o mock da spec vale, registrado antes ou depois da sessão"
+   },
+   {
+    "file": "e2e/rede-fechada.spec.ts",
+    "name": "o que ninguém simulou é respondido aqui, com o 401 que a produção daria"
+   },
+   {
+    "file": "e2e/rede-fechada.spec.ts",
+    "name": "o tempo real também não sai"
    },
    {
     "file": "e2e/skins-e2e.spec.ts",
@@ -345313,6 +345334,18 @@
     "clicking a reaction badge toggles it off"
    ]
   },
+  "e2e/rede-fechada.spec.ts": {
+   "path": "e2e/rede-fechada.spec.ts",
+   "lines": 55,
+   "is_test": true,
+   "doc": "A sessão falsa nunca alcança a Supabase de produção (ver fixtures/rede-fechada.ts). Se alguém tirar a trava de `installFakeSession`, estes casos caem.",
+   "tests": [
+    "Rede fechada com sessão falsa",
+    "o mock da spec vale, registrado antes ou depois da sessão",
+    "o que ninguém simulou é respondido aqui, com o 401 que a produção daria",
+    "o tempo real também não sai"
+   ]
+  },
   "e2e/skins-e2e.spec.ts": {
    "path": "e2e/skins-e2e.spec.ts",
    "lines": 757,
@@ -346050,6 +346083,20 @@
     "{ timeout = 12_000 }: { timeout?: number } = {},"
    ]
   },
+  "e2e/fixtures/rede-fechada.ts": {
+   "path": "e2e/fixtures/rede-fechada.ts",
+   "lines": 42,
+   "exports": [
+    "const REDE_FECHADA",
+    "function fecharRedeReal"
+   ],
+   "params": [
+    {
+     "name": "REDE_FECHADA",
+     "value": "'rede real fechada no E2E'"
+    }
+   ]
+  },
   "e2e/fixtures/seed-files-tab.mjs": {
    "path": "e2e/fixtures/seed-files-tab.mjs",
    "lines": 295,
@@ -346134,7 +346181,7 @@
   },
   "e2e/fixtures/talkx-demo.ts": {
    "path": "e2e/fixtures/talkx-demo.ts",
-   "lines": 451,
+   "lines": 454,
    "exports": [
     "const ESCRITA_NAO_PREVISTA",
     "type TalkXDemoData",
@@ -348633,7 +348680,7 @@
   },
   "scripts/ci/e2e-isolated-fixtures.unit.mjs": {
    "path": "scripts/ci/e2e-isolated-fixtures.unit.mjs",
-   "lines": 167,
+   "lines": 169,
    "errors": [
     "controlled missing file",
     "unexpected file read"
@@ -348739,7 +348786,7 @@
   },
   "scripts/ci/e2e-isolated-migrations.unit.mjs": {
    "path": "scripts/ci/e2e-isolated-migrations.unit.mjs",
-   "lines": 140,
+   "lines": 149,
    "params": [
     {
      "name": "GMAIL_CRON",
@@ -349205,6 +349252,17 @@
    ],
    "doc": "Executa os corpos reais de github-script com uma API somente em memoria. O agendamento do Actions nao e emulado: o contrato estrutural abaixo exige um job unico dependente da matriz, e os cenarios avaliam seu guard real."
   },
+  "scripts/ci/e2e-rede-fechada.unit.mjs": {
+   "path": "scripts/ci/e2e-rede-fechada.unit.mjs",
+   "lines": 50,
+   "exports": [
+    "function violacoes"
+   ],
+   "rule_comments": [
+    "Spec com sessão falsa não pode falar com a Supabase de produção. A trava mora em"
+   ],
+   "doc": "Spec com sessão falsa não pode falar com a Supabase de produção. A trava mora em e2e/fixtures/rede-fechada.ts e entra por `installFakeSession`; aqui, sem navegador, reprova quem monta uma sessão à mão no localStorage sem passar por ela."
+  },
   "scripts/ci/e2e-tarefas-project.unit.mjs": {
    "path": "scripts/ci/e2e-tarefas-project.unit.mjs",
    "lines": 63,
@@ -349511,7 +349569,7 @@
   },
   "scripts/ci/github-settings-guard.mjs": {
    "path": "scripts/ci/github-settings-guard.mjs",
-   "lines": 619,
+   "lines": 645,
    "exports": [
     "function assinaturaDe"
    ],
@@ -349556,6 +349614,9 @@
     "permissao push/admin). Campo ausente nao e divergencia: e ponto cego, e passa",
     "W04: o GET /repos so devolve os campos de merge para quem tem permissao",
     ")`, 200, 'resposta sem os campos de merge: o token nao tem permissao push/admin para le-los');",
+    "Cada regra pelo nome, se esta ligada, em que ramo e o que exige: contar so a quantidade nao",
+    "acusaria alguem desligar a regra sem apaga-la. A guarda so compara; nunca escreve em regra.",
+    "O GitHub so mostra quem pode pular a regra a quem pode edita-la. Sem o campo, e ponto cego.",
     "comentario humano ou de outro bot depois do marcador nao pode zerar o dedupe, e um",
     "marcador colado por terceiros nao pode acioná-lo (achados do Codex na PR #1920)."
    ],
@@ -349567,7 +349628,10 @@
   },
   "scripts/ci/github-settings-guard.unit.mjs": {
    "path": "scripts/ci/github-settings-guard.unit.mjs",
-   "lines": 452,
+   "lines": 504,
+   "errors": [
+    "a guarda nao escreve em regra"
+   ],
    "params": [
     {
      "name": "TITULO",
@@ -354385,7 +354449,7 @@
   },
   "scripts/e2e-isolated/migrations.mjs": {
    "path": "scripts/e2e-isolated/migrations.mjs",
-   "lines": 111,
+   "lines": 115,
    "exports": [
     "function gitBlob",
     "function prepareMigration",
@@ -496129,10 +496193,32 @@
   }
  },
  "git": {
-  "sha": "478dcf68259c13a5d345dce48e600560766947c9",
+  "sha": "3d65a2de7bd41b45b1cb2908c333b4193c683179",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3d65a2de",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "test(e2e): sessão falsa não alcança a produção, e a guarda do GitHub confere cada regra (#4676)",
+    "files": [
+     "docs/agentes/github-ci.md",
+     "e2e/fixtures/rede-fechada.ts",
+     "e2e/fixtures/talkx-demo.ts",
+     "e2e/rede-fechada.spec.ts",
+     "playwright.config.ts",
+     "scripts/automation.config.json",
+     "scripts/ci/aplicar-perimetro.unit.mjs",
+     "scripts/ci/e2e-isolated-fixtures.unit.mjs",
+     "scripts/ci/e2e-isolated-migrations.unit.mjs",
+     "scripts/ci/e2e-rede-fechada.unit.mjs",
+     "scripts/ci/github-settings-baseline.json",
+     "scripts/ci/github-settings-guard.mjs",
+     "scripts/ci/github-settings-guard.unit.mjs",
+     "scripts/e2e-isolated/migrations.mjs"
+    ]
+   },
    {
     "sha": "478dcf68",
     "date": "2026-12-28",
@@ -496651,19 +496737,6 @@
      "src/components/gmail/EmailRichTextEditor.tsx",
      "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx"
     ]
-   },
-   {
-    "sha": "95eebb25",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci(fila): limita testes de PRs que só receberam a main (#4601)",
-    "files": [
-     ".github/workflows/auto-update-pr-branch.yml",
-     "AGENTS.md",
-     "scripts/automation.config.json",
-     "scripts/ci/freio-atualizacoes.mjs",
-     "scripts/ci/freio-atualizacoes.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -496678,6 +496751,10 @@
    [
     "docs/DB-INVENTORY.md",
     3
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "supabase/functions/recover-message-media/index.ts",
@@ -496705,10 +496782,6 @@
    ],
    [
     "tests/contracts/edge-validation-coverage.contract.test.ts",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ],
    [
@@ -496744,7 +496817,7 @@
     2
    ],
    [
-    "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "docs/agentes/github-ci.md",
     1
    ]
   ]

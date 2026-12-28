@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "478dcf68259c13a5d345dce48e600560766947c9",
+  "commit": "3d65a2de7bd41b45b1cb2908c333b4193c683179",
   "branch": "main",
-  "data_commit": "2026-12-28T21:20:44Z",
+  "data_commit": "2026-12-28T21:42:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d65a2de",
+    "data": "2026-12-28",
+    "assunto": "test(e2e): sessão falsa não alcança a produção, e a guarda do GitHub confere cada regra (#4676)"
+   },
    {
     "sha": "478dcf68",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "a0179ab7",
     "data": "2026-12-27",
     "assunto": "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)"
-   },
-   {
-    "sha": "b45166db",
-    "data": "2026-12-27",
-    "assunto": "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)"
    }
   ],
-  "arquivos_mudados_7d": 688,
+  "arquivos_mudados_7d": 700,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 772
+    "mudancas": 769
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 164
+    "mudancas": 160
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 15
-   },
-   {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 9
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
+    "arquivo": "playwright.config.ts",
+    "mudancas": 5
+   },
+   {
     "arquivo": "src/components/talkx/useCampaignEditor.ts",
     "mudancas": 5
    },
    {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15720,
-  "arquivos_codigo": 5785,
-  "linhas_codigo": 1063456,
+  "arquivos_total": 15723,
+  "arquivos_codigo": 5788,
+  "linhas_codigo": 1063699,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1322,
   "cron_jobs": 57,
-  "testes": 3192,
+  "testes": 3195,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -495,8 +495,8 @@
    "linhas": 609
   },
   "e2e/fixtures": {
-   "arquivos": 19,
-   "linhas": 3310
+   "arquivos": 20,
+   "linhas": 3355
   },
   "e2e/ia-percurso.spec.ts": {
    "arquivos": 1,
@@ -565,6 +565,10 @@
   "e2e/reactions.spec.ts": {
    "arquivos": 1,
    "linhas": 166
+  },
+  "e2e/rede-fechada.spec.ts": {
+   "arquivos": 1,
+   "linhas": 55
   },
   "e2e/skins-e2e.spec.ts": {
    "arquivos": 1,
@@ -659,8 +663,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 241,
-   "linhas": 51913
+   "arquivos": 242,
+   "linhas": 52052
   },
   "scripts/db": {
    "arquivos": 2,
@@ -680,7 +684,7 @@
   },
   "scripts/e2e-isolated": {
    "arquivos": 40,
-   "linhas": 6544
+   "linhas": 6548
   },
   "scripts/edge-deploy": {
    "arquivos": 32,

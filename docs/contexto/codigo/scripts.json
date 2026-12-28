@@ -398,7 +398,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "descricao": "* E13/E14 + E95: confere o perimetro do GitHub contra o baseline versionado",
-   "linhas": 619,
+   "linhas": 645,
    "env": [
     "ADMIN_READ_TOKEN",
     "GITHUB_REPOSITORY",
@@ -4321,7 +4321,7 @@
   {
    "arquivo": "scripts/e2e-isolated/migrations.mjs",
    "descricao": "Only the active migration chain was inspected. These hashes bind the review of Vault calls to exact source bytes; future changes must be reviewed again.",
-   "linhas": 111,
+   "linhas": 115,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
