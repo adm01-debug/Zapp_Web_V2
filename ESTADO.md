@@ -100,7 +100,7 @@ partir do código e falha quando:
 | `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
 | `integration-messages` | D | `supabase/config.toml:29` |
 | `invite-user` | A | `src/components/agents/InviteAgentDialog.tsx:48` · `supabase/config.toml:101` |
-| `message-delivery` | A | `src/lib/invokeEdge.ts:24` · `src/services/outbound-message.service.ts:479` · `supabase/config.toml:52` |
+| `message-delivery` | A | `src/lib/invokeEdge.ts:24` · `src/services/outbound-message.service.ts:527` · `supabase/config.toml:52` |
 | `metrics` | A | `src/hooks/admin/useSaudeSistema.ts:158` |
 | `migrate-media-storage` | A | `src/components/admin/MediaMigrationTool.tsx:97` |
 | `multiplix-audience` | A | `src/hooks/integrations/useMultiplixAudience.ts:9` |
