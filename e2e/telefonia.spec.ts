@@ -154,6 +154,7 @@ async function montarAmbiente(page: Page, historico: unknown[] = []): Promise<Am
     route.request().method() === 'GET' ? json(route, [MENSAGEM_E2E]) : json(route, { message: 'blocked' }, 403));
 
   // Sem provedor: a Edge não devolve linha SIP. É o estado que a tela precisa explicar.
+  // Com a Onda 0-T, só o clique explícito em "Reconectar linha" bate nesta rota.
   const rotaLinhaSip = new RegExp(`/functions/v1/${['get', 'sip', 'pass', 'word'].join('-')}`);
   await page.route(rotaLinhaSip, (route) =>
     json(route, { code: 'SIP_NOT_CONFIGURED', message: 'SIP não configurado' }, 503));
@@ -192,17 +193,12 @@ async function abrirDiscador(page: Page) {
     'Telefone não configurado nesta conta',
     { timeout: BOOT_DEADLINE_MS },
   );
-  // O motivo acima já existe no 1º render (sipStatus 'idle'): não prova que a sondagem SIP
-  // terminou. Ela termina com o aviso 'Senha SIP não configurada' (503 da fixture,
-  // src/lib/calls/sipProvisioning.ts:114) no canto inferior direito, por cima das teclas
-  // 4-9/0; se ele entra durante um clique, o mouseup cai no aviso e o dígito some (Firefox,
-  // telefonia.spec.ts:283). Espera o aviso e espera ele SAIR sozinho (duration 4 s +
-  // saída, sonner.tsx) antes de digitar. Fechar pelo botão disputava com o próprio
-  // auto-fechamento: no WebKit o botão saiu do DOM no meio do clique ("element was
-  // detached") e o teste esperou o alvo sumido até estourar 240 s (run 43582923922).
-  const aviso = page.locator('[data-sonner-toast]').filter({ hasText: 'Senha SIP não configurada' });
-  await expect(aviso).toBeVisible({ timeout: BOOT_DEADLINE_MS });
-  await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, { timeout: 15_000 });
+  // Onda 0-T: abrir a Telefonia NÃO pede mais a linha SIP nem mostra o aviso
+  // 'Senha SIP não configurada' (o provisionamento automático do login foi desligado).
+  // O que prova que a tela assentou é o pedido explícito "Reconectar linha" disponível —
+  // ele só aparece com a linha parada (sipStatus 'idle'/'unavailable', NewCallPanel.tsx:86).
+  // Sem aviso automático, também não há toast por cima das teclas 4-9/0 durante os cliques.
+  await expect(page.getByTestId('tel-reconnect-line')).toBeVisible({ timeout: BOOT_DEADLINE_MS });
   return page.getByTestId('tel-new-call-panel');
 }
 
@@ -236,6 +232,30 @@ test.describe('Y11 · Telefonia', () => {
 
     expect(registro.redeBarrada).toEqual([]);
     expect(sockets.filter((u) => u.includes('.supabase.co'))).toEqual([]);
+  });
+
+  test('Onda 0-T: abrir a Telefonia não pede a linha nem avisa; "Reconectar linha" pede e avisa o 503', async ({ page }) => {
+    await montarAmbiente(page);
+    const pedidos: string[] = [];
+    page.on('request', (request) => {
+      if (request.method() === 'POST' && request.url().includes('/functions/v1/get-sip-password')) {
+        pedidos.push(request.url());
+      }
+    });
+
+    await abrirDiscador(page);
+    // Nenhum pedido automático e nenhum aviso de VoIP ao abrir a tela.
+    expect(pedidos).toEqual([]);
+    expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+
+    // O clique explícito é o único gatilho: pede a senha SIP e mostra o aviso do 503
+    // (a fixture responde `{ code: 'SIP_NOT_CONFIGURED', message: 'SIP não configurado' }`).
+    await page.getByTestId('tel-reconnect-line').click();
+    await expect(page.locator('[data-sonner-toast]').filter({ hasText: 'Senha SIP não configurada' })).toBeVisible();
+    expect(pedidos).toHaveLength(1);
+    // O discador segue parado e explicando o motivo (linha não registrou).
+    await expect(page.getByTestId('tel-dial-button')).toBeDisabled();
+    await expect(page.getByTestId('tel-dial-reason')).toHaveText('Telefone não configurado nesta conta');
   });
 
   test('número incompleto: avisa e mantém o discar bloqueado', async ({ page }) => {
