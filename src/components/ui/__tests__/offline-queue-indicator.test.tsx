@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const h = vi.hoisted(() => ({
   sessao: { user: { id: 'usuario-1' } } as { user: { id: string } } | null,
@@ -62,10 +61,10 @@ describe('OfflineQueueIndicator (E009)', () => {
     const resumo = await screen.findByText(/1 mensagem\(ns\) não enviada/i);
     expect(resumo).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { expanded: false }));
+    fireEvent.click(screen.getByRole('button', { expanded: false }));
     expect(screen.getByText(/contato inexistente/)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Reenviar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reenviar' }));
     await waitFor(() => expect(h.reenviar).toHaveBeenCalledWith('id-1'));
     await waitFor(() => expect(container).toBeEmptyDOMElement());
   });
@@ -76,10 +75,10 @@ describe('OfflineQueueIndicator (E009)', () => {
     render(<OfflineQueueIndicator />);
 
     await screen.findByText(/1 mensagem\(ns\) aguardando envio/i);
-    await userEvent.click(screen.getByRole('button', { expanded: false }));
-    await userEvent.click(screen.getByRole('button', { name: 'Descartar mensagem da fila' }));
+    fireEvent.click(screen.getByRole('button', { expanded: false }));
+    fireEvent.click(screen.getByRole('button', { name: 'Descartar mensagem da fila' }));
     expect(h.descartar).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole('button', { name: /Confirmar: descartar/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar: descartar/ }));
 
     await waitFor(() => expect(h.descartar).toHaveBeenCalledWith('id-1'));
     expect(h.reenviar).not.toHaveBeenCalled();
