@@ -6494,6 +6494,9 @@ export type Database = {
       login_attempts: {
         Row: {
           attempt_count: number
+          cleared_at: string | null
+          cleared_reason: string | null
+          retention_due_at: string | null
           created_at: string
           email: string
           id: string
@@ -6505,6 +6508,9 @@ export type Database = {
         }
         Insert: {
           attempt_count?: number
+          cleared_at?: string | null
+          cleared_reason?: string | null
+          retention_due_at?: string | null
           created_at?: string
           email: string
           id?: string
@@ -6516,6 +6522,9 @@ export type Database = {
         }
         Update: {
           attempt_count?: number
+          cleared_at?: string | null
+          cleared_reason?: string | null
+          retention_due_at?: string | null
           created_at?: string
           email?: string
           id?: string
@@ -13685,6 +13694,8 @@ export type Database = {
       }
       team_messages: {
         Row: {
+          deleted_at: string | null
+          deleted_by: string | null
           content: string
           conversation_id: string
           created_at: string
@@ -13719,6 +13730,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          deleted_at?: string | null
+          deleted_by?: string | null
           content?: string
           conversation_id?: string
           created_at?: string
@@ -15588,6 +15601,7 @@ export type Database = {
         Returns: Json
       }
       ai_utility_health: { Args: { p_window_hours?: number }; Returns: Json }
+      soft_delete_team_message: { Args: { p_message_id: string }; Returns: Json }
       archive_media_item: { Args: { p_id: string; p_table: string }; Returns: undefined }
       app_bootstrap: { Args: never; Returns: Json }
       apply_chatbot_engine_cron: { Args: never; Returns: undefined }
