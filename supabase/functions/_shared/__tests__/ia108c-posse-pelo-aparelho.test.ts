@@ -67,6 +67,9 @@ function makeDb(rows: Row[], opts: FakeOpts = {}) {
           rej as ((e: unknown) => unknown) | undefined,
         );
       };
+      // O handler faz `await query`: o thenable do fake resolve `{ data: null }`,
+      // o que zerava a conexao e pulava a gravacao. Leitura aqui devolve
+      // `data: null` de forma realista (nada encontrado) e escrita segue o fluxo.
       chain.maybeSingle = () => {
         if (table === "whatsapp_connections") {
           const id = opts.connectionId === undefined ? "conn-1" : opts.connectionId;
@@ -92,8 +95,9 @@ let seq = 0;
 const instance = () => `inst-ia108c-${++seq}`;
 
 Deno.test("IA-108c: mensagem nova do aparelho grava posse do atendente por 30 min", async () => {
+  const nome = instance();
   const { db, rpcCalls, inserts } = makeDb([], { assignedTo: "profile-9" });
-  await handleOutgoingWhatsAppMessage(db, instance(), payload, KEY);
+  await handleOutgoingWhatsAppMessage(db, nome, payload, KEY);
   assertEquals(inserts.length, 1, "a mensagem é gravada");
   assertEquals(rpcCalls.length, 1, "a posse é registrada uma vez");
   assertEquals(rpcCalls[0].nome, "hold_conversation_from_device", "RPC de posse do aparelho");
@@ -105,8 +109,9 @@ Deno.test("IA-108c: mensagem nova do aparelho grava posse do atendente por 30 mi
 });
 
 Deno.test("IA-108c: conversa sem atendente atribuído grava posse com dono nulo", async () => {
+  const nome = instance();
   const { db, rpcCalls } = makeDb([]);
-  await handleOutgoingWhatsAppMessage(db, instance(), payload, KEY);
+  await handleOutgoingWhatsAppMessage(db, nome, payload, KEY);
   assertEquals(rpcCalls[0].args?.p_owner_user_id, null, "dono desconhecido não inventa perfil");
   assertEquals(rpcCalls[0].args?.p_minutes, 30, "mesmo prazo da tela");
 });
@@ -131,8 +136,9 @@ Deno.test("IA-108c: duplicata não grava posse de novo", async () => {
 });
 
 Deno.test("IA-108c: falha da RPC de posse não derruba o webhook", async () => {
+  const nome = instance();
   const { db, rpcCalls, inserts } = makeDb([], { posseErro: { code: "42883", message: "function does not exist" } });
-  await handleOutgoingWhatsAppMessage(db, instance(), payload, KEY);
+  await handleOutgoingWhatsAppMessage(db, nome, payload, KEY);
   assertEquals(inserts.length, 1, "a mensagem continua gravada");
   assertEquals(rpcCalls.length, 1, "a tentativa foi feita");
 });
