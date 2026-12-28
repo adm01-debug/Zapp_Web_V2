@@ -359,6 +359,24 @@ Deno.test("gmail-webhook: JWT válido de OUTRA service account (outro projeto GC
 // ---------------------------------------------------------------------------
 
 const EVO_URL = "http://localhost/functions/v1/evolution-webhook";
+/**
+ * Supabase falso para o caminho de processamento do evolution-webhook: a guarda
+ * E32 consulta `whatsapp_connections` antes de rotear, e `whatsapp_connections`
+ * precisa responder uma conexao (senao o envelope minimo destes testes viraria
+ * evento orfao). Nenhum banco real, nada fora de 127.0.0.1.
+ */
+async function iniciarSupabaseComConexao(): Promise<{ url: string; parar: () => void }> {
+  const servidor = Deno.serve({ hostname: "127.0.0.1", port: 0, onListen() {} }, async (req) => {
+    const url = new URL(req.url);
+    await req.body?.cancel();
+    const conexao = url.pathname.endsWith("/whatsapp_connections");
+    const corpo = conexao ? JSON.stringify({ id: "conn-gate" }) : req.method === "GET" ? "null" : "[]";
+    return new Response(corpo, { status: 200, headers: { "content-type": "application/json" } });
+  });
+  const porta = (servidor.addr as Deno.NetAddr).port;
+  return { url: `http://127.0.0.1:${porta}`, parar: () => { servidor.shutdown(); } };
+}
+
 // evento que não toca o banco depois do gate (groups.upsert sem id/subject)
 const evoBody = (extra: Record<string, unknown>) =>
   JSON.stringify({ event: "groups.upsert", instance: "INST-A", data: {}, ...extra });
@@ -393,17 +411,22 @@ Deno.test("evolution-webhook: instanceToken divergente -> 401 (inclusive quando 
 });
 
 Deno.test("evolution-webhook: instanceToken global correto -> processa (200, sem 401)", async () => {
-  await withEnv(
-    {
-      EVOLUTION_INSTANCE_TOKEN: "tok-global",
-      SUPABASE_URL: "http://127.0.0.1:9",
-      SUPABASE_SERVICE_ROLE_KEY: "fake-service-role",
-    },
-    async () => {
-      const res = await handleEvolutionWebhook(post(EVO_URL, evoBody({ instanceToken: "tok-global" })));
-      assertEquals(res.status, 200);
-    },
-  );
+  const fake = await iniciarSupabaseComConexao();
+  try {
+    await withEnv(
+      {
+        EVOLUTION_INSTANCE_TOKEN: "tok-global",
+        SUPABASE_URL: fake.url,
+        SUPABASE_SERVICE_ROLE_KEY: "fake-service-role",
+      },
+      async () => {
+        const res = await handleEvolutionWebhook(post(EVO_URL, evoBody({ instanceToken: "tok-global" })));
+        assertEquals(res.status, 200);
+      },
+    );
+  } finally {
+    fake.parar();
+  }
 });
 
 Deno.test("evolution-webhook: credencial resolvida POR INSTÂNCIA via get_instance_token; token de outra instância (replay) -> 401", async () => {
@@ -415,6 +438,13 @@ Deno.test("evolution-webhook: credencial resolvida POR INSTÂNCIA via get_instan
       chamadas.push(String(body?.p_instance_id));
       const tokens: Record<string, string> = { "INST-B": "tok-da-instancia-b" };
       return new Response(JSON.stringify(tokens[String(body?.p_instance_id)] ?? null), {
+        headers: { "content-type": "application/json" },
+      });
+    }
+    // A guarda E32 consulta `whatsapp_connections` antes de rotear: sem esta
+    // resposta o envelope minimo viraria evento orfao (202), nao 200.
+    if (req.url.includes("/rest/v1/whatsapp_connections")) {
+      return new Response(JSON.stringify({ id: "conn-gate" }), {
         headers: { "content-type": "application/json" },
       });
     }
