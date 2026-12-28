@@ -88,7 +88,7 @@ partir do código e falha quando:
 | `external-db-bridge` | E | sem chamador no repositório (existe em `supabase/functions/`) |
 | `external-db-proxy` | A | `src/lib/externalProxy.ts:33` |
 | `external-send-message` | D | `supabase/config.toml:59` |
-| `fetch-link-preview` | B | `supabase/functions/_shared/evolution-webhook-messages.ts:299` |
+| `fetch-link-preview` | B | `supabase/functions/_shared/evolution-webhook-messages.ts:312` |
 | `file-security-scanner` | A | `src/services/fileSecurityScanner.service.ts:45` |
 | `get-call-recording` | A | `src/hooks/calls/useCallRecording.ts:35` |
 | `get-mapbox-token` | A | `src/lib/mapboxToken.ts:87` |

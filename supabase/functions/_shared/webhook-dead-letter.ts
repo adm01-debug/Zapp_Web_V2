@@ -104,6 +104,18 @@ export interface ReplayArgs extends Record<string, unknown> {
   p_created_at: string;
 }
 
+/** Mensagem que ainda não tem telefone: os mesmos argumentos, com o LID no lugar. */
+export interface HeldLidArgs extends Record<string, unknown> {
+  p_lid: string;
+  p_connection_id: string;
+  p_push_name: string | null;
+  p_content: string;
+  p_message_type: string;
+  p_media_url: string | null;
+  p_external_id: string;
+  p_created_at: string;
+}
+
 export interface DeadLetterInput {
   externalId: string | null;
   eventType: string | null;
@@ -111,8 +123,8 @@ export interface DeadLetterInput {
   errorCode?: string | null;
   errorMessage: string;
   snapshot: Record<string, unknown>;
-  /** null = evento não reprocessável (sem argumentos validados). */
-  replayArgs: ReplayArgs | null;
+  /** null = evento não reprocessável (sem argumentos validados). Sem telefone, espera pelo LID (lid-held-messages.ts). */
+  replayArgs: ReplayArgs | HeldLidArgs | null;
 }
 
 /** Monta a linha de `webhook_failures` (puro, para teste sem banco). */
