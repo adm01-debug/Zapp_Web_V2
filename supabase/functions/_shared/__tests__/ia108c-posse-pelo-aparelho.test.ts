@@ -39,13 +39,15 @@ function makeDb(rows: Row[], opts: FakeOpts = {}) {
   const db = {
     rpc(nome: string, args?: Record<string, unknown>) {
       rpcCalls.push({ nome, args });
+      // O handler faz `await supabase.rpc(...)`: precisa ser thenable.
       return Promise.resolve({ data: null, error: opts.posseErro ?? null });
     },
     from(table: string) {
       const filters: Array<(row: Row) => boolean> = [];
+      let selectCols = "";
       let patch: Row | null = null;
       const chain: Record<string, (...args: unknown[]) => unknown> = {};
-      chain.select = () => chain;
+      chain.select = (cols) => { selectCols = String(cols ?? ""); return chain; };
       chain.eq = (col, val) => { filters.push((r) => r[col as string] === val); return chain; };
       chain.is = (col, val) => { filters.push((r) => (r[col as string] ?? null) === val); return chain; };
       chain.gte = (col, val) => { filters.push((r) => String(r[col as string]) >= String(val)); return chain; };
@@ -54,8 +56,18 @@ function makeDb(rows: Row[], opts: FakeOpts = {}) {
       chain.order = () => chain;
       chain.update = (p) => { patch = p as Row; return chain; };
       chain.upsert = (row) => { inserts.push(row as Row); return Promise.resolve({ data: null, error: null }); };
+      chain.single = () => (chain.maybeSingle as () => unknown)();
       const match = () => rows.filter((r) => filters.every((f) => f(r)));
       chain.then = (res, rej) => {
+        // E32: a guarda de instancia usa `.maybeSingle()` para decidir se a
+        // instancia existe. Sem resposta aqui o handler saia antes de gravar.
+        if (!patch && table === "whatsapp_connections") {
+          const id = opts.connectionId === undefined ? "conn-1" : opts.connectionId;
+          return Promise.resolve({ data: id === null ? null : { id }, error: null }).then(
+            res as (v: unknown) => unknown,
+            rej as ((e: unknown) => unknown) | undefined,
+          );
+        }
         if (patch && table === "messages") {
           for (const row of match()) {
             Object.assign(row, patch);
@@ -67,15 +79,18 @@ function makeDb(rows: Row[], opts: FakeOpts = {}) {
           rej as ((e: unknown) => unknown) | undefined,
         );
       };
-      // O handler faz `await query`: o thenable do fake resolve `{ data: null }`,
-      // o que zerava a conexao e pulava a gravacao. Leitura aqui devolve
-      // `data: null` de forma realista (nada encontrado) e escrita segue o fluxo.
+      // Leitura por `.maybeSingle()`/`.single()`: e o que o handler usa para
+      // resolver conexao e contato. Os filtros do fake nao comparam colunas do
+      // banco, entao a resposta e fixa por tabela.
       chain.maybeSingle = () => {
         if (table === "whatsapp_connections") {
           const id = opts.connectionId === undefined ? "conn-1" : opts.connectionId;
           return { data: id === null ? null : { id }, error: null };
         }
-        if (table === "contacts") return { data: { id: "contact-1", assigned_to: opts.assignedTo ?? null }, error: null };
+        if (table === "contacts") {
+          if (selectCols.includes("created_by")) return { data: { created_by: null }, error: null };
+          return { data: { id: "contact-1", assigned_to: opts.assignedTo ?? null }, error: null };
+        }
         if (table !== "messages") return { data: null, error: null };
         return { data: match()[0] ?? null, error: null };
       };
