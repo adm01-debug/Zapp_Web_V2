@@ -4,8 +4,7 @@
 # apontando para a assinatura de 11 parametros da RPC canonica.
 #
 # Harness descartavel (PostgreSQL 17). Edita pela ASSINATURA ATUAL: a lista de
-# migrations NAO e fixa — entram todas as que definem uma das quatro funcoes; de migration de lote
-# (com partes marcadas) entra so a parte que interessa aqui. Uma
+# migrations NAO e fixa — entram todas as que definem uma das quatro funcoes. Uma
 # migration futura que mude a assinatura sem atualizar o gatilho derruba este teste
 # (se ela exigir objeto novo, acrescente-o em setup_fixture).
 #   RED    — sem a correcao: os tres caminhos falham com 42883.
@@ -15,7 +14,7 @@
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-fix_version='20261227100000'
+fix_version='20261226141000'
 postgres_image="${TALKX_VERSION_GUARD_POSTGRES_IMAGE:-postgres:17-alpine}"
 db_name='postgres'
 
@@ -25,14 +24,12 @@ ok() { printf '[OK] %s\n' "$1"; }
 cid=''
 containers=()
 mutant=''
-parte_dir="$(mktemp -d)"
 cleanup() {
   local c
   for c in "${containers[@]:-}"; do
     if [[ "$c" =~ ^talkx-vguard-[0-9]+$ ]]; then docker rm -f -v "$c" >/dev/null 2>&1 || true; fi
   done
   [[ -z "$mutant" ]] || rm -f -- "$mutant"
-  rm -rf -- "$parte_dir"
 }
 trap cleanup EXIT INT TERM
 
@@ -45,15 +42,6 @@ mapfile -t migrations < <(grep -lE \
 (( ${#migrations[@]} >= 5 )) || fail "descoberta de migrations incompleta (${#migrations[@]})"
 fix_file="$(printf '%s\n' "${migrations[@]}" | grep "/${fix_version}_" || true)"
 [[ -n "$fix_file" ]] || fail "migration da correcao $fix_version nao encontrada"
-# O arquivar do delete_talkx_template depende do gatilho da parte MODELO_STATUS.
-lote_file="$fix_file"
-for parte in MODELO_STATUS MODELO_HISTORICO; do
-  bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote_file" "$parte"
-done > "$parte_dir/${fix_version}_partes_modelo_talkx.sql"
-fix_file="$parte_dir/${fix_version}_partes_modelo_talkx.sql"
-for i in "${!migrations[@]}"; do
-  [[ "${migrations[$i]}" == "$lote_file" ]] && migrations[i]="$fix_file"
-done
 
 sup_user='20000000-0000-0000-0000-00000000000a'
 owner_user='20000000-0000-0000-0000-00000000000b'
@@ -218,19 +206,11 @@ SQL
     || fail 'anon ganhou EXECUTE em save_talkx_template'
   ok 'GREEN: historico segue fechado a quem nao e a RPC; anon sem EXECUTE'
 
-  local historico
-  historico="$(psql_value "SELECT count(*) FROM public.talkx_template_versions WHERE template_id='$t_owner'")"
   out="$(delete_template "$owner_user" "$t_owner")"
   [[ "$out" == *'"ok": true'* ]] || fail "dono nao excluiu modelo com historico: $out"
-  [[ "$(psql_value "SELECT count(*) FROM public.talkx_templates WHERE id='$t_owner' AND archived_at IS NOT NULL")" == 1 ]] \
-    || fail 'excluir apagou o modelo em vez de arquivar'
-  [[ "$(psql_value "SELECT count(*) FROM public.talkx_template_versions WHERE template_id='$t_owner'")" == "$historico" && "$historico" -ge 2 ]] \
-    || fail 'historico do modelo arquivado nao ficou inteiro'
-  out="$(as_user "$owner_user" "SELECT public.archive_talkx_template('$t_owner', false);")"
-  [[ "$out" == *'"ok": true'* ]] || fail "dono nao restaurou o modelo arquivado: $out"
-  [[ "$(psql_value "SELECT count(*) FROM public.talkx_templates WHERE id='$t_owner' AND archived_at IS NULL")" == 1 ]] \
-    || fail 'modelo nao voltou de Arquivados'
-  ok 'GREEN: excluir modelo com historico arquiva, guarda o historico e tem volta'
+  [[ "$(psql_value "SELECT count(*) FROM public.talkx_template_versions WHERE template_id='$t_owner'")" == 0 ]] \
+    || fail 'historico do modelo excluido ficou orfao'
+  ok 'GREEN: exclusao de modelo com historico remove o historico junto'
 }
 
 printf '== PLPG-01: %s migrations descobertas (%s) ==\n' "${#migrations[@]}" "$postgres_image"

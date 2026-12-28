@@ -10,7 +10,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 before="$repo_root/supabase/migrations/20260904320000_fix_critical_security_functions.sql"
-lote="$repo_root/supabase/migrations/20261227100000_lote_telas_que_voltam_a_funcionar.sql"
+migration="$repo_root/supabase/migrations/20261226141200_get_identity_matrix_email_text.sql"
 postgres_image="${IDENTITY_MATRIX_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-identity-matrix-test-$$"
 
@@ -50,6 +50,7 @@ expect_value() {
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
+[[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
 
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null
 
@@ -67,8 +68,6 @@ SUPERVISOR='22222222-2222-2222-2222-222222222222'
 AGENT='33333333-3333-3333-3333-333333333333'
 
 tmp_dir="$(mktemp -d)"
-migration="$tmp_dir/parte.sql"
-bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote" IDENTIDADES > "$migration" || fail "parte IDENTIDADES ausente em $lote"
 trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 
 cat > "$tmp_dir/pre.sql" <<SQL

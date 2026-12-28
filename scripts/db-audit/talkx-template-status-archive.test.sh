@@ -12,7 +12,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migrations="$repo_root/supabase/migrations"
-lote="$migrations/20261227100000_lote_telas_que_voltam_a_funcionar.sql"
+fix="${TALKX_STATUS_MIGRATION_FILE:-$migrations/20261226141100_talkx_template_status_e_arquivo_no_guard.sql}"
 pg_image="${TALKX_STATUS_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 cid="talkx-status-$RANDOM-$$"
 work_dir="$(mktemp -d)"
@@ -22,9 +22,6 @@ cleanup() {
   rm -rf -- "$work_dir"
 }
 trap cleanup EXIT INT TERM
-
-fix="${TALKX_STATUS_MIGRATION_FILE:-$work_dir/parte.sql}"
-bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote" MODELO_STATUS > "$work_dir/parte.sql"
 
 fail() { printf '[FALHA] %s\n' "$1" >&2; exit 1; }
 ok() { printf '[OK] %s\n' "$1"; }
