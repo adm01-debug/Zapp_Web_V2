@@ -744,7 +744,7 @@ Sem acesso a ele, pule a etapa 🔒 e avise o dono. Nunca copie o conteúdo do a
 - [ ] [E703](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Zerar a linha de base de erros de tipo
 - [ ] [E704](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Cobertura de testes medida e exigida no CI
 - [ ] [E705](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Validar o dígito do CPF no cadastro
-- [ ] [E706](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Manifesto único por Edge Function: autenticação, limite de taxa e segredos, com guarda
+- [ ] [E706](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Endurecimento de acesso — plataforma item 6 🔒
 - [ ] [E707](pendencias-300/parte-15-E686-E735.md) · P2 · Plataforma e qualidade · Ensaio de carga do envio de mensagens
 - [ ] [E708](pendencias-300/parte-15-E686-E735.md) · P3 · Multiplix · Multiplix: guardar "ouvido" separado de "lida" nos áudios
 - [ ] [E709](pendencias-300/parte-15-E686-E735.md) · P3 · Multiplix · Multiplix: deixar claro que o arquivo do bloco é o mesmo para todos
