@@ -10,6 +10,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261107153000_fix_gamification_streak_resolutions_guard.sql"
+revoke_migration="$repo_root/supabase/migrations/20261227260000_revoke_increment_agent_resolutions_cliente.sql"
 postgres_image="${SECDEF_GUARD_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-secdef-guard-test-$$"
 tmp_dir="$(mktemp -d /tmp/zapp-v2-secdef-guard-test.XXXXXX)"
@@ -56,6 +57,7 @@ expect_value() {
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration" ]] || fail "Migration nao encontrada: $migration"
+[[ -f "$revoke_migration" ]] || fail "Migration nao encontrada: $revoke_migration"
 
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null
 
@@ -166,5 +168,23 @@ if echo "$other_result" | grep -qi 'permission denied'; then
 else
   fail "authenticated com profile alheio deveria receber 'permission denied', obteve: $other_result"
 fi
+
+# ── 6. EXECUTE: o cliente nao chama increment_agent_resolutions (contador forjavel) ──────
+#    O guard acima so confere o dono do perfil; quem barra o proprio agente e o GRANT.
+psql_file "$revoke_migration" >/dev/null
+
+for role in authenticated anon; do
+  expect_value "increment_agent_resolutions: $role sem EXECUTE" 'false' \
+    "SELECT has_function_privilege('$role', 'public.increment_agent_resolutions(uuid)', 'EXECUTE')"
+done
+
+own_result="$(psql_sql "SET ROLE authenticated; SET request.jwt.claim.role='authenticated'; SET request.jwt.claim.sub='$OWNER_UID'; SELECT public.increment_agent_resolutions('$PROFILE'::uuid)" 2>&1 || true)"
+grep -qi 'permission denied for function' <<<"$own_result" \
+  || fail "agente nao deveria somar resolucao no proprio perfil, obteve: $own_result"
+printf '[PASS] authenticated nao infla o proprio contador\n'
+
+svc_role_result="$(psql_sql "SET ROLE service_role; SELECT public.increment_agent_resolutions('$PROFILE'::uuid)")"
+[[ "${svc_role_result// /}" == '{"newResolutions":3}' ]] || fail "service_role deveria retornar newResolutions:3, obteve: $svc_role_result"
+printf '[PASS] service_role continua executando\n'
 
 printf 'OK: guard canonico verificado em update_agent_streak e increment_agent_resolutions\n'

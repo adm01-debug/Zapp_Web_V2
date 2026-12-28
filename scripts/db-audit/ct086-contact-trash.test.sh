@@ -29,9 +29,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_file="$repo_root/supabase/migrations/20261213173000_ct086_lixeira_de_contatos.sql"
 off_migration_file="$repo_root/supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql"
-lote="$repo_root/supabase/migrations/20261227110000_lote_nada_se_apaga.sql"
-preserva_migration_file="$(mktemp)"
-bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote" LIXEIRA_DO_CONTATO > "$preserva_migration_file"
+preserva_migration_file="$repo_root/supabase/migrations/20261226150000_lixeira_preserva_historico_do_copiloto.sql"
 postgres_image="${CT086_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="ct086-contact-trash-sem-expurgo-test-$$"
 test_password="ct086_test_only"
@@ -39,7 +37,7 @@ test_password="ct086_test_only"
 ADMIN_UID='aaaaaaaa-0000-0000-0000-000000000001'
 AGENT_UID='bbbbbbbb-0000-0000-0000-000000000002'
 
-cleanup() { rm -f -- "$preserva_migration_file"; docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT INT TERM
 fail() { printf 'FAIL: %s\n' "$1" >&2; exit 1; }
 ok() { printf '  ok: %s\n' "$1" >&2; }
@@ -78,7 +76,7 @@ expect_error() {
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration_file" ]] || fail "migration ausente: $migration_file"
-[[ -s "$preserva_migration_file" ]] || fail "parte LIXEIRA_DO_CONTATO ausente em $lote"
+[[ -f "$preserva_migration_file" ]] || fail "migration ausente: $preserva_migration_file"
 [[ -f "$off_migration_file" ]] || fail "migration ausente: $off_migration_file"
 
 start_postgres() {
