@@ -28,7 +28,6 @@ const mocks = vi.hoisted(() => ({
   getPublicUrl: vi.fn(),
   invoke: vi.fn(),
   getUser: vi.fn(),
-  rpc: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
   toastWarning: vi.fn(),
@@ -38,7 +37,6 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: mocks.tableFrom,
-    rpc: mocks.rpc,
     storage: { from: mocks.storageFrom },
     auth: { getUser: mocks.getUser },
     functions: { invoke: mocks.invoke },
@@ -87,8 +85,6 @@ beforeEach(() => {
   mocks.tableFrom.mockImplementation(() => {
     const builder: Record<string, unknown> = {};
     builder.select = () => builder;
-    // ZAPP-14: a listagem filtra `archived_at IS NULL`.
-    builder.is = () => builder;
     builder.order = (...args: unknown[]) => { mocks.order(...args); return builder; };
     builder.range = (from: number, to: number) => mocks.range(from, to);
     builder.insert = (payload: unknown) => mocks.insert(payload);
@@ -104,7 +100,6 @@ beforeEach(() => {
     getPublicUrl: (path: string) => mocks.getPublicUrl(path),
   }));
   mocks.range.mockResolvedValue({ data: page(0, 2), error: null });
-  mocks.rpc.mockResolvedValue({ data: null, error: null });
   mocks.updateEq.mockResolvedValue({ error: null });
   mocks.deleteEq.mockResolvedValue({ error: null });
   mocks.storageUpload.mockResolvedValue({ error: null });
@@ -210,7 +205,7 @@ describe('useCustomEmojis — exclusão com confirmação', () => {
     expect(mocks.storageRemove).not.toHaveBeenCalled();
   });
 
-  it('confirmDelete arquiva pela RPC, sem apagar linha nem objeto, e anuncia sucesso', async () => {
+  it('confirmDelete remove a linha, apaga o arquivo e anuncia sucesso', async () => {
     const view = montar();
     await waitFor(() => expect(view.result.current.emojis).toHaveLength(2));
 
@@ -221,14 +216,11 @@ describe('useCustomEmojis — exclusão com confirmação', () => {
       await view.result.current.confirmDelete();
     });
 
-    // ZAPP-14: nada e apagado; a RPC unica grava o arquivamento + trilha.
-    expect(mocks.rpc).toHaveBeenCalledWith('archive_media_item', { p_table: 'custom_emojis', p_id: 'e0' });
-    expect(mocks.deleteEq).not.toHaveBeenCalled();
-    expect(mocks.storageRemove).not.toHaveBeenCalled();
+    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'e0');
+    expect(mocks.storageRemove).toHaveBeenCalledWith(BUCKET, ['e0.png']);
     expect(view.result.current.emojis.map((em) => em.id)).toEqual(['e1']);
     expect(view.result.current.pendingDelete).toBeNull();
     expect(mocks.toastSuccess).toHaveBeenCalledTimes(1);
-    expect(mocks.toastSuccess).toHaveBeenCalledWith('Emoji arquivado');
   });
 
   it('cancelDelete descarta o alvo e mantém o emoji', async () => {
