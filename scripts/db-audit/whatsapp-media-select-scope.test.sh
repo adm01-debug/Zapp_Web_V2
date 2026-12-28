@@ -23,6 +23,8 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_policy="$repo_root/supabase/migrations/20261011010000_fix_whatsapp_media_select_contact_scope.sql"
 migration_rpc="$repo_root/supabase/migrations/20261010211000_enqueue_outbound_message_media_url_scope.sql"
+migration_conexao="$repo_root/supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
+migration_nome="$repo_root/supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
 postgres_image="${WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-whatsapp-media-scope-test-$$"
 
@@ -59,6 +61,8 @@ command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration_policy" ]] || fail "migration nao encontrada: $migration_policy"
 [[ -f "$migration_rpc" ]] || fail "migration nao encontrada: $migration_rpc"
+[[ -f "$migration_conexao" ]] || fail "migration nao encontrada: $migration_conexao"
+[[ -f "$migration_nome" ]] || fail "migration nao encontrada: $migration_nome"
 
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null
 
@@ -590,5 +594,47 @@ expect_value 'B17 midia recebida audio/ legivel pelo dono do contato' '1' \
   "$(leitura "$CARLA" audio-messages "$contact_carla/audio/carla-audio.ogg")"
 expect_value 'B18 midia recebida audio/ NAO legivel por outro agente' '0' \
   "$(leitura "$DORA" audio-messages "$contact_carla/audio/carla-audio.ogg")"
+
+echo
+echo '-- BLOCO C: nome de arquivo comum nao e caminho disfarcado --------------------------'
+# "2e" duas vezes aparece ao acaso nos codigos. O LIKE '%2e%2e%' antigo recusava, porque ali o "%" e curinga.
+contato_2e='c2e00000-0000-0000-0000-0000000002e1'
+psql_sql "INSERT INTO public.contacts (id, whatsapp_connection_id, assigned_to)
+  SELECT '$contato_2e', whatsapp_connection_id, assigned_to FROM public.contacts WHERE id = '$contact_carla'" >/dev/null
+tentativa=0
+envia_caminho() { # $1=contato $2=caminho no bucket
+  tentativa=$((tentativa + 1))
+  printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims','%s',false); SELECT count(*) FROM (%s) q;" \
+    "$CARLA" "$(enq_media "$1" "$(printf 'a1000000-0000-0000-0000-%012d' "$tentativa")" "$base/whatsapp-media/$2")"
+}
+comum="$contact_carla/image/1a2e4f00-0000-4000-8000-00002e000000.png"
+expect_error 'C0 ANTES: arquivo com "2e" duas vezes no nome e recusado (defeito)' 'invalid_outbound_media_url' \
+  "$(envia_caminho "$contact_carla" "$comum")"
+
+# O envio de hoje escolhe a conexao por resolve_outbound_whatsapp_connection: entra so essa funcao.
+sed -n '/^CREATE OR REPLACE FUNCTION public.resolve_outbound_whatsapp_connection(/,/^\$function\$;/p' "$migration_conexao" > "$tmp_dir/conexao.sql"
+psql_file "$tmp_dir/conexao.sql"
+psql_file "$migration_nome"
+
+expect_value 'C1 arquivo com "2e" duas vezes no nome e aceito' '1' "$(envia_caminho "$contact_carla" "$comum")"
+expect_value 'C2 contato com "2e" duas vezes no codigo envia anexo' '1' \
+  "$(envia_caminho "$contato_2e" "$contato_2e/image/foto.png")"
+gravadas="$(psql_sql 'SELECT count(*) FROM public.messages')"
+while IFS='|' read -r nome caminho; do
+  expect_error "C3 recusado: $nome" 'invalid_outbound_media_url' "$(envia_caminho "$contact_carla" "$contact_carla/$caminho")"
+done <<'CASOS'
+dois pontos|../outro/foto.png
+ponto disfarcado|%2e%2e/outro/foto.png
+ponto disfarcado em maiuscula|%2E%2e/outro/foto.png
+ponto disfarcado duas vezes|%252e%252e/outro/foto.png
+um ponto claro e um disfarcado|.%2e/outro/foto.png
+um ponto disfarcado|%2e/foto.png
+barra invertida|image\foto.png
+dois pontos com barra invertida|..\outro\foto.png
+CASOS
+expect_error 'C4 recusado: caminho absoluto' 'media_url_out_of_contact_scope' "$(envia_caminho "$contact_carla" "/$dora_obj")"
+expect_error 'C5 recusado: caminho vazio' 'invalid_outbound_media_url' "$(envia_caminho "$contact_carla" '')"
+expect_error 'C6 recusado: pasta de contato de outra pessoa' 'media_url_out_of_contact_scope' "$(envia_caminho "$contact_carla" "$dora_obj")"
+expect_value 'C7 nenhuma recusa gravou mensagem' "$gravadas" 'SELECT count(*) FROM public.messages'
 
 printf '\n[OK] contrato de escopo de posse da midia privada do Storage verificado\n'
