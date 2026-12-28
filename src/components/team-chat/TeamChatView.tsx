@@ -11,6 +11,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 // TC-005: quem vê o botão de gestão é decisão do banco (`is_admin_or_supervisor`),
 // o mesmo guard das RPCs de departamento — não um campo do perfil no navegador.
 import { useCRMAdminAccess } from '@/hooks/crm/useCRMAdminAccess';
+import { useUserRole } from '@/hooks/system/useUserRole';
 import { useDepartmentManagerAccess } from '@/hooks/team-chat/useDepartmentManagerAccess';
 import type { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
 import { Button } from '@/components/ui/button';
@@ -35,6 +36,8 @@ export function TeamChatView() {
   // `null` enquanto o RPC não responde: o botão de gestão aparece quando o banco
   // confirma, em vez de nunca aparecer (antes a prop nunca era passada).
   const adminDepartamentos = useCRMAdminAccess();
+  // Ler canal alheio e so do administrador; a RPC confere de novo e registra a abertura.
+  const { isAdmin } = useUserRole();
   const {
     data: conversations = [],
     isLoading,
@@ -142,6 +145,7 @@ export function TeamChatView() {
           loading={conversationsLoading}
           currentUserId={user?.id}
           canManageDepartments={podeGerenciarDepartamento}
+          canReadDepartmentChannels={isAdmin}
           currentUserName={profile?.name ?? ''}
         />
       </div>

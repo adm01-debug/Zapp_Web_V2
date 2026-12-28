@@ -25,7 +25,15 @@ import { ForceLogoutButton } from '@/components/admin/ForceLogoutButton';
 import { toast } from 'sonner';
 
 function renderButton() {
-  return render(<ForceLogoutButton userId="11111111-1111-1111-1111-111111111111" userName="Ana Teste" />);
+  // E032: `jaConfirmado` liga o caminho em que a tela administrativa já provou
+  // a identidade nesta janela; sem ele o botão abre o diálogo de senha.
+  return render(
+    <ForceLogoutButton
+      userId="11111111-1111-1111-1111-111111111111"
+      userName="Ana Teste"
+      jaConfirmado
+    />,
+  );
 }
 
 async function openAndConfirm() {

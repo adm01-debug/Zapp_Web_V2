@@ -6494,8 +6494,6 @@ export type Database = {
       login_attempts: {
         Row: {
           attempt_count: number
-          cleared_reason: string | null
-          retention_due_at: string | null
           cleared_at: string | null
           cleared_reason: string | null
           retention_due_at: string | null
@@ -6510,10 +6508,6 @@ export type Database = {
         }
         Insert: {
           attempt_count?: number
-          cleared_reason: string | null
-          retention_due_at: string | null
-          cleared_reason?: string | null
-          retention_due_at?: string | null
           cleared_at?: string | null
           cleared_reason?: string | null
           retention_due_at?: string | null
@@ -6528,6 +6522,9 @@ export type Database = {
         }
         Update: {
           attempt_count?: number
+          cleared_at?: string | null
+          cleared_reason?: string | null
+          retention_due_at?: string | null
           created_at?: string
           email?: string
           id?: string
