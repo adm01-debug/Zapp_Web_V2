@@ -144,8 +144,9 @@ describe('GoalsDashboard — seletor de período (Hoje/Semana/Mês)', () => {
     // E o recorte enviado ao banco passou a partir do início do mês.
     const esperado = startOfMonth(new Date()).toISOString();
     await waitFor(() => {
-      const mensagens = mocks.dateFilters.filter((f) => f.table === 'messages').pop();
-      expect(mensagens?.from).toBe(esperado);
+      // O delta também consulta o período anterior: vale achar o recorte, não ele ser o último.
+      const recortes = mocks.dateFilters.filter((f) => f.table === 'messages').map((f) => f.from);
+      expect(recortes).toContain(esperado);
     });
   });
 
@@ -161,8 +162,9 @@ describe('GoalsDashboard — seletor de período (Hoje/Semana/Mês)', () => {
     // A semana é a MESMA do hook/aviso de conquista (segunda a domingo, goalPeriodRange).
     const esperado = goalPeriodRange('week').from.toISOString();
     await waitFor(() => {
-      const mensagens = mocks.dateFilters.filter((f) => f.table === 'messages').pop();
-      expect(mensagens?.from).toBe(esperado);
+      // O delta também consulta o período anterior: vale achar o recorte, não ele ser o último.
+      const recortes = mocks.dateFilters.filter((f) => f.table === 'messages').map((f) => f.from);
+      expect(recortes).toContain(esperado);
     });
   });
 });

@@ -199,6 +199,18 @@ const suites: Record<string, Suite> = {
   // a "ausente" (o corpo do cliente serializa variável nula). O payload
   // específico da ação é passthrough (send-status/edit-message encaminham o
   // corpo inteiro ao provedor).
+  // `limite` é opcional (corpo vazio = padrão 50, resiliência do cron); o que o
+  // contrato prova é que tipo errado NÃO vira 50 em silêncio.
+  AiUsageOutboxDrainSchema: { schema: S.AiUsageOutboxDrainSchema, valid: [
+    {}, { limite: 50 }, { limite: 1 }, { limite: 1000 }], invalid: [
+    { payload: { limite: 'abc' }, hint: 'tipo (texto)' },
+    { payload: { limite: '50' }, hint: 'tipo (número em texto)' },
+    { payload: { limite: true }, hint: 'tipo (booleano)' },
+    { payload: { limite: 1.5 }, hint: 'não inteiro' },
+    { payload: { limite: null }, hint: 'nulo' },
+    { payload: { limite: [] }, hint: 'vazio (lista)' },
+    { payload: { limite: {} }, hint: 'vazio (objeto)' },
+    { payload: [], hint: 'root não-objeto' }] },
   EvolutionApiRequestSchema: { schema: S.EvolutionApiRequestSchema, valid: [
     {}, { action: null, instanceName: null }, { action: 'list-instances' },
     { action: 'send-text', instanceName: 'PRINCIPAL', number: '5511999999999', textoExtra: 1 }], invalid: [

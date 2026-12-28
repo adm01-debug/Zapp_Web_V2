@@ -171,7 +171,7 @@ export function ContactDialogs({
                 <div className="flex items-center justify-center gap-2">
                   <code className="text-sm font-mono font-semibold text-foreground">{showSuccess?.protocol}</code>
                   <Button
-                    variant="ghost" size="icon" className="w-6 h-6"
+                    variant="ghost" size="icon" className="w-6 h-6" aria-label="Copiar protocolo"
                     onClick={() => {
                       void copiarTexto(showSuccess?.protocol || '').then((ok) =>
                         ok ? toast.success('Protocolo copiado!') : toast.error('Não foi possível copiar'),

@@ -148,6 +148,7 @@ describe('TarefaTimesDpPanel', () => {
 
   it('remover que nao apagou nada avisa, em vez de dizer que removeu', async () => {
     mocks.linhas.mockResolvedValue({ data: [{ dp_departamento: 'dep-a', time_id: 'zapp-a', atualizado_em: null }], error: null });
+    mocks.colaboradores.mockResolvedValue({ data: [{ departamento_id: 'dep-a' }], error: null });
     mocks.del.mockResolvedValue({ data: [], error: null });
     montar();
     await screen.findByTestId('depara-lista');
