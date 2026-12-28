@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3d65a2de7bd41b45b1cb2908c333b4193c683179",
+  "sha": "4b1f055127cef2571d32fb9441ec759c2e830584",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-28 22:51 UTC",
+  "generated_at": "2026-12-28 23:26 UTC",
   "files_total": 15587,
   "code_files": 8993,
   "code_lines": 1355229
@@ -496193,10 +496193,55 @@
   }
  },
  "git": {
-  "sha": "3d65a2de7bd41b45b1cb2908c333b4193c683179",
+  "sha": "4b1f055127cef2571d32fb9441ec759c2e830584",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4b1f0551",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "docs: fichas F12 e R9 neutras e documentos sem caminho de computador (#4681)",
+    "files": [
+     "AUDIT-A-PROCESSAR-261031.md",
+     "RESGATE-ANALISE-261031.md",
+     "docs/_arquivo/docs/consolidacao/INVENTARIO.md",
+     "docs/_arquivo/docs/consolidacao/_levantamento/B.md",
+     "docs/_arquivo/docs/consolidacao/_levantamento/C.md",
+     "docs/_arquivo/docs/consolidacao/_levantamento/DE-repos.md",
+     "docs/_arquivo/docs/consolidacao/_levantamento/DE.md",
+     "docs/audits/ARQUITETURA_V2_DESCOBERTAS.md",
+     "docs/audits/AUDITORIA_A11Y_MOBILE_CATALOGO_FILAS_SLA_2026-10-07.md",
+     "docs/audits/AUDITORIA_A11Y_MOBILE_TELEFONIA_EMAIL_MULTIPLIX_TALKX_2026-10-07.md",
+     "docs/audits/AUDITORIA_ENTREGAS_HERMES_2026-09-30.md",
+     "docs/audits/AUDITORIA_PARIDADE_LOCAL_GITHUB_SUPABASE_2026-09-22.md",
+     "docs/audits/PLANO_CONTATOS_100_ETAPAS_2026-09-29.md",
+     "docs/audits/adversarial-f1-f2-f3-2026-09-29/02-mutacao-forca-dos-testes.md",
+     "docs/audits/adversarial-f1-f2-f3-2026-09-29/03-tempo-corrida-flakiness.md",
+     "docs/audits/adversarial-f1-f2-f3-2026-09-29/04-consumidores-incompletude.md",
+     "docs/audits/adversarial-f1-f2-f3-2026-09-29/05-ci-producao-ledger.md",
+     "docs/audits/adversarial-f1-f2-f3-onda2-2026-09-29/AUDITORIA-W1-META-AUDITORIA.md",
+     "docs/audits/adversarial-f1-f2-f3-onda2-2026-09-29/AUDITORIA-W3-REPLAY.md",
+     "docs/audits/adversarial-f1-f2-f3-onda2-2026-09-29/AUDITORIA-W5-PROD-BROWSER.md",
+     "docs/audits/onda3-260930/a1-db/RELATORIO.md",
+     "docs/audits/onda3-260930/a2-mut/RELATORIO.md",
+     "docs/audits/onda3-260930/a3-brown/RELATORIO.md",
+     "docs/audits/onda3-260930/a4-ci/RELATORIO.md",
+     "docs/audits/onda3-260930/a5-red/RELATORIO.md",
+     "docs/audits/onda3-260930/poc/RELATORIO.md",
+     "docs/handoffs/HANDOFF_ARQUITETURA_AGENTES_2026-10-11.md",
+     "docs/ia/IA-001-referencia-de-execucao.md",
+     "docs/ia/IA-002-inventario-frontend-ia.md",
+     "docs/ia/IA-002-inventario-functions-ia.md",
+     "docs/ia/IA-004-matriz-autorizacao.md",
+     "docs/ia/IA-006-natureza-e-verificacao-dos-achados.md",
+     "docs/ia/IA-007-reuso-infraestrutura.md",
+     "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-f12.md",
+     "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
+     "docs/plans/PLANO_VERCEL_190_ETAPAS_2026-10-18.execucao.md",
+     "docs/resgate/MAPA_pos-24-10.md"
+    ]
+   },
    {
     "sha": "3d65a2de",
     "date": "2026-12-28",
@@ -496726,17 +496771,6 @@
      "src/components/inbox/chat/__tests__/ChatInputArea.limite-enter.test.tsx",
      "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx"
     ]
-   },
-   {
-    "sha": "6c6e2840",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(email): insere link sem a janela antiga do navegador (#4599)",
-    "files": [
-     "e2e/email-navy-visual.spec.ts",
-     "src/components/gmail/EmailRichTextEditor.tsx",
-     "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -496817,7 +496851,7 @@
     2
    ],
    [
-    "docs/agentes/github-ci.md",
+    "AUDIT-A-PROCESSAR-261031.md",
     1
    ]
   ]

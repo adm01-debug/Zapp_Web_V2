@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d65a2de7bd41b45b1cb2908c333b4193c683179` (2026-12-28T21:42:14Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4b1f055127cef2571d32fb9441ec759c2e830584` (2026-12-28T22:34:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -443,8 +443,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 106936 nós · 183680 arestas · 9437 comunidades · grafo do commit `3d65a2de`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5698), lucide-react (1549), react (1420), TalkXSuppression.tsx (1314), cn (1215), vitest (887), DashboardView.tsx (817), validation.ts (753), ref_node_assert (715), ref_https (568), catalogShared.tsx (496), ref_node_fs (474)
+- 106926 nós · 183670 arestas · 9274 comunidades · grafo do commit `4b1f0551`
+- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5698), vitest (1545), react (1430), lucide-react (1119), utils.ts (851), TalkXCampaignWizard.tsx (811), input.tsx (801), ExternalProductManagement.tsx (749), ref_node_fs (649), useContactMedia.ts (532), cn (523), validation.ts (506)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -589,6 +589,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-28 `4b1f0551` docs: fichas F12 e R9 neutras e documentos sem caminho de computador (#4681)
 - 2026-12-28 `3d65a2de` test(e2e): sessão falsa não alcança a produção, e a guarda do GitHub confere cada regra (#4676)
 - 2026-12-28 `478dcf68` fix(whatsapp): mensagem recebida entra sempre na conversa, com ou sem anexo (#4668)
 - 2026-12-27 `04fcf643` fix(ci): portão obrigatório reprova em rascunho sem testes e build (#4672)
@@ -603,7 +604,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `630b9694` fix(copilot): radar não mostra mais números simulados como reais (#4589)
 - 2026-12-27 `dfd51cde` fix(gravacoes): falha ao salvar deixa de aparecer como sucesso (#4593)
 - 2026-12-27 `a8f0aa8b` fix(nav): esc com janela ou menu aberto não troca mais de tela (#4588)
-- 2026-12-27 `676bc853` chore(db): sincronizar artefatos derivados do banco (#4647)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

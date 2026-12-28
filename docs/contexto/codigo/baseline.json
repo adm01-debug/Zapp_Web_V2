@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d65a2de7bd41b45b1cb2908c333b4193c683179",
+  "commit": "4b1f055127cef2571d32fb9441ec759c2e830584",
   "branch": "main",
-  "data_commit": "2026-12-28T21:42:14Z",
+  "data_commit": "2026-12-28T22:34:20Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4b1f0551",
+    "data": "2026-12-28",
+    "assunto": "docs: fichas F12 e R9 neutras e documentos sem caminho de computador (#4681)"
+   },
    {
     "sha": "3d65a2de",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "e923bdbb",
     "data": "2026-12-27",
     "assunto": "chore(db): sincronizar artefatos derivados do banco (#4550)"
-   },
-   {
-    "sha": "a0179ab7",
-    "data": "2026-12-27",
-    "assunto": "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)"
    }
   ],
-  "arquivos_mudados_7d": 700,
+  "arquivos_mudados_7d": 736,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
