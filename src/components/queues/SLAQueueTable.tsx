@@ -53,7 +53,11 @@ export function SLAQueueTable({ queues = [] }: Partial<SLAQueueTableProps> = {})
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="font-medium truncate">{queue.queueName}</p>
-                    <Badge className={getRateBadge(queue.overallRate)}>{queue.overallRate.toFixed(0)}% SLA</Badge>
+                    {queue.hasSample ? (
+                      <Badge className={getRateBadge(queue.rate)}>{queue.rate.toFixed(0)}% SLA</Badge>
+                    ) : (
+                      <Badge variant="secondary">Sem amostra</Badge>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-x-6 gap-y-1 mt-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -68,6 +72,12 @@ export function SLAQueueTable({ queues = [] }: Partial<SLAQueueTableProps> = {})
                       <span className="text-muted-foreground">
                         {queue.firstResponse.pending} sem desfecho de 1ª resposta
                       </span>
+                    )}
+                    <span className="text-muted-foreground">
+                      {queue.onTime} de {queue.evaluated} dentro do prazo
+                    </span>
+                    {queue.pending > 0 && (
+                      <span className="text-muted-foreground">{queue.pending} ainda sem resposta</span>
                     )}
                   </div>
                 </div>

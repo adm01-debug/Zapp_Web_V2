@@ -16,7 +16,6 @@ import { useSLAByQueue } from '@/hooks/sla/useSLAByQueue';
 import { SLAMetricCards } from './SLAMetricCards';
 import { SLAAgentTable } from './SLAAgentTable';
 import { SLAQueueTable } from './SLAQueueTable';
-import { SLAQueueTable } from './SLAQueueTable';
 
 /**
  * O denominador da sparkline de 1ª resposta é a conversa com desfecho de 1ª resposta (avaliada),
