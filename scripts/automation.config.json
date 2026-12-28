@@ -588,37 +588,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "ci-freio-atualizacoes",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/freio-atualizacoes.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/ci/freio-atualizacoes.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Executado por .github/workflows/auto-update-pr-branch.yml (o teste roda em .github/workflows/ci.yml). O dispatcher não executa esta operação."
-    },
-    {
-      "id": "ci-freio-atualizacoes-unit",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/freio-atualizacoes.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/freio-atualizacoes.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Executado por .github/workflows/auto-update-pr-branch.yml (o teste roda em .github/workflows/ci.yml). O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-c463b10071f8e6d6",
       "kind": "legacy",
       "files": [
@@ -8073,21 +8042,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "aviso-sistema-chat-interno",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste descartável executado pelo db-guard.yml. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-3b34eeaeb4aae8ea",
       "kind": "legacy",
       "files": [
@@ -11357,6 +11311,37 @@
         "manual"
       ],
       "reason": "Mede p95 de leitura e de claim do TALK ME em Postgres descartavel (exige Docker, fora da CI). Referencias: docs/design/RELATORIO_EXECUCAO_TALK_ME_2026-09-30.md e docs/design/medicoes/talk-me-p95-*.json."
+    },
+    {
+      "id": "legacy-ia108c-bot-pausa-humano-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da migration IA-108c (gatilho que pausa o bot quando o atendente responde). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-ia108c-bot-pausa-humano",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (Postgres 16) do gatilho IA-108c: humano responde e a posse nasce, bot nao. Execucao manual. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-external-send-porta",

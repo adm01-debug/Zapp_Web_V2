@@ -146,7 +146,15 @@ export function useStickerPicker(onSendSticker: (url: string) => void) {
       try {
         toast.info('🔍 Classificando figurinha com IA...');
         const { data: classifyData, error: classifyErr } = await supabase.functions.invoke('classify-sticker', { body: { image_url: urlData.publicUrl } });
-        if (!classifyErr && classifyData?.category) aiCategory = classifyData.category;
+        // IA-025: o classificador devolve, além de `category`, o ESTADO. Estado
+        // diferente de 'ok' NÃO é conclusão (provedor fora do ar, imagem recusada,
+        // baixa confiança): gravá-lo seria tomar falha técnica por categoria real.
+        // A figurinha fica em 'enviadas' e o toast diz que a classificação não veio.
+        // Resposta SEM `state` mantém o comportamento anterior.
+        const estado = (classifyData as { state?: string } | null)?.state;
+        const classificacaoOk = classifyErr ? false : estado === undefined || estado === 'ok';
+        if (classificacaoOk && classifyData?.category) aiCategory = classifyData.category;
+        else if (!classificacaoOk) toast.warning('Figurinha salva, mas a classificação com IA não foi concluída.');
       } catch (err) { log.error('Unexpected error in useStickerPicker:', err); }
       if (epoch !== uploadEpochRef.current) {
         const { error } = await supabase.storage.from('stickers').remove([storagePath]);
