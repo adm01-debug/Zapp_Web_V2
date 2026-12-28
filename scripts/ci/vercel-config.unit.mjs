@@ -56,6 +56,12 @@ test('CSP connect-src contém banco oficial e não bancos legados', () => {
   assert.ok(!csp.value.includes('vpkmqeumtxhrwgawxdrl'), 'banco legado vpk na CSP');
 });
 
+test('CSP connect-src libera o Sentry (Europa): sem isso o navegador bloqueia o aviso de erro', () => {
+  const globalBlock = config.headers?.find(h => h.source === '/(.*)');
+  const csp = globalBlock?.headers?.find(h => h.key.toLowerCase().includes('content-security-policy'));
+  assert.ok(csp.value.includes('https://*.ingest.de.sentry.io'), 'Sentry ausente da CSP');
+});
+
 test('/assets/* tem Cache-Control com immutable', () => {
   const assets = config.headers?.find(h => h.source === '/assets/(.*)');
   assert.ok(assets, 'regra de cache de /assets/* ausente');
