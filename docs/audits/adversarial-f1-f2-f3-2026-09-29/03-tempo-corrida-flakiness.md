@@ -1,7 +1,7 @@
 # AUDITORIA A3 — tempo, fuso, concorrência e flakiness (F1 #1173, F2 #1182, F3 #1195)
 
 Auditor: agente A3 (adversarial, pós-merge). Alvo verificado: `origin/main` = `694bf0849c199bb5366e23e2c0cf861a3c386460` (HEAD do sandbox).
-Workspace (sandbox, nada fora dele foi tocado): `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/audit-a3-tempo-26092914146227`.
+Workspace (sandbox, nada fora dele foi tocado): `~/hermes-workspaces/Zapp_Web_V2/audit-a3-tempo-26092914146227`.
 Data/hora do sandbox na coleta: `2026-09-29T17:27:59Z` / `2026-09-29T14:27:59 -03`.
 Toolchain: `bun 1.4.0`, `node v24.19.0`, `vitest 4.1.11`, `bun install` = "Checked 623 installs across 708 packages (no changes)".
 

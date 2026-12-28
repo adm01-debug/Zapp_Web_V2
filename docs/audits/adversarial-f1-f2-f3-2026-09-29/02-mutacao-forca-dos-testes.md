@@ -8,7 +8,7 @@ Método: mutação textual real no código-fonte, com backup e restauração; ca
 O runtime deste chat está com o guard de workspace apontando para OUTRO sandbox:
 
 ```
-$ cd /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/audit-a2-mutacao-26092914145987
+$ cd ~/hermes-workspaces/Zapp_Web_V2/audit-a2-mutacao-26092914145987
 HERMES-GUARD: o workspace ...audit-a2-mutacao-26092914145987 não é o deste chat (o seu é ...audit-a3-tempo-26092914146227). Uma tarefa por chat.
 ```
 
@@ -298,7 +298,7 @@ cd repo && ./node_modules/.bin/vitest run \
   src/components/contacts/__tests__/audit-a2-crud-gaps.test.tsx
 
 # 6) prova de que nada ficou mutado na cópia do repo (sha256 igual ao sandbox original)
-for f in $(cat /tmp/mutscratch-a2/mutated-files.txt); do diff -q repo/$f /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/audit-a3-tempo-26092914146227/$f; done
+for f in $(cat /tmp/mutscratch-a2/mutated-files.txt); do diff -q repo/$f ~/hermes-workspaces/Zapp_Web_V2/audit-a3-tempo-26092914146227/$f; done
 ```
 
 Artefatos entregues nesta auditoria (fora do sandbox a2, por causa do guard):

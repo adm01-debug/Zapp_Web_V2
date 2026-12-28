@@ -11,7 +11,7 @@ produção. Duas cópias do repositório foram lidas, porque divergem:
 
 | Cópia | Caminho | Commit | Uso aqui |
 |---|---|---|---|
-| Read-only indicada na tarefa | `/home/joaquim_ataides/projetos/Zapp_Web_V2` | `cbe75963` | evidência de schema, RLS e Edge Functions |
+| Read-only indicada na tarefa | `~/projetos/Zapp_Web_V2` | `cbe75963` | evidência de schema, RLS e Edge Functions |
 | Workspace da tarefa | `.../hermes-workspaces/Zapp_Web_V2/ia-bloco-01-preparacao-26092914200da6` | `0ab84095` (HEAD do Bloco 01) | evidência de contatos/RLS pós-#1198 e manifesto de funções |
 
 `diff -rq` das duas cópias: **as Edge Functions de IA/voz/chatbot e todos os arquivos de permissão do

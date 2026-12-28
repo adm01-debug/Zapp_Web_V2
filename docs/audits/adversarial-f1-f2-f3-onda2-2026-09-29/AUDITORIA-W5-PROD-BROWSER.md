@@ -1,7 +1,7 @@
 # RELATÓRIO W5 — reprodução na app (navegador real) dos defeitos que a onda 1 provou só em sonda unitária
 
 **Onda:** 2 (adversarial) · **Frente:** W5 — bundle real / navegador real
-**Repo:** `adm01-debug/Zapp_Web_V2` · **Sandbox:** `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/auditoria-onda2-2609291646adae`
+**Repo:** `adm01-debug/Zapp_Web_V2` · **Sandbox:** `~/hermes-workspaces/Zapp_Web_V2/auditoria-onda2-2609291646adae`
 **HEAD do sandbox:** `77f1a054995130b1f9257eb7691a66985877d447` (`docs(auditoria): auditoria adversarial das fases 1-3 (5 frentes) (#1215)`)
 **Coleta:** `2026-09-29T17:12-03:00` (America/Sao_Paulo)
 **Toolchain:** `bun 1.4.0` · `node v24.19.0` · `playwright 1.63.0` (Chromium) · `vite preview` em `http://127.0.0.1:4173`
@@ -93,7 +93,7 @@ Os scripts ficam em `w5-artefatos/` e podem ser reexecutados:
 
 ```bash
 export PATH="$HOME/.local/bin:$HOME/.local/opt/node/bin:$HOME/.bun/bin:$PATH"
-cd /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/auditoria-onda2-2609291646adae
+cd ~/hermes-workspaces/Zapp_Web_V2/auditoria-onda2-2609291646adae
 bun run build && ./node_modules/.bin/vite preview --port 4173 --strictHost --host 127.0.0.1 &   # serve dist/
 cd w5-artefatos
 node probe-A3-01.mjs     # defeito 1

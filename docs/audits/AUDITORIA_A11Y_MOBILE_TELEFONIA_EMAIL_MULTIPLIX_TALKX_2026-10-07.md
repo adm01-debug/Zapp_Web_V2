@@ -12,7 +12,7 @@ Esta rodada corrige a recusa da entrega anterior: a auditoria agora foi executad
 
 | Item | Valor executado |
 |---|---|
-| Workspace | `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/y15-auditoria-a11y-telefonia-email-multi-2610072126449e` |
+| Workspace | `~/hermes-workspaces/Zapp_Web_V2/y15-auditoria-a11y-telefonia-email-multi-2610072126449e` |
 | Banco | `zapp-db-local up <workspace> y15a11y8f3b` → Supabase local em `127.0.0.1`, com seed local, travas de DNS/cron/pg_net conferidas |
 | Usuário | `admin.local@promobrindes.com.br` do seed local (`profiles.role = admin`, `user_roles = admin`); senha sintética ajustada só no Auth local e não registrada no relatório |
 | Pré-visualização | Vite local com `VITE_ZAPP_LOCAL_SUPABASE_URL=http://127.0.0.1:20058` e `VITE_ZAPP_LOCAL_SUPABASE_ANON_KEY` do conjunto local; servidor em `http://127.0.0.1:5200/` |

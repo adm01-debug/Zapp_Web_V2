@@ -12,7 +12,7 @@ lida ou copiada.
 
 | Item | Valor executado |
 |---|---|
-| Workspace | `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/t-ce41198d-26100806551135` (branch `v2/t-ce41198d-...`, base `dia/2026-10-08` @ `3019e406c`) |
+| Workspace | `~/hermes-workspaces/Zapp_Web_V2/t-ce41198d-26100806551135` (branch `v2/t-ce41198d-...`, base `dia/2026-10-08` @ `3019e406c`) |
 | Banco | `zapp-db-local up "$PWD" y17a11ycatalogo` → **migrations: 786 ok, 21 falha(s) de 809 \| seed: ok \| 347s** e `TRAVAS: conferidas (DNS da produção preso, agendador desligado, pg_net sem envio)` (exit 0) |
 | Usuário | `admin.local@promobrindes.com.br` do seed local (`profiles.role = admin`), senha sintética do próprio seed; login pela tela `/auth` do app (sem sessão salva) |
 | Pré-visualização | Vite local via `zapp-e2e-local` (env `VITE_ZAPP_LOCAL_SUPABASE_URL`/`ANON_KEY` do conjunto local), `http://127.0.0.1:<porta do conjunto>` |

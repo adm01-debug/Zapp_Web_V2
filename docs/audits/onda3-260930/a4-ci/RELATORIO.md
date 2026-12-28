@@ -1,8 +1,8 @@
 # A4 · Forense de CI + paridade de produção — Onda 3 (30/09/2026)
 
-Auditor: subagente A4 (forense CI/produção). Host: WSL/Ubuntu (SSH), user `joaquim_ataides`.
-Clone de referência (somente leitura): `/home/joaquim_ataides/projetos/Zapp_Web_V2`.
-Sandbox de trabalho (ver nota): `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/multiplix-guards-fail-closed-26093014476657/.tmp/a4-ci`
+Auditor: subagente A4 (forense CI/produção). Host: WSL/Ubuntu (SSH), usuário local.
+Clone de referência (somente leitura): `~/projetos/Zapp_Web_V2`.
+Sandbox de trabalho (ver nota): `~/hermes-workspaces/Zapp_Web_V2/multiplix-guards-fail-closed-26093014476657/.tmp/a4-ci`
 (usei o `.tmp` do workspace da tarefa em vez de `/tmp` por causa da regra do guard do workspace; o clone é `cp -a` da referência + `git fetch origin` + `git checkout origin/main`).
 `gh` = conta `adm01-debug` (somente leitura; nenhum `pr merge/close/comment/edit` executado).
 
