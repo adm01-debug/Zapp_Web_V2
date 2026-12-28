@@ -48,7 +48,12 @@ function makeDb(rows: Row[], opts: FakeOpts = {}) {
       let patch: Row | null = null;
       const chain: Record<string, (...args: unknown[]) => unknown> = {};
       chain.select = (cols) => { selectCols = String(cols ?? ""); return chain; };
-      chain.eq = (col, val) => { filters.push((r) => r[col as string] === val); return chain; };
+      chain.eq = (col, val) => {
+        // O fake responde por TABELA, nao por linha: guardar o filtro faria o
+        // `match()` de `messages` reprovar tudo (nenhuma linha tem aquelas colunas).
+        if (table === "messages") filters.push((r) => r[col as string] === val);
+        return chain;
+      };
       chain.is = (col, val) => { filters.push((r) => (r[col as string] ?? null) === val); return chain; };
       chain.gte = (col, val) => { filters.push((r) => String(r[col as string]) >= String(val)); return chain; };
       chain.in = () => chain;

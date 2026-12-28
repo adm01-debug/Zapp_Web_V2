@@ -1561,6 +1561,15 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       return await proxy(`/chat/markChatUnread/${instance}`, 'POST', { chat: key.remoteJid, lastMessage: { key } });
     }
     if (action === 'archive-chat') return await proxy(`/message/archiveChat/${instance}`, 'POST', { lastMessage: body.lastMessage, chat: body.chat, archive: body.archive ?? true });
+    // GO-10: menu do cabe?al do chat (ChatWhatsAppChatMenu). O roteador GO j?
+    // traduz `/chat/pinChat/`, `/chat/unpinChat/`, `/chat/muteChat/` e
+    // `/chat/unmuteChat/`; sem estes ramos a matriz de authz autorizava a a??o
+    // e a edge respondia "Unknown action". Na v2 o provedor n?o tem o endpoint
+    // e o roteador devolve `notSupported` (o menu mostra o motivo).
+    if (action === 'pin-chat') return await proxy(`/chat/pinChat/${instance}`, 'POST', { chat: body.chat, number: body.number });
+    if (action === 'unpin-chat') return await proxy(`/chat/unpinChat/${instance}`, 'POST', { chat: body.chat, number: body.number });
+    if (action === 'mute-chat') return await proxy(`/chat/muteChat/${instance}`, 'POST', { chat: body.chat, number: body.number, duration: body.duration });
+    if (action === 'unmute-chat') return await proxy(`/chat/unmuteChat/${instance}`, 'POST', { chat: body.chat, number: body.number });
     if (action === 'delete-message') return await proxy(`/message/delete/${instance}`, 'DELETE', { id: body.id, remoteJid: body.remoteJid, fromMe: body.fromMe });
     if (action === 'update-message') return await proxy(`/message/update/${instance}`, 'PUT', { number: body.number, key: body.key, text: body.text });
 
