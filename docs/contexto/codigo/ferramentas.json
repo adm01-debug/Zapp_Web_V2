@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5110)",
+   "TypeScript (5118)",
    "Markdown (4081)",
    "SQL (3233)",
    "JSON (1945)",
@@ -1999,7 +1999,15 @@
     "arquivos": 11
    },
    {
+    "host": "mmg.whatsapp.net",
+    "arquivos": 11
+   },
+   {
     "host": "evolution.test",
+    "arquivos": 10
+   },
+   {
+    "host": "x.supabase.co",
     "arquivos": 10
    },
    {
@@ -2035,10 +2043,6 @@
     "arquivos": 8
    },
    {
-    "host": "mmg.whatsapp.net",
-    "arquivos": 8
-   },
-   {
     "host": "wa.me",
     "arquivos": 8
    },
@@ -2064,10 +2068,6 @@
    },
    {
     "host": "test.supabase.co",
-    "arquivos": 7
-   },
-   {
-    "host": "x.supabase.co",
     "arquivos": 7
    },
    {
@@ -2952,6 +2952,10 @@
    },
    {
     "host": "whatsapp.net",
+    "arquivos": 1
+   },
+   {
+    "host": "whatsapp.net.exemplo.com",
     "arquivos": 1
    },
    {

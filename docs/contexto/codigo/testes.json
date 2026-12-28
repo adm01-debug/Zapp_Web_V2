@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3188,
+ "total": 3192,
  "por_tipo": {
   "contrato": 124,
   "e2e": 81,
   "pytest": 3,
   "qa": 10,
-  "unit": 2877
+  "unit": 2881
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2405
+   "arquivos": 2409
   },
   {
    "padrao": "outro",
@@ -25853,6 +25853,17 @@
    "casos": 12
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+   "tipo": "unit",
+   "linhas": 206,
+   "testa": [
+    "supabase/functions/_shared/evolution-media.ts",
+    "supabase/functions/_shared/evolution-types.ts",
+    "supabase/functions/_shared/media-not-stored.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
    "tipo": "unit",
    "linhas": 97,
@@ -26017,6 +26028,30 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/evolution-webhook.aviso-repetido.test.ts",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "supabase/functions/_shared/evolution-types.ts",
+    "supabase/functions/_shared/evolution-webhook-messages.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+   "tipo": "unit",
+   "linhas": 263,
+   "testa": [
+    "supabase/functions/_shared/evolution-go-adapter.ts",
+    "supabase/functions/_shared/evolution-types.ts",
+    "supabase/functions/_shared/evolution-webhook-messages.ts",
+    "supabase/functions/_shared/large-webhook-body.ts",
+    "supabase/functions/_shared/lid-held-messages.ts",
+    "supabase/functions/_shared/unread-message-kinds.ts"
+   ],
+   "casos": 18
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts",
    "tipo": "unit",
    "linhas": 142,
@@ -26128,6 +26163,15 @@
     "supabase/functions/_shared/evolution-media.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "supabase/functions/_shared/large-webhook-body.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/media-egress.test.ts",
@@ -27608,12 +27652,12 @@
   {
    "arquivo": "supabase/functions/migrate-media-storage/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 252,
+   "linhas": 269,
    "testa": [
     "supabase/functions/_shared/media-egress.ts",
     "supabase/functions/migrate-media-storage/index.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
@@ -30858,18 +30902,18 @@
   "supabase/functions/_shared/effect-reconcile.ts": 1,
   "supabase/functions/_shared/evolution-api-proxy.ts": 4,
   "supabase/functions/_shared/evolution-control-authz.ts": 1,
-  "supabase/functions/_shared/evolution-go-adapter.ts": 8,
+  "supabase/functions/_shared/evolution-go-adapter.ts": 9,
   "supabase/functions/_shared/evolution-go-routes.ts": 2,
   "supabase/functions/_shared/evolution-go-token-sync.ts": 1,
   "supabase/functions/_shared/evolution-helpers.ts": 17,
   "supabase/functions/_shared/evolution-instance-token.ts": 7,
-  "supabase/functions/_shared/evolution-media.ts": 3,
+  "supabase/functions/_shared/evolution-media.ts": 4,
   "supabase/functions/_shared/evolution-send.ts": 4,
   "supabase/functions/_shared/evolution-session-routes.ts": 1,
   "supabase/functions/_shared/evolution-sync-actions.ts": 2,
-  "supabase/functions/_shared/evolution-types.ts": 28,
+  "supabase/functions/_shared/evolution-types.ts": 31,
   "supabase/functions/_shared/evolution-webhook-handlers.ts": 12,
-  "supabase/functions/_shared/evolution-webhook-messages.ts": 11,
+  "supabase/functions/_shared/evolution-webhook-messages.ts": 13,
   "supabase/functions/_shared/evolution-webhook-msg-handlers.ts": 7,
   "supabase/functions/_shared/gmail-helpers.ts": 6,
   "supabase/functions/_shared/gmail-mime.ts": 1,
@@ -30877,7 +30921,10 @@
   "supabase/functions/_shared/instance-pause-actions.ts": 1,
   "supabase/functions/_shared/instance_pause.ts": 1,
   "supabase/functions/_shared/kb-search.ts": 1,
+  "supabase/functions/_shared/large-webhook-body.ts": 2,
+  "supabase/functions/_shared/lid-held-messages.ts": 1,
   "supabase/functions/_shared/media-egress.ts": 3,
+  "supabase/functions/_shared/media-not-stored.ts": 1,
   "supabase/functions/_shared/messaging/eligibility.ts": 1,
   "supabase/functions/_shared/messaging/errors.ts": 3,
   "supabase/functions/_shared/messaging/evolution-go.ts": 4,
@@ -30923,6 +30970,7 @@
   "supabase/functions/_shared/talkx-resume-policy.ts": 2,
   "supabase/functions/_shared/talkx-tracking-token.ts": 1,
   "supabase/functions/_shared/talkx-window.ts": 2,
+  "supabase/functions/_shared/unread-message-kinds.ts": 1,
   "supabase/functions/_shared/validation.ts": 24,
   "supabase/functions/_shared/voice-consulta.ts": 1,
   "supabase/functions/_shared/voice-copilot-authz.ts": 1,

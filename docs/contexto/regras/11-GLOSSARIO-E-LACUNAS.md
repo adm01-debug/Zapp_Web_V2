@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `04fcf6432a` · branch `main` · 2026-12-27 22:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `478dcf6825` · branch `main` · 2026-12-28 22:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -375,6 +375,7 @@
 | status | valor `segstatus` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/integrations/useTalkXSegments.ts` |
 | status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/realtime/useSupabaseRealtime.ts` |
 | status | valor `request_error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/ai-usage.ts` |
+| status | valor `nao_guardado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/media-not-stored.ts` |
 | status | valor `approved_email_failed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/approve-password-reset/index.ts` |
 | status | valor `FOUND` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/file-security-scanner/index.ts` |
 | status | valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/health/index.ts` |

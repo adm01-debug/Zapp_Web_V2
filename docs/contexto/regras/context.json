@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "04fcf6432abea75bba45e7cf8cd0d3ac12fcadb0",
+  "sha": "478dcf68259c13a5d345dce48e600560766947c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-27 22:41 UTC",
-  "files_total": 15576,
-  "code_files": 8982,
-  "code_lines": 1353517
+  "generated_at": "2026-12-28 22:32 UTC",
+  "files_total": 15584,
+  "code_files": 8990,
+  "code_lines": 1354986
  },
  "version": "1.3.2",
- "facts_hash": "91e51b496a85867e",
+ "facts_hash": "287ceebdde981f90",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".sql": 3233,
    ".tsx": 2769,
-   ".ts": 2336,
+   ".ts": 2344,
    ".mjs": 518,
    ".py": 125,
    ".cjs": 19,
@@ -88210,6 +88210,7 @@
      "global_settings",
      "message_reactions",
      "messages",
+     "notifications",
      "profiles",
      "qr_attempts",
      "stickers",
@@ -88217,6 +88218,7 @@
      "talkx_optout_keywords",
      "talkx_recipients",
      "talkx_settings",
+     "user_roles",
      "warroom_alerts",
      "webhook_failures",
      "whatsapp_connections"
@@ -88740,6 +88742,8 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_logs",
+     "contacts",
+     "message_reactions",
      "messages",
      "profiles",
      "whatsapp_connections"
@@ -88978,7 +88982,9 @@
      "contacts",
      "message_reactions",
      "messages",
+     "notifications",
      "profiles",
+     "user_roles",
      "whatsapp_connections"
     ],
     "env": [
@@ -89569,8 +89575,13 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "contact_identity_map",
+     "contacts",
+     "message_reactions",
+     "messages",
      "profiles",
-     "webhook_failures"
+     "webhook_failures",
+     "whatsapp_connections"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -95715,8 +95726,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 519,
-   "lines": 154951,
+   "files": 527,
+   "lines": 156420,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -95961,11 +95972,11 @@
     "supabase/functions/_shared/instance_pause.ts",
     "supabase/functions/_shared/kb-search.test.ts",
     "supabase/functions/_shared/kb-search.ts",
+    "supabase/functions/_shared/large-webhook-body.ts",
+    "supabase/functions/_shared/lid-held-messages.ts",
     "supabase/functions/_shared/media-egress.ts",
-    "supabase/functions/_shared/multiplix-content.ts",
-    "supabase/functions/_shared/multiplix-eligibility.ts",
-    "supabase/functions/_shared/notification-events.ts",
-    "supabase/functions/_shared/observability.test.ts"
+    "supabase/functions/_shared/media-not-stored.ts",
+    "supabase/functions/_shared/multiplix-content.ts"
    ]
   },
   {
@@ -96761,7 +96772,11 @@
    },
    "contact_identity_map": {
     "upsert": [
-     "supabase/functions/_shared/evolution-webhook-messages.ts"
+     "supabase/functions/_shared/evolution-webhook-messages.ts",
+     "supabase/functions/_shared/lid-held-messages.ts"
+    ],
+    "select": [
+     "supabase/functions/_shared/lid-held-messages.ts"
     ]
    },
    "contact_notes": {
@@ -97748,6 +97763,7 @@
      "supabase/functions/_shared/evolution-sync-actions.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
      "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
+     "supabase/functions/_shared/media-not-stored.ts",
      "supabase/functions/ai-auto-tag/index.ts",
      "supabase/functions/ai-churn-analysis/churn-risk.ts",
      "supabase/functions/ai-transcribe-audio/index.ts",
@@ -97767,7 +97783,8 @@
     "ref": [
      "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
-     "supabase/functions/_shared/evolution-webhook-msg-handlers.ts"
+     "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
+     "supabase/functions/_shared/media-not-stored.ts"
     ],
     "update": [
      "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
@@ -97781,6 +97798,7 @@
      "supabase/functions/_shared/evolution-webhook-handlers.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
      "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
+     "supabase/functions/_shared/media-not-stored.ts",
      "supabase/functions/ai-transcribe-audio/index.ts",
      "supabase/functions/migrate-media-storage/index.ts",
      "supabase/functions/recover-corrupted-audios/index.ts",
@@ -97924,11 +97942,13 @@
     "insert": [
      "src/hooks/analytics/useGoalNotifications.ts",
      "src/hooks/system/useNotifications.ts",
+     "supabase/functions/_shared/media-not-stored.ts",
      "supabase/functions/connection-health-check/index.ts",
      "supabase/functions/send-rate-limit-alert/index.ts"
     ],
     "update": [
      "src/hooks/system/useNotifications.ts",
+     "supabase/functions/_shared/media-not-stored.ts",
      "supabase/functions/connection-health-check/index.ts"
     ],
     "delete": [
@@ -98843,6 +98863,7 @@
      "src/hooks/system/usePermissions.ts",
      "src/pages/admin/loadRolesWithProfiles.ts",
      "src/services/role.service.ts",
+     "supabase/functions/_shared/media-not-stored.ts",
      "supabase/functions/ai-auto-tag/index.ts",
      "supabase/functions/connection-health-check/index.ts",
      "supabase/functions/create-user/index.ts",
@@ -98937,14 +98958,16 @@
     ]
    },
    "webhook_failures": {
-    "insert": [
-     "supabase/functions/_shared/webhook-dead-letter.ts"
-    ],
     "select": [
+     "supabase/functions/_shared/lid-held-messages.ts",
      "supabase/functions/webhook-replay/index.ts"
     ],
     "update": [
+     "supabase/functions/_shared/lid-held-messages.ts",
      "supabase/functions/webhook-replay/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/_shared/webhook-dead-letter.ts"
     ]
    },
    "webhook_rate_limits": {
@@ -99361,6 +99384,10 @@
     "field_name",
     "field_value",
     "id"
+   ],
+   "contact_identity_map": [
+    "jid",
+    "lid"
    ],
    "contact_notes": [
     "category",
@@ -102261,6 +102288,7 @@
    ],
    "ingest_inbound_message": [
     "supabase/functions/_shared/evolution-webhook-messages.ts",
+    "supabase/functions/_shared/lid-held-messages.ts",
     "supabase/functions/webhook-replay/index.ts",
     "supabase/functions/whatsapp-webhook/index.ts"
    ],
@@ -116181,6 +116209,34 @@
     "msg": "Unauthorized"
    },
    {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "msg": "administradores: ${adminsError.code ?? "
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "msg": "aviso: ${error.code ?? "
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "msg": "aviso: ${updateError.code ?? "
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "msg": "contagem: ${countError.code ?? "
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "msg": "marca: ${markError.code ?? "
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "msg": "mensagem: ${error.code ?? "
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "msg": "mensagem: ${updateError.code ?? "
+   },
+   {
     "file": "supabase/functions/_shared/notification-events.ts",
     "msg": ",\n    title: "
    },
@@ -125066,6 +125122,10 @@
    },
    {
     "file": "supabase/functions/_shared/evolution-webhook-messages.ts",
+    "text": "memória da função, e a mensagem do cliente não pode ir junto. Repetição do aviso mantém o endereço"
+   },
+   {
+    "file": "supabase/functions/_shared/evolution-webhook-messages.ts",
     "text": "PK-09: carteira por regra no contato que CHEGA. A tela da carteira promete"
    },
    {
@@ -125075,10 +125135,6 @@
    {
     "file": "supabase/functions/_shared/evolution-webhook-messages.ts",
     "text": "(o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode"
-   },
-   {
-    "file": "supabase/functions/_shared/evolution-webhook-messages.ts",
-    "text": "* Grava `failed` SOMENTE se a linha ainda estiver em `processing`."
    },
    {
     "file": "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
@@ -125163,6 +125219,18 @@
    {
     "file": "supabase/functions/_shared/kb-search.ts",
     "text": "as palavras com AND: \"Oi, qual o prazo de entrega para São Paulo?\" exigia"
+   },
+   {
+    "file": "supabase/functions/_shared/large-webhook-body.ts",
+    "text": "Acima do limite o aviso é lido em fluxo e o anexo fica de fora: a mensagem entra, e quem guarda"
+   },
+   {
+    "file": "supabase/functions/_shared/large-webhook-body.ts",
+    "text": "imediata. Sem ele, o corpo é lido até o limite e só então se decide — nunca se confia que é pequeno."
+   },
+   {
+    "file": "supabase/functions/_shared/lid-held-messages.ts",
+    "text": "não há contato, e a conversa certa não pode ser adivinhada. A mensagem inteira espera em"
    },
    {
     "file": "supabase/functions/_shared/media-egress.ts",
@@ -143012,9 +143080,19 @@
     "value": "5"
    },
    {
+    "file": "supabase/functions/_shared/evolution-media.ts",
+    "name": "OCTET_STREAM",
+    "value": "'application/octet-stream'"
+   },
+   {
     "file": "supabase/functions/_shared/evolution-webhook-handlers.ts",
     "name": "ALERT_DEDUP_WINDOW_MS",
     "value": "60"
+   },
+   {
+    "file": "supabase/functions/_shared/evolution-webhook-messages.ts",
+    "name": "HEAVY_BASE64_CHARS",
+    "value": "28"
    },
    {
     "file": "supabase/functions/_shared/evolution-webhook-messages.ts",
@@ -143107,6 +143185,31 @@
     "value": "12"
    },
    {
+    "file": "supabase/functions/_shared/large-webhook-body.ts",
+    "name": "LARGE_BODY_BYTES",
+    "value": "40"
+   },
+   {
+    "file": "supabase/functions/_shared/large-webhook-body.ts",
+    "name": "REMOVED_ATTACHMENT",
+    "value": "\"anexo-grande-demais\""
+   },
+   {
+    "file": "supabase/functions/_shared/large-webhook-body.ts",
+    "name": "QUOTE",
+    "value": "0"
+   },
+   {
+    "file": "supabase/functions/_shared/lid-held-messages.ts",
+    "name": "HELD_REASON",
+    "value": "\"remetente so com identificador interno, sem telefone\""
+   },
+   {
+    "file": "supabase/functions/_shared/lid-held-messages.ts",
+    "name": "LEARNED_LIMIT",
+    "value": "5"
+   },
+   {
     "file": "supabase/functions/_shared/media-egress.ts",
     "name": "DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES",
     "value": "64"
@@ -143125,6 +143228,16 @@
     "file": "supabase/functions/_shared/media-egress.ts",
     "name": "DEFAULT_TIMEOUT_MS",
     "value": "15000"
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "name": "NOT_STORED_STATUS",
+    "value": "\"nao_guardado\""
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "name": "NOTIFICATION_TYPE",
+    "value": "\"media_not_stored\""
    },
    {
     "file": "supabase/functions/_shared/multiplix-content.ts",
@@ -143285,6 +143398,21 @@
     "file": "supabase/functions/_shared/talkx-window.ts",
     "name": "DEFAULT_BUSINESS_HOURS_END",
     "value": "\"18:00\""
+   },
+   {
+    "file": "supabase/functions/_shared/unread-message-kinds.ts",
+    "name": "KEEP_CLOSED",
+    "value": "\"documentWithCaptionMessage\""
+   },
+   {
+    "file": "supabase/functions/_shared/unread-message-kinds.ts",
+    "name": "MAX_STRING",
+    "value": "4"
+   },
+   {
+    "file": "supabase/functions/_shared/unread-message-kinds.ts",
+    "name": "MAX_RAW",
+    "value": "48"
    },
    {
     "file": "supabase/functions/_shared/voice-copilot-authz.ts",
@@ -158710,6 +158838,18 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "field": "status",
+    "value": "nao_guardado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/_shared/multiplix-content.ts",
     "field": "type",
     "value": "voice_ai",
@@ -164210,6 +164350,10 @@
    {
     "file": "supabase/functions/_shared/hmac-validation.ts",
     "line": "const JWKS_CACHE_TTL_MS = 15 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "line": "const day = new Date(now.getTime() - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);"
    },
    {
     "file": "supabase/functions/ai-churn-analysis/churn-risk.ts",
@@ -254996,6 +255140,58 @@
     "name": "maskJidForLog nunca devolve o número completo e preserva só o domínio"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "documento do aviso fica guardado inteiro: ${caso.nome}"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "documento pequeno também é guardado (um txt de poucas letras não é lixo)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "nome do cliente nunca vira caminho, e conteúdo ativo vira arquivo comum"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "documento com legenda e dentro de mensagem temporária mantém nome e tipo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "link do WhatsApp é cifrado: documento não é baixado dele nem guardado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "documento baixado por outro link passa pela conferência da assinatura"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "recusa do armazenamento é o motivo que fica, mesmo com outras tentativas depois"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "imagem, áudio e vídeo continuam com o mesmo caminho e tipo de antes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "arquivo não guardado marca a mensagem, sem apagar o que já havia, e avisa cada administrador"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "no mesmo dia só a contagem muda: não nasce outro aviso"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "reenvio do aviso não marca mensagem que já tem o arquivo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "falha ao avisar não derruba o recebimento da mensagem"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+    "name": "o dia é o da empresa e o texto não traz nome, telefone nem conteúdo"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
     "name": "L-02: buttonsResponseMessage v2 devolve o rótulo do botão"
    },
@@ -255440,6 +255636,82 @@
     "name": "E26 (reconexao): corrida de retry nao duplica o alerta de reconexao no War Room"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.aviso-repetido.test.ts",
+    "name": "${direcao}: guardou, repetiu e falhou — o endereço guardado fica, sem marca nem aviso"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.aviso-repetido.test.ts",
+    "name": "${direcao}: falhou, repetiu e guardou — entra o endereço e sai a marca, o resto fica"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "texto em modelo com botões (empresa pela API oficial) entra com o texto que o celular mostra"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "produto e pedido do catálogo entram com nome e recado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "imagem, áudio, vídeo e documento dentro de invólucro novo entram como o que são"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "o que ninguém entende entra como não reconhecida, com o bruto guardado e sem acionar robô"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "aviso repetido da mensagem não reconhecida não cria outra"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "aviso técnico do protocolo não vira linha na conversa nem falha"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "invólucro de nome desconhecido vale pelo que tem dentro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "texto que acompanha aviso técnico não se perde"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "mensagem sem nada dentro fica na lista de falhas, sem linha fantasma"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "remetente só com LID já conhecido entra direto na conversa do telefone"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "LID sem telefone: o texto espera inteiro e entra, na hora original, quando o telefone aparece"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "se nem a espera couber, o servidor do WhatsApp é avisado para reenviar"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "grupo continua fora, sem encher a lista de falhas"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "bruto grande demais guarda só os nomes dos nós"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "a mensagem já está gravada quando o anexo começa a ser guardado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "arquivo pesado é marcado antes de tentar, e a marca sai quando ele fica guardado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+    "name": "aviso que chegou sem o anexo por ser grande: a mensagem entra marcada e nada é baixado de novo"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts",
     "name": "F58: DELIVERY_ACK nosso resolve o ITEM da fila (sem p_event)"
    },
@@ -255714,6 +255986,26 @@
    {
     "file": "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
     "name": "IA-139: recorte por período mantém a conversa que já caiba no teto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+    "name": "tira o anexo e mantém o resto, onde quer que o pedaço corte"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+    "name": "mais de um anexo, anexo vazio e aviso sem anexo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+    "name": "aviso normal passa intacto; só o que passa do limite é cortado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+    "name": "60 MB em fluxo, sem segurar o anexo na memória"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+    "name": "sem content-length: o pequeno chega inteiro e o grande é cortado do mesmo jeito"
    },
    {
     "file": "supabase/functions/_shared/__tests__/media-egress.test.ts",
@@ -262122,6 +262414,14 @@
    {
     "file": "supabase/functions/migrate-media-storage/__tests__/index.test.ts",
     "name": "(6) política: aceita subdomínio do CDN e recusa host parecido"
+   },
+   {
+    "file": "supabase/functions/migrate-media-storage/__tests__/index.test.ts",
+    "name": "(7) documento não é baixado do link cifrado do WhatsApp nem perde o link"
+   },
+   {
+    "file": "supabase/functions/migrate-media-storage/__tests__/index.test.ts",
+    "name": "(8) imagem cifrada não é guardada como imagem"
    },
    {
     "file": "supabase/functions/multiplix-audience/index.test.ts",
@@ -270638,6 +270938,10 @@
    {
     "file": "supabase/functions/_shared/evolution-webhook-handlers.ts",
     "call": "notify"
+   },
+   {
+    "file": "supabase/functions/_shared/media-not-stored.ts",
+    "call": "notifyAdmins"
    },
    {
     "file": "supabase/functions/_shared/messaging/evolution-go.ts",
@@ -298902,6 +299206,14 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/_shared/lid-held-messages.ts",
+    "limit": "1"
+   },
+   {
+    "file": "supabase/functions/_shared/lid-held-messages.ts",
+    "limit": "50"
+   },
+   {
     "file": "supabase/functions/ai-auto-tag/index.ts",
     "limit": "20"
    },
@@ -301625,6 +301937,7 @@
       "escreve:src/components/permissions/PermissionMatrix.tsx",
       "escreve:src/hooks/system/usePermissions.ts",
       "filtra:src/components/talkx/useCampaignEditor.ts",
+      "filtra:supabase/functions/_shared/media-not-stored.ts",
       "filtra:supabase/functions/ai-auto-tag/index.ts",
       "filtra:supabase/functions/create-user/index.ts",
       "filtra:supabase/functions/send-rate-limit-alert/index.ts",
@@ -302827,6 +303140,9 @@
      ],
      "reauth_required": [
       "compara:supabase/functions/_shared/gmail-helpers.ts"
+     ],
+     "nao_guardado": [
+      "escreve:supabase/functions/_shared/media-not-stored.ts"
      ],
      "falhou": [
       "escreve:supabase/functions/_shared/pode-fechar.ts"
@@ -331799,6 +332115,13 @@
     "msg": "valor `request_error` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/functions/_shared/ai-usage.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `nao_guardado` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/_shared/media-not-stored.ts"
     ]
    },
    {
@@ -462088,7 +462411,7 @@
   },
   "supabase/functions/_shared/evolution-go-adapter.ts": {
    "path": "supabase/functions/_shared/evolution-go-adapter.ts",
-   "lines": 379,
+   "lines": 385,
    "exports": [
     "function splitGoJid",
     "function inferGoReceiptFromMe",
@@ -462350,9 +462673,17 @@
   },
   "supabase/functions/_shared/evolution-media.ts": {
    "path": "supabase/functions/_shared/evolution-media.ts",
-   "lines": 323,
+   "lines": 483,
    "exports": [
     "function isValidMediaBytes",
+    "interface MediaHint",
+    "interface MediaFailure",
+    "interface PersistMediaOptions",
+    "function documentContentType",
+    "function documentExtension",
+    "function documentHint",
+    "function isWhatsAppEncryptedUrl",
+    "function documentBytesMatch",
     "function persistMediaToStorage",
     "function persistBase64Media",
     "function persistMediaViaApi",
@@ -462362,6 +462693,12 @@
    "env": [
     "EVOLUTION_API_KEY",
     "EVOLUTION_API_URL"
+   ],
+   "params": [
+    {
+     "name": "OCTET_STREAM",
+     "value": "'application/octet-stream'"
+    }
    ],
    "doc": "Shared media persistence helpers for Evolution API functions"
   },
@@ -462587,7 +462924,7 @@
   },
   "supabase/functions/_shared/evolution-types.ts": {
    "path": "supabase/functions/_shared/evolution-types.ts",
-   "lines": 104,
+   "lines": 106,
    "exports": [
     "type EvolutionRow",
     "interface EvolutionDbError",
@@ -462947,7 +463284,7 @@
   },
   "supabase/functions/_shared/evolution-webhook-messages.ts": {
    "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "lines": 1687,
+   "lines": 1778,
    "exports": [
     "interface InboundResult",
     "interface OptOutKeyword",
@@ -463059,8 +463396,12 @@
      "op": "update"
     },
     {
-     "table": "contact_identity_map",
-     "op": "upsert"
+     "table": "messages",
+     "op": "select"
+    },
+    {
+     "table": "messages",
+     "op": "update"
     },
     {
      "table": "contacts",
@@ -463115,6 +463456,7 @@
      "created_at",
      "external_id",
      "id",
+     "media_meta",
      "message_type",
      "sender",
      "status",
@@ -463189,6 +463531,10 @@
     "SUPABASE_URL"
    ],
    "params": [
+    {
+     "name": "HEAVY_BASE64_CHARS",
+     "value": "28"
+    },
     {
      "name": "OPT_OUT_ACCENTS",
      "value": "\"áàâãäåéèêëíìîïóòôõöúùûüçñýÁÀÂÃÄÅÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇÑÝ\""
@@ -463285,10 +463631,10 @@
     "lança: a resposta automática não pode derrubar o webhook.",
     "2. com fila na regra de roteamento da conexão, vai para essa fila pelo",
     "3. sem regra de fila, a conversa volta para a espera sem dono (`open`), que é",
+    "memória da função, e a mensagem do cliente não pode ir junto. Repetição do aviso mantém o endereço",
     "PK-09: carteira por regra no contato que CHEGA. A tela da carteira promete",
     "anunciar envio. Um 4xx/5xx não pode virar \"Confirmacao enviada\" no log:",
-    "(o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode",
-    "* Grava `failed` SOMENTE se a linha ainda estiver em `processing`."
+    "(o contato acabou de pedir para sair). NUNCA lança: falha aqui não pode"
    ],
    "doc": "Message-specific handlers for evolution-webhook: incoming, outgoing, sticker, transcription",
    "temporal": [
@@ -463881,6 +464227,104 @@
     "as palavras com AND: \"Oi, qual o prazo de entrega para São Paulo?\" exigia"
    ]
   },
+  "supabase/functions/_shared/large-webhook-body.ts": {
+   "path": "supabase/functions/_shared/large-webhook-body.ts",
+   "lines": 80,
+   "exports": [
+    "const LARGE_BODY_BYTES",
+    "const REMOVED_ATTACHMENT",
+    "function stripBase64",
+    "function withoutLargeAttachment"
+   ],
+   "params": [
+    {
+     "name": "LARGE_BODY_BYTES",
+     "value": "40"
+    },
+    {
+     "name": "REMOVED_ATTACHMENT",
+     "value": "\"anexo-grande-demais\""
+    },
+    {
+     "name": "QUOTE",
+     "value": "0"
+    }
+   ],
+   "rule_comments": [
+    "Acima do limite o aviso é lido em fluxo e o anexo fica de fora: a mensagem entra, e quem guarda",
+    "imediata. Sem ele, o corpo é lido até o limite e só então se decide — nunca se confia que é pequeno."
+   ],
+   "doc": "O servidor do WhatsApp manda o arquivo dentro do aviso, em base64. Com arquivo grande (arte, PDF de catálogo) a função estourava a memória ao ler o aviso inteiro e a mensagem sumia junto com o anexo. Acima do limite o aviso é lido em fluxo e o anexo fica de fora: a mensagem entra, e quem guarda mídi …"
+  },
+  "supabase/functions/_shared/lid-held-messages.ts": {
+   "path": "supabase/functions/_shared/lid-held-messages.ts",
+   "lines": 91,
+   "exports": [
+    "const HELD_REASON",
+    "function isHeldMessage",
+    "function phoneFromKnownLid",
+    "function holdLidMessage",
+    "function deliverHeldMessages",
+    "function learnLid",
+    "function forgetLearnedLids"
+   ],
+   "tables": [
+    {
+     "table": "contact_identity_map",
+     "op": "select"
+    },
+    {
+     "table": "webhook_failures",
+     "op": "select"
+    },
+    {
+     "table": "webhook_failures",
+     "op": "select"
+    },
+    {
+     "table": "webhook_failures",
+     "op": "update"
+    },
+    {
+     "table": "contact_identity_map",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "contact_identity_map": [
+     "jid",
+     "lid"
+    ],
+    "webhook_failures": [
+     "endpoint",
+     "external_id",
+     "id",
+     "replay_payload",
+     "resolved"
+    ]
+   },
+   "rpc": [
+    "ingest_inbound_message"
+   ],
+   "params": [
+    {
+     "name": "HELD_REASON",
+     "value": "\"remetente so com identificador interno, sem telefone\""
+    },
+    {
+     "name": "LEARNED_LIMIT",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "não há contato, e a conversa certa não pode ser adivinhada. A mensagem inteira espera em"
+   ],
+   "doc": "Mensagem de quem chega só com o identificador interno do WhatsApp (LID), sem telefone. Sem telefone não há contato, e a conversa certa não pode ser adivinhada. A mensagem inteira espera em `webhook_failures.replay_payload` (tabela que só o servidor lê) e entra na conversa, na hora original, assim qu …",
+   "pagination": [
+    "1",
+    "50"
+   ]
+  },
   "supabase/functions/_shared/media-egress.ts": {
    "path": "supabase/functions/_shared/media-egress.ts",
    "lines": 258,
@@ -463918,6 +464362,111 @@
     "completas, mesma regra do item 2) e `MEDIA_EGRESS_ALLOWED_HOSTS`",
     "permitido não pode empurrar o download para um destino bloqueado. O corpo é",
     "(whatsapp.net.evil.com) são rejeitados na validação de destino."
+   ]
+  },
+  "supabase/functions/_shared/media-not-stored.ts": {
+   "path": "supabase/functions/_shared/media-not-stored.ts",
+   "lines": 172,
+   "exports": [
+    "const STORED_FILE_META_KEY",
+    "const NOT_STORED_STATUS",
+    "interface MediaMessageRef",
+    "interface NotStoredMedia",
+    "function isStoredMediaUrl",
+    "function withoutNotStoredMark",
+    "function findStoredMediaUrl",
+    "function confirmStoredMedia",
+    "function businessDay",
+    "function notStoredMessage",
+    "function markNotStored",
+    "function registerNotStoredMedia"
+   ],
+   "tables": [
+    {
+     "table": "messages",
+     "op": "select"
+    },
+    {
+     "table": "messages",
+     "op": "ref"
+    },
+    {
+     "table": "messages",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "notifications",
+     "op": "insert"
+    },
+    {
+     "table": "notifications",
+     "op": "update"
+    },
+    {
+     "table": "messages",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "messages": [
+     "created_at",
+     "external_id",
+     "id",
+     "media_meta",
+     "media_url",
+     "sender",
+     "whatsapp_connection_id"
+    ],
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
+    "notifications": [
+     "dedupe_key",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "administradores: ${adminsError.code ?? ",
+    "aviso: ${error.code ?? ",
+    "aviso: ${updateError.code ?? ",
+    "contagem: ${countError.code ?? ",
+    "marca: ${markError.code ?? ",
+    "mensagem: ${error.code ?? ",
+    "mensagem: ${updateError.code ?? "
+   ],
+   "params": [
+    {
+     "name": "NOT_STORED_STATUS",
+     "value": "\"nao_guardado\""
+    },
+    {
+     "name": "NOTIFICATION_TYPE",
+     "value": "\"media_not_stored\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "nao_guardado",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
+    }
+   ],
+   "doc": "Mídia recebida que não ficou guardada no Storage. De setembro a dezembro de 2026 o bucket recusou todo documento recebido e ninguém soube: o erro só ia para o log e a mensagem ficava com o link temporário do WhatsApp, que vence em semanas. Aqui a falha deixa rastro em dois lugares: * `messages.media …",
+   "temporal": [
+    "const day = new Date(now.getTime() - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);"
+   ],
+   "side_effects": [
+    "notifyAdmins"
    ]
   },
   "supabase/functions/_shared/multiplix-content.ts": {
@@ -465547,6 +466096,32 @@
     }
    ]
   },
+  "supabase/functions/_shared/unread-message-kinds.ts": {
+   "path": "supabase/functions/_shared/unread-message-kinds.ts",
+   "lines": 164,
+   "exports": [
+    "const ORIGINAL_META_KEY",
+    "function openEnvelopes",
+    "type UnreadMessage",
+    "function classifyUnreadMessage",
+    "function originalRecord"
+   ],
+   "params": [
+    {
+     "name": "KEEP_CLOSED",
+     "value": "\"documentWithCaptionMessage\""
+    },
+    {
+     "name": "MAX_STRING",
+     "value": "4"
+    },
+    {
+     "name": "MAX_RAW",
+     "value": "48"
+    }
+   ],
+   "doc": "Mensagem que o interpretador não entende. O WhatsApp cria tipos novos o tempo todo (produto do catálogo, pedido, convite, evento, visualização única…) e o webhook descartava tudo que viesse sem texto conhecido: o cliente escreveu, e ninguém no Zapp ficou sabendo. Aqui cada mensagem tem um destino de …"
+  },
   "supabase/functions/_shared/validation.cors.test.ts": {
    "path": "supabase/functions/_shared/validation.cors.test.ts",
    "lines": 48,
@@ -465713,7 +466288,7 @@
   },
   "supabase/functions/_shared/webhook-dead-letter.ts": {
    "path": "supabase/functions/_shared/webhook-dead-letter.ts",
-   "lines": 163,
+   "lines": 175,
    "exports": [
     "const WEBHOOK_DEAD_LETTER_ENDPOINT",
     "type FailureKind",
@@ -465723,6 +466298,7 @@
     "function buildDeadLetterSnapshot",
     "function payloadSha256",
     "interface ReplayArgs",
+    "interface HeldLidArgs",
     "interface DeadLetterInput",
     "function buildDeadLetterRow",
     "function recordWebhookFailure"
@@ -466721,6 +467297,30 @@
     "maskJidForLog nunca devolve o número completo e preserva só o domínio"
    ]
   },
+  "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+   "lines": 206,
+   "is_test": true,
+   "errors": [
+    "fora do ar"
+   ],
+   "doc": "Documento recebido pelo WhatsApp: fica guardado inteiro, com o tipo e a extensão certos, e nunca cifrado. Quando não fica guardado, a mensagem é marcada e o administrador é avisado.",
+   "tests": [
+    "documento do aviso fica guardado inteiro: ${caso.nome}",
+    "documento pequeno também é guardado (um txt de poucas letras não é lixo)",
+    "nome do cliente nunca vira caminho, e conteúdo ativo vira arquivo comum",
+    "documento com legenda e dentro de mensagem temporária mantém nome e tipo",
+    "link do WhatsApp é cifrado: documento não é baixado dele nem guardado",
+    "documento baixado por outro link passa pela conferência da assinatura",
+    "recusa do armazenamento é o motivo que fica, mesmo com outras tentativas depois",
+    "imagem, áudio e vídeo continuam com o mesmo caminho e tipo de antes",
+    "arquivo não guardado marca a mensagem, sem apagar o que já havia, e avisa cada administrador",
+    "no mesmo dia só a contagem muda: não nasce outro aviso",
+    "reenvio do aviso não marca mensagem que já tem o arquivo",
+    "falha ao avisar não derruba o recebimento da mensagem",
+    "o dia é o da empresa e o texto não traz nome, telefone nem conteúdo"
+   ]
+  },
   "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts": {
    "path": "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
    "lines": 97,
@@ -467036,6 +467636,50 @@
     "E26 (reconexao): corrida de retry nao duplica o alerta de reconexao no War Room"
    ]
   },
+  "supabase/functions/_shared/__tests__/evolution-webhook.aviso-repetido.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/evolution-webhook.aviso-repetido.test.ts",
+   "lines": 97,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LINK",
+     "value": "\"https://mmg.whatsapp.net/v/t62.7119-24/1_n.enc?oe=6950\""
+    }
+   ],
+   "rule_comments": [
+    "Mesma regra da função do banco: a repetição troca media_url pelo que receber."
+   ],
+   "doc": "O servidor do WhatsApp repete o aviso da mesma mensagem. O resultado final tem de ser o melhor das tentativas: arquivo guardado uma vez não volta a ser link, e a marca de \"não guardado\" sai quando uma repetição consegue guardar. Roda o webhook de verdade contra banco e Storage em memória.",
+   "tests": [
+    "${direcao}: guardou, repetiu e falhou — o endereço guardado fica, sem marca nem aviso",
+    "${direcao}: falhou, repetiu e guardou — entra o endereço e sai a marca, o resto fica"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+   "lines": 263,
+   "is_test": true,
+   "doc": "Mensagem de cliente não some. Percorre o caminho real: aviso do servidor em Go → tradução → interpretação → gravação, contra banco em memória. Cada tipo tem de terminar na conversa, na lista de falhas ou (aviso técnico do protocolo) no log com o nome.",
+   "tests": [
+    "texto em modelo com botões (empresa pela API oficial) entra com o texto que o celular mostra",
+    "produto e pedido do catálogo entram com nome e recado",
+    "imagem, áudio, vídeo e documento dentro de invólucro novo entram como o que são",
+    "o que ninguém entende entra como não reconhecida, com o bruto guardado e sem acionar robô",
+    "aviso repetido da mensagem não reconhecida não cria outra",
+    "aviso técnico do protocolo não vira linha na conversa nem falha",
+    "invólucro de nome desconhecido vale pelo que tem dentro",
+    "texto que acompanha aviso técnico não se perde",
+    "mensagem sem nada dentro fica na lista de falhas, sem linha fantasma",
+    "remetente só com LID já conhecido entra direto na conversa do telefone",
+    "LID sem telefone: o texto espera inteiro e entra, na hora original, quando o telefone aparece",
+    "se nem a espera couber, o servidor do WhatsApp é avisado para reenviar",
+    "grupo continua fora, sem encher a lista de falhas",
+    "bruto grande demais guarda só os nomes dos nós",
+    "a mensagem já está gravada quando o anexo começa a ser guardado",
+    "arquivo pesado é marcado antes de tentar, e a marca sai quando ele fica guardado",
+    "aviso que chegou sem o anexo por ser grande: a mensagem entra marcada e nada é baixado de novo"
+   ]
+  },
   "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts": {
    "path": "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts",
    "lines": 142,
@@ -467265,6 +467909,22 @@
     "IA-139: texto continua inalterado",
     "IA-139: recorte por período enriquece o áudio com a transcrição",
     "IA-139: recorte por período mantém a conversa que já caiba no teto"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/large-webhook-body.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "doc": "Aviso com arquivo grande: a mensagem tem de sobrar inteira, só sem o anexo.",
+   "tests": [
+    "tira o anexo e mantém o resto, onde quer que o pedaço corte",
+    "mais de um anexo, anexo vazio e aviso sem anexo",
+    "aviso normal passa intacto; só o que passa do limite é cortado",
+    "60 MB em fluxo, sem segurar o anexo na memória",
+    "sem content-length: o pequeno chega inteiro e o grande é cortado do mesmo jeito"
+   ],
+   "side_effects": [
+    "enqueue("
    ]
   },
   "supabase/functions/_shared/__tests__/media-egress.test.ts": {
@@ -475527,7 +476187,7 @@
   },
   "supabase/functions/evolution-webhook/index.ts": {
    "path": "supabase/functions/evolution-webhook/index.ts",
-   "lines": 366,
+   "lines": 367,
    "exports": [
     "interface EvolutionWebhookDeps",
     "function handleEvolutionWebhook"
@@ -478095,7 +478755,7 @@
   },
   "supabase/functions/migrate-media-storage/index.ts": {
    "path": "supabase/functions/migrate-media-storage/index.ts",
-   "lines": 378,
+   "lines": 392,
    "exports": [
     "const MIGRATION_MEDIA_HOSTS",
     "const MIGRATION_MEDIA_MAX_BYTES",
@@ -478192,9 +478852,10 @@
   },
   "supabase/functions/migrate-media-storage/__tests__/index.test.ts": {
    "path": "supabase/functions/migrate-media-storage/__tests__/index.test.ts",
-   "lines": 252,
+   "lines": 269,
    "is_test": true,
    "errors": [
+    "${label}: esperado ${expected}, veio ${actual}",
     "tabela inesperada: ${table}"
    ],
    "doc": "R2-API-0XX (P0) — provas do handler real de migrate-media-storage. Estes testes são OFFLINE: o client do chamador, o client service-role, o fetcher de mídia e o rate limiter são INJETADOS. Nada toca banco, Storage, CDN nem env. O que se prova é o CONTRATO do handler: (1) host fora da política (`http …",
@@ -478204,7 +478865,9 @@
     "(3) supervisor recebe 403 sem download e sem consulta",
     "(4) segunda execução simultânea do mesmo admin é recusada (429)",
     "(5) execução grava audit_logs com ator e contagens, sem URL",
-    "(6) política: aceita subdomínio do CDN e recusa host parecido"
+    "(6) política: aceita subdomínio do CDN e recusa host parecido",
+    "(7) documento não é baixado do link cifrado do WhatsApp nem perde o link",
+    "(8) imagem cifrada não é guardada como imagem"
    ],
    "uses_service_role": true
   },
@@ -480746,7 +481409,7 @@
   },
   "supabase/functions/recover-message-media/index.ts": {
    "path": "supabase/functions/recover-message-media/index.ts",
-   "lines": 313,
+   "lines": 314,
    "exports": [
     "const RECOVERY_COOLDOWN_MS",
     "const RECOVERABLE_MEDIA_TYPES",
@@ -484515,7 +485178,7 @@
   },
   "supabase/functions/webhook-replay/index.ts": {
    "path": "supabase/functions/webhook-replay/index.ts",
-   "lines": 177,
+   "lines": 190,
    "exports": [
     "const MAX_REPLAY_BATCH",
     "interface WebhookReplayDeps",
@@ -495466,10 +496129,38 @@
   }
  },
  "git": {
-  "sha": "04fcf6432abea75bba45e7cf8cd0d3ac12fcadb0",
+  "sha": "478dcf68259c13a5d345dce48e600560766947c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "478dcf68",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(whatsapp): mensagem recebida entra sempre na conversa, com ou sem anexo (#4668)",
+    "files": [
+     "ESTADO.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+     "supabase/functions/_shared/__tests__/evolution-webhook.aviso-repetido.test.ts",
+     "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+     "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+     "supabase/functions/_shared/evolution-go-adapter.ts",
+     "supabase/functions/_shared/evolution-media.ts",
+     "supabase/functions/_shared/evolution-types.ts",
+     "supabase/functions/_shared/evolution-webhook-messages.ts",
+     "supabase/functions/_shared/large-webhook-body.ts",
+     "supabase/functions/_shared/lid-held-messages.ts",
+     "supabase/functions/_shared/media-not-stored.ts",
+     "supabase/functions/_shared/unread-message-kinds.ts",
+     "supabase/functions/_shared/webhook-dead-letter.ts",
+     "supabase/functions/evolution-webhook/index.ts",
+     "supabase/functions/migrate-media-storage/__tests__/index.test.ts",
+     "supabase/functions/migrate-media-storage/index.ts",
+     "supabase/functions/recover-message-media/index.ts",
+     "supabase/functions/webhook-replay/index.ts"
+    ]
+   },
    {
     "sha": "04fcf643",
     "date": "2026-12-27",
@@ -495973,27 +496664,28 @@
      "scripts/ci/freio-atualizacoes.mjs",
      "scripts/ci/freio-atualizacoes.unit.mjs"
     ]
-   },
-   {
-    "sha": "5436b16f",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(rotas): SLA e filas exigem o mesmo papel do menu (#4596)",
-    "files": [
-     "inventario/estado/rotas.json",
-     "src/routes/AppRoutes.tsx",
-     "src/routes/__tests__/AppRoutes.papeis.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    4
+   ],
+   [
+    "ESTADO.md",
+    3
+   ],
    [
     "docs/DB-INVENTORY.md",
     3
    ],
    [
-    "supabase/deployment-manifest.json",
-    3
+    "supabase/functions/recover-message-media/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/webhook-replay/index.ts",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -496013,10 +496705,6 @@
    ],
    [
     "tests/contracts/edge-validation-coverage.contract.test.ts",
-    2
-   ],
-   [
-    "ESTADO.md",
     2
    ],
    [
@@ -496056,15 +496744,7 @@
     2
    ],
    [
-    "src/routes/AppRoutes.tsx",
-    2
-   ],
-   [
-    "scripts/ci/README.md",
-    1
-   ],
-   [
-    "scripts/ci/ci-gate.unit.mjs",
+    "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
     1
    ]
   ]

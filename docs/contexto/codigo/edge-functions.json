@@ -73,6 +73,7 @@
   "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
   "supabase/functions/_shared/__tests__/evolution-go-routes.test.ts",
   "supabase/functions/_shared/__tests__/evolution-helpers-phone-status.test.ts",
+  "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
   "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
   "supabase/functions/_shared/__tests__/evolution-message-id.test.ts",
   "supabase/functions/_shared/__tests__/evolution-presence-group-typing.test.ts",
@@ -89,6 +90,8 @@
   "supabase/functions/_shared/__tests__/evolution-webhook-messages.test.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-qr-attempts.test.ts",
   "supabase/functions/_shared/__tests__/evolution-webhook-reconnect-dedupe.test.ts",
+  "supabase/functions/_shared/__tests__/evolution-webhook.aviso-repetido.test.ts",
+  "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
   "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts",
   "supabase/functions/_shared/__tests__/fake-evolution.test.ts",
   "supabase/functions/_shared/__tests__/fake-evolution.ts",
@@ -101,6 +104,7 @@
   "supabase/functions/_shared/__tests__/gmail-reauth-required.test.ts",
   "supabase/functions/_shared/__tests__/gmail-send-schema.test.ts",
   "supabase/functions/_shared/__tests__/ia139-anexos-contexto.test.ts",
+  "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
   "supabase/functions/_shared/__tests__/media-egress.test.ts",
   "supabase/functions/_shared/__tests__/messaging-errors.test.ts",
   "supabase/functions/_shared/__tests__/messaging-evolution-go.test.ts",
@@ -211,7 +215,10 @@
   "supabase/functions/_shared/instance_pause.ts",
   "supabase/functions/_shared/kb-search.test.ts",
   "supabase/functions/_shared/kb-search.ts",
+  "supabase/functions/_shared/large-webhook-body.ts",
+  "supabase/functions/_shared/lid-held-messages.ts",
   "supabase/functions/_shared/media-egress.ts",
+  "supabase/functions/_shared/media-not-stored.ts",
   "supabase/functions/_shared/messaging/__tests__/eligibility.test.ts",
   "supabase/functions/_shared/messaging/__tests__/index.test.ts",
   "supabase/functions/_shared/messaging/__tests__/media.test.ts",
@@ -280,6 +287,7 @@
   "supabase/functions/_shared/talkx-resume-policy.ts",
   "supabase/functions/_shared/talkx-tracking-token.ts",
   "supabase/functions/_shared/talkx-window.ts",
+  "supabase/functions/_shared/unread-message-kinds.ts",
   "supabase/functions/_shared/validation.cors.test.ts",
   "supabase/functions/_shared/validation.degraded.test.ts",
   "supabase/functions/_shared/validation.logger.test.ts",
@@ -2036,7 +2044,7 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 366,
+   "linhas": 367,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -2067,6 +2075,7 @@
     "evolution-webhook-handlers.ts",
     "evolution-webhook-messages.ts",
     "hmac-validation.ts",
+    "large-webhook-body.ts",
     "qr-attempts.ts",
     "schemas.ts",
     "validation.ts"
@@ -2685,7 +2694,7 @@
    "nome": "migrate-media-storage",
    "entrada": "supabase/functions/migrate-media-storage/index.ts",
    "arquivos": 1,
-   "linhas": 378,
+   "linhas": 392,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2707,6 +2716,7 @@
     "pps.whatsapp.net"
    ],
    "usa_shared": [
+    "evolution-media.ts",
     "evolution-send.ts",
     "media-egress.ts",
     "validation.ts"
@@ -3017,7 +3027,7 @@
    "nome": "recover-message-media",
    "entrada": "supabase/functions/recover-message-media/index.ts",
    "arquivos": 1,
-   "linhas": 313,
+   "linhas": 314,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3037,6 +3047,7 @@
     "evolution-media.ts",
     "evolution-send.ts",
     "evolution-types.ts",
+    "media-not-stored.ts",
     "request-contracts.ts",
     "validation.ts"
    ],
@@ -3817,7 +3828,7 @@
    "nome": "webhook-replay",
    "entrada": "supabase/functions/webhook-replay/index.ts",
    "arquivos": 1,
-   "linhas": 177,
+   "linhas": 190,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -3840,6 +3851,8 @@
    "usa_shared": [
     "contract-kit.ts",
     "evolution-control-authz.ts",
+    "evolution-types.ts",
+    "lid-held-messages.ts",
     "request-contracts.ts",
     "validation.ts",
     "webhook-dead-letter.ts"

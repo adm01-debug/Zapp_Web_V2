@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "04fcf6432abea75bba45e7cf8cd0d3ac12fcadb0",
+  "commit": "478dcf68259c13a5d345dce48e600560766947c9",
   "branch": "main",
-  "data_commit": "2026-12-27T22:33:06Z",
+  "data_commit": "2026-12-28T21:20:44Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "478dcf68",
+    "data": "2026-12-28",
+    "assunto": "fix(whatsapp): mensagem recebida entra sempre na conversa, com ou sem anexo (#4668)"
+   },
    {
     "sha": "04fcf643",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "b45166db",
     "data": "2026-12-27",
     "assunto": "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)"
-   },
-   {
-    "sha": "8c4211cd",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): destrava a main (teste do anexo e 80 KB a menos no pacote) (#4644)"
    }
   ],
-  "arquivos_mudados_7d": 793,
+  "arquivos_mudados_7d": 688,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 281
+    "mudancas": 294
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15712,
-  "arquivos_codigo": 5777,
-  "linhas_codigo": 1061987,
+  "arquivos_total": 15720,
+  "arquivos_codigo": 5785,
+  "linhas_codigo": 1063456,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1322,
   "cron_jobs": 57,
-  "testes": 3188,
+  "testes": 3192,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -843,8 +843,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 519,
-   "linhas": 154951
+   "arquivos": 527,
+   "linhas": 156420
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -886,7 +886,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "linhas": 1687
+   "linhas": 1778
   },
   {
    "arquivo": "src/components/multiplix/MultiplixView.tsx",
@@ -971,7 +971,7 @@
  ],
  "qualidade": {
   "any": 435,
-  "console_log": 524,
+  "console_log": 525,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 53,
