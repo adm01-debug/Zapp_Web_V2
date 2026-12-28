@@ -1444,11 +1444,6 @@ export async function handleIncomingMessage(
       .eq('id', tx.message_id);
     if (mediaMetaErr) console.warn('[INCOMING] caption/media_filename nao gravados:', mediaMetaErr.code);
   }
-  if (notStored) {
-    await registerNotStoredMedia(supabase, {
-      connectionId: connection.id, externalId: key.id, sender: 'contact', messageType, reason: notStored.reason,
-    });
-  }
   // X030: opt-out por palavra configurada (talkx_optout_keywords, casada com a
   // MESMA normalização da RPC) OU por resposta de botão/lista com id
   // `talkx_optout` (X064). Avaliado só para mensagem recebida (nunca a nossa).
