@@ -53,13 +53,16 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
 
 ## Regras de migration
 
-1. **Como o DDL entra em produção:** depois do merge, por `db_query` do MCP oficial, com o DDL e o
-   `INSERT` no ledger na **mesma** chamada (1 transação) e `RETURNING` não-vazio como guarda. Gere o
-   SQL exato com `node scripts/db-audit/register-migration.mjs <arquivo.sql>` (dry-run) — nunca
-   transcreva à mão. O `.github/workflows/db-migrate.yml` (dry-run + hash SHA-256 + aprovação no
-   environment `producao-ddl`) é o caminho com aprovação humana; se usar, `apply=false` primeiro,
-   depois `apply=true` com o `confirm_runtime_sha256` do dry-run, e se outra sessão aplicar DDL no
-   meio, repita o dry-run. **NÃO VERIFICADO ponta a ponta:** a falha de 31/10 (`Cannot find project
+1. **Como o DDL entra em produção:** só pelo `.github/workflows/db-migrate.yml`, depois do merge, e só
+   quem dispara é o coordenador do ecossistema (`claude/joaquim-x`), com a mudança listada em
+   `LIBERACOES.md` (pasta de coordenação) e aviso dele antes. A aprovação no environment
+   `producao-ddl` é do dono. **O `db_query` do MCP fica para leitura:** não aplica DDL nem grava no
+   ledger, nem quando o SQL sai do `register-migration.mjs` (que serve para gerar e conferir).
+   Sequência: `apply=false` primeiro; depois `apply=true` com o `confirm_runtime_sha256` do dry-run.
+   O hash cobre estrutura, arquivo e commit: se algo mudar no banco ou entrar na `main` no meio,
+   repita o dry-run. O workflow recusa quando há mais de uma pendente ou quando o ledger tem versão
+   sem arquivo no repositório; por isso, uma migration por vez.
+   **NÃO VERIFICADO ponta a ponta:** a falha de 31/10 (`Cannot find project
    ref`) foi corrigida com `db push --db-url` e a execução de 01/11 recusou corretamente (migrations
    fora do ledger), mas nenhuma execução verde com `apply=true` foi observada desde a correção — confira
    o último run antes de contar com ele. Ele conecta como `postgres`, que não é superuser: `REVOKE` de
@@ -77,7 +80,7 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
    Para reservar de forma atômica: `SELECT supabase_migrations.reserve_migration_version('<sessao>', '<motivo>')`
    (pega o maior entre ledger e reservas e soma `10000`). `INSERT ... ON CONFLICT DO NOTHING` sempre
    com `RETURNING`/SELECT de conferência — `DO NOTHING` já mascarou colisão.
-3. Toda mudança de DDL = arquivo em `supabase/migrations/` + registro no ledger +
+3. Toda mudança de DDL = arquivo em `supabase/migrations/` + registro no ledger (feito pelo workflow) +
    `supabase/schema-catalog.json` atualizado + `scripts/db-audit/known-violations.json` se o guard mudar.
 4. Validação de fechamento: `node scripts/db-audit/supabase-usage-guard.mjs` exit 0 (`novas: 0`) +
    paridade arquivos↔registros (count + md5 dos prefixos).
@@ -89,7 +92,7 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco já causou
    produção). DDL aplicado fora desse fluxo vira drift: o `db-live-guard` acusa, o
    catálogo/`types.ts`/manifesto ficam errados até o próximo `types-sync`, e lacunas de segurança da
    migration só aparecem se alguém auditar de propósito.
-7. Ao registrar no ledger, `statements` é o SQL **real e completo**, um statement por elemento, sem `;`
+7. Quem registra no ledger é o workflow. `statements` é o SQL **real e completo**, um statement por elemento, sem `;`
    final e sem comentários — nunca resumo em prosa. Resumo obriga exceção `pinned-replay` em
    `migration-evidence.json` para sempre. Antes de registrar uma migration "ausente": confira também se
    a **mesma** função/tabela já está registrada sob outra versão (`SELECT version FROM

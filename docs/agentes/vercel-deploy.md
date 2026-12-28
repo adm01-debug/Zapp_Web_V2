@@ -6,8 +6,8 @@ Ler quando for confirmar um deploy, mexer em env vars do Vercel, domínio ou dep
 |---|---|
 | Projeto | `zapp-web-v2` — ID `prj_0YVZzeIOHS1uqWanwzDZ7lpzE1fb` (confirmado via `mcp__Vercel__get_project` em 13/12) |
 | Team | `promo-brindes-2027` (`team_MhzzrRgj5WOTw9VgJ1lmV9HD`) — a transferência do projeto saiu de `tipromos-projects` em 13/12; o projeto antigo `prj_J4wb8egzz8iL1CJnSOXJDtqnbvRp` não é mais o alvo |
-| Alias de projeto V2 | `https://zapp-web-v2-rosy.vercel.app` (único domínio do projeto novo; é o alvo do `front-release-targets.yml`). `https://zapp-web-v2.vercel.app` ficou no projeto antigo e segue como `FALLBACK_ORIGIN`/origem permitida em `supabase/functions/_shared/cors-origins.ts` |
-| Domínio principal | `https://zappweb.app.br` serve a **V3**, não este projeto (`/version.json` lá expõe contrato V3 com `gitSha`/`releaseId`; o alias acima expõe o contrato V2 com `buildId` igual ao SHA da `main`). O workflow `front-release-targets.yml` monitora as duas trilhas separadamente. |
+| Endereço da V2 | `https://app.zappweb.app.br` (é o alvo do `front-release-targets.yml`). O projeto novo também responde em `https://zapp-web-v2-rosy.vercel.app`. `https://zapp-web-v2.vercel.app` ficou no projeto antigo, pausado, e segue como `FALLBACK_ORIGIN`/origem permitida em `supabase/functions/_shared/cors-origins.ts` |
+| Domínio principal | `https://zappweb.app.br` serve a **V3**, não este projeto — endereço retirado do DNS em 16/12/2026, de propósito; o monitor diz RETIRADO até ele voltar (`/version.json` lá expõe contrato V3 com `gitSha`/`releaseId`; o alias acima expõe o contrato V2 com `buildId` igual ao SHA da `main`). O workflow `front-release-targets.yml` monitora as duas trilhas separadamente. |
 | Preview URL pattern | `https://zapp-web-v2-{hash}-promo-brindes-2027.vercel.app` (o antigo `https://zappwebv2-{hash}-juca1.vercel.app` continua permitido no CORS) |
 | Região | `iad1` |
 | Framework / build / output | Vite + React · `bun run build` · `dist/` · Node 24.x |
