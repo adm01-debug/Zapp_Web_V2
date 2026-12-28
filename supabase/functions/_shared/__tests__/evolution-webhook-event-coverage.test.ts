@@ -218,7 +218,12 @@ function iniciarSupabaseFalso() {
     // PostgREST falso: leitura devolve `null` (nenhuma linha), escrita devolve
     // `[]`. Nenhuma linha é devolvida de propósito: os handlers resolvem a
     // conexão da instância como ausente e retornam cedo, sem caminho de mídia.
-    const corpo = req.method === "GET" ? "null" : "[]";
+    // `whatsapp_connections` devolve uma conexao: sem ela toda instancia pareceria
+    // orfa e a guarda E32 (202 instancia-desconhecida) pararia o roteador antes
+    // de qualquer handler, que e justamente o que este teste enumera.
+    const corpo = url.pathname.endsWith("/whatsapp_connections")
+      ? JSON.stringify({ id: "conn-sl149" })
+      : req.method === "GET" ? "null" : "[]";
     return new Response(corpo, { status: 200, headers: { "content-type": "application/json" } });
   });
   const porta = (servidor.addr as Deno.NetAddr).port;

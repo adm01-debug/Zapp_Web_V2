@@ -28,6 +28,8 @@ interface FakeOpts {
   assignedTo?: string | null;
   /** Erro devolvido pela RPC de posse. */
   posseErro?: { code?: string; message?: string } | null;
+  /** Conexao devolvida por `whatsapp_connections`; `null` = instancia desconhecida. */
+  connectionId?: string | null;
 }
 
 function makeDb(rows: Row[], opts: FakeOpts = {}) {
@@ -66,7 +68,10 @@ function makeDb(rows: Row[], opts: FakeOpts = {}) {
         );
       };
       chain.maybeSingle = () => {
-        if (table === "whatsapp_connections") return { data: { id: "conn-1" }, error: null };
+        if (table === "whatsapp_connections") {
+          const id = opts.connectionId === undefined ? "conn-1" : opts.connectionId;
+          return { data: id === null ? null : { id }, error: null };
+        }
         if (table === "contacts") return { data: { id: "contact-1", assigned_to: opts.assignedTo ?? null }, error: null };
         if (table !== "messages") return { data: null, error: null };
         return { data: match()[0] ?? null, error: null };
