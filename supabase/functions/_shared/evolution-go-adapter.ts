@@ -222,6 +222,12 @@ export function translateGoPayload(payload: Record<string, unknown>): Record<str
       ...(str(msgNode.base64) ? { base64: msgNode.base64 } : {}),
       ...(str(msgNode.mediaUrl) ? { mediaUrl: msgNode.mediaUrl } : {}),
       ...(ts && Number.isFinite(ts) ? { messageTimestamp: ts } : {}),
+      // Conversa direta: o servidor troca o LID pelo telefone e deixa o LID em SenderAlt. É daqui que se
+      // aprende de quem é cada LID, para a mensagem que um dia chegar só com ele.
+      ...(info.IsFromMe !== true && info.IsGroup !== true && str(info.SenderAlt)?.endsWith('@lid')
+        ? { contactLid: str(info.SenderAlt)?.replace(/:\d+(?=@)/, '') } : {}),
+      // Visualização única: o servidor só avisa que existe (UnavailableType), sem o conteúdo.
+      ...(str(data.UnavailableType) ? { unavailableType: data.UnavailableType } : {}),
       source: 'evolution-go',
     };
   }
