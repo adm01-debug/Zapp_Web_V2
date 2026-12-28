@@ -337,7 +337,9 @@ ${probe('direto', C_DIRETO)}
 });
 
 test('mensagem do cliente abre o ciclo sem resposta; a resposta fecha o mesmo ciclo (I091)', () => {
-  const file = '20261226152000_sla_abre_ciclo_na_mensagem_do_cliente.sql';
+  const lote = path.join(MIGRATIONS_DIR, '20261227100000_lote_telas_que_voltam_a_funcionar.sql');
+  const parte = execFileSync('bash',
+    [path.join(REPO_ROOT, 'scripts/db-audit/parte-da-migration.sh'), lote, 'SLA_ABRE_CICLO'], { encoding: 'utf8' });
   const id = (n) => `55555555-5555-5555-5555-55555555555${n}`;
   const recebida = (n, minutos, extra = '') => `
 INSERT INTO public.messages (contact_id, sender, status, content, created_at${extra ? ', ' + extra.split('=')[0] : ''})
@@ -359,7 +361,7 @@ UPDATE public.contacts SET deleted_at = now() WHERE id = '${id(3)}';
 UPDATE public.contacts SET conversation_status = 'resolved' WHERE id = '${id(5)}';
 ${recebida(8, 30)}
 ${ciclos('antes_da_migration', 8)}
-${fs.readFileSync(path.join(MIGRATIONS_DIR, file), 'utf8')}
+${parte}
 ${recebida(1, 40)}${recebida(1, 30)}
 ${ciclos('sem_resposta', 1)}
 SELECT 'espera_desde', round(extract(epoch FROM now() - first_message_at) / 60) FROM public.conversation_sla WHERE contact_id = '${id(1)}';

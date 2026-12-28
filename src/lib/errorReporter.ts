@@ -77,7 +77,8 @@ export function reportClientError(
   void enviarEventoSentry({
     level: 'error',
     message: message.slice(0, MAX_FIELD_LEN),
-    stack: safeStack || undefined,
+    // Crua de propósito: o transporte só aproveita as linhas com endereço e mascara antes de enviar.
+    stack: stack || undefined,
     tags: source ? { source } : undefined,
     extra: { path: window.location.pathname, buildId: BUILD_ID.slice(0, 12) },
   });
