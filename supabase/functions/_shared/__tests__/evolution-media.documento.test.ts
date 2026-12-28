@@ -151,7 +151,6 @@ function banco(mensagem: Linha | null, naoGuardadosHoje: number, avisoJaExiste =
       select: () => q,
       eq: (k: string, v: unknown) => { c.filtros.push([k, v]); return q; },
       gte: (k: string, v: unknown) => { c.filtros.push([k, v]); return q; },
-      not: (k: string, op: string, v: unknown) => { c.filtros.push([`not ${k} ${op}`, v]); return q; },
       update: (v: Linha) => { c.op = "update"; c.valores = v; return q; },
       insert: (v: Linha) => { c.op = "insert"; c.valores = v; return q; },
       maybeSingle: () => q,
