@@ -118,6 +118,7 @@ export function useMediaLibrary(type: MediaType) {
         const { data, error: pageError } = await supabase
           .from(type)
           .select('*')
+          .is('archived_at', null)
           .order('created_at', { ascending: false })
           .order('id')
           .range(from, to);
@@ -157,51 +158,34 @@ export function useMediaLibrary(type: MediaType) {
     if (error) { setItems(prev => prev.map(i => i.id === item.id ? { ...i, is_favorite: !newValue } : i)); toast.error('Erro ao atualizar favorito'); }
   };
 
-  // #336-C: devolve o resultado do `storage.remove` para quem chama decidir abortar
-  // (objeto PRIMEIRO: sem objeto removido, a LINHA não é apagada e a exclusão é repetível).
-  const deleteStorageFile = async (url: string | undefined): Promise<{ ok: true } | { ok: false; error: unknown }> => {
-    if (!url) return { ok: true };
-    const info = extractStoragePath(url, bucket);
-    if (!info) return { ok: true };
-    const { error } = await supabase.storage.from(info.bucket).remove([info.path]);
-    if (error) { log.error(`Erro ao remover ${info.path} de ${info.bucket}:`, error); return { ok: false, error }; }
-    return { ok: true };
+  // ZAPP-14: a biblioteca de midia nao apaga mais o arquivo do bucket nem a linha.
+  // "Excluir" arquiva (sai do catalogo, o arquivo fica para a trilha) pela RPC
+  // public.archive_media_item, que grava em audit_logs.
+  const archiveRows = async (ids: string[]): Promise<{ ok: string[]; falharam: string[] }> => {
+    const ok: string[] = [];
+    const falharam: string[] = [];
+    for (const id of ids) {
+      const { error } = await supabase.rpc('archive_media_item', { p_table: type, p_id: id });
+      if (error) { log.error(`Erro ao arquivar ${id} de ${type}:`, error); falharam.push(id); }
+      else ok.push(id);
+    }
+    return { ok, falharam };
   };
 
   const handleBulkDelete = async () => {
-    const toDelete = items.filter(i => selected.has(i.id));
-    if (toDelete.length === 0) return;
-    // Objeto primeiro, com aborto POR ITEM: o que não sai do bucket fica no catálogo.
-    const comObjeto: MediaItem[] = [];
-    const falharam: MediaItem[] = [];
-    for (const item of toDelete) {
-      const res = await deleteStorageFile(type === 'audio_memes' ? item.audio_url : item.image_url);
-      if (res.ok) comObjeto.push(item); else falharam.push(item);
+    const toArchive = items.filter(i => selected.has(i.id));
+    if (toArchive.length === 0) return;
+    const { ok, falharam } = await archiveRows(toArchive.map(i => i.id));
+    if (ok.length > 0) {
+      const saiu = new Set(ok);
+      setItems(prev => prev.filter(i => !saiu.has(i.id)));
     }
-    // A LINHA só sai depois do objeto, conferindo `error` E linhas afetadas: o RLS
-    // filtra sem erro, então `data` vazio também é falha.
-    let excluidos: MediaItem[] = [];
-    if (comObjeto.length > 0) {
-      const { data, error } = await supabase.from(type).delete().in('id', comObjeto.map(i => i.id)).select('id');
-      if (error) {
-        log.error(`Erro ao excluir itens de ${type}:`, error);
-        falharam.push(...comObjeto);
-      } else {
-        const saiu = new Set(((data ?? []) as { id: string }[]).map(r => r.id));
-        excluidos = comObjeto.filter(i => saiu.has(i.id));
-        falharam.push(...comObjeto.filter(i => !saiu.has(i.id)));
-      }
-    }
-    if (excluidos.length > 0) {
-      const excluidosIds = new Set(excluidos.map(i => i.id));
-      setItems(prev => prev.filter(i => !excluidosIds.has(i.id)));
-    }
-    // Só o que falhou continua selecionado: a nova tentativa conclui (objeto já removido é idempotente).
-    setSelected(new Set(falharam.map(i => i.id)));
-    // O resumo reflete o que realmente saiu — nunca "N itens excluídos" com falha.
-    if (falharam.length === 0) { toast.success(`${excluidos.length} itens excluídos`); return; }
-    if (excluidos.length === 0) { toast.error(`Nenhum item foi excluído (${falharam.length} falharam)`); return; }
-    toast.info(`${excluidos.length} de ${toDelete.length} itens excluídos (${falharam.length} falharam)`);
+    // So o que falhou continua selecionado: a nova tentativa conclui.
+    setSelected(new Set(falharam));
+    // O resumo reflete o que realmente saiu ? nunca "N itens" com falha.
+    if (falharam.length === 0) { toast.success(`${ok.length} itens arquivados`); return; }
+    if (ok.length === 0) { toast.error(`Nenhum item foi arquivado (${falharam.length} falharam)`); return; }
+    toast.info(`${ok.length} de ${toArchive.length} itens arquivados (${falharam.length} falharam)`);
   };
 
   const handleBulkCategoryChange = async (newCategory: string) => {
@@ -275,19 +259,15 @@ export function useMediaLibrary(type: MediaType) {
   };
 
   const handleDelete = async (item: MediaItem) => {
-    // Objeto PRIMEIRO e com ABORTO: se o Storage recusar, a linha fica no catálogo.
-    const storage = await deleteStorageFile(type === 'audio_memes' ? item.audio_url : item.image_url);
-    if (!storage.ok) { toast.error('Erro ao excluir item: o arquivo não foi removido do storage'); return; }
-    // Depois do objeto, a LINHA: `error` E linhas afetadas (o RLS filtra sem erro).
-    const { data, error } = await supabase.from(type).delete().eq('id', item.id).select('id');
-    if (error || !data || data.length === 0) {
-      const removidas = data?.length ?? 0;
-      log.error(`Erro ao excluir item ${item.id} de ${type} (linhas afetadas: ${removidas}):`, error);
-      toast.error('O arquivo foi removido, mas o item não saiu do catálogo — exclua novamente');
+    // ZAPP-14: arquiva em vez de apagar; o arquivo continua no bucket.
+    const { error } = await supabase.rpc('archive_media_item', { p_table: type, p_id: item.id });
+    if (error) {
+      log.error(`Erro ao arquivar item ${item.id} de ${type}:`, error);
+      toast.error('Erro ao arquivar item');
       return;
     }
     setItems(prev => prev.filter(i => i.id !== item.id));
-    toast.success('Item excluído');
+    toast.success('Item arquivado');
   };
 
   const handlePreview = (item: MediaItem) => {
