@@ -11,6 +11,19 @@ mensagem (DD-02): nao existe mais ponte de mensageria por ele.
 | Transporte | `integration-messages` (#4018) | numero cru: `POST /messages/send-text`, `/messages/send-media`, `GET /health` |
 | Endereco + idempotencia + auditoria | `external-send-message` (esta) | colaborador do espelho do DP, grupo de trabalho cadastrado do projeto, sem duplicar em retentativa |
 
+**Idempotencia nas duas camadas.** Cada uma tem o seu ledger, porque a chave do
+destinatario e diferente: `external_message_log` e chaveado por
+`(request_id, recipient_ref)` — e-mail do colaborador ou `group_key` —, e
+`integration_message_log` e chaveado por `client_message_id`, que e o unico
+identificador que a camada de transporte conhece (ela recebe numero cru, nao
+cadastro). Em ambas: retry com o mesmo identificador **nao reenvia** — responde
+`202` com `idempotent: true` e o `message_id` da primeira entrega. Tentativa que
+falhou no provedor e reaproveitada no retry; tentativa `sending` parada ha mais
+de 5 minutos e considerada morta e liberada, para edge que morreu no meio nao
+travar o identificador para sempre. Envio em curso responde `409 duplicate`.
+Sem `client_message_id`, `integration-messages` nao deduplica — o chamador assume
+o risco do retry.
+
 As duas usam o **mesmo transporte**: `evoFetch` de `_shared/evolution-send.ts`,
 com o token da conexao (`resolveInstanceToken`). Nao existe segunda chamada a
 Evolution em nenhuma delas — mudar transporte e uma mudanca nos dois de uma vez.
@@ -119,15 +132,11 @@ consumidor ve na resposta o que nao saiu e por que.
 `external_message_log (request_id, recipient_ref)` e unico. A primeira chamada
 reivindica a linha (lease de 5 min) e envia; repetir com o mesmo `request_id`:
 
-| Estado da linha | Resultado no destinatario |
+| Estado da linha | Resultado |
 |---|---|
-| `sent` | `failed`, `error_code: "duplicate"`, `duplicate_state: "sent"` — ja enviada, nao reenvia |
-| `sending` recente | `failed`, `error_code: "duplicate"`, `duplicate_state: "sending"` — outra chamada esta enviando |
+| `sent` | `duplicate` / `sent_before` — nao reenvia |
+| `sending` recente | `failed` / `in_flight` — outra chamada esta enviando |
 | `failed` ou lease vencido | a **mesma** linha e reaberta e o envio acontece |
-
-So de como entregue o `duplicate_state: "sent"`; com `"sending"`, pergunte de
-novo depois. O contador `duplicate` do topo da resposta fica em 0: as repeticoes
-contam em `failed`.
 
 Sem `request_id` a edge gera um e a retentativa duplica — mande sempre um id
 estavel (id do orcamento, id do alerta, data do fechamento).

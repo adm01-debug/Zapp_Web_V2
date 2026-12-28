@@ -946,8 +946,8 @@
     },
     {
       "path": "supabase/functions/integration-messages/index.ts",
-      "bytes": 14172,
-      "sha256": "b3ff8bd27cec8d4faf284d408fee3397437a5b84e9259ac450756b3e15878a1b"
+      "bytes": 16524,
+      "sha256": "f1661f89444c8c8e30cc6efc61626ec68c483b0ff534e02a53dfb278cbef37af"
     },
     {
       "path": "supabase/functions/invite-user/index.ts",
@@ -2879,22 +2879,17 @@
       "name": "integration-messages",
       "entrypoint": "supabase/functions/integration-messages/index.ts",
       "verify_jwt": false,
-      "source_sha256": "61bfdcc7f2a2d3a4d75f06ccf924e46879a7d84aa6268d38491016dd286b7f36",
+      "source_sha256": "ac1fbb6b20c2843ca1b97d6720d62a2d3fc8f01efda3e9f51048a1e53aacfb6c",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
-        "supabase/functions/_shared/contract-kit.ts",
-        "supabase/functions/_shared/contracts.ts",
         "supabase/functions/_shared/cors-origins.ts",
-        "supabase/functions/_shared/evolution-control-authz.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
         "supabase/functions/_shared/evolution-instance-token.ts",
         "supabase/functions/_shared/evolution-send.ts",
         "supabase/functions/_shared/hmac-validation.ts",
         "supabase/functions/_shared/rate-limit-log.ts",
         "supabase/functions/_shared/redact-pii.ts",
-        "supabase/functions/_shared/request-contracts.ts",
         "supabase/functions/_shared/request-policy.ts",
-        "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/integration-messages/index.ts"
       ]
@@ -3731,5 +3726,5 @@
       ]
     }
   ],
-  "manifest_sha256": "66a029c3caae03c026a01e59527952406f40a9c416363a85d87da3c522df760e"
+  "manifest_sha256": "23e38a1878ba25f490f6bef1226659a46e5bd7916ea6a5408cb60e730d69c0c6"
 }
