@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push na main; schedule de hora em hora (minuto 17); dispatch
-#   prova: V2 no alias Vercel corresponde ao SHA da main e V3 no domínio publica uma release V3 íntegra
+#   prova: V2 no endereço em uso corresponde ao SHA da main e V3 no domínio publica uma release V3 íntegra (ou está retirada do DNS de propósito)
 #   falha: a trilha divergente fica vermelha e a automação de falhas abre uma issue
 #   avisa: equipe de operação, por meio do check separado e da issue de falha na main
 
@@ -91,9 +91,34 @@ jobs:
         with:
           node-version: '24'
 
+      # O endereco foi retirado do DNS em 16/12/2026. Esta marca nasce na primeira vez que ele
+      # voltar a responder; com ela, sumir de novo e queda, nao "retirado".
+      - name: Ler a marca de que a V3 ja voltou
+        id: marca
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .v3-voltou
+          key: v3-voltou-depois-de-2026-12-16
+
       - name: Confirmar release V3 no domínio principal
+        id: conferir
+        env:
+          JA_VOLTOU: ${{ steps.marca.outputs.cache-hit }}
         run: >-
           node scripts/vercel/verify-release-targets.mjs
           --target=v3
+          --ja-voltou="${JA_VOLTOU}"
           --attempts=3
           --interval-ms=5000
+
+      - name: Marcar que a V3 voltou
+        id: marcar
+        if: steps.conferir.outputs.respondeu == 'true' && steps.marca.outputs.cache-hit != 'true'
+        run: date -u +%FT%TZ > .v3-voltou
+
+      - name: Guardar a marca
+        if: steps.marcar.outcome == 'success'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .v3-voltou
+          key: v3-voltou-depois-de-2026-12-16
