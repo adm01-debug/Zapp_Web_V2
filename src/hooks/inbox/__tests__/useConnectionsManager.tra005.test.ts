@@ -10,7 +10,9 @@ const mocks = vi.hoisted(() => ({
   from: vi.fn(),
   select: vi.fn(),
   order: vi.fn(),
-  deleteFn: vi.fn(),
+  updateEq: vi.fn(),
+  updateFn: vi.fn(),
+  isFn: vi.fn(),
   eq: vi.fn(),
   channel: vi.fn(),
   toast: vi.fn(),
@@ -81,9 +83,10 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.select.mockReturnValue({ order: mocks.order });
   mocks.order.mockResolvedValue({ data: [CONNECTION], error: null });
-  mocks.deleteFn.mockReturnValue({ eq: mocks.eq });
-  mocks.eq.mockResolvedValue({ error: null });
-  mocks.from.mockImplementation(() => ({ select: mocks.select, delete: mocks.deleteFn }));
+  mocks.updateFn.mockReturnValue({ eq: mocks.updateEq });
+  mocks.updateEq.mockReturnValue({ is: mocks.isFn });
+  mocks.isFn.mockResolvedValue({ error: null });
+  mocks.from.mockImplementation(() => ({ select: mocks.select, update: mocks.updateFn }));
   mocks.channel.mockImplementation(() => ({ on: () => ({ subscribe: () => ({}) }) }));
   mocks.deleteInstance.mockResolvedValue({ ok: true });
 });
@@ -99,8 +102,8 @@ describe('useConnectionsManager.handleDelete (TRA-005)', () => {
 
     expect(mocks.deleteInstance).toHaveBeenCalledWith('inst-1');
     // Defeito original: catch vazio engolia a rejeição e o DELETE local rodava.
-    expect(mocks.deleteFn).not.toHaveBeenCalled();
-    expect(toastTitles()).not.toContain('Conexão removida');
+    expect(mocks.updateFn).not.toHaveBeenCalled();
+    expect(toastTitles()).not.toContain('Conexao desativada');
     expect(toastTitles()).toContain('Erro ao excluir');
     // Vínculo local preservado (estado recuperável).
     expect(result.current.connections.map((c) => c.id)).toContain('c1');
@@ -108,7 +111,7 @@ describe('useConnectionsManager.handleDelete (TRA-005)', () => {
 
   it('marca exclusão pendente quando a GO apaga a instância mas o vínculo local permanece', async () => {
     mocks.deleteInstance.mockResolvedValue({ ok: true });
-    mocks.eq.mockResolvedValue({ error: { message: 'permission denied' } });
+    mocks.isFn.mockResolvedValue({ error: { message: 'permission denied' } });
     const result = await mount();
 
     await act(async () => {
@@ -116,8 +119,8 @@ describe('useConnectionsManager.handleDelete (TRA-005)', () => {
     });
 
     expect(mocks.deleteInstance).toHaveBeenCalledWith('inst-1');
-    expect(toastTitles()).toContain('Exclusão pendente');
-    expect(toastTitles()).not.toContain('Conexão removida');
+    expect(toastTitles()).toContain('Desativacao pendente');
+    expect(toastTitles()).not.toContain('Conexao desativada');
     expect(result.current.connections.map((c) => c.id)).toContain('c1');
   });
 
@@ -131,8 +134,8 @@ describe('useConnectionsManager.handleDelete (TRA-005)', () => {
     });
 
     expect(mocks.deleteInstance).toHaveBeenCalledWith('inst-1');
-    expect(toastTitles()).toContain('Conexão removida');
-    expect(toastTitles()).not.toContain('Exclusão pendente');
+    expect(toastTitles()).toContain('Conexao desativada');
+    expect(toastTitles()).not.toContain('Desativacao pendente');
     expect(result.current.connections.map((c) => c.id)).not.toContain('c1');
   });
 
@@ -145,7 +148,7 @@ describe('useConnectionsManager.handleDelete (TRA-005)', () => {
     });
 
     expect(mocks.deleteInstance).not.toHaveBeenCalled();
-    expect(mocks.deleteFn).toHaveBeenCalled();
-    expect(toastTitles()).toContain('Conexão removida');
+    expect(mocks.updateFn).toHaveBeenCalled();
+    expect(toastTitles()).toContain('Conexao desativada');
   });
 });
