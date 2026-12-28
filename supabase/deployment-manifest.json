@@ -556,8 +556,8 @@
     },
     {
       "path": "supabase/functions/_shared/unread-message-kinds.ts",
-      "bytes": 7977,
-      "sha256": "ecc4f9d79fb4a41577937ee91a38781dd44eef78cf3e3d05fdba6fc50cc5ac3a"
+      "bytes": 8010,
+      "sha256": "96fdd189ffcd826018ab4bd0186bec2e3283781617ff2726e37fa68f2493f562"
     },
     {
       "path": "supabase/functions/_shared/validation.ts",
@@ -2518,7 +2518,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "0bd482cfaf77c72ac6c7c2c8bd8349dbf328a93e813a9f3bdc6d8d7febde4915",
+      "source_sha256": "17e1e43b22fe58e225c67e08dc8476b8b43ed1c241ad826f6389b85b9a2707e1",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -3706,5 +3706,5 @@
       ]
     }
   ],
-  "manifest_sha256": "490860f44b579f7425476e3b79062addf206328b3963f8ffcfac2edf8c92c1ff"
+  "manifest_sha256": "b6a65361069c487c4f9ae462f7332e51aed101b691ca73cee06508d43501c325"
 }
