@@ -30,6 +30,7 @@ o baseline e divergência é regressão.
 |---|---|---|
 | Branch protection — required checks | **4**: `✅ CI Gate (required check)` · `🏗️ Build` · `🔎 TypeCheck` · `Replay local das migrations` | `settings-guard` ⚠ |
 | Branch protection — `strict` | **`true`** (política vigente; `false` foi **revogado**) | `settings-guard` ⚠ |
+| Regra de proteção da `main` | **1**, ligada: `NAO DESLIGAR - ordem do dono 27-12 - trava de banco …`, exige `Liberacao de banco` | `settings-guard` (nome, situação, ramo, exceções e verificação) |
 | Branch protection — `enforce_admins` | `true` | `settings-guard` ⚠ |
 | Branch protection — histórico linear | `true` | `settings-guard` ⚠ |
 | Branch protection — review obrigatório | nenhum (deliberado: vários agentes com auto-merge) | — |
