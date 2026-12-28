@@ -465,19 +465,28 @@ export function useConnectionsManager() {
       instanciaJaAusente = true;
     }
 
-    // Idempotente: cobre linha órfã (sem instance_id), o INSTANCE_GONE acima e o
-    // caso de o edge não ter conseguido apagar o vínculo local após o OK da GO.
+    // ZAPP-15: nada de historia some. O vinculo e DESATIVADO (removed_at) em vez
+    // de apagado: o trigger `whatsapp_connections_marca_remocao` zera status, QR e
+    // padrao, e o historico (regras de carteira, grupos, horarios, reputacao e
+    // logs de saude) fica na linha. Antes, o DELETE levava tudo por CASCADE.
+    // Idempotente: `.is('removed_at', null)` cobre clique repetido e linha orfa.
     const { error } = await supabase
       .from('whatsapp_connections')
-      .delete()
-      .eq('id', connection.id);
+      .update({
+        status: 'disconnected',
+        qr_code: null,
+        is_default: false,
+        removed_at: new Date().toISOString(),
+      })
+      .eq('id', connection.id)
+      .is('removed_at', null);
 
     if (error) {
       toast({
-        title: 'Exclusão pendente',
+        title: 'Desativacao pendente',
         description: connection.instance_id
-          ? 'A instância foi removida na Evolution GO, mas o vínculo local não pôde ser apagado. Tente excluir novamente.'
-          : 'Não foi possível apagar o vínculo local. Tente novamente.',
+          ? 'A instancia foi removida na Evolution GO, mas o vinculo local nao pode ser desativado agora. Tente novamente.'
+          : 'Nao foi possivel desativar o vinculo local. Tente novamente.',
         variant: 'destructive',
       });
       await fetchConnections();
@@ -485,13 +494,13 @@ export function useConnectionsManager() {
     }
 
     setConnections((prev) => prev.filter((conn) => conn.id !== connection.id));
-    // O card do Talk X / catálogo lia 'Conectada' até o staleTime expirar.
+    // O card do Talk X / catalogo lia 'Conectada' ate o staleTime expirar.
     invalidarStatusDeConexao();
     toast({
-      title: 'Conexão removida',
+      title: instanciaJaAusente ? 'Conexao desativada com aviso' : 'Conexao desativada',
       description: instanciaJaAusente
-        ? 'A instância já não existia na Evolution GO; o vínculo local foi limpo.'
-        : 'A conexão foi excluída com sucesso.',
+        ? 'A instancia ja nao existia na Evolution GO; o vinculo local foi desativado e o historico foi mantido.'
+        : 'A conexao foi desativada. O historico, as regras e as mensagens foram mantidos.',
     });
   };
 

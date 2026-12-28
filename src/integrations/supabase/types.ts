@@ -14415,6 +14415,9 @@ export type Database = {
           name: string
           phone_number: string
           qr_code: string | null
+          removed_at: string | null
+          removed_by: string | null
+          removed_reason: string | null
           reconnect_interval_seconds: number
           reconnect_max_attempts: number
           retry_count: number | null
@@ -14442,6 +14445,9 @@ export type Database = {
           name: string
           phone_number: string
           qr_code?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           reconnect_interval_seconds?: number
           reconnect_max_attempts?: number
           retry_count?: number | null
@@ -14469,6 +14475,9 @@ export type Database = {
           name?: string
           phone_number?: string
           qr_code?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           reconnect_interval_seconds?: number
           reconnect_max_attempts?: number
           retry_count?: number | null
@@ -15579,6 +15588,7 @@ export type Database = {
         Returns: Json
       }
       ai_utility_health: { Args: { p_window_hours?: number }; Returns: Json }
+      archive_media_item: { Args: { p_id: string; p_table: string }; Returns: undefined }
       app_bootstrap: { Args: never; Returns: Json }
       apply_chatbot_engine_cron: { Args: never; Returns: undefined }
       apply_client_wallet: { Args: { p_contact_id: string }; Returns: string }
