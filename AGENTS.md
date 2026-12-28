@@ -92,7 +92,7 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   `zappweb.app.br` serve a V3, não este repo. Merge em `main` = deploy do front; edges pelo
   `deploy-functions.yml` (confirme o run; nunca deploy manual). Nunca segredo de servidor no Vercel; `VITE_*` é público.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings, branch protection ou workflows
-  (checks obrigatórios, `strict`, squash only). Mudou perímetro → atualize
+  (checks obrigatórios, `strict=true`, squash only). Mudou perímetro → atualize
   `scripts/ci/github-settings-baseline.json` na mesma PR.
 - **Regras de domínio** — ler `docs/agentes/regras-dominio.md` ao mexer em Talk X, contatos, convites ou inbox.
 - **Órfãs mantidas de propósito** — `docs/agentes/funcoes-orfas-superadas.md` antes de dar tela/uso a XP do agente, fila Multiplix legado (`*_multiplix_recipient*`) ou categorias de audio memes.

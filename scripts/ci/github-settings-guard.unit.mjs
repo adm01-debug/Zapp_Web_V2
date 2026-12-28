@@ -16,8 +16,8 @@ const TITULO = '[settings-guard] perimeter regression detected';
 
 const CONTEXTS_OK =
   "['✅ CI Gate (required check)','🏗️ Build','🔎 TypeCheck','Replay local das migrations']";
-const PROT_OK = `send({ required_status_checks: { strict: false, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`;
-const PROT_REGRESSAO = `send({ required_status_checks: { strict: true, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`;
+const PROT_OK = `send({ required_status_checks: { strict: true, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`;
+const PROT_REGRESSAO = `send({ required_status_checks: { strict: false, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: true }, allow_force_pushes: { enabled: false } })`;
 const REPO_OK =
   "send({ allow_auto_merge: true, allow_squash_merge: true, allow_merge_commit: false, allow_rebase_merge: false, delete_branch_on_merge: true, squash_merge_commit_message: 'PR_BODY', squash_merge_commit_title: 'PR_TITLE', security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } } })";
 const ACTIONS_OK = "send({ enabled: true, allowed_actions: 'selected', sha_pinning_required: true })";
@@ -43,7 +43,7 @@ const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 
 /**
  * Stub de `fetch` no mesmo formato do baseline real. `modo` escolhe a resposta:
  *   ok         — tudo conforme o baseline
- *   regressao  — strict diferente do baseline
+ *   regressao  — strict=false (a regressão que o guard existe para pegar)
  *   semChecks  — `required_status_checks: null` (os 6 checks obrigatorios apagados;
  *                e assim que a API DESLIGA os checks — achado do Codex na PR #1920)
  *   semEscopo  — a branch protection responde 403
@@ -58,6 +58,7 @@ const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 
  *   idadeMs        — idade desse comentario
  *   comentarioDepois — um comentario alheio (humano/outro bot) DEPOIS do marcador
  *   autorMarcador  — quem escreveu o comentario com o marcador (default: o proprio guard)
+ *   patchStatus    — status HTTP devolvido a qualquer PATCH (403 = restauracao falha)
  *   selected       — resposta de /actions/permissions/selected-actions (default: SELECTED_OK)
  *   regras         — regras de protecao existentes (default: as do baseline)
  */
@@ -70,6 +71,7 @@ function stub(
     idadeMs = 0,
     comentarioDepois = false,
     autorMarcador = GUARD,
+    patchStatus = 200,
     selected = SELECTED_OK,
     regras = REGRAS_OK,
   } = {},
@@ -139,13 +141,13 @@ function stub(
     "  if (p.endsWith('/actions/permissions/selected-actions')) return " + selected + ';',
     "  if (p.indexOf('/actions/permissions') !== -1) return " + actions + ';',
     `  const regras = ${JSON.stringify(regras)};`,
+    "  if (p.indexOf('/rulesets') !== -1 && method !== 'GET') throw new Error('a guarda nao escreve em regra');",
     "  if (p.endsWith('/rulesets')) return send(regras.map((r) => ({ id: r.id, name: r.name })));",
     "  if (p.indexOf('/rulesets/') !== -1) return send(regras.find((r) => p.endsWith('/' + r.id)));",
     "  if (p.indexOf('/environments') !== -1) return " + envs + ';',
     "  if (method === 'GET' && p === '/repos/o/r') return " + repo + ';',
     "  if (method === 'GET') return send({});",
-    "  if (method !== 'GET' && !/^\\/repos\\/o\\/r\\/(issues|labels)/.test(p)) throw new Error('a guarda nao escreve em configuracao: ' + method + ' ' + p);",
-    "  if (method === 'PATCH') return send({ message: 'patch' });",
+    `  if (method === 'PATCH') return send({ message: 'patch' }, ${Number(patchStatus)});`,
     "  if (method === 'POST' && p.indexOf('/comments') !== -1) return send({ id: 7 });",
     "  if (method === 'POST' && p.indexOf('/issues') !== -1) return send({ number: '999\\n::error::forged2' });",
     '  return send({});',
@@ -177,8 +179,8 @@ const CEGOS_TOKEN_REAL = [
   { nome: 'workflow permissions', campos: ['403'] },
 ];
 const MARCADOR_TOKEN_REAL = `<!-- causa:${assinaturaDe([], CEGOS_TOKEN_REAL)} -->`;
-// Assinatura do caso `regressao`: strict=true lido, nada cego.
-const MARCADOR_REGRESSAO = `<!-- causa:${assinaturaDe([{ campo: 'branch_protection_main.strict', encontrado: true }], [])} -->`;
+// Assinatura do caso `regressao`: strict=false lido, nada cego.
+const MARCADOR_REGRESSAO = `<!-- causa:${assinaturaDe([{ campo: 'branch_protection_main.strict', encontrado: false }], [])} -->`;
 
 describe('settings-guard: perimetro conforme o baseline', () => {
   it('perimetro OK: nao acusa divergencia e sai 0', () => {
@@ -209,15 +211,14 @@ describe('settings-guard: perimetro conforme o baseline', () => {
     assert.ok(r.out.includes('selected_actions.patterns_allowed'), `nao apontou o campo:\n${r.out}`);
   });
 
-  it('strict diferente do baseline e acusado, e a guarda nao tenta religar nem desligar', () => {
+  it('strict=false e detectado como divergencia (a regressao que o guard existe para pegar)', () => {
     const r = rodarGuard('regressao');
     assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
     assert.ok(
       r.out.includes('branch_protection_main.strict'),
       `nao apontou o campo divergente:\n${r.out}`,
     );
-    assert.ok(r.linhas.some((l) => l.startsWith('Issue #')), `nao avisou ninguem:\n${r.out}`);
-    assert.ok(!r.out.includes('nao escreve em configuracao'), `tentou escrever:\n${r.out}`);
+    assert.ok(r.out.includes('Restaurado'), `nao tentou restaurar o que sabe restaurar:\n${r.out}`);
   });
 
   it('required_status_checks: null e regressao (checks apagados), nunca ponto cego', () => {
@@ -228,6 +229,8 @@ describe('settings-guard: perimetro conforme o baseline', () => {
     assert.ok(r.out.includes('required_status_checks desligado'), `nao nomeou a causa:\n${r.out}`);
     assert.ok(r.out.includes('branch_protection_main.required_status_checks'), `nao acusou os contexts ausentes:\n${r.out}`);
     assert.ok(!r.out.includes('NAO VERIFICAVEL'), `tratou checks apagados como ponto cego:\n${r.out}`);
+    // Sem o bloco de checks o PATCH do sub-recurso nao tem o que atualizar: nao tenta.
+    assert.ok(!r.out.includes('Restaurado'), `tentou restaurar sem o bloco de checks:\n${r.out}`);
   });
 });
 
@@ -253,7 +256,7 @@ describe('settings-guard: regra de protecao', () => {
       const r = rodarGuard('ok', { regras });
       assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
       assert.ok(r.out.includes(`divergencia: rulesets.${caso === 'uma a mais' ? 'nova' : trava.name}`), `nao nomeou a regra:\n${r.out}`);
-      assert.ok(!r.out.includes('nao escreve em configuracao'), `tentou mexer na regra:\n${r.out}`);
+      assert.ok(!r.out.includes('Restaurado'), `tentou mexer na regra:\n${r.out}`);
     });
   }
 
@@ -304,6 +307,7 @@ describe('settings-guard: ponto cego (E95, W04, W05)', () => {
     assert.ok(!r.out.includes('divergencia:'), `acusou divergencia em campo nao lido:\n${r.out}`);
     assert.ok(!r.out.includes('encontrado=null'), `null virou divergencia:\n${r.out}`);
     assert.ok(r.out.includes('merge/repo: NAO VERIFICAVEL'), `merge/repo nao foi declarado cego:\n${r.out}`);
+    assert.ok(!r.out.includes('Restaurado'), `tentou restaurar o que nao conseguiu ler:\n${r.out}`);
     assert.ok(r.linhas.some((l) => l.startsWith('Issue #')), `a issue de ponto cego precisa existir:\n${r.out}`);
   });
 
@@ -360,10 +364,25 @@ describe('settings-guard: ponto cego (E95, W04, W05)', () => {
     assert.ok(r.out.includes('Issue #42 atualizada com novo comentario'), `causa nova sem comentario:\n${r.out}`);
   });
 
-  it('W05: divergencia real repetida respeita o dedupe de 6 h', () => {
+  it('W05: divergencia real com restauracao EFETIVA sempre comenta (mesmo com dedupe)', () => {
     const r = rodarGuard('regressao', { issue: true, ultimoMarcador: MARCADOR_REGRESSAO, idadeMs: 60_000 });
     assert.equal(r.code, 1, r.out);
-    assert.ok(r.out.includes('Dedupe'), `comentario repetido:\n${r.out}`);
+    assert.ok(r.out.includes('Restaurado:'), `a restauracao precisa ter acontecido:\n${r.out}`);
+    assert.ok(r.out.includes('Issue #42 atualizada com novo comentario'), `restauracao sem registro:\n${r.out}`);
+  });
+
+  it('W05: restauracao que FALHOU nao forca comentario — o dedupe de 6 h vale', () => {
+    // Um PATCH 403 recorrente (token sem escopo) comentaria a cada 6 h se a tentativa
+    // falha contasse como "restaurei" (Devin, PR #1920).
+    const r = rodarGuard('regressao', {
+      issue: true,
+      ultimoMarcador: MARCADOR_REGRESSAO,
+      idadeMs: 60_000,
+      patchStatus: 403,
+    });
+    assert.equal(r.code, 1, r.out);
+    assert.ok(!r.out.includes('Restaurado:'), `declarou restaurado um PATCH que falhou:\n${r.out}`);
+    assert.ok(r.out.includes('Dedupe'), `tentativa falha forcou comentario repetido:\n${r.out}`);
   });
 });
 

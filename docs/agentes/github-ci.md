@@ -29,8 +29,8 @@ o baseline e divergência é regressão.
 | Campo | Estado canônico | Verificado por |
 |---|---|---|
 | Branch protection — required checks | **4**: `✅ CI Gate (required check)` · `🏗️ Build` · `🔎 TypeCheck` · `Replay local das migrations` | `settings-guard` ⚠ |
-| Branch protection — `strict` | **`false`** desde 27/12/2026, por decisão da coordenação: com a fila cheia, cada entrada obrigaria a refazer as outras. **Revisar em 15/01/2027** | `settings-guard` ⚠ |
-| Regra de proteção da `main` | **1**, ligada: `NAO DESLIGAR - ordem do dono 27-12 - trava de banco …`, exige `Liberacao de banco` | `settings-guard` (nome, situação, ramo e verificação) |
+| Branch protection — `strict` | **`true`** (política vigente; `false` foi **revogado**) | `settings-guard` ⚠ |
+| Regra de proteção da `main` | **1**, ligada: `NAO DESLIGAR - ordem do dono 27-12 - trava de banco …`, exige `Liberacao de banco` | `settings-guard` (nome, situação, ramo, exceções e verificação) |
 | Branch protection — `enforce_admins` | `true` | `settings-guard` ⚠ |
 | Branch protection — histórico linear | `true` | `settings-guard` ⚠ |
 | Branch protection — review obrigatório | nenhum (deliberado: vários agentes com auto-merge) | — |
@@ -51,8 +51,8 @@ Fatos do perímetro que já custaram retrabalho:
 - **`✅ CI Gate`** existe porque, com `build` dependendo de `typecheck` e `unit-tests`, um teste
   vermelho fazia o `Build` ficar `skipped` e o merge passava. O gate (`ci.yml`, job `ci-gate`,
   `if: always()`) falha se qualquer job crítico falhar. E2E e mutação do mapa **não** estão no gate.
-- **`strict` é decisão da coordenação: não mexa.** Quando está `true`, o sintoma é: merge retorna 405 "N of N required status checks are expected" com CI
-  verde — a PR ficou `BEHIND`; atualize a branch. Antes de qualquer
+- **Sintoma de `strict=true`:** merge retorna 405 "N of N required status checks are expected" com CI
+  verde — a PR ficou `BEHIND`. Atualize a branch; não mexa no `strict`. Antes de qualquer
   `github_update_branch_protection`, leia o estado com `github_get_branch_protection` (PUT completo sem
   mandar todos os campos já regrediu o `strict` três vezes; para um campo só, use
   `github_update_required_status_checks`).

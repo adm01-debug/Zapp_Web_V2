@@ -91,8 +91,8 @@ ele passa a lê-los de verdade.
 
 **O que já está pronto (W12):** `settings-guard.yml` roda em `environment: perimetro-leitura` e passa
 `ADMIN_READ_TOKEN: ${{ secrets.SETTINGS_GUARD_TOKEN || github.token }}`. O script
-(`scripts/ci/github-settings-guard.mjs`) usa esse token **só para leitura** e não escreve em configuração. As issues
-continuam com o `GITHUB_TOKEN`, e os comentários saem como `github-actions[bot]`. Três casos estão cobertos:
+(`scripts/ci/github-settings-guard.mjs`) usa esse token **só para leitura**. Issue e PATCH de restauração
+continuam com o `GITHUB_TOKEN` e comentam como `github-actions[bot]`. Três casos estão cobertos:
 
 - **Sem o secret:** o comportamento é o de antes do W12, com campos "NÃO VERIFICÁVEL", job verde e
   `::warning::`.

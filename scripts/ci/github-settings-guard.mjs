@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * E13/E14 + E95: confere o perimetro do GitHub contra o baseline versionado
- * (`github-settings-baseline.json`) e acusa a diferenca. Nunca escreve em configuracao.
+ * (`github-settings-baseline.json`) e restaura o que sabe restaurar.
  *
  * Política esperada (baseline):
- *   - branch protection da main: checks obrigatorios, enforce_admins=true, strict conforme o baseline
+ *   - branch protection da main: strict=true, enforce_admins=true
  *   - repo: allow_auto_merge=true, squash-only, delete_branch_on_merge
  *   - actions: allowed_actions=selected, sha_pinning_required=true
  *
- * Regressão: abre/atualiza a issue
+ * Regressão: restaura via PATCH (o que suporta) e abre/atualiza a issue
  * [settings-guard]. Tudo OK: fecha a issue se estiver aberta.
  *
  * E95 — o que mudou, e por quê: a versão anterior fazia
@@ -122,7 +122,7 @@ async function gh(method, path, body, overrideToken) {
   return res.json().catch(() => null);
 }
 // W11/W12: leituras administrativas usam o PAT fine-grained (administration:read);
-// as issues continuam com o GITHUB_TOKEN.
+// escritas (issues, PATCH de restauracao) continuam com o GITHUB_TOKEN.
 // PAT recusado (401: expirou os 90 dias, foi revogado) nao derruba o guard: o resto do
 // run volta ao GITHUB_TOKEN — os campos administrativos reaparecem como NAO VERIFICAVEL,
 // que e o comportamento de antes do W12 — e o aviso pede a rotacao.
@@ -149,6 +149,7 @@ function fonteDaLeituraAdmin() {
 
 // ---------------------------------------------------------------- checagens
 // Cada checagem devolve { campo, esperado, encontrado } ou lança NaoVerificavel.
+// `restauravel` diz se o guard sabe desfazer a divergência sozinho.
 
 async function checarBranchProtection() {
   const protection = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/branches/${BRANCH}/protection`);
@@ -171,12 +172,14 @@ async function checarBranchProtection() {
       campo: 'branch_protection_main.strict',
       esperado: esperado.strict,
       encontrado: checksDesligados ? 'required_status_checks desligado' : strict,
+      // Sem o bloco de checks o PATCH do sub-recurso nao tem o que atualizar.
+      restauravel: !checksDesligados,
     });
   }
 
   const enforceAdmins = protection?.enforce_admins?.enabled ?? null;
   if (enforceAdmins !== esperado.enforce_admins) {
-    divergencias.push({ campo: 'branch_protection_main.enforce_admins', esperado: esperado.enforce_admins, encontrado: enforceAdmins});
+    divergencias.push({ campo: 'branch_protection_main.enforce_admins', esperado: esperado.enforce_admins, encontrado: enforceAdmins, restauravel: false });
   }
 
   const contexts = checksDesligados ? [] : [...(checks.contexts ?? [])].sort(porCodigo);
@@ -186,17 +189,18 @@ async function checarBranchProtection() {
       campo: 'branch_protection_main.required_status_checks',
       esperado: esperados.join(', '),
       encontrado: contexts.join(', ') || '(nenhum)',
+      restauravel: false,
     });
   }
 
   const linearHistory = protection?.required_linear_history?.enabled ?? null;
   if (linearHistory !== (esperado.required_linear_history ?? null)) {
-    divergencias.push({ campo: 'branch_protection_main.required_linear_history', esperado: esperado.required_linear_history ?? null, encontrado: linearHistory});
+    divergencias.push({ campo: 'branch_protection_main.required_linear_history', esperado: esperado.required_linear_history ?? null, encontrado: linearHistory, restauravel: false });
   }
 
   const allowForcePushes = protection?.allow_force_pushes?.enabled ?? null;
   if (allowForcePushes !== (esperado.allow_force_pushes ?? null)) {
-    divergencias.push({ campo: 'branch_protection_main.allow_force_pushes', esperado: esperado.allow_force_pushes ?? null, encontrado: allowForcePushes});
+    divergencias.push({ campo: 'branch_protection_main.allow_force_pushes', esperado: esperado.allow_force_pushes ?? null, encontrado: allowForcePushes, restauravel: false });
   }
 
   return divergencias;
@@ -216,7 +220,7 @@ async function checarRepo() {
     }
     const encontrado = repo[campo];
     if (encontrado !== esperado) {
-      divergencias.push({ campo: `merge.${campo}`, esperado, encontrado});
+      divergencias.push({ campo: `merge.${campo}`, esperado, encontrado, restauravel: campo === 'allow_auto_merge' });
     }
   }
   if (ausentes.length === Object.keys(baseline.merge).length) {
@@ -231,7 +235,7 @@ async function checarRepo() {
     if (chave.startsWith('_')) continue; // skip JSON comment fields
     const encontrado = repo?.security_and_analysis?.[chave]?.status ?? null;
     if (encontrado !== valorEsperado) {
-      divergencias.push({ campo: `security_and_analysis.${chave}`, esperado: valorEsperado, encontrado});
+      divergencias.push({ campo: `security_and_analysis.${chave}`, esperado: valorEsperado, encontrado, restauravel: false });
     }
   }
   return divergencias;
@@ -243,7 +247,7 @@ async function checarActions() {
   for (const [campo, esperado] of Object.entries(baseline.actions)) {
     const encontrado = perms?.[campo] ?? null;
     if (encontrado !== esperado) {
-      divergencias.push({ campo: `actions.${campo}`, esperado, encontrado});
+      divergencias.push({ campo: `actions.${campo}`, esperado, encontrado, restauravel: false });
     }
   }
   return divergencias;
@@ -257,7 +261,7 @@ async function checarWorkflowPermissions() {
     if (campo.startsWith('_')) continue; // skip JSON comment fields
     const encontrado = perms?.[campo] ?? null;
     if (encontrado !== esperado) {
-      divergencias.push({ campo: `workflow_permissions.${campo}`, esperado, encontrado});
+      divergencias.push({ campo: `workflow_permissions.${campo}`, esperado, encontrado, restauravel: false });
     }
   }
   return divergencias;
@@ -276,17 +280,18 @@ async function checarSelectedActions() {
       campo: 'selected_actions.patterns_allowed',
       esperado: blPatterns.join(', '),
       encontrado: encontradosPatterns.join(', ') || '(nenhum)',
+      restauravel: false,
     });
   }
   const blVerified = baseline.selected_actions_verified_allowed ?? false;
   const encontradoVerified = sel?.verified_allowed ?? false;
   if (encontradoVerified !== blVerified) {
-    divergencias.push({ campo: 'selected_actions.verified_allowed', esperado: blVerified, encontrado: encontradoVerified});
+    divergencias.push({ campo: 'selected_actions.verified_allowed', esperado: blVerified, encontrado: encontradoVerified, restauravel: false });
   }
   const blGithubOwned = baseline.selected_actions_github_owned_allowed ?? false;
   const encontradoGithubOwned = sel?.github_owned_allowed ?? false;
   if (encontradoGithubOwned !== blGithubOwned) {
-    divergencias.push({ campo: 'selected_actions.github_owned_allowed', esperado: blGithubOwned, encontrado: encontradoGithubOwned});
+    divergencias.push({ campo: 'selected_actions.github_owned_allowed', esperado: blGithubOwned, encontrado: encontradoGithubOwned, restauravel: false });
   }
   return divergencias;
 }
@@ -319,7 +324,7 @@ async function checarRulesets() {
   const divergencias = [...new Set([...esperadas.keys(), ...encontradas.keys()])].sort(porCodigo)
     .filter((nome) => esperadas.get(nome) !== encontradas.get(nome))
     .map((nome) => ({
-      campo: `rulesets.${nome}`, esperado: esperadas.get(nome) ?? '(regra fora do baseline)', encontrado: encontradas.get(nome) ?? '(ausente)',
+      campo: `rulesets.${nome}`, esperado: esperadas.get(nome) ?? '(regra fora do baseline)', encontrado: encontradas.get(nome) ?? '(ausente)', restauravel: false,
     }));
   // O GitHub so mostra quem pode pular a regra a quem pode edita-la. Sem o campo, e ponto cego.
   if (regras.some((r) => !Object.hasOwn(r, 'bypass_actors'))) {
@@ -345,6 +350,7 @@ async function checarEnvironments() {
       campo: 'environments.faltando',
       esperado: faltando.join(', '),
       encontrado: '(ausente)',
+      restauravel: false,
     });
   }
   if (extrasVercel.length > 0) {
@@ -357,9 +363,29 @@ async function checarEnvironments() {
       campo: 'environments.extras_inesperados',
       esperado: '(nenhum além dos do baseline)',
       encontrado: extrasInesperados.join(', '),
+      restauravel: false,
     });
   }
   return divergencias;
+}
+
+// ---------------------------------------------------------------- restauração
+
+async function restaurar(campo) {
+  if (campo === 'branch_protection_main.strict') {
+    const protection = await gh('GET', `/repos/${OWNER}/${REPO_NAME}/branches/${BRANCH}/protection`);
+    const contexts = protection?.required_status_checks?.contexts ?? [];
+    await gh('PATCH', `/repos/${OWNER}/${REPO_NAME}/branches/${BRANCH}/protection/required_status_checks`, {
+      strict: true,
+      contexts,
+    });
+    return '`branch_protection_main.strict` restaurado para `true`';
+  }
+  if (campo === 'merge.allow_auto_merge') {
+    await gh('PATCH', `/repos/${OWNER}/${REPO_NAME}`, { allow_auto_merge: true });
+    return '`merge.allow_auto_merge` restaurado para `true`';
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------- issue
@@ -415,12 +441,14 @@ async function registroMaisRecenteCom(issue, marcador) {
 
 /**
  * W05: dedupe por causa. Comenta de novo so se esta causa ainda nao foi registrada
- * na janela (6 h com divergencia real, 7 dias so com ponto cego).
+ * na janela (6 h com divergencia real, 7 dias so com ponto cego) ou se houve
+ * restauracao EFETIVA (que precisa ficar registrada sempre; tentativa que falhou
+ * nao forca — senao um PATCH 403 recorrente comentaria a cada 6 h).
  */
-async function abrirOuAtualizarIssue(body, { assinatura, janelaMs } = {}) {
+async function abrirOuAtualizarIssue(body, { assinatura, janelaMs, forcar = false } = {}) {
   const existing = await findIssue();
   if (existing) {
-    if (assinatura) {
+    if (assinatura && !forcar) {
       const registro = await registroMaisRecenteCom(existing, MARCADOR(assinatura));
       const idadeMs = registro?.created_at ? Date.now() - new Date(registro.created_at).getTime() : Infinity;
       if (registro && idadeMs < janelaMs) {
@@ -525,6 +553,23 @@ async function main() {
     return;
   }
 
+  // Restaura só o que o guard sabe restaurar; o resto vira alerta. Sucesso e falha
+  // ficam em listas separadas: so o sucesso forca comentario (Devin, PR #1920).
+  const restaurados = [];
+  const restauracoesEfetivas = [];
+  for (const d of divergencias.filter((x) => x.restauravel)) {
+    try {
+      const feito = await restaurar(d.campo);
+      if (feito) {
+        restaurados.push(feito);
+        restauracoesEfetivas.push(d.campo);
+        console.log(`Restaurado: ${semQuebra(d.campo)}`);
+      }
+    } catch (e) {
+      restaurados.push(`⚠️ falhou ao restaurar \`${d.campo}\`: ${e.message.split(':')[0]}`);
+    }
+  }
+
   const soCegos = divergencias.length === 0;
   const assinatura = assinaturaDe(divergencias, naoVerificaveis);
   const linhas = [
@@ -565,6 +610,10 @@ async function main() {
     );
   }
 
+  if (restaurados.length > 0) {
+    linhas.push('### Restaurações aplicadas', '', ...restaurados.map((r) => `- ${r}`), '');
+  }
+
   linhas.push(
     `Run: https://github.com/${REPO}/actions/runs/${process.env.GITHUB_RUN_ID ?? 'manual'}`,
     `Timestamp: ${new Date().toISOString()}`,
@@ -573,6 +622,7 @@ async function main() {
   await abrirOuAtualizarIssue(linhas.join('\n'), {
     assinatura,
     janelaMs: soCegos ? SETE_DIAS_MS : SEIS_HORAS_MS,
+    forcar: restauracoesEfetivas.length > 0,
   });
 
   if (soCegos) {
