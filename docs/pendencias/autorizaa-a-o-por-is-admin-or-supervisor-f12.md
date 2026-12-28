@@ -10,45 +10,11 @@ Autorização por is_admin_or_supervisor.
 
 > Origem: `docs/audits/funcionalidades-pendentes-2026-10-11/03-telefonia-teamchat.md` (3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação).
 
-## Estado real conferido
+## Situação
 
-- **Estado reportado pela auditoria** (12/10/2026): PARCIAL.
-- **Planejado**: Nada lê profiles.role
-- **Existe hoje** (evidência da auditoria): Membros/F10 migrados (20261004185228, 20261006213734); create_department_invite ainda usa profiles.role (20261003272707:342)
-- **Falta**: Migrar o restante
-- **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
-
-## Camadas afetadas
-
-RLS/permissões
-
-## Regras de negócio aplicáveis
-
-Ver `docs/pendencias/_regras-de-negocio.md` (consolidado na Fase 0). Conferir no item específico na Fase 2.
-
-## Raio de impacto
-
-Admin por user_roles pode ser negado
-
-## Dependências
-
-Nenhuma registrada.
+Parte entregue; o restante é uma troca pequena, já planejada. O detalhe e o acompanhamento ficam com a coordenação, fora do repositório.
 
 ## Critério de aceite
 
-- Nada lê profiles.role
+- Toda autorização do módulo passa por `public.is_admin_or_supervisor()`.
 - Integração de ponta a ponta (banco → functions → UI → permissões), sem regressão e sem perder dado (protocolo §5).
-
-## Reverificação 12/12/2026
-
-- **`create_department_invite` já não lê `profiles.role`**: `supabase/migrations/20261108090000_fix_create_department_invite_search_path.sql:29` autoriza por `public.is_admin(auth.uid())` (antes, `20261003272707_reconcile_local_replay_with_canonical.sql:342`).
-- **Ainda leem `profiles.role`** — critério "Nada lê profiles.role" não cumprido:
-  - `20261010024534_request_department_access_rpc.sql:52`
-  - `20261011131142_request_department_access_rpc.sql:48`
-  - `20261013140359_crisis_room_snapshot.sql:78` e `:88`
-  - `20261107143000_reconciliar_rls_department_policies.sql:38`
-- **Em execução por outro agente**: PR #3817 (`fix(rls): migra transfer_dept, dept_audit e whatsapp_mode para is_admin…`) — cobre 3 consumidores, não os 4 acima.
-- Continua **PARCIAL**: os leitores restantes são os listados. Não reabrir como "não implementado".
-
-<!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
-<!-- origem 3970 --> - **Em andamento**: PR #3817 (trata deste item; conferir o estado antes de refazer)

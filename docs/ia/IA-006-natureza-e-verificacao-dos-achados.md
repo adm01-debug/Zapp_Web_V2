@@ -9,7 +9,7 @@
 
 | Item | Valor |
 | --- | --- |
-| Árvore inspecionada | `/home/joaquim_ataides/projetos/Zapp_Web_V2` (worktree, `refs/heads/main`) |
+| Árvore inspecionada | `~/projetos/Zapp_Web_V2` (worktree, `refs/heads/main`) |
 | Shim do worktree inspecionado | `refs/heads/main` = `cbe75963e5dae093d551733abb6ced721fe74884` |
 | `refs/remotes/origin/main` | `0ab84095d34548124d0feefb6cdec0dedda7c5fe` (HEAD de main declarado na tarefa) |
 | Referência declarada pelo plano | `5209b8a43730cf8e620295bc0a84850737bf9631` (não presente como ref neste clone) |

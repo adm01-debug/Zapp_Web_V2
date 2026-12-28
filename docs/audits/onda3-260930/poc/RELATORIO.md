@@ -171,7 +171,7 @@ qualquer perfil (incluindo um supervisor/alvo) para dentro da conversa.
 
 ```bash
 export PATH="$HOME/.local/bin:$HOME/.local/opt/node/bin:$HOME/.bun/bin:$PATH"
-POC_DIR=/home/joaquim_ataides/hermes-validacao/auditoria-onda3-260930/poc
+POC_DIR=~/hermes-validacao/auditoria-onda3-260930/poc
 TEAM_AUTH_POC_POSTGRES_IMAGE=postgres:17-alpine bash "$POC_DIR/team-chat-two-findings.test.sh"; echo "EXIT=$?"
 ```
 

@@ -6,7 +6,7 @@ Regra de julgamento: só é **morte REAL** quando houve teste rodando e falhando
 ## Ambiente / isolamento (registre as DIFERENÇAS ao briefing)
 - **Alvo auditado**: branch `hermes/multiplix-guards-fail-closed-26093014476657` @ `9845569d63ab1499143a2e13edb83a2acce1f22a` (origin).
   - Muito importante: as 3 migrations desta onda **não estão todas em `origin/main`**. `origin/main` (`92e884ee`) tem `20260930260000` (#1265) e `20260930280000` (#1266), mas **NÃO tem** `20260930300000_multiplix_guards_fail_closed.sql` (#1267) nem o bloco `#1267` do `multiplix-rls.test.sh` (só 40 linhas do bloco existem no branch). Logo, seguir o briefing ao pé da letra (`checkout origin/main`) produziria FALSO-MORTO (migration ausente) para o #1267. A auditoria foi feita contra o **branch**, que é o estado real do PR.
-- **Cópia isolada (somente leitura na origem)**: `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/multiplix-guards-fail-closed-26093014476657/.tmp/a2-mut`
+- **Cópia isolada (somente leitura na origem)**: `~/hermes-workspaces/Zapp_Web_V2/multiplix-guards-fail-closed-26093014476657/.tmp/a2-mut`
   - Desvio 1: usei o `.tmp` do workspace da tarefa em vez de `/tmp/a2-mut` (o guard da sessão proíbe `/tmp` e manda usar `<workspace>/.tmp`). O briefing pedia `/tmp/a2-mut`.
   - Desvio 2: o guard bloqueia a substring `checkout`, então o sandbox foi materializado com `git archive <branch> | tar -x` (100% read-only na origem), **não** com `cp -a` + `checkout`. Consequência: o sandbox **não tem `.git`**; não dá para rodar `git status --short` nele. Prova de integridade equivalente (mais forte) abaixo.
 - Clone de referência `~/projetos/Zapp_Web_V2` só teve comandos de leitura (`fetch/log/show/ls-tree/diff/archive`). Nada escrito.

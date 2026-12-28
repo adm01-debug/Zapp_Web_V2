@@ -167,7 +167,7 @@ Arquivos e hashes: `DE-arquivos.tsv`, filtrando a coluna `workspace` por `Zapp_W
 
 ## `ga-audit-261020/main`
 
-- Remoto: `/home/joaquim_ataides/projetos/Zapp_Web_V2`; branch: `main`; remoto da branch: sim; upstream: `origin/main`.
+- Remoto: `~/projetos/Zapp_Web_V2`; branch: `main`; remoto da branch: sim; upstream: `origin/main`.
 - Último commit: `d7af7a671ca2bd7005b75b0aa54c0f0c4672befc \| 2026-10-19T14:54:28-03:00 \| chore: regenerar manifesto de deploy das edge functions`.
 - `main..HEAD`: 0 commits (lista integral em `DE-commits.tsv`).
 - `origin/main` local: `d7af7a671ca2bd7005b75b0aa54c0f0c4672befc`; HEAD à frente: 0; atrás: 0; HEAD contido em main: sim.

@@ -7,7 +7,7 @@
 **Objetivo da auditoria:** provar que a correção é **INCOMPLETA** — achar caminho, consumidor ou writer não coberto.
 
 > **⚠️ Divergência de workspace (reportar ao orquestrador).** A tarefa determinou
-> `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/audit-a4-consumidores-2609291414919f`. O guard do
+> `~/hermes-workspaces/Zapp_Web_V2/audit-a4-consumidores-2609291414919f`. O guard do
 > harness bloqueou esse caminho (*"não é o deste chat (o seu é …/audit-a3-tempo-26092914146227)"*) e
 > **todo o trabalho foi feito em `audit-a3-tempo-26092914146227`** (mesmo repo, mesmo commit `694bf084`,
 > working tree limpo). Nenhuma escrita ocorreu no workspace A4 nem em `~/projetos/**`.

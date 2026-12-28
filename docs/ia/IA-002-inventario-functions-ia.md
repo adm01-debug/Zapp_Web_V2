@@ -1,7 +1,7 @@
 # Inventário verificado — Edge Functions de IA do Zapp_Web_V2
 
 **Data/hora da leitura:** 2026-09-29 14:23 (-03)
-**Repositório lido (somente leitura, nada editado):** `/home/joaquim_ataides/projetos/Zapp_Web_V2`
+**Repositório lido (somente leitura, nada editado):** `~/projetos/Zapp_Web_V2`
 **Entregável:** Bloco 01 (preparação e evidências) — inventário real do backend de IA
 **Escopo:** 25 funções em `supabase/functions/` — `ai-proxy`, `ai-suggest-reply`, `ai-enhance-message`, `ai-conversation-summary`, `ai-conversation-analysis`, `ai-auto-tag`, `ai-churn-analysis`, `ai-classify-tickets`, `ai-transcribe-audio`, `sentiment-alert`, `chatbot-l1`, `voice-agent`, `voice-copilot-action`, `classify-audio-meme`, `classify-emoji`, `classify-sticker`, `elevenlabs-agent-token`, `elevenlabs-dialogue`, `elevenlabs-scribe-token`, `elevenlabs-sfx`, `elevenlabs-sts`, `elevenlabs-tts`, `elevenlabs-tts-stream`, `elevenlabs-voice-design`, `elevenlabs-webhook` + compartilhados `_shared/*`.
 

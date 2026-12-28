@@ -1,7 +1,7 @@
 # RELATÓRIO W1 — Meta-auditoria (onda 2) dos 7 achados principais da onda 1
 
 - **Repo auditado:** `adm01-debug/Zapp_Web_V2`
-- **Workspace:** `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/auditoria-onda2-2609291646adae`
+- **Workspace:** `~/hermes-workspaces/Zapp_Web_V2/auditoria-onda2-2609291646adae`
 - **HEAD no momento da auditoria:** `77f1a054995130b1f9257eb7691a66985877d447` (pós-PR #1215), `git status --short` limpo exceto artefatos untracked deste chat (`W1-probes/`, `src/W1-probes/`) e de outros chats (`w2-*`, `w3-replay/`, `w4-perf/`, `w5-artefatos/`)
 - **Método:** sondas próprias (nenhuma reexecução de teste de outro auditor como prova). Postgres 17 descartável via `scripts/db-audit/retry-disposable-postgres-test.sh`; hook/componentes **reais** (só o transporte de rede mockado); contagem da suíte comparada com o log do próprio CI no GitHub.
 - **Banco canônico:** inacessível — ver §Infra, no fim.
