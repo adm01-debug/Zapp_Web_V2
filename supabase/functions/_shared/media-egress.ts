@@ -50,6 +50,16 @@ export interface MediaEgressDownloadOptions {
   logTag?: string;
 }
 
+/** Corpo ainda aberto, para quem lê em pedaços (ver `openMediaStreamWithEgressPolicy`). */
+export interface MediaEgressStream {
+  /** Fluxo do corpo; o consumidor deve fechá-lo (`cancel`) ao terminar ou desistir. */
+  stream: ReadableStream<Uint8Array>;
+  contentType: string | null;
+  finalUrl: string;
+  /** Teto declarado nas opções: o consumidor corta acima disso. */
+  maxBytes: number;
+}
+
 /** Teto default de download de mídia (vídeo/documento podem ser grandes). */
 export const DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES = 64 * 1024 * 1024;
 /** Sticker e avatar são imagens pequenas — teto apertado. */
@@ -253,5 +263,94 @@ export async function downloadMediaWithEgressPolicy(
       return null;
     }
     return { bytes, contentType: resp.headers.get("content-type"), finalUrl: current.toString() };
+  }
+}
+
+/**
+ * Igual a `downloadMediaWithEgressPolicy`, mas devolve o corpo ABERTO em vez dos
+ * bytes: quem chama lê em pedaços (anexo de 100 MB não cabe na memória da função).
+ * A política de destino vale a cada hop do redirect; o teto de bytes fica com
+ * quem consome o fluxo, porque aqui o arquivo nunca é montado inteiro.
+ */
+export async function openMediaStreamWithEgressPolicy(
+  rawUrl: string,
+  options: MediaEgressDownloadOptions = {},
+): Promise<MediaEgressStream | null> {
+  const policy = options.policy ?? mediaEgressPolicyFromEnv();
+  const fetcher = options.fetcher ?? ((input, init) => fetch(input, init));
+  const maxBytes = options.maxBytes && options.maxBytes > 0
+    ? Math.floor(options.maxBytes)
+    : DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES;
+  const maxRedirects = typeof options.maxRedirects === "number" && options.maxRedirects >= 0
+    ? Math.floor(options.maxRedirects)
+    : MEDIA_EGRESS_MAX_REDIRECTS;
+  const timeoutMs = options.timeoutMs && options.timeoutMs > 0
+    ? Math.floor(options.timeoutMs)
+    : DEFAULT_TIMEOUT_MS;
+  const tag = options.logTag ?? "MEDIA-EGRESS";
+
+  let current = resolveMediaEgressUrl(rawUrl, policy);
+  if (!current) {
+    console.warn(`[${tag}] destino rejeitado pela política de egress`);
+    return null;
+  }
+
+  for (let hop = 0; ; hop++) {
+    let resp: Response;
+    try {
+      resp = await fetcher(current.toString(), {
+        redirect: "manual",
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch (err) {
+      console.warn(`[${tag}] download falhou:`, err instanceof Error ? err.message : String(err));
+      return null;
+    }
+
+    if (REDIRECT_STATUSES.has(resp.status)) {
+      await resp.body?.cancel().catch(() => {});
+      const location = resp.headers.get("location");
+      if (!location || hop >= maxRedirects) {
+        console.warn(`[${tag}] redirect sem destino válido (hop ${hop})`);
+        return null;
+      }
+      let next: URL | null;
+      try {
+        next = resolveMediaEgressUrl(new URL(location, current).toString(), policy);
+      } catch {
+        next = null;
+      }
+      if (!next) {
+        console.warn(`[${tag}] redirect para destino fora da política — abortado`);
+        return null;
+      }
+      current = next;
+      continue;
+    }
+
+    if (!resp.ok) {
+      await resp.body?.cancel().catch(() => {});
+      console.warn(`[${tag}] resposta ${resp.status}`);
+      return null;
+    }
+
+    // Sem corpo não há o que ler; declarou mais que o teto, nem começa.
+    if (!resp.body) {
+      console.warn(`[${tag}] resposta sem corpo`);
+      return null;
+    }
+    const declared = Number(resp.headers.get("content-length"));
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      await resp.body.cancel().catch(() => {});
+      console.warn(`[${tag}] corpo declara ${declared} bytes, acima do teto de ${maxBytes}`);
+      return null;
+    }
+
+    return {
+      stream: resp.body,
+      contentType: resp.headers.get("content-type"),
+      finalUrl: current.toString(),
+      maxBytes,
+    };
   }
 }
