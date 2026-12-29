@@ -197,3 +197,9 @@ verify_jwt = false
 # Briefing comercial por IA: tela autenticada.
 [functions.ai-briefing-comercial]
 verify_jwt = true
+
+# Avisos de outros sistemas no chat interno. Quem chama e servidor, sem JWT: a
+# autenticacao e o HMAC com carimbo de hora e segredo por sistema
+# (AVISO_SISTEMA_SEGREDO_<SISTEMA>); sem segredo a porta recusa tudo.
+[functions.aviso-sistema]
+verify_jwt = false

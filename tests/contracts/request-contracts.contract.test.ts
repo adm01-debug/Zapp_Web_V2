@@ -34,6 +34,21 @@ const CASOS: Record<string, Caso> = {
     tipo: [{ sistema: 'gifts', url: 1, segredo: 'x'.repeat(32) }, 'url'],
     vazio: [{ sistema: '', url: 'https://g.local/x', segredo: 'x'.repeat(32) }, 'sistema'],
   },
+  ImportArchivedMediaSchema: {
+    valido: {
+      action: 'prepare', message_id: UUID, source: 'evolucao', source_id: 'ABC-1',
+      sha256: 'a'.repeat(64), bytes: 1024, file_name: 'foto.jpg', mimetype: 'image/jpeg',
+    },
+    ausente: [{ action: 'prepare', message_id: UUID, source: 'evolucao' }, 'source_id'],
+    tipo: [{ action: 'prepare', message_id: UUID, source: 'evolucao', source_id: 'A', sha256: 'a'.repeat(64), bytes: 'x', file_name: 'a.jpg' }, 'bytes'],
+    vazio: [{ action: 'prepare', message_id: '', source: 'evolucao', source_id: 'A', sha256: 'a'.repeat(64), bytes: 1, file_name: 'a.jpg' }, 'message_id'],
+  },
+  ImportRecoveredMessagesSchema: {
+    valido: { action: 'start', source: 'evolucao', source_phone: '5511999999999', from: '2026-12-01T00:00:00Z', to: '2026-12-02T00:00:00Z', max_messages: 10 },
+    ausente: [{ action: 'start', source: 'evolucao', source_phone: '5511999999999', from: '2026-12-01T00:00:00Z', to: '2026-12-02T00:00:00Z' }, 'max_messages'],
+    tipo: [{ action: 'start', source: 'evolucao', source_phone: 5, from: '2026-12-01T00:00:00Z', to: '2026-12-02T00:00:00Z', max_messages: 10 }, 'source_phone'],
+    vazio: [{ action: 'start', source: '', source_phone: '5511999999999', from: '2026-12-01T00:00:00Z', to: '2026-12-02T00:00:00Z', max_messages: 10 }, 'source'],
+  },
   CopilotLiveTickSchema: {
     valido: { conversation_id: 'c-1' }, ausente: [{}, 'conversation_id'], tipo: [{ conversation_id: {} }, 'conversation_id'], vazio: [{ conversation_id: '' }, 'conversation_id'],
   },
