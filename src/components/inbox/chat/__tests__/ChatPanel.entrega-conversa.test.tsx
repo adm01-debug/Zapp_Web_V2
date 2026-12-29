@@ -7,7 +7,7 @@
  * são os componentes REAIS.
  */
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Conversation, Message } from '@/types/chat';
 
@@ -238,6 +238,13 @@ function renderPanel(messages: Message[], onSendMessage: (content: string) => vo
 describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)', () => {
   beforeEach(() => {
     areaCtrl.scrollToMessage.mockClear();
+    // E028: o aviso desabilita o reenvio de falha com mais de 24 h. As falhas
+    // deste arquivo são de 11/10/2026, então o relógio do teste fica no mesmo dia.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-11T12:00:00.000Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
   });
   it('sem falha e sem fila não renderiza o resumo nem o aviso', () => {
     renderPanel([msg({ status: 'delivered' }), msg({ status: 'read' })]);
@@ -261,7 +268,17 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
     expect(screen.getByRole('button', { name: 'Ir para a primeira mensagem com falha (2)' })).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('2 mensagens não foram enviadas');
 
+    // E028: o texto sai da falha escolhida no seletor (a mais recente vem marcada).
+    expect(screen.getByLabelText('Escolher qual mensagem reenviar')).toHaveValue('f2');
+    // O banner foca na montagem; com "reduzir movimento" ele já nasce no lugar.
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar de novo' }));
+    // Falha de mais de 1h pede confirmação antes de reenviar (E028).
+    fireEvent.click(
+      within(screen.getByTestId('send-error-banner-confirmacao')).getByRole('button', { name: 'Reenviar' }),
+    );
     await waitFor(() => expect(onSendMessage).toHaveBeenCalledWith('segunda'));
   });
 
