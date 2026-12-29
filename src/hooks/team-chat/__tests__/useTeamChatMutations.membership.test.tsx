@@ -106,6 +106,7 @@ describe('useLeaveConversation — RPC leave_team_group (promove dono)', () => {
     ['conversation_not_found', 'Este grupo não existe mais.'],
     ['not_a_group_conversation', 'Só é possível sair de grupos.'],
     ['not_a_member', 'Você já não faz parte deste grupo.'],
+    ['canal_de_avisos_nao_permite_sair', 'Não dá para sair do canal de avisos do sistema.'],
   ];
 
   it('mapeia toda exceção da versão viva da RPC', () => {
