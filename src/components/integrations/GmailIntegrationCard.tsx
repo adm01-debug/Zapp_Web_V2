@@ -20,15 +20,15 @@ import { AlertTriangle, KeyRound, Loader2, RefreshCw } from 'lucide-react';
 /** Texto por tipo de falha do RPC (42501 admin_required / 22023 purge_not_allowed). */
 function purgeErrorCopy(error: GmailPurgeError | null | undefined): string {
   const code = error?.code;
-  if (code === '42501') return 'Só administradores podem apagar os dados de e-mail.';
+  if (code === '42501') return 'Só administradores podem arquivar os e-mails de uma conta.';
   if (code === '22023') return 'A conta precisa estar desconectada e o e-mail digitado precisa ser o da conta.';
-  return 'Não foi possível apagar os dados. Nada foi apagado — tente de novo.';
+  return 'Não foi possível arquivar os e-mails. Nada mudou — tente de novo.';
 }
 
 /**
  * PM-48 (t_8b39959f) — o `disconnect` zera os tokens e marca `is_active=false`,
  * mas o corpo dos e-mails (conversas, mensagens e anexos) fica no banco para
- * sempre. Este dialogo e o unico caminho para apaga-lo: so admin, so conta
+ * sempre. Este dialogo e o unico caminho para tira-lo das telas (o banco arquiva, nao apaga): so admin, so conta
  * desconectada, digitando o e-mail da conta, e com o resultado (quantas linhas
  * sairam) confirmado na tela. Nao ha volta.
  */
@@ -52,7 +52,7 @@ function PurgeGmailDataDialog({ account, onClose }: { account: GmailAccount; onC
       open
       onOpenChange={(next) => {
         // Enquanto a limpeza roda nao fecha por clique fora/Esc: a transacao ja
-        // pode ter apagado, e fechar sem ver o resultado esconderia o desfecho.
+        // pode ter arquivado, e fechar sem ver o resultado esconderia o desfecho.
         if (!next && !purge.isPending) onClose();
       }}
     >
@@ -67,11 +67,11 @@ function PurgeGmailDataDialog({ account, onClose }: { account: GmailAccount; onC
         }}
       >
         <DialogHeader>
-          <DialogTitle className="text-destructive">Apagar os e-mails guardados desta conta?</DialogTitle>
+          <DialogTitle className="text-destructive">Arquivar os e-mails guardados desta conta?</DialogTitle>
           <DialogDescription>
-            Apaga do banco as conversas, mensagens e anexos ja baixados da conta{' '}
-            <strong className="break-all">{accountEmail}</strong>. <strong>Não pode ser desfeito.</strong>{' '}
-            A conta continua desconectada.
+            Tira das telas as conversas, mensagens e anexos já baixados da conta{' '}
+            <strong className="break-all">{accountEmail}</strong>. Nada é apagado: fica guardado no banco. A conta
+            continua desconectada.
           </DialogDescription>
         </DialogHeader>
 
@@ -79,13 +79,13 @@ function PurgeGmailDataDialog({ account, onClose }: { account: GmailAccount; onC
           <div className="rounded-lg border border-border/60 bg-muted/40 p-3 text-xs" aria-live="polite">
             {countsError ? (
               <p className="text-destructive">
-                Não foi possível contar os dados guardados. A limpeza continua possível — o resultado aparece depois.
+                Não foi possível contar os dados guardados. Dá para arquivar mesmo assim — o resultado aparece depois.
               </p>
             ) : countsLoading ? (
               <p className="text-muted-foreground">Contando os dados guardados…</p>
             ) : (
               <>
-                <p className="font-medium">Será apagado:</p>
+                <p className="font-medium">Será arquivado:</p>
                 <ul className="mt-1 space-y-0.5 text-muted-foreground">
                   <li>Conversas: <span className="font-medium text-foreground">{counts?.threads ?? 0}</span></li>
                   <li>Mensagens: <span className="font-medium text-foreground">{counts?.messages ?? 0}</span></li>
@@ -98,12 +98,12 @@ function PurgeGmailDataDialog({ account, onClose }: { account: GmailAccount; onC
 
         {done && result && (
           <div className="rounded-lg border border-border/60 bg-muted/40 p-3 text-xs" aria-live="polite">
-            <p className="font-medium">Limpeza concluída.</p>
+            <p className="font-medium">E-mails arquivados.</p>
             <ul className="mt-1 space-y-0.5 text-muted-foreground">
-              <li>Conversas apagadas: <span className="font-medium text-foreground">{result.deleted.email_threads}</span></li>
-              <li>Mensagens apagadas: <span className="font-medium text-foreground">{result.deleted.email_messages}</span></li>
-              <li>Anexos apagados: <span className="font-medium text-foreground">{result.deleted.email_attachments}</span></li>
-              <li>Total de linhas: <span className="font-medium text-foreground">{result.total_rows}</span></li>
+              <li>Conversas arquivadas: <span className="font-medium text-foreground">{result.deleted.email_threads}</span></li>
+              <li>Mensagens arquivadas: <span className="font-medium text-foreground">{result.deleted.email_messages}</span></li>
+              <li>Anexos arquivados: <span className="font-medium text-foreground">{result.deleted.email_attachments}</span></li>
+              <li>Total de itens: <span className="font-medium text-foreground">{result.total_rows}</span></li>
             </ul>
           </div>
         )}
@@ -153,7 +153,7 @@ function PurgeGmailDataDialog({ account, onClose }: { account: GmailAccount; onC
                 }}
               >
                 {purge.isPending && <Loader2 className="w-3 h-3 motion-safe:animate-spin mr-1" />}
-                Apagar definitivamente
+                Arquivar e-mails
               </Button>
             </>
           )}
@@ -179,7 +179,7 @@ function GmailPurgeSection({ accounts }: { accounts: GmailAccount[] }) {
   return (
     <div className="border-t border-border/60 px-6 py-3 space-y-2">
       <p className="text-xs text-muted-foreground">
-        Conta desconectada ainda guarda os e-mails já baixados. A limpeza é definitiva e só o administrador pode fazê-la.
+        Conta desconectada ainda guarda os e-mails já baixados. Só o administrador pode arquivá-los.
       </p>
       {accounts.map((account) => (
         <div key={account.id} className="flex items-center justify-between gap-2">
@@ -191,7 +191,7 @@ function GmailPurgeSection({ accounts }: { accounts: GmailAccount[] }) {
             className="text-destructive hover:text-destructive shrink-0"
             onClick={() => setPurgeTarget(account)}
           >
-            Apagar dados de e-mail
+            Arquivar e-mails guardados
           </Button>
         </div>
       ))}
