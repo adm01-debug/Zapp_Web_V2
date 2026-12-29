@@ -11,6 +11,7 @@ import { startOfDay, startOfMonth, startOfWeek } from 'date-fns';
  */
 const h = vi.hoisted(() => ({
   profiles: [] as Array<Record<string, unknown>>,
+  queues: [] as Array<Record<string, unknown>>,
   profileError: null as { message: string } | null,
   /** Resposta da RPC de métricas; `null` = erro (banco ainda sem a migration). */
   metrics: null as Record<string, unknown> | null,
@@ -30,6 +31,9 @@ vi.mock('@/integrations/supabase/client', () => ({
         onRejected?: (e: unknown) => unknown
       ) => {
         if (h.pending) return new Promise(() => {});
+        if (table === 'queues') {
+          return Promise.resolve({ data: h.queues, error: null }).then(onFulfilled, onRejected);
+        }
         if (table !== 'profiles') {
           return Promise.resolve({ data: [], error: null }).then(onFulfilled, onRejected);
         }
@@ -76,6 +80,7 @@ describe('useSLAMetrics (DASH-031 — totais agregados no servidor)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     h.profiles = [];
+    h.queues = [];
     h.profileError = null;
     h.metrics = null;
     h.metricsError = null;
@@ -206,5 +211,44 @@ describe('useSLAMetrics (DASH-031 — totais agregados no servidor)', () => {
 
     expect(result.current.data?.overall.totalConversations).toBe(50000);
     expect(h.rpcCalls.map((c) => c.fn)).not.toContain('sla_first_response_by_actor');
+  });
+
+  it('DASH-022 (eixo fila): conta por fila do fato, nomeia pelo cadastro e ordena por taxa', async () => {
+    h.queues = [
+      { id: 'q1', name: 'Comercial' },
+      { id: 'q2', name: 'Suporte' },
+    ];
+    h.metrics = {
+      ...resposta({ totalConversations: 6, evaluated: 6, onTime: 3, breached: 3, pending: 0 }),
+      byQueue: [
+        { queueId: 'q1', evaluated: 3, onTime: 1, breached: 2, pending: 0 },
+        { queueId: 'q2', evaluated: 3, onTime: 2, breached: 1, pending: 0 },
+        { queueId: 'q3', evaluated: 0, onTime: 0, breached: 0, pending: 0 },
+      ],
+    };
+
+    const { result } = renderHook(() => useSLAMetrics('all'), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    const filas = result.current.data?.byQueue ?? [];
+    // Fila sem conversa avaliada nem pendente fica de fora (não é "0% de SLA").
+    expect(filas.map((f) => f.queueId)).toEqual(['q2', 'q1']);
+    expect(filas[0].queueName).toBe('Suporte');
+    expect(filas[0].firstResponse.rate).toBe(66.7);
+    expect(filas[1].queueName).toBe('Comercial');
+    expect(filas[1].firstResponse.rate).toBe(33.3);
+  });
+
+  it('base sem a migration do eixo fila (sem byQueue) entrega lista vazia, sem quebrar o eixo agente', async () => {
+    h.metrics = resposta(
+      { totalConversations: 1, evaluated: 1, onTime: 1, breached: 0, pending: 0 },
+      [{ agentId: 'a1', evaluated: 1, onTime: 1, breached: 0, pending: 0 }]
+    );
+
+    const { result } = renderHook(() => useSLAMetrics('all'), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.data?.byQueue).toEqual([]);
+    expect(result.current.data?.byAgent).toHaveLength(1);
   });
 });

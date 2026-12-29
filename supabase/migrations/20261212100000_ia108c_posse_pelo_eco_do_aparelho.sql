@@ -1,12 +1,23 @@
--- IA-108c — posse quando o atendente responde pelo WhatsApp (eco `fromMe`), não
--- só pela tela. Chamada pelo webhook (service_role) ao detectar que a mensagem
--- recebida como `fromMe` não é um envio que o próprio Zapp disparou.
+-- IA-108c — a conversa passa a ter DONO quando um humano responde pelo aparelho.
 --
--- Retroativo: aplicado diretamente em produção fora do fluxo documentado em
--- docs/agentes/banco.md; este arquivo só registra no repositório o que já
--- está ao vivo, confirmado byte a byte contra `pg_get_functiondef` do banco
--- oficial tnnnlkbymytvtqngbbqh em 18/12/2026. Nenhuma DDL nova é aplicada por
--- este PR.
+-- Furo documentado em docs/pendencias/disputa-bot-a-atendente-ia108.md: a posse
+-- (conversation_ownership, 20261129160000/162000) só nascia de ação explícita
+-- na tela — "Assumir", transferir ou "Pausar o robô". Quando o atendente
+-- respondia DIRETO no WhatsApp do celular/Web, em conversa sem `assigned_to`,
+-- nada registrava a intervenção e o robô L1 continuava respondendo por cima.
+-- O guard de `assigned_to` do trigger do bot (evolution-webhook-messages.ts)
+-- não cobre esse caso: não há atendente atribuído.
+--
+-- O webhook reconhece esse caminho com precisão: `messages` FROM_ME que NÃO
+-- casa uma linha 'sending' nossa nem uma linha já gravada é mensagem digitada
+-- no aparelho (envio nosso sempre deixa a linha antes do eco). Para ele,
+-- `handleOutgoingWhatsAppMessage` chama esta RPC — service_role only, porque é
+-- o único chamador e não há usuário autenticado numa chamada de webhook.
+--
+-- Diferença em relação a hold_conversation(uuid, integer): aqui a conexão e o
+-- dono vêm do evento (o webhook já resolveu os dois), e não de auth.uid(). O
+-- prazo é o mesmo (30 min, teto 720).
+
 create or replace function public.hold_conversation_from_device(
   p_contact_id uuid,
   p_connection_id uuid,
@@ -16,8 +27,8 @@ create or replace function public.hold_conversation_from_device(
 returns timestamptz
 language plpgsql
 security definer
-set search_path to 'public', 'pg_temp'
-as $function$
+set search_path = public, pg_temp
+as $$
 declare
   v_until timestamptz;
 begin
@@ -43,7 +54,7 @@ begin
 
   return v_until;
 end;
-$function$;
+$$;
 
 revoke all on function public.hold_conversation_from_device(uuid, uuid, uuid, integer) from public, anon, authenticated;
 grant execute on function public.hold_conversation_from_device(uuid, uuid, uuid, integer) to service_role;

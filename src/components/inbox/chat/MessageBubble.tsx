@@ -25,6 +25,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/ui/use-toast';
 import { QuarantineBadge } from '@/components/security/QuarantineBadge';
 import { LinkPreviewCard } from './LinkPreviewCard';
+import { ProductMessageCard } from './ProductMessageCard';
+import { readProductCard } from '@/lib/productCard';
 import {
   PRIVATE_MEDIA_BUCKETS,
   parseSupabaseStorageObjectUrl,
@@ -165,6 +167,8 @@ export const MessageBubble = memo(function MessageBubble({
   // então quem fala é o badge — o id cru não pode aparecer no balão.
   const respostaInterativa = !!(message.buttonResponse || message.listResponse);
   const tentativas = tentativasDeEnvio(message);
+  // FID-45 — cartao do produto enviado pelo catalogo (guardado em media_meta).
+  const productCard = readProductCard(message.media_meta);
   const senderName = isSent ? 'Você' : message.senderName || 'Contato';
   const agentInitials = profile?.name ? profile.name.slice(0, 2).toUpperCase() : 'EU';
   const selecionadaPorTeclado = !!selectedMessageId && selectedMessageId === message.id;
@@ -386,6 +390,12 @@ export const MessageBubble = memo(function MessageBubble({
                         <Download className="w-3.5 h-3.5 text-foreground" />
                       </button>
                     )}
+                  </div>
+                )}
+
+                {productCard && (
+                  <div className="mb-1.5">
+                    <ProductMessageCard card={productCard} isSent={isSent} />
                   </div>
                 )}
 

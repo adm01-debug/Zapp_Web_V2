@@ -72,11 +72,11 @@ const CASOS: CasoEvento[] = [
     evento: "messages.upsert",
     rota: "evolution-webhook-messages.ts:handleIncomingMessage (fromMe=false) ou handleOutgoingWhatsAppMessage (fromMe=true)",
     prova: "toca-banco",
-    data: { messages: [{ key: { id: "MSG-SL149-1", remoteJid: JID, fromMe: false }, message: { conversation: "teste" } }] },
+    data: { key: { id: "MSG-SL149-1", remoteJid: JID, fromMe: false }, message: { conversation: "teste" } },
   },
-  { evento: "send.message", rota: "evolution-webhook-msg-handlers.ts:handleSendMessage", prova: "toca-banco", data: {} },
-  { evento: "messages.update", rota: "evolution-webhook-msg-handlers.ts:handleMessagesUpdate", prova: "toca-banco", data: {} },
-  { evento: "messages.delete", rota: "evolution-webhook-msg-handlers.ts:handleMessagesDelete", prova: "toca-banco", data: {} },
+  { evento: "send.message", rota: "evolution-webhook-msg-handlers.ts:handleSendMessage", prova: "toca-banco", data: { key: { id: "MSG-SL149-SEND", remoteJid: JID, fromMe: true } } },
+  { evento: "messages.update", rota: "evolution-webhook-msg-handlers.ts:handleMessagesUpdate", prova: "toca-banco", data: { key: { id: "MSG-SL149-1", remoteJid: JID, fromMe: false }, status: "READ" } },
+  { evento: "messages.delete", rota: "evolution-webhook-msg-handlers.ts:handleMessagesDelete", prova: "toca-banco", data: { key: { id: "MSG-SL149-1", remoteJid: JID } } },
   { evento: "contacts.upsert", rota: "evolution-webhook-handlers.ts:handleContactsUpsert", prova: "toca-banco", data: { id: JID, pushName: "Contato Sintético" } },
   { evento: "contacts.update", rota: "evolution-webhook-handlers.ts:handleContactsUpsert (mesmo ramo de contacts.upsert)", prova: "toca-banco", data: { id: JID, pushName: "Contato Sintético" } },
   { evento: "presence.update", rota: "evolution-webhook-handlers.ts:handlePresenceUpdate", prova: "toca-banco", data: { id: JID, presences: { "1": { lastKnownPresence: "composing" } } } },
@@ -218,7 +218,30 @@ function iniciarSupabaseFalso() {
     // PostgREST falso: leitura devolve `null` (nenhuma linha), escrita devolve
     // `[]`. Nenhuma linha é devolvida de propósito: os handlers resolvem a
     // conexão da instância como ausente e retornam cedo, sem caminho de mídia.
-    const corpo = req.method === "GET" ? "null" : "[]";
+    // Excecoes ao "sempre vazio", todas necessarias para o roteador provar rota:
+    //  - `whatsapp_connections` responde por INSTANCIA (as enumera das usam
+    //    `INST-SL149-*`); `INST-SL149-ORFA` recebe `null` e tem de parar no 202
+    //    da guarda E32 antes de chegar a qualquer handler;
+    //  - RPC `ingest_inbound_message` devolve outcome de aceite: sem isso o
+    //    ingest falha e o roteador responde 503 (retry legitimo) em vez de 200.
+    const instancia = (url.searchParams.get("instance_id") ?? "").trim()
+      .replace(/^(eq|neq|like|ilike|in)\./, "").replace(/^"\$|"\$/g, "");
+    let corpo: string;
+    if (url.pathname.endsWith("/whatsapp_connections")) {
+      corpo = instancia.startsWith("INST-SL149-ORFA") ? "null" : JSON.stringify({ id: "conn-sl149" });
+    } else if (url.pathname.endsWith("/rpc/ingest_inbound_message")) {
+      corpo = JSON.stringify({
+        contact_id: "contact-sl149",
+        contact_name: "Contato Sintetico",
+        assigned_to: null,
+        avatar_url: null,
+        contact_created: false,
+        message_id: "msg-sl149",
+        outcome: "inserted",
+      });
+    } else {
+      corpo = req.method === "GET" ? "null" : "[]";
+    }
     return new Response(corpo, { status: 200, headers: { "content-type": "application/json" } });
   });
   const porta = (servidor.addr as Deno.NetAddr).port;
@@ -279,8 +302,19 @@ Deno.test("SL-149 comportamento: cada evento enumerado é despachado pelo rotead
           // O rate-limit é persistente (t_0b69c58a): todo evento consulta o
           // decisor ANTES do roteamento. Só o que passa dele é roteamento real.
           const CAMINHO_LIMITER = "/rpc/consume_rate_limit";
+          // A guarda E32 consulta `whatsapp_connections` ANTES de rotear: e
+          // infraestrutura do roteador, nao handler. So a LEITURA dela sai da
+          // conta; a escrita de um handler nessa tabela continua contando.
+          // So a PRIMEIRA leitura e a guarda: a guarda roda antes de qualquer
+          // handler, entao leitura posterior nessa tabela e do proprio handler.
+          const caminhoDaGuarda = "/rest/v1/whatsapp_connections";
+          const indiceDaGuarda = novas.findIndex((r) => r.metodo === "GET" && r.caminho.startsWith(caminhoDaGuarda));
+          const ehLeituraDaGuarda = (r: RequisicaoRegistrada) =>
+            indiceDaGuarda >= 0 && novas[indiceDaGuarda] === r;
           const aoLimiter = novas.filter((r) => r.caminho.includes(CAMINHO_LIMITER));
-          const aoDominio = novas.filter((r) => !r.caminho.includes(CAMINHO_LIMITER));
+          const aoDominio = novas.filter(
+            (r) => !r.caminho.includes(CAMINHO_LIMITER) && !ehLeituraDaGuarda(r),
+          );
 
           assertEquals(res.status, 200, `${caso.evento}: roteador respondeu ${res.status}`);
           assert(
@@ -300,6 +334,58 @@ Deno.test("SL-149 comportamento: cada evento enumerado é despachado pelo rotead
             );
           }
         }
+      },
+    );
+  } finally {
+    await falso.parar();
+  }
+});
+
+// E32: instancia que nao existe em `whatsapp_connections` e evento orfao (instancia
+// apagada no provedor ou instance_id errado). O webhook responde 202 e NAO roda
+// handler ? senao cada rajada viraria linha fantasma, dead-letter e reenvio.
+Deno.test("E32: instancia desconhecida responde 202 e nao chega a nenhum handler", async () => {
+  const falso = iniciarSupabaseFalso();
+  const token = "tok-e32-do-teste";
+  // O cache de conexao (5 min) e global do modulo: uma instancia orfa usada por
+  // outro teste ficaria cacheada e este passaria pelo motivo errado.
+  invalidateConnectionCache();
+  try {
+    await withEnv(
+      {
+        SUPABASE_URL: falso.url,
+        SUPABASE_SERVICE_ROLE_KEY: "fake-service-role-local",
+        EVOLUTION_INSTANCE_TOKEN: token,
+        EVOLUTION_WEBHOOK_SECRET: undefined,
+        WEBHOOK_SECRET: undefined,
+        EVOLUTION_WEBHOOK_ENFORCE: undefined,
+      },
+      async () => {
+        invalidateConnectionCache();
+        const antes = falso.requisicoes.length;
+        const res = await handleEvolutionWebhook(
+          new Request("http://localhost/functions/v1/evolution-webhook", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              event: "messages.upsert",
+              instance: "INST-SL149-ORFA",
+              instanceToken: token,
+              data: { key: { id: "MSG-ORFA-1", remoteJid: JID, fromMe: false } },
+            }),
+          }),
+        );
+        assertEquals(res.status, 202, "instancia desconhecida responde 202");
+        assertEquals(await res.json(), { ok: true, ignored: "instancia-desconhecida" });
+        const tocouDominio = falso.requisicoes
+          .slice(antes)
+          .filter((r) => !r.caminho.includes("/rpc/consume_rate_limit"))
+          .filter((r) => !r.caminho.includes("/whatsapp_connections"));
+        assertEquals(
+          tocouDominio.length,
+          0,
+          `evento orfao chegou ao handler: ${JSON.stringify(tocouDominio)}`,
+        );
       },
     );
   } finally {

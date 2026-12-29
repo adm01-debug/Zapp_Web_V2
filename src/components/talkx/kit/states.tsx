@@ -9,6 +9,7 @@ import { PrimaryButton, GhostButton } from '@/components/dashboard/overview/Dash
 import { currentTalkXForcedState } from './forcedState';
 import { ServiceStatusSheet } from './ServiceStatusSheet';
 import type { TalkXServiceStatus } from '@/hooks/integrations/useTalkXServiceStatus';
+import { copiarTexto, avisarCopia } from '@/lib/clipboard';
 
 /* ------------------------------------------------------------------ */
 /* Estados do sistema (prancha 17)                                    */
@@ -145,7 +146,7 @@ export function TalkXErrorState({
             <p className="text-xs text-foreground-secondary break-words">{detail}</p>
             {rawCode && <p className="text-2xs text-muted-foreground">Código: <span className="font-mono">{rawCode}</span></p>}
             <p className="text-2xs text-muted-foreground">Horário: {when}</p>
-            <GhostButton icon={Copy} onClick={() => { void navigator.clipboard?.writeText(copyText); }}>Copiar</GhostButton>
+            <GhostButton icon={Copy} onClick={() => { void copiarTexto(copyText).then(avisarCopia); }}>Copiar</GhostButton>
           </div>
           )}
         </div>

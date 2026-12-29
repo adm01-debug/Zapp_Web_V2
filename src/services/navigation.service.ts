@@ -59,7 +59,6 @@ export class NavigationService {
       { id: 'contacts', icon: User, label: 'Contatos', shortcut: 'Alt+O' },
       { id: 'multiplix', icon: Send, label: 'Multiplix', permission: MULTIPLIX_DISPATCH_CREATE, pill: 'NOVO' },
       { id: 'catalog', icon: Package, label: 'Catálogo', shortcut: 'Alt+A' },
-      { id: 'voip', icon: PhoneCall, label: 'Telefonia', shortcut: 'Alt+T' },
       { id: 'tasks', icon: ListChecks, label: 'Tarefas', layout: 'full', shortcut: 'Alt+K' },
       { id: 'achievements', icon: Trophy, label: 'Conquistas', shortcut: 'Alt+Q' },
       { id: 'dashboard', icon: BarChart3, label: 'Dashboard', shortcut: 'Alt+R' },
@@ -157,6 +156,19 @@ export class NavigationService {
     ];
   }
 
+  /**
+   * Rotas fora do menu que continuam existindo (Onda 0-T, D1=(b)): a Telefonia
+   * VoIP foi escondida do menu, mas `?view=voip`, o atalho de chamada e o E2E
+   * seguem abrindo a tela — o código fica guardado para religar com outra central.
+   * Não entra em `getPrimaryNav()`/`getGroups()`/`getAdvancedNav()`: menu,
+   * busca de módulos e atalhos só enxergam o que é oferecido ao usuário.
+   */
+  static getHiddenNav(): NavItem[] {
+    return [
+      { id: 'voip', icon: PhoneCall, label: 'Telefonia', shortcut: 'Alt+T' },
+    ];
+  }
+
   static getAdvancedNav(): NavItem[] {
     return [
       { id: 'audit-logs', icon: ScrollText, label: 'Auditoria', roles: ADMIN_ONLY },
@@ -204,6 +216,7 @@ export class NavigationService {
       ...this.getPrimaryNav(),
       ...this.getGroups().flatMap(g => g.items),
       ...this.getAdvancedNav(),
+      ...this.getHiddenNav(),
     ];
     const item = all.find(i => i.id === viewId);
     if (!item) return false;
@@ -217,6 +230,7 @@ export class NavigationService {
       ...this.getPrimaryNav(),
       ...this.getGroups().flatMap(g => g.items),
       ...this.getAdvancedNav(),
+      ...this.getHiddenNav(),
     ];
     return all.find(item => item.id === viewId)?.label ?? viewId;
   }

@@ -234,6 +234,11 @@ export async function handleTalkxDataJobs(
     if (fresh.length === 0) break;
 
     try {
+      if (!external) {
+        // Sem CRM configurado nada e gravado: contar o lote como sucesso faria o job
+        // registrar "em dia" e a projecao continuar vazia sem ninguem saber.
+        throw new Error('CRM_ATTR_NO_EXTERNAL:external crm not configured');
+      }
       if (external) {
         const externalIds = [...new Set(fresh.map((row: LinkRow) => row.external_contact_id))];
         const { data: origem, error: origemError } = await external.from('contacts')

@@ -115,10 +115,10 @@ wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pr
 # Roles e default ACL do Supabase Cloud: postgres concede EXECUTE em public a
 # authenticated e service_role (pg_default_acl por schema) e PUBLIC vem do global.
 psql_sql "
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
+  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
   CREATE ROLE service_role NOLOGIN BYPASSRLS;
-  CREATE ROLE outro_dono NOLOGIN;
+  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'outro_dono') then create role outro_dono NOLOGIN; end if; end $guard$;
   GRANT CREATE ON SCHEMA public TO outro_dono;
   CREATE SCHEMA outro;
   ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO authenticated, service_role;
@@ -184,7 +184,7 @@ assert_mutation_blocked 'GRANT direto a anon' \
   'DROP FUNCTION public.zz_anon()' \
   'public.zz_anon() [anon]'
 assert_mutation_blocked 'anon herda EXECUTE de outra role' \
-  "CREATE ROLE zz_pai NOLOGIN; GRANT zz_pai TO anon; CREATE FUNCTION public.zz_herdada() RETURNS int LANGUAGE sql SECURITY DEFINER AS 'SELECT 1'; GRANT EXECUTE ON FUNCTION public.zz_herdada() TO zz_pai" \
+  "do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'zz_pai') then create role zz_pai NOLOGIN; end if; end $guard$; GRANT zz_pai TO anon; CREATE FUNCTION public.zz_herdada() RETURNS int LANGUAGE sql SECURITY DEFINER AS 'SELECT 1'; GRANT EXECUTE ON FUNCTION public.zz_herdada() TO zz_pai" \
   'DROP FUNCTION public.zz_herdada(); DROP ROLE zz_pai' \
   'public.zz_herdada() [anon]'
 assert_mutation_blocked 'ACL nulo (dono sem default ACL) conta como PUBLIC' \

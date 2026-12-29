@@ -27,6 +27,7 @@ export function AutomationsManager() {
   // nenhum no repositório. run_automations grava uma linha por disparo e nada
   // mostrava o resultado.
   const [historicoOpen, setHistoricoOpen] = useState(false);
+  const [historicoAutomacao, setHistoricoAutomacao] = useState<AutomationRow | null>(null);
 
   const filteredAutomations = useMemo(() => {
     return automations.filter(a => {
@@ -113,6 +114,7 @@ export function AutomationsManager() {
                   onEdit={() => { setEditingAutomation(automation); setEditorOpen(true); }}
                   onDelete={() => setPendingDelete(automation)}
                   onDuplicate={() => handleDuplicate(automation)}
+                  onHistory={() => { setHistoricoAutomacao(automation); setHistoricoOpen(true); }}
                 />
               ))}
             </AnimatePresence>
@@ -128,7 +130,7 @@ export function AutomationsManager() {
       </CardContent>
       <AutomationEditorDialog open={editorOpen} onOpenChange={setEditorOpen} automation={editingAutomation} onSave={handleSave} />
 
-      <Dialog open={historicoOpen} onOpenChange={setHistoricoOpen}>
+      <Dialog open={historicoOpen} onOpenChange={(open) => { setHistoricoOpen(open); if (!open) setHistoricoAutomacao(null); }}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><History className="w-5 h-5 text-primary" />Histórico de disparos</DialogTitle>
@@ -136,7 +138,7 @@ export function AutomationsManager() {
               O que cada automação planejou, aplicou e pulou a cada disparo. Visível para admin e supervisor.
             </DialogDescription>
           </DialogHeader>
-          {historicoOpen && <AutomationExecutionsPanel />}
+          {historicoOpen && <AutomationExecutionsPanel automationId={historicoAutomacao?.id} automationName={historicoAutomacao?.name} />}
         </DialogContent>
       </Dialog>
 

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { AutomationCard } from '../AutomationCard';
 import type { AutomationRow } from '../useAutomations';
@@ -67,6 +67,7 @@ describe('AutomationCard — status reflete o motor real (L-05)', () => {
     );
 
     expect(screen.getByText('Pausada')).toBeTruthy();
+    expect(screen.queryByText('Ativa')).toBeNull();
   });
 
   it('o title da automação ligada avisa que ela dispara sozinha', () => {
@@ -81,7 +82,7 @@ describe('AutomationCard — status reflete o motor real (L-05)', () => {
     );
 
     const title = screen.getByText('Ativa').getAttribute('title') ?? '';
-    expect(title).toMatch(/dispara sozinha/i);
+    expect(title).toMatch(/gatilhos do banco executam/i);
     expect(title).not.toMatch(/ainda não está disponível/i);
   });
 
@@ -97,7 +98,7 @@ describe('AutomationCard — status reflete o motor real (L-05)', () => {
     );
 
     const title = screen.getByText('Pausada').getAttribute('title') ?? '';
-    expect(title).toMatch(/nenhum gatilho dispara/i);
+    expect(title).toMatch(/gatilhos ignoram esta automa/i);
     expect(title).not.toMatch(/ainda não está disponível/i);
   });
 });

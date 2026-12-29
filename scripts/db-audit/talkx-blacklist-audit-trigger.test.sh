@@ -98,8 +98,8 @@ run() { # run <sql...>: executa e imprime stdout
 # --- harness: auth mock, papeis, stubs de tabelas alheias ----------------------
 run "CREATE SCHEMA IF NOT EXISTS auth;"
 run "CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS \$\$ SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid \$\$;"
-run "CREATE ROLE anon NOLOGIN;"
-run "CREATE ROLE authenticated NOLOGIN;"
+run "do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;"
+run "do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;"
 run "CREATE ROLE service_role NOLOGIN BYPASSRLS;"
 # HARNESS (stubs com as PKs referenciadas pela talkx_blacklist; fora dela o
 # banco descartavel nao tem o resto do schema). profiles inclui user_id e role

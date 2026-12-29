@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, KeyboardEvent } from 'react';
-import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin, AtSign } from 'lucide-react';
+import { Eye, Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin, AtSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -9,6 +9,7 @@ import { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
 import { useActiveDepartments, ActiveDepartment } from '@/hooks/team-chat/useActiveDepartments';
 import { DepartmentManagementDialog } from './DepartmentManagementDialog';
 import { TeamMentionsDialog } from './TeamMentionsDialog';
+import { DepartmentChannelReadDialog } from './DepartmentChannelReadDialog';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
@@ -39,7 +40,10 @@ interface Props {
   onSelect: (id: string) => void;
   onNewConversation?: () => void;
   currentUserId?: string;
-  canManageDepartments?: boolean;
+  /** `true`/`false` para todos, ou funcao por departamento (admin global ou gestor do depto). */
+  canManageDepartments?: boolean | ((departmentId: string) => boolean);
+  /** So administrador (supervisor nao): le o canal de departamento de que nao participa, com registro. */
+  canReadDepartmentChannels?: boolean;
   currentUserName?: string;
   loading?: boolean;
 }
@@ -51,16 +55,27 @@ export function TeamConversationList({
   onNewConversation,
   currentUserId,
   canManageDepartments,
+  canReadDepartmentChannels = false,
   currentUserName,
   loading = false,
 }: Props) {
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
+  const [readingDept, setReadingDept] = useState<ActiveDepartment | null>(null);
+  const podeGerenciar = (departmentId: string) =>
+    typeof canManageDepartments === 'function'
+      ? canManageDepartments(departmentId)
+      : canManageDepartments === true;
+  // TC-79: `team_message_mentions` existia no banco sem nenhuma tela que a lesse.
   const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
+  const otherDepartments = canReadDepartmentChannels && activeFilter === 'department'
+    ? departments.filter(d => !conversations.some(c => c.type === 'department' && c.department_id === d.id))
+    : [];
+
   // F73/TC66: presença real de `agent_presence` (chave = auth user id), não `is_active`.
   const presenceMap = useAgentPresenceMap();
 
@@ -68,12 +83,7 @@ export function TeamConversationList({
     let result = conversations;
     if (search) {
       const q = search.toLowerCase();
-      // E035: procurar so pelo nome escondia a conversa cujo assunto esta na
-      // ultima mensagem — o usuario digitava o topico e a lista vinha vazia.
-      result = result.filter(c =>
-        (c.name ?? '').toLowerCase().includes(q)
-        || (c.last_message?.content ?? '').toLowerCase().includes(q),
-      );
+      result = result.filter(c => (c.name ?? '').toLowerCase().includes(q));
     }
     if (activeFilter === 'direct') result = result.filter(c => c.type === 'direct');
     else if (activeFilter === 'group') result = result.filter(c => c.type === 'group');
@@ -265,7 +275,7 @@ export function TeamConversationList({
                     <p className="text-xs text-muted-foreground truncate">
                       {conv.last_message?.content ?? (dept ? dept.name : '')}
                     </p>
-                    {conv.department_id && canManageDepartments && dept && (
+                    {conv.department_id && podeGerenciar(conv.department_id) && dept && (
                       <Button
                         size="icon"
                         variant="ghost"
@@ -284,13 +294,37 @@ export function TeamConversationList({
         </div>
       )}
 
+      {!loading && otherDepartments.length > 0 && (
+        <div className="shrink-0 max-h-48 overflow-y-auto border-t border-border px-3 py-2">
+          <p className="text-xs font-medium text-muted-foreground pb-1">Outros departamentos, só leitura</p>
+          <ul aria-label="Canais de outros departamentos">
+            {otherDepartments.map(d => (
+              <li key={d.id}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-between"
+                  onClick={() => setReadingDept(d)}
+                  aria-label={`Ler o canal ${d.name}`}
+                >
+                  <span className="truncate">{d.name}</span>
+                  <Eye className="w-4 h-4 shrink-0" aria-hidden />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {readingDept && <DepartmentChannelReadDialog department={readingDept} onClose={() => setReadingDept(null)} />}
+
       {managingDept && (
         <DepartmentManagementDialog
           open={!!managingDept}
           onOpenChange={open => { if (!open) setManagingDept(null); }}
           department={managingDept}
           currentUserName={currentUserName ?? ''}
-          isAdmin={!!canManageDepartments}
+          isAdmin={typeof canManageDepartments === 'function' ? canManageDepartments(managingDept.id) : !!canManageDepartments}
         />
       )}
 

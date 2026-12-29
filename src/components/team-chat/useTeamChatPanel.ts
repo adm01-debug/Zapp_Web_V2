@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useTextToSpeech } from '@/hooks/communication/useTextToSpeech';
 import { useUserSettings } from '@/hooks/system/useUserSettings';
 import { useSendTeamMessage, useDeleteTeamMessage, useEditTeamMessage, useToggleMuteConversation, TeamMessage, TeamConversation } from '@/hooks/chat/useTeamChat';
-import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRole, useLeaveConversation, useDeleteConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
+import { useRenameConversation, useRemoveConversationMember, useSetTeamMemberRole, useLeaveConversation, useDeleteConversation, useArchiveConversation, useUnarchiveConversation, useSetTeamMemberFlags } from '@/hooks/team-chat/useTeamChatMutations';
 import { useTeamMessages, type TeamMessageEvent } from '@/hooks/team-chat/useTeamMessages';
 import { useTeamMessageReactions } from '@/hooks/team-chat/useTeamMessageReactions';
 import { useTeamTyping } from '@/hooks/team-chat/useTeamTyping';
@@ -137,6 +137,9 @@ export function useTeamChatPanel(conversation: TeamConversation) {
   const setMemberRoleMutation = useSetTeamMemberRole();
   const leaveMutation = useLeaveConversation();
   const deleteConvMutation = useDeleteConversation();
+  // ZAPP-03: arquivar/desarquivar grupo (substitui o caminho de exclusao na UI).
+  const archiveConvMutation = useArchiveConversation();
+  const unarchiveConvMutation = useUnarchiveConversation();
   const flagsMutation = useSetTeamMemberFlags();
   const reactions = useTeamMessageReactions(conversation.id);
 
@@ -559,6 +562,8 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     setMemberRoleMutation,
     leaveMutation,
     deleteConvMutation,
+    archiveConvMutation,
+    unarchiveConvMutation,
     flagsMutation,
     tts,
     reactions,

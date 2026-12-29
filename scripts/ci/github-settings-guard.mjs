@@ -147,6 +147,41 @@ function fonteDaLeituraAdmin() {
   return 'GITHUB_TOKEN (SETTINGS_GUARD_TOKEN ausente — W11 pendente)';
 }
 
+// W18: os mesmos campos de merge do baseline existem no GraphQL (Repository.squashMergeAllowed
+// e afins), que responde a tokens sem push/admin. O REST segue como fonte principal; o GraphQL
+// cobre SO o que o REST nao devolveu e, se ele tambem nao devolver, o campo continua
+// "nao verificavel" — nunca vira divergencia.
+const MERGE_GRAPHQL = {
+  allow_squash_merge: 'squashMergeAllowed',
+  allow_merge_commit: 'mergeCommitAllowed',
+  allow_rebase_merge: 'rebaseMergeAllowed',
+  allow_auto_merge: 'autoMergeAllowed',
+  delete_branch_on_merge: 'deleteBranchOnMerge',
+  squash_merge_commit_title: 'squashMergeCommitTitle',
+  squash_merge_commit_message: 'squashMergeCommitMessage',
+};
+
+async function lerMergePeloGraphql(campos) {
+  const sel = campos.map((c) => MERGE_GRAPHQL[c]).filter(Boolean);
+  if (sel.length === 0) return {};
+  const query = `query($owner:String!,$name:String!){repository(owner:$owner,name:$name){${sel.join(' ')}}}`;
+  try {
+    const dados = await gh('POST', '/graphql', { query, variables: { owner: OWNER, name: REPO_NAME } }, adminToken);
+    const repo = dados?.data?.repository;
+    if (!repo || typeof repo !== 'object') return {};
+    const lidos = {};
+    for (const campo of campos) {
+      const chave = MERGE_GRAPHQL[campo];
+      const valor = chave ? repo[chave] : undefined;
+      if (valor !== undefined && valor !== null) lidos[campo] = valor;
+    }
+    return lidos;
+  } catch {
+    // GraphQL sem escopo (403/404) ou fora do ar: segue o comportamento anterior (ponto cego).
+    return {};
+  }
+}
+
 // ---------------------------------------------------------------- checagens
 // Cada checagem devolve { campo, esperado, encontrado } ou lança NaoVerificavel.
 // `restauravel` diz se o guard sabe desfazer a divergência sozinho.
@@ -210,33 +245,56 @@ async function checarRepo() {
   const repo = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}`);
   const divergencias = [];
   const ausentes = [];
-  for (const [campo, esperado] of Object.entries(baseline.merge)) {
+  const lidos = {};
+  const respostaInvalida = !repo || typeof repo !== 'object';
+  for (const [campo] of Object.entries(baseline.merge)) {
     // W04: o GET /repos so devolve os campos de merge para quem tem permissao
     // push/admin. Com GITHUB_TOKEN eles simplesmente NAO vem — `null`/ausente
     // aqui e "nao consegui ler", nunca "esta diferente".
-    if (!repo || typeof repo !== 'object' || !Object.hasOwn(repo, campo) || repo[campo] === null) {
+    if (respostaInvalida || !Object.hasOwn(repo, campo) || repo[campo] === null) {
       ausentes.push(campo);
       continue;
     }
-    const encontrado = repo[campo];
+    lidos[campo] = repo[campo];
+  }
+  if (ausentes.length > 0) {
+    const viaGraphql = await lerMergePeloGraphql(ausentes);
+    for (const campo of Object.keys(viaGraphql)) {
+      lidos[campo] = viaGraphql[campo];
+      const i = ausentes.indexOf(campo);
+      if (i !== -1) ausentes.splice(i, 1);
+    }
+  }
+  for (const [campo, esperado] of Object.entries(baseline.merge)) {
+    if (!Object.hasOwn(lidos, campo)) continue;
+    const encontrado = lidos[campo];
     if (encontrado !== esperado) {
       divergencias.push({ campo: `merge.${campo}`, esperado, encontrado, restauravel: campo === 'allow_auto_merge' });
     }
   }
-  if (ausentes.length === Object.keys(baseline.merge).length) {
+  // W14: security_and_analysis (secret_scanning*). Avaliado SEMPRE — antes ficava depois do
+  // `return` de cegueira parcial, entao um token que lesse parte de merge.* desligava em
+  // silencio a conferencia de secret scanning (achado nesta auditoria).
+  const blSec = baseline.security_and_analysis ?? {};
+  const chavesSec = Object.keys(blSec).filter((k) => !k.startsWith('_'));
+  const sec = respostaInvalida ? null : repo.security_and_analysis;
+  const secCego = [];
+  if (!sec || typeof sec !== 'object') {
+    for (const chave of chavesSec) secCego.push(`security_and_analysis.${chave}`);
+  } else {
+    for (const chave of chavesSec) {
+      const encontrado = sec[chave]?.status ?? null;
+      if (encontrado !== blSec[chave]) {
+        divergencias.push({ campo: `security_and_analysis.${chave}`, esperado: blSec[chave], encontrado, restauravel: false });
+      }
+    }
+  }
+  const cegos = [...ausentes, ...secCego];
+  if (cegos.length === Object.keys(baseline.merge).length + chavesSec.length) {
     throw new NaoVerificavel(`/repos (merge.*)`, 200, 'resposta sem os campos de merge: o token nao tem permissao push/admin para le-los');
   }
-  if (ausentes.length > 0) {
-    return { divergencias, cego: `200 — campos nao expostos ao token: ${ausentes.join(', ')}`, campos: ausentes };
-  }
-  // W14: security_and_analysis (secret_scanning*)
-  const blSec = baseline.security_and_analysis ?? {};
-  for (const [chave, valorEsperado] of Object.entries(blSec)) {
-    if (chave.startsWith('_')) continue; // skip JSON comment fields
-    const encontrado = repo?.security_and_analysis?.[chave]?.status ?? null;
-    if (encontrado !== valorEsperado) {
-      divergencias.push({ campo: `security_and_analysis.${chave}`, esperado: valorEsperado, encontrado, restauravel: false });
-    }
+  if (cegos.length > 0) {
+    return { divergencias, cego: `200 — campos nao expostos ao token: ${cegos.join(', ')}`, campos: cegos };
   }
   return divergencias;
 }

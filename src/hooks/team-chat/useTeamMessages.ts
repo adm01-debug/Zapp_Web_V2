@@ -36,6 +36,7 @@ function toTeamMessage(row: TeamMessagePageRow): TeamMessage {
     media_path: row.media_path ?? null,
     reply_to_id: row.reply_to_id ?? null,
     is_edited: row.is_edited ?? false,
+    deleted_at: row.deleted_at ?? null,
     created_at: row.created_at,
     updated_at: row.updated_at,
     sender: row.sender_id

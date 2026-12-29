@@ -64,6 +64,9 @@ Storage.
 | `useDepartmentAuditLogs`           | `useDepartmentManagement.ts` | tabela  | `department_audit_logs`                |
 | `useDepartmentInvites`             | `useDepartmentManagement.ts` | tabela  | `department_invitations`               |
 | `useCreateDepartmentInvite`        | `useDepartmentManagement.ts` | rpc     | `create_department_invite`             |
+| `useDeleteDepartmentInvite`        | `useDepartmentManagement.ts` | rpc     | `delete_department_invite`             |
+| `useAddDepartmentMember`           | `useDepartmentManagement.ts` | rpc     | `add_department_member`                |
+| `useRemoveDepartmentMember`        | `useDepartmentManagement.ts` | rpc     | `remove_department_member`             |
 | `useDepartmentWhatsAppCredentials` | `useDepartmentManagement.ts` | rpc     | `get_department_whatsapp_config`       |
 | `uploadTeamMedia`                  | `uploadTeamMedia.ts`         | storage | `team-chat-files`                      |
 
@@ -98,8 +101,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.unreadTotal(profileId)` — total do badge "Teams" com o módulo
   fechado (`useTeamUnreadTotal`); separada do inbox de propósito.
 - `queryKeys.messages(conversationId)`
-- `queryKeys.mentions()` — raiz `['team-mentions']` (TC-79); `queryKeys.mentions(profileId)`
-  é a chave de `useTeamMentions` (menções ao usuário logado em `team_message_mentions`).
+- `queryKeys.mentions()` — raiz `['team-mentions']`; `queryKeys.mentions(profileId)` é a chave da
+  query de `useTeamMentions` (menções ao próprio perfil, tabela `team_message_mentions`)
 - `queryKeys.readState(conversationId, idsKey)` — estado de leitura das mensagens
   próprias (view `team_message_read_state`); a raiz (sem `idsKey`) é o prefixo
   que a revalidação do realtime usa.
@@ -113,6 +116,8 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.performance(conversationId)`
 - `queryKeys.participantStats(conversationId)`
 - `queryKeys.departments.list()`
+- `queryKeys.departments.managers(departmentId)` — quem administra o departamento
+  (tabela `department_managers`, TC-005/F47).
 - `queryKeys.departments.members()` — mesma chave de `useDepartmentProfiles`
   (o id do departamento NÃO entra: a RPC `get_team_profiles` devolve a lista
   inteira e o cache é um só).
@@ -154,7 +159,7 @@ Os tipos de linha saem de `types.ts` em vez de serem escritos à mão:
 - `src/components/team-chat/TransferConversationDialog.tsx` ainda usa a chave
   literal `['transfer-dialog-members', ...]` — arquivo da área de componentes,
   fora deste módulo.
-- `useDepartmentManagement` ainda grava em `department_audit_logs` pelo cliente
-  (e o `INSERT` de `authenticated` foi revogado) e faz `upsert` em
-  `department_whatsapp_configs`, que não existe em `types.ts`. A troca pela
-  RPC `set_department_whatsapp_config` é do item F62 do plano de finalização.
+- Nenhuma gravação direta em `department_audit_logs` sobrou nos hooks: inclusão, remoção,
+  criação e exclusão de convite e WhatsApp passam por RPC `security definer` que decide a
+  permissão e grava a auditoria (`20261214120100_team_chat_membros_e_convite_rpc.sql`). O `INSERT`
+  de `authenticated` segue revogado de propósito (20260928530000).

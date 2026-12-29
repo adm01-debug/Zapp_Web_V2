@@ -318,9 +318,9 @@ CREATE SCHEMA auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role NOLOGIN; end if; end $guard$;
 
 CREATE TABLE public.user_roles (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -576,6 +576,55 @@ v="$(q1 "SELECT to_regprocedure('$SIG_DEL') IS NULL")"
 v="$(q1 "SELECT to_regprocedure('$SIG_OVW') IS NULL")"
 [[ "$v" == t ]] || fail 'ROLLBACK: a RPC departments_overview nao foi removida'
 ok 'ROLLBACK: as duas RPCs foram removidas'
+
+echo
+echo '── DESATIVAR: a parte DEPARTAMENTO do lote troca o apagar por is_active = false ─────────'
+desativa="$(mktemp)"
+bash "$repo_root/scripts/db-audit/parte-da-migration.sh" \
+  "$repo_root/supabase/migrations/20261227110000_lote_nada_se_apaga.sql" DEPARTAMENTO > "$desativa"
+[[ -f "$desativa" ]] || fail "migration ausente: $desativa"
+psql_file "$migration" >/dev/null
+psql_file "$desativa" >/dev/null
+reseed
+# CHECK real de producao (26/12/2026), ausente do bootstrap: verbo fora da lista derruba a RPC.
+q1 "ALTER TABLE public.department_audit_logs ADD CONSTRAINT department_audit_logs_action_check CHECK (action IN
+  ('accept_invite','create_invite','join_department','leave_department','remove_member','update_settings','delete_department','create_department','update_role','kick_member','create_group','delete_group','whatsapp_updated','access_requested','invite_created','invite_revoked','invite_accepted','member_added','member_removed','department_transferred','add_member','delete_invite'))" >/dev/null
+exige() { assert_eq 'DESATIVAR' "$1" "$2" "$3" || exit 1; ((passed += 1)); }
+exige_erro() { check_error "DESATIVAR: $1" "$2" "$3" "$4" || exit 1; ((passed += 1)); }
+SIG_ATV='public.set_department_active(uuid, boolean)'
+exige 'anon sem EXECUTE' 'f' "$(q1 "SELECT has_function_privilege('anon','$SIG_ATV','EXECUTE')")"
+exige_erro 'agente nao desativa' '42501' 'not_authorized' \
+  "$agent_call SELECT public.set_department_active('$DEP_ALFA', false); COMMIT;"
+exige_erro 'supervisor nao desativa' '42501' 'not_authorized' \
+  "$sup_call SELECT public.set_department_active('$DEP_ALFA', false); COMMIT;"
+exige_erro 'departamento inexistente' 'P0002' 'department_not_found' \
+  "$admin_call SELECT public.set_department_active('$DEP_INEXISTENTE', false); COMMIT;"
+exige_erro 'valor nulo recusado' '22023' 'invalid_active_value' \
+  "$admin_call SELECT public.set_department_active('$DEP_ALFA', NULL); COMMIT;"
+exige 'admin desativa departamento em uso' 'true|false' \
+  "$(q1 "$admin_call SELECT (r->>'changed') || '|' || (r->>'is_active') FROM public.set_department_active('$DEP_ALFA', false) r; COMMIT;")"
+exige 'linha continua, inativa' 'f' "$(q1 "SELECT is_active FROM public.departments WHERE id='$DEP_ALFA'")"
+exige 'pessoas continuam vinculadas' '3' "$(q1 "SELECT count(*) FROM public.profiles WHERE department_id='$DEP_ALFA'")"
+exige 'conversas continuam' '1' "$(q1 "SELECT count(*) FROM public.team_conversations WHERE department_id='$DEP_ALFA'")"
+exige 'repetir nao muda nada' 'false' \
+  "$(q1 "$admin_call SELECT public.set_department_active('$DEP_ALFA', false)->>'changed'; COMMIT;")"
+exige 'uma so auditoria global' '1' "$(q1 "SELECT count(*) FROM public.audit_logs WHERE action='deactivate_department' AND entity_id='$DEP_ALFA'")"
+exige 'uma so auditoria do departamento' '1' "$(q1 "SELECT count(*) FROM public.department_audit_logs WHERE action='update_settings' AND details->>'is_active'='false' AND department_id='$DEP_ALFA'")"
+exige 'admin reativa' 'true' \
+  "$(q1 "$admin_call SELECT public.set_department_active('$DEP_ALFA', true)->>'is_active'; COMMIT;")"
+exige 'reativacao auditada' '1' "$(q1 "SELECT count(*) FROM public.audit_logs WHERE action='reactivate_department' AND entity_id='$DEP_ALFA'")"
+reseed
+exige 'delete_department ainda recusa em uso' 'department_in_use' \
+  "$(q1 "$admin_call SELECT public.delete_department('$DEP_ALFA', NULL)->>'error'; COMMIT;")"
+exige 'recusa nao desativa' 't' "$(q1 "SELECT is_active FROM public.departments WHERE id='$DEP_ALFA'")"
+exige 'delete_department com destino: ok' 'true' \
+  "$(q1 "$admin_call SELECT public.delete_department('$DEP_ALFA', '$DEP_BETA')->>'ok'; COMMIT;")"
+exige 'delete_department com destino NAO apaga' 'f' "$(q1 "SELECT is_active FROM public.departments WHERE id='$DEP_ALFA'")"
+exige 'delete_department com destino move as pessoas' '3' "$(q1 "SELECT count(*) FROM public.profiles WHERE department_id='$DEP_BETA'")"
+exige 'delete_department vazio: ok' 'true' \
+  "$(q1 "$admin_call SELECT public.delete_department('$DEP_VAZIO', NULL)->>'ok'; COMMIT;")"
+exige 'delete_department vazio NAO apaga' 'f' "$(q1 "SELECT is_active FROM public.departments WHERE id='$DEP_VAZIO'")"
+exige 'nenhum departamento sumiu' '4' "$(q1 "SELECT count(*) FROM public.departments")"
 
 echo
 printf '[OK] contrato departments-admin-gestao verificado: %s etapas (%s)\n' \

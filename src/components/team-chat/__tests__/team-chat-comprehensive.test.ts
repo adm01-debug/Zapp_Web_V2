@@ -24,13 +24,15 @@ const f = vi.hoisted(() => {
   const inserts: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const deletes: Array<{ table: string }> = [];
+  // ZAPP-21: a exclusao de mensagem do chat interno passa pela RPC de soft delete.
+  const rpcs: Array<{ fn: string; args: Record<string, unknown> }> = [];
   // Falha injetada na fronteira do banco (o cliente real responde `{ data, error }`).
   const banco = { erro: null as { message: string } | null };
   // Estado do resolvedor de URL assinada (fronteira de rede): o componente REAL
   // (MediaContent) tem de reagir a cada estado dele.
   const storage = { resolvido: true, carregando: false };
   return {
-    inserts, updates, deletes, banco, storage,
+    inserts, updates, deletes, rpcs, banco, storage,
     perfil: { id: 'eu', role: 'admin' } as { id: string; role: string } | null,
   };
 });
@@ -56,6 +58,10 @@ vi.mock('@/integrations/supabase/client', () => ({
       // (mesmo formato do PostgREST: objeto com `message`).
       no.then = (resolve: (v: unknown) => unknown) => resolve({ error: f.banco.erro });
       return no;
+    },
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      f.rpcs.push({ fn, args });
+      return Promise.resolve({ data: null, error: f.banco.erro });
     },
   },
 }));
@@ -294,7 +300,9 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
       await result.current.mutateAsync({ messageId: 'msg-1', conversationId: 'conv-a' });
     });
 
-    expect(f.deletes).toEqual([{ table: 'team_messages' }]);
+    // ZAPP-21: nada e apagado de verdade; a RPC marca a mensagem como apagada.
+    expect(f.deletes).toEqual([]);
+    expect(f.rpcs).toContainEqual({ fn: 'soft_delete_team_message', args: { p_message_id: 'msg-1' } });
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-messages', 'conv-a'] });
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-conversations'] });
   });

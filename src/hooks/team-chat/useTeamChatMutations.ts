@@ -58,7 +58,8 @@ export function useDeleteTeamMessage() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ messageId, conversationId }: { messageId: string; conversationId: string }) => {
-      const { error } = await supabase.from('team_messages').delete().eq('id', messageId);
+      // ZAPP-21: nada é apagado do banco; a RPC congela a versão e marca a mensagem como apagada.
+      const { error } = await supabase.rpc('soft_delete_team_message', { p_message_id: messageId });
       if (error) throw error;
       return { conversationId };
     },
@@ -66,7 +67,7 @@ export function useDeleteTeamMessage() {
       queryClient.invalidateQueries({ queryKey: queryKeys.messages(data.conversationId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
     },
-    onError: () => { toast({ title: 'Erro ao excluir mensagem', variant: 'destructive' }); },
+    onError: () => { toast({ title: 'Erro ao apagar mensagem', variant: 'destructive' }); },
   });
 }
 
@@ -425,19 +426,62 @@ export function useTransferConversationDepartment() {
   });
 }
 
-export function useDeleteConversation() {
+/**
+ * Arquiva o grupo em vez de apagar: o DELETE em team_conversations levava, por
+ * ON DELETE CASCADE, todas as mensagens, membros e reações — nenhuma interação
+ * some. A RPC grava na trilha de auditoria e responde not_authorized para quem
+ * não é criador nem admin/supervisor.
+ */
+export function useArchiveConversation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ conversationId }: { conversationId: string }) => {
-      const { error } = await supabase
-        .from('team_conversations')
-        .delete()
-        .eq('id', conversationId);
+      const { error } = await supabase.rpc('archive_team_conversation', {
+        p_conversation_id: conversationId,
+      });
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Grupo arquivado', description: 'As mensagens continuam guardadas.' });
     },
-    onError: () => { toast({ title: 'Erro ao excluir grupo', variant: 'destructive' }); },
+    onError: (error: unknown) => {
+      const code = error instanceof Error ? error.message : (error as { message?: string } | null)?.message;
+      const msg = code === 'not_authorized'
+        ? 'Só quem criou o grupo ou um administrador pode arquivá-lo.'
+        : 'Erro ao arquivar grupo';
+      toast({ title: msg, variant: 'destructive' });
+    },
   });
 }
+
+/** Desfazer do arquivamento: a mesma RPC com `p_archived = false`. */
+export function useUnarchiveConversation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ conversationId }: { conversationId: string }) => {
+      const { error } = await supabase.rpc('archive_team_conversation', {
+        p_conversation_id: conversationId,
+        p_archived: false,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.inbox() });
+      toast({ title: 'Grupo desarquivado' });
+    },
+    onError: (error: unknown) => {
+      const code = error instanceof Error ? error.message : (error as { message?: string } | null)?.message;
+      const msg = code === 'not_authorized'
+        ? 'Só quem criou o grupo ou um administrador pode desarquivá-lo.'
+        : 'Erro ao desarquivar grupo';
+      toast({ title: msg, variant: 'destructive' });
+    },
+  });
+}
+
+/**
+ * Compat: o manifesto de contratos (`contratosModulo.test.ts`) exige este export.
+ * O fluxo de exclusão de conversa passou a arquivar em vez de apagar.
+ */
+export const useDeleteConversation = useArchiveConversation;

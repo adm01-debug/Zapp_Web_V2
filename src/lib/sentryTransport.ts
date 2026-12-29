@@ -16,6 +16,7 @@
 //     é publicável (é write-only, sem read scope). Segredo de servidor não entra aqui.
 
 import { redactPII, redactPIIValue } from '@/lib/redactPII';
+import { limparEvento } from '@/lib/sentryMascara';
 
 declare const __ZAPP_BUILD_ID__: string | undefined;
 const BUILD_ID = typeof __ZAPP_BUILD_ID__ === 'string' ? __ZAPP_BUILD_ID__ : 'unknown';
@@ -61,6 +62,27 @@ function dsnConfigurada(): string | null {
   return typeof v === 'string' ? v : null;
 }
 
+// Só linhas de pilha com endereço: a primeira linha é a mensagem, que pode ter dado de pessoa.
+const LINHA_DE_PILHA = /^\s*(?:at\s+)?(.*?)(?:\s+\(|@)?((?:https?|file|blob):[^\s()]+):(\d+):(\d+)\)?\s*$/;
+
+/** Quadros da pilha, do mais antigo ao mais novo (ordem que o Sentry espera). */
+function quadrosDaPilha(pilha: string) {
+  return pilha
+    .split('\n')
+    .flatMap((linha) => {
+      const m = LINHA_DE_PILHA.exec(linha);
+      if (!m) return [];
+      const [, funcao, endereco, linhaNum, coluna] = m;
+      return [{
+        function: funcao || '?',
+        filename: endereco.replace(/[?#].*$/, ''),
+        lineno: Number(linhaNum),
+        colno: Number(coluna),
+      }];
+    })
+    .reverse();
+}
+
 function eventId(): string {
   return crypto.randomUUID().replace(/-/g, '');
 }
@@ -80,7 +102,7 @@ export async function enviarEventoSentry(
   const mensagem = redactPII(String(evento.message ?? '')).slice(0, MAX_MSG);
   if (mensagem === '') return false;
 
-  const stack = evento.stack ? redactPII(evento.stack).slice(0, MAX_MSG) : undefined;
+  const quadros = evento.stack ? quadrosDaPilha(evento.stack) : [];
   const tags = redactPIIValue(evento.tags ?? {}) as Record<string, string>;
   const extra = redactPIIValue(evento.extra ?? {}) as Record<string, unknown>;
 
@@ -94,12 +116,15 @@ export async function enviarEventoSentry(
     message: { formatted: mensagem },
     tags,
     extra,
-    ...(stack ? { exception: { values: [{ type: 'Error', value: mensagem, stacktrace: { frames: [] } }] } } : {}),
+    ...(evento.stack
+      ? { exception: { values: [{ type: 'Error', value: mensagem, stacktrace: { frames: quadros } }] } }
+      : {}),
   };
 
   const cabecalho = JSON.stringify({ event_id: payload.event_id, dsn: dsn.dsn, sent_at: payload.timestamp });
   const item = JSON.stringify({ type: 'event', content_type: 'application/json' });
-  const corpo = `${cabecalho}\n${item}\n${JSON.stringify(payload)}\n`;
+  // GUARD: nenhuma informação de pessoa sai do sistema; todo envio passa por `limparEvento`.
+  const corpo = `${cabecalho}\n${item}\n${JSON.stringify(limparEvento(payload))}\n`;
 
   try {
     const res = await fetchImpl(dsn.envelopeUrl, {

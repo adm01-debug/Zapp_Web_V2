@@ -54,6 +54,27 @@ describe('sentryTransport (front)', () => {
     expect(String(init.body).includes('eyJhbGciOiJIUzI1NiJ9')).toBe(false);
   });
 
+  it('não deixa dado de pessoa sair e mantém a pilha', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+    const dados = 'fulano.teste@exemplo.com.br cpf 529.982.247-25 tel (11) 98765-4321 ip 203.0.113.77';
+    await enviarEventoSentry(
+      {
+        level: 'error',
+        message: `falhou para ${dados}`,
+        stack: `Error: falhou para ${dados}\n    at salvar (https://zappweb.app.br/assets/index-Cj-xMP7WabcdefghijklmnopQRST.js?v=1:10:20)`,
+        extra: { path: '/contatos', nome: 'Fulano de Tal', detalhe: dados },
+      },
+      { fetchImpl: fetchImpl as never, dsn: DSN },
+    );
+    const corpo = String((fetchImpl.mock.calls[0] as [string, RequestInit])[1].body);
+    for (const proibido of ['fulano.teste@', '529.982.247-25', '98765-4321', '203.0.113.77', 'Fulano de Tal']) {
+      expect(corpo).not.toContain(proibido);
+    }
+    const quadro = JSON.parse(corpo.trim().split('\n')[2]).exception.values[0].stacktrace.frames[0];
+    expect(quadro.filename).toBe('https://zappweb.app.br/assets/index-Cj-xMP7WabcdefghijklmnopQRST.js');
+    expect(quadro.lineno).toBe(10);
+  });
+
   it('resposta 5xx é false, não exceção', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(new Response(null, { status: 500 }));
     const ok = await enviarEventoSentry({ level: 'warning', message: 'w' }, { fetchImpl: fetchImpl as never, dsn: DSN });

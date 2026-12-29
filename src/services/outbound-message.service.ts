@@ -398,6 +398,37 @@ drainOfflineQueueOnReconnect(offlineSendQueue, deliverQueuedOfflineMessage, {
   shouldDeliver: pertenceAoUsuarioAtual,
 });
 
+/**
+ * E009: fila do usuário logado, com a mesma regra de dono da drenagem (item sem
+ * dono ou de outro usuário não aparece nem pode ser reenviado/descartado aqui).
+ */
+export async function listOfflineQueueForCurrentUser(): Promise<OfflineQueuedMessage[]> {
+  const userId = readAuthenticatedUserId();
+  if (!userId) return [];
+  return offlineSendQueue.listForUser(userId);
+}
+
+/** E009: "Reenviar" de um item que desistiu: ele volta para a drenagem e já tenta sair. */
+export async function retryOfflineQueuedMessage(clientMessageId: string): Promise<void> {
+  await offlineSendQueue.retry(clientMessageId);
+  void drainOfflineSendQueue();
+}
+
+/** E009: "Descartar": tira da fila; o texto não sai e não volta mais. */
+export async function discardOfflineQueuedMessage(clientMessageId: string): Promise<void> {
+  await offlineSendQueue.remove(clientMessageId);
+}
+
+/** E009: a fila só sobrevive a fechar a aba quando grava em IndexedDB. */
+export function isOfflineQueueDurable(): boolean {
+  return offlineSendQueue.isDurable();
+}
+
+/** E009: assina mudanças da fila, para o indicador de fila. */
+export function subscribeOfflineQueue(listener: () => void): () => void {
+  return offlineSendQueue.subscribe(listener);
+}
+
 async function enqueueOffline(
   input: SendOutboundMessageInput,
   clientMessageId: string,
@@ -460,6 +491,7 @@ export async function sendOutboundMessage(
     await sendThrottle.wait();
     const result = await enqueueAndDispatch(input, clientMessageId, key);
     clearPendingAction(key, clientMessageId);
+    registrarPosseDoEnvio(input.contactId);
     return result;
   } catch (erro) {
     // "WhatsApp desconectado" é traduzido AQUI, uma vez para todos os envios.
@@ -469,6 +501,28 @@ export async function sendOutboundMessage(
     // da ação e uma tentativa deliberada igual em outra aba nunca mandaria.
     crossTabSendDedupe.release(dedupeKey);
   }
+}
+
+/**
+ * IA-108c — atendente respondeu, o robô pausa.
+ *
+ * O gatilho `trg_messages_pausa_bot_humano` cobre quem insere a mensagem pelo
+ * navegador, mas o envio do inbox passa pela fila `enqueue_outbound_message` e
+ * pela Edge antes de a mensagem aparecer em `messages`; nesses caminhos o
+ * gatilho não vê o JWT do atendente e a posse nunca nasce. Registrada aqui, onde
+ * o JWT está de fato na sessão, reaproveitando o MESMO `hold_conversation` e a
+ * MESMA janela de 30 min das portas de assunção — nada de regra duplicada.
+ * Melhor esforço: perder a posse não pode derrubar um WhatsApp já enviado.
+ */
+function registrarPosseDoEnvio(contactId: string): void {
+  void supabase
+    .rpc('hold_conversation', { p_contact_id: contactId, p_minutes: 30 })
+    .then(
+      ({ error }) => {
+        if (error) console.warn('[IA-108c] posse do envio não registrada:', error.message);
+      },
+      () => undefined,
+    );
 }
 
 async function dispatchQueuedMessage(
@@ -556,6 +610,7 @@ async function sendRichOutboundMessageInner(
       aposentarIdDeReenvio(clientMessageId, result);
       concluirVooReenvio(key, voo, result);
     }
+    registrarPosseDoEnvio(input.contactId);
     return result;
   } catch (erroDispatch) {
     if (voo) falharVooReenvio(key, voo, erroDispatch);

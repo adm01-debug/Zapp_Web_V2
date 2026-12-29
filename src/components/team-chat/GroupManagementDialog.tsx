@@ -22,7 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { UserMinus, LogOut, Users, Trash2 } from 'lucide-react';
+import { UserMinus, LogOut, Users, Archive, ArchiveRestore } from 'lucide-react';
 import type { TeamConversation, TeamMemberRole } from '@/hooks/team-chat/teamChatTypes';
 
 interface MemberItem {
@@ -59,11 +59,16 @@ interface Props {
   isRenamePending?: boolean;
   isRemovePending?: boolean;
   isLeavePending?: boolean;
+  /** Mantida por compatibilidade com quem ja passa a prop; o caminho de exclusao saiu no ZAPP-03. */
   isDeletePending?: boolean;
+  /** ZAPP-03: grupo arquivado (archived_at preenchido). */
+  isArchived?: boolean;
+  isArchivePending?: boolean;
   onRename: (name: string) => void;
   onRemoveMember: (profileId: string) => void;
   onLeave: () => void;
-  onDelete?: () => void;
+  onArchive?: () => void;
+  onUnarchive?: () => void;
 }
 
 export function GroupManagementDialog({
@@ -75,13 +80,15 @@ export function GroupManagementDialog({
   currentUserId,
   isRenamePending,
   isLeavePending,
-  isDeletePending,
+  isArchived,
+  isArchivePending,
   isRoleChangePending,
   onRename,
   onRemoveMember,
   onChangeMemberRole,
   onLeave,
-  onDelete,
+  onArchive,
+  onUnarchive,
 }: Props) {
   const [name, setName] = useState(conversation.name ?? '');
 
@@ -279,7 +286,10 @@ export function GroupManagementDialog({
             </>
           )}
 
-          {isGroupCreator && onDelete && (
+          {/* ZAPP-03: arquivar, nao apagar. O botao antigo chamava DELETE em
+              team_conversations e levava junto mensagens e anexos por CASCADE,
+              sem volta. Arquivar guarda o historico e tem desfazer. */}
+          {isGroupCreator && onArchive && !isArchived && (
             <>
               <Separator />
               <AlertDialog>
@@ -287,31 +297,44 @@ export function GroupManagementDialog({
                   <Button
                     type="button"
                     variant="ghost"
-                    className="w-full justify-start gap-2 text-destructive hover:text-destructive hover:bg-destructive/10"
-                    disabled={isDeletePending}
+                    className="w-full justify-start gap-2"
+                    disabled={isArchivePending}
                   >
-                    <Trash2 className="w-4 h-4" aria-hidden />
-                    {isDeletePending ? 'Excluindo…' : 'Excluir grupo'}
+                    <Archive className="w-4 h-4" aria-hidden />
+                    {isArchivePending ? 'Arquivando…' : 'Arquivar grupo'}
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Excluir grupo permanentemente</AlertDialogTitle>
+                    <AlertDialogTitle>Arquivar grupo</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Excluir <strong>{conversation.name || 'este grupo'}</strong>? Todas as mensagens e membros serão removidos. Essa ação não pode ser desfeita.
+                      Arquivar <strong>{conversation.name || 'este grupo'}</strong>? O grupo sai da lista de todo mundo, mas as mensagens e os anexos continuam guardados — dá para desarquivar depois.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction
-                      className="bg-destructive hover:bg-destructive/90"
-                      onClick={onDelete}
-                    >
-                      Excluir permanentemente
+                    <AlertDialogAction onClick={onArchive}>
+                      Arquivar
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
+            </>
+          )}
+
+          {isGroupCreator && onUnarchive && isArchived && (
+            <>
+              <Separator />
+              <Button
+                type="button"
+                variant="ghost"
+                className="w-full justify-start gap-2"
+                disabled={isArchivePending}
+                onClick={onUnarchive}
+              >
+                <ArchiveRestore className="w-4 h-4" aria-hidden />
+                {isArchivePending ? 'Desarquivando…' : 'Desarquivar grupo'}
+              </Button>
             </>
           )}
         </div>

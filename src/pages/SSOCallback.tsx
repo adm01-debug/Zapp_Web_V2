@@ -4,11 +4,12 @@ import { motion } from 'framer-motion';
 import { Loader2, CheckCircle, XCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { resolverDestinoPosLogin } from '@/lib/postLoginRedirect';
+import { runPostLoginGate } from '@/services/postLoginGate';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
-type CallbackStatus = 'loading' | 'success' | 'error';
+type CallbackStatus = 'loading' | 'checking' | 'success' | 'error';
 
 const MAX_ERROR_LENGTH = 200;
 const GENERIC_ERROR = 'Ocorreu um erro durante a autenticação';
@@ -38,6 +39,9 @@ export default function SSOCallback() {
   const [errorMessage, setErrorMessage] = useState(initialError ?? '');
   // ref tracks live status to avoid stale closure in the timeout callback
   const statusRef = useRef<CallbackStatus>(initialError ? 'error' : 'loading');
+  // Uma sessão só passa pelo porteiro uma vez: o evento SIGNED_IN e o getSession()
+  // chegam juntos no retorno do OAuth.
+  const gateStartedRef = useRef(false);
 
   useEffect(() => {
     // If Google returned an error in the redirect URL, show it and stop
@@ -47,13 +51,38 @@ export default function SSOCallback() {
       return;
     }
 
-    // Subscribe to auth state changes — cleanup returned directly to React (not inside async fn)
-    const { data: authData } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && session) {
+    // E022/ADR-012: a sessão nasce no navegador; só entra quem passa pela regra de
+    // rede + conta ativa. Negado ou indisponível -> sessão encerrada e volta ao /auth.
+    const validarAcesso = async (accessToken: string) => {
+      if (gateStartedRef.current) return;
+      gateStartedRef.current = true;
+
+      if (statusRef.current !== 'error') {
+        statusRef.current = 'checking';
+        setStatus('checking');
+      }
+
+      const resultado = await runPostLoginGate(accessToken);
+      if (resultado.ok) {
         statusRef.current = 'success';
         setStatus('success');
         toast.success('Login realizado com sucesso!');
         setTimeout(() => navigate(destinoPosLogin), 1500);
+        return;
+      }
+
+      gateStartedRef.current = false;
+      statusRef.current = 'error';
+      setStatus('error');
+      setErrorMessage(resultado.message);
+      toast.error('Erro no login SSO');
+      navigate('/auth', { replace: true, state: { erroLogin: resultado.message } });
+    };
+
+    // Subscribe to auth state changes — cleanup returned directly to React (not inside async fn)
+    const { data: authData } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session) {
+        void validarAcesso(session.access_token);
       } else if (event === 'SIGNED_OUT') {
         statusRef.current = 'error';
         setStatus('error');
@@ -71,16 +100,13 @@ export default function SSOCallback() {
         return;
       }
       if (data.session) {
-        statusRef.current = 'success';
-        setStatus('success');
-        toast.success('Login realizado com sucesso!');
-        setTimeout(() => navigate(destinoPosLogin), 1500);
+        void validarAcesso(data.session.access_token);
       }
     });
 
     // Timeout fallback — use ref to avoid stale closure on `status` state
     const timer = setTimeout(() => {
-      if (statusRef.current === 'loading') {
+      if (statusRef.current === 'loading' || statusRef.current === 'checking') {
         statusRef.current = 'error';
         setStatus('error');
         setErrorMessage('Tempo esgotado. Tente novamente.');
@@ -114,6 +140,24 @@ export default function SSOCallback() {
               <CardTitle>Autenticando...</CardTitle>
               <CardDescription>
                 Aguarde enquanto completamos seu login
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        )}
+
+        {status === 'checking' && (
+          <Card>
+            <CardHeader className="text-center">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                className="mx-auto mb-4 w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center"
+              >
+                <Loader2 className="w-8 h-8 text-primary" />
+              </motion.div>
+              <CardTitle>Validando acesso...</CardTitle>
+              <CardDescription>
+                Conferindo permissões da sua conta
               </CardDescription>
             </CardHeader>
           </Card>

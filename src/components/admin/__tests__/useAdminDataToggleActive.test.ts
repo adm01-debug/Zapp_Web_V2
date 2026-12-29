@@ -1,17 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 
-// Mock supabase: o handleToggleActive só grava `profiles.is_active` (a revogação
-// real é o trigger server-side `trg_revoke_sessions_on_profile_deactivate`).
+// Mock supabase: E032 levou desativar/reativar para a RPC `admin_set_user_active`
+// (SECURITY DEFINER). Ela confere a prova de identidade e o piso do último admin;
+// a revogação real das sessões continua no trigger server-side, então
 // `functions.invoke` NÃO deve ser chamado por essa ação administrativa.
-//
-// IMPORTANTE: `eq` aponta direto para `mockEq` (sem `.mockResolvedValue` dentro
-// do corpo do factory). Se o factory reexecutar `mockEq.mockResolvedValue(...)`
-// a cada chamada de `from()`, ele sobrescreve a implementação definida por teste
-// (erro/reentrada) e o teste perde o controle do mock.
-const { mockUpdate, mockEq, mockInvoke } = vi.hoisted(() => ({
-  mockUpdate: vi.fn(),
-  mockEq: vi.fn(),
+const { mockRpc, mockInvoke } = vi.hoisted(() => ({
+  mockRpc: vi.fn(),
   mockInvoke: vi.fn(),
 }));
 
@@ -22,10 +17,11 @@ vi.mock('@/integrations/supabase/client', () => ({
         order: vi.fn().mockResolvedValue({ data: [], error: null }),
         in: vi.fn().mockResolvedValue({ data: [], error: null }),
       }),
-      update: mockUpdate.mockReturnValue({ eq: mockEq }),
+      update: vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }) }),
       insert: vi.fn().mockResolvedValue({ data: null, error: null }),
       delete: vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }) }),
     })),
+    rpc: mockRpc,
     functions: { invoke: mockInvoke },
   },
 }));
@@ -62,36 +58,36 @@ function makeUser(overrides: Partial<UserWithRole> = {}): UserWithRole {
 describe('useAdminData.handleToggleActive — revogação via contrato backend', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockEq.mockResolvedValue({ error: null });
+    mockRpc.mockResolvedValue({ error: null });
   });
 
-  it('ao desativar grava is_active=false e NÃO invoca a Edge Function (a revogação é do trigger server-side)', async () => {
-    const { result } = renderHook(() => useAdminData('users'));
+  it('ao desativar chama admin_set_user_active com _active=false e NÃO invoca a Edge Function (a revogação é do trigger server-side)', async () => {
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.handleToggleActive(makeUser({ is_active: true }));
     });
 
-    expect(mockUpdate).toHaveBeenCalledWith({ is_active: false });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: 'prof-1', _active: false });
     expect(mockInvoke).not.toHaveBeenCalled();
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it('ao reativar grava is_active=true e não cria sessão nem dispara revogação', async () => {
-    const { result } = renderHook(() => useAdminData('users'));
+  it('ao reativar chama admin_set_user_active com _active=true e não cria sessão nem dispara revogação', async () => {
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.handleToggleActive(makeUser({ is_active: false }));
     });
 
-    expect(mockUpdate).toHaveBeenCalledWith({ is_active: true });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: 'prof-1', _active: true });
     expect(mockInvoke).not.toHaveBeenCalled();
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it('trata erro de gravação sem anunciar sucesso', async () => {
-    mockEq.mockResolvedValue({ error: { message: 'rls denied' } });
-    const { result } = renderHook(() => useAdminData('users'));
+  it('trata erro da RPC sem anunciar sucesso', async () => {
+    mockRpc.mockResolvedValue({ error: { message: 'rls denied' } });
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.handleToggleActive(makeUser({ is_active: true }));
     });
@@ -100,11 +96,11 @@ describe('useAdminData.handleToggleActive — revogação via contrato backend',
     expect(toast.success).not.toHaveBeenCalled();
   });
 
-  it('reentrada (duplo clique) do mesmo usuário não duplica a gravação', async () => {
-    let resolveEq: (value: unknown) => void;
-    mockEq.mockImplementation(() => new Promise((resolve) => { resolveEq = resolve; }));
+  it('reentrada (duplo clique) do mesmo usuário não duplica a chamada', async () => {
+    let resolveRpc: (value: unknown) => void;
+    mockRpc.mockImplementation(() => new Promise((resolve) => { resolveRpc = resolve; }));
 
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     const user = makeUser({ is_active: true });
 
     let first: Promise<void> | undefined;
@@ -115,10 +111,10 @@ describe('useAdminData.handleToggleActive — revogação via contrato backend',
     });
 
     await act(async () => {
-      resolveEq!({ error: null });
+      resolveRpc!({ error: null });
       await Promise.all([first, second]);
     });
 
-    expect(mockUpdate).toHaveBeenCalledTimes(1);
+    expect(mockRpc).toHaveBeenCalledTimes(1);
   });
 });
