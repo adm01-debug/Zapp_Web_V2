@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { FileThumb, type FileThumbSize } from '../FileThumb';
 import type { ContactMediaItem } from '@/hooks/chat/useContactMedia';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 
 /**
  * M06 — INTEGRAÇÃO do tile de PDF: `FileThumb` REAL + `usePdfThumbnail` REAL + `useResolvedStorageUrl` REAL.
@@ -53,6 +54,9 @@ const revokeObjectURL = vi.fn();
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // A assinatura fica guardada por locator entre um caso e outro; sem limpar, o
+  // caso seguinte reaproveita a URL (ou a falha) do anterior.
+  limparUrlsAssinadas();
   criados = 0;
   // jsdom não implementa os object URLs; o tile usa os dois.
   Object.defineProperty(URL, 'createObjectURL', { configurable: true, writable: true, value: createObjectURL });
