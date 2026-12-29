@@ -9,6 +9,7 @@ import {
 import { parseOrReject } from "../_shared/contract-kit.ts";
 import { RecoverCorruptedAudiosSchema, readOptionalJsonBody } from "../_shared/request-contracts.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 
 function isValidAudioBytes(bytes: Uint8Array): boolean {
   if (bytes.length < 4) return false;
@@ -31,9 +32,12 @@ async function getMediaBase64(
   messageId: string,
 ): Promise<string | null> {
   try {
+    // E20: rota de instância — sem o token da conexão a GO erra a instância.
+    const instanceToken = await resolveInstanceToken(supabase, instanceName);
     const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ""), evolutionKey,
       `/chat/getBase64FromMediaMessage/${instanceName}`,
-      { message: { key: { id: messageId } }, convertToMp4: false });
+      { message: { key: { id: messageId } }, convertToMp4: false },
+      undefined, "POST", undefined, instanceToken ?? undefined);
     if (!resp.ok) return null;
     const data = await resp.json();
     const media = extractBase64Media(data);
