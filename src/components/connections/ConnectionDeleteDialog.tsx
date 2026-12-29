@@ -41,7 +41,7 @@ export function ConnectionDeleteDialog({
     <AlertDialog open={open} onOpenChange={handleOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle className="text-destructive">Desativar {connectionName}?</AlertDialogTitle>
+          <AlertDialogTitle className="text-destructive">Excluir {connectionName}?</AlertDialogTitle>
           <AlertDialogDescription>
             A conexao deixa de enviar e receber mensagens e sai das listas. A instancia e o
             historico ficam guardados para auditoria. Para voltar a usar este numero, conecte-o de novo.
@@ -66,7 +66,7 @@ export function ConnectionDeleteDialog({
             onClick={onConfirm}
             className="bg-destructive hover:bg-destructive/90"
           >
-            Desativar conexao
+            Excluir conexão
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
