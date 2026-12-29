@@ -152,3 +152,9 @@ verify_jwt = true
 # usuario logado") descrevia um chamador que nunca existiu: nenhuma tela chama a edge.
 [functions.tarefas-api]
 verify_jwt = false
+
+# Canal unico de envio automatizado pelo WhatsApp do Zapp (campanhas e avisos).
+# A autenticacao e o segredo de cron (get_zapp_send_cron_secret) e o RPC de
+# reserva de mensagem: quem chama e o agendador, nao o usuario logado.
+[functions.zapp-send]
+verify_jwt = false
