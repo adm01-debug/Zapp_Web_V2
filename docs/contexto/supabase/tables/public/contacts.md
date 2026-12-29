@@ -278,6 +278,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| copilot_sessao_segue_atendente_trig | AFTER | UPDATE | ROW | enabled | public.copilot_sessao_segue_atendente |
 | on_contact_created_auto_assign | BEFORE | INSERT | ROW | enabled | public.auto_assign_contact |
 | on_contact_queue_auto_assign | BEFORE | INSERT | ROW | enabled | public.auto_assign_to_queue_agent |
 | queue_overflow_rewrite | AFTER | INSERT OR UPDATE | ROW | enabled | public.queue_overflow_rewrite |

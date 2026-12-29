@@ -78,12 +78,14 @@ begin
         v_criados := array_append(v_criados, v_sinal);
       end if;
     else
-      -- Sinal normalizado: fecha o alerta em aberto para a proxima reincidencia ser um incidente novo.
+      -- Sinal normalizado: fecha o alerta e solta a chave para a proxima reincidencia ser um
+      -- incidente novo. Vale tambem para o alerta que alguem ja marcou como lido: com a chave
+      -- presa, o `on conflict do nothing` acima calaria o sinal para sempre.
       with fechados as (
         update public.warroom_alerts
-           set is_read = true
+           set is_read = true,
+               dedupe_key = null
          where dedupe_key = v_ok
-           and is_read is not true
         returning 1
       )
       select count(*) into v_fechados from fechados;

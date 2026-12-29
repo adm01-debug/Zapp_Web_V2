@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 17:25 UTC
+
+- **colunas** adicionado (2): `public.copilot_sessions.aberta_em`, `public.copilot_sessions.aberta_por`
+- **functions** adicionado (5): `public.copilot_conversa_aberta(p_contact_id uuid)`, `public.copilot_sessao_segue_atendente()`, `public.copilot_sessions_protege_dono()`, `public.perfil_alteracao_pela_tabela()`, `public.perfil_mantem_campos_protegidos(p_role text, p_access_level text, p_permissions jsonb, p_is_active boolean)`
+- **functions** alterado (12): `public.accept_department_invite(p_code text)`, `public.current_profile_id()`, `public.dashboard_leaderboard(p_period text, p_limit integer)`, `public.enqueue_copilot_tick_on_contact_message()`, `public.grant_agent_achievement(p_profile_id uuid, p_type text, p_name text, p_description text, p_xp_reward integer)`, `public.handle_conversation_closure_gamification()`, `public.is_admin(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.ops_alert_check()`, `public.ops_health_snapshot()`, `public.register_agent_active_day(p_profile_id uuid, p_day date)`
+- **migrations** adicionado (1): `20261229110000_lote_oito_consertos`
+- **policies (RLS)** alterado (1): `public.profiles.Block sensitive field changes by non-admins`
+- **triggers** adicionado (3): `public.contacts.copilot_sessao_segue_atendente_trig`, `public.copilot_sessions.copilot_sessions_protege_dono_trig`, `public.profiles.trg_perfil_alteracao_pela_tabela`
+
 ## 2026-12-29 16:50 UTC
 
 - **functions** adicionado (1): `public.is_canonical_outbound_media_locator(p_path text)`

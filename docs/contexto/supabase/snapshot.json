@@ -13812,6 +13812,32 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "auth.users.id de quem abriu a conversa por ultimo: dono das analises pedidas.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aberta_por",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "copilot_sessions",
+        "type": "uuid"
+      },
+      {
+        "comment": "Ultima abertura da conversa por uma pessoa. Sem abertura no dia, mensagem nova nao gera analise.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aberta_em",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "copilot_sessions",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -62011,7 +62037,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "679b6ec6ca05a29b",
+        "definition_sha": "d0b3710726238276",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -66763,6 +66789,110 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_contact_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "784b5b114c72267f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "copilot_conversa_aberta",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contacts.copilot_sessao_segue_atendente_trig"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "9fd04d13115f5c68",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "copilot_sessao_segue_atendente",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.copilot_sessions.copilot_sessions_protege_dono_trig"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "00111e027da00d72",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "copilot_sessions_protege_dono",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -67208,7 +67338,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 66,
+          "code_total_files": 67,
           "cron": [],
           "db": [
             "public.accept_department_invite",
@@ -67572,7 +67702,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4e6ebaeca36952c6",
+        "definition_sha": "92572dda66cd9b49",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -68812,7 +68942,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "b2010b1bbb947824",
+        "definition_sha": "725985497bf651c5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -72407,9 +72537,13 @@
             {
               "file": "supabase/migrations/20261013044500_gamification_streak_dias_seguidos.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.handle_conversation_closure_gamification"
@@ -72973,9 +73107,13 @@
             {
               "file": "supabase/migrations/20261113170600_reaplica_gamification_revoke_rpcs.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [
@@ -72988,7 +73126,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "16bd1b35b12e0677",
+        "definition_sha": "8b8cc177df4a1a89",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -74003,7 +74141,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 41,
+          "code_total_files": 42,
           "cron": [],
           "db": [
             "public.admin_list_cron_jobs",
@@ -74016,6 +74154,7 @@
             "public.departments_overview",
             "public.get_team_profiles",
             "public.list_message_attempts_admin",
+            "public.perfil_alteracao_pela_tabela",
             "public.prevent_profile_privilege_escalation",
             "public.purge_gmail_account_data",
             "public.tarefas_admin_config_listar",
@@ -74169,7 +74308,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 484,
+          "code_total_files": 485,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -74244,6 +74383,7 @@
             "public.my_network_status",
             "public.ops_metrics",
             "public.pause_instance",
+            "public.perfil_alteracao_pela_tabela",
             "public.prevent_can_download_escalation",
             "public.prevent_contact_assignee_hijack",
             "public.prevent_contact_queue_hijack",
@@ -74515,11 +74655,12 @@
               "hits": 1
             }
           ],
-          "code_total_files": 71,
+          "code_total_files": 72,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
             "public.close_conversation_atomic",
+            "public.copilot_conversa_aberta",
             "public.delivery_stats",
             "public.dispatch_scheduled_messages",
             "public.edit_message",
@@ -77470,7 +77611,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "f68187bf4695b580",
+        "definition_sha": "2def3709a9ac8317",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77492,9 +77633,13 @@
             {
               "file": "supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.ops_alert_check"
@@ -77507,7 +77652,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "e8f3f3dd2f295020",
+        "definition_sha": "0e4a85c7b91c69d3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77640,6 +77785,78 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.profiles.trg_perfil_alteracao_pela_tabela"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "126c16c149b04aa2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "perfil_alteracao_pela_tabela",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_role text, p_access_level text, p_permissions jsonb, p_is_active boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "79c3be8c8454f7bf",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "perfil_mantem_campos_protegidos",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_contact_id uuid, p_analysis jsonb, p_analyzed_at timestamp with time zone, p_expected_projection_updated_at timestamp with time zone, p_should_project boolean",
@@ -79639,9 +79856,13 @@
             {
               "file": "supabase/migrations/20261107153000_fix_gamification_streak_resolutions_guard.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.handle_conversation_closure_gamification",
@@ -115347,6 +115568,12 @@
         "statements": 13,
         "statements_sha": "5e0a1443674a159a",
         "version": "20261227062000"
+      },
+      {
+        "name": "lote_oito_consertos",
+        "statements": 37,
+        "statements_sha": "b61c31c09aca72aa",
+        "version": "20261229110000"
       }
     ],
     "policies": [
@@ -119621,7 +119848,7 @@
         "schema": "public",
         "table": "profiles",
         "using": null,
-        "with_check": "(is_admin_or_supervisor(( SELECT auth.uid() AS uid)) OR ((role = ( SELECT p.role\n   FROM profiles p\n  WHERE (p.user_id = ( SELECT auth.uid() AS uid)))) AND (access_level = ( SELECT p.access_level\n   FROM profiles p\n  WHERE (p.user_id = ( SELECT auth.uid() AS uid)))) AND (permissions = ( SELECT p.permissions\n   FROM profiles p\n  WHERE (p.user_id = ( SELECT auth.uid() AS uid)))) AND (is_active = ( SELECT p.is_active\n   FROM profiles p\n  WHERE (p.user_id = ( SELECT auth.uid() AS uid))))))"
+        "with_check": "(is_admin_or_supervisor(( SELECT auth.uid() AS uid)) OR perfil_mantem_campos_protegidos(role, access_level, permissions, is_active))"
       },
       {
         "cmd": "INSERT",
@@ -127999,6 +128226,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER copilot_sessao_segue_atendente_trig AFTER UPDATE OF assigned_to ON contacts FOR EACH ROW WHEN (new.assigned_to IS DISTINCT FROM old.assigned_to) EXECUTE FUNCTION copilot_sessao_segue_atendente()",
+        "events": "UPDATE",
+        "function": "public.copilot_sessao_segue_atendente",
+        "level": "ROW",
+        "name": "copilot_sessao_segue_atendente_trig",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contacts",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER on_contact_created_auto_assign BEFORE INSERT ON contacts FOR EACH ROW EXECUTE FUNCTION auto_assign_contact()",
         "events": "INSERT",
         "function": "public.auto_assign_contact",
@@ -128436,6 +128674,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "conversation_tasks",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER copilot_sessions_protege_dono_trig BEFORE INSERT OR UPDATE ON copilot_sessions FOR EACH ROW EXECUTE FUNCTION copilot_sessions_protege_dono()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.copilot_sessions_protege_dono",
+        "level": "ROW",
+        "name": "copilot_sessions_protege_dono_trig",
+        "schema": "public",
+        "status": "enabled",
+        "table": "copilot_sessions",
         "timing": "BEFORE"
       },
       {
@@ -129020,6 +129269,17 @@
         "status": "enabled",
         "table": "profiles",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_perfil_alteracao_pela_tabela BEFORE UPDATE ON profiles FOR EACH ROW EXECUTE FUNCTION perfil_alteracao_pela_tabela()",
+        "events": "UPDATE",
+        "function": "public.perfil_alteracao_pela_tabela",
+        "level": "ROW",
+        "name": "trg_perfil_alteracao_pela_tabela",
+        "schema": "public",
+        "status": "enabled",
+        "table": "profiles",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_revoke_sessions_on_profile_deactivate AFTER UPDATE OF is_active ON profiles FOR EACH ROW EXECUTE FUNCTION trg_revoke_sessions_on_profile_deactivate()",

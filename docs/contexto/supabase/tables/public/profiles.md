@@ -241,7 +241,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | tipo | RESTRICTIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(is_admin_or_supervisor(( SELECT auth.uid() AS uid)) OR ((role = ( SELECT p.role    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid)))) AND (access_level = ( SELECT p.access_level    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid)))) AND (permissions = ( SELECT p.permissions    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid)))) AND (is_active = ( SELECT p.is_active    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid))))))` |
+| WITH CHECK | `(is_admin_or_supervisor(( SELECT auth.uid() AS uid)) OR perfil_mantem_campos_protegidos(role, access_level, permissions, is_active))` |
 
 ### `Users can insert their own profile safely`
 
@@ -283,6 +283,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | prevent_can_download_escalation | BEFORE | UPDATE | ROW | enabled | public.prevent_can_download_escalation |
 | prevent_privilege_escalation | BEFORE | UPDATE | ROW | enabled | public.prevent_profile_privilege_escalation |
 | talkx_seller_name_on_profile_upd | AFTER | UPDATE | ROW | enabled | public.talkx_sync_seller_name_on_profile |
+| trg_perfil_alteracao_pela_tabela | BEFORE | UPDATE | ROW | enabled | public.perfil_alteracao_pela_tabela |
 | trg_revoke_sessions_on_profile_deactivate | AFTER | UPDATE | ROW | enabled | public.trg_revoke_sessions_on_profile_deactivate |
 | update_profiles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

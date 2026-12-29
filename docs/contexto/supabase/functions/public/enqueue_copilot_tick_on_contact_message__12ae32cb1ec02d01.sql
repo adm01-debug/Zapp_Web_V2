@@ -8,6 +8,8 @@ DECLARE
   v_contact  record;
   v_user_id  uuid;
   v_session  uuid;
+  v_aberta_por uuid;
+  v_aberta_em  timestamptz;
 BEGIN
   BEGIN
     IF EXISTS (
@@ -51,18 +53,27 @@ BEGIN
             coalesce(public.copilot_sessions.last_contact_message_at, EXCLUDED.last_contact_message_at),
             EXCLUDED.last_contact_message_at),
           profile_id = EXCLUDED.profile_id
-    RETURNING id INTO v_session;
+    RETURNING id, aberta_por, aberta_em INTO v_session, v_aberta_por, v_aberta_em;
+
+    -- So se analisa conversa que uma pessoa abriu hoje: a analise tem dono, e e dele o credito.
+    -- A sessao fica registrada; quem abrir depois pede a analise do que ficou para tras.
+    IF v_aberta_por IS NULL
+       OR v_aberta_em IS NULL
+       OR v_aberta_em < date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo' THEN
+      RETURN NEW;
+    END IF;
 
     INSERT INTO public.ai_jobs (idempotency_key, kind, function_name, user_id, payload, priority, available_at, max_attempts)
     VALUES (
       'copilot.tick:' || NEW.contact_id::text || ':' || floor(extract(epoch FROM now()) / 4)::bigint::text,
       'copilot.tick',
       'copilot-live',
-      v_user_id,
+      v_aberta_por,
       jsonb_build_object(
         'session_id', v_session,
         'contact_id', NEW.contact_id,
         'profile_id', v_user_id,
+        'aberta_por', v_aberta_por,
         'trigger_message_id', NEW.id
       ),
       50,

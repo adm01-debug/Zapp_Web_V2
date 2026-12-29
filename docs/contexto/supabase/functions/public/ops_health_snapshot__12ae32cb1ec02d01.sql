@@ -28,8 +28,8 @@ begin
   end;
 
   begin
-    select max(archived_time) into v_ultimo_wal from pg_stat_archiver;
-  exception when insufficient_privilege or undefined_table or undefined_column then
+    select max(last_archived_time) into v_ultimo_wal from pg_stat_archiver;
+  exception when insufficient_privilege or undefined_table then
     v_ultimo_wal := null;
   end;
 

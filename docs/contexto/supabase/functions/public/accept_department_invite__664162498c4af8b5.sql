@@ -49,9 +49,11 @@ begin
   -- fazia). O gatilho do ambiente `update_profiles_updated_at` (BEFORE UPDATE, por
   -- linha) regrava o updated_at só dessa linha — não é backfill de tabela inteira.
   -- Provado linha a linha no teste deste cartão (asserts B.7f–B.7i).
+  perform set_config('app.internal_role_sync', 'true', true);
   update public.profiles
   set department_id = v_invite.department_id
   where id = v_profile_id;
+  perform set_config('app.internal_role_sync', 'false', true);
 
   insert into public.department_audit_logs(department_id, action, profile_id, details)
   values (
