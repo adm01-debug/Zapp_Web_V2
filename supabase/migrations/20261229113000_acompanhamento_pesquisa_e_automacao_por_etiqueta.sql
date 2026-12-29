@@ -15,7 +15,7 @@
 --   * A pesquisa so sai quando uma pessoa resolveu.
 --   * Etiqueta posta por pessoa entra numa fila, e a rotina das automacoes (a cada 15 minutos, a mesma de hoje)
 --     executa como servidor: sem autor e sem pesquisa. Falhou, quem pos a etiqueta recebe uma notificacao.
---     So dispara a automacao daquela etiqueta.
+--     So dispara a automacao daquela etiqueta, uma vez por contato: tirar e por de novo nao repete.
 --     A execucao nao acontece na sessao da pessoa porque resolve_contact_guard_actor, de proposito, nao aceita
 --     sessao de pessoa como servidor.
 --
@@ -339,6 +339,14 @@ BEGIN
 
     v_chave := 'tag_added:' || v_ev.tag || ':' || v_ev.contact_id::text;
     v_erro := NULL;
+    -- Etiqueta tirada e posta de novo: run_automations executa as acoes antes de ver se ja tratou o fato, e o
+    -- cliente receberia a mesma mensagem outra vez.
+    IF EXISTS (SELECT 1 FROM public.automation_executions x
+                WHERE x.contact_id = v_ev.contact_id AND x.event_key = v_chave) THEN
+      UPDATE public.automation_tag_events
+         SET processed_at = now(), error = 'ja executada para este contato e esta etiqueta' WHERE id = v_ev.id;
+      CONTINUE;
+    END IF;
     BEGIN
       PERFORM public.run_automations('tag_added', v_ev.contact_id, v_ev.tag, v_chave,
                                      v_ev.whatsapp_connection_id, v_ev.assigned_to);
