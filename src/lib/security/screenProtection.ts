@@ -1,5 +1,5 @@
 import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
-import { supabase } from '@/integrations/supabase/client';
+import { logAudit } from '@/lib/audit';
 
 /**
  * SEC-SAIDAS_DE_INFORMACAO-07: a proteção de tela era um toggle do próprio usuário, sem
@@ -29,9 +29,9 @@ export function gravarProtecaoDeTela(ativa: boolean): void {
  */
 export async function registrarMudancaDeProtecao(ativa: boolean, origem: string): Promise<void> {
   try {
-    await supabase.from('audit_logs').insert({
+    await logAudit({
       action: SCREEN_PROTECTION_ACTION,
-      entity_type: 'screen_protection',
+      entityType: 'screen_protection',
       details: {
         enabled: ativa,
         origin: origem,

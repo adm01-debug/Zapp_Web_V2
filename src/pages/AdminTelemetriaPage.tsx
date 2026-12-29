@@ -126,6 +126,7 @@ export default function AdminTelemetriaPage() {
           <TabsTrigger value="audios">Áudios recebidos</TabsTrigger>
           <TabsTrigger value="operacao">Operação</TabsTrigger>
           <TabsTrigger value="saude">Saúde do sistema</TabsTrigger>
+          <TabsTrigger value="searchbox">Search Box</TabsTrigger>
           <TabsTrigger value="fila-ia">Fila de IA</TabsTrigger>
           <TabsTrigger value="ecossistema">Ecossistema externo</TabsTrigger>
           <TabsTrigger value="searchbox">Search Box</TabsTrigger>
@@ -234,6 +235,10 @@ export default function AdminTelemetriaPage() {
 
         <TabsContent value="saude" className="space-y-6 mt-4">
           <SystemHealthPanel />
+        </TabsContent>
+
+        <TabsContent value="searchbox" className="space-y-6 mt-4">
+          <SearchboxUsagePanel />
         </TabsContent>
 
         <TabsContent value="fila-ia" className="space-y-6 mt-4">

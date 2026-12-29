@@ -33,24 +33,7 @@ export interface TeamMention {
   trecho: string;
 }
 
-interface RespostaCrua { data: Record<string, unknown>[] | null; error: { message: string; code?: string } | null }
-interface ConsultaCrua extends PromiseLike<RespostaCrua> {
-  select(colunas: string): ConsultaCrua;
-  eq(coluna: string, valor: unknown): ConsultaCrua;
-  order(coluna: string, opcoes?: { ascending?: boolean }): ConsultaCrua;
-  limit(quantidade: number): ConsultaCrua;
-}
-/** Uma porta só para `team_message_mentions`, ainda ausente do tipo gerado. */
-const bancoDasMencoes = supabase as unknown as { from(tabela: string): ConsultaCrua };
-
-const SELECAO = [
-  'id',
-  'message_id',
-  'conversation_id',
-  'created_at',
-  'mensagem:team_messages!inner(content, sender:profiles!team_messages_sender_id_fkey(name))',
-  'conversa:team_conversations!inner(name, type)',
-].join(', ');
+const SELECAO = 'id, message_id, conversation_id, created_at, mensagem:team_messages!inner(content, sender:profiles!team_messages_sender_id_fkey(name)), conversa:team_conversations!inner(name, type)';
 
 /** Embed do PostgREST chega como objeto (um-para-um) ou array; os dois viram o primeiro item. */
 function primeiro(valor: unknown): Record<string, unknown> | null {
@@ -100,7 +83,8 @@ export function useTeamMentions(habilitado = true) {
     queryKey: queryKeys.mentions(profileId),
     enabled: habilitado && !!profileId,
     queryFn: async () => {
-      const { data, error } = await bancoDasMencoes
+      if (!profileId) return [];
+      const { data, error } = await supabase
         .from('team_message_mentions')
         .select(SELECAO)
         .eq('mentioned_profile_id', profileId)
@@ -110,7 +94,7 @@ export function useTeamMentions(habilitado = true) {
         log.error('Falha ao ler menções do Team Chat', error);
         throw new Error(error.message);
       }
-      return mapMentionRows(data);
+      return mapMentionRows(data as unknown as Record<string, unknown>[] | null);
     },
     staleTime: 30_000,
   });

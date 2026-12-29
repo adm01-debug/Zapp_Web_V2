@@ -53,7 +53,7 @@ describe('SearchboxUsagePanel (E53)', () => {
     expect(screen.getByText(new RegExp(`/ ${TETO_MENSAL}`))).toBeTruthy();
     // 300 de 500 = 60%
     expect(screen.getByText('60% do teto')).toBeTruthy();
-    expect(screen.getByText(`Degradação automática a partir de ${LIMIAR_DEGRADACAO} sessões.`)).toBeTruthy();
+    expect(screen.getByText(`A partir de ${LIMIAR_DEGRADACAO} sessões a busca passa sozinha ao modo alternativo.`)).toBeTruthy();
     expect(screen.getAllByText('3').length).toBeGreaterThan(0);
   });
 
@@ -61,7 +61,7 @@ describe('SearchboxUsagePanel (E53)', () => {
     responder([{ dia: DIA(1), sessoes: 470, degradacoes: 12, ultimo_evento_em: `${DIA(1)}T12:00:00Z` }]);
     montar();
     await waitFor(() => expect(screen.getByText('94% do teto')).toBeTruthy());
-    expect(screen.getByText(`Acima de ${LIMIAR_DEGRADACAO}: o guard já manda /forward em vez de /suggest.`)).toBeTruthy();
+    expect(screen.getByText(`Acima de ${LIMIAR_DEGRADACAO}: a busca de endereço já usa o modo alternativo.`)).toBeTruthy();
   });
 
   it('falha de leitura aparece como falha, nunca como zero sessões', async () => {
