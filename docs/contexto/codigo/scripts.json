@@ -398,7 +398,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "descricao": "* E13/E14 + E95: confere o perimetro do GitHub contra o baseline versionado",
-   "linhas": 645,
+   "linhas": 652,
    "env": [
     "ADMIN_READ_TOKEN",
     "GITHUB_REPOSITORY",
@@ -4092,7 +4092,7 @@
   {
    "arquivo": "scripts/db-audit/whatsapp-media-select-scope.test.sh",
    "descricao": "Contrato de escopo de posse da midia privada do Storage (auditoria docs/audits/SEGURANCA_DEFINER_GRANTS_STORAGE_2026-10-07.md, achado 01 P1).",
-   "linhas": 595,
+   "linhas": 641,
    "env": [],
    "npm_scripts": [],
    "workflows": [

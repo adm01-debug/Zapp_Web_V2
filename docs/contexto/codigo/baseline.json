@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d931d237265dad683b8b906de253acc20bab21f8",
+  "commit": "d5237f825c9ec64c87aa2e42fa356395186a7cfc",
   "branch": "main",
-  "data_commit": "2026-12-29T07:08:33-03:00",
+  "data_commit": "2026-12-29T13:06:24Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d5237f82",
+    "data": "2026-12-29",
+    "assunto": "chore(ci): vigia aceita o ramo em dia desligado até 15/01/2027 (#4696)"
+   },
+   {
+    "sha": "4a28e049",
+    "data": "2026-12-29",
+    "assunto": "fix(db): envio deixa de recusar anexo de nome comum (#4693)"
+   },
    {
     "sha": "d931d237",
     "data": "2026-12-29",
@@ -121,19 +131,9 @@
     "sha": "98c794e4",
     "data": "2026-12-27",
     "assunto": "fix(a11y): botões só com ícone passam a ter nome (#4590)"
-   },
-   {
-    "sha": "b4280707",
-    "data": "2026-12-27",
-    "assunto": "fix(front): acentua os textos visíveis escritos sem acento (#4600)"
-   },
-   {
-    "sha": "d56a45c7",
-    "data": "2026-12-27",
-    "assunto": "fix(filas): comparação conta todos os contatos e mensagens (#4591)"
    }
   ],
-  "arquivos_mudados_7d": 714,
+  "arquivos_mudados_7d": 691,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -238,10 +238,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/copilot/RadarPhase8to15Panel.tsx",
     "mudancas": 6
    },
@@ -266,15 +262,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct086.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/pendencias/lixeira-30-dias-telas-de-lixeira-higiene-de-lega-ct087.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-f86.md",
+    "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     "mudancas": 5
    },
    {
@@ -296,6 +284,18 @@
    {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
+    "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/abster-se-sem-fundamento-ia089.md",
+    "mudancas": 4
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15751,
+  "arquivos_total": 15752,
   "arquivos_codigo": 5815,
-  "linhas_codigo": 1066119,
+  "linhas_codigo": 1066152,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,7 +326,7 @@
   "hooks": 631,
   "edge_functions": 102,
   "tabelas": 279,
-  "migrations": 1322,
+  "migrations": 1323,
   "cron_jobs": 57,
   "testes": 3204,
   "workflows": 26,
@@ -664,7 +664,7 @@
   },
   "scripts/ci": {
    "arquivos": 242,
-   "linhas": 52052
+   "linhas": 52085
   },
   "scripts/db": {
    "arquivos": 2,

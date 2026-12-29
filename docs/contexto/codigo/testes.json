@@ -1742,11 +1742,11 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
    "tipo": "unit",
-   "linhas": 504,
+   "linhas": 530,
    "testa": [
     "scripts/ci/github-settings-guard.mjs"
    ],
-   "casos": 26
+   "casos": 28
   },
   {
    "arquivo": "scripts/ci/gitleaks-config.unit.mjs",

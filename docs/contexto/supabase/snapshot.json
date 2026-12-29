@@ -68958,9 +68958,13 @@
             {
               "file": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.dispatch_scheduled_messages",
@@ -74165,7 +74169,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 482,
+          "code_total_files": 483,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -74476,7 +74480,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 69,
+          "code_total_files": 70,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -81014,9 +81018,13 @@
             {
               "file": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.enqueue_group_outbound_message",
@@ -92299,9 +92307,13 @@
             {
               "file": "supabase/migrations/20261113171600_agendadas_conexao_do_contato_caida.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 23,
+          "code_total_files": 24,
           "cron": [],
           "db": [
             "public.app_bootstrap",

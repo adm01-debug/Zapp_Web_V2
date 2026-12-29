@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d931d237265dad683b8b906de253acc20bab21f8",
+  "sha": "d5237f825c9ec64c87aa2e42fa356395186a7cfc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 10:33 UTC",
-  "files_total": 15615,
-  "code_files": 9020,
-  "code_lines": 1357649
+  "generated_at": "2026-12-29 13:15 UTC",
+  "files_total": 15616,
+  "code_files": 9021,
+  "code_lines": 1357910
  },
  "version": "1.3.2",
- "facts_hash": "a29fed7abe930bf0",
+ "facts_hash": "9ca7eb544adaeaa3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3233,
+   ".sql": 3234,
    ".tsx": 2775,
    ".ts": 2367,
    ".mjs": 519,
@@ -35239,7 +35239,7 @@
     "args": "p_contact_id uuid, p_client_message_id uuid, p_content text, p_message_type text DEFAULT 'text', p_media_url text DEFAULT NULL, p_reply_to_id uuid DEFAULT NULL, p_whatsapp_connection_id uuid DEFAULT N …",
     "returns": "public.messages",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_profile_id uuid; v_connection_id uuid; v_assigned_connection_id uuid; v_reply_contact_id uuid; v_media_path text; v_media_owner text; v_message public.messages%ROWTYPE; v_message_type text := COALESCE(NULLIF(p_message_type, ''), 'text'); BEGIN IF COALESCE(auth.role(), '') <> 'authenticated' OR auth.uid() IS NULL THEN RAISE EXCEPTION 'authentication_required' USING ERRCODE = '42501'; END IF; IF public.user_has_permission(auth.uid(), 'send_messages') IS NOT TRUE THEN RAISE EXCEPTION 'send_messages_permission_required' USING ERRCODE = '42501'; END IF; IF p_contact_id IS NULL OR p_client_message_id IS NULL OR p_content IS NULL OR length(p_content) > 65536 OR v_message_type NOT IN ('tex …",
@@ -58948,6 +58948,7 @@
    "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
    "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql",
    "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
+   "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -78654,6 +78655,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "enqueue_outbound_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, service_role",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enqueue_outbound_message",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -83937,66 +83954,6 @@
     "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
    },
    {
-    "function": "enqueue_outbound_message",
-    "msg": "authentication_required",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "send_messages_permission_required",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "invalid_outbound_message",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "invalid_outbound_media_url",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "invalid_outbound_media_url",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "media_url_out_of_contact_scope",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "message_contact_not_authorized",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "whatsapp_connection_out_of_scope",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "active_profile_not_found",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "message_contact_not_authorized",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "reply_message_contact_mismatch",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "client_message_id_reused_with_different_payload",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
     "function": "enqueue_rich_outbound_message",
     "msg": "invalid_rich_outbound_message",
     "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
@@ -85795,6 +85752,66 @@
     "function": "ai_utility_health",
     "msg": "invalid_window_hours",
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "authentication_required",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "send_messages_permission_required",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "invalid_outbound_message",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "media_url_out_of_contact_scope",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "message_contact_not_authorized",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "whatsapp_connection_out_of_scope",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "active_profile_not_found",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "message_contact_not_authorized",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "reply_message_contact_mismatch",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "client_message_id_reused_with_different_payload",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
    },
    {
     "function": "eventos_publicar",
@@ -93938,7 +93955,7 @@
   {
    "module": "scripts",
    "files": 529,
-   "lines": 112030,
+   "lines": 112063,
    "tables": [
     "a",
     "alem_do_limite",
@@ -94020,7 +94037,7 @@
     "fila-merge.mjs: erroTransitorio, checksObrigatorios, estadoDoCheck, classificar, decidir, confirmarCandidato",
     "freio-atualizacoes.mjs: TENTATIVAS_MAX, ehAtualizacao, ehProtegido, ordenar, planejar, executar",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, montarMatriz, renderizar, main",
-    "github-settings-guard.mjs: assinaturaDe",
+    "github-settings-guard.mjs: strictDispensado, assinaturaDe",
     "ia-metas-qualidade-docs.unit.mjs: cumpridasSemMedicao",
     "implicit-any-ratchet.mjs: assertUsableCompilerResult, runTsc, runRatchet, main",
     "inventario-rotas.unit.mjs: AppRoutes, AView, BView, Sumida, ViewRouter, NavigationService",
@@ -96011,8 +96028,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1322,
-   "lines": 144176,
+   "files": 1323,
+   "lines": 144404,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -283227,7 +283244,7 @@
     "args": "p_contact_id uuid, p_client_message_id uuid, p_content text, p_message_type text DEFAULT 'text', p_media_url text DEFAULT NULL, p_reply_to_id uuid DEFAULT NULL, p_whatsapp_connection_id uuid DEFAULT N …",
     "returns": "public.messages",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_profile_id uuid; v_connection_id uuid; v_assigned_connection_id uuid; v_reply_contact_id uuid; v_media_path text; v_media_owner text; v_message public.messages%ROWTYPE; v_message_type text := COALESCE(NULLIF(p_message_type, ''), 'text'); BEGIN IF COALESCE(auth.role(), '') <> 'authenticated' OR auth.uid() IS NULL THEN RAISE EXCEPTION 'authentication_required' USING ERRCODE = '42501'; END IF; IF public.user_has_permission(auth.uid(), 'send_messages') IS NOT TRUE THEN RAISE EXCEPTION 'send_messages_permission_required' USING ERRCODE = '42501'; END IF; IF p_contact_id IS NULL OR p_client_message_id IS NULL OR p_content IS NULL OR length(p_content) > 65536 OR v_message_type NOT IN ('tex …",
@@ -296988,66 +297005,6 @@
     "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
    },
    {
-    "function": "enqueue_outbound_message",
-    "msg": "authentication_required",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "send_messages_permission_required",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "invalid_outbound_message",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "invalid_outbound_media_url",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "invalid_outbound_media_url",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "media_url_out_of_contact_scope",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "message_contact_not_authorized",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "whatsapp_connection_out_of_scope",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "active_profile_not_found",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "message_contact_not_authorized",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "reply_message_contact_mismatch",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
-    "function": "enqueue_outbound_message",
-    "msg": "client_message_id_reused_with_different_payload",
-    "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
-   },
-   {
     "function": "enqueue_rich_outbound_message",
     "msg": "invalid_rich_outbound_message",
     "src": "supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
@@ -298846,6 +298803,66 @@
     "function": "ai_utility_health",
     "msg": "invalid_window_hours",
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "authentication_required",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "send_messages_permission_required",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "invalid_outbound_message",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "media_url_out_of_contact_scope",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "message_contact_not_authorized",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "whatsapp_connection_out_of_scope",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "active_profile_not_found",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "message_contact_not_authorized",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "reply_message_contact_mismatch",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "function": "enqueue_outbound_message",
+    "msg": "client_message_id_reused_with_different_payload",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
    },
    {
     "function": "eventos_publicar",
@@ -309130,6 +309147,7 @@
    "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
    "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
    "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
+   "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -329170,6 +329188,22 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_outbound_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, service_role",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enqueue_outbound_message",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
    },
    {
     "kind": "revoke",
@@ -350101,8 +350135,9 @@
   },
   "scripts/ci/github-settings-guard.mjs": {
    "path": "scripts/ci/github-settings-guard.mjs",
-   "lines": 645,
+   "lines": 652,
    "exports": [
+    "function strictDispensado",
     "function assinaturaDe"
    ],
    "env": [
@@ -350144,6 +350179,7 @@
    ],
    "rule_comments": [
     "permissao push/admin). Campo ausente nao e divergencia: e ponto cego, e passa",
+    "Dispensa com prazo: vale so para o valor de `strict`, nunca para checks apagados.",
     "W04: o GET /repos so devolve os campos de merge para quem tem permissao",
     ")`, 200, 'resposta sem os campos de merge: o token nao tem permissao push/admin para le-los');",
     "Cada regra pelo nome, se esta ligada, em que ramo e o que exige: contar so a quantidade nao",
@@ -350160,7 +350196,7 @@
   },
   "scripts/ci/github-settings-guard.unit.mjs": {
    "path": "scripts/ci/github-settings-guard.unit.mjs",
-   "lines": 504,
+   "lines": 530,
    "errors": [
     "a guarda nao escreve em regra"
    ],
@@ -493132,6 +493168,11 @@
    "lines": 37,
    "uses_service_role": true
   },
+  "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql": {
+   "path": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
+   "lines": 228,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -497314,10 +497355,33 @@
   }
  },
  "git": {
-  "sha": "d931d237265dad683b8b906de253acc20bab21f8",
+  "sha": "d5237f825c9ec64c87aa2e42fa356395186a7cfc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d5237f82",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(ci): vigia aceita o ramo em dia desligado até 15/01/2027 (#4696)",
+    "files": [
+     "CONTRIBUTING.md",
+     "docs/agentes/github-ci.md",
+     "scripts/ci/github-settings-baseline.json",
+     "scripts/ci/github-settings-guard.mjs",
+     "scripts/ci/github-settings-guard.unit.mjs"
+    ]
+   },
+   {
+    "sha": "4a28e049",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(db): envio deixa de recusar anexo de nome comum (#4693)",
+    "files": [
+     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
+     "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+    ]
+   },
    {
     "sha": "d931d237",
     "date": "2026-12-29",
@@ -497884,41 +497948,16 @@
      "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
      "src/components/inbox/chat/useChatInputLogic.ts"
     ]
-   },
-   {
-    "sha": "e923bdbb",
-    "date": "2026-12-27",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#4550)",
-    "files": [
-     "scripts/db-audit/grants-baseline.json",
-     "src/integrations/supabase/types.ts",
-     "supabase/schema-manifest.json"
-    ]
-   },
-   {
-    "sha": "a0179ab7",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(automações): dá tela ao histórico de disparos (a trilha existia sem leitor) (#4630)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "src/components/automations/AutomationExecutionsPanel.tsx",
-     "src/components/automations/AutomationsManager.tsx",
-     "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
-     "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
-     "src/hooks/automations/useAutomationExecutions.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/DB-INVENTORY.md",
+    "supabase/deployment-manifest.json",
     4
    ],
    [
-    "supabase/deployment-manifest.json",
-    4
+    "docs/DB-INVENTORY.md",
+    3
    ],
    [
     "scripts/automation.config.json",
@@ -497927,6 +497966,22 @@
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    2
+   ],
+   [
+    "scripts/ci/github-settings-baseline.json",
+    2
+   ],
+   [
+    "scripts/ci/github-settings-guard.mjs",
+    2
+   ],
+   [
+    "scripts/ci/github-settings-guard.unit.mjs",
+    2
    ],
    [
     "supabase/functions/recover-message-media/index.ts",
@@ -497953,10 +498008,6 @@
     2
    ],
    [
-    "src/components/automations/AutomationsManager.tsx",
-    2
-   ],
-   [
     "src/components/ai/AutoTicketClassifier.tsx",
     2
    ],
@@ -497973,24 +498024,12 @@
     2
    ],
    [
-    "supabase/schema-manifest.json",
-    2
-   ],
-   [
     "src/hooks/integrations/useTalkXTemplates.ts",
     2
    ],
    [
     "src/components/contacts/BulkActionsBar.tsx",
     2
-   ],
-   [
-    "src/components/team-chat/TeamConversationList.tsx",
-    1
-   ],
-   [
-    "src/components/team-chat/TeamMentionsDialog.tsx",
-    1
    ]
   ]
  }
