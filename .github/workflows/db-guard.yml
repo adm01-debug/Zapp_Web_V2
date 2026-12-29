@@ -1749,6 +1749,16 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/department-invite-contract-audit-vocabulary.test.sh
 
+      # Copiloto so atende conversa que alguem abriu no dia e segue o atendente
+      # na transferencia (20261227230000/20261227231000). Prova sem abertura nao
+      # ha pedido de IA, a abertura de ontem nao vale hoje, o que ficou para tras
+      # e pedido em nome de quem abriu e opt-out/capacidade desligada seguem.
+      - name: Provar copiloto somente em conversa aberta
+        env:
+          COPILOTO_ABERTA_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/copiloto-so-conversa-aberta.test.sh
+
       # IA-TIMEOUT-001 (item 44): outbox duravel do log essencial de IA.
       - name: Provar outbox duravel do log de uso de IA (IA-TIMEOUT-001)
         env:

@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, KeyboardEvent } from 'react';
-import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin } from 'lucide-react';
+import { Search, X, Plus, MessageSquare, Users, Hash, Settings2, Pin, AtSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { TeamConversation } from '@/hooks/team-chat/teamChatTypes';
 import { useActiveDepartments, ActiveDepartment } from '@/hooks/team-chat/useActiveDepartments';
 import { DepartmentManagementDialog } from './DepartmentManagementDialog';
+import { TeamMentionsDialog } from './TeamMentionsDialog';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
@@ -56,6 +57,7 @@ export function TeamConversationList({
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [managingDept, setManagingDept] = useState<ActiveDepartment | null>(null);
+  const [mencoesAbertas, setMencoesAbertas] = useState(false);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   const { data: departments = [] } = useActiveDepartments(activeFilter === 'department' || !!managingDept);
@@ -66,7 +68,12 @@ export function TeamConversationList({
     let result = conversations;
     if (search) {
       const q = search.toLowerCase();
-      result = result.filter(c => (c.name ?? '').toLowerCase().includes(q));
+      // E035: procurar so pelo nome escondia a conversa cujo assunto esta na
+      // ultima mensagem — o usuario digitava o topico e a lista vinha vazia.
+      result = result.filter(c =>
+        (c.name ?? '').toLowerCase().includes(q)
+        || (c.last_message?.content ?? '').toLowerCase().includes(q),
+      );
     }
     if (activeFilter === 'direct') result = result.filter(c => c.type === 'direct');
     else if (activeFilter === 'group') result = result.filter(c => c.type === 'group');
@@ -113,6 +120,9 @@ export function TeamConversationList({
             </Button>
           )}
         </div>
+        <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={() => setMencoesAbertas(true)} aria-label="Menções a você">
+          <AtSign className="w-4 h-4" />
+        </Button>
         {onNewConversation && (
           <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={onNewConversation} aria-label="Nova conversa">
             <Plus className="w-4 h-4" />
@@ -281,6 +291,15 @@ export function TeamConversationList({
           department={managingDept}
           currentUserName={currentUserName ?? ''}
           isAdmin={!!canManageDepartments}
+        />
+      )}
+
+      {/* Montado só quando aberto: fechado não custa consulta nem exige o provider de query. */}
+      {mencoesAbertas && (
+        <TeamMentionsDialog
+          open
+          onOpenChange={setMencoesAbertas}
+          onSelect={onSelect}
         />
       )}
     </div>
