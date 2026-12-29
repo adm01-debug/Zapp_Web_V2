@@ -1176,6 +1176,8 @@ export type Database = {
       }
       audio_memes: {
         Row: {
+          archived_at: string | null
+          archived_by: string | null
           audio_url: string
           category: string
           created_at: string
@@ -1187,6 +1189,8 @@ export type Database = {
           use_count: number
         }
         Insert: {
+          archived_at?: string | null
+          archived_by?: string | null
           audio_url: string
           category?: string
           created_at?: string
@@ -1198,6 +1202,8 @@ export type Database = {
           use_count?: number
         }
         Update: {
+          archived_at?: string | null
+          archived_by?: string | null
           audio_url?: string
           category?: string
           created_at?: string
@@ -2956,6 +2962,8 @@ export type Database = {
           contact_id: string
           content: string
           created_at: string
+          deleted_at: string | null
+          deleted_by: string | null
           due_date: string | null
           id: string
           is_done: boolean
@@ -2971,6 +2979,8 @@ export type Database = {
           contact_id: string
           content: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           due_date?: string | null
           id?: string
           is_done?: boolean
@@ -2986,6 +2996,8 @@ export type Database = {
           contact_id?: string
           content?: string
           created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
           due_date?: string | null
           id?: string
           is_done?: boolean
@@ -4695,6 +4707,8 @@ export type Database = {
       }
       custom_emojis: {
         Row: {
+          archived_at: string | null
+          archived_by: string | null
           category: string | null
           created_at: string | null
           id: string
@@ -4706,6 +4720,8 @@ export type Database = {
           use_count: number | null
         }
         Insert: {
+          archived_at?: string | null
+          archived_by?: string | null
           category?: string | null
           created_at?: string | null
           id?: string
@@ -4717,6 +4733,8 @@ export type Database = {
           use_count?: number | null
         }
         Update: {
+          archived_at?: string | null
+          archived_by?: string | null
           category?: string | null
           created_at?: string | null
           id?: string
@@ -6342,6 +6360,8 @@ export type Database = {
           content_sha256: string | null
           created_at: string | null
           created_by: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           embedding_status: string | null
           id: string
           is_published: boolean | null
@@ -6358,6 +6378,8 @@ export type Database = {
           content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
@@ -6374,6 +6396,8 @@ export type Database = {
           content_sha256?: string | null
           created_at?: string | null
           created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           embedding_status?: string | null
           id?: string
           is_published?: boolean | null
@@ -6442,6 +6466,8 @@ export type Database = {
         Row: {
           article_id: string | null
           created_at: string | null
+          deleted_at: string | null
+          deleted_by: string | null
           extracted_text: string | null
           file_name: string
           file_size: number | null
@@ -6453,6 +6479,8 @@ export type Database = {
         Insert: {
           article_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           extracted_text?: string | null
           file_name: string
           file_size?: number | null
@@ -6464,6 +6492,8 @@ export type Database = {
         Update: {
           article_id?: string | null
           created_at?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
           extracted_text?: string | null
           file_name?: string
           file_size?: number | null
@@ -10253,6 +10283,8 @@ export type Database = {
       }
       stickers: {
         Row: {
+          archived_at: string | null
+          archived_by: string | null
           category: string | null
           created_at: string | null
           id: string
@@ -10265,6 +10297,8 @@ export type Database = {
           use_count: number | null
         }
         Insert: {
+          archived_at?: string | null
+          archived_by?: string | null
           category?: string | null
           created_at?: string | null
           id?: string
@@ -10277,6 +10311,8 @@ export type Database = {
           use_count?: number | null
         }
         Update: {
+          archived_at?: string | null
+          archived_by?: string | null
           category?: string | null
           created_at?: string | null
           id?: string
@@ -14549,6 +14585,9 @@ export type Database = {
           qr_code: string | null
           reconnect_interval_seconds: number
           reconnect_max_attempts: number
+          removed_at: string | null
+          removed_by: string | null
+          removed_reason: string | null
           retry_count: number | null
           status: string | null
           updated_at: string
@@ -14575,6 +14614,9 @@ export type Database = {
           phone_number: string
           qr_code?: string | null
           reconnect_interval_seconds?: number
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           reconnect_max_attempts?: number
           retry_count?: number | null
           status?: string | null
@@ -14602,6 +14644,9 @@ export type Database = {
           phone_number?: string
           qr_code?: string | null
           reconnect_interval_seconds?: number
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           reconnect_max_attempts?: number
           retry_count?: number | null
           status?: string | null
@@ -15557,6 +15602,10 @@ export type Database = {
         Returns: undefined
       }
       admin_cron_jobs_permitidos: { Args: never; Returns: string[] }
+      archive_media_item: {
+        Args: { p_id: string; p_table: string }
+        Returns: undefined
+      }
       admin_inbox_silence: {
         Args: never
         Returns: {
@@ -18529,6 +18578,10 @@ export type Database = {
       set_default_whatsapp_connection: {
         Args: { p_connection_id: string }
         Returns: string
+      }
+      set_department_active: {
+        Args: { p_active: boolean; p_department_id: string }
+        Returns: Json
       }
       set_department_whatsapp_config: {
         Args: {
