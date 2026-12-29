@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3212,
+ "total": 3214,
  "por_tipo": {
   "contrato": 124,
   "e2e": 83,
   "pytest": 3,
   "qa": 10,
-  "unit": 2899
+  "unit": 2901
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 237
+   "arquivos": 239
   },
   {
    "padrao": "tests/",
@@ -2456,6 +2456,13 @@
    "casos": 2
   },
   {
+   "arquivo": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+   "tipo": "unit",
+   "linhas": 179,
+   "testa": [],
+   "casos": 9
+  },
+  {
    "arquivo": "scripts/db-audit/check-catalog-fresh.test.mjs",
    "tipo": "unit",
    "linhas": 264,
@@ -2553,6 +2560,13 @@
    "linhas": 147,
    "testa": [],
    "casos": 11
+  },
+  {
+   "arquivo": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+   "tipo": "unit",
+   "linhas": 206,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "scripts/db-audit/database-identity.test.mjs",
@@ -9602,7 +9616,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
    "tipo": "unit",
-   "linhas": 232,
+   "linhas": 243,
    "testa": [
     "src/components/inbox/FileUploader.tsx",
     "src/components/inbox/chat/ChatInputArea.tsx",
@@ -9610,7 +9624,7 @@
     "src/components/ui/tooltip.tsx",
     "src/types/chat.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatInputArea.trava-manutencao-e02.test.tsx",

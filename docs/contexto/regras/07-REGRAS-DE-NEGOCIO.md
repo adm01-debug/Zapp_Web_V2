@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f00aac1a53` · branch `main` · 2026-12-29 16:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `38e3e5e08b` · branch `main` · 2026-12-29 17:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -328,7 +328,6 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `entity_versions` | Block authenticated version inserts | INSERT | authenticated | permissive |  | `false` |
 | `profiles` | Admins can update any profile | UPDATE | authenticated | permissive | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
 | `profiles` | Users can update own profile | UPDATE | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
-| `profiles` | Block sensitive field changes by non-admins | UPDATE | authenticated | restrictive |  | `is_admin_or_supervisor(auth.uid()) OR ( role = (SELECT p.role FROM profiles p WHERE p.user_id = auth.uid()) AND access_level = (SELECT p.access_level FROM profiles p WHERE p.user_id = auth.uid()) AND permissions = (SELECT p.permissions FROM profiles p WHERE p.user_id = auth.uid()) AND is_active = (S …` |
 | `user_service_accounts` | Only admins can insert service accounts | INSERT | authenticated | permissive |  | `is_admin_or_supervisor(auth.uid())` |
 | `user_service_accounts` | Only admins can update service accounts | UPDATE | authenticated | permissive | `is_admin_or_supervisor(auth.uid())` |  |
 | `user_service_accounts` | Only admins can delete service accounts | DELETE | authenticated | permissive | `is_admin_or_supervisor(auth.uid())` |  |
@@ -423,6 +422,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `connection_health_logs` | Admins can insert health logs | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
 | `connection_health_logs` | Admins can delete health logs | DELETE | authenticated | permissive | `is_admin(auth.uid())` |  |
 | `rate_limit_configs` | Admins can manage rate limit configs | ALL | authenticated | permissive | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
+| `webhook_rate_limits` | Admins can insert rate limits | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
 | … +354 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -910,6 +910,9 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | trg_zapp_publica_sinalizou_fechamento | BEFORE UPDATE | `contacts` | `zapp_publicar_sinalizou_fechamento` | `new.conversation_status = 'resolved' and old.conversation_status is distinct from 'resolved'` |
 | trg_zapp_limpa_sinal_ao_reabrir | BEFORE UPDATE | `contacts` | `zapp_limpar_sinal_ao_reabrir` | `old.conversation_status = 'resolved' and new.conversation_status is distinct from 'resolved'` |
 | evento_inbox_pedido_formalizado | AFTER INSERT | `evento_inbox` | `evento_inbox_efeito_pedido_formalizado` |  |
+| trg_perfil_alteracao_pela_tabela | BEFORE UPDATE | `profiles` | `perfil_alteracao_pela_tabela` |  |
+| copilot_sessions_protege_dono_trig | BEFORE INSERT OR UPDATE | `copilot_sessions` | `copilot_sessions_protege_dono` |  |
+| copilot_sessao_segue_atendente_trig | AFTER UPDATE OF ASSIGNED_TO | `contacts` | `copilot_sessao_segue_atendente` | `NEW.assigned_to IS DISTINCT FROM OLD.assigned_to` |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -1229,7 +1232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `revoke_auth_sessions` | scope local exige actor_user_id e target_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `revoke_auth_sessions` | scope others exige actor_user_id e preserve_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `set_team_member_role` | invalid role: % | `supabase/migrations/20261004185228_team_membership_bootstrap_owner_grants.sql` |
-| … +884 linhas — lista completa em `context.json` | | |
+| … +888 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4563,7 +4566,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `AND r.status_changed_at >= now() - interval '24 hours'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
 | `WHERE a.last_activity_at < now() - interval '15 minutes'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
 | `WHERE r.status_changed_at >= now() - interval '15 minutes'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
-| … +170 linhas — lista completa em `context.json` | |
+| … +174 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5108,7 +5111,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26158 testes em 2800 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26174 testes em 2802 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5412,7 +5415,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
 | `src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx` | 17 | LiveSuggestions CV-041 · renderiza 3 cartões de sugestão · exibe labels de caminho corretos · chama onUse com o texto correto ao clicar em Usar … |
 | `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
-| … +2500 linhas — lista completa em `context.json` | | |
+| … +2502 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 481,
+ "total": 482,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1352,8 +1352,8 @@
   },
   {
    "arquivo": "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
-   "descricao": "Copiloto so analisa conversa que uma pessoa abriu no dia (20261227230000) e segue o atendente quando a conversa e transferida (20261227231000), em PostgreSQL",
-   "linhas": 150,
+   "descricao": "Copiloto so analisa conversa que uma pessoa abriu no dia (lote 20261229110000) e segue o atendente quando a conversa e transferida, em PostgreSQL",
+   "linhas": 142,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2260,6 +2260,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/parte-da-migration.sh",
+   "descricao": "Imprime uma parte de uma migration de lote: o trecho entre \"-- >>> PARTE X\" e \"-- <<< PARTE X\". O lote e um arquivo so porque cada aplicacao no banco pede uma aprovacao; cada teste de contrato",
+   "linhas": 14,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/pg-cron-concorrencia.py",
    "descricao": "Conta quantos jobs do pg_cron disparam em cada slot hora:minuto do dia. Mesmas raizes de `scripts/lib/seguranca-processo.mjs`: o repositorio e o",
    "linhas": 86,
@@ -2309,7 +2318,7 @@
   {
    "arquivo": "scripts/db-audit/profiles-is-active-authorization.test.sh",
    "descricao": "Contrato de autorizacao do ATIVAR/DESATIVAR perfil (profiles.is_active). Causa raiz (A-039): a policy permissiva de UPDATE \"Admins can update any profile\" usa",
-   "linhas": 313,
+   "linhas": 437,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2668,7 +2677,7 @@
   {
    "arquivo": "scripts/db-audit/secdef-guard-check.test.sh",
    "descricao": "Contrato de segurança: update_agent_streak e increment_agent_resolutions devem usar o guard canônico (auth.role() = 'anon' OR (auth.uid() IS NOT NULL AND NOT ...))",
-   "linhas": 171,
+   "linhas": 253,
    "env": [],
    "npm_scripts": [],
    "workflows": [

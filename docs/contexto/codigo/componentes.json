@@ -5800,7 +5800,7 @@
     "ChatInputArea"
    ],
    "export_default": null,
-   "linhas": 525,
+   "linhas": 528,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatInputLogic",
@@ -7410,10 +7410,11 @@
     "RadarLiveProps"
    ],
    "export_default": "RadarLive",
-   "linhas": 122,
+   "linhas": 132,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAuth",
+    "useAvisarConversaAberta",
     "useCopilotSellerSettings",
     "useCopilotSession",
     "useLiveSuggestions",

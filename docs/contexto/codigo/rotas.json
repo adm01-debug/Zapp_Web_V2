@@ -81,6 +81,7 @@
     "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
+    "useAvisarConversaAberta",
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
@@ -797,6 +798,7 @@
     "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
+    "useAvisarConversaAberta",
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
@@ -1872,7 +1874,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1866
+   "arquivos_puxados": 1867
   },
   {
    "protegida": false,
@@ -2604,6 +2606,7 @@
     "useAudioTranscription",
     "useAuth",
     "useAutomationSuggestions",
+    "useAvisarConversaAberta",
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
@@ -2844,6 +2847,7 @@
     "useAudioTranscription",
     "useAuth",
     "useAutomationSuggestions",
+    "useAvisarConversaAberta",
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
@@ -3192,7 +3196,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 550
+   "arquivos_puxados": 551
   },
   {
    "protegida": false,
@@ -6169,6 +6173,7 @@
     "useAudioTranscription",
     "useAuth",
     "useAutomationSuggestions",
+    "useAvisarConversaAberta",
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
@@ -6485,6 +6490,7 @@
     "useAudioTranscription",
     "useAuth",
     "useAutomationSuggestions",
+    "useAvisarConversaAberta",
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
@@ -6927,7 +6933,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 780
+   "arquivos_puxados": 781
   },
   {
    "id": "integrations",
@@ -7375,6 +7381,7 @@
     "useAudioTranscription",
     "useAuth",
     "useAutomationSuggestions",
+    "useAvisarConversaAberta",
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
@@ -7623,6 +7630,7 @@
     "useAudioTranscription",
     "useAuth",
     "useAutomationSuggestions",
+    "useAvisarConversaAberta",
     "useBattleCard",
     "useBiasChecker",
     "useBrandColors",
@@ -7987,7 +7995,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 585
+   "arquivos_puxados": 586
   },
   {
    "id": "omnichannel",
@@ -9635,6 +9643,7 @@
     "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
+    "useAvisarConversaAberta",
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
@@ -10316,6 +10325,7 @@
     "useAutomationExecutions",
     "useAutomationSuggestions",
     "useAutomations",
+    "useAvisarConversaAberta",
     "useBackupCodes",
     "useBattleCard",
     "useBiasChecker",
@@ -11349,7 +11359,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1761
+   "arquivos_puxados": 1762
   },
   {
    "id": "team-chat",

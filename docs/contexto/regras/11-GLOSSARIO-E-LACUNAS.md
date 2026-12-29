@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f00aac1a53` · branch `main` · 2026-12-29 16:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `38e3e5e08b` · branch `main` · 2026-12-29 17:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -92,7 +92,7 @@
 | `copilot_presence` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `copilot_retention_aggregates` | CV-143 — agregados diários de uso do copiloto RADAR por atendente. | 10 colunas | migration |
 | `copilot_seller_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| `copilot_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
+| `copilot_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
 | `copilot_usage` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `crisis_room_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `crm_contact_links` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |

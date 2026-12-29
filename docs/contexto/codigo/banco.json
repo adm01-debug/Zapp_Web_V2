@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1324,
+ "migrations": 1325,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -243,6 +243,9 @@
   "conversation_task_rearm_on_remind_change",
   "conversation_task_set_assignee",
   "conversation_task_state_trigger",
+  "copilot_conversa_aberta",
+  "copilot_sessao_segue_atendente",
+  "copilot_sessions_protege_dono",
   "copilot_sessions_updated_at",
   "count_multiplix_dead_letters",
   "count_searchbox_sessions_this_month",
@@ -482,6 +485,8 @@
   "ops_metrics",
   "pause_dispatches_for_connection",
   "pause_instance",
+  "perfil_alteracao_pela_tabela",
+  "perfil_mantem_campos_protegidos",
   "persist_conversation_analysis",
   "persist_multiplix_item_message_snapshot",
   "persist_multiplix_recipient_message_snapshot",
@@ -1000,6 +1005,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "copilot_sessao_segue_atendente_trig",
+   "quando": "after",
+   "evento": "update of assigned_to",
+   "tabela": "contacts",
+   "funcao": "copilot_sessao_segue_atendente"
+  },
+  {
    "nome": "on_contact_created_auto_assign",
    "quando": "before",
    "evento": "insert",
@@ -1264,6 +1276,13 @@
    "evento": "update",
    "tabela": "conversation_tasks",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "copilot_sessions_protege_dono_trig",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "copilot_sessions",
+   "funcao": "copilot_sessions_protege_dono"
   },
   {
    "nome": "trg_copilot_sessions_updated_at",
@@ -1628,6 +1647,13 @@
    "evento": "update of name",
    "tabela": "profiles",
    "funcao": "talkx_sync_seller_name_on_profile"
+  },
+  {
+   "nome": "trg_perfil_alteracao_pela_tabela",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "profiles",
+   "funcao": "perfil_alteracao_pela_tabela"
   },
   {
    "nome": "trg_revoke_sessions_on_profile_deactivate",
@@ -10426,6 +10452,7 @@
     "voice-copilot-action"
    ],
    "triggers": [
+    "copilot_sessao_segue_atendente_trig",
     "on_contact_created_auto_assign",
     "on_contact_queue_auto_assign",
     "queue_overflow_rewrite",
@@ -12801,6 +12828,20 @@
   },
   "copilot_sessions": {
    "colunas": {
+    "aberta_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "aberta_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "brinde_budget": {
      "tipo": "text",
      "nn": false,
@@ -13074,7 +13115,10 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "aberta_por",
+     "aberta_em"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -13083,6 +13127,7 @@
     "copilot-live"
    ],
    "triggers": [
+    "copilot_sessions_protege_dono_trig",
     "trg_copilot_sessions_updated_at"
    ],
    "sem_rls": false,
@@ -24246,6 +24291,7 @@
     "prevent_can_download_escalation",
     "prevent_privilege_escalation",
     "talkx_seller_name_on_profile_upd",
+    "trg_perfil_alteracao_pela_tabela",
     "trg_revoke_sessions_on_profile_deactivate",
     "update_profiles_updated_at"
    ],

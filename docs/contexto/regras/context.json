@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f00aac1a537d9163a259d11804a80315cbde192d",
+  "sha": "38e3e5e08bfea26c77f0c71954da56247a3c9e92",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 16:50 UTC",
-  "files_total": 15631,
-  "code_files": 9035,
-  "code_lines": 1360345
+  "generated_at": "2026-12-29 17:09 UTC",
+  "files_total": 15635,
+  "code_files": 9038,
+  "code_lines": 1361690
  },
  "version": "1.3.2",
- "facts_hash": "9926cfdff97ba957",
+ "facts_hash": "04f182e8b384ca81",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,10 +372,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3235,
+   ".sql": 3236,
    ".tsx": 2778,
    ".ts": 2372,
-   ".mjs": 524,
+   ".mjs": 526,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -649,6 +649,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261115010000_copilot_live_motor.sql"
+     },
+     {
+      "name": "aberta_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
      }
     ],
     "constraints": [
@@ -25783,16 +25790,6 @@
     "src": "supabase/migrations/20260405230710_35b60740-aa0f-437d-9029-f5c0d8e1edf0.sql"
    },
    {
-    "name": "Block sensitive field changes by non-admins",
-    "table": "profiles",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "restrictive",
-    "using": "",
-    "check": "is_admin_or_supervisor(auth.uid()) OR ( role = (SELECT p.role FROM profiles p WHERE p.user_id = auth.uid()) AND access_level = (SELECT p.access_level FROM profiles p WHERE p.user_id = auth.uid()) AND permissions = (SELECT p.permissions FROM profiles p WHERE p.user_id = auth.uid()) AND is_active = (S …",
-    "src": "supabase/migrations/20260405230710_35b60740-aa0f-437d-9029-f5c0d8e1edf0.sql"
-   },
-   {
     "name": "Only admins can insert service accounts",
     "table": "user_service_accounts",
     "cmd": "INSERT",
@@ -29933,6 +29930,16 @@
     "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
    },
    {
+    "name": "Block sensitive field changes by non-admins",
+    "table": "profiles",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor((SELECT auth.uid())) OR public.perfil_mantem_campos_protegidos(role, access_level, permissions, is_active)",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -31850,6 +31857,33 @@
     "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
    },
    {
+    "name": "trg_perfil_alteracao_pela_tabela",
+    "when": "BEFORE UPDATE",
+    "table": "profiles",
+    "function": "perfil_alteracao_pela_tabela",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "name": "copilot_sessions_protege_dono_trig",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "copilot_sessions",
+    "function": "copilot_sessions_protege_dono",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "name": "copilot_sessao_segue_atendente_trig",
+    "when": "AFTER UPDATE OF ASSIGNED_TO",
+    "table": "contacts",
+    "function": "copilot_sessao_segue_atendente",
+    "condition": "NEW.assigned_to IS DISTINCT FROM OLD.assigned_to",
+    "each": "row",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -31981,10 +32015,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_user_id IS NULL THEN RETURN NEW; END IF; IF EXI …",
+    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; v_aberta_por uuid; v_aberta_em timestamptz; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_use …",
     "raises": [],
     "tables": [
      "SET",
@@ -33324,15 +33358,16 @@
     "args": "p_period text DEFAULT 'week'::text, p_limit integer DEFAULT 10",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_since timestamptz; v_result jsonb; BEGIN IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RETURN '[]'::jsonb; END IF; v_since := CASE p_period WHEN 'today' THEN date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo' WHEN 'month' THEN (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '29 days') AT TIME ZONE 'America/Sao_Paulo' WHEN 'all' THEN '-infinity'::timestamptz ELSE (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '6 days') AT TIME ZONE 'America/Sao_Paulo' END; WITH xp_period AS MATERIALIZED ( SELECT profile_id, coalesce(sum(xp_earned), 0) AS xp, count(*) FILTER (WHERE achievement_type = 'resolut …",
+    "body": "DECLARE v_since timestamptz; v_result jsonb; BEGIN IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RETURN '[]'::jsonb; END IF; v_since := CASE p_period WHEN 'today' THEN date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo' WHEN 'month' THEN (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '29 days') AT TIME ZONE 'America/Sao_Paulo' WHEN 'all' THEN '-infinity'::timestamptz ELSE (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '6 days') AT TIME ZONE 'America/Sao_Paulo' END; WITH xp_period AS MATERIALIZED ( SELECT profile_id, coalesce(sum(xp_earned), 0) AS xp FROM public.agent_achievements WHERE earned_at >= v …",
     "raises": [],
     "tables": [
      "agent_achievements",
      "agent_stats",
      "contacts",
+     "conversation_closures",
      "conversation_sla",
      "csat_period",
      "csat_surveys",
@@ -33340,6 +33375,7 @@
      "messages_period",
      "profiles",
      "ranked",
+     "resolved_period",
      "response_period",
      "v_result",
      "xp_period"
@@ -33493,7 +33529,7 @@
     "args": "p_code text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261007012808_department_invite_contract_audit_vocabulary.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_invite public.department_invitations%rowtype; v_profile_id uuid; v_dept_atual uuid; begin v_profile_id := public.current_profile_id(); if v_profile_id is null then return jsonb_build_object('ok', false, 'error', 'not_authenticated'); end if; select * into v_invite from public.department_invitations where code = upper(trim(p_code)) and status = 'pending' and (expires_at is null or expires_at > now()) limit 1 for update; if not found then return jsonb_build_object('ok', false, 'error', 'invalid_or_expired_code'); end if; if v_invite.use_count >= v_invite.max_uses then return jsonb_build_object('ok', false, 'error', 'invite_exhausted'); end if; select department_id into v_dept_atual f …",
@@ -42287,10 +42323,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_tamanho_bytes bigint; v_max_bytes numeric; v_conexoes int; v_max_conexoes int; v_ultimo_wal timestamptz; v_seg_whatsapp int; begin select pg_database_size(current_database()) into v_tamanho_bytes; v_max_bytes := 10737418240; begin select count(*) into v_conexoes from pg_stat_activity where backend_type = 'client backend'; select setting::int into v_max_conexoes from pg_settings where name = 'max_connections'; exception when insufficient_privilege then v_conexoes := null; v_max_conexoes := null; end; begin select max(archived_time) into v_ultimo_wal from pg_stat_archiver; exception when insufficient_privilege or undefined_table or undefined_column then v_ultimo_wal := null; end; beg …",
+    "body": "declare v_tamanho_bytes bigint; v_max_bytes numeric; v_conexoes int; v_max_conexoes int; v_ultimo_wal timestamptz; v_seg_whatsapp int; begin select pg_database_size(current_database()) into v_tamanho_bytes; v_max_bytes := 10737418240; begin select count(*) into v_conexoes from pg_stat_activity where backend_type = 'client backend'; select setting::int into v_max_conexoes from pg_settings where name = 'max_connections'; exception when insufficient_privilege then v_conexoes := null; v_max_conexoes := null; end; begin select max(last_archived_time) into v_ultimo_wal from pg_stat_archiver; exception when insufficient_privilege or undefined_table then v_ultimo_wal := null; end; begin select count …",
     "raises": [],
     "tables": [
      "connection_health_logs",
@@ -42308,7 +42344,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_snap jsonb; v_criados text[] := array[]::text[]; v_resolvidos text[] := array[]::text[]; v_t text; v_sinal text; v_titulo text; v_habilitado boolean; v_limiar numeric; v_acima boolean; v_msg text; v_ok text; v_gravou int; v_fechados int; begin v_snap := public.ops_health_snapshot(); for v_t, v_sinal, v_titulo in select 'disco', 'disco', 'Banco de dados perto do limite de espaco' union all select 'conexoes', 'conexoes', 'Conexoes do banco perto do limite' union all select 'backup', 'backup', 'Backup do banco (WAL) parado' union all select 'whatsapp', 'conexao_whatsapp', 'Conexao de WhatsApp caida sem retorno' loop select t.habilitado, t.limiar into v_habilitado, v_limiar from public …",
@@ -44465,6 +44501,93 @@
     "raises": [],
     "tables": [
      "unnest"
+    ]
+   },
+   "perfil_alteracao_pela_tabela": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE c_livres constant text[] := ARRAY['name', 'avatar_url', 'phone', 'signature', 'birthday', 'updated_at']; v_quem uuid; BEGIN IF current_user NOT IN ('authenticated', 'postgres') THEN RETURN NEW; END IF; v_quem := auth.uid(); IF v_quem IS NOT NULL AND OLD.user_id IS DISTINCT FROM v_quem AND coalesce(current_setting('app.internal_role_sync', true), '') <> 'true' AND public.is_admin_or_supervisor(v_quem) AND NOT public.is_admin(v_quem) THEN IF OLD.role IN ('admin', 'supervisor') OR EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = OLD.user_id AND r.role::text IN ('admin', 'supervisor')) THEN RAISE EXCEPTION 'Supervisor não altera perfil de administrador nem de outro supervisor. …",
+    "raises": [
+     "Supervisor não altera perfil de administrador nem de outro supervisor.",
+     "profile_link_forbidden",
+     "profile_field_forbidden"
+    ],
+    "tables": [
+     "OLD",
+     "user_roles",
+     "v_quem"
+    ]
+   },
+   "perfil_mantem_campos_protegidos": {
+    "args": "p_role text, p_access_level text, p_permissions jsonb, p_is_active boolean",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.profiles p WHERE p.user_id = auth.uid() AND p.role IS NOT DISTINCT FROM p_role AND p.access_level IS NOT DISTINCT FROM p_access_level AND p.permissions IS NOT DISTINCT FROM p_permissions AND p.is_active IS NOT DISTINCT FROM p_is_active );",
+    "raises": [],
+    "tables": [
+     "p_access_level",
+     "p_is_active",
+     "p_permissions",
+     "p_role",
+     "profiles"
+    ]
+   },
+   "copilot_sessions_protege_dono": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user IN ('authenticated', 'anon') THEN IF TG_OP = 'INSERT' THEN NEW.aberta_por := NULL; NEW.aberta_em := NULL; ELSE NEW.aberta_por := OLD.aberta_por; NEW.aberta_em := OLD.aberta_em; END IF; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "copilot_conversa_aberta": {
+    "args": "p_contact_id uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_sessao record; v_dono uuid; v_ultima timestamptz; BEGIN IF v_uid IS NULL OR public.is_contact_visible_to_user(p_contact_id, v_uid) IS NOT TRUE THEN RAISE EXCEPTION 'sem_acesso_ao_contato' USING ERRCODE = '42501'; END IF; IF EXISTS (SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false) OR EXISTS (SELECT 1 FROM public.copilot_seller_settings s WHERE s.seller_id = v_uid AND s.opted_in = false) THEN RETURN 'desligado'; END IF; IF NOT EXISTS (SELECT 1 FROM public.copilot_sessions WHERE conversation_id = p_contact_id) THEN SELECT p.user_id INTO v_dono FROM public.contacts c JOIN public.profiles p ON p.id = c.assigned_to …",
+    "raises": [
+     "sem_acesso_ao_contato"
+    ],
+    "tables": [
+     "ai_jobs",
+     "contacts",
+     "copilot_seller_settings",
+     "copilot_sessions",
+     "feature_flags",
+     "messages",
+     "now",
+     "profiles",
+     "v_dono",
+     "v_sessao",
+     "v_ultima"
+    ]
+   },
+   "copilot_sessao_segue_atendente": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_novo uuid; BEGIN BEGIN SELECT p.user_id INTO v_novo FROM public.profiles p WHERE p.id = NEW.assigned_to; UPDATE public.copilot_sessions s SET profile_id = coalesce(v_novo, s.profile_id), aberta_por = CASE WHEN s.aberta_por = v_novo THEN s.aberta_por END, aberta_em = CASE WHEN s.aberta_por = v_novo THEN s.aberta_em END WHERE s.conversation_id = NEW.id; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'copiloto: sessao do contato % nao acompanhou a transferencia: %', NEW.id, SQLERRM; END; RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "copilot_sessions",
+     "profiles",
+     "v_novo"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -58996,6 +59119,7 @@
    "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
    "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
+   "supabase/migrations/20261229110000_lote_oito_consertos.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -78734,6 +78858,70 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "perfil_alteracao_pela_tabela",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "perfil_mantem_campos_protegidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "perfil_mantem_campos_protegidos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "copilot_sessions_protege_dono",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "copilot_conversa_aberta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "copilot_conversa_aberta",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_copilot_tick_on_contact_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "copilot_sessao_segue_atendente",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -85877,6 +86065,26 @@
     "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
    },
    {
+    "function": "perfil_alteracao_pela_tabela",
+    "msg": "Supervisor não altera perfil de administrador nem de outro supervisor.",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "function": "perfil_alteracao_pela_tabela",
+    "msg": "profile_link_forbidden",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "function": "perfil_alteracao_pela_tabela",
+    "msg": "profile_field_forbidden",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "function": "copilot_conversa_aberta",
+    "msg": "sem_acesso_ao_contato",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -86562,6 +86770,8 @@
    "table:tarefa_rodizio_posicao": "[RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated.",
    "table:automation_executions": "Trilha de execucao das automacoes: uma linha por disparo, com trigger_type, event_key, matched_keyword e o que foi planejado, aplicado e pulado (actions_planned/applied/skipped em jsonb) mais o erro, quando houve. Escrita por run_automations (SECURITY DEFINER); leitura so de admin ou supervisor, pela policy \"Authenticated can view automation executions\". [SEM TELA: intencional por ora] O historico tem leitor natural em src/components/automations/AutomationsManager.tsx, mas em 26/12/2026 public.automations tem 0 linhas — sem automacao cadastrada o painel abriria vazio. Rever quando a primeira automacao for cadastrada.",
    "table:tarefa_times_dp": "De-para OPCIONAL entre o departamento que vem do Departamento Pessoal (dp_departamento) ",
+   "column:copilot_sessions.aberta_por": "auth.users.id de quem abriu a conversa por ultimo: dono das analises pedidas.",
+   "column:copilot_sessions.aberta_em": "Ultima abertura da conversa por uma pessoa. Sem abertura no dia, mensagem nova nao gera analise.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -94022,8 +94232,8 @@
   },
   {
    "module": "scripts",
-   "files": 534,
-   "lines": 112834,
+   "files": 536,
+   "lines": 113219,
    "tables": [
     "a",
     "alem_do_limite",
@@ -94361,7 +94571,7 @@
   {
    "module": "src/components",
    "files": 2555,
-   "lines": 431536,
+   "lines": 431560,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -95842,7 +96052,7 @@
   {
    "module": "supabase/functions",
    "files": 531,
-   "lines": 157346,
+   "lines": 157349,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -96096,8 +96306,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1324,
-   "lines": 144556,
+   "files": 1325,
+   "lines": 145489,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -101331,6 +101541,7 @@
     "tests/contracts/e2e-reactions-cleanup-escopo.contract.test.ts"
    ],
    "POSTGRES_TEST_IMAGE": [
+    "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
     "scripts/db-audit/ia118-expediente-gerencial.test.mjs",
     "scripts/db-audit/l39-codigos-backup-mfa.test.mjs",
     "scripts/db-audit/sla-first-response-delivery-contract.test.mjs",
@@ -165851,6 +166062,22 @@
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    },
    {
+    "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "line": "ELSE (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '6 days') AT TIME ZONE 'America/Sao_Paulo'"
+   },
+   {
+    "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "line": "WHEN 'month' THEN (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '29 days') AT TIME ZONE 'America/Sao_Paulo'"
+   },
+   {
+    "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "line": "now() + interval '4 seconds',"
+   },
+   {
+    "file": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "line": "where checked_at > now() - interval '60 minutes'"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -168035,6 +168262,42 @@
     "name": "R2-INF-023: trava atômica de versão da projeção (Postgres descartável)"
    },
    {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "C-E35: alerta de backup dispara e sinal reincidente volta a avisar"
+   },
+   {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "A: defeito — WAL parado ha 300 min nao alarma"
+   },
+   {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "A: defeito — sinal que normalizou nunca mais avisa"
+   },
+   {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "B: a linha presa pelo corpo antigo e liberada e o sinal reabre"
+   },
+   {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "B: lido pela pessoa com o problema ativo nao duplica"
+   },
+   {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "B: lido e depois normalizado tambem reabre na reincidencia"
+   },
+   {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "B: WAL parado alarma, fecha quando volta e reabre"
+   },
+   {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "B: le a view real do servidor sem erro de coluna"
+   },
+   {
+    "file": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "name": "B: assinatura, SECURITY DEFINER, search_path e grants iguais"
+   },
+   {
     "file": "scripts/db-audit/check-catalog-fresh.test.mjs",
     "name": "aceita conjuntos identicos em ordem diferente"
    },
@@ -168865,6 +169128,30 @@
    {
     "file": "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
     "name": "motor da saude do CRM expoe a causa sem tocar em valor de segredo"
+   },
+   {
+    "file": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+    "name": "ranking conta resolvidas a partir dos encerramentos"
+   },
+   {
+    "file": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+    "name": "antes: 0 para todos, apesar dos encerramentos"
+   },
+   {
+    "file": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+    "name": "depois: conta por autor, contato distinto, dentro do periodo"
+   },
+   {
+    "file": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+    "name": "hoje bate com warroom_agent_today"
+   },
+   {
+    "file": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+    "name": "XP segue vindo de agent_achievements e resolvidas desempata"
+   },
+   {
+    "file": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+    "name": "assinatura, seguranca, search_path, trava de papel e ACL nao mudam"
    },
    {
     "file": "scripts/db-audit/database-identity.test.mjs",
@@ -191605,6 +191892,10 @@
    {
     "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
     "name": "no mobile (< 768 px) o painel não aparece"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
+    "name": "o copiloto recebe quem atende, para começar quando a conversa é assumida"
    },
    {
     "file": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
@@ -274255,16 +274546,6 @@
     "src": "supabase/migrations/20260405230710_35b60740-aa0f-437d-9029-f5c0d8e1edf0.sql"
    },
    {
-    "name": "Block sensitive field changes by non-admins",
-    "table": "profiles",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "restrictive",
-    "using": "",
-    "check": "is_admin_or_supervisor(auth.uid()) OR ( role = (SELECT p.role FROM profiles p WHERE p.user_id = auth.uid()) AND access_level = (SELECT p.access_level FROM profiles p WHERE p.user_id = auth.uid()) AND permissions = (SELECT p.permissions FROM profiles p WHERE p.user_id = auth.uid()) AND is_active = (S …",
-    "src": "supabase/migrations/20260405230710_35b60740-aa0f-437d-9029-f5c0d8e1edf0.sql"
-   },
-   {
     "name": "Only admins can insert service accounts",
     "table": "user_service_accounts",
     "cmd": "INSERT",
@@ -278405,6 +278686,16 @@
     "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
    },
    {
+    "name": "Block sensitive field changes by non-admins",
+    "table": "profiles",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.is_admin_or_supervisor((SELECT auth.uid())) OR public.perfil_mantem_campos_protegidos(role, access_level, permissions, is_active)",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -280322,6 +280613,33 @@
     "src": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql"
    },
    {
+    "name": "trg_perfil_alteracao_pela_tabela",
+    "when": "BEFORE UPDATE",
+    "table": "profiles",
+    "function": "perfil_alteracao_pela_tabela",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "name": "copilot_sessions_protege_dono_trig",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "copilot_sessions",
+    "function": "copilot_sessions_protege_dono",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "name": "copilot_sessao_segue_atendente_trig",
+    "when": "AFTER UPDATE OF ASSIGNED_TO",
+    "table": "contacts",
+    "function": "copilot_sessao_segue_atendente",
+    "condition": "NEW.assigned_to IS DISTINCT FROM OLD.assigned_to",
+    "each": "row",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -280453,10 +280771,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209160000_copilot_supervisor_catalogo_optin.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_user_id IS NULL THEN RETURN NEW; END IF; IF EXI …",
+    "body": "DECLARE v_contact record; v_user_id uuid; v_session uuid; v_aberta_por uuid; v_aberta_em timestamptz; BEGIN BEGIN IF EXISTS ( SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false ) THEN RETURN NEW; END IF; SELECT c.id, c.assigned_to, c.deleted_at, c.is_lid_legacy, c.contact_type INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id; IF NOT FOUND OR v_contact.deleted_at IS NOT NULL OR coalesce(v_contact.is_lid_legacy, false) OR coalesce(v_contact.contact_type, 'cliente') <> 'cliente' OR v_contact.assigned_to IS NULL THEN RETURN NEW; END IF; SELECT p.user_id INTO v_user_id FROM public.profiles p WHERE p.id = v_contact.assigned_to; IF v_use …",
     "raises": [],
     "tables": [
      "SET",
@@ -281796,15 +282114,16 @@
     "args": "p_period text DEFAULT 'week'::text, p_limit integer DEFAULT 10",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_since timestamptz; v_result jsonb; BEGIN IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RETURN '[]'::jsonb; END IF; v_since := CASE p_period WHEN 'today' THEN date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo' WHEN 'month' THEN (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '29 days') AT TIME ZONE 'America/Sao_Paulo' WHEN 'all' THEN '-infinity'::timestamptz ELSE (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '6 days') AT TIME ZONE 'America/Sao_Paulo' END; WITH xp_period AS MATERIALIZED ( SELECT profile_id, coalesce(sum(xp_earned), 0) AS xp, count(*) FILTER (WHERE achievement_type = 'resolut …",
+    "body": "DECLARE v_since timestamptz; v_result jsonb; BEGIN IF NOT public.is_admin_or_supervisor(auth.uid()) THEN RETURN '[]'::jsonb; END IF; v_since := CASE p_period WHEN 'today' THEN date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo' WHEN 'month' THEN (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '29 days') AT TIME ZONE 'America/Sao_Paulo' WHEN 'all' THEN '-infinity'::timestamptz ELSE (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '6 days') AT TIME ZONE 'America/Sao_Paulo' END; WITH xp_period AS MATERIALIZED ( SELECT profile_id, coalesce(sum(xp_earned), 0) AS xp FROM public.agent_achievements WHERE earned_at >= v …",
     "raises": [],
     "tables": [
      "agent_achievements",
      "agent_stats",
      "contacts",
+     "conversation_closures",
      "conversation_sla",
      "csat_period",
      "csat_surveys",
@@ -281812,6 +282131,7 @@
      "messages_period",
      "profiles",
      "ranked",
+     "resolved_period",
      "response_period",
      "v_result",
      "xp_period"
@@ -281965,7 +282285,7 @@
     "args": "p_code text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261007012808_department_invite_contract_audit_vocabulary.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_invite public.department_invitations%rowtype; v_profile_id uuid; v_dept_atual uuid; begin v_profile_id := public.current_profile_id(); if v_profile_id is null then return jsonb_build_object('ok', false, 'error', 'not_authenticated'); end if; select * into v_invite from public.department_invitations where code = upper(trim(p_code)) and status = 'pending' and (expires_at is null or expires_at > now()) limit 1 for update; if not found then return jsonb_build_object('ok', false, 'error', 'invalid_or_expired_code'); end if; if v_invite.use_count >= v_invite.max_uses then return jsonb_build_object('ok', false, 'error', 'invite_exhausted'); end if; select department_id into v_dept_atual f …",
@@ -290759,10 +291079,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_tamanho_bytes bigint; v_max_bytes numeric; v_conexoes int; v_max_conexoes int; v_ultimo_wal timestamptz; v_seg_whatsapp int; begin select pg_database_size(current_database()) into v_tamanho_bytes; v_max_bytes := 10737418240; begin select count(*) into v_conexoes from pg_stat_activity where backend_type = 'client backend'; select setting::int into v_max_conexoes from pg_settings where name = 'max_connections'; exception when insufficient_privilege then v_conexoes := null; v_max_conexoes := null; end; begin select max(archived_time) into v_ultimo_wal from pg_stat_archiver; exception when insufficient_privilege or undefined_table or undefined_column then v_ultimo_wal := null; end; beg …",
+    "body": "declare v_tamanho_bytes bigint; v_max_bytes numeric; v_conexoes int; v_max_conexoes int; v_ultimo_wal timestamptz; v_seg_whatsapp int; begin select pg_database_size(current_database()) into v_tamanho_bytes; v_max_bytes := 10737418240; begin select count(*) into v_conexoes from pg_stat_activity where backend_type = 'client backend'; select setting::int into v_max_conexoes from pg_settings where name = 'max_connections'; exception when insufficient_privilege then v_conexoes := null; v_max_conexoes := null; end; begin select max(last_archived_time) into v_ultimo_wal from pg_stat_archiver; exception when insufficient_privilege or undefined_table then v_ultimo_wal := null; end; begin select count …",
     "raises": [],
     "tables": [
      "connection_health_logs",
@@ -290780,7 +291100,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_snap jsonb; v_criados text[] := array[]::text[]; v_resolvidos text[] := array[]::text[]; v_t text; v_sinal text; v_titulo text; v_habilitado boolean; v_limiar numeric; v_acima boolean; v_msg text; v_ok text; v_gravou int; v_fechados int; begin v_snap := public.ops_health_snapshot(); for v_t, v_sinal, v_titulo in select 'disco', 'disco', 'Banco de dados perto do limite de espaco' union all select 'conexoes', 'conexoes', 'Conexoes do banco perto do limite' union all select 'backup', 'backup', 'Backup do banco (WAL) parado' union all select 'whatsapp', 'conexao_whatsapp', 'Conexao de WhatsApp caida sem retorno' loop select t.habilitado, t.limiar into v_habilitado, v_limiar from public …",
@@ -292937,6 +293257,93 @@
     "raises": [],
     "tables": [
      "unnest"
+    ]
+   },
+   "perfil_alteracao_pela_tabela": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE c_livres constant text[] := ARRAY['name', 'avatar_url', 'phone', 'signature', 'birthday', 'updated_at']; v_quem uuid; BEGIN IF current_user NOT IN ('authenticated', 'postgres') THEN RETURN NEW; END IF; v_quem := auth.uid(); IF v_quem IS NOT NULL AND OLD.user_id IS DISTINCT FROM v_quem AND coalesce(current_setting('app.internal_role_sync', true), '') <> 'true' AND public.is_admin_or_supervisor(v_quem) AND NOT public.is_admin(v_quem) THEN IF OLD.role IN ('admin', 'supervisor') OR EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = OLD.user_id AND r.role::text IN ('admin', 'supervisor')) THEN RAISE EXCEPTION 'Supervisor não altera perfil de administrador nem de outro supervisor. …",
+    "raises": [
+     "Supervisor não altera perfil de administrador nem de outro supervisor.",
+     "profile_link_forbidden",
+     "profile_field_forbidden"
+    ],
+    "tables": [
+     "OLD",
+     "user_roles",
+     "v_quem"
+    ]
+   },
+   "perfil_mantem_campos_protegidos": {
+    "args": "p_role text, p_access_level text, p_permissions jsonb, p_is_active boolean",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.profiles p WHERE p.user_id = auth.uid() AND p.role IS NOT DISTINCT FROM p_role AND p.access_level IS NOT DISTINCT FROM p_access_level AND p.permissions IS NOT DISTINCT FROM p_permissions AND p.is_active IS NOT DISTINCT FROM p_is_active );",
+    "raises": [],
+    "tables": [
+     "p_access_level",
+     "p_is_active",
+     "p_permissions",
+     "p_role",
+     "profiles"
+    ]
+   },
+   "copilot_sessions_protege_dono": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user IN ('authenticated', 'anon') THEN IF TG_OP = 'INSERT' THEN NEW.aberta_por := NULL; NEW.aberta_em := NULL; ELSE NEW.aberta_por := OLD.aberta_por; NEW.aberta_em := OLD.aberta_em; END IF; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "copilot_conversa_aberta": {
+    "args": "p_contact_id uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_sessao record; v_dono uuid; v_ultima timestamptz; BEGIN IF v_uid IS NULL OR public.is_contact_visible_to_user(p_contact_id, v_uid) IS NOT TRUE THEN RAISE EXCEPTION 'sem_acesso_ao_contato' USING ERRCODE = '42501'; END IF; IF EXISTS (SELECT 1 FROM public.feature_flags WHERE key = 'ai.capability.copilot_live' AND enabled = false) OR EXISTS (SELECT 1 FROM public.copilot_seller_settings s WHERE s.seller_id = v_uid AND s.opted_in = false) THEN RETURN 'desligado'; END IF; IF NOT EXISTS (SELECT 1 FROM public.copilot_sessions WHERE conversation_id = p_contact_id) THEN SELECT p.user_id INTO v_dono FROM public.contacts c JOIN public.profiles p ON p.id = c.assigned_to …",
+    "raises": [
+     "sem_acesso_ao_contato"
+    ],
+    "tables": [
+     "ai_jobs",
+     "contacts",
+     "copilot_seller_settings",
+     "copilot_sessions",
+     "feature_flags",
+     "messages",
+     "now",
+     "profiles",
+     "v_dono",
+     "v_sessao",
+     "v_ultima"
+    ]
+   },
+   "copilot_sessao_segue_atendente": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_novo uuid; BEGIN BEGIN SELECT p.user_id INTO v_novo FROM public.profiles p WHERE p.id = NEW.assigned_to; UPDATE public.copilot_sessions s SET profile_id = coalesce(v_novo, s.profile_id), aberta_por = CASE WHEN s.aberta_por = v_novo THEN s.aberta_por END, aberta_em = CASE WHEN s.aberta_por = v_novo THEN s.aberta_em END WHERE s.conversation_id = NEW.id; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'copiloto: sessao do contato % nao acompanhou a transferencia: %', NEW.id, SQLERRM; END; RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "copilot_sessions",
+     "profiles",
+     "v_novo"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -299378,6 +299785,26 @@
     "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
    },
    {
+    "function": "perfil_alteracao_pela_tabela",
+    "msg": "Supervisor não altera perfil de administrador nem de outro supervisor.",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "function": "perfil_alteracao_pela_tabela",
+    "msg": "profile_link_forbidden",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "function": "perfil_alteracao_pela_tabela",
+    "msg": "profile_field_forbidden",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "function": "copilot_conversa_aberta",
+    "msg": "sem_acesso_ao_contato",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -304755,6 +305182,7 @@
    "is_last_team_conversation_owner",
    "is_privileged_contact_caller",
    "is_team_conversation_member",
+   "perfil_mantem_campos_protegidos",
    "talkx_current_profile_id",
    "tarefas_meu_colaborador_id",
    "tarefas_pode",
@@ -306930,7 +307358,7 @@
     "UPDATE": [
      "authenticated: is_admin_or_supervisor(auth.uid())",
      "authenticated: auth.uid() = user_id",
-     "authenticated: is_admin_or_supervisor(auth.uid()) OR ( role = (SELECT p.role FROM profiles p WHERE p.user_id = auth.uid()) AND access_level "
+     "authenticated: public.is_admin_or_supervisor((SELECT auth.uid())) OR public.perfil_mantem_campos_protegidos(role, access_level, permissions,"
     ],
     "DELETE": []
    },
@@ -308873,6 +309301,7 @@
    "scripts/ci/vercel-env-cleanup.mjs",
    "scripts/db-audit/ai-projection-version-guard.test.mjs",
    "scripts/db-audit/assert-runtime-proof.mjs",
+   "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
    "scripts/db-audit/check-grants-fresh.mjs",
    "scripts/db-audit/check-grants-fresh.test.mjs",
    "scripts/db-audit/check-live-invariants.sql",
@@ -308881,6 +309310,7 @@
    "scripts/db-audit/check-webhook-failures-replay.sql",
    "scripts/db-audit/contracts/20260831120000.sql",
    "scripts/db-audit/crm-sync-outbox-contract.test.mjs",
+   "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
    "scripts/db-audit/external-send-porta.test.mjs",
    "scripts/db-audit/grants-baseline.sql",
    "scripts/db-audit/ia118-expediente-gerencial.test.mjs",
@@ -309681,6 +310111,7 @@
    "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
    "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
+   "supabase/migrations/20261229110000_lote_oito_consertos.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -309873,7 +310304,9 @@
    "conversation_event_assign_performed_by",
    "conversation_events_default_performed_by",
    "conversation_owner",
+   "copilot_conversa_aberta",
    "copilot_has_presence",
+   "copilot_sessao_segue_atendente",
    "count_multiplix_dead_letters",
    "count_searchbox_sessions_this_month",
    "create_department_invite",
@@ -310066,6 +310499,7 @@
    "ops_health_snapshot",
    "ops_metrics",
    "pause_dispatches_for_connection",
+   "perfil_mantem_campos_protegidos",
    "persist_multiplix_item_message_snapshot",
    "persist_multiplix_recipient_message_snapshot",
    "persist_sentiment_alert",
@@ -329753,6 +330187,70 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "perfil_alteracao_pela_tabela",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "perfil_mantem_campos_protegidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "perfil_mantem_campos_protegidos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "copilot_sessions_protege_dono",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "copilot_conversa_aberta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "copilot_conversa_aberta",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_copilot_tick_on_contact_message",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "copilot_sessao_segue_atendente",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
    },
    {
     "kind": "revoke",
@@ -352686,6 +353184,31 @@
    "path": "scripts/db-audit/catalog.sql",
    "lines": 88
   },
+  "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs": {
+   "path": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+   "lines": 179,
+   "is_test": true,
+   "errors": [
+    "parte ${nome} nao encontrada no lote"
+   ],
+   "doc": "C-E35 — dois defeitos do monitor operacional (20261205200000): 1. `ops_health_snapshot` lia `pg_stat_archiver.archived_time` (a coluna e `last_archived_time`); o handler de `undefined_column` escondia o erro e o alerta de backup parado nunca disparava. 2. `ops_alert_check` fechava o alerta normaliza …",
+   "temporal": [
+    "if (pronto < 2) await new Promise((ok) => setTimeout(ok, 1000));",
+    "test('C-E35: alerta de backup dispara e sinal reincidente volta a avisar', { timeout: 300000 }, async (t) => {"
+   ],
+   "tests": [
+    "C-E35: alerta de backup dispara e sinal reincidente volta a avisar",
+    "A: defeito — WAL parado ha 300 min nao alarma",
+    "A: defeito — sinal que normalizou nunca mais avisa",
+    "B: a linha presa pelo corpo antigo e liberada e o sinal reabre",
+    "B: lido pela pessoa com o problema ativo nao duplica",
+    "B: lido e depois normalizado tambem reabre na reincidencia",
+    "B: WAL parado alarma, fecha quando volta e reabre",
+    "B: le a view real do servidor sem erro de coluna",
+    "B: assinatura, SECURITY DEFINER, search_path e grants iguais"
+   ],
+   "uses_service_role": true
+  },
   "scripts/db-audit/check-catalog-fresh.mjs": {
    "path": "scripts/db-audit/check-catalog-fresh.mjs",
    "lines": 179,
@@ -353451,6 +353974,64 @@
     "legacy rows are remediated before every outbox constraint is validated",
     "CRM links follow least privilege and contact merge is atomic",
     "motor da saude do CRM expoe a causa sem tocar em valor de segredo"
+   ],
+   "uses_service_role": true
+  },
+  "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs": {
+   "path": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+   "lines": 206,
+   "is_test": true,
+   "env": [
+    "POSTGRES_TEST_IMAGE"
+   ],
+   "errors": [
+    "parte ${nome} nao encontrada no lote"
+   ],
+   "params": [
+    {
+     "name": "MD5_PRODUCAO",
+     "value": "'af806f6c5b861d9255c6f202c431c85a'"
+    },
+    {
+     "name": "SUPERVISOR",
+     "value": "'10000000-0000-4000-8000-000000000001'"
+    },
+    {
+     "name": "COMUM",
+     "value": "'10000000-0000-4000-8000-000000000002'"
+    },
+    {
+     "name": "ANA",
+     "value": "'20000000-0000-4000-8000-00000000000a'"
+    },
+    {
+     "name": "BIA",
+     "value": "'20000000-0000-4000-8000-00000000000b'"
+    },
+    {
+     "name": "CAIO",
+     "value": "'20000000-0000-4000-8000-00000000000c'"
+    }
+   ],
+   "rule_comments": [
+    "conversation_closures por closed_by, com a regra do dashboard_kpi / warroom_agent_today."
+   ],
+   "doc": "Ranking (public.dashboard_leaderboard) mostrava 0 resolvidas: contava as linhas 'resolution' de agent_achievements, que nada mais grava. O lote 20261229110000 passa a contar conversation_closures por closed_by, com a regra do dashboard_kpi / warroom_agent_today. Roda com `node --test scripts/db-audi …",
+   "temporal": [
+    "('${contato(1)}', '${ANA}', public.dia(0) + interval '1 second'),",
+    "('${contato(1)}', '${ANA}', public.dia(0) + interval '2 seconds'),",
+    "('${contato(2)}', '${ANA}', public.dia(0) + interval '3 seconds'),",
+    "('${contato(4)}', '${ANA}', public.dia(6) - interval '1 second'),",
+    "('${contato(6)}', '${BIA}', public.dia(0) + interval '4 seconds'),",
+    "('${contato(7)}', NULL, public.dia(0) + interval '5 seconds');"
+   ],
+   "tests": [
+    "ranking conta resolvidas a partir dos encerramentos",
+    "antes: 0 para todos, apesar dos encerramentos",
+    "depois: conta por autor, contato distinto, dentro do periodo",
+    "hoje bate com warroom_agent_today",
+    "XP segue vindo de agent_achievements e resolvidas desempata",
+    "assinatura, seguranca, search_path, trava de papel e ACL nao mudam"
    ],
    "uses_service_role": true
   },
@@ -380712,7 +381293,7 @@
   },
   "src/components/inbox/chat/ChatInputArea.tsx": {
    "path": "src/components/inbox/chat/ChatInputArea.tsx",
-   "lines": 525,
+   "lines": 528,
    "exports": [
     "function ChatInputArea"
    ],
@@ -381857,7 +382438,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
-   "lines": 232,
+   "lines": 243,
    "is_test": true,
    "rule_comments": [
     "── Mocks idênticos ao ChatInputArea.limite-enter.test.tsx ──────────────────",
@@ -381868,6 +382449,7 @@
     "ChatInputArea — painel RADAR fases 8-15 (CV-071..150)",
     "exibe card de Objeção quando a última mensagem do cliente contém ",
     "no mobile (< 768 px) o painel não aparece",
+    "o copiloto recebe quem atende, para começar quando a conversa é assumida",
     "sem mensagens do cliente o painel não exibe cards de objeção",
     "ChatInputArea — painel RADAR fase 9 (CV-089/CV-090)",
     "exibe o kit por ocasião quando a conversa cita o evento (CV-089)",
@@ -385097,7 +385679,7 @@
   },
   "src/components/inbox/copilot/RadarLive.tsx": {
    "path": "src/components/inbox/copilot/RadarLive.tsx",
-   "lines": 122,
+   "lines": 132,
    "exports": [
     "interface RadarLiveProps",
     "function RadarLive"
@@ -463613,7 +464195,7 @@
   },
   "supabase/functions/_shared/copilot-tick.ts": {
    "path": "supabase/functions/_shared/copilot-tick.ts",
-   "lines": 720,
+   "lines": 723,
    "exports": [
     "const COPILOT_TICK_KIND",
     "const COPILOT_FUNCTION_NAME",
@@ -494163,6 +494745,17 @@
    "lines": 152,
    "uses_service_role": true
   },
+  "supabase/migrations/20261229110000_lote_oito_consertos.sql": {
+   "path": "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+   "lines": 933,
+   "temporal": [
+    "ELSE (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '6 days') AT TIME ZONE 'America/Sao_Paulo'",
+    "WHEN 'month' THEN (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') - interval '29 days') AT TIME ZONE 'America/Sao_Paulo'",
+    "now() + interval '4 seconds',",
+    "where checked_at > now() - interval '60 minutes'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -498345,10 +498938,33 @@
   }
  },
  "git": {
-  "sha": "f00aac1a537d9163a259d11804a80315cbde192d",
+  "sha": "38e3e5e08bfea26c77f0c71954da56247a3c9e92",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "38e3e5e0",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(db): lote de oito consertos já conferidos, com as telas e testes deles (#4704)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+     "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
+     "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+     "scripts/db-audit/parte-da-migration.sh",
+     "scripts/db-audit/profiles-is-active-authorization.test.sh",
+     "scripts/db-audit/secdef-guard-check.test.sh",
+     "scripts/db-audit/storage-buckets-baseline.json",
+     "src/components/inbox/ChatPanel.tsx",
+     "src/components/inbox/chat/ChatInputArea.tsx",
+     "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
+     "src/components/inbox/copilot/RadarLive.tsx",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/copilot-tick.ts",
+     "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+    ]
+   },
    {
     "sha": "f00aac1a",
     "date": "2026-12-29",
@@ -498816,130 +499432,20 @@
     "files": [
      "supabase/schema-manifest.json"
     ]
-   },
-   {
-    "sha": "49f80015",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(edge): recusa de payload única em 422 e contratos para as funções (#4587)",
-    "files": [
-     "ESTADO.md",
-     "docs/contracts.md",
-     "scripts/ci/crm-integration-contract.unit.mjs",
-     "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
-     "src/components/admin/useAdminData.ts",
-     "src/components/agents/__tests__/InviteAgentDialog.test.tsx",
-     "src/components/agents/inviteErrors.ts",
-     "src/components/inbox/VoiceChanger.tsx",
-     "src/components/inbox/VoiceChangerPicker.tsx",
-     "src/components/talkx/__tests__/TalkXTestSendCard.test.tsx",
-     "src/components/talkx/tracking/talkxTestSend.ts",
-     "src/hooks/integrations/useTalkXTemplates.ts",
-     "src/hooks/talkx/__tests__/useTalkxAi.test.ts",
-     "src/hooks/talkx/useTalkxAi.ts",
-     "src/lib/__tests__/invokeEdge.erro.test.ts",
-     "src/lib/assistant/askGateway.ts",
-     "src/lib/crmIntegration.ts",
-     "src/lib/invokeEdge.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/contract-kit.ts",
-     "supabase/functions/_shared/contracts.ts",
-     "supabase/functions/_shared/request-contracts.ts",
-     "supabase/functions/ai-kb-ingest/index.test.ts",
-     "supabase/functions/ai-kb-ingest/index.ts",
-     "supabase/functions/assistant-gateway/index.test.ts",
-     "supabase/functions/assistant-gateway/index.ts",
-     "supabase/functions/auth-login/index.test.ts",
-     "supabase/functions/auth-login/index.ts",
-     "supabase/functions/automation-suggest-reply/index.test.ts",
-     "supabase/functions/automation-suggest-reply/index.ts",
-     "supabase/functions/cliente-respondeu-despachar/index.test.ts",
-     "supabase/functions/cliente-respondeu-despachar/index.ts",
-     "supabase/functions/connection-health-check/index.ts",
-     "supabase/functions/copilot-live/index.test.ts",
-     "supabase/functions/copilot-live/index.ts",
-     "supabase/functions/create-user/index.test.ts",
-     "supabase/functions/create-user/index.ts",
-     "supabase/functions/crm-integration/index.test.ts",
-     "supabase/functions/crm-integration/index.ts",
-     "supabase/functions/csp-report/index.test.ts",
-     "supabase/functions/csp-report/index.ts",
-     "supabase/functions/elevenlabs-sts/index.test.ts",
-     "supabase/functions/elevenlabs-sts/index.ts",
-     "supabase/functions/evolution-sync/index.test.ts",
-     "supabase/functions/evolution-sync/index.ts",
-     "supabase/functions/external-db-proxy/index.test.ts",
-     "supabase/functions/external-db-proxy/index.ts",
-     "supabase/functions/external-send-message/index.test.ts",
-     "supabase/functions/external-send-message/index.ts",
-     "supabase/functions/fetch-link-preview/index.ts",
-     "supabase/functions/get-call-recording/index.test.ts",
-     "supabase/functions/get-call-recording/index.ts",
-     "supabase/functions/gmail-sync/index.ts",
-     "supabase/functions/gmail-webhook/history-404-cas.test.ts",
-     "supabase/functions/gmail-webhook/index.ts",
-     "supabase/functions/integration-messages/index.test.ts",
-     "supabase/functions/integration-messages/index.ts",
-     "supabase/functions/invite-user/index.test.ts",
-     "supabase/functions/invite-user/index.ts",
-     "supabase/functions/message-delivery/index.ts",
-     "supabase/functions/multiplix-audience/index.ts",
-     "supabase/functions/multiplix-dispatch/__tests__/draft.test.ts",
-     "supabase/functions/multiplix-dispatch/actions/__tests__/audience.test.ts",
-     "supabase/functions/multiplix-dispatch/actions/__tests__/blocks.test.ts",
-     "supabase/functions/multiplix-dispatch/actions/__tests__/listing.test.ts",
-     "supabase/functions/multiplix-dispatch/actions/audience.ts",
-     "supabase/functions/multiplix-dispatch/actions/blocks.ts",
-     "supabase/functions/multiplix-dispatch/actions/inspect.ts",
-     "supabase/functions/multiplix-dispatch/actions/lifecycle.ts",
-     "supabase/functions/multiplix-dispatch/actions/listing.ts",
-     "supabase/functions/multiplix-dispatch/index.ts",
-     "supabase/functions/multiplix-send/index.ts",
-     "supabase/functions/multiplix-voices/index.test.ts",
-     "supabase/functions/multiplix-voices/index.ts",
-     "supabase/functions/promogifts-catalog/index.actions.test.ts",
-     "supabase/functions/promogifts-catalog/index.ts",
-     "supabase/functions/recover-corrupted-audios/index.test.ts",
-     "supabase/functions/recover-corrupted-audios/index.ts",
-     "supabase/functions/recover-message-media/index.test.ts",
-     "supabase/functions/recover-message-media/index.ts",
-     "supabase/functions/talkx-ai/index.test.ts",
-     "supabase/functions/talkx-ai/index.ts",
-     "supabase/functions/talkx-link/index.test.ts",
-     "supabase/functions/talkx-link/index.ts",
-     "supabase/functions/talkx-report/index.ts",
-     "supabase/functions/talkx-send/index.test.ts",
-     "supabase/functions/talkx-send/index.ts",
-     "supabase/functions/voice-agent/index.test.ts",
-     "supabase/functions/voice-agent/index.ts",
-     "supabase/functions/voice-changer/index.test.ts",
-     "supabase/functions/voice-changer/index.ts",
-     "supabase/functions/voice-copilot-action/index.ts",
-     "supabase/functions/webhook-diagnostic/index.ts",
-     "supabase/functions/webhook-diagnostic/selftest.test.ts",
-     "supabase/functions/webhook-replay/index.ts",
-     "supabase/functions/whatsapp-webhook/index.test.ts",
-     "supabase/functions/whatsapp-webhook/index.ts",
-     "tests/contracts/edge-validation-coverage.contract.test.ts",
-     "tests/contracts/multiplix-dispatch-audience-saved.contract.test.ts",
-     "tests/contracts/multiplix-dispatch-domain-api.contract.test.ts",
-     "tests/contracts/request-contracts.contract.test.ts",
-     "tests/contracts/webhooks-versioning.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    4
+    5
    ],
    [
     "supabase/deployment-manifest.json",
     4
    ],
    [
-    "ESTADO.md",
-    3
+    "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
+    2
    ],
    [
     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
@@ -498947,10 +499453,6 @@
    ],
    [
     "src/hooks/team-chat/README.md",
-    2
-   ],
-   [
-    "supabase/functions/connection-health-check/index.ts",
     2
    ],
    [
@@ -498974,11 +499476,7 @@
     2
    ],
    [
-    "supabase/functions/recover-message-media/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/webhook-replay/index.ts",
+    "ESTADO.md",
     2
    ],
    [
@@ -498994,19 +499492,27 @@
     2
    ],
    [
-    "tests/contracts/edge-validation-coverage.contract.test.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
+    "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
     1
    ],
    [
-    "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+    "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
     1
    ],
    [
-    "src/components/automations/automationConstants.ts",
+    "scripts/db-audit/parte-da-migration.sh",
+    1
+   ],
+   [
+    "scripts/db-audit/profiles-is-active-authorization.test.sh",
+    1
+   ],
+   [
+    "scripts/db-audit/secdef-guard-check.test.sh",
+    1
+   ],
+   [
+    "scripts/db-audit/storage-buckets-baseline.json",
     1
    ]
   ]

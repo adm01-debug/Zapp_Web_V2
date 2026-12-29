@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2709,
- "arestas": 9584,
+ "arestas": 9585,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -501,7 +501,6 @@
   "src/hooks/chat/useConversationHistoryTimeline.ts",
   "src/hooks/chat/useMessageStatus.ts",
   "src/hooks/communication/index.ts",
-  "src/hooks/copilot/useAvisarConversaAberta.ts",
   "src/hooks/crm/index.ts",
   "src/hooks/dashboard/index.ts",
   "src/hooks/evolution/index.ts",

@@ -4865,6 +4865,7 @@
   "src/components/inbox/copilot/RadarLive.tsx": [
    "src/components/inbox/copilot/RadarPanel.tsx",
    "src/hooks/auth/useAuth.tsx",
+   "src/hooks/copilot/useAvisarConversaAberta.ts",
    "src/hooks/copilot/useCopilotHelpRequests.ts",
    "src/hooks/copilot/useCopilotSellerSettings.ts",
    "src/hooks/copilot/useCopilotSession.ts",
