@@ -67,10 +67,10 @@ done
 (( ready_checks >= 3 )) || fail 'PostgreSQL descartavel nao estabilizou'
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
-CREATE ROLE authenticator NOLOGIN;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticator') then create role authenticator NOLOGIN; end if; end $guard$;
 GRANT anon, authenticated, service_role TO authenticator;
 
 CREATE SCHEMA auth;

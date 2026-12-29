@@ -102,9 +102,9 @@ docker exec "$container_name" psql -X -qAt -U postgres -d postgres -c 'select 1'
 
 # --- Esqueleto: papeis e tabelas que a migration e a RPC enxergam ----------
 cat > "$tmp_dir/00-skeleton.sql" <<'SQL'
-create role anon nologin;
-create role authenticated nologin;
-create role service_role nologin;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin; end if; end $guard$;
 grant usage on schema public to anon, authenticated, service_role;
 create schema auth;
 grant usage on schema auth to anon, authenticated, service_role;

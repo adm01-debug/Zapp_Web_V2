@@ -37,9 +37,9 @@ const psql = (sql) =>
 
 // Superficie minima que a 20261205200000 espera encontrar.
 const PRE_SQL = `
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role NOLOGIN; end if; end $guard$;
 CREATE TABLE public.warroom_alerts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   alert_type text NOT NULL DEFAULT 'warning',

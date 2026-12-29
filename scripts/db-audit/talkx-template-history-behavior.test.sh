@@ -66,8 +66,8 @@ psql_test -v precreate_runtime="$precreate_runtime" \
   -v invalid_live_prestate="$invalid_live_prestate" \
   -v invalid_variant_prestate="$invalid_variant_prestate" >/dev/null <<'SQL'
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 CREATE SCHEMA auth;
 GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
