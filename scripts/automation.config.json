@@ -446,6 +446,84 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/branch-hygiene-audit.yml, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-a11y-focus-outline-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/a11y-focus-outline-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "L11: guard de outline de foco (baseline + ratchet), rodado a mao como o a11y-button-name. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-a11y-focus-outline-ratchet-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste do guard de outline de foco; roda junto do ratchet. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-edges-sem-caller",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/edges-sem-caller.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/edges-sem-caller.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato: edge function sem chamador precisa de linha em docs/agentes/funcoes-orfas-superadas.md. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-e2e-teardown",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/e2e-teardown.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/e2e-teardown.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "E25: limpa a fixture do E2E logado pelo JWT do usuario de teste, sem a service role. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-e2e-teardown-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/e2e-teardown.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/e2e-teardown.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste da limpeza do E2E logado sem service role. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-c29f252692806070",
       "kind": "legacy",
       "files": [
