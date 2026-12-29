@@ -26,8 +26,9 @@ export interface MatchResult {
    */
   missing: { source_id: string; paired_ids: string[] }[];
   /**
-   * Falta uma, mas não dá para saber qual: há outra do mesmo tipo a menos de 20 s e só hora e tipo as
-   * separam. Não se grava; vai para uma pessoa decidir.
+   * Não se grava; vai para uma pessoa decidir. Ou falta uma e não dá para saber qual (há outra do mesmo
+   * tipo a menos de 20 s, e só hora e tipo as separam), ou o mesmo texto já está na conversa segundos
+   * antes ou depois, e pode ser a cópia que o registrou duas vezes.
    */
   missing_doubtful: { source_id: string; paired_ids: string[] }[];
   /** Mensagens que estão, mas sem o arquivo, quando só há uma candidata possível. */
@@ -118,10 +119,9 @@ export function matchConversation(items: CopyItem[], stored: StoredItem[]): Matc
     source_id: a.source_id,
     paired_ids: ours.filter((b) => holderOf.has(b) && Math.abs(a.at - b.at) <= SAME_TEXT).map((b) => b.id),
   });
-  // Se a vizinha também falta, ou foi reconhecida pelo texto, não há dúvida: a troca só é possível com
-  // vizinha que casou por hora e tipo.
+  // Se a vizinha também falta, ou foi reconhecida por um texto diferente, não há dúvida.
   const unsure = (a: Copy) => copy.some((x) =>
-    x !== a && x.message_type === a.message_type && Math.abs(x.at - a.at) <= SAME_BURST && pairOf.has(x) && !byText.has(x));
+    x !== a && x.message_type === a.message_type && Math.abs(x.at - a.at) <= SAME_BURST && pairOf.has(x) && (!byText.has(x) || x.text_hash === a.text_hash));
   const result: MatchResult = {
     missing: pending.filter((a) => !unsure(a)).map(describe),
     missing_doubtful: pending.filter(unsure).map(describe),

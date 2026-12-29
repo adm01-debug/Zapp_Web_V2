@@ -83,7 +83,13 @@ Deno.test("comparação: falta uma foto no meio de outras: vai para dúvida, nun
 Deno.test("comparação: 3.000 iguais seguidas não derrubam a conferência", () => {
   const copias = Array.from({ length: 3000 }, (_, i) => copia(`c${i}`, i, "text", "ok"));
   const r = matchConversation(copias, copias.slice(1).map((c, i) => ({ ...nosso(`n${i}`, 0, "text", "ok"), created_at: c.created_at })));
-  assertEquals(r.missing.length, 1);
+  assertEquals([r.missing.length, r.missing_doubtful.length], [0, 1]);
+});
+
+Deno.test("comparação: o mesmo texto repetido em segundos pode ser a cópia em dobro: uma pessoa decide", () => {
+  const r = (s: number) => matchConversation([copia("a", 0, "text", "ok"), copia("b", s, "text", "ok")], [nosso("z", 0, "text", "ok")]);
+  assertEquals([r(1).missing, r(1).missing_doubtful], [[], [falta("b", ["z"])]]);
+  assertEquals([r(60).missing, r(60).missing_doubtful], [[falta("b", ["z"])], []]);
 });
 
 Deno.test("comparação: 450 iguais em sequência, com duas faltando, faltam exatamente duas", () => {

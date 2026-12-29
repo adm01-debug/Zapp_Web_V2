@@ -931,8 +931,8 @@
     },
     {
       "path": "supabase/functions/import-recovered-messages/match.ts",
-      "bytes": 4806,
-      "sha256": "29b2b0a7b0d65609328be91b4f6334c0f305c8749c0a7e05725f57f8a0b0e2dd"
+      "bytes": 6167,
+      "sha256": "70ce04fa01f7686bb20d4a33e0cb132dd884732e0fd7c56fc82153884dca141d"
     },
     {
       "path": "supabase/functions/integration-messages/index.ts",
@@ -2884,7 +2884,7 @@
       "name": "import-recovered-messages",
       "entrypoint": "supabase/functions/import-recovered-messages/index.ts",
       "verify_jwt": false,
-      "source_sha256": "be071c8ca59e84d55e53e5cf5dc021be214eb36fb9d2d5ea3121d0c992397445",
+      "source_sha256": "4efd038726f31e01e79959c65efecdc8f4abe5e68517b36b4024405f6da2257a",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3757,5 +3757,5 @@
       ]
     }
   ],
-  "manifest_sha256": "d970e49f363bd1bfc276eb04ae579ef8aa8e68b5c603a3e3d9aab9c5109db200"
+  "manifest_sha256": "eb0a5cd6bbbf412751f87894cb7feace2301cfef303ca0024f8b605bc080d1c9"
 }

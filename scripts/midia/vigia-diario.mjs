@@ -11,8 +11,8 @@
  *
  * Sem --enviar só conta: abre a rodada, compara e não grava nem avisa. O relatório fecha a conta:
  * total = presentes + faltando + não conferidas; faltando = recuperadas + já existentes + pendentes.
- * Foto que falta no meio de outras iguais no horário fica pendente, com o identificador no registro
- * (`em_duvida`): só entra quando uma pessoa a escolhe em --somente.
+ * O que a comparação não consegue apontar com certeza (foto no meio de outras, texto repetido em segundos)
+ * fica pendente, com o identificador no registro (`em_duvida`): só entra se uma pessoa escolher em --somente.
  * Sai com erro se a cópia não estiver em dia, se algo ficou sem conferir ou por recuperar, ou se o aviso
  * aos administradores não puder ser gravado: quem agenda a ronda vê a falha.
  */
