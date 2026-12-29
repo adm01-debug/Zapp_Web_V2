@@ -16,7 +16,7 @@ import {
   percentil,
   type DesempenhoPorProvedor,
   type UsageLog,
-} from './aiProviderHealth';
+} from './desempenhoPorProvedor';
 
 export function AIProviderHealthPanel() {
   const desde = subHours(new Date(), HORAS_DA_JANELA).toISOString();
