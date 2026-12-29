@@ -49,6 +49,9 @@ export const HELPERS = [
   'ai-audio-authz.ts',
   'cron-secret-auth.ts',
   'evolution-control-authz.ts',
+  // API de integracao (gateway): assina com a chave do sistema interno.
+  // Medido pelo proprio integration-auth.test.ts, nao pela regua de 5.
+  'integration-auth.ts',
   'voice-copilot-authz.ts',
 ];
 
@@ -73,6 +76,7 @@ export const TESTES_AUTH_FORA_DA_MEDICAO = [
   'require-auth-profile-active.test.ts',
   'webhook-auth-gates.test.ts',
   'webhook-auth-shadow.test.ts',
+  'integration-auth.test.ts',
 ];
 
 export const SHARED_DIR_REL = 'supabase/functions/_shared';

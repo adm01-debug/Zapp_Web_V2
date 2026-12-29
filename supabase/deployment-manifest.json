@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "556a1b611c35f3b2752907655fb289e459e19d091e08756f674acf21f324f427"
+    "sha256": "26c0d51dc390805e7e63332c3f6e17a11796c10a83907e579ca6bdec6d29dd5a"
   },
   "summary": {
     "function_count": 114,
     "source_file_count": 246,
-    "verify_jwt_true": 83,
-    "verify_jwt_false": 31
+    "verify_jwt_true": 82,
+    "verify_jwt_false": 32
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
   "source_files": [
@@ -1993,8 +1993,8 @@
     {
       "name": "aviso-sistema",
       "entrypoint": "supabase/functions/aviso-sistema/index.ts",
-      "verify_jwt": true,
-      "source_sha256": "f810f76be61ceb4180d9b12bdd34064ef242f17932cb78bdd956339e9d97a901",
+      "verify_jwt": false,
+      "source_sha256": "648794fdb4f53419469548154160647d226a411f85740c26a7557691c46e69f9",
       "source_files": [
         "supabase/functions/_shared/promo-tarefas/assinatura.ts",
         "supabase/functions/aviso-sistema/index.ts"
@@ -4088,5 +4088,5 @@
       ]
     }
   ],
-  "manifest_sha256": "c150fb19146842af96d35eee7e98a9da060e5ba0f55954080f1b4799c625c047"
+  "manifest_sha256": "0de3e00883bd2813e5b6b9d467b1219649169847234a4f1cb9b58af44c61d8a0"
 }
