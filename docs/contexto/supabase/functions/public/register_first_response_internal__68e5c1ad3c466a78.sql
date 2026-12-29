@@ -29,16 +29,42 @@ BEGIN
     RETURN;
   END IF;
 
-  INSERT INTO public.conversation_sla (contact_id, first_message_at, first_response_at, first_response_breached)
-  VALUES (
-    p_contact_id,
-    v_first_message_at,
-    p_responded_at,
-    p_responded_at > v_first_message_at
-      + make_interval(mins => public.resolve_applicable_first_response_minutes(p_contact_id))
-  )
-  ON CONFLICT (contact_id) WHERE first_response_at IS NULL
-  DO UPDATE SET first_response_at = EXCLUDED.first_response_at,
-                first_response_breached = EXCLUDED.first_response_breached;
+  -- (1) Ciclo em aberto ainda sem resposta: a primeira resposta e dele.
+  --     O relogio corre desde o first_message_at DO CICLO, nao desde o
+  --     v_first_message_at recem-calculado.
+  UPDATE public.conversation_sla cs
+     SET first_response_at = p_responded_at,
+         first_response_breached = p_responded_at > cs.first_message_at
+           + make_interval(mins => public.resolve_applicable_first_response_minutes(p_contact_id)),
+         updated_at = now()
+   WHERE cs.id = (
+     SELECT c2.id
+       FROM public.conversation_sla c2
+      WHERE c2.contact_id = p_contact_id
+        AND c2.resolved_at IS NULL
+      ORDER BY c2.created_at DESC, c2.id DESC
+      LIMIT 1
+   )
+     AND cs.first_response_at IS NULL;
+
+  IF NOT FOUND THEN
+    -- (2) Ciclo em aberto ja respondido -> nada a fazer.
+    -- (3) Nenhum ciclo em aberto -> abre um.
+    IF NOT EXISTS (
+      SELECT 1
+        FROM public.conversation_sla c3
+       WHERE c3.contact_id = p_contact_id
+         AND c3.resolved_at IS NULL
+    ) THEN
+      INSERT INTO public.conversation_sla (contact_id, first_message_at, first_response_at, first_response_breached)
+      VALUES (
+        p_contact_id,
+        v_first_message_at,
+        p_responded_at,
+        p_responded_at > v_first_message_at
+          + make_interval(mins => public.resolve_applicable_first_response_minutes(p_contact_id))
+      );
+    END IF;
+  END IF;
 END;
 $function$

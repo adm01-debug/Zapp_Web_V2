@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1298,
+ "migrations": 1322,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -17,7 +17,7 @@
   "supabase/migrations/_foreign/seed-talkx-connection.sql"
  ],
  "avisos": [
-  "65 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "70 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -133,6 +133,7 @@
   "accept_department_invite",
   "add_agent_xp",
   "add_contact_tag",
+  "add_department_member",
   "add_wa_tag_if_not_exists",
   "admin_cron_jobs_permitidos",
   "admin_inbox_silence",
@@ -165,7 +166,9 @@
   "ai_usage_incident_resolve",
   "ai_usage_snapshot",
   "ai_usage_summary",
+  "ai_utility_health",
   "app_bootstrap",
+  "apply_chatbot_engine_cron",
   "apply_client_wallet",
   "apply_pg_cron_escalonamento",
   "apply_zapp_cron_secrets_l5",
@@ -186,6 +189,7 @@
   "automation_trigger_matches",
   "backfill_reminders_to_conversation_tasks",
   "backoff_scheduled_report",
+  "bump_chatbot_flow_execution",
   "bump_conversation_updated_at",
   "cadastrar_cliente_respondeu_destino",
   "can_access_realtime_topic",
@@ -260,6 +264,7 @@
   "delete_contact",
   "delete_contacts",
   "delete_department",
+  "delete_department_invite",
   "delete_talkx_campaign",
   "delete_talkx_template",
   "delivery_stats",
@@ -293,10 +298,13 @@
   "entity_versions_snapshot",
   "evaluate_feature_flags",
   "evento_inbox_efeito_colaborador",
+  "evento_inbox_efeito_pedido_formalizado",
   "eventos_aplicar_efeito_colaborador",
+  "eventos_aplicar_efeito_pedido_formalizado",
   "eventos_finalizar",
   "eventos_publicar",
   "eventos_reaplicar_colaboradores",
+  "eventos_reaplicar_pedidos",
   "eventos_receber",
   "eventos_reenfileirar",
   "eventos_reenviar_janela",
@@ -324,6 +332,7 @@
   "get_avatars_refresh_cron_secret",
   "get_channel_credentials",
   "get_channel_credentials_safe",
+  "get_chatbot_engine_cron_secret",
   "get_cliente_respondeu_outbox_drain_cron_secret",
   "get_cliente_respondeu_secret",
   "get_connection_health_check_cron_secret",
@@ -385,6 +394,7 @@
   "heartbeat_ai_job",
   "heartbeat_multiplix_item",
   "hold_conversation",
+  "hold_conversation_from_device",
   "inbox_unread_total",
   "inbox_wait_summary",
   "increment_agent_messages",
@@ -441,6 +451,7 @@
   "message_sender_atual",
   "messages_daily_counts",
   "messages_heatmap_day_hour",
+  "messages_pausa_bot_quando_humano_responde",
   "messages_sla_first_response_trigger",
   "mfa_backup_restantes",
   "mfa_consumir_codigo_backup",
@@ -531,6 +542,7 @@
   "release_talkx_recipient_claim",
   "remind_me_about_message",
   "remove_contact_tag",
+  "remove_department_member",
   "remove_team_member",
   "remove_wa_label_from_all_contacts",
   "remove_wa_tag_by_prefix",
@@ -664,6 +676,7 @@
   "talkx_connection_send_budget",
   "talkx_connection_send_budget_internal",
   "talkx_contact_attributes_batch",
+  "talkx_contato_do_singu",
   "talkx_crm360_contact_count",
   "talkx_crm360_contact_eligible",
   "talkx_crm360_contact_ids",
@@ -688,6 +701,7 @@
   "talkx_record_crm_link_batch_result",
   "talkx_refresh_local_attributes",
   "talkx_refresh_segment_library_history",
+  "talkx_registrar_venda_pedido",
   "talkx_resolve_audience",
   "talkx_resolve_speed_pace",
   "talkx_run_crm_link_batch",
@@ -1293,6 +1307,13 @@
    "funcao": "evento_inbox_efeito_colaborador"
   },
   {
+   "nome": "evento_inbox_pedido_formalizado",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "evento_inbox",
+   "funcao": "evento_inbox_efeito_pedido_formalizado"
+  },
+  {
    "nome": "feature_flags_set_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1410,6 +1431,13 @@
    "evento": "insert or update",
    "tabela": "messages",
    "funcao": "guard_message_provenance_fields"
+  },
+  {
+   "nome": "trg_messages_pausa_bot_humano",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "messages",
+   "funcao": "messages_pausa_bot_quando_humano_responde"
   },
   {
    "nome": "trg_messages_sla_first_response",
@@ -2208,6 +2236,12 @@
    "migration": "20261205200000_ce35_alertas_operacionais_servidor.sql"
   },
   {
+   "nome": "chatbot-engine-resume",
+   "agenda": "* * * * *",
+   "migration": "20261209130000_l04_motor_de_fluxos_chatbot.sql",
+   "chama_edge": "chatbot-engine"
+  },
+  {
    "nome": "cleanup-edge-rate-limits",
    "agenda": "*/15 * * * *",
    "migration": "20260905070000_ingest_lock_feature_flags_audit_rate_limit_cleanup.sql"
@@ -2851,11 +2885,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "agent_achievements": {
    "colunas": {
@@ -4423,6 +4457,137 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "ai_suggestion_outcomes": {
+   "colunas": {
+    "capability": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'resposta_rapida'",
+     "ref": null
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": "auth"
+    },
+    "discard_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "event": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "latency_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "request_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "suggestion_count": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "suggestion_index": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "suggestion_type": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "ai_suggestion_outcomes_insert_own",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "ai_suggestion_outcomes_created_at_idx",
+     "colunas": "created_at desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "created_by->auth"
+   ],
+   "criada_em": "20261222030000_ia060_utilidade_da_ia.sql",
+   "colunas_types": {
+    "capability": "string",
+    "contact_id": "string | null",
+    "created_at": "string",
+    "created_by": "string",
+    "discard_reason": "string | null",
+    "event": "string",
+    "id": "string",
+    "latency_ms": "number | null",
+    "request_id": "string",
+    "suggestion_count": "number | null",
+    "suggestion_index": "number | null",
+    "suggestion_type": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "ai_usage_incidents": {
    "colunas": {
     "alvo_id": {
@@ -5482,7 +5647,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "_shared",
     "approve-password-reset",
@@ -5491,6 +5656,8 @@
     "elevenlabs-voice-design",
     "elevenlabs-webhook",
     "evolution-api",
+    "file-security-scanner",
+    "get-sip-password",
     "gmail-oauth",
     "invite-user",
     "migrate-media-storage",
@@ -5725,11 +5892,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "automations": {
    "colunas": {
@@ -6637,8 +6804,7 @@
    },
    "usada_no_front": 5,
    "usada_em_edges": [
-    "get-call-recording",
-    "sync-call-records"
+    "get-call-recording"
    ],
    "triggers": [
     "trg_prevent_call_contact_redirect"
@@ -7839,6 +8005,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "resume_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "started_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -7853,12 +8026,33 @@
      "default": "'running'",
      "ref": null
     },
+    "steps": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "variables": {
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
      "default": "'{}'::jsonb",
      "ref": null
+    },
+    "warnings": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "whatsapp_connection_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "whatsapp_connections"
     }
    },
    "rls": true,
@@ -7883,8 +8077,18 @@
      "unico": false
     },
     {
+     "nome": "idx_chatbot_executions_contato_pausada",
+     "colunas": "contact_id, whatsapp_connection_id",
+     "unico": false
+    },
+    {
      "nome": "idx_chatbot_executions_flow_id",
      "colunas": "flow_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_chatbot_executions_retomada",
+     "colunas": "resume_at",
      "unico": false
     },
     {
@@ -7895,7 +8099,8 @@
    ],
    "fks": [
     "contact_id->contacts",
-    "flow_id->chatbot_flows"
+    "flow_id->chatbot_flows",
+    "whatsapp_connection_id->whatsapp_connections"
    ],
    "criada_em": "20260315151618_8e3fca18-74ac-4877-84f4-d2a02cfaf24f.sql",
    "colunas_types": {
@@ -7916,12 +8121,7 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": [
-     "resume_at",
-     "steps",
-     "warnings",
-     "whatsapp_connection_id"
-    ]
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -10213,7 +10413,6 @@
     "assistant-gateway",
     "auto-close-conversations",
     "batch-fetch-avatars",
-    "bitrix-api",
     "chatbot-l1",
     "copilot-live",
     "crm-integration",
@@ -14699,7 +14898,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "_shared",
     "gmail-sync"
@@ -15587,7 +15786,8 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
-    "evento_inbox_colaborador"
+    "evento_inbox_colaborador",
+    "evento_inbox_pedido_formalizado"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -18426,11 +18626,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "login_attempts": {
    "colunas": {
@@ -19047,7 +19247,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -19731,6 +19931,7 @@
     "trg_gamification_on_message_sent",
     "trg_guard_message_delivery_internal_fields",
     "trg_guard_message_provenance_fields",
+    "trg_messages_pausa_bot_humano",
     "trg_messages_sla_first_response",
     "trg_messages_stamp_transcribed_at",
     "trg_run_automations_on_inbound",
@@ -21838,6 +22039,7 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
+    "_shared",
     "ai-auto-tag",
     "connection-health-check",
     "send-rate-limit-alert"
@@ -24010,7 +24212,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 71,
+   "usada_no_front": 72,
    "usada_em_edges": [
     "_shared",
     "actions",
@@ -24406,7 +24608,7 @@
     "profile_id->profiles",
     "queue_id->queues"
    ],
-   "criada_em": "20261219246000_declara_queue_alert_dismissals.sql",
+   "criada_em": "20261212070000_filaper_dispensa_alerta_de_fila.sql",
    "colunas_types": {
     "alert_type": "string",
     "created_at": "string",
@@ -25336,7 +25538,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "connection-health-check"
    ],
@@ -30171,6 +30373,153 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "talkx_compra_evento": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "campaign_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "talkx_campaigns"
+    },
+    "champions_pedido_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "conversion_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "formalizado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recipient_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "talkx_recipients"
+    },
+    "singu_contato_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_empresa_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric(12,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "zapp_contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "talkx_compra_evento_contato_idx",
+     "colunas": "zapp_contact_id",
+     "unico": false
+    },
+    {
+     "nome": "talkx_compra_evento_status_idx",
+     "colunas": "status, criado_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "campaign_id->talkx_campaigns",
+    "recipient_id->talkx_recipients",
+    "zapp_contact_id->contacts"
+   ],
+   "criada_em": "20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "campaign_id": "string | null",
+    "champions_pedido_id": "string",
+    "conversion_id": "string | null",
+    "criado_em": "string",
+    "evento_id": "string | null",
+    "formalizado_em": "string | null",
+    "motivo": "string | null",
+    "recipient_id": "string | null",
+    "singu_contato_id": "string | null",
+    "singu_empresa_id": "string | null",
+    "status": "string",
+    "valor": "number | null",
+    "zapp_contact_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "talkx_contact_attributes": {
    "colunas": {
@@ -35288,6 +35637,24 @@
    "rls": true,
    "policies": [
     {
+     "nome": "tarefa_times_dp_admin_apagar",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefa_times_dp_admin_atualizar",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tarefa_times_dp_admin_inserir",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "tarefa_times_dp_ler",
      "comando": "select",
      "para": "authenticated",
@@ -35306,11 +35673,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "tarefas": {
    "colunas": {
@@ -37046,6 +37413,7 @@
    },
    "usada_no_front": 7,
    "usada_em_edges": [
+    "_shared",
     "ai-auto-tag",
     "connection-health-check",
     "create-user",
@@ -39413,7 +39781,7 @@
   },
   {
    "nome": "add_department_member",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -39473,6 +39841,11 @@
   },
   {
    "nome": "ai_sentiment_summary",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "ai_utility_health",
    "definida": true,
    "usada_em": 1
   },
@@ -39733,7 +40106,7 @@
   },
   {
    "nome": "delete_department_invite",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -40024,7 +40397,7 @@
   {
    "nome": "ingest_inbound_message",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "instance_auth_event_series",
@@ -40044,7 +40417,7 @@
   {
    "nome": "is_admin_or_supervisor",
    "definida": true,
-   "usada_em": 29
+   "usada_em": 28
   },
   {
    "nome": "is_contact_visible_to_user",
@@ -40428,7 +40801,7 @@
   },
   {
    "nome": "remove_department_member",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {

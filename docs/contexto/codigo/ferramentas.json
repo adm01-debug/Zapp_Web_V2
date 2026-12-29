@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5047)",
-   "Markdown (4038)",
-   "SQL (3207)",
-   "JSON (1942)",
-   "JavaScript (543)",
+   "TypeScript (5120)",
+   "Markdown (4081)",
+   "SQL (3233)",
+   "JSON (1945)",
+   "JavaScript (547)",
    "Shell (273)",
    "Python (125)",
-   "YAML (44)"
+   "YAML (46)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -159,11 +159,13 @@
     "main"
    ],
    "jobs": [
-    "update-behind-branches"
+    "update-behind-branches",
+    "freio-atualizacoes"
    ],
    "permissoes": [],
    "scripts_usados": [
-    "scripts/ci/fila-merge.mjs"
+    "scripts/ci/fila-merge.mjs",
+    "scripts/ci/freio-atualizacoes.mjs"
    ],
    "npm_scripts": [],
    "secrets": [
@@ -304,6 +306,8 @@
     "scripts/ci/lint-ratchet.mjs",
     "scripts/ci/render-workflow-docs.mjs",
     "scripts/ci/typecheck-ratchet.mjs",
+    "scripts/db-audit/check-realtime-subscriptions.mjs",
+    "scripts/db-audit/supabase-usage-guard.mjs",
     "scripts/edge-deploy/generate-manifest.mjs",
     "scripts/talkx/v4-status.mjs",
     "scripts/ui-audit/layout-guard.mjs",
@@ -322,6 +326,7 @@
    ],
    "actions": [
     "actions/cache",
+    "actions/cache/save",
     "actions/checkout",
     "actions/setup-node",
     "actions/upload-artifact",
@@ -437,7 +442,9 @@
     "main"
    ],
    "jobs": [
+    "escopo",
     "offline-contract",
+    "registrar-contrato",
     "replay-migrations"
    ],
    "permissoes": [
@@ -676,6 +683,7 @@
    "secrets": [],
    "actions": [
     "actions/cache",
+    "actions/cache/save",
     "actions/checkout",
     "actions/github-script",
     "actions/setup-node",
@@ -976,6 +984,8 @@
    "npm_scripts": [],
    "secrets": [],
    "actions": [
+    "actions/cache/restore",
+    "actions/cache/save",
     "actions/checkout",
     "actions/setup-node"
    ]
@@ -1268,7 +1278,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Zapp Web V2",
-   "linhas": 121
+   "linhas": 122
   },
   {
    "arquivo": "AUDIT-A-PROCESSAR-261031.md",
@@ -1293,7 +1303,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 159
+   "linhas": 153
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1313,7 +1323,7 @@
   {
    "arquivo": "README.md",
    "titulo": "🚀 ZAPP-WEB (Pronto Talk Suite)",
-   "linhas": 369
+   "linhas": 368
   },
   {
    "arquivo": "RELATORIO_CI.md",
@@ -1378,7 +1388,7 @@
   {
    "arquivo": "docs/DB-INVENTORY.md",
    "titulo": "Inventário de objetos do banco — `public`",
-   "linhas": 357
+   "linhas": 359
   },
   {
    "arquivo": "docs/DB-SECURITY.md",
@@ -1403,7 +1413,7 @@
   {
    "arquivo": "docs/EVOLUTION_API_REFERENCE.md",
    "titulo": "⚡ EVOLUTION API v2 — Análise Técnica Completa",
-   "linhas": 1285
+   "linhas": 1287
   },
   {
    "arquivo": "docs/EVOLUTION_WEBHOOKS_DOCUMENTATION.md",
@@ -1501,9 +1511,14 @@
    "linhas": 41
   },
   {
+   "arquivo": "docs/auditoria-modulos-orfaos.md",
+   "titulo": "Auditoria dos módulos sem chamador — Zapp_Web_V2",
+   "linhas": 66
+  },
+  {
    "arquivo": "docs/contracts.md",
    "titulo": "Contratos das Edge Functions",
-   "linhas": 51
+   "linhas": 63
   },
   {
    "arquivo": "docs/crm-external-grants.md",
@@ -1519,7 +1534,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 1107
+   "arquivos_md": 1109
   },
   {
    "pasta": "docs/_arquivo",
@@ -1531,19 +1546,19 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 201
+   "arquivos_md": 210
   },
   {
    "pasta": "docs/reconciliation",
    "arquivos_md": 134
   },
   {
-   "pasta": "docs/design",
-   "arquivos_md": 65
+   "pasta": "docs/plans",
+   "arquivos_md": 68
   },
   {
-   "pasta": "docs/plans",
-   "arquivos_md": 59
+   "pasta": "docs/design",
+   "arquivos_md": 65
   },
   {
    "pasta": "docs/talkx",
@@ -1564,6 +1579,10 @@
   {
    "pasta": "docs/runbooks",
    "arquivos_md": 15
+  },
+  {
+   "pasta": "docs/plano-execucao-2026-12-25",
+   "arquivos_md": 14
   },
   {
    "pasta": "docs/multiplix",
@@ -1614,6 +1633,14 @@
    "arquivos_md": 5
   },
   {
+   "pasta": "docs/auditoria-design",
+   "arquivos_md": 4
+  },
+  {
+   "pasta": "docs/security",
+   "arquivos_md": 3
+  },
+  {
    "pasta": "docs/telefonia",
    "arquivos_md": 3
   },
@@ -1622,15 +1649,15 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/auditoria",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/crm-integration",
    "arquivos_md": 2
   },
   {
    "pasta": "docs/dashboard",
-   "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/security",
    "arquivos_md": 2
   },
   {
@@ -1695,14 +1722,15 @@
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
    "VITE_CRM_INTEGRATION_ENABLED",
+   "VITE_DEEP_LINK_DRAFT_HOSTS",
    "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
   "usadas_nas_edges": [
-   "BITRIX_INTEGRACAO_DESATIVADA",
-   "BITRIX_WEBHOOK_URL",
    "CHATBOT_L1_WEBHOOK_SECRET",
+   "CLAMAV_SCAN_AUTH",
+   "CLAMAV_SCAN_URL",
    "CRON_SECRET",
    "DENO_ENV",
    "ELEVENLABS_WEBHOOK_SECRET",
@@ -1739,8 +1767,11 @@
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "PROVIDER_UNDER_TEST",
+   "PSQL_BIN",
    "RESEND_API_KEY",
    "SIP_PASSWORD",
+   "SIP_SERVER",
+   "SIP_USER",
    "SUPABASE_ANON_KEY",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_SERVICE_ROLE_KEY",
@@ -1752,6 +1783,7 @@
    "TALKX_ENGINE_JWT",
    "TALKX_ENGINE_POSTGREST_URL",
    "TALKX_LINK_BASE_URL",
+   "TALKX_PEDIDO_DB_DSN",
    "TRUSTED_EMAIL_DOMAINS",
    "WEBHOOK_SECRET",
    "WHATSAPP_APP_SECRET",
@@ -1792,6 +1824,7 @@
    "TZ",
    "VITE_A11Y_AUDIT_CONTINUO",
    "VITE_APP_VERSION",
+   "VITE_DEEP_LINK_DRAFT_HOSTS",
    "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
@@ -1835,6 +1868,13 @@
    }
   ],
   "compose": [
+   {
+    "arquivo": "docs/security/clamav/docker-compose.yml",
+    "servicos": [
+     "clamav-rest",
+     "traefik"
+    ]
+   },
    {
     "arquivo": "infrastructure/preview-egress-proxy/docker-compose.yml",
     "servicos": [
@@ -1887,19 +1927,15 @@
   ],
   "hosts_externos": [
    {
-    "host": "edge.invalid",
-    "arquivos": 38
+    "host": "stub.supabase.co",
+    "arquivos": 40
    },
    {
-    "host": "stub.supabase.co",
-    "arquivos": 38
+    "host": "edge.invalid",
+    "arquivos": 39
    },
    {
     "host": "cdn.test",
-    "arquivos": 26
-   },
-   {
-    "host": "zapp-web-v2.vercel.app",
     "arquivos": 26
    },
    {
@@ -1909,6 +1945,10 @@
    {
     "host": "edge.test",
     "arquivos": 24
+   },
+   {
+    "host": "zapp-web-v2.vercel.app",
+    "arquivos": 23
    },
    {
     "host": "example.invalid",
@@ -1936,7 +1976,7 @@
    },
    {
     "host": "local.test",
-    "arquivos": 13
+    "arquivos": 14
    },
    {
     "host": "supabase-test.example",
@@ -1959,7 +1999,15 @@
     "arquivos": 11
    },
    {
+    "host": "mmg.whatsapp.net",
+    "arquivos": 11
+   },
+   {
     "host": "evolution.test",
+    "arquivos": 10
+   },
+   {
+    "host": "x.supabase.co",
     "arquivos": 10
    },
    {
@@ -1995,12 +2043,16 @@
     "arquivos": 8
    },
    {
-    "host": "mmg.whatsapp.net",
+    "host": "wa.me",
     "arquivos": 8
    },
    {
     "host": "zappweb.app.br",
     "arquivos": 8
+   },
+   {
+    "host": "exemplo.supabase.co",
+    "arquivos": 7
    },
    {
     "host": "pps.whatsapp.net",
@@ -2019,8 +2071,8 @@
     "arquivos": 7
    },
    {
-    "host": "x.supabase.co",
-    "arquivos": 7
+    "host": "exemplo.invalid",
+    "arquivos": 6
    },
    {
     "host": "fixture.invalid",
@@ -2031,19 +2083,11 @@
     "arquivos": 6
    },
    {
-    "host": "wa.me",
-    "arquivos": 6
-   },
-   {
     "host": "x.com",
     "arquivos": 6
    },
    {
     "host": "db.invalid",
-    "arquivos": 5
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 5
    },
    {
@@ -2067,6 +2111,10 @@
     "arquivos": 5
    },
    {
+    "host": "api.deepseek.com",
+    "arquivos": 4
+   },
+   {
     "host": "api.mapbox.com",
     "arquivos": 4
    },
@@ -2075,11 +2123,11 @@
     "arquivos": 4
    },
    {
-    "host": "evolution.invalid",
+    "host": "app.zappweb.app.br",
     "arquivos": 4
    },
    {
-    "host": "exemplo.supabase.co",
+    "host": "evolution.invalid",
     "arquivos": 4
    },
    {
@@ -2115,7 +2163,11 @@
     "arquivos": 4
    },
    {
-    "host": "api.deepseek.com",
+    "host": "x.test",
+    "arquivos": 4
+   },
+   {
+    "host": "a.com",
     "arquivos": 3
    },
    {
@@ -2132,6 +2184,14 @@
    },
    {
     "host": "edge.local",
+    "arquivos": 3
+   },
+   {
+    "host": "exemplo.com.br",
+    "arquivos": 3
+   },
+   {
+    "host": "finance.example",
     "arquivos": 3
    },
    {
@@ -2189,14 +2249,6 @@
    {
     "host": "www.youtube.com",
     "arquivos": 3
-   },
-   {
-    "host": "x.test",
-    "arquivos": 3
-   },
-   {
-    "host": "a.com",
-    "arquivos": 2
    },
    {
     "host": "ai.gateway.lovable.dev",
@@ -2263,6 +2315,10 @@
     "arquivos": 2
    },
    {
+    "host": "g.local",
+    "arquivos": 2
+   },
+   {
     "host": "go.invalid",
     "arquivos": 2
    },
@@ -2280,6 +2336,10 @@
    },
    {
     "host": "local.supabase.test",
+    "arquivos": 2
+   },
+   {
+    "host": "login.zappweb.app.br",
     "arquivos": 2
    },
    {
@@ -2343,6 +2403,14 @@
     "arquivos": 2
    },
    {
+    "host": "zapp-web-v2-rosy.vercel.app",
+    "arquivos": 2
+   },
+   {
+    "host": "zapp.local",
+    "arquivos": 2
+   },
+   {
     "host": "zappweb.app.br.evil.example",
     "arquivos": 2
    },
@@ -2356,6 +2424,10 @@
    },
    {
     "host": "a.local",
+    "arquivos": 1
+   },
+   {
+    "host": "antivirus.invalid",
     "arquivos": 1
    },
    {
@@ -2379,6 +2451,10 @@
     "arquivos": 1
    },
    {
+    "host": "api.whatsapp.com",
+    "arquivos": 1
+   },
+   {
     "host": "api.x.com",
     "arquivos": 1
    },
@@ -2395,6 +2471,10 @@
     "arquivos": 1
    },
    {
+    "host": "app.exemplo.com",
+    "arquivos": 1
+   },
+   {
     "host": "app.exemplo.test",
     "arquivos": 1
    },
@@ -2408,6 +2488,10 @@
    },
    {
     "host": "app.test",
+    "arquivos": 1
+   },
+   {
+    "host": "app.zappweb.app.br.evil.example",
     "arquivos": 1
    },
    {
@@ -2436,10 +2520,6 @@
    },
    {
     "host": "banco-local.invalid",
-    "arquivos": 1
-   },
-   {
-    "host": "bitrix.stub",
     "arquivos": 1
    },
    {
@@ -2511,7 +2591,15 @@
     "arquivos": 1
    },
    {
+    "host": "evilapp.zappweb.app.br",
+    "arquivos": 1
+   },
+   {
     "host": "evo.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "evo.local",
     "arquivos": 1
    },
    {
@@ -2527,10 +2615,6 @@
     "arquivos": 1
    },
    {
-    "host": "exemplo.com.br",
-    "arquivos": 1
-   },
-   {
     "host": "foreign.invalid",
     "arquivos": 1
    },
@@ -2540,10 +2624,6 @@
    },
    {
     "host": "fresh.test",
-    "arquivos": 1
-   },
-   {
-    "host": "g.local",
     "arquivos": 1
    },
    {
@@ -2632,6 +2712,14 @@
    },
    {
     "host": "noticia.test",
+    "arquivos": 1
+   },
+   {
+    "host": "o123456.ingest.sentry.io",
+    "arquivos": 1
+   },
+   {
+    "host": "o99.ingest.sentry.io",
     "arquivos": 1
    },
    {
@@ -2867,6 +2955,10 @@
     "arquivos": 1
    },
    {
+    "host": "whatsapp.net.exemplo.com",
+    "arquivos": 1
+   },
+   {
     "host": "wrong-origin.invalid",
     "arquivos": 1
    },
@@ -2927,10 +3019,6 @@
     "arquivos": 1
    },
    {
-    "host": "zapp.local",
-    "arquivos": 1
-   },
-   {
     "host": "zappwebv2-123-outra.vercel.app",
     "arquivos": 1
    },
@@ -2945,7 +3033,6 @@
   ],
   "env_de_integracao": [
    "ANTHROPIC_API_KEY",
-   "BITRIX_WEBHOOK_URL",
    "CHATBOT_L1_WEBHOOK_SECRET",
    "CRON_SECRET",
    "ELEVENLABS_WEBHOOK_SECRET",
@@ -2977,6 +3064,7 @@
    "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "TALKX_CONVERT_SECRET",
+   "TALKX_PEDIDO_DB_DSN",
    "VITE_ENABLE_GMAIL_INTEGRATION",
    "VITE_SENTRY_DSN",
    "VITE_SENTRY_ENVIRONMENT",
@@ -3004,44 +3092,34 @@
    "public-api",
    "searchbox-budget-alert",
    "send-scheduled-report",
-   "sync-call-records",
    "talkx-link",
+   "tarefas-api",
    "tarefas-inbox",
    "whatsapp-webhook"
   ],
   "realtime": [
-   "agent-presence-changes",
-   "calls-kpi-realtime",
-   "chat-reactions:${messageId}",
    "conversation:${contactId}",
-   "copilot_insights:${sessionId}",
    "diagnostics-realtime-probe",
-   "gmail-threads-realtime",
    "monitoring-status-${Math.random().toString(36).slice(2)}",
-   "multiplix-mon-${dispatchId}",
    "notifications-changes",
    "smoke-messages",
-   "talkx-logs-${campaignId}",
-   "team-chat-updates",
    "team-messages-${conversationId}",
    "team-presence-${conversationId}",
    "team-reactions-${conversationId}",
    "team-read-state-${conversationId}",
    "team-typing-${conversationId}",
-   "termino-remoto-${callIdEmCurso}",
-   "typing:${contact.id}",
-   "warroom-alerts-realtime"
+   "typing:${contact.id}"
   ]
  },
  "permissoes": {
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 179
+    "ocorrencias": 190
    },
    {
     "papel": "status",
-    "ocorrencias": 147
+    "ocorrencias": 151
    },
    {
     "papel": "admin",
@@ -3065,7 +3143,7 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 30
+    "ocorrencias": 31
    },
    {
     "papel": "img",
@@ -3073,7 +3151,7 @@
    },
    {
     "papel": "button",
-    "ocorrencias": 20
+    "ocorrencias": 21
    },
    {
     "papel": "region",
@@ -3097,7 +3175,7 @@
    },
    {
     "papel": "listbox",
-    "ocorrencias": 13
+    "ocorrencias": 14
    },
    {
     "papel": "radiogroup",
@@ -3132,12 +3210,12 @@
     "ocorrencias": 10
    },
    {
-    "papel": "combobox",
+    "papel": "alertdialog",
     "ocorrencias": 8
    },
    {
-    "papel": "alertdialog",
-    "ocorrencias": 7
+    "papel": "combobox",
+    "ocorrencias": 8
    },
    {
     "papel": "list",
@@ -3153,6 +3231,10 @@
    },
    {
     "papel": "log",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "menu",
     "ocorrencias": 5
    },
    {
@@ -3172,7 +3254,7 @@
     "ocorrencias": 4
    },
    {
-    "papel": "menu",
+    "papel": "slider",
     "ocorrencias": 4
    },
    {
@@ -3209,10 +3291,6 @@
    },
    {
     "papel": "separator",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "slider",
     "ocorrencias": 3
    },
    {
@@ -3285,6 +3363,10 @@
    },
    {
     "papel": "customer",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "dono",
     "ocorrencias": 1
    },
    {

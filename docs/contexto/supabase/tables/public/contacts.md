@@ -204,6 +204,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | public.sla_rules | sla_rules_contact_id_fkey | contact_id | CASCADE |
 | public.sla_violations | sla_violations_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_blacklist | talkx_blacklist_contact_id_fkey | contact_id | CASCADE |
+| public.talkx_compra_evento | talkx_compra_evento_zapp_contact_id_fkey | zapp_contact_id | SET NULL |
 | public.talkx_contact_attributes | talkx_contact_attributes_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_crm_link_issues | talkx_crm_link_issues_contact_id_fkey | contact_id | CASCADE |
 | public.talkx_recipients | talkx_recipients_contact_id_fkey | contact_id | CASCADE |

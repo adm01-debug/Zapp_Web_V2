@@ -2,6 +2,126 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-28 22:52 UTC
+
+- **functions** alterado (1): `public.ingest_inbound_message(p_connection_id uuid, p_phone text, p_push_name text, p_content text, p_message_type text, p_media_url text, p_external_id text, p_created_at timestamp with time zone)`
+
+## 2026-12-27 22:32 UTC
+
+- **functions** alterado (12): `public.apply_chatbot_engine_cron()`, `public.current_profile_id()`, `public.enqueue_outbound_message(p_contact_id uuid, p_client_message_id uuid, p_content text, p_message_type text, p_media_url text, p_reply_to_id uuid, p_whatsapp_connection_id uuid, p_caption text)`, `public.get_department_whatsapp_mode(p_department_id uuid)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.get_profile_role_for_check(p_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.hold_conversation(p_contact_id uuid, p_minutes integer)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_privileged_contact_caller()`, `public.messages_pausa_bot_quando_humano_responde()`, `public.transfer_team_conversation_department(p_conversation_id uuid, p_to_department_id uuid)`
+
+## 2026-12-27 07:17 UTC
+
+- **functions** alterado (4): `public.conversation_closure_day(p_created_at timestamp with time zone)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.register_conversation_ownership(p_contact_id uuid, p_connection_id uuid, p_minutes integer)`, `public.tarefas_meu_colaborador_id()`
+- **lints** adicionado (3): `policy_auth_fn_not_wrapped:public.tarefa_times_dp.tarefa_times_dp_admin_apagar`, `policy_auth_fn_not_wrapped:public.tarefa_times_dp.tarefa_times_dp_admin_atualizar`, `policy_auth_fn_not_wrapped:public.tarefa_times_dp.tarefa_times_dp_admin_inserir`
+- **migrations** adicionado (3): `20261225210000_declara_automation_executions_e_tarefa_times_dp`, `20261227050000_tarefa_times_dp_escrita_admin`, `20261227051000_corrige_comment_tarefa_times_dp`
+- **policies (RLS)** adicionado (3): `public.tarefa_times_dp.tarefa_times_dp_admin_apagar`, `public.tarefa_times_dp.tarefa_times_dp_admin_atualizar`, `public.tarefa_times_dp.tarefa_times_dp_admin_inserir`
+- **tabelas** alterado (2): `public.automation_executions`, `public.tarefa_times_dp`
+- **views** alterado (1): `public.pode_fechar_sinais_pendentes`
+
+## 2026-12-27 05:14 UTC
+
+- **functions** alterado (5): `public.is_admin_or_supervisor(_user_id uuid)`, `public.run_automations(p_event text, p_contact_id uuid, p_content text, p_event_key text, p_connection_id uuid, p_agent_id uuid)`, `public.tarefas_aplicar_colaborador(p_tipo text, p_dados jsonb)`, `public.tarefas_meu_colaborador_id()`, `public.trigger_csat_dispatch()`
+
+## 2026-12-25 18:09 UTC
+
+- **functions** alterado (1): `public.trigger_talkx_engine_tick()`
+
+## 2026-12-25 16:53 UTC
+
+- **functions** alterado (2): `public.purge_talkx_expired_data(p_limit integer)`, `public.trigger_talkx_engine_tick()`
+- **migrations** adicionado (1): `20261225200000_pausa_rotinas_de_expurgo`
+
+## 2026-12-25 14:35 UTC
+
+- **functions** alterado (2): `public.sla_monitor_check()`, `public.zapp_publicar_sinalizou_fechamento()`
+- **migrations** adicionado (1): `20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato`
+
+## 2026-12-24 23:28 UTC
+
+- **colunas** adicionado (12): `public.ai_suggestion_outcomes.capability`, `public.ai_suggestion_outcomes.contact_id`, `public.ai_suggestion_outcomes.created_at`, `public.ai_suggestion_outcomes.created_by`, `public.ai_suggestion_outcomes.discard_reason`, `public.ai_suggestion_outcomes.event`, `public.ai_suggestion_outcomes.id`, `public.ai_suggestion_outcomes.latency_ms`, `public.ai_suggestion_outcomes.request_id`, `public.ai_suggestion_outcomes.suggestion_count`, `public.ai_suggestion_outcomes.suggestion_index`, `public.ai_suggestion_outcomes.suggestion_type`
+- **constraints** adicionado (10): `public.ai_suggestion_outcomes.ai_suggestion_outcomes_created_by_fkey`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_discard_reason_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_event_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_event_shape_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_latency_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_pkey`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_request_id_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_suggestion_count_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_suggestion_index_check`, `public.ai_suggestion_outcomes.ai_suggestion_outcomes_suggestion_type_check`
+- **functions** adicionado (1): `public.ai_utility_health(p_window_hours integer)`
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+- **indexes** adicionado (2): `public.ai_suggestion_outcomes_created_at_idx`, `public.ai_suggestion_outcomes_pkey`
+- **lints** adicionado (1): `fk_without_index:public.ai_suggestion_outcomes.ai_suggestion_outcomes_created_by_fkey`
+- **migrations** adicionado (1): `20261222030000_ia060_utilidade_da_ia`
+- **policies (RLS)** adicionado (1): `public.ai_suggestion_outcomes.ai_suggestion_outcomes_insert_own`
+- **tabelas** adicionado (1): `public.ai_suggestion_outcomes`
+
+## 2026-12-24 18:50 UTC
+
+- **constraints** alterado (11): `public.department_audit_logs.department_audit_logs_action_check`, `public.department_invitations.department_invitations_status_check`, `public.department_invitations.department_invitations_use_count_within_max`, `public.regras_tarefa.regras_tarefa_condicao_valida`, `public.regras_tarefa.regras_tarefa_responsavel_valido`, `public.scheduled_messages.scheduled_messages_message_type_valid_check`, `public.scheduled_messages.scheduled_messages_status_valid_check`, `public.tarefa_anexos.tarefa_anexos_arquivo_check`, `public.tarefas.tarefas_prazo_finito`, `public.voice_command_logs.voice_command_logs_response_length_check`, `public.voice_command_logs.voice_command_logs_transcript_length_check`
+- **functions** alterado (13): `public.check_sla_violations()`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_reenviar_janela(p_destino text, p_de timestamp with time zone, p_ate timestamp with time zone)`, `public.eventos_reservar_lote(p_limite integer)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.record_sla_alert(p_contact_id uuid, p_alert_type text, p_severity text)`, `public.record_sla_resolution_outcome(p_contact_id uuid, p_resolved_at timestamp with time zone)`, `public.sla_violation_upsert(p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer)`, `public.tarefas_aplicar_carteira(p_evento_id uuid, p_dados jsonb)`, `public.tarefas_fechar_papeis_preenchidos(p_tipo text)`, `public.tarefas_processar_evento(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`, `public.tarefas_rodizio_escolher(p_chave text, p_membros uuid[], p_criterio text, p_quadro_id uuid, p_time_id text)`
+- **lints** removido (2): `view_security_definer:public.evento_fila_saude`, `view_security_definer:public.pode_fechar_sinais_pendentes`
+- **migrations** adicionado (4): `20261219336000_record_sla_alert_fecha_warning_obsoleto`, `20261221150000_valida_constraints_not_valid`, `20261221160000_declara_deny_all_intencional`, `20261221170000_views_evento_fila_saude_pode_fechar_security_invoker`
+- **tabelas** alterado (10): `public.evento_destinos`, `public.evento_inbox`, `public.evento_publicacao_falha`, `public.outbox`, `public.outbox_entregas`, `public.pode_fechar_sinais`, `public.tarefa_carteira`, `public.tarefa_inbox`, `public.tarefa_papeis_vagos`, `public.tarefa_rodizio_posicao`
+- **views** alterado (2): `public.evento_fila_saude`, `public.pode_fechar_sinais_pendentes`
+
+## 2026-12-24 14:38 UTC
+
+- **functions** alterado (5): `public.check_sla_alert_events()`, `public.check_sla_violations()`, `public.record_sla_resolution_outcome(p_contact_id uuid, p_resolved_at timestamp with time zone)`, `public.resolve_applicable_first_response_minutes(p_contact_id uuid)`, `public.sla_violation_upsert(p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer)`
+- **migrations** adicionado (1): `20261219326000_rpc_sla_sem_execute_para_authenticated`
+
+## 2026-12-24 13:49 UTC
+
+- **functions** alterado (2): `public.record_sla_resolution_outcome(p_contact_id uuid, p_resolved_at timestamp with time zone)`, `public.register_first_response_internal(p_contact_id uuid, p_responded_at timestamp with time zone, p_before_created_at timestamp with time zone)`
+- **migrations** adicionado (1): `20261219316000_sla_ciclo_unico_por_conversa`
+
+## 2026-12-24 13:12 UTC
+
+- **functions** alterado (1): `public.trg_sla_desfecho_resolucao()`
+- **migrations** adicionado (1): `20261219306000_sla_reabertura_simetrica`
+
+## 2026-12-24 11:39 UTC
+
+- **functions** alterado (5): `public.is_admin_or_supervisor(_user_id uuid)`, `public.reassign_absent_agents(inactive_minutes integer)`, `public.reassign_overloaded_agents()`, `public.run_queue_rebalance()`, `public.run_queue_rebalance_tick()`
+- **migrations** adicionado (1): `20261219286000_rebalance_fila_guarda_sem_substituto`
+
+## 2026-12-22 14:13 UTC
+
+- **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`
+
+## 2026-12-22 04:40 UTC
+
+- **functions** alterado (6): `public.evento_inbox_efeito_pedido_formalizado()`, `public.eventos_aplicar_efeito_pedido_formalizado(p_tipo text, p_ids jsonb, p_dados jsonb)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text, p_link_id uuid, p_recipient_id uuid, p_occurred_at timestamp with time zone, p_attribution jsonb)`, `public.talkx_contato_do_singu(p_singu_contato_id text, p_singu_empresa_id text)`, `public.talkx_registrar_venda_pedido(p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamp with time zone, p_valor numeric, p_fonte text, p_dados jsonb)`
+
+## 2026-12-21 21:48 UTC
+
+- **colunas** adicionado (14): `public.talkx_compra_evento.atualizado_em`, `public.talkx_compra_evento.campaign_id`, `public.talkx_compra_evento.champions_pedido_id`, `public.talkx_compra_evento.conversion_id`, `public.talkx_compra_evento.criado_em`, `public.talkx_compra_evento.evento_id`, `public.talkx_compra_evento.formalizado_em`, `public.talkx_compra_evento.motivo`, `public.talkx_compra_evento.recipient_id`, `public.talkx_compra_evento.singu_contato_id`, `public.talkx_compra_evento.singu_empresa_id`, `public.talkx_compra_evento.status`, `public.talkx_compra_evento.valor`, `public.talkx_compra_evento.zapp_contact_id`
+- **constraints** adicionado (5): `public.talkx_compra_evento.talkx_compra_evento_campaign_id_fkey`, `public.talkx_compra_evento.talkx_compra_evento_pkey`, `public.talkx_compra_evento.talkx_compra_evento_recipient_id_fkey`, `public.talkx_compra_evento.talkx_compra_evento_status_check`, `public.talkx_compra_evento.talkx_compra_evento_zapp_contact_id_fkey`
+- **functions** adicionado (5): `public.evento_inbox_efeito_pedido_formalizado()`, `public.eventos_aplicar_efeito_pedido_formalizado(p_tipo text, p_ids jsonb, p_dados jsonb)`, `public.eventos_reaplicar_pedidos(p_limite integer)`, `public.talkx_contato_do_singu(p_singu_contato_id text, p_singu_empresa_id text)`, `public.talkx_registrar_venda_pedido(p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamp with time zone, p_valor numeric, p_fonte text, p_dados jsonb)`
+- **functions** alterado (1): `public.record_talkx_conversion(p_campaign_id uuid, p_external_ref text, p_value numeric, p_source text, p_currency text, p_link_id uuid, p_recipient_id uuid, p_occurred_at timestamp with time zone, p_attribution jsonb)`
+- **indexes** adicionado (3): `public.talkx_compra_evento_contato_idx`, `public.talkx_compra_evento_pkey`, `public.talkx_compra_evento_status_idx`
+- **lints** adicionado (3): `fk_without_index:public.talkx_compra_evento.talkx_compra_evento_campaign_id_fkey`, `fk_without_index:public.talkx_compra_evento.talkx_compra_evento_recipient_id_fkey`, `rls_no_policies:public.talkx_compra_evento`
+- **migrations** adicionado (1): `20261221120000_integ_pedido_formalizado_atribui_conversao_talkx`
+- **tabelas** adicionado (1): `public.talkx_compra_evento`
+- **triggers** adicionado (1): `public.evento_inbox.evento_inbox_pedido_formalizado`
+
+## 2026-12-21 17:48 UTC
+
+- **functions** alterado (1): `public.talkx_recompute_purchase_metrics(p_limit integer)`
+- **migrations** adicionado (1): `20261221130000_x040_religa_job_recompute_purchase_metrics`
+
+## 2026-12-21 14:43 UTC
+
+- **functions** alterado (4): `public.check_sla_violations()`, `public.resolve_applicable_first_response_minutes(p_contact_id uuid)`, `public.resolve_applicable_resolution_minutes(p_contact_id uuid)`, `public.sla_violation_upsert(p_contact_id uuid, p_queue_id uuid, p_assigned_to uuid, p_tipo text, p_faixa integer, p_target integer, p_elapsed integer)`
+- **migrations** adicionado (1): `20261219296000_sla_violations_ciclo_vigente`
+
+## 2026-12-21 13:42 UTC
+
+- **functions** alterado (7): `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid)`, `public.can_edit_contact(p_assigned_to uuid, p_queue_id uuid, p_visible_agent_ids uuid[], p_profile_id uuid, p_is_admin boolean)`, `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.inbox_unread_total()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`
+- **migrations** adicionado (1): `20261219276000_inbox_unread_total_contexto_unico`
+
+## 2026-12-21 12:38 UTC
+
+- **indexes** adicionado (1): `public.idx_ai_jobs_lease_reaper`
+- **migrations** adicionado (1): `20261219266000_indice_reaper_lease_ai_jobs`
+
+## 2026-12-21 02:17 UTC
+
+- **functions** alterado (5): `public.add_department_member(p_department_id uuid, p_profile_id uuid)`, `public.delete_department_invite(p_invite_id uuid)`, `public.remove_department_member(p_department_id uuid, p_profile_id uuid)`, `public.tarefas_admin_config_listar()`, `public.tarefas_admin_config_salvar(p_itens jsonb)`
+
 ## 2026-12-21 00:36 UTC
 
 - **functions** alterado (1): `public.is_admin_or_supervisor(_user_id uuid)`

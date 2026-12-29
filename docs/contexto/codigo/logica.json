@@ -1,18 +1,18 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 239,
+ "total": 245,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 176,
+  "lib": 181,
   "providers": 1,
   "python": 15,
   "segments": 1,
-  "services": 22,
+  "services": 23,
   "utils": 9
  },
  "arquivos": [
@@ -432,6 +432,7 @@
     "build_function_callers",
     "callers_status_table",
     "code",
+    "cron_leitura_restrita",
     "diff_fingerprints",
     "dumps",
     "env_int",
@@ -501,7 +502,7 @@
     "valid_previous_snapshot",
     "write"
    ],
-   "linhas": 1802,
+   "linhas": 1837,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -919,7 +920,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 473,
+   "usado_por": 480,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -933,7 +934,6 @@
     "components/dashboard",
     "components/diagnostics",
     "components/inbox",
-    "components/integrations",
     "components/monitoring",
     "components/multiplix",
     "components/omnichannel",
@@ -953,6 +953,7 @@
     "hooks/analytics",
     "hooks/assistant",
     "hooks/auth",
+    "hooks/automations",
     "hooks/business",
     "hooks/calls",
     "hooks/chat",
@@ -988,6 +989,7 @@
     "lib/assistant",
     "lib/calls",
     "lib/inbox",
+    "lib/security",
     "pages",
     "pages/admin",
     "services"
@@ -1035,7 +1037,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 19696,
+   "linhas": 19850,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1044,7 +1046,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "usado_por_modulos": [
     "components/admin",
     "components/automations",
@@ -1055,6 +1057,7 @@
     "components/whatsapp-flows",
     "hooks/admin",
     "hooks/analytics",
+    "hooks/automations",
     "hooks/business",
     "hooks/calls",
     "hooks/chat",
@@ -1239,6 +1242,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/aiSuggestionOutcome.ts",
+   "camada": "lib",
+   "exports": [
+    "AiSuggestionDiscardReason",
+    "AiSuggestionEvent",
+    "AiSuggestionOutcomeInput",
+    "AiSuggestionType",
+    "montarEvento",
+    "registrarDesfechoDaSugestao"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "tabelas": [
+    "ai_suggestion_outcomes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/appRole.ts",
    "camada": "lib",
    "exports": [
@@ -1273,7 +1306,7 @@
     "askGateway"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 93,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -2532,6 +2565,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/conversaEmFoco.ts",
+   "camada": "lib",
+   "exports": [
+    "ConversaEmFoco",
+    "getConversaEmFoco",
+    "setConversaEmFoco"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks/voice"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/crmIntegration.ts",
    "camada": "lib",
    "exports": [
@@ -2540,7 +2598,7 @@
     "callCRMIntegration"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 43,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -2737,17 +2795,20 @@
    "camada": "lib",
    "exports": [
     "DEEP_LINK_GRUPOS_MAX",
+    "DEEP_LINK_RASCUNHO_TIMEOUT_MS",
+    "DEEP_LINK_RASCUNHO_URL_MAX",
     "DEEP_LINK_TEXTO_MAX",
     "DestinoDeepLinkZapp",
     "lerDestinoDeepLink",
     "normalizarGruposDeepLink",
+    "normalizarRascunhoUrlDeepLink",
     "normalizarTelefoneDeepLink",
     "normalizarTextoDeepLink",
     "temDestinoDeepLink",
     "urlSemDestinoDeepLink"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 124,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2756,9 +2817,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/system",
+    "lib",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -3222,7 +3284,7 @@
     "shouldReport"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 97,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3314,7 +3376,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_modulos": [
     "components/reports",
     "components/settings",
@@ -3456,8 +3518,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_modulos": [
+    "components/automations",
     "components/calls",
     "components/inbox",
     "components/performance",
@@ -3653,6 +3716,7 @@
     "ParsedEdgeError",
     "REQUEST_ID_HEADER",
     "buildEdgeTraceHeaders",
+    "edgeErrorText",
     "invokeEdge",
     "makeTraceparent",
     "parseEdgeError",
@@ -3660,7 +3724,7 @@
     "readEdgeErrorBody"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 278,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3671,17 +3735,20 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 30,
    "usado_por_modulos": [
     "components/admin",
+    "components/agents",
     "components/inbox",
-    "components/integrations",
     "components/security",
+    "components/talkx",
     "hooks/copilot",
     "hooks/dashboard",
     "hooks/integrations",
     "hooks/security",
     "hooks/talkx",
+    "lib",
+    "lib/assistant",
     "services"
    ],
    "coberto_por_testes": 4,
@@ -4048,13 +4115,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "usado_por_modulos": [
     "components/alerts",
     "components/contacts",
     "components/dashboard",
     "components/inbox",
     "components/reports",
+    "components/settings",
     "hooks/analytics",
     "hooks/business",
     "hooks/chat",
@@ -4094,7 +4162,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 236,
+   "usado_por": 237,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4689,10 +4757,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/admin",
     "components/catalog",
+    "components/security",
     "components/system",
     "components/talkx",
     "hooks/system",
@@ -4971,6 +5040,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/rascunhoDeepLink.ts",
+   "camada": "lib",
+   "exports": [
+    "PedidoRascunhoDeepLink",
+    "buscarRascunhoDeepLink",
+    "buscarRascunhoDoLink",
+    "hostDoRascunhoPermitido"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_DEEP_LINK_DRAFT_HOSTS"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/system"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/rascunhoExterno.ts",
    "camada": "lib",
    "exports": [
@@ -5012,19 +5109,25 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 22,
+   "usado_por": 32,
    "usado_por_modulos": [
     "components/inbox",
+    "components/multiplix",
+    "components/talkx",
     "hooks/analytics",
     "hooks/business",
+    "hooks/calls",
     "hooks/chat",
     "hooks/communication",
+    "hooks/copilot",
+    "hooks/crm",
     "hooks/gamification",
     "hooks/gmail",
     "hooks/inbox",
     "hooks/integrations",
     "hooks/sla",
-    "hooks/team-chat"
+    "hooks/team-chat",
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5049,7 +5152,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "lib"
    ],
@@ -5075,13 +5178,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/inbox",
     "lib",
     "providers"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -5127,7 +5230,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -5326,6 +5429,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/security/externalHandoff.ts",
+   "camada": "lib",
+   "exports": [
+    "EXTERNAL_HANDOFF_ACTION",
+    "ExternalHandoffChannel",
+    "canalDeHandoff",
+    "registrarHandoffExterno"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [
+    "audit_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/contacts"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/securityAlerts.ts",
    "camada": "lib",
    "exports": [
@@ -5430,6 +5561,36 @@
     "adapters",
     "components/inbox",
     "hooks/ui"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sentryTransport.ts",
+   "camada": "lib",
+   "exports": [
+    "DepsEnvioSentry",
+    "DsnSentry",
+    "EventoSentry",
+    "NivelSentry",
+    "enviarEventoSentry",
+    "parseDsn"
+   ],
+   "export_default": null,
+   "linhas": 118,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "PROD"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5733,7 +5894,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "usado_por_modulos": [
     "components/admin",
     "components/security",
@@ -5781,10 +5942,11 @@
    "arquivo": "src/lib/tag-colors.ts",
    "camada": "lib",
    "exports": [
+    "TAG_PALETA",
     "getTagColor"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 38,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6104,7 +6266,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 495,
+   "usado_por": 496,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -6836,6 +6998,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/fileSecurityScanner.service.ts",
+   "camada": "services",
+   "exports": [
+    "FILE_SECURITY_CONTRACT",
+    "FileSecurityError",
+    "FileSecurityResult",
+    "FileSecurityVerdict",
+    "scanFileForSecurity"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "file-security-scanner"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/inbox.service.ts",
    "camada": "services",
    "exports": [
@@ -7091,7 +7282,7 @@
     "RealtimeService"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 228,
    "tabelas": [
     "contacts",
     "messages"
@@ -7412,7 +7603,7 @@
     "hooks/integrations",
     "lib/journey"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   }
  ]

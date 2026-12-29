@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 477,
+ "total": 478,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -358,11 +358,27 @@
   {
    "arquivo": "scripts/ci/fila-merge.mjs",
    "descricao": "Fila de merge serial (substitui a fila nativa, indisponível em conta `User`). Problema medido em 15/10/2026: com `strict=true`, cada merge na `main` deixava",
-   "linhas": 225,
+   "linhas": 264,
    "env": [
     "GITHUB_OUTPUT",
     "GITHUB_REPOSITORY",
     "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "auto-update-pr-branch.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/freio-atualizacoes.mjs",
+   "descricao": "Freio de atualização em massa: adia a bateria pesada de PRs que só receberam a `main`. Medido em 23-24/12/2026 (Zapp, Fast, Gifts e Finance): 716 de 1.276 baterias de PR em 24 h",
+   "linhas": 177,
+   "env": [
+    "GITHUB_API_URL",
+    "SIMULAR",
+    "VAGAS",
+    "WORKFLOWS"
    ],
    "npm_scripts": [],
    "workflows": [
@@ -382,7 +398,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "descricao": "* E13/E14 + E95: confere o perimetro do GitHub contra o baseline versionado",
-   "linhas": 619,
+   "linhas": 645,
    "env": [
     "ADMIN_READ_TOKEN",
     "GITHUB_REPOSITORY",
@@ -902,6 +918,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [
+    "ci.yml",
     "db-guard.yml"
    ],
    "orfao": false
@@ -2622,7 +2639,7 @@
   {
    "arquivo": "scripts/db-audit/secdef-guard-check.test.sh",
    "descricao": "Contrato de segurança: update_agent_streak e increment_agent_resolutions devem usar o guard canônico (auth.role() = 'anon' OR (auth.uid() IS NOT NULL AND NOT ...))",
-   "linhas": 164,
+   "linhas": 171,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2756,6 +2773,7 @@
     "db:guard"
    ],
    "workflows": [
+    "ci.yml",
     "db-guard.yml",
     "types-sync.yml"
    ],
@@ -4303,7 +4321,7 @@
   {
    "arquivo": "scripts/e2e-isolated/migrations.mjs",
    "descricao": "Only the active migration chain was inspected. These hashes bind the review of Vault calls to exact source bytes; future changes must be reviewed again.",
-   "linhas": 105,
+   "linhas": 115,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -5054,7 +5072,7 @@
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "descricao": "Somente leitura no banco (sessão read-only, statement_timeout, lock_timeout). Nunca grava linhas de tabelas, valores de segredos, chaves, senhas ou DSN.",
-   "linhas": 1802,
+   "linhas": 1837,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -5085,7 +5103,7 @@
   {
    "arquivo": "scripts/talkx/v4-status.mjs",
    "descricao": "* v4-status.mjs — placar automático do plano V4 do Talk X (etapa X002).",
-   "linhas": 372,
+   "linhas": 434,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -5157,8 +5175,8 @@
   },
   {
    "arquivo": "scripts/vercel/ignore-build.sh",
-   "descricao": "V076: Ignora build do Vercel quando apenas arquivos não-front mudaram. Contrato: exit 1 = buildar, exit 0 = pular.",
-   "linhas": 48,
+   "descricao": "Decide se a Vercel monta este deploy. Contrato: exit 1 = buildar, exit 0 = pular.",
+   "linhas": 26,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -5167,7 +5185,7 @@
   {
    "arquivo": "scripts/vercel/verify-release-targets.mjs",
    "descricao": null,
-   "linhas": 259,
+   "linhas": 294,
    "env": [],
    "npm_scripts": [],
    "workflows": [

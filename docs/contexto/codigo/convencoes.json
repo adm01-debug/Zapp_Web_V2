@@ -7,34 +7,34 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (948)",
-   "src/pages (39)",
+   "src/components (955)",
+   "src/pages (40)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (533)",
-   "src/components (74)",
+   "src/hooks (537)",
+   "src/components (75)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (176)",
-   "src/services (22)",
+   "src/lib (181)",
+   "src/services (23)",
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2373)",
-   "outro (268)",
-   "co-localizado (*.test) (233)"
+   "co-localizado (__tests__) (2409)",
+   "outro (271)",
+   "co-localizado (*.test) (235)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/db-audit (325)",
-   "scripts/ci (43)",
+   "scripts/ci (44)",
    "scripts/e2e-isolated (41)"
   ],
   "docs": [
-   "docs (34)",
+   "docs (35)",
    "(raiz) (16)",
    ".github (1)"
   ]
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (996)"
+  ".tsx (1004)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(ci): harness de banco enxerga a imagem baixada por digest (#4336)",
-   "fix(talkx): religa o job de recalculo do RFM (X040) que ficou desligado (#4321)",
-   "chore(db): sincronizar artefatos derivados do banco (#4325)",
-   "perf(sla): check_sla_violations percorre 4.246 linhas para 873 contatos (#4314)",
-   "perf(inbox): computar o contexto de visibilidade uma vez, nao 2.543 vezes por chamada (#4311)"
+   "docs: fichas F12 e R9 neutras e documentos sem caminho de computador (#4681)",
+   "test(e2e): sessão falsa não alcança a produção, e a guarda do GitHub confere cada regra (#4676)",
+   "fix(whatsapp): mensagem recebida entra sempre na conversa, com ou sem anexo (#4668)",
+   "fix(ci): portão obrigatório reprova em rascunho sem testes e build (#4672)",
+   "fix(ci): endereço da V3 retirado de propósito não é falha (#4670)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -4942,6 +4942,162 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'resposta_rapida'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "capability",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "suggestion_count",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "suggestion_index",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "suggestion_type",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "discard_reason",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latency_ms",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "ai_usage_incidents",
         "type": "uuid"
       },
@@ -31900,6 +32056,188 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "champions_pedido_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_contato_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_empresa_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "zapp_contact_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recipient_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "campaign_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "formalizado_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conversion_id",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "contact_id",
         "nullable": false,
         "position": 1,
@@ -43105,6 +43443,181 @@
       },
       {
         "columns": [
+          "created_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "name": "ai_suggestion_outcomes_created_by_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "discard_reason"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (discard_reason IS NULL OR (discard_reason = ANY (ARRAY['fechou'::text, 'regerou'::text, 'trocou_contato'::text, 'desmontou'::text, 'outro'::text])))",
+        "name": "ai_suggestion_outcomes_discard_reason_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (event = ANY (ARRAY['generated'::text, 'accepted'::text, 'discarded'::text]))",
+        "name": "ai_suggestion_outcomes_event_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event",
+          "suggestion_count",
+          "discard_reason",
+          "suggestion_index"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (event = 'generated'::text AND suggestion_count IS NOT NULL AND discard_reason IS NULL AND suggestion_index IS NULL OR event = 'accepted'::text AND suggestion_index IS NOT NULL AND discard_reason IS NULL OR event = 'discarded'::text AND discard_reason IS NOT NULL AND suggestion_index IS NULL)",
+        "name": "ai_suggestion_outcomes_event_shape_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "latency_ms"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (latency_ms IS NULL OR latency_ms >= 0 AND latency_ms <= 86400000)",
+        "name": "ai_suggestion_outcomes_latency_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "ai_suggestion_outcomes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(request_id) >= 1 AND char_length(request_id) <= 64)",
+        "name": "ai_suggestion_outcomes_request_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "suggestion_count"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (suggestion_count IS NULL OR suggestion_count >= 0 AND suggestion_count <= 50)",
+        "name": "ai_suggestion_outcomes_suggestion_count_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "suggestion_index"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (suggestion_index IS NULL OR suggestion_index >= 0 AND suggestion_index <= 49)",
+        "name": "ai_suggestion_outcomes_suggestion_index_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "suggestion_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (suggestion_type IS NULL OR (suggestion_type = ANY (ARRAY['direct'::text, 'empathetic'::text, 'followup'::text])))",
+        "name": "ai_suggestion_outcomes_suggestion_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "escopo"
         ],
         "deferrable": false,
@@ -47902,7 +48415,7 @@
           "action"
         ],
         "deferrable": false,
-        "definition": "CHECK (action = ANY (ARRAY['accept_invite'::text, 'create_invite'::text, 'join_department'::text, 'leave_department'::text, 'remove_member'::text, 'update_settings'::text, 'delete_department'::text, 'create_department'::text, 'update_role'::text, 'kick_member'::text, 'create_group'::text, 'delete_group'::text, 'whatsapp_updated'::text, 'access_requested'::text, 'invite_created'::text, 'invite_revoked'::text, 'invite_accepted'::text, 'member_added'::text, 'member_removed'::text, 'department_transferred'::text, 'add_member'::text, 'delete_invite'::text])) NOT VALID",
+        "definition": "CHECK (action = ANY (ARRAY['accept_invite'::text, 'create_invite'::text, 'join_department'::text, 'leave_department'::text, 'remove_member'::text, 'update_settings'::text, 'delete_department'::text, 'create_department'::text, 'update_role'::text, 'kick_member'::text, 'create_group'::text, 'delete_group'::text, 'whatsapp_updated'::text, 'access_requested'::text, 'invite_created'::text, 'invite_revoked'::text, 'invite_accepted'::text, 'member_added'::text, 'member_removed'::text, 'department_transferred'::text, 'add_member'::text, 'delete_invite'::text]))",
         "name": "department_audit_logs_action_check",
         "on_delete": null,
         "on_update": null,
@@ -47912,7 +48425,7 @@
         "schema": "public",
         "table": "department_audit_logs",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -48062,7 +48575,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'accepted'::text, 'expired'::text, 'revoked'::text])) NOT VALID",
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'accepted'::text, 'expired'::text, 'revoked'::text]))",
         "name": "department_invitations_status_check",
         "on_delete": null,
         "on_update": null,
@@ -48072,7 +48585,7 @@
         "schema": "public",
         "table": "department_invitations",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -48097,7 +48610,7 @@
           "max_uses"
         ],
         "deferrable": false,
-        "definition": "CHECK (use_count <= max_uses) NOT VALID",
+        "definition": "CHECK (use_count <= max_uses)",
         "name": "department_invitations_use_count_within_max",
         "on_delete": null,
         "on_update": null,
@@ -48107,7 +48620,7 @@
         "schema": "public",
         "table": "department_invitations",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -53584,7 +54097,7 @@
           "condicao"
         ],
         "deferrable": false,
-        "definition": "CHECK (tarefas_condicao_valida(condicao)) NOT VALID",
+        "definition": "CHECK (tarefas_condicao_valida(condicao))",
         "name": "regras_tarefa_condicao_valida",
         "on_delete": null,
         "on_update": null,
@@ -53594,7 +54107,7 @@
         "schema": "public",
         "table": "regras_tarefa",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -53654,7 +54167,7 @@
           "responsavel"
         ],
         "deferrable": false,
-        "definition": "CHECK (tarefas_responsavel_valido(responsavel)) NOT VALID",
+        "definition": "CHECK (tarefas_responsavel_valido(responsavel))",
         "name": "regras_tarefa_responsavel_valido",
         "on_delete": null,
         "on_update": null,
@@ -53664,7 +54177,7 @@
         "schema": "public",
         "table": "regras_tarefa",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -53981,7 +54494,7 @@
           "message_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (message_type = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'poll'::text, 'contact'::text])) NOT VALID",
+        "definition": "CHECK (message_type = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'poll'::text, 'contact'::text]))",
         "name": "scheduled_messages_message_type_valid_check",
         "on_delete": null,
         "on_update": null,
@@ -53991,7 +54504,7 @@
         "schema": "public",
         "table": "scheduled_messages",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -54015,7 +54528,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'failed'::text, 'cancelled'::text, 'expired'::text])) NOT VALID",
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'failed'::text, 'cancelled'::text, 'expired'::text]))",
         "name": "scheduled_messages_status_valid_check",
         "on_delete": null,
         "on_update": null,
@@ -54025,7 +54538,7 @@
         "schema": "public",
         "table": "scheduled_messages",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -56173,6 +56686,97 @@
       },
       {
         "columns": [
+          "campaign_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (campaign_id) REFERENCES talkx_campaigns(id) ON DELETE SET NULL",
+        "name": "talkx_compra_evento_campaign_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "talkx_campaigns",
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "champions_pedido_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (champions_pedido_id)",
+        "name": "talkx_compra_evento_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "recipient_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (recipient_id) REFERENCES talkx_recipients(id) ON DELETE SET NULL",
+        "name": "talkx_compra_evento_recipient_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "talkx_recipients",
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['atribuida'::text, 'sem_contato'::text, 'sem_valor'::text, 'acima_do_teto'::text, 'sem_envio_na_janela'::text, 'duplicada'::text, 'falhou'::text]))",
+        "name": "talkx_compra_evento_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "zapp_contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (zapp_contact_id) REFERENCES contacts(id) ON DELETE SET NULL",
+        "name": "talkx_compra_evento_zapp_contact_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "talkx_compra_evento",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "contact_id"
         ],
         "deferrable": false,
@@ -57984,7 +58588,7 @@
           "tarefa_id"
         ],
         "deferrable": false,
-        "definition": "CHECK (tamanho_bytes >= 1 AND tamanho_bytes <= 26214400 AND hash_sha256 ~ '^[0-9a-f]{64}$'::text AND length(btrim(COALESCE(nome, ''::text))) >= 1 AND length(btrim(COALESCE(nome, ''::text))) <= 255 AND caminho ~~ (tarefa_id::text || '/%'::text)) NOT VALID",
+        "definition": "CHECK (tamanho_bytes >= 1 AND tamanho_bytes <= 26214400 AND hash_sha256 ~ '^[0-9a-f]{64}$'::text AND length(btrim(COALESCE(nome, ''::text))) >= 1 AND length(btrim(COALESCE(nome, ''::text))) <= 255 AND caminho ~~ (tarefa_id::text || '/%'::text))",
         "name": "tarefa_anexos_arquivo_check",
         "on_delete": null,
         "on_update": null,
@@ -57994,7 +58598,7 @@
         "schema": "public",
         "table": "tarefa_anexos",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -59221,7 +59825,7 @@
           "prazo"
         ],
         "deferrable": false,
-        "definition": "CHECK (prazo IS NULL OR isfinite(prazo)) NOT VALID",
+        "definition": "CHECK (prazo IS NULL OR isfinite(prazo))",
         "name": "tarefas_prazo_finito",
         "on_delete": null,
         "on_update": null,
@@ -59231,7 +59835,7 @@
         "schema": "public",
         "table": "tarefas",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -60610,7 +61214,7 @@
           "response"
         ],
         "deferrable": false,
-        "definition": "CHECK (response IS NULL OR char_length(response) <= 2000) NOT VALID",
+        "definition": "CHECK (response IS NULL OR char_length(response) <= 2000)",
         "name": "voice_command_logs_response_length_check",
         "on_delete": null,
         "on_update": null,
@@ -60620,14 +61224,14 @@
         "schema": "public",
         "table": "voice_command_logs",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
           "transcript"
         ],
         "deferrable": false,
-        "definition": "CHECK (char_length(transcript) <= 2000) NOT VALID",
+        "definition": "CHECK (char_length(transcript) <= 2000)",
         "name": "voice_command_logs_transcript_length_check",
         "on_delete": null,
         "on_update": null,
@@ -60637,7 +61241,7 @@
         "schema": "public",
         "table": "voice_command_logs",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -61320,7 +61924,8 @@
     ],
     "cron": {
       "installed": true,
-      "jobs": []
+      "jobs": [],
+      "leitura_restrita": true
     },
     "extensions": [
       {
@@ -61501,8 +62106,13 @@
       {
         "args": "p_department_id uuid, p_profile_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/team-chat/useDepartmentManagement.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62811,6 +63421,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_window_hours integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/admin/useUtilidadeIa.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Utilidade das sugestoes de IA (IA-060): funil gerada -> aceita -> descartada por request_id em public.ai_suggestion_outcomes na janela de p_window_hours (24/168/720, default 24), mais contadores de envio (edit_level) e joinha de public.copilot_feedback. Devolve {window_hours, since, suggestions:{generated, offered, accepted, discarded, pending, acceptance_rate, avg_accept_ms}, discard_reasons:[{reason, count}], sent:{total, unchanged, lightly_edited, heavily_edited, unchanged_rate}, thumbs:{positive, negative}}. NUNCA devolve texto de conversa/sugestao. SECURITY DEFINER, search_path fixo, staff-only (is_admin_or_supervisor); EXECUTE fechado a PUBLIC/anon.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "fd44bea613682532",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ai_utility_health",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -62852,8 +63497,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64021,9 +64671,13 @@
             {
               "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 20,
+          "code_total_files": 21,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -64031,6 +64685,7 @@
             "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
+            "public.inbox_unread_total",
             "public.require_contact_edit_permission",
             "public.restore_contacts",
             "public.set_contact_blocked",
@@ -64142,9 +64797,13 @@
             {
               "file": "supabase/migrations/20261219120000_ct086_desliga_expurgo_lixeira_contatos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 20,
+          "code_total_files": 21,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -64152,6 +64811,7 @@
             "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
+            "public.inbox_unread_total",
             "public.require_contact_edit_permission",
             "public.restore_contacts",
             "public.set_contact_blocked",
@@ -64308,9 +64968,13 @@
             {
               "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.check_sla_alert_events_tick"
@@ -64388,9 +65052,21 @@
             {
               "file": "supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64401,7 +65077,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "cad521c9405210de",
+        "definition_sha": "9741215e7e953e2b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65834,7 +66510,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "ORFA em 2026-12-26: sem .rpc() no app, sem trigger, policy, cron, view ou CHECK constraint que a chame, e sem sucessora em uso (ao contrario de release_conversation -> release_conversation_ownership e de talkx_template_metrics -> talkx_template_stats). Mesmo padrao do achado A-06 de docs/audits/AUDITORIA_MIGRACAO_DB_2026-08-27.md. [SEM TELA: e funcao auxiliar, nao funcionalidade] Nao remover sem aprovacao.",
         "config": [
           "search_path=\"\""
         ],
@@ -66532,7 +67208,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 63,
+          "code_total_files": 66,
           "cron": [],
           "db": [
             "public.accept_department_invite",
@@ -67161,8 +67837,13 @@
       {
         "args": "p_invite_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/team-chat/useDepartmentManagement.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -68273,9 +68954,13 @@
             {
               "file": "supabase/migrations/20261113171600_agendadas_conexao_do_contato_caida.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.dispatch_scheduled_messages",
@@ -68559,6 +69244,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_inbox.evento_inbox_pedido_formalizado"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "87e5b4647c2d8736",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "evento_inbox_efeito_pedido_formalizado",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
         "callers": {
           "code": [
@@ -68589,6 +69311,44 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "eventos_aplicar_efeito_colaborador",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.evento_inbox_efeito_pedido_formalizado",
+            "public.eventos_reaplicar_pedidos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Efeito do Zapp no evento pedido.formalizado (kit promo-tarefas): traduz ids/dados e registra a venda no Talk X. Outros tipos nao tem efeito aqui.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ae8c1c1db4ab9d6a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_aplicar_efeito_pedido_formalizado",
         "owner": "postgres",
         "returns": "void",
         "schema": "public",
@@ -68650,9 +69410,17 @@
             {
               "file": "supabase/migrations/20261219195000_integ_zapp_publica_sinalizou_fechamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221200000_integ_zapp_sinalizou_fechamento_sem_singu_contato.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino",
@@ -68709,6 +69477,36 @@
         "name": "eventos_reaplicar_colaboradores",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Replay manual do efeito pedido.formalizado para eventos gravados na caixa e ainda sem processado_em. Seguro: a conversao e idempotente por (campanha, deal, pedido).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1453e9be6012bc99",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reaplicar_pedidos",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -68782,8 +69580,13 @@
       {
         "args": "p_destino text, p_de timestamp with time zone, p_ate timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -68881,9 +69684,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70145,8 +70952,13 @@
       {
         "args": "p_department_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70698,7 +71510,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 90,
+          "code_total_files": 93,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -70719,6 +71531,7 @@
             "public.get_connection_qr_code",
             "public.guard_talkx_template_update",
             "public.hold_conversation",
+            "public.inbox_unread_total",
             "public.is_contact_visible_to_user",
             "public.mark_first_response",
             "public.mark_pause_investigated",
@@ -70773,9 +71586,13 @@
             {
               "file": "supabase/migrations/20261009062323_sec_p2_definer_storage.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -71374,7 +72191,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 39,
+          "code_total_files": 41,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -71383,6 +72200,7 @@
             "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
+            "public.inbox_unread_total",
             "public.is_contact_visible_to_user",
             "public.mark_first_response",
             "public.message_sender_atual",
@@ -72626,9 +73444,13 @@
             {
               "file": "supabase/migrations/20261204150000_ia108b_posse_devolucao_concorrencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.assume_conversation",
@@ -72698,9 +73520,13 @@
             {
               "file": "supabase/migrations/20261013230004_inbox_unread_total.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219276000_inbox_unread_total_contexto_unico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -72711,7 +73537,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9207fda60079e1f6",
+        "definition_sha": "003e286d23620876",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -72891,6 +73717,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/_shared/lid-held-messages.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/webhook-replay/index.ts",
               "hits": 1
             },
@@ -72903,7 +73733,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -73267,10 +74097,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/bitrix-api/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/cleanup-rate-limit-logs/index.ts",
               "hits": 1
             },
@@ -73333,9 +74159,13 @@
             {
               "file": "supabase/functions/talkx-ai/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/functions/talkx-send/index.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 471,
+          "code_total_files": 482,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -73347,6 +74177,7 @@
             "public.ai_usage_cost_summary",
             "public.ai_usage_incident_ack",
             "public.ai_usage_incident_resolve",
+            "public.ai_utility_health",
             "public.app_bootstrap",
             "public.apply_client_wallet",
             "public.archive_talkx_segment",
@@ -73393,6 +74224,7 @@
             "public.get_profile_role_for_check",
             "public.get_send_metrics",
             "public.grant_agent_achievement",
+            "public.inbox_unread_total",
             "public.increment_agent_messages",
             "public.increment_agent_resolutions",
             "public.instance_auth_event_series",
@@ -73644,7 +74476,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 67,
+          "code_total_files": 69,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -73659,7 +74491,6 @@
             "public.get_inbox_contact_summaries",
             "public.get_last_message_dates",
             "public.hold_conversation",
-            "public.inbox_unread_total",
             "public.inbox_wait_summary",
             "public.list_message_attempts",
             "public.pin_message",
@@ -73930,9 +74761,13 @@
             {
               "file": "supabase/migrations/20261204190000_lgpd1_desliga_expurgo_730.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.lgpd_purge_por_prazo",
@@ -75556,8 +76391,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -77519,8 +78359,7 @@
           "code_total_files": 8,
           "cron": [],
           "db": [
-            "public.purge_talkx_expired_data_tick",
-            "public.trigger_talkx_engine_tick"
+            "public.purge_talkx_expired_data_tick"
           ],
           "triggers": [],
           "views": []
@@ -77923,9 +78762,13 @@
             {
               "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.run_queue_rebalance"
@@ -77938,7 +78781,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "6ff4eb6216007364",
+        "definition_sha": "0d26497fb43fbdf6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77972,9 +78815,13 @@
             {
               "file": "supabase/migrations/20261129130000_par078_rebalanceamento_automatico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.run_queue_rebalance"
@@ -77987,7 +78834,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "80bb0c163260ef07",
+        "definition_sha": "c9b59d87056ed986",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -78379,12 +79226,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Registra alerta de SLA do contato (idempotente pelo indice unico parcial em contact_id+alert_type+severity WHERE resolved_at IS NULL). Ao registrar breached, fecha o warning ativo do mesmo contato+tipo: a escada de severidade e monotonica e dois alertas ativos para o mesmo problema contam o contato duas vezes no painel.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "0a2fa476e2d05b0d",
+        "definition_sha": "7b7ab9765a1f665c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -78406,9 +79253,17 @@
             {
               "file": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219306000_sla_reabertura_simetrica.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.trg_sla_desfecho_resolucao"
@@ -78416,13 +79271,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": "DASH-021: grava o desfecho do SLA de resolucao (resolved_at + resolution_breached) no ciclo mais recente do contato. Idempotente.",
+        "comment": "Fecha o ciclo de SLA mais recente do contato e grava resolution_breached. SECURITY DEFINER, contorna a policy \"Admins can update SLA\" de conversation_sla: so o trigger trg_sla_desfecho_resolucao e service_role podem executar. NAO conceder EXECUTE a authenticated -- p_resolved_at e controlado pelo chamador e permitiria fechar ciclo retrodatado.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
         "definition_sha": "15ba63a80e023e86",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -78488,12 +79343,17 @@
             {
               "file": "supabase/migrations/20261205183000_x041_atribuicao_restaurada_sobre_conversoes.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
-            "public.talkx_attribute_purchases"
+            "public.talkx_attribute_purchases",
+            "public.talkx_registrar_venda_pedido"
           ],
           "triggers": [],
           "views": []
@@ -78782,7 +79642,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "ORFA em 2026-12-26: sem .rpc() no app, sem trigger, policy, cron, view ou CHECK constraint que a chame, e sem sucessora em uso (ao contrario de release_conversation -> release_conversation_ownership e de talkx_template_metrics -> talkx_template_stats). Mesmo padrao do achado A-06 de docs/audits/AUDITORIA_MIGRACAO_DB_2026-08-27.md. [SEM TELA: e funcao auxiliar, nao funcionalidade] Nao remover sem aprovacao.",
         "config": [
           "search_path=public"
         ],
@@ -78828,12 +79688,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Grava a primeira resposta no ciclo de SLA em aberto do contato; so cria ciclo novo quando nao ha nenhum aberto. Antes de 20261219316000 o ON CONFLICT nunca casava e cada resposta inseria um ciclo.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b285ebb4c4af1e65",
+        "definition_sha": "794c2d2544b14261",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -79257,8 +80117,13 @@
       {
         "args": "p_department_id uuid, p_profile_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/team-chat/useDepartmentManagement.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -79961,9 +80826,17 @@
             {
               "file": "supabase/migrations/20261203190500_sla_mon_alerta_estouro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219316000_sla_ciclo_unico_por_conversa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.check_sla_alert_events",
@@ -80008,9 +80881,13 @@
             {
               "file": "supabase/migrations/20261209120000_dash021_desfecho_resolucao_sla.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.check_sla_alert_events",
@@ -80722,9 +81599,13 @@
             {
               "file": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.run_automation_time_inactive",
@@ -80921,9 +81802,13 @@
             {
               "file": "supabase/migrations/20261207010000_par078_cron_rebalance_observabilidade.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.run_queue_rebalance_tick"
@@ -80958,9 +81843,13 @@
             {
               "file": "supabase/migrations/20261204240000_run_queue_rebalance_tick.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219286000_rebalance_fila_guarda_sem_substituto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -82637,7 +83526,7 @@
           "code": [
             {
               "file": "src/hooks/business/useWarRoomAlerts.ts",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "src/lib/slaIncidentKey.ts",
@@ -82681,9 +83570,17 @@
             {
               "file": "supabase/migrations/20261129120000_slaesc_escalonamento_automatico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219296000_sla_violations_ciclo_vigente.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.check_sla_violations"
@@ -82691,13 +83588,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Abre ou sobe a faixa da violacao de SLA de um contato. SECURITY DEFINER, escreve em sla_violations ignorando RLS e nao checa o chamador: so o banco (check_sla_violations, pelos crons sla-escalation) e service_role podem executar. NAO conceder EXECUTE a authenticated -- o parametro p_assigned_to permitiria fabricar violacao contra outro agente.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
         "definition_sha": "4a4f62ec490866bb",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -84547,6 +85444,43 @@
         "volatility": "stable"
       },
       {
+        "args": "p_singu_contato_id text, p_singu_empresa_id text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.talkx_registrar_venda_pedido"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Resolve o contato do Zapp a partir dos ids do Singu (crm_contact_links): vinculo do contato primeiro; sem ele, vinculo unico da empresa. Empresa com varios contatos = ambiguo = NULL.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7b8a4c0e825fa5e8",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "talkx_contato_do_singu",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -85421,9 +86355,13 @@
             {
               "file": "supabase/migrations/20261205183000_x041_atribuicao_restaurada_sobre_conversoes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221130000_x040_religa_job_recompute_purchase_metrics.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.talkx_run_data_jobs"
@@ -85526,6 +86464,43 @@
         "returns": "integer",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_pedido_id text, p_contato_singu text, p_empresa_singu text, p_ocorrido_em timestamp with time zone, p_valor numeric, p_fonte text, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_integ_pedido_formalizado_atribui_conversao_talkx.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.eventos_aplicar_efeito_pedido_formalizado"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "X039/X041 sem Bitrix: pedido formalizado no Champions vira conversao de origem deal atribuida ao ultimo envio do Talk X dentro da janela; o desfecho fica em talkx_compra_evento.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "360f1a99eebde85e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "talkx_registrar_venda_pedido",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -86760,8 +87735,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/settings/useTarefasConfigAdmin.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -86790,8 +87770,13 @@
       {
         "args": "p_itens jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/settings/useTarefasConfigAdmin.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -87036,9 +88021,13 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -87073,9 +88062,13 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -87611,9 +88604,13 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -87729,9 +88726,17 @@
             {
               "file": "supabase/migrations/20261219236000_tarefas_config_admin.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -88316,9 +89321,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -89033,9 +90042,13 @@
             {
               "file": "supabase/migrations/20261219150000_promo_tarefas_agendado.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221160000_declara_deny_all_intencional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_resolver_responsavel"
@@ -89702,9 +90715,13 @@
             {
               "file": "supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -90072,7 +91089,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "4e43c83109ff9ee8",
+        "definition_sha": "2e8e70de44bcd1f0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -90363,9 +91380,13 @@
             {
               "file": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -90504,9 +91525,13 @@
             {
               "file": "supabase/migrations/20261009160000_talkx_storage_purge_drain.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261225200000_pausa_rotinas_de_expurgo.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -90517,7 +91542,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "1143c905df872846",
+        "definition_sha": "a0ecefad9a693eea",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -91627,7 +92652,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b9412a272d2b47a3",
+        "definition_sha": "43f4a3ff95a7aece",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -92604,6 +93629,20 @@
       },
       {
         "columns": [
+          "lease_expires_at"
+        ],
+        "definition": "CREATE INDEX idx_ai_jobs_lease_reaper ON public.ai_jobs USING btree (lease_expires_at) WHERE ((status = ANY (ARRAY['running'::text, 'partial'::text])) AND (lease_expires_at IS NOT NULL))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ai_jobs_lease_reaper",
+        "predicate": "((status = ANY (ARRAY['running'::text, 'partial'::text])) AND (lease_expires_at IS NOT NULL))",
+        "schema": "public",
+        "table": "ai_jobs"
+      },
+      {
+        "columns": [
           "priority",
           "available_at"
         ],
@@ -92734,6 +93773,34 @@
         "predicate": null,
         "schema": "public",
         "table": "ai_providers"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX ai_suggestion_outcomes_created_at_idx ON public.ai_suggestion_outcomes USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ai_suggestion_outcomes_created_at_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ai_suggestion_outcomes_pkey ON public.ai_suggestion_outcomes USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ai_suggestion_outcomes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ai_suggestion_outcomes"
       },
       {
         "columns": [
@@ -102271,6 +103338,49 @@
       },
       {
         "columns": [
+          "zapp_contact_id"
+        ],
+        "definition": "CREATE INDEX talkx_compra_evento_contato_idx ON public.talkx_compra_evento USING btree (zapp_contact_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_compra_evento_contato_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_compra_evento"
+      },
+      {
+        "columns": [
+          "champions_pedido_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX talkx_compra_evento_pkey ON public.talkx_compra_evento USING btree (champions_pedido_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_compra_evento_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_compra_evento"
+      },
+      {
+        "columns": [
+          "status",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX talkx_compra_evento_status_idx ON public.talkx_compra_evento USING btree (status, criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "talkx_compra_evento_status_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "talkx_compra_evento"
+      },
+      {
+        "columns": [
           "company"
         ],
         "definition": "CREATE INDEX talkx_contact_attributes_company_idx ON public.talkx_contact_attributes USING btree (company)",
@@ -105515,18 +106625,6 @@
     ],
     "lints": [
       {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_fila_saude",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.pode_fechar_sinais_pendentes",
-        "severity": "ALTA"
-      },
-      {
         "code": "no_primary_key",
         "detail": "Sem chave primária: Realtime/replicação e updates por linha ficam frágeis.",
         "object": "public._zapp_fn_before",
@@ -105673,6 +106771,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.talkx_compra_evento",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.talkx_storage_purge_queue",
         "severity": "MÉDIA"
       },
@@ -105740,6 +106844,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['liberado_por']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.ai_capability_blocks.ai_capability_blocks_liberado_por_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.ai_suggestion_outcomes.ai_suggestion_outcomes_created_by_fkey",
         "severity": "BAIXA"
       },
       {
@@ -105812,6 +106922,18 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['resolved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.sla_violations.sla_violations_resolved_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['campaign_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.talkx_compra_evento.talkx_compra_evento_campaign_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['recipient_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.talkx_compra_evento.talkx_compra_evento_recipient_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -106100,6 +107222,24 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.talkx_segment_count_history.talkx_segment_count_history_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tarefa_times_dp.tarefa_times_dp_admin_apagar",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tarefa_times_dp.tarefa_times_dp_admin_atualizar",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tarefa_times_dp.tarefa_times_dp_admin_inserir",
         "severity": "BAIXA"
       },
       {
@@ -114036,6 +115176,118 @@
         "statements": 17,
         "statements_sha": "149c5aa8f8a428c3",
         "version": "20261219256000"
+      },
+      {
+        "name": "indice_reaper_lease_ai_jobs",
+        "statements": 1,
+        "statements_sha": "c2286243e606241f",
+        "version": "20261219266000"
+      },
+      {
+        "name": "inbox_unread_total_contexto_unico",
+        "statements": 1,
+        "statements_sha": "7887fd3da61762a1",
+        "version": "20261219276000"
+      },
+      {
+        "name": "rebalance_fila_guarda_sem_substituto",
+        "statements": 2,
+        "statements_sha": "65ee007afabca8eb",
+        "version": "20261219286000"
+      },
+      {
+        "name": "sla_violations_ciclo_vigente",
+        "statements": 1,
+        "statements_sha": "51181562bcbd361d",
+        "version": "20261219296000"
+      },
+      {
+        "name": "sla_reabertura_simetrica",
+        "statements": 1,
+        "statements_sha": "ce3914e3a2a01e45",
+        "version": "20261219306000"
+      },
+      {
+        "name": "sla_ciclo_unico_por_conversa",
+        "statements": 4,
+        "statements_sha": "0dec2856eefa9b43",
+        "version": "20261219316000"
+      },
+      {
+        "name": "rpc_sla_sem_execute_para_authenticated",
+        "statements": 4,
+        "statements_sha": "3c789896c2b2f588",
+        "version": "20261219326000"
+      },
+      {
+        "name": "record_sla_alert_fecha_warning_obsoleto",
+        "statements": 3,
+        "statements_sha": "03329fba894ce34a",
+        "version": "20261219336000"
+      },
+      {
+        "name": "integ_pedido_formalizado_atribui_conversao_talkx",
+        "statements": 30,
+        "statements_sha": "eba902a2412818a5",
+        "version": "20261221120000"
+      },
+      {
+        "name": "x040_religa_job_recompute_purchase_metrics",
+        "statements": 1,
+        "statements_sha": "8b932cf589b819f1",
+        "version": "20261221130000"
+      },
+      {
+        "name": "valida_constraints_not_valid",
+        "statements": 1,
+        "statements_sha": "a1b3925f5259e056",
+        "version": "20261221150000"
+      },
+      {
+        "name": "declara_deny_all_intencional",
+        "statements": 10,
+        "statements_sha": "f6487a55e4b7dd73",
+        "version": "20261221160000"
+      },
+      {
+        "name": "views_evento_fila_saude_pode_fechar_security_invoker",
+        "statements": 2,
+        "statements_sha": "5bfc61fd1f68fd8f",
+        "version": "20261221170000"
+      },
+      {
+        "name": "integ_zapp_sinalizou_fechamento_sem_singu_contato",
+        "statements": null,
+        "version": "20261221200000"
+      },
+      {
+        "name": "ia060_utilidade_da_ia",
+        "statements": 12,
+        "statements_sha": "adf89104b78257a1",
+        "version": "20261222030000"
+      },
+      {
+        "name": "pausa_rotinas_de_expurgo",
+        "statements": null,
+        "version": "20261225200000"
+      },
+      {
+        "name": "declara_automation_executions_e_tarefa_times_dp",
+        "statements": 4,
+        "statements_sha": "f04576914afeaee3",
+        "version": "20261225210000"
+      },
+      {
+        "name": "tarefa_times_dp_escrita_admin",
+        "statements": 8,
+        "statements_sha": "2bc8f11e226b06a7",
+        "version": "20261227050000"
+      },
+      {
+        "name": "corrige_comment_tarefa_times_dp",
+        "statements": 1,
+        "statements_sha": "8734d98043460f86",
+        "version": "20261227051000"
       }
     ],
     "policies": [
@@ -114375,6 +115627,18 @@
         "table": "ai_providers",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "ai_suggestion_outcomes_insert_own",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ai_suggestion_outcomes",
+        "using": null,
+        "with_check": "(created_by = ( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "SELECT",
@@ -120089,6 +121353,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "tarefa_times_dp_admin_apagar",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_times_dp",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "tarefa_times_dp_admin_atualizar",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_times_dp",
+        "using": "is_admin_or_supervisor(auth.uid())",
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "tarefa_times_dp_admin_inserir",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_times_dp",
+        "using": null,
+        "with_check": "is_admin_or_supervisor(auth.uid())"
+      },
+      {
         "cmd": "SELECT",
         "name": "tarefa_times_dp_ler",
         "permissive": "PERMISSIVE",
@@ -122649,6 +123949,21 @@
         "schema": "public"
       },
       {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ai_suggestion_outcomes",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "IA-058: incidente de anomalia de consumo. Identidade = (escopo, alvo_id, sinal, janela). Ciclo: aberto -> reconhecido -> resolvido; reincidência reabre.",
         "from_extension": false,
         "is_partition": false,
@@ -122799,7 +124114,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Trilha de execucao das automacoes: uma linha por disparo, com trigger_type, event_key, matched_keyword e o que foi planejado, aplicado e pulado (actions_planned/applied/skipped em jsonb) mais o erro, quando houve. Escrita por run_automations (SECURITY DEFINER); leitura so de admin ou supervisor, pela policy \"Authenticated can view automation executions\". [SEM TELA: intencional por ora] O historico tem leitor natural em src/components/automations/AutomationsManager.tsx, mas em 26/12/2026 public.automations tem 0 linhas — sem automacao cadastrada o painel abriria vazio. Rever quando a primeira automacao for cadastrada.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -123849,7 +125164,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Destinos registrados do kit de eventos. Lida e escrita pelas funcoes SECURITY DEFINER eventos_publicar, eventos_finalizar, eventos_reservar_lote e eventos_republicar_sem_destino. Sem grant a anon/authenticated: o front nunca a toca direto.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -123864,7 +125179,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Entrada do kit de eventos (idempotencia por chave de negocio). Escrita por eventos_receber e reprocessada por eventos_reprocessar_entrada / eventos_reaplicar_colaboradores, todas SECURITY DEFINER. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -123879,7 +125194,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Trilha das publicacoes que falharam, para republicacao dirigida por eventos_republicar_sem_destino. Preenchida por eventos_publicar (SECURITY DEFINER). Vazia e o estado desejado. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -124614,7 +125929,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Outbox transacional do kit de eventos: o evento e gravado na mesma transacao do fato que o originou e so depois e despachado. Escrita por eventos_publicar, drenada por eventos_reservar_lote (SECURITY DEFINER). Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -124629,7 +125944,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Uma linha por tentativa de entrega de cada evento do outbox. Escrita e fechada por eventos_reservar_lote / eventos_finalizar / eventos_reenfileirar / eventos_reenviar_janela (SECURITY DEFINER). O cron promo-eventos-despachante-1min a varre a cada minuto, por isso o alto idx_scan com zero linhas: e despachante acordando, nao defeito. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -124749,7 +126064,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Trilha do sinal \"pode fechar\" detectado no webhook do WhatsApp. Escrita pela edge whatsapp-webhook (supabase/functions/whatsapp-webhook/index.ts:315) via service_role, de proposito fora da transacao da ingestao: falhar aqui nunca pode virar 500 para a Meta, e o desfecho fica registrado em vez de sumir em silencio. Vazia e o estado desejado. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -125379,6 +126694,21 @@
         "schema": "public"
       },
       {
+        "comment": "X039/X041: trilha do efeito pedido.formalizado no Talk X. Uma linha por pedido do Champions, com o desfecho da atribuicao (atribuida, sem_contato, sem_valor, acima_do_teto, sem_envio_na_janela, duplicada, falhou) e a conversao gravada em talkx_conversions.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "talkx_compra_evento",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Talk X · projeção de atributos comerciais por contato (X037). Nesta leva só as colunas de compra/RFM (X040); as colunas de CRM entram por ALTER nas ondas de banco.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.talkx_contact_attributes (tabela). RLS habilitada: t; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 contact_id uuid NOT NULL\n2 last_purchase_at timestamp with time zone NULLABLE\n3 orders_count integer NOT NULL [DEFAULT/EXPRESSION DEFINED]\n4 total_spent numeric(14,2) NOT NULL [DEFAULT/EXPRESSION DEFINED]\n5 avg_ticket numeric(14,2) NULLABLE\n6 rfm_recency_days integer NULLABLE\n7 rfm_frequency integer NULLABLE\n8 rfm_monetary integer NULLABLE\n9 rfm_segment text NULLABLE\n10 purchases_synced_at timestamp with time zone NULLABLE\n11 updated_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\nConstraints:\ntalkx_contact_attributes_contact_id_fkey: FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE\ntalkx_contact_attributes_pkey: PRIMARY KEY (contact_id)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\ntalkx_contact_attributes_select [command=SELECT; roles=authenticated; PERMISSIVE]",
         "from_extension": false,
         "is_partition": false,
@@ -125739,7 +127069,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Carteira de responsaveis do Tarefas: de quem e cada cliente. Lida por tarefas_resolver_responsavel e mantida por tarefas_aplicar_carteira (SECURITY DEFINER). Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -125844,7 +127174,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Entrada de eventos do Tarefas, consumida por tarefas_processar_evento (SECURITY DEFINER), que garante o processamento uma unica vez por evento. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -125889,7 +127219,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Papeis sem dono no momento, abertos por tarefas_abrir_papel_vago e fechados por tarefas_fechar_papeis_preenchidos (SECURITY DEFINER). Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -125979,7 +127309,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "[RLS-sem-policy: intencional] Posicao corrente do rodizio por papel, avancada por tarefas_rodizio_escolher (SECURITY DEFINER) para distribuir tarefa sem repetir a mesma pessoa. Sem grant a anon/authenticated.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -125994,7 +127324,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "De-para OPCIONAL entre o departamento que vem do Departamento Pessoal (dp_departamento) e o departamento do Zapp que passa a valer (time_id, texto livre sem FK, so CHECK (length(btrim(time_id)) > 0)). Lida por tarefas_aplicar_colaborador (SECURITY DEFINER, sem EXECUTE para authenticated: quem chama e o service_role do webhook do DP), que grava o time_id encontrado em acesso_usuario.departamento_id; sem a linha a funcao usa o departamento cru e devolve aviso departamento_sem_de_para, entao a ausencia de mapeamento nao quebra nada, so deixa o colaborador no departamento do DP. [COM TELA desde 27/12/2026] src/components/settings/TarefaTimesDpPanel.tsx, na aba Tarefas (adminOnly), via src/hooks/admin/useTarefaTimesDp.ts: lista cada departamento de origem com quantos colaboradores dependem dele, poe na frente o que falta mapear, e cadastra, troca ou remove. Ate 20261227050000 a tabela so tinha a policy de leitura tarefa_times_dp_ler, entao nenhuma tela conseguia gravar; aquela migration abriu INSERT, UPDATE e DELETE para is_admin_or_supervisor(auth.uid()). Substitui o texto de 20261225210000, que dizia [SEM TELA: intencional] alegando tarefa_quadros como fonte dos times: tarefa_quadros nao entra na resolucao do time_id.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -127121,6 +128451,17 @@
         "function": "public.evento_inbox_efeito_colaborador",
         "level": "ROW",
         "name": "evento_inbox_colaborador",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_inbox",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER evento_inbox_pedido_formalizado AFTER INSERT ON evento_inbox FOR EACH ROW EXECUTE FUNCTION evento_inbox_efeito_pedido_formalizado()",
+        "events": "INSERT",
+        "function": "public.evento_inbox_efeito_pedido_formalizado",
+        "level": "ROW",
+        "name": "evento_inbox_pedido_formalizado",
         "schema": "public",
         "status": "enabled",
         "table": "evento_inbox",
@@ -128972,11 +130313,13 @@
         ],
         "kind": "view",
         "name": "evento_fila_saude",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.gmail_accounts_safe (view). RLS habilitada: f; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NULLABLE\n2 user_id uuid NULLABLE\n3 email_address text NULLABLE\n4 is_active boolean NULLABLE\n5 sync_status text NULLABLE\n6 last_sync_at timestamp with time zone NULLABLE\n7 last_error text NULLABLE\n8 token_expires_at timestamp with time zone NULLABLE\n9 created_at timestamp with time zone NULLABLE\n10 updated_at timestamp with time zone NULLABLE\nConstraints:\n(nenhuma PK/UNIQUE/FK/CHECK/EXCLUDE registrada)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n(RLS desabilitada)",
@@ -129011,18 +130354,20 @@
         "security_invoker": true
       },
       {
-        "comment": null,
+        "comment": "Sinais de \"pode fechar\" ainda pendentes, derivados de pode_fechar_sinais. Recebeu security_invoker=on pela migration 20261221170000, entao a RLS de quem consulta continua valendo. [SEM TELA: sem consumidor em 2026-12-26] Nenhuma funcao, view, policy ou arquivo de src/ e supabase/functions/ a le; a tabela de origem pode_fechar_sinais e declarada [RLS-sem-policy: intencional] pela migration 20261221160000. Nao remover sem aprovacao.",
         "definition": " SELECT id,\n    external_id,\n    mensagem_id,\n    conversa_id,\n    telefone,\n    gatilho,\n    status,\n    motivo,\n    evento_id,\n    recebido_em,\n    criado_em\n   FROM pode_fechar_sinais\n  WHERE status <> 'publicado'::text\n  ORDER BY criado_em DESC;",
         "depends_on": [
           "public.pode_fechar_sinais"
         ],
         "kind": "view",
         "name": "pode_fechar_sinais_pendentes",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.profiles_public (view). RLS habilitada: f; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NULLABLE\n2 user_id uuid NULLABLE\n3 name text NULLABLE\n4 avatar_url text NULLABLE\n5 is_active boolean NULLABLE\n6 department text NULLABLE\n7 job_title text NULLABLE\nConstraints:\n(nenhuma PK/UNIQUE/FK/CHECK/EXCLUDE registrada)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n(RLS desabilitada)",
