@@ -62,9 +62,16 @@ export function descreverAcao(entrada: string): { rotulo: string; detalhe: strin
   return { rotulo: conhecida?.label ?? tipo, detalhe };
 }
 
-export function useAutomationExecutions(automationId?: string) {
-  const { data = [], isLoading, isError, error, refetch, isFetching } = useQuery({
-    queryKey: ['automation-executions', automationId ?? 'todas'],
+/**
+ * `null` = nenhuma automacao selecionada: nao dispara consulta. `undefined` =
+ * visao geral, sem filtro (painel de todas as execucoes).
+ */
+export function useAutomationExecutions(automationId?: string | null) {
+  const { data = [], isLoading, isSuccess, isError, error, refetch, isFetching } = useQuery({
+    queryKey: ['automation-executions', automationId === undefined ? 'todas' : automationId],
+    // `useQuery` devolve `data` vazio quando desabilitado; o teste e o dialogo
+    // esperam `undefined` para separar "nao consultado" de "nunca executou".
+    enabled: automationId !== null,
     queryFn: async () => {
       let consulta = supabase
         .from('automation_executions')
@@ -82,9 +89,10 @@ export function useAutomationExecutions(automationId?: string) {
 
   return {
     /** Alias de `execucoes` consumido pelo dialogo de historico. */
-    data,
+    data: automationId === null ? undefined : data,
     execucoes: data,
     isLoading,
+    isSuccess: automationId === null ? false : isSuccess,
     isError,
     error: error as Error | null,
     refetch,
