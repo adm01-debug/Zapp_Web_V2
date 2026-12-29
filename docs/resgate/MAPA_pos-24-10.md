@@ -41,9 +41,9 @@ Criterio (heuristica, **nao verificada por teste/build**): LIXO = sem commit pro
 | SO LOCAL | `codex/fix-typecheck-baseline-20261101` | 1 | 2 | fix(types): corrige erros de JSX e filtro da inbox |
 | SO LOCAL | `codex/reconcile-live-migration-sources-20261029` | 3 | 2 | Merge remote-tracking branch 'origin/main' into codex/reconcile-live-migration-s |
 | SO LOCAL | `codex/replay-image-ghcr-20261030` | 2 | 1 | test(ci): expect replay image GHCR mirror |
-| SO LOCAL | `importado/local/hermes-workspaces__.integra__fase2` | 1849 | 775 | importado de /home/joaquim_ataides/hermes-workspaces/.integra/fase2 (integra/fas |
-| SO LOCAL | `importado/local/projetos___a-processar__ZAPP_WEB_V2_LOCAL__Zapp_Web_V2` | 7 | 1 | importado de /home/joaquim_ataides/projetos/_a-processar/ZAPP_WEB_V2_LOCAL/Zapp_ |
-| SO LOCAL | `importado/local/quarentena-zapp-2026-10-24__clone-55GB-A-PROCESSAR__n142-banco-leitura-reacoes-espelho-ci-26101418239f52` | 1 | 21 | importado de /home/joaquim_ataides/quarentena-zapp-2026-10-24/clone-55GB-A-PROCE |
+| SO LOCAL | `importado/local/hermes-workspaces__.integra__fase2` | 1849 | 775 | importado de ~/hermes-workspaces/.integra/fase2 (integra/fas |
+| SO LOCAL | `importado/local/projetos___a-processar__ZAPP_WEB_V2_LOCAL__Zapp_Web_V2` | 7 | 1 | importado de ~/projetos/_a-processar/ZAPP_WEB_V2_LOCAL/Zapp_ |
+| SO LOCAL | `importado/local/quarentena-zapp-2026-10-24__clone-55GB-A-PROCESSAR__n142-banco-leitura-reacoes-espelho-ci-26101418239f52` | 1 | 21 | importado de ~/quarentena-zapp-2026-10-24/clone-55GB-A-PROCE |
 
 Lista completa com arquivos: `classes_pos-24-10.tsv` (mesma pasta).
 

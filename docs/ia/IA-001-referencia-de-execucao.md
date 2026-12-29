@@ -23,7 +23,7 @@ da futura execução; comparar a referência com esta auditoria antes de alterar
 | Capturada em | 2026-09-29 14:21:18 -0300 (UTC 17:21) |
 | Assunto | `fix(contatos): predicado unico de permissao, guards por mudanca real e gate do Excluir (#1198)` |
 | Branch da tarefa | `hermes/ia-bloco-01-preparacao-26092914200da6` |
-| Workspace | `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/ia-bloco-01-preparacao-26092914200da6` |
+| Workspace | `~/hermes-workspaces/Zapp_Web_V2/ia-bloco-01-preparacao-26092914200da6` |
 | Banco canônico conferido no `.hermes-tarefa` | `tnnnlkbymytvtqngbbqh` |
 
 ## 3. Diferenças entre a auditoria do plano e a referência de execução
