@@ -1,7 +1,7 @@
 # Inventário da superfície de IA no frontend — Zapp_Web_V2
 
 - **Bloco:** 01 (preparação e evidências) — plano de 200 etapas de IA
-- **Repo de leitura (somente leitura):** `/home/joaquim_ataides/projetos/Zapp_Web_V2`
+- **Repo de leitura (somente leitura):** `~/projetos/Zapp_Web_V2`
 - **Data da coleta:** 29/09/2026
 - **Método:** leitura direta do código em `src/` (componentes, hooks, páginas, serviços de navegação, rotas e testes). Nenhuma chamada de rede, nenhum CLI do Supabase, nenhum `git`, nenhuma escrita no repo de leitura.
 - **Regra de honestidade:** todo campo sem confirmação no código está marcado `não verificado`. Nenhum valor de secret é reproduzido (o código lê `SUPABASE_ANON_KEY`/token de sessão; os valores não aparecem aqui).

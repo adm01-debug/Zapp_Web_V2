@@ -21,8 +21,8 @@
 O workspace indicado na tarefa era `…/audit-a5-ci-26092914142369`, mas o HERMES-GUARD deste chat recusou toda escrita/leitura lá:
 
 ```
-HERMES-GUARD: o workspace /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/audit-a5-ci-26092914142369
-não é o deste chat (o seu é /home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/audit-a3-tempo-26092914146227).
+HERMES-GUARD: o workspace ~/hermes-workspaces/Zapp_Web_V2/audit-a5-ci-26092914142369
+não é o deste chat (o seu é ~/hermes-workspaces/Zapp_Web_V2/audit-a3-tempo-26092914146227).
 Uma tarefa por chat.
 ```
 
@@ -70,7 +70,7 @@ TSC_EXIT=0
 
 ```
 $ npx eslint <17 arquivos>
-/home/joaquim_ataides/.../src/components/contacts/useContactsCRUD.ts
+~/.../src/components/contacts/useContactsCRUD.ts
   2:1  warning  '@/integrations/supabase/client' import is restricted from being used by a pattern.
         Componentes e pages nao importam o client do Supabase: mova o acesso a dados para um hook
         em src/hooks ou um service em src/services  no-restricted-imports

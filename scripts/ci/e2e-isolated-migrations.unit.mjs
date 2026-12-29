@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { gitBlob, prepareMigration, migrationFailure } from '../e2e-isolated/migrations.mjs';
 import { ORIGIN } from '../e2e-isolated/runtime-contract.mjs';
 
@@ -23,6 +23,15 @@ for (const name of ['20261001391230_talkx_engine_tick.sql', '20260929610000_mult
     assert.throws(() => prepareMigration(name, source + '\n-- changed\n'), /unreviewed-vault-configuration/);
   });
 }
+
+test('toda migration do repositório entra no backend descartável: a que mexe no Vault precisa estar revisada', () => {
+  // Sem isto a falta de revisão só aparece depois do merge, com a suíte logada inteira parada.
+  const pasta = new URL('../../supabase/migrations/', import.meta.url);
+  const recusadas = readdirSync(pasta).filter(name => name.endsWith('.sql')).flatMap(name => {
+    try { prepareMigration(name, readFileSync(new URL(name, pasta), 'utf8')); return []; } catch (error) { return [String(error.message)]; }
+  });
+  assert.deepEqual(recusadas, []);
+});
 
 test('migration comum conserva integralmente a lógica SQL', () => {
   const source = 'create function example() returns int language sql as $$ select 1; $$;\n';

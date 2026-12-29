@@ -8,7 +8,7 @@ As tabelas abaixo dão o mapa por local. Os índices citados contêm uma linha p
 
 | Item | Tipo | Onde está | Existe na main? | Diff relevante? | Funcionalidade | Decisão proposta | Prioridade |
 |---|---|---|---|---|---|---|---|
-| Estado em 29/10: branch `dia/2026-10-23`, HEAD `3024ca92`; `origin/main` consultada em `a1340faa`; 67 commits atrás e 4 à frente | Clone Git | `/home/joaquim_ataides/projetos/Zapp_Web_V2` | Parcial | Sim; branch não equivale à main | Várias | Preservar e comparar por grupo | Alta |
+| Estado em 29/10: branch `dia/2026-10-23`, HEAD `3024ca92`; `origin/main` consultada em `a1340faa`; 67 commits atrás e 4 à frente | Clone Git | `~/projetos/Zapp_Web_V2` | Parcial | Sim; branch não equivale à main | Várias | Preservar e comparar por grupo | Alta |
 | 227 entradas em `git status --porcelain` na consulta de 29/10 | Arquivos de trabalho | Mesmo clone, índice e working tree | Parcial; não recontado por hash nesta rodada | Sim | Várias | Preservar; confirmar cada item no índice antes de decidir | Alta |
 | 4.266 branches locais e 13 stashes | Referências/trabalho guardado | `.git` do clone | 21 branches ancestrais da main; as demais não foram provadas por conteúdo | Potencial | Diversas | TERMINAR verificação antes de limpeza | Alta |
 
@@ -18,7 +18,7 @@ Detalhes históricos: [relatório A](_levantamento/A.md), [arquivos da main](_le
 
 | Item | Tipo | Onde está | Existe na main? | Diff relevante? | Funcionalidade | Decisão proposta | Prioridade |
 |---|---|---|---|---|---|---|---|
-| 181 itens no topo em 29/10: 31 diretórios e 150 arquivos | Pastas reorganizadas | `/home/joaquim_ataides/projetos/_a-processar/ZAPP_WEB_V2_LOCAL` | Inventário antigo usa outra raiz | Comparação item a item pendente | Diversas | Reindexar antes de reutilizar decisões antigas | Alta |
+| 181 itens no topo em 29/10: 31 diretórios e 150 arquivos | Pastas reorganizadas | `~/projetos/_a-processar/ZAPP_WEB_V2_LOCAL` | Inventário antigo usa outra raiz | Comparação item a item pendente | Diversas | Reindexar antes de reutilizar decisões antigas | Alta |
 | 7.646 arquivos no clone Git aninhado, fora `.git`, dependências e builds; branch `claude/feat-c098-restore-tests-261027-1433`, HEAD `ba20b9d2`, 6 à frente/55 atrás da main `a1340faa` | Clone Git local | `.../ZAPP_WEB_V2_LOCAL/Zapp_Web_V2` | Parcial; 2 testes modificados são idênticos à main; 1 script não rastreado difere | `resolve-rollback-ref.mjs`, SHA256 `948849028d5fcd16bdc09a6e79dde12ba62ce360e233f85838baba6f73b43d65`, idêntico ao arquivo da PR #2128, ainda `DIRTY` | Deploy/rollback | Preservar; revisar contrato e PR antes de propor integração | Alta |
 | 178.642 arquivos úteis de 584.817 arquivos regulares encontrados | Código, SQL, docs, designs e dados | Raiz antiga registrada em 28/10 | 141.963 tinham SHA-256 igual à main medida | 27.033 tinham hash diferente naquela coleta | Diversas | Contagens e decisões são históricas; não projetar na raiz atual | Alta para candidatos |
 | 406.617 entradas excluídas da triagem útil, inclusive links e metadados | Dependências, builds, caches, grafo gerado e objetos Git | B | Não se aplica | Não há código de produto proposto | Nenhuma | DESCARTAR da integração; preservar origem | Baixa |
@@ -32,7 +32,7 @@ O [relatório B](_levantamento/B.md) explica exclusões da coleta antiga de depe
 
 | Item | Tipo | Onde está | Existe na main? | Diff relevante? | Funcionalidade | Decisão proposta | Prioridade |
 |---|---|---|---|---|---|---|---|
-| 30 worktrees de origem consultáveis em 29/10, excluído o worktree desta auditoria | Worktrees | `/home/joaquim_ataides/zapp-worktrees` | 29 limpos; `preview` é exceção | Não se aplica | Várias | Atualizar lista em C.md; não limpar worktrees | Alta |
+| 30 worktrees de origem consultáveis em 29/10, excluído o worktree desta auditoria | Worktrees | `~/zapp-worktrees` | 29 limpos; `preview` é exceção | Não se aplica | Várias | Atualizar lista em C.md; não limpar worktrees | Alta |
 | `preview`, HEAD destacado `45338438ba` | Worktree de prévia com vínculo `.git` quebrado (`preview1` ausente; registro `preview` encontrado) | `zapp-worktrees/preview` | Dados históricos de 2.525 caminhos/1.548 commits usam base antiga | Sim | Contatos, tarefas e várias áreas históricas | Preservar e reavaliar por funcionalidade | Alta |
 | Três alterações rastreadas sem commit em `preview`; nenhum untracked | Código/testes | Mesmo local | A versão do HEAD corrige datas; working tree reverte a correção | Sim, regressivo segundo comparação anterior | Filtro de período e teste de fuso | Manter fora de integração e preservar evidência | Alta |
 

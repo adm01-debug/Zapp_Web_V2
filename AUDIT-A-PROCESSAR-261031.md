@@ -75,7 +75,7 @@ Estas 3 alteracoes existem **apenas no disco desta copia** ? nao foram commitada
 
 **`scripts/edge-deploy/resolve-rollback-ref.mjs`**
 - Script GA30: resolucao de ref para rollback automatico
-- **POREM:** Este arquivo JA EXISTE no principal (`/home/joaquim_ataides/projetos/Zapp_Web_V2`):
+- **POREM:** Este arquivo JA EXISTE no principal (`~/projetos/Zapp_Web_V2`):
   - `890bec989d6` importado de `_a-processar` em 2026-10-29
   - `963d20aeea6` commit original de criacao
 - **Nao e unico ? ja esta salvo no GitHub.**
@@ -103,7 +103,7 @@ Apenas 1 worktree (o proprio repo, sem worktrees extras).
 Commitar as modificacoes WIP na branch existente e fazer push:
 
 ```bash
-cd /home/joaquim_ataides/projetos/_a-processar/ZAPP_WEB_V2_LOCAL/Zapp_Web_V2
+cd ~/projetos/_a-processar/ZAPP_WEB_V2_LOCAL/Zapp_Web_V2
 git add src/components/contacts/__tests__/ContactNotes.editarFixar.test.tsx
 git add src/components/contacts/__tests__/ContactNotes.ordemFoco.test.tsx
 git commit -m "fix(test): WIP ? melhora mock PGRST116 e simplifica updateRows em editarFixar/ordemFoco"

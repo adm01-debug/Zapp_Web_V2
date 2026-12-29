@@ -44,7 +44,7 @@ Portanto, **“schema atual passou na CI” não significa “todos os arquivos 
 
 ### 2.2. Separação do trabalho do outro agente
 
-- Diretório original preservado: `/home/joaquim_ataides/projetos/Zapp_Web_V2/Zapp_Web_V2`.
+- Diretório original preservado: `~/projetos/Zapp_Web_V2/Zapp_Web_V2`.
 - Branch original preservada: `fix/inbox-resgate-logica-pr384`.
 - Auditoria em branch própria: `audit/codex-sync-20260922`.
 - Worktree independente: `/tmp/zapp-codex-sync-audit-20260922`.

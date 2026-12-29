@@ -65,7 +65,7 @@
 | V071 | Verificar `.env.example` e docs | ✅ OK | `.env.example` existe; usa `VITE_SUPABASE_PUBLISHABLE_KEY` (baseline usa `ANON_KEY`) — divergência documentada |
 | V072 | Vars com `gitBranch` configurado | ⛔ BLOQUEADO | `filter_project_envs` retorna 404 (token sem escopo para listar env individuais via API v10) |
 | V073 | Vars compartilhadas de time | ⛔ BLOQUEADO | Mesmo bloqueio de V072 — token sem escopo |
-| V074 | Membros com acesso ao projeto | ✅ OK | 2 membros OWNER: `tipromo` (ti@promobrindes.com.br) e `adm01-5665` (adm01@promobrindes.com.br) |
+| V074 | Membros com acesso ao projeto | ✅ OK | 2 membros OWNER, os dois da empresa |
 | V075 | Fase 3 env vars — checklist fechado | ✅ OK | V041–V074 concluídos ou documentados (bloqueados por token/Joaquim) |
 | V076 | Criar `scripts/vercel/ignore-build.sh` | ✅ OK | Script POSIX sh criado |
 | V077 | Criar `ignore-build.unit.mjs` | ✅ OK | Teste unitário criado |

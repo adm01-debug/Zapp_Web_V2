@@ -207,6 +207,7 @@ jobs:
           scripts/qa/contraste-auditores.unit.mjs
           scripts/qa/medir-tipografia.unit.mjs
           scripts/qa/prova-visao-classificadores.unit.mjs
+          scripts/qa/reconciliar-ledger.unit.mjs
           scripts/talkx/gen-estados.unit.mjs
           scripts/talkx/lado-a-lado.unit.mjs
           scripts/talkx/v4-status.unit.mjs
@@ -533,7 +534,10 @@ jobs:
             exit 1
           fi
           if [[ "${{ github.event.pull_request.draft == true }}" == "true" && ( "${{ needs.unit-tests.result }}" == "skipped" || "${{ needs.build.result }}" == "skipped" ) ]]; then
-            echo "ℹ️ Validação parcial de draft; consulte os resultados acima"
+            # Reprova de proposito: verde aqui valeria no mesmo commit por alguns segundos
+            # depois de sair do rascunho, antes de unit-tests e build rodarem.
+            echo "ℹ️ Validação parcial de draft: o portão só aprova fora do rascunho, com unit-tests e build"
+            exit 1
           else
             echo "✅ Todos os jobs obrigatórios passaram"
           fi

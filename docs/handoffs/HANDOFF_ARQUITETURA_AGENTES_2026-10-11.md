@@ -16,7 +16,7 @@
 
 | Papel | Quem | O que faz |
 |---|---|---|
-| Dono | Joaquim Ataides (`ti@promobrindes.com.br`) | decide produto/prioridade; é o único que publica PR/push (regra da fábrica) |
+| Dono | dono do produto | decide produto/prioridade; é o único que publica PR/push (regra da fábrica) |
 | Planejador e validador | Claude (este chat) | analisa, escreve plano, cria cartões, acompanha, valida |
 | Executores | agentes Hermes (14 perfis + `default`) | implementam cartões em worktrees locais |
 | Integrador | `~/arquitetura-v2/integrador/integrar.sh` (timer) | junta entregas aprovadas na branch do dia, verifica e faz bissecção |
@@ -27,7 +27,7 @@ Memória persistente do Claude: `~/.claude/projects/-mnt-c-Users-Joaquim-Ataides
 
 | O quê | Caminho |
 |---|---|
-| Hermes (Windows) | `C:\Users\Joaquim Ataides\AppData\Local\hermes` = no WSL `/mnt/c/Users/Joaquim Ataides/AppData/Local/hermes` |
+| Hermes (Windows) | `%USERPROFILE%\AppData\Local\hermes` = no WSL `/mnt/c/Users/<usuário>/AppData/Local/hermes` |
 | Código do Hermes | `…/hermes/hermes-agent/` (v0.21.5, fixado em 2026.9.24; não atualizar) |
 | Quadro da V2 | `…/hermes/kanban/boards/zapp-web-v2/` (`kanban.db`, `logs/`, `workspaces/`) |
 | Perfis | `…/hermes/profiles/<perfil>/` (`.env`, `config.yaml`, `auth.json`) |

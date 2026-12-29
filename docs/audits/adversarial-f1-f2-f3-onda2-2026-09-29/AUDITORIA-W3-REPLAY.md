@@ -1,7 +1,7 @@
 # RELATÓRIO W3 — REPLAY / RESILIÊNCIA de migrations
 
 **Repo:** `adm01-debug/Zapp_Web_V2` · **HEAD auditado:** `77f1a054995130b1f9257eb7691a66985877d447` (`main`, 29/09/2026)
-**Workspace:** `/home/joaquim_ataides/hermes-workspaces/Zapp_Web_V2/auditoria-onda2-2609291646adae` (worktree; `~/projetos/Zapp_Web_V2` **não foi tocado**)
+**Workspace:** `~/hermes-workspaces/Zapp_Web_V2/auditoria-onda2-2609291646adae` (worktree; `~/projetos/Zapp_Web_V2` **não foi tocado**)
 **Motor:** `public.ecr.aws/supabase/postgres:17.6.1.159` (PostgreSQL 17.6 — a mesma versão do banco canônico), descartável, DDL/DML só nele
 **Método:** 658 arquivos de `supabase/migrations/*.sql` (maxdepth 1, ordem de versão), **uma transação por arquivo**, `ON_ERROR_STOP=1`, **sem parar no primeiro erro** — semântica do `supabase db push` / `db reset` (arquivo atômico, cadeia continua).
 **Onda 1 (F-01) reprovada de forma independente.** Este relatório mede a **extensão** do problema, isola a causa e entrega o patch verificável + o gate de CI.

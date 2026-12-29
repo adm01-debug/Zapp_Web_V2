@@ -142,7 +142,7 @@ matar"), que explica **10 runs de E2E logado e 9 de CI/CD cancelados** hoje.
 Método: `supabase functions download <fn> --project-ref tnnnlkbymytvtqngbbqh` fora do workspace,
 comparação por marcadores semânticos. Drift adicional: funções em produção **sem fonte no repo**
 (`check-account-lock`, `record-failed-login`, `sicoob-bridge`, `sicoob-bridge-reply`) e 4 funções com
-`entrypoint_path` apontando para `/home/joaquim_ataides/hermes-workspaces/...` (publicadas por CLI
+`entrypoint_path` apontando para `~/hermes-workspaces/...` (publicadas por CLI
 local, fora do CI).
 
 ### C-06 — Suíte unitária da `main` pode sair com código 1 sem nenhum teste falhando (falha latente)

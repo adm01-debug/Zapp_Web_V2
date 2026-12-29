@@ -103,9 +103,9 @@ O trabalho de resgate **já está em andamento por outras sessões** (clusters C
 | `docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md` | Auditoria de 15 workflows (+3 dinâmicos), meta CI score 10/10. |
 | `docs/audits/PLANO_CORRECOES_50_ETAPAS_2026-09-16.md` | Auditoria local↔GitHub↔banco de 16/09. |
 | `_resgate-wsl-20261021/` | Diretório de resgate de 21/10: contém `arquivo-zapp/`, `prototipos_redesign/`, `backups-bins/`, `configs-logs/`, `zapp-importar-20261020/`. |
-| `/home/joaquim_ataides/_arquivo/LEIAME.md` | Inventário de tudo movido para `~/_arquivo/` em 29/10/2026: `fabrica-hermes/`, `resgate/`, `temporarios/`, `instaladores/`, `diversos/`. |
-| `/home/joaquim_ataides/arquitetura-v2/` | Documentação da fábrica multi-agentes: `FABRICA_V2_DOCUMENTACAO.md`, `LOTE_AUTOMATICO.md`, `LOTE_PENDENTE.md`, `PLANO_MELHORIAS_ARQUITETURA_MULTIAGENTES_100_ETAPAS.md`. Subdirs: `auditor/`, `auditoria/`, `balanceador/`, `ci-main/`, `contatos-redesign/`, `devin-docs/` etc. |
-| `/home/joaquim_ataides/hermes-reset/reset-20261031-104907.log` | Reset do Hermes em 31/10 às 10:49 — **CANCELADO** (app reaberto durante a carência de 120s). Backup feito em `C:\Users\Joaquim Ataides\AppData\Local\hermes\_reset-20261031-104907` (4.0 GB). |
+| `~/_arquivo/LEIAME.md` | Inventário de tudo movido para `~/_arquivo/` em 29/10/2026: `fabrica-hermes/`, `resgate/`, `temporarios/`, `instaladores/`, `diversos/`. |
+| `~/arquitetura-v2/` | Documentação da fábrica multi-agentes: `FABRICA_V2_DOCUMENTACAO.md`, `LOTE_AUTOMATICO.md`, `LOTE_PENDENTE.md`, `PLANO_MELHORIAS_ARQUITETURA_MULTIAGENTES_100_ETAPAS.md`. Subdirs: `auditor/`, `auditoria/`, `balanceador/`, `ci-main/`, `contatos-redesign/`, `devin-docs/` etc. |
+| `~/hermes-reset/reset-20261031-104907.log` | Reset do Hermes em 31/10 às 10:49 — **CANCELADO** (app reaberto durante a carência de 120s). Backup feito em `%USERPROFILE%\AppData\Local\hermes\_reset-20261031-104907` (4.0 GB). |
 
 ### Resumo do que os handoffs dizem
 
@@ -199,7 +199,7 @@ Esses artefatos não bloqueiam nada — são limpeza cosmética, não work-in-pr
 
 ### Contexto
 
-O clone em `/home/joaquim_ataides/quarentena-zapp-2026-10-24/clone-55GB-A-PROCESSAR` tem **2.324 branches**, mesmo remote (`adm01-debug/Zapp_Web_V2`). **2.314 dessas branches NÃO existem no repositório principal.**
+O clone em `~/quarentena-zapp-2026-10-24/clone-55GB-A-PROCESSAR` tem **2.324 branches**, mesmo remote (`adm01-debug/Zapp_Web_V2`). **2.314 dessas branches NÃO existem no repositório principal.**
 
 ### Período
 
@@ -275,7 +275,7 @@ As branches `pr*-wip` sugerem que o V3 ainda tem trabalho WIP vinculado a PRs es
 
 ### Também relevante: `_a-processar/`
 
-Em `/home/joaquim_ataides/projetos/_a-processar/` há:
+Em `~/projetos/_a-processar/` há:
 - `ZAPP_WEB_V2_LOCAL/` — clone local com histórico próprio (5 commits identificados: fixes de testes `c098`, `editarFixar`)
 - `ZAPP_WEB_V3_LOCAL/` — clone local do V3
 
@@ -293,7 +293,7 @@ O `ZAPP_WEB_V2_LOCAL` tem commits que podem não estar no repositório principal
 | `~/arquitetura-v2/` | Documentação da fábrica multi-agentes (scripts, auditorias, badges) |
 | `~/codex-workspaces/` | Workspaces do Codex (graphify, p1-09120905-acl-rpcs-admin etc.) |
 
-O Hermes foi tentado de ser resetado em 31/10/2026 às 10:49 mas o reset foi **CANCELADO** porque o app foi reaberto durante a carência de 120s. O backup de 4.0 GB foi feito em `C:\Users\Joaquim Ataides\AppData\Local\hermes\_reset-20261031-104907`.
+O Hermes foi tentado de ser resetado em 31/10/2026 às 10:49 mas o reset foi **CANCELADO** porque o app foi reaberto durante a carência de 120s. O backup de 4.0 GB foi feito em `%USERPROFILE%\AppData\Local\hermes\_reset-20261031-104907`.
 
 ---
 
@@ -370,11 +370,11 @@ Out 31 10:49: Reset do Hermes tentado → CANCELADO
 
 ```bash
 # Fazer um bundle de TODAS as branches locais do principal
-cd /home/joaquim_ataides/projetos/Zapp_Web_V2
+cd ~/projetos/Zapp_Web_V2
 git bundle create ~/backups/zapp-v2-bundle-20261031.bundle --all
 
 # Fazer o mesmo da quarentena
-cd /home/joaquim_ataides/quarentena-zapp-2026-10-24/clone-55GB-A-PROCESSAR
+cd ~/quarentena-zapp-2026-10-24/clone-55GB-A-PROCESSAR
 git bundle create ~/backups/quarentena-bundle-20261031.bundle --all
 ```
 
@@ -382,7 +382,7 @@ O bundle é um arquivo Git portátil completo — pode ser restaurado em qualque
 
 ### PASSO 2 — Sincronizar local main com origin (simples)
 ```bash
-cd /home/joaquim_ataides/projetos/Zapp_Web_V2
+cd ~/projetos/Zapp_Web_V2
 git checkout main
 git pull origin main
 ```
@@ -400,7 +400,7 @@ Mesmo que estejam desatualizadas, o push as preserva no GitHub.
 
 ### PASSO 4 — Auditar `_a-processar/ZAPP_WEB_V2_LOCAL`
 ```bash
-cd /home/joaquim_ataides/projetos/_a-processar/ZAPP_WEB_V2_LOCAL/Zapp_Web_V2
+cd ~/projetos/_a-processar/ZAPP_WEB_V2_LOCAL/Zapp_Web_V2
 git log --oneline --not --remotes
 ```
 Se houver commits únicos, criar branch importada e push.
@@ -416,7 +416,7 @@ Recomendação: **5B** com remote separado ou tag de arquivo, para não poluir o
 
 ### PASSO 6 — Limpar artefatos do índice
 ```bash
-cd /home/joaquim_ataides/projetos/Zapp_Web_V2
+cd ~/projetos/Zapp_Web_V2
 git rm --cached '.merge_file_*' 2>/dev/null
 git add .husky/post-commit .husky/post-checkout
 git add .cursor/mcp.json
@@ -428,8 +428,8 @@ O reset foi cancelado em 31/10. O backup existe em Windows. Se quiser resetar de
 
 ### PASSO 8 — Auditoria das branches `wt-fase78` e `cursor-anxm`
 ```bash
-git -C /home/joaquim_ataides/quarentena-zapp-2026-10-24/wt-fase78 log --oneline --not origin/main | head -20
-git -C /home/joaquim_ataides/quarentena-zapp-2026-10-24/cursor-anxm log --oneline --not origin/main | head -20
+git -C ~/quarentena-zapp-2026-10-24/wt-fase78 log --oneline --not origin/main | head -20
+git -C ~/quarentena-zapp-2026-10-24/cursor-anxm log --oneline --not origin/main | head -20
 ```
 Se tiverem commits únicos, importar como branches no principal.
 

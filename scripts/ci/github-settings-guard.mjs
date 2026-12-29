@@ -355,12 +355,38 @@ async function checarSelectedActions() {
 }
 
 async function checarRulesets() {
-  const rulesets = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/rulesets`);
-  const divergencias = [];
-  const esperado = baseline.rulesets_count ?? 0;
-  const encontrado = (rulesets ?? []).length;
-  if (encontrado !== esperado) {
-    divergencias.push({ campo: 'rulesets.count', esperado, encontrado, restauravel: false });
+  const lista = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/rulesets`);
+  if (!Array.isArray(lista)) throw new NaoVerificavel('/rulesets', 200, 'resposta nao e uma lista de regras');
+  // Cada regra pelo nome, se esta ligada, em que ramo e o que exige: contar so a quantidade nao
+  // acusaria alguem desligar a regra sem apaga-la. A guarda so compara; nunca escreve em regra.
+  const regras = await Promise.all(lista.map((r) => ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/rulesets/${r.id}`)));
+  const juntar = (itens, vazio) => [...(itens ?? [])].sort(porCodigo).join(', ') || vazio;
+  const retrato = (r) =>
+    `${r.situacao}; alvo ${r.alvo ?? 'branch'}; ramos ${juntar(r.ramos, 'nenhum')}; fora ${juntar(r.fora, 'nenhum')}; exige ${juntar(r.verificacoes, 'nada')}; pula ${juntar(r.pula, 'ninguem')}`;
+  const encontradas = new Map();
+  for (const r of regras) {
+    const visto = retrato({
+      situacao: r.enforcement,
+      alvo: r.target,
+      ramos: r.conditions?.ref_name?.include,
+      fora: r.conditions?.ref_name?.exclude,
+      verificacoes: (r.rules ?? [])
+        .flatMap((regra) => regra.parameters?.required_status_checks ?? [])
+        .map((v) => (v.integration_id ? `${v.context} (app ${v.integration_id})` : v.context)),
+      pula: (r.bypass_actors ?? []).map((p) => `${p.actor_type} ${p.actor_id}`),
+    });
+    // Duas regras com o mesmo nome nao podem se esconder uma atras da outra.
+    encontradas.set(r.name, encontradas.has(r.name) ? `${encontradas.get(r.name)} + ${visto}` : visto);
+  }
+  const esperadas = new Map((baseline.rulesets ?? []).map((r) => [r.nome, retrato(r)]));
+  const divergencias = [...new Set([...esperadas.keys(), ...encontradas.keys()])].sort(porCodigo)
+    .filter((nome) => esperadas.get(nome) !== encontradas.get(nome))
+    .map((nome) => ({
+      campo: `rulesets.${nome}`, esperado: esperadas.get(nome) ?? '(regra fora do baseline)', encontrado: encontradas.get(nome) ?? '(ausente)', restauravel: false,
+    }));
+  // O GitHub so mostra quem pode pular a regra a quem pode edita-la. Sem o campo, e ponto cego.
+  if (regras.some((r) => !Object.hasOwn(r, 'bypass_actors'))) {
+    return { divergencias, cego: '200 — quem pode pular a regra (bypass_actors) nao e exposto ao token', campos: ['bypass_actors'] };
   }
   return divergencias;
 }
