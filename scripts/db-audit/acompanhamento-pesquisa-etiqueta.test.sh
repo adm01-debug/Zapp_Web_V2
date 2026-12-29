@@ -144,7 +144,7 @@ END $$;
 SQL
 
 confere() {
-  local obtido; obtido="$(psql_in -c "$3" 2>/dev/null | grep -v "^WARNING:")" || true
+  local obtido; obtido="$(psql_in -c "$3" 2>/dev/null | tr '\n' ' ' | sed -e 's/  */ /g' -e 's/^ //' -e 's/ $//')" || true
   [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
   printf '[PASS] %s\n' "$1"
 }
@@ -203,10 +203,10 @@ INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, a
   ('despede', true, 'tag_added', '{"tag_id":"fim"}', '[{"type":"send_message","config":{"message":"Tchau"}},{"type":"close_conversation","config":{"reason":"resolved"}}]'),
   ('notifica', true, 'tag_added', '{"tag_id":"nota"}', '[{"type":"send_notification","config":{"message":"veja"}}]');
 -- E = poe a etiqueta (tirando antes), F = encerra, N = cria outra automacao para a etiqueta.
-CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text) RETURNS text LANGUAGE plpgsql AS $$
+CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text, p_atende uuid) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v_c uuid := gen_random_uuid(); v_p text;
 BEGIN
-  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', (SELECT id FROM public.profiles LIMIT 1));
+  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', p_atende);
   FOR v_p IN SELECT c FROM regexp_split_to_table(p_passos, '.') AS c WHERE c <> '' LOOP
     PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
     CASE v_p
