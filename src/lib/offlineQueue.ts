@@ -39,6 +39,14 @@ export interface OfflineQueuedMessage {
   enqueuedAt: number;
   /** Tentativas de drenagem já feitas — observabilidade, não decide nada. */
   attempts: number;
+  /**
+   * E009: a fila desistiu deste item (erro permanente ou tentativas esgotadas).
+   * Antes ele ficava preso sem o atendente saber; agora aparece no indicador com
+   * "Reenviar" e "Descartar". Ausente = ainda aguardando envio.
+   */
+  failed?: boolean;
+  /** E009: motivo legível da desistência, para o atendente decidir o que fazer. */
+  failureReason?: string;
 }
 
 export type OfflineQueueInput = Omit<OfflineQueuedMessage, 'enqueuedAt' | 'attempts'>;
@@ -82,6 +90,12 @@ export interface OfflineQueue {
   enqueue(input: OfflineQueueInput): Promise<OfflineQueuedMessage>;
   list(): Promise<OfflineQueuedMessage[]>;
   remove(clientMessageId: string): Promise<void>;
+  /** E009: devolve o item que desistiu para a fila de envio e limpa o motivo. */
+  retry(clientMessageId: string): Promise<void>;
+  /** E009: fila já gravada de um usuário (vazio quando ele não tem nada pendente). */
+  listForUser(userId: string): Promise<OfflineQueuedMessage[]>;
+  /** E009: `false` no driver de memória — fechar a aba perde o pendente. */
+  isDurable(): boolean;
   clear(): Promise<void>;
   /** Tamanho da fila como visto pela última operação — alimenta o aviso "N pendentes". */
   getSnapshot(): number;
@@ -203,8 +217,14 @@ export function resolveOfflineQueueDriver(): OfflineQueueDriver {
   return createMemoryOfflineQueueDriver();
 }
 
+/** E009: o driver é de memória quando não há IndexedDB (modo privado/aba sem persistência). */
+function driverDuravel(driver: OfflineQueueDriver): boolean {
+  return driver !== memoryDrivers.get(driver);
+}
+
 export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQueue {
   const driver = options.driver ?? resolveOfflineQueueDriver();
+  const duravel = driverDuravel(driver);
   const now = options.now ?? (() => Date.now());
   const lock = options.lock !== undefined ? options.lock : offlineQueueDrainLock;
   const listeners = new Set<() => void>();
@@ -332,6 +352,23 @@ export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQu
     },
     list,
     remove,
+    /**
+     * E009: devolve o item que desistiu. Limpa o motivo e zera as tentativas para
+     * que a próxima drenagem tente de novo em vez de desistir pelo contador antigo.
+     */
+    async retry(clientMessageId: string): Promise<void> {
+      const all = await driver.readAll();
+      const alvo = all.find((message) => message.clientMessageId === clientMessageId);
+      if (!alvo) return;
+      const { failed: _failed, failureReason: _failureReason, ...resto } = alvo;
+      await driver.put({ ...resto, attempts: 0 });
+    },
+    /** E009: fila gravada do usuário. Item sem dono (anterior ao campo) não é de ninguém. */
+    async listForUser(userId: string): Promise<OfflineQueuedMessage[]> {
+      const all = await list();
+      return all.filter((message) => message.userId === userId);
+    },
+    isDurable: () => duravel,
     async clear() {
       generation += 1;
       await driver.clear();
