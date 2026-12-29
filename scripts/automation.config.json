@@ -11434,6 +11434,845 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-a11y-focus-outline-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/a11y-focus-outline-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ferramenta resgatada (scripts/ci/a11y-focus-outline-ratchet.mjs). Roda sob demanda; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-a11y-focus-outline-ratchet.unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario de guarda resgatado (scripts/ci/a11y-focus-outline-ratchet.unit.mjs). Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-bot-pausa-humano.unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario de guarda resgatado (scripts/ci/bot-pausa-humano.unit.mjs). Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-db-audit-roles-idempotente.unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario de guarda resgatado (scripts/ci/db-audit-roles-idempotente.unit.mjs). Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-edges-sem-caller.unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/edges-sem-caller.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/edges-sem-caller.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario de guarda resgatado (scripts/ci/edges-sem-caller.unit.mjs). Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-explicit-any-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ferramenta resgatada (scripts/ci/explicit-any-ratchet.mjs). Roda sob demanda; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-explicit-any-ratchet.unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario de guarda resgatado (scripts/ci/explicit-any-ratchet.unit.mjs). Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-importar-do-arquivo.unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario de guarda resgatado (scripts/ci/importar-do-arquivo.unit.mjs). Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-ci-vigia-diario-mensagens.unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/vigia-diario-mensagens.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/vigia-diario-mensagens.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario de guarda resgatado (scripts/ci/vigia-diario-mensagens.unit.mjs). Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-absent-agents-presence.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/absent-agents-presence.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-ai-budget-reserve-reuso.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ai-budget-reserve-reuso.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/ai-budget-reserve-reuso.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/ai-budget-reserve-reuso.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-authenticated-sem-papel-nao-le.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/authenticated-sem-papel-nao-le.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/authenticated-sem-papel-nao-le.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/authenticated-sem-papel-nao-le.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-aviso-sistema-chat-interno.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/aviso-sistema-chat-interno.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-b15-midia-de-mensagem-apagada.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-bot-pausa-humano.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/bot-pausa-humano.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-ce35-ops-alertas-backup-reincidencia.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-conta-desativada.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/conta-desativada.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/conta-desativada.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/conta-desativada.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-contact-merge-preserva-dados.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/contact-merge-preserva-dados.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/contact-merge-preserva-dados.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/contact-merge-preserva-dados.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-ct086-lixeira-contatos.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/ct086-lixeira-contatos.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-dashboard-leaderboard-resolvidas.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-department-whatsapp-mode-is-admin-or-supervisor.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-e028-mensagens-status-so-servidor.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e028-mensagens-status-so-servidor.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e028-mensagens-status-so-servidor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/e028-mensagens-status-so-servidor.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-e029-csat-treino-nota-servidor.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e029-csat-treino-nota-servidor.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e029-csat-treino-nota-servidor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/e029-csat-treino-nota-servidor.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-e030-conta-manda-no-acesso.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e030-conta-manda-no-acesso.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e030-conta-manda-no-acesso.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/e030-conta-manda-no-acesso.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-e031-trilha-auditoria-confiavel.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-e032-identidade-acoes-sensiveis.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e032-identidade-acoes-sensiveis.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e032-identidade-acoes-sensiveis.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/e032-identidade-acoes-sensiveis.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-e033-regras-de-rede.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e033-regras-de-rede.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e033-regras-de-rede.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/e033-regras-de-rede.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-excluir-vira-arquivar.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/excluir-vira-arquivar.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-gmail-token-columns.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/gmail-token-columns.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/gmail-token-columns.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/gmail-token-columns.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-identity-matrix-email-type.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/identity-matrix-email-type.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/identity-matrix-email-type.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/identity-matrix-email-type.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-inbound-effects-replay.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/inbound-effects-replay.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/inbound-effects-replay.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/inbound-effects-replay.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-l04-motor-de-fluxos.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/l04-motor-de-fluxos.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-painel-eventos-rpc.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/painel-eventos-rpc.test.mjs). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-painel-limiares-rpc.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-limiares-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/painel-limiares-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/painel-limiares-rpc.test.mjs). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-parte-da-migration",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/parte-da-migration.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/parte-da-migration.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/parte-da-migration.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-playbooks-rls.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/playbooks-rls.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-promo-kit-0231.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/promo-kit-0231.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/promo-kit-0231.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/promo-kit-0231.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-role-oracle.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/role-oracle.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/role-oracle.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/role-oracle.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-rpc-departamento-reconstruivel.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/rpc-departamento-reconstruivel.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-sec04-buckets-midia-privados.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sec04-buckets-midia-privados.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/sec04-buckets-midia-privados.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/sec04-buckets-midia-privados.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-sec15-playbooks-reputation-rls.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sec15-playbooks-reputation-rls.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/sec15-playbooks-reputation-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/sec15-playbooks-reputation-rls.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-storage-media-acl.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/storage-media-acl.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/storage-media-acl.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/storage-media-acl.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-talkx-audience-consentimento.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-audience-consentimento.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-audience-consentimento.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/talkx-audience-consentimento.test.mjs). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-talkx-despachante-job-sem-fonte.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs). Roda na CI pelo laco de scripts/db-audit/*.test.mjs do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-talkx-template-status-archive.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-template-status-archive.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/talkx-template-status-archive.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/talkx-template-status-archive.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-talkx-template-version-guard.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-template-version-guard.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/talkx-template-version-guard.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/talkx-template-version-guard.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-team-chat-realtime-membership-guards.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/team-chat-realtime-membership-guards.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/team-chat-realtime-membership-guards.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/team-chat-realtime-membership-guards.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-transfer-dept-and-dept-audit-is-admin.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-webhook-auth-events.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/webhook-auth-events.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/webhook-auth-events.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/webhook-auth-events.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-x367-figurinhas-privadas.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/x367-figurinhas-privadas.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/x367-figurinhas-privadas.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/x367-figurinhas-privadas.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-db-audit-zapp11-trilha-leitura-em-lote.test",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco resgatado (scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh). Roda na CI pelo laco de scripts/db-audit do db-guard; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-midia-importar-do-arquivo",
+      "kind": "legacy",
+      "files": [
+        "scripts/midia/importar-do-arquivo.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/midia/importar-do-arquivo.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ferramenta resgatada (scripts/midia/importar-do-arquivo.mjs). Roda sob demanda; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-midia-vigia-diario",
+      "kind": "legacy",
+      "files": [
+        "scripts/midia/vigia-diario.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/midia/vigia-diario.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ferramenta resgatada (scripts/midia/vigia-diario.mjs). Roda sob demanda; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-qa-reconciliar-ledger",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/qa/reconciliar-ledger.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ferramenta resgatada (scripts/qa/reconciliar-ledger.mjs). Roda sob demanda; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-scripts-qa-reconciliar-ledger.unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitario de guarda resgatado (scripts/qa/reconciliar-ledger.unit.mjs). Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs; o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
