@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be399679ed` · branch `main` · 2026-12-29 09:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b79f08d30c` · branch `main` · 2026-12-29 09:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4253,7 +4253,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `RAIO` | `46` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
-| … +920 linhas — lista completa em `context.json` | | |
+| … +928 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4445,6 +4445,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const since = new Date(Date.now() - 30 * 60 * 1000).toISOString();` | `src/hooks/team-chat/useTeamPerformance.ts` |
 | `const timeout = setTimeout(() => controller.abort(), 15000);` | `src/hooks/voice/processTranscript.ts` |
 | `export const AUDIO_STATE_TTL_MS = 30 * 60 * 1000;` | `src/lib/audioPlayerState.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/lib/configuracoesDoUsuario.ts` |
 | `const CHECK_INTERVAL_MS = 10 * 60 * 1000;` | `src/lib/deployment-update.ts` |
 | `const DRAFT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;` | `src/lib/emailDraftSession.ts` |
 | `setTimeout(() => resolve(load()), 1000 * attempt)` | `src/lib/lazyWithRetry.ts` |
@@ -4558,8 +4559,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `-- Rollback: UPDATE public.talkx_settings SET description = 'X032: dias de retencao de linhas terminais de IA (ai_jobs).' WHERE key = 'retention_days_ai'; CREAT …` | `supabase/migrations/20261006205053_talkx_expurgo_escopo_ai_jobs.sql` |
 | `WHERE log.created_at < v_now - interval '30 days'` | `supabase/migrations/20261006205053_talkx_expurgo_escopo_ai_jobs.sql` |
 | `-- CREATE OR REPLACE FUNCTION public.talkx_connection_send_budget(p_connection_id uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = …` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
-| `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
-| … +166 linhas — lista completa em `context.json` | |
+| … +167 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4665,6 +4665,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 500 | `src/hooks/team-chat/useParticipantStats.ts` |
 | 200 | `src/hooks/team-chat/useTeamMessages.ts` |
 | 1 | `src/hooks/ui/useOnboardingChecklist.ts` |
+| 1 | `src/lib/fichaDaConversa.ts` |
+| 20 | `src/lib/fichaDaConversa.ts` |
 | 500 | `src/pages/AdminTelemetriaPage.tsx` |
 | 1 | `src/services/contact.service.ts` |
 | 200 | `src/services/contact.service.ts` |
@@ -5060,6 +5062,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `vendor` | `src/hooks/copilot/radarMockData.ts` |
 | `string` | `src/hooks/copilot/useCopilotSession.ts` |
 | `profileId` | `src/hooks/gamification/useAgentCelebrations.ts` |
+| `rp` | `src/hooks/system/useAppBootstrap.ts` |
 | `denied` | `src/hooks/system/usePushNotifications.ts` |
 | `granted` | `src/hooks/system/usePushNotifications.ts` |
 | `granted` | `src/hooks/system/useSecurityPushNotifications.ts` |
@@ -5101,7 +5104,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26055 testes em 2788 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26076 testes em 2791 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5405,7 +5408,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
 | `src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx` | 17 | LiveSuggestions CV-041 · renderiza 3 cartões de sugestão · exibe labels de caminho corretos · chama onUse com o texto correto ao clicar em Usar … |
 | `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
-| … +2488 linhas — lista completa em `context.json` | | |
+| … +2491 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5548,6 +5551,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notifyDownloadBlocked` | `src/lib/downloadFile.ts` |
 | `invoke(` | `src/lib/externalProxy.ts` |
 | `invoke(` | `src/lib/invokeEdge.ts` |
+| `invoke(` | `src/lib/janelaDeManutencao.ts` |
 | `invoke(` | `src/lib/mapboxToken.ts` |
 | `enqueue(` | `src/lib/offlineQueue.ts` |
 | `invoke(` | `src/lib/supabaseHelpers.ts` |
@@ -5947,4 +5951,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não editável, sem permissão). Sem este mapa o atendente via só "Não foi possível | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | editar" e não sabia se era prazo, permissão ou mensagem apagada. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2096 linhas — lista completa em `context.json` | |
+| … +2103 linhas — lista completa em `context.json` | |

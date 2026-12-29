@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "be399679ed25689b4fd81eeff192e0ac5291094e",
+  "sha": "b79f08d30cd90d9c91129b4b4a68ae30f59efd1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 09:13 UTC",
-  "files_total": 15594,
-  "code_files": 9000,
-  "code_lines": 1355935
+  "generated_at": "2026-12-29 09:57 UTC",
+  "files_total": 15603,
+  "code_files": 9009,
+  "code_lines": 1356652
  },
  "version": "1.3.2",
- "facts_hash": "8d7f8116d0b967ee",
+ "facts_hash": "63ebf0fa10da6585",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".sql": 3233,
    ".tsx": 2771,
-   ".ts": 2351,
+   ".ts": 2360,
    ".mjs": 519,
    ".py": 125,
    ".cjs": 19,
@@ -86538,6 +86538,7 @@
      "messages",
      "profiles",
      "user_roles",
+     "user_settings",
      "whatsapp_connections"
     ],
     "invokes_transitive": [
@@ -86553,7 +86554,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 71
+    "deps_count": 74
    },
    {
     "path": "*",
@@ -86803,7 +86804,7 @@
      "sla_first_response_metrics",
      "user_has_permission"
     ],
-    "deps_count": 107
+    "deps_count": 109
    },
    {
     "path": "/sla/history",
@@ -86840,7 +86841,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 99
+    "deps_count": 101
    },
    {
     "path": "/verify-email",
@@ -94612,8 +94613,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1231,
-   "lines": 194479,
+   "files": 1232,
+   "lines": 194547,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -94973,8 +94974,8 @@
   },
   {
    "module": "src/lib",
-   "files": 347,
-   "lines": 44592,
+   "files": 355,
+   "lines": 45241,
    "tables": [
     "ai_suggestion_outcomes",
     "audit_logs",
@@ -94984,6 +94985,7 @@
     "profiles",
     "sales_deals",
     "security_alerts",
+    "user_settings",
     "whatsapp_connections"
    ],
    "exports": [
@@ -95006,6 +95008,7 @@
     "clipboard.ts: COPIADO, FALHA_COPIA, copiarTexto, avisarCopia",
     "cnpjUtils.ts: isValidCnpj",
     "commandPaletteSearch.ts: searchContactCommands, searchCommandSources",
+    "configuracoesDoUsuario.ts: LinhaDeConfiguracoes, configuracoesQuery, esquecerConfiguracoes",
     "contactHealth.ts: ContactHealthFieldKey, ContactHealthInput, ContactHealthField, CONTACT_HEALTH_FIELDS, ContactHealthLevel, ContactHealthMissingField",
     "conversaEmFoco.ts: ConversaEmFoco, setConversaEmFoco, getConversaEmFoco",
     "crmIntegration.ts: CRMIntegrationAction, CRMIntegrationResponse, callCRMIntegration",
@@ -95025,8 +95028,7 @@
     "emailContactIdentity.ts: EmailConversationPerson, resolveEmailConversationPerson",
     "emailDraftSession.ts: EmailDraftSession, emailDraftSessionKey, readEmailDraftSession, writeEmailDraftSession, removeEmailDraftSession, clearEmailDraftSessions",
     "emailErrorState.ts: EmailErrorKind, classifyEmailError, isEmailOutcomeUnknown, emailLoadErrorCopy",
-    "emailHtml.ts: sanitizeEmailHtml, buildBodyPreview",
-    "emailPagination.ts: collectEmailPages, chunkEmailIds"
+    "emailHtml.ts: sanitizeEmailHtml, buildBodyPreview"
    ],
    "docs": [
     "a11y.ts: Accessibility utility for screen reader announcements via ARIA live regions. Uses the live regions added in AppShell.tsx.",
@@ -95096,6 +95098,7 @@
     "src/lib/clipboard.ts",
     "src/lib/cnpjUtils.ts",
     "src/lib/commandPaletteSearch.ts",
+    "src/lib/configuracoesDoUsuario.ts",
     "src/lib/contactHealth.ts",
     "src/lib/conversaEmFoco.ts",
     "src/lib/crmIntegration.ts",
@@ -95122,9 +95125,11 @@
     "src/lib/emailThreadQuery.ts",
     "src/lib/engagementScore.ts",
     "src/lib/errorReporter.ts",
+    "src/lib/escritasRecentes.ts",
     "src/lib/evolutionNotSupported.ts",
     "src/lib/externalProxy.ts",
     "src/lib/fetchAllRows.ts",
+    "src/lib/fichaDaConversa.ts",
     "src/lib/fileSenderIdentity.ts",
     "src/lib/filesPeriod.ts",
     "src/lib/formatDuration.ts",
@@ -95136,6 +95141,7 @@
     "src/lib/instancePauseSeries.ts",
     "src/lib/invokeEdge.ts",
     "src/lib/ipValidation.ts",
+    "src/lib/janelaDeManutencao.ts",
     "src/lib/lazyToast.ts",
     "src/lib/lazyWithRetry.ts",
     "src/lib/localDay.ts",
@@ -95150,11 +95156,7 @@
     "src/lib/mediaVolumeElement.ts",
     "src/lib/mediaVolumeStore.ts",
     "src/lib/mentionText.ts",
-    "src/lib/motion.ts",
-    "src/lib/multiplix-eligibility.ts",
-    "src/lib/multiplix-frase.ts",
-    "src/lib/notificationDedupe.ts",
-    "src/lib/offlineQueue.ts"
+    "src/lib/motion.ts"
    ]
   },
   {
@@ -96367,6 +96369,7 @@
    "agent_stats": {
     "select": [
      "src/hooks/analytics/useGoalNotifications.ts",
+     "src/hooks/gamification/lerAgentStats.ts",
      "src/hooks/gamification/useAgentCelebrations.ts",
      "src/hooks/gamification/useAgentGamification.ts"
     ]
@@ -96901,6 +96904,7 @@
      "src/hooks/sla/useSlaViolations.ts",
      "src/hooks/system/useDiagnosticsData.ts",
      "src/lib/deepLinkContato.ts",
+     "src/lib/fichaDaConversa.ts",
      "src/lib/retry.ts",
      "src/pages/ChatPopup.tsx",
      "src/pages/queue-details/queueMetrics.ts",
@@ -98922,6 +98926,7 @@
      "src/hooks/system/useUserSettings.ts",
      "src/hooks/ui/useOnboarding.ts",
      "src/hooks/ui/useOnboardingChecklist.ts",
+     "src/lib/configuracoesDoUsuario.ts",
      "supabase/functions/sentiment-alert/index.ts"
     ],
     "upsert": [
@@ -117824,6 +117829,10 @@
     "value": "profileId"
    },
    {
+    "file": "src/hooks/system/useAppBootstrap.ts",
+    "value": "rp"
+   },
+   {
     "file": "src/hooks/system/usePushNotifications.ts",
     "value": "denied"
    },
@@ -122899,6 +122908,14 @@
    },
    {
     "file": "src/hooks/system/useAppBootstrap.ts",
+    "text": "depois não pode repor um valor que o usuário acabou de gravar."
+   },
+   {
+    "file": "src/hooks/system/useAppBootstrap.ts",
+    "text": "* Permissao pela matriz do boot — a MESMA regra de `user_has_permission` (user_roles x"
+   },
+   {
+    "file": "src/hooks/system/useAppBootstrap.ts",
     "text": "Sem usuario o cache nao pode guardar dado de sessao anterior."
    },
    {
@@ -123246,6 +123263,10 @@
     "text": "* O prazo é da espera da paleta; não aborta nem repete a chamada de transporte. */"
    },
    {
+    "file": "src/lib/configuracoesDoUsuario.ts",
+    "text": "Quem consome já tem a própria regra de nova tentativa."
+   },
+   {
     "file": "src/lib/contactHealth.ts",
     "text": "responsável está faltando quando o dado apenas não foi consultado."
    },
@@ -123340,6 +123361,14 @@
    {
     "file": "src/lib/fetchAllRows.ts",
     "text": "quem consome sabe se o número é o total ou apenas o que deu para ler."
+   },
+   {
+    "file": "src/lib/fichaDaConversa.ts",
+    "text": "* A leitura conjunta foi recusada de forma permanente (permissão, coluna): não insiste nesta sessão. */"
+   },
+   {
+    "file": "src/lib/fichaDaConversa.ts",
+    "text": "* Valor da ficha para a PRIMEIRA leitura de uma consulta, ou `null` quando ela deve ir ao banco."
    },
    {
     "file": "src/lib/fileSenderIdentity.ts",
@@ -123728,6 +123757,14 @@
    {
     "file": "src/lib/stickerImage.ts",
     "text": "* Navegador que não sabe codificar WebP devolve PNG; isso não pode virar objeto rotulado de webp. */"
+   },
+   {
+    "file": "src/lib/storageSignedUrlBatch.ts",
+    "text": "* Folga antes do vencimento: quem recebe a URL ainda tem tempo de carregar a mídia. */"
+   },
+   {
+    "file": "src/lib/storageSignedUrlBatch.ts",
+    "text": "Caminho que o servidor não devolveu não pode deixar quem pediu esperando para sempre."
    },
    {
     "file": "src/lib/storage_object_reference.ts",
@@ -141409,6 +141446,11 @@
     "value": "1000"
    },
    {
+    "file": "src/hooks/system/useAppBootstrap.ts",
+    "name": "ACESSO_NOVA_TENTATIVA_MS",
+    "value": "60"
+   },
+   {
     "file": "src/hooks/system/useClientErrors.ts",
     "name": "SEM_MENSAGEM",
     "value": "'(sem mensagem)'"
@@ -141939,6 +141981,16 @@
     "value": "2"
    },
    {
+    "file": "src/lib/fichaDaConversa.ts",
+    "name": "LIMITE_POR_LISTA",
+    "value": "200"
+   },
+   {
+    "file": "src/lib/fichaDaConversa.ts",
+    "name": "VALIDADE_MS",
+    "value": "10"
+   },
+   {
     "file": "src/lib/fileSenderIdentity.ts",
     "name": "CONTACT_SENDER_FALLBACK",
     "value": "'Contato'"
@@ -142217,6 +142269,31 @@
     "file": "src/lib/stickerImage.ts",
     "name": "QUALIDADE_WEBP",
     "value": "0.85"
+   },
+   {
+    "file": "src/lib/storageSignedUrlBatch.ts",
+    "name": "JANELA_DO_LOTE_MS",
+    "value": "40"
+   },
+   {
+    "file": "src/lib/storageSignedUrlBatch.ts",
+    "name": "MAXIMO_POR_CHAMADA",
+    "value": "100"
+   },
+   {
+    "file": "src/lib/storageSignedUrlBatch.ts",
+    "name": "FOLGA_ANTES_DE_VENCER",
+    "value": "0.2"
+   },
+   {
+    "file": "src/lib/storageSignedUrlBatch.ts",
+    "name": "MAXIMO_GUARDADO",
+    "value": "1"
+   },
+   {
+    "file": "src/lib/storageSignedUrlBatch.ts",
+    "name": "ESPERA_COMPARTILHADA_MS",
+    "value": "15"
    },
    {
     "file": "src/lib/talkxCsv.ts",
@@ -155579,6 +155656,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/system/useAppBootstrap.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/system/useDiagnosticsData.ts",
     "field": "status",
     "value": "unknown",
@@ -164359,6 +164442,10 @@
    {
     "file": "src/lib/audioPlayerState.ts",
     "line": "export const AUDIO_STATE_TTL_MS = 30 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/configuracoesDoUsuario.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/lib/deployment-update.ts",
@@ -241821,6 +241908,22 @@
     "name": "rejeita entradas com tamanho incorreto ou vazias"
    },
    {
+    "file": "src/lib/__tests__/configuracoesDoUsuario.test.ts",
+    "name": "linha de user_settings compartilhada"
+   },
+   {
+    "file": "src/lib/__tests__/configuracoesDoUsuario.test.ts",
+    "name": "o boot já traz a linha: ninguém consulta de novo"
+   },
+   {
+    "file": "src/lib/__tests__/configuracoesDoUsuario.test.ts",
+    "name": "depois de gravar, a leitura vai ao banco e um boot revalidado não repõe o valor antigo"
+   },
+   {
+    "file": "src/lib/__tests__/configuracoesDoUsuario.test.ts",
+    "name": "a linha de um usuário não serve a outro"
+   },
+   {
     "file": "src/lib/__tests__/contactHealth.test.ts",
     "name": "contactHealth — pesos e campos"
    },
@@ -242983,6 +243086,46 @@
    {
     "file": "src/lib/__tests__/fetchAllRows.test.ts",
     "name": "teto de páginas também é incompleto (trava de segurança)"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "ficha da conversa"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "dez consultas da conversa saem de um pedido"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "sem conversa aberta por ela, cada consulta segue o próprio caminho"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "parte que não veio, lista cortada ou ficha vencida: vai ao banco"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "releitura da mesma consulta nunca usa a ficha"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "gravação %s depois da ficha"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "gravação que começa com a ficha ainda em voo também a descarta"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "recusa permanente desliga a leitura conjunta; falha passageira não"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "gravações vistas no transporte"
+   },
+   {
+    "file": "src/lib/__tests__/fichaDaConversa.test.ts",
+    "name": "leitura não conta; gravação conta por tabela e a resposta passa intacta"
    },
    {
     "file": "src/lib/__tests__/fileSenderIdentity.test.ts",
@@ -246295,6 +246438,34 @@
    {
     "file": "src/lib/__tests__/stickerImage.test.ts",
     "name": "falha no decode é registrada e devolve o original (não é engolida em silêncio)"
+   },
+   {
+    "file": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+    "name": "assinatura de URLs em lote"
+   },
+   {
+    "file": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+    "name": "50 fotos na mesma tela viram uma chamada"
+   },
+   {
+    "file": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+    "name": "a mesma foto em vários pontos da tela, e de novo depois, custa um pedido"
+   },
+   {
+    "file": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+    "name": "assina de novo perto do vencimento, na renovação pedida e quando a foto foi trocada"
+   },
+   {
+    "file": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+    "name": "uma foto negada falha sozinha e não fica guardada"
+   },
+   {
+    "file": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+    "name": "falha da chamada inteira rejeita todos; caminho sem resposta também"
+   },
+   {
+    "file": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+    "name": "na troca de usuário nada é reaproveitado, nem o que ainda estava em voo"
    },
    {
     "file": "src/lib/__tests__/storage_object_reference.test.ts",
@@ -270966,6 +271137,10 @@
    },
    {
     "file": "src/lib/invokeEdge.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/lib/janelaDeManutencao.ts",
     "call": "invoke("
    },
    {
@@ -299311,6 +299486,14 @@
     "limit": "1"
    },
    {
+    "file": "src/lib/fichaDaConversa.ts",
+    "limit": "1"
+   },
+   {
+    "file": "src/lib/fichaDaConversa.ts",
+    "limit": "20"
+   },
+   {
     "file": "src/pages/AdminTelemetriaPage.tsx",
     "limit": "500"
    },
@@ -302341,6 +302524,7 @@
       "compara:src/components/talkx/useWizardAudienceSummary.ts",
       "compara:src/features/talk-me/TalkMeView.tsx",
       "compara:src/hooks/delivery/useUnconfirmedMessages.ts",
+      "compara:src/hooks/system/useAppBootstrap.ts",
       "compara:src/pages/SSOCallback.tsx",
       "compara:src/pages/TwoFactorAuth.tsx",
       "compara:src/pages/VerifyEmail.tsx",
@@ -303752,6 +303936,7 @@
    "owner",
    "postgres",
    "role",
+   "rp",
    "service_role",
    "special_agent",
    "string",
@@ -427841,6 +428026,24 @@
    "lines": 7,
    "doc": "Barrel export for hooks/gamification"
   },
+  "src/hooks/gamification/lerAgentStats.ts": {
+   "path": "src/hooks/gamification/lerAgentStats.ts",
+   "lines": 26,
+   "exports": [
+    "function lerAgentStats"
+   ],
+   "tables": [
+    {
+     "table": "agent_stats",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "agent_stats": [
+     "profile_id"
+    ]
+   }
+  },
   "src/hooks/gamification/levelUtils.ts": {
    "path": "src/hooks/gamification/levelUtils.ts",
    "lines": 18,
@@ -439752,19 +439955,23 @@
   },
   "src/hooks/system/useAppBootstrap.ts": {
    "path": "src/hooks/system/useAppBootstrap.ts",
-   "lines": 162,
+   "lines": 204,
    "exports": [
     "interface AppBootstrapPermission",
     "interface AppBootstrapRolePermission",
     "interface AppBootstrapGlobalSetting",
     "interface AppBootstrapData",
     "const APP_BOOTSTRAP_STALE_TIME_MS",
+    "const ACESSO_NOVA_TENTATIVA_MS",
     "class AppBootstrapError",
     "function appBootstrapQueryKey",
     "function userRolesQueryKey",
     "function myProfileQueryKey",
     "function fetchAppBootstrap",
     "function seedAppBootstrapCaches",
+    "function lerBootDaSessao",
+    "function permissaoNoBoot",
+    "function lerPapeisDaSessao",
     "function useAppBootstrap"
    ],
    "rpc": [
@@ -439778,9 +439985,25 @@
     {
      "name": "APP_BOOTSTRAP_STALE_TIME_MS",
      "value": "1000"
+    },
+    {
+     "name": "ACESSO_NOVA_TENTATIVA_MS",
+     "value": "60"
     }
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "rp"
+   ],
    "rule_comments": [
+    "depois não pode repor um valor que o usuário acabou de gravar.",
+    "* Permissao pela matriz do boot — a MESMA regra de `user_has_permission` (user_roles x",
     "Sem usuario o cache nao pode guardar dado de sessao anterior."
    ],
    "hooks": [
@@ -445486,6 +445709,32 @@
     "* O prazo é da espera da paleta; não aborta nem repete a chamada de transporte. */"
    ]
   },
+  "src/lib/configuracoesDoUsuario.ts": {
+   "path": "src/lib/configuracoesDoUsuario.ts",
+   "lines": 47,
+   "exports": [
+    "type LinhaDeConfiguracoes",
+    "function configuracoesQuery",
+    "function esquecerConfiguracoes"
+   ],
+   "tables": [
+    {
+     "table": "user_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_settings": [
+     "user_id"
+    ]
+   },
+   "rule_comments": [
+    "Quem consome já tem a própria regra de nova tentativa."
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/lib/contactHealth.ts": {
    "path": "src/lib/contactHealth.ts",
    "lines": 145,
@@ -446181,6 +446430,15 @@
    ],
    "doc": "Error reporting de produção sem serviço externo: erros de runtime viram linhas em audit_logs (action 'client_error') via a RPC log_audit_event já existente — INSERT direto é bloqueado por RLS, leitura é admin-only, e o logAudit é silent-fail por design (reportar erro nunca pode gerar erro). Anônimo …"
   },
+  "src/lib/escritasRecentes.ts": {
+   "path": "src/lib/escritasRecentes.ts",
+   "lines": 53,
+   "exports": [
+    "const fetchQueAnotaGravacoes",
+    "function gravouDesde"
+   ],
+   "doc": "Quando cada tabela foi gravada por esta aba, visto na saída dos pedidos à Supabase. Serve às leituras compartilhadas (`fichaDaConversa`): valor guardado antes de uma gravação nunca responde uma leitura feita depois dela. Fica no transporte porque é o único lugar por onde TODA gravação passa — depend …"
+  },
   "src/lib/evolutionNotSupported.ts": {
    "path": "src/lib/evolutionNotSupported.ts",
    "lines": 16,
@@ -446220,6 +446478,46 @@
     "quem consome sabe se o número é o total ou apenas o que deu para ler."
    ],
    "doc": "Percorre **todas** as páginas de uma consulta PostgREST. Por que existe: um `select()` sem `range` devolve só a primeira página (o teto de linhas aplicado pelo PostgREST no projeto — achado A6/A11). Telas que chamam o array devolvido de \"total do período\" então subcontam em silêncio. Aqui a leitura …"
+  },
+  "src/lib/fichaDaConversa.ts": {
+   "path": "src/lib/fichaDaConversa.ts",
+   "lines": 124,
+   "exports": [
+    "type Ficha",
+    "const LIMITE_POR_LISTA",
+    "function abrirFicha",
+    "function daFicha",
+    "function listaInteira"
+   ],
+   "tables": [
+    {
+     "table": "contacts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contacts": [
+     "id"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_POR_LISTA",
+     "value": "200"
+    },
+    {
+     "name": "VALIDADE_MS",
+     "value": "10"
+    }
+   ],
+   "rule_comments": [
+    "* A leitura conjunta foi recusada de forma permanente (permissão, coluna): não insiste nesta sessão. */",
+    "* Valor da ficha para a PRIMEIRA leitura de uma consulta, ou `null` quando ela deve ir ao banco."
+   ],
+   "pagination": [
+    "1",
+    "20"
+   ]
   },
   "src/lib/fileSenderIdentity.ts": {
    "path": "src/lib/fileSenderIdentity.ts",
@@ -446486,6 +446784,17 @@
     "* Validação de IP e CIDR das telas de Segurança (whitelist e bloqueio de IPs).",
     "(no máximo um `::`; no total, até 7 grupos com a compressão).",
     "Com `::`, a compressão representa ao menos um grupo: sobram no máximo 7."
+   ]
+  },
+  "src/lib/janelaDeManutencao.ts": {
+   "path": "src/lib/janelaDeManutencao.ts",
+   "lines": 26,
+   "exports": [
+    "interface RespostaDeManutencao",
+    "function lerJanelaDeManutencao"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/lib/lazyToast.ts": {
@@ -447808,6 +448117,40 @@
     }
    ]
   },
+  "src/lib/storageSignedUrlBatch.ts": {
+   "path": "src/lib/storageSignedUrlBatch.ts",
+   "lines": 129,
+   "exports": [
+    "function obterUrlAssinada",
+    "function limparUrlsAssinadas"
+   ],
+   "params": [
+    {
+     "name": "JANELA_DO_LOTE_MS",
+     "value": "40"
+    },
+    {
+     "name": "MAXIMO_POR_CHAMADA",
+     "value": "100"
+    },
+    {
+     "name": "FOLGA_ANTES_DE_VENCER",
+     "value": "0.2"
+    },
+    {
+     "name": "MAXIMO_GUARDADO",
+     "value": "1"
+    },
+    {
+     "name": "ESPERA_COMPARTILHADA_MS",
+     "value": "15"
+    }
+   ],
+   "rule_comments": [
+    "* Folga antes do vencimento: quem recebe a URL ainda tem tempo de carregar a mídia. */",
+    "Caminho que o servidor não devolveu não pode deixar quem pediu esperando para sempre."
+   ]
+  },
   "src/lib/storage_object_reference.ts": {
    "path": "src/lib/storage_object_reference.ts",
    "lines": 108,
@@ -448522,6 +448865,17 @@
     "rejeita entradas com tamanho incorreto ou vazias"
    ]
   },
+  "src/lib/__tests__/configuracoesDoUsuario.test.ts": {
+   "path": "src/lib/__tests__/configuracoesDoUsuario.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "linha de user_settings compartilhada",
+    "o boot já traz a linha: ninguém consulta de novo",
+    "depois de gravar, a leitura vai ao banco e um boot revalidado não repõe o valor antigo",
+    "a linha de um usuário não serve a outro"
+   ]
+  },
   "src/lib/__tests__/contactHealth.test.ts": {
    "path": "src/lib/__tests__/contactHealth.test.ts",
    "lines": 152,
@@ -449093,6 +449447,23 @@
     "tamanho exato do múltiplo da página também é completo",
     "erro no meio do caminho para a leitura e marca incompleto, preservando o que já veio",
     "teto de páginas também é incompleto (trava de segurança)"
+   ]
+  },
+  "src/lib/__tests__/fichaDaConversa.test.ts": {
+   "path": "src/lib/__tests__/fichaDaConversa.test.ts",
+   "lines": 127,
+   "is_test": true,
+   "tests": [
+    "ficha da conversa",
+    "dez consultas da conversa saem de um pedido",
+    "sem conversa aberta por ela, cada consulta segue o próprio caminho",
+    "parte que não veio, lista cortada ou ficha vencida: vai ao banco",
+    "releitura da mesma consulta nunca usa a ficha",
+    "gravação %s depois da ficha",
+    "gravação que começa com a ficha ainda em voo também a descarta",
+    "recusa permanente desliga a leitura conjunta; falha passageira não",
+    "gravações vistas no transporte",
+    "leitura não conta; gravação conta por tabela e a resposta passa intacta"
    ]
   },
   "src/lib/__tests__/fileSenderIdentity.test.ts": {
@@ -450675,6 +451046,20 @@
     "navegador que devolve PNG no lugar de WebP: fica o arquivo original, sem rótulo errado",
     "imagem sem dimensão decodificável: fica o original",
     "falha no decode é registrada e devolve o original (não é engolida em silêncio)"
+   ]
+  },
+  "src/lib/__tests__/storageSignedUrlBatch.test.ts": {
+   "path": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+   "lines": 99,
+   "is_test": true,
+   "tests": [
+    "assinatura de URLs em lote",
+    "50 fotos na mesma tela viram uma chamada",
+    "a mesma foto em vários pontos da tela, e de novo depois, custa um pedido",
+    "assina de novo perto do vencimento, na renovação pedida e quando a foto foi trocada",
+    "uma foto negada falha sozinha e não fica guardada",
+    "falha da chamada inteira rejeita todos; caminho sem resposta também",
+    "na troca de usuário nada é reaproveitado, nem o que ainda estava em voo"
    ]
   },
   "src/lib/__tests__/storage_object_reference.test.ts": {
@@ -496523,10 +496908,28 @@
   }
  },
  "git": {
-  "sha": "be399679ed25689b4fd81eeff192e0ac5291094e",
+  "sha": "b79f08d30cd90d9c91129b4b4a68ae30f59efd1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b79f08d3",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(desempenho): leitura unica de configuracoes, ficha da conversa e URLs assinadas em lote (#4684)",
+    "files": [
+     "src/hooks/gamification/lerAgentStats.ts",
+     "src/hooks/system/useAppBootstrap.ts",
+     "src/lib/__tests__/configuracoesDoUsuario.test.ts",
+     "src/lib/__tests__/fichaDaConversa.test.ts",
+     "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+     "src/lib/configuracoesDoUsuario.ts",
+     "src/lib/escritasRecentes.ts",
+     "src/lib/fichaDaConversa.ts",
+     "src/lib/janelaDeManutencao.ts",
+     "src/lib/storageSignedUrlBatch.ts"
+    ]
+   },
    {
     "sha": "be399679",
     "date": "2026-12-29",
@@ -497083,20 +497486,6 @@
      "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "9975e74a",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "infra(ci): verificação pesada só quando a mudança a alcança (#4632)",
-    "files": [
-     ".github/actions/escopo/action.yml",
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/db-guard.yml",
-     ".github/workflows/dependency-review.yml",
-     "docs/ci/ARQUITETURA_SEM_DESPERDICIO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -497122,10 +497511,6 @@
    ],
    [
     "supabase/functions/webhook-replay/index.ts",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
     2
    ],
    [
@@ -497177,7 +497562,11 @@
     2
    ],
    [
-    "src/components/payments/PaymentLinksView.tsx",
+    "src/hooks/gamification/lerAgentStats.ts",
+    1
+   ],
+   [
+    "src/hooks/system/useAppBootstrap.ts",
     1
    ]
   ]

@@ -13127,7 +13127,7 @@
    "hooks_exportados": [
     "useAppBootstrap"
    ],
-   "linhas": 162,
+   "linhas": 204,
    "dominio": "hooks/system",
    "tabelas": [],
    "rpcs": [
@@ -13145,7 +13145,7 @@
    "usado_por_arquivos": [
     "src/hooks/system/useUserRole.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/system/useClientErrors.ts",

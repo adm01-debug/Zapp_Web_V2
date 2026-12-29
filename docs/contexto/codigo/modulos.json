@@ -12194,9 +12194,9 @@
   },
   {
    "modulo": "hooks/gamification",
-   "arquivos": 6,
+   "arquivos": 7,
    "testes": 3,
-   "linhas": 724,
+   "linhas": 750,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14114,7 +14114,7 @@
    "modulo": "hooks/system",
    "arquivos": 46,
    "testes": 24,
-   "linhas": 6665,
+   "linhas": 6707,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16256,9 +16256,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 138,
+   "arquivos": 143,
    "testes": 0,
-   "linhas": 13117,
+   "linhas": 13496,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16360,6 +16360,7 @@
      "contacts",
      "profiles",
      "security_alerts",
+     "user_settings",
      "whatsapp_connections"
     ],
     "rpcs": [
@@ -16514,7 +16515,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 133,
+   "testes": 136,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

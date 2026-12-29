@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2691,
- "arestas": 9535,
+ "nos": 2697,
+ "arestas": 9552,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 528
+   "importado_por": 533
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 252
+   "importado_por": 253
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -145,15 +145,15 @@
    "importado_por": 42
   },
   {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 42
+  },
+  {
    "arquivo": "supabase/functions/_shared/request-contracts.ts",
    "importado_por": 42
   },
   {
    "arquivo": "src/hooks/chat/useRealtimeMessages.ts",
-   "importado_por": 40
-  },
-  {
-   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 40
   },
   {
@@ -505,6 +505,7 @@
   "src/hooks/dashboard/index.ts",
   "src/hooks/evolution/index.ts",
   "src/hooks/gamification/index.ts",
+  "src/hooks/gamification/lerAgentStats.ts",
   "src/hooks/gmail/index.ts",
   "src/hooks/groups/index.ts",
   "src/hooks/inbox/index.ts",
@@ -529,8 +530,11 @@
   "src/lib/calls/MediaTransport.ts",
   "src/lib/calls/WhatsAppCallEngine.ts",
   "src/lib/chartColors.ts",
+  "src/lib/fichaDaConversa.ts",
+  "src/lib/janelaDeManutencao.ts",
   "src/lib/mentionText.ts",
   "src/lib/runGuard.ts",
+  "src/lib/storageSignedUrlBatch.ts",
   "src/lib/zappSchemas.ts",
   "src/segments/segmentRules.ts",
   "src/services/crm/singu-adapter.ts",

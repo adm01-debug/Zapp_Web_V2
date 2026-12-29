@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be399679ed` · branch `main` · 2026-12-29 09:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b79f08d30c` · branch `main` · 2026-12-29 09:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `agent`, `anon`, `boolean`, `bwp`, `customer`, `customers_own`, `denied`, `granted`, `intermediary`, `leader`, `next`, `owner`, `postgres`, `role`, `service_role`, `special_agent`, `string`, `supervisor`, `unknown`, `value`, `vendor`
+`admin`, `agent`, `anon`, `boolean`, `bwp`, `customer`, `customers_own`, `denied`, `granted`, `intermediary`, `leader`, `next`, `owner`, `postgres`, `role`, `rp`, `service_role`, `special_agent`, `string`, `supervisor`, `unknown`, `value`, `vendor`
 
 - Tabelas de perfil/permissão: `user_roles`, `queue_members`, `permissions`, `role_permissions`, `team_conversation_members`, `multiplix_audience_members`
 - Colunas de perfil: `profiles.role` (text DEFAULT 'agent'), `user_roles.role` (app_role NOT NULL), `whatsapp_groups.is_admin` (boolean | null), `role_permissions.role` (Database["public"]["Enums"]["app_role"] not null), `department_invitations.role` (text NOT NULL DEFAULT 'agent'), `acesso_papeis.papel` (text not null check (length(btrim(papel)) between 1 and 120)), `tarefa_papeis_vagos.papel` (text not null)

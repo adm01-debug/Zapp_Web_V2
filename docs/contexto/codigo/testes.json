@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3197,
+ "total": 3200,
  "por_tipo": {
   "contrato": 124,
   "e2e": 83,
   "pytest": 3,
   "qa": 10,
-  "unit": 2884
+  "unit": 2887
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2411
+   "arquivos": 2414
   },
   {
    "padrao": "outro",
@@ -23057,6 +23057,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/__tests__/configuracoesDoUsuario.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/hooks/system/useAppBootstrap.ts",
+    "src/lib/configuracoesDoUsuario.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/__tests__/contactHealth.test.ts",
    "tipo": "unit",
    "linhas": 152,
@@ -23300,6 +23310,17 @@
     "src/lib/fetchAllRows.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/fichaDaConversa.test.ts",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "src/lib/escritasRecentes.ts",
+    "src/lib/fichaDaConversa.ts",
+    "src/lib/queryClient.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/lib/__tests__/fileSenderIdentity.test.ts",
@@ -23974,6 +23995,15 @@
    "linhas": 68,
    "testa": [
     "src/lib/storage_object_reference.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "src/lib/storageSignedUrlBatch.ts"
    ],
    "casos": 6
   },
@@ -30560,7 +30590,7 @@
   "src/hooks/sticker-picker/useStickerPicker.ts": 5,
   "src/hooks/storage/useResolvedStorageUrl.ts": 2,
   "src/hooks/system/index.ts": 1,
-  "src/hooks/system/useAppBootstrap.ts": 1,
+  "src/hooks/system/useAppBootstrap.ts": 2,
   "src/hooks/system/useCRMIntegrationEnabled.ts": 1,
   "src/hooks/system/useCRUD.ts": 1,
   "src/hooks/system/useClientErrors.ts": 1,
@@ -30712,6 +30742,7 @@
   "src/lib/chunkReload.ts": 3,
   "src/lib/clipboard.ts": 2,
   "src/lib/cnpjUtils.ts": 1,
+  "src/lib/configuracoesDoUsuario.ts": 1,
   "src/lib/contactHealth.ts": 1,
   "src/lib/conversaEmFoco.ts": 2,
   "src/lib/crmIntegration.ts": 1,
@@ -30738,8 +30769,10 @@
   "src/lib/emailThreadQuery.ts": 6,
   "src/lib/engagementScore.ts": 1,
   "src/lib/errorReporter.ts": 1,
+  "src/lib/escritasRecentes.ts": 1,
   "src/lib/externalProxy.ts": 1,
   "src/lib/fetchAllRows.ts": 1,
+  "src/lib/fichaDaConversa.ts": 1,
   "src/lib/fileSenderIdentity.ts": 6,
   "src/lib/filesPeriod.ts": 3,
   "src/lib/formatDuration.ts": 1,
@@ -30786,7 +30819,7 @@
   "src/lib/postgrestFilters.ts": 1,
   "src/lib/productName.ts": 5,
   "src/lib/quarantineStore.ts": 3,
-  "src/lib/queryClient.ts": 2,
+  "src/lib/queryClient.ts": 3,
   "src/lib/queryRetry.ts": 1,
   "src/lib/rascunhoDeepLink.ts": 2,
   "src/lib/rascunhoExterno.ts": 2,
@@ -30810,6 +30843,7 @@
   "src/lib/slaTimeline.ts": 2,
   "src/lib/speed-insights.ts": 1,
   "src/lib/stickerImage.ts": 1,
+  "src/lib/storageSignedUrlBatch.ts": 1,
   "src/lib/storage_object_reference.ts": 3,
   "src/lib/storage_object_upload.ts": 1,
   "src/lib/supabaseHelpers.ts": 3,

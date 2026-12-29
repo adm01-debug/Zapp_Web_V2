@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 245,
+ "total": 250,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 181,
+  "lib": 186,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -920,7 +920,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 482,
+   "usado_por": 487,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -1046,7 +1046,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 38,
+   "usado_por": 40,
    "usado_por_modulos": [
     "components/admin",
     "components/automations",
@@ -1068,6 +1068,7 @@
     "hooks/system",
     "hooks/team-chat",
     "integrations/supabase",
+    "lib",
     "pages",
     "pages/queue-details",
     "services",
@@ -2535,6 +2536,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/configuracoesDoUsuario.ts",
+   "camada": "lib",
+   "exports": [
+    "LinhaDeConfiguracoes",
+    "configuracoesQuery",
+    "esquecerConfiguracoes"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "tabelas": [
+    "user_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@tanstack/react-query"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks/system"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/contactHealth.ts",
    "camada": "lib",
    "exports": [
@@ -3305,6 +3335,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/escritasRecentes.ts",
+   "camada": "lib",
+   "exports": [
+    "fetchQueAnotaGravacoes",
+    "gravouDesde"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/evolutionNotSupported.ts",
    "camada": "lib",
    "exports": [
@@ -3399,6 +3453,35 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/fichaDaConversa.ts",
+   "camada": "lib",
+   "exports": [
+    "Ficha",
+    "LIMITE_POR_LISTA",
+    "abrirFicha",
+    "daFicha",
+    "listaInteira"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "tabelas": [
+    "contacts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@tanstack/react-query"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/fileSenderIdentity.ts",
@@ -3782,6 +3865,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/janelaDeManutencao.ts",
+   "camada": "lib",
+   "exports": [
+    "RespostaDeManutencao",
+    "lerJanelaDeManutencao"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/journey/health.ts",
    "camada": "lib",
    "exports": [
@@ -4163,7 +4268,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 237,
+   "usado_por": 238,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -5005,15 +5110,17 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 10,
    "usado_por_modulos": [
     "hooks/auth",
+    "hooks/gamification",
     "hooks/inbox",
     "hooks/integrations",
+    "hooks/system",
     "lib",
     "providers"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -5033,7 +5140,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "lib"
    ],
@@ -5876,6 +5983,28 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/storageSignedUrlBatch.ts",
+   "camada": "lib",
+   "exports": [
+    "limparUrlsAssinadas",
+    "obterUrlAssinada"
+   ],
+   "export_default": null,
+   "linhas": 129,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/supabaseHelpers.ts",

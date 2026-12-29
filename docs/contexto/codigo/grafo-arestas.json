@@ -10192,6 +10192,11 @@
    "src/hooks/gamification/useAgentGamification.ts",
    "src/hooks/gamification/useLeaderboard.ts"
   ],
+  "src/hooks/gamification/lerAgentStats.ts": [
+   "src/hooks/gamification/types.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/queryClient.ts"
+  ],
   "src/hooks/gamification/useAgentCelebrations.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/gamification/types.ts",
@@ -11094,6 +11099,8 @@
   "src/hooks/system/useAppBootstrap.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/configuracoesDoUsuario.ts",
+   "src/lib/queryClient.ts",
    "src/services/role.service.ts"
   ],
   "src/hooks/system/useCRMIntegrationEnabled.ts": [
@@ -11630,6 +11637,11 @@
    "src/lib/openContactChat.ts",
    "src/services/contact.service.ts"
   ],
+  "src/lib/configuracoesDoUsuario.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/queryClient.ts"
+  ],
   "src/lib/crmIntegration.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/invokeEdge.ts"
@@ -11675,6 +11687,14 @@
   "src/lib/externalProxy.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/lib/fichaDaConversa.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/escritasRecentes.ts",
+   "src/lib/logger.ts",
+   "src/lib/queryClient.ts",
+   "src/lib/queryRetry.ts"
+  ],
   "src/lib/fileSenderIdentity.ts": [
    "src/lib/avatar-colors.ts"
   ],
@@ -11689,6 +11709,10 @@
   "src/lib/invokeEdge.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/lib/janelaDeManutencao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/queryClient.ts"
   ],
   "src/lib/journey/mappers.ts": [
    "src/lib/calls/callStatus.ts",
@@ -11803,6 +11827,9 @@
   ],
   "src/lib/stickerImage.ts": [
    "src/lib/logger.ts"
+  ],
+  "src/lib/storageSignedUrlBatch.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/storage_object_upload.ts": [
    "src/integrations/supabase/client.ts",

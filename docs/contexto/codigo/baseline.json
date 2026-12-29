@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be399679ed25689b4fd81eeff192e0ac5291094e",
+  "commit": "b79f08d30cd90d9c91129b4b4a68ae30f59efd1f",
   "branch": "main",
-  "data_commit": "2026-12-29T05:40:35-03:00",
+  "data_commit": "2026-12-29T05:40:39-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b79f08d3",
+    "data": "2026-12-29",
+    "assunto": "feat(desempenho): leitura unica de configuracoes, ficha da conversa e URLs assinadas em lote (#4684)"
+   },
    {
     "sha": "be399679",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "3f92e3aa",
     "data": "2026-12-27",
     "assunto": "fix(edge): libera no CORS os três endereços em que o app abre (#4586)"
-   },
-   {
-    "sha": "e3bf800f",
-    "data": "2026-12-27",
-    "assunto": "feat(chat): segura recarga automatica com texto digitado no compositor (#4372)"
    }
   ],
-  "arquivos_mudados_7d": 690,
+  "arquivos_mudados_7d": 700,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 160
+    "mudancas": 159
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 137
+    "mudancas": 140
    },
    {
     "pasta": "src/components/settings",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15730,
-  "arquivos_codigo": 5795,
-  "linhas_codigo": 1064405,
+  "arquivos_total": 15739,
+  "arquivos_codigo": 5804,
+  "linhas_codigo": 1065122,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1322,
   "cron_jobs": 57,
-  "testes": 3197,
+  "testes": 3200,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -791,8 +791,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1231,
-   "linhas": 194479
+   "arquivos": 1232,
+   "linhas": 194547
   },
   "src/i18n": {
    "arquivos": 2,
@@ -803,8 +803,8 @@
    "linhas": 20351
   },
   "src/lib": {
-   "arquivos": 347,
-   "linhas": 44592
+   "arquivos": 355,
+   "linhas": 45241
   },
   "src/main.tsx": {
    "arquivos": 1,

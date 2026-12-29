@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5127)",
+   "TypeScript (5136)",
    "Markdown (4081)",
    "SQL (3233)",
    "JSON (1945)",
@@ -2003,11 +2003,11 @@
     "arquivos": 11
    },
    {
-    "host": "evolution.test",
-    "arquivos": 10
+    "host": "x.supabase.co",
+    "arquivos": 11
    },
    {
-    "host": "x.supabase.co",
+    "host": "evolution.test",
     "arquivos": 10
    },
    {

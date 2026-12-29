@@ -1861,7 +1861,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1860
+   "arquivos_puxados": 1861
   },
   {
    "protegida": false,
@@ -2082,7 +2082,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 64
   },
   {
    "protegida": true,
@@ -2166,7 +2166,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,
@@ -2258,7 +2258,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -2346,7 +2346,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 71
+   "arquivos_puxados": 74
   },
   {
    "protegida": true,
@@ -2446,7 +2446,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 73
+   "arquivos_puxados": 76
   },
   {
    "protegida": false,
@@ -3181,7 +3181,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 547
+   "arquivos_puxados": 550
   },
   {
    "protegida": false,
@@ -3678,7 +3678,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 145
+   "arquivos_puxados": 148
   },
   {
    "protegida": true,
@@ -3835,7 +3835,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 131
+   "arquivos_puxados": 134
   },
   {
    "protegida": false,
@@ -4344,7 +4344,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 114
   },
   {
    "id": "agents",
@@ -4450,7 +4450,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 96
   },
   {
    "id": "ai-usage",
@@ -4925,7 +4925,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "id": "contacts",
@@ -5193,7 +5193,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 269
+   "arquivos_puxados": 272
   },
   {
    "id": "copilot-retention",
@@ -5269,7 +5269,7 @@
     "group",
     "supervisor"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 59
   },
   {
    "id": "crm360",
@@ -5368,7 +5368,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 86
   },
   {
    "id": "dashboard",
@@ -5605,7 +5605,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 229
+   "arquivos_puxados": 232
   },
   {
    "id": "diagnostics",
@@ -5800,7 +5800,7 @@
     "supervisor",
     "toolbar"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 118
   },
   {
    "id": "evolution-monitor",
@@ -6913,7 +6913,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 777
+   "arquivos_puxados": 780
   },
   {
    "id": "integrations",
@@ -7006,7 +7006,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 80
   },
   {
    "id": "knowledge",
@@ -7973,7 +7973,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 582
+   "arquivos_puxados": 585
   },
   {
    "id": "omnichannel",
@@ -8080,7 +8080,7 @@
     "group",
     "supervisor"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 60
   },
   {
    "id": "performance",
@@ -8624,7 +8624,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 128
+   "arquivos_puxados": 129
   },
   {
    "id": "sentiment",
@@ -8872,7 +8872,7 @@
     "toolbar",
     "user"
    ],
-   "arquivos_puxados": 191
+   "arquivos_puxados": 192
   },
   {
    "id": "sla",
@@ -9096,7 +9096,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 136
+   "arquivos_puxados": 139
   },
   {
    "id": "talkx",
@@ -9461,7 +9461,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 338
+   "arquivos_puxados": 341
   },
   {
    "id": "talkx-kit",
@@ -11324,7 +11324,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1755
+   "arquivos_puxados": 1756
   },
   {
    "id": "team-chat",
@@ -11914,7 +11914,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 144
   },
   {
    "id": "wa-flows",
@@ -12042,7 +12042,7 @@
     "alert",
     "supervisor"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 80
   },
   {
    "id": "wallet",
