@@ -21,6 +21,12 @@ const mocks = vi.hoisted(() => ({
   dragOverlay: { current: null as null | boolean },
 }));
 
+// E028: o ChatPanel lê a identidade do atendente pelo AuthProvider; estes testes
+// montam o painel isolado, então a sessão vem de um dublê fixo.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ profile: { id: 'profile-dono' }, session: null }),
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     // useConversationActions (favoritos/adiamento no ChatPanel) lê o usuário ao montar.

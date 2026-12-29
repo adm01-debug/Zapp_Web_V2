@@ -221,6 +221,11 @@ function msg(over: Partial<Message> = {}): Message {
   } as Message;
 }
 
+// E028: toda falha deste arquivo é do atendente logado (senão o aviso a descarta por autor).
+function msgDoAtendente(over: Partial<Message> = {}): Message {
+  return msg({ agent_id: 'profile-dono', type: 'text', ...over });
+}
+
 function renderPanel(messages: Message[], onSendMessage: (content: string) => void = vi.fn()) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
@@ -245,8 +250,8 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
     renderPanel(
       [
         msg({ id: 'q1', status: 'sending', content: 'na fila' }),
-        msg({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
-        msg({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
+        msgDoAtendente({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
+        msgDoAtendente({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
         msg({ id: 'ok', status: 'delivered', content: 'entregue' }),
       ],
       onSendMessage,
@@ -263,7 +268,7 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
   it('com busca ativa, clicar na pílula não altera os realces da busca', async () => {
     renderPanel([
       msg({ id: 's1', status: 'delivered', content: 'resultado da busca' }),
-      msg({ id: 'f1', status: 'failed', content: 'falhou', created_at: '2026-10-11T10:00:01.000Z' }),
+      msgDoAtendente({ id: 'f1', status: 'failed', content: 'falhou', created_at: '2026-10-11T10:00:01.000Z' }),
     ]);
 
     // A área avisa a busca ativa pelo mesmo canal do painel real.
@@ -288,8 +293,8 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
 
   it('clicar na pílula de falha realça a primeira mensagem naquele estado', () => {
     renderPanel([
-      msg({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
-      msg({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
+      msgDoAtendente({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
+      msgDoAtendente({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
     ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Ir para a primeira mensagem com falha (2)' }));
@@ -303,7 +308,7 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
   it('pilula na fila foca mensagem com claim invalido (mesma regua do resumo)', () => {
     renderPanel([
       msg({ id: 'q1', status: 'sending', delivery_claimed_at: 'nao-data' }),
-      msg({ id: 'f1', status: 'failed', content: 'x', created_at: '2026-10-11T10:00:01.000Z' }),
+      msgDoAtendente({ id: 'f1', status: 'failed', content: 'x', created_at: '2026-10-11T10:00:01.000Z' }),
     ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Ir para a primeira mensagem na fila (1)' }));
@@ -314,7 +319,7 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
   it('"Dispensar" esconde o aviso mas mantém o resumo da fila', async () => {
     renderPanel([
       msg({ id: 'q1', status: 'sending' }),
-      msg({ id: 'f1', status: 'failed', content: 'oi', created_at: '2026-10-11T10:00:01.000Z' }),
+      msgDoAtendente({ id: 'f1', status: 'failed', content: 'oi', created_at: '2026-10-11T10:00:01.000Z' }),
     ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Dispensar' }));
