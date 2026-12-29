@@ -582,6 +582,7 @@
     "useSincronizarPromessas",
     "useSipClient",
     "useSipConnection",
+    "useSituacaoDoDepartamento",
     "useSlaAlertPreferences",
     "useSmartTemplates",
     "useSpeechToText",
@@ -1253,6 +1254,7 @@
     "useSincronizarPromessas",
     "useSipClient",
     "useSipConnection",
+    "useSituacaoDoDepartamento",
     "useSlaAlertPreferences",
     "useSmartTemplates",
     "useSpeechToText",
@@ -1571,6 +1573,7 @@
     "ai_utility_health",
     "app_bootstrap",
     "archive_talkx_template",
+    "archive_team_conversation",
     "assume_conversation",
     "can_delete_contacts",
     "close_conversation_atomic",
@@ -1682,12 +1685,14 @@
     "set_conversation_status",
     "set_conversations_status",
     "set_default_whatsapp_connection",
+    "set_department_active",
     "set_department_whatsapp_config",
     "set_team_member_pref",
     "set_team_member_role",
     "sincronizar_promessas_da_memoria",
     "skill_based_assign",
     "sla_first_response_metrics",
+    "soft_delete_team_message",
     "talk_me_claim",
     "talk_me_list_pending_messages",
     "talk_me_list_queues",
@@ -1867,7 +1872,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1865
+   "arquivos_puxados": 1866
   },
   {
    "protegida": false,
@@ -4260,6 +4265,7 @@
     "useRef",
     "useResolvedStorageUrl",
     "useRetencaoLgpd",
+    "useSituacaoDoDepartamento",
     "useState",
     "useSyncExternalStore",
     "useTarefasAgendadas",
@@ -4295,6 +4301,7 @@
     "useReducedMotion",
     "useResolvedStorageUrl",
     "useRetencaoLgpd",
+    "useSituacaoDoDepartamento",
     "useTarefasAgendadas",
     "useTeamAlertsPreference",
     "useToast",
@@ -4325,6 +4332,7 @@
     "get_inbox_contact_summaries",
     "list_multiplix_dead_letters",
     "log_audit_event",
+    "set_department_active",
     "user_has_permission"
    ],
    "edges": [
@@ -4350,7 +4358,7 @@
     "tablist",
     "tabpanel"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 116
   },
   {
    "id": "agents",
@@ -10107,6 +10115,7 @@
     "useSincronizarPromessas",
     "useSipClient",
     "useSipConnection",
+    "useSituacaoDoDepartamento",
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
@@ -10743,6 +10752,7 @@
     "useSincronizarPromessas",
     "useSipClient",
     "useSipConnection",
+    "useSituacaoDoDepartamento",
     "useSmartTemplates",
     "useSpeechToText",
     "useSpeedToLead",
@@ -11047,6 +11057,7 @@
     "ai_utility_health",
     "app_bootstrap",
     "archive_talkx_template",
+    "archive_team_conversation",
     "assume_conversation",
     "can_delete_contacts",
     "close_conversation_atomic",
@@ -11156,12 +11167,14 @@
     "set_conversation_status",
     "set_conversations_status",
     "set_default_whatsapp_connection",
+    "set_department_active",
     "set_department_whatsapp_config",
     "set_team_member_pref",
     "set_team_member_role",
     "sincronizar_promessas_da_memoria",
     "skill_based_assign",
     "sla_first_response_metrics",
+    "soft_delete_team_message",
     "talk_me_claim",
     "talk_me_list_pending_messages",
     "talk_me_list_queues",
@@ -11336,7 +11349,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1760
+   "arquivos_puxados": 1761
   },
   {
    "id": "team-chat",
@@ -11546,6 +11559,7 @@
    "rpcs": [
     "accept_department_invite",
     "add_department_member",
+    "archive_team_conversation",
     "create_department_invite",
     "create_team_group_conversation",
     "delete_department_invite",
@@ -11574,6 +11588,7 @@
     "set_department_whatsapp_config",
     "set_team_member_pref",
     "set_team_member_role",
+    "soft_delete_team_message",
     "toggle_team_reaction",
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership"

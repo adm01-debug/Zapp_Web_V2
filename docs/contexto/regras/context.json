@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d93a745a175986d77f5cd0312098b99ff2e6cee8",
+  "sha": "e840be8388d514b7cc624a231d74b085203130ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 14:23 UTC",
-  "files_total": 15620,
-  "code_files": 9025,
-  "code_lines": 1358848
+  "generated_at": "2026-12-29 15:59 UTC",
+  "files_total": 15628,
+  "code_files": 9032,
+  "code_lines": 1359910
  },
  "version": "1.3.2",
- "facts_hash": "b04ec85325997693",
+ "facts_hash": "92ffbeffff776f29",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,9 +373,9 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3234,
-   ".tsx": 2775,
-   ".ts": 2371,
-   ".mjs": 519,
+   ".tsx": 2776,
+   ".ts": 2372,
+   ".mjs": 524,
    ".py": 125,
    ".cjs": 19,
    ".js": 9,
@@ -44977,7 +44977,40 @@
     "raises": [],
     "tables": []
    },
+   "set_department_active": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "archive_team_conversation": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "soft_delete_team_message": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -90781,6 +90814,10 @@
     "file": "src/hooks/admin/useSearchInsights.ts"
    },
    {
+    "name": "useSituacaoDoDepartamento",
+    "file": "src/hooks/admin/useSituacaoDoDepartamento.ts"
+   },
+   {
     "name": "useSupervisorQueue",
     "file": "src/hooks/admin/useSupervisorQueue.ts"
    },
@@ -93955,8 +93992,8 @@
   },
   {
    "module": "scripts",
-   "files": 529,
-   "lines": 112063,
+   "files": 534,
+   "lines": 112834,
    "tables": [
     "a",
     "alem_do_limite",
@@ -94011,6 +94048,7 @@
     "gerar.unit.mjs: AppRoutes, useContacts, depois, normal, AuthRoutes",
     "a11y-button-name-ratchet.mjs: readTagEnd, listSourceFiles, scanFile, scanAll, runRatchet, main",
     "a11y-button-name-ratchet.unit.mjs: IconButton, SearchSelect, TabsDemo, TabsDemo, IconButton, IconButton",
+    "a11y-focus-outline-ratchet.mjs: normalizeEol, normalizeWhitespace, isOutOfScope, detectFocusOutlineViolations, scanFile, scanAll",
     "actions-kpi.mjs: duracaoMinutos, runsNaJanela, agregar, paginaTemMais, maisLentos, tabela",
     "aplicar-perimetro.mjs: planejar",
     "audit-prod.mjs: parseAuditText, evaluate, validarRelatorio, lerStatusColetor, main",
@@ -94034,17 +94072,16 @@
     "complete-system-features-doc.unit.mjs: secoesFaltantes, funcoesFaltantes, arquivosCitadosInexistentes",
     "db-inventory-doc.unit.mjs: DOC, CATALOGO, DIRS_PRODUTO, DIRS_FERRAMENTA, DIRS, LIMITE_ESPELHO",
     "e2e-rede-fechada.unit.mjs: violacoes",
+    "e2e-teardown.mjs: VARIAVEIS_NECESSARIAS, RPC_PADRAO, limparFixture, principal",
     "edge-coverage-authz.unit.mjs: MIN_LINE_COVERAGE_PCT, HELPERS, TEST_FILES, TESTES_AUTH_FORA_DA_MEDICAO, SHARED_DIR_REL, TESTS_DIR_REL",
+    "edges-sem-caller.unit.mjs: ARQUIVO_NAO_CHAMADOR, edgesDoRepositorio, corpusDeChamadores, edgesPublicasNoConfig, edgesPorSegredoVault, citacoesDeEdge",
     "fila-merge.mjs: erroTransitorio, checksObrigatorios, estadoDoCheck, classificar, decidir, confirmarCandidato",
     "freio-atualizacoes.mjs: TENTATIVAS_MAX, ehAtualizacao, ehProtegido, ordenar, planejar, executar",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, montarMatriz, renderizar, main",
     "github-settings-guard.mjs: strictDispensado, assinaturaDe",
     "ia-metas-qualidade-docs.unit.mjs: cumpridasSemMedicao",
     "implicit-any-ratchet.mjs: assertUsableCompilerResult, runTsc, runRatchet, main",
-    "inventario-rotas.unit.mjs: AppRoutes, AView, BView, Sumida, ViewRouter, NavigationService",
-    "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta",
-    "lint-ratchet.mjs: createBaseline, stripVolatilePosition, compareBaseline, stagedLintableFiles, stagedRemovedFiles, changedLintableFiles",
-    "mapa-bundle-raw-doc.unit.mjs: DOC, VITE_CONFIG, BUDGET, CARREGADOR, numeroPtBr, comPontos"
+    "inventario-rotas.unit.mjs: AppRoutes, AView, BView, Sumida, ViewRouter, NavigationService"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -94111,6 +94148,8 @@
     "scripts/ci/a11y-audit-fora-da-automacao.unit.mjs",
     "scripts/ci/a11y-button-name-ratchet.mjs",
     "scripts/ci/a11y-button-name-ratchet.unit.mjs",
+    "scripts/ci/a11y-focus-outline-ratchet.mjs",
+    "scripts/ci/a11y-focus-outline-ratchet.unit.mjs",
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/actions-kpi.unit.mjs",
     "scripts/ci/ai-context-generator.unit.mjs",
@@ -94174,9 +94213,7 @@
     "scripts/ci/confirm-hash.unit.mjs",
     "scripts/ci/contexto-indice.unit.mjs",
     "scripts/ci/contexto-publicacao.unit.mjs",
-    "scripts/ci/crm-integration-contract.unit.mjs",
-    "scripts/ci/csat-nota-nao-reabre-conversa.unit.mjs",
-    "scripts/ci/dashboard-contact-counts-myactive.unit.mjs"
+    "scripts/ci/crm-integration-contract.unit.mjs"
    ]
   },
   {
@@ -94294,7 +94331,7 @@
   {
    "module": "src/components",
    "files": 2554,
-   "lines": 431227,
+   "lines": 431427,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94644,8 +94681,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1236,
-   "lines": 194896,
+   "files": 1238,
+   "lines": 194987,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -94799,6 +94836,7 @@
     "useReparoAudios.ts: ReparoAudiosConferencia, ReparoAudiosExecucao, ReparoAudiosFim, ReparoAudiosResultado, mapReparoAudios, mensagemDeRecusa",
     "useSaudeSistema.ts: EstadoEdge, StatusEdge, SaudeEdge, MetricasEdge, mensagemDeRecusa, lerAmostraPrometheus",
     "useSearchInsights.ts: SearchInsightsPeriod, SEARCH_INSIGHTS_PERIODS, DEFAULT_SEARCH_INSIGHTS_PERIOD, SearchInsights, searchInsightsQueryKey, SearchInsightsError",
+    "useSituacaoDoDepartamento.ts: SituacaoDoDepartamento, useSituacaoDoDepartamento",
     "useSupervisorQueue.ts: OPEN_CONVERSATION_STATUSES, SUPERVISOR_PAGE_SIZE, DEFAULT_REFRESH_MS, SupervisorQueueRow, SupervisorQueueSummary, UseSupervisorQueueOptions",
     "useSupervisorQueueActions.ts: SupervisorQueueActions, useSupervisorQueueActions",
     "useTarefaTimesDp.ts: DEPARA_QUERY_KEY, LIMITE_DE_LINHAS, DeParaDeDepartamento, OrigemEmUso, EntradaDeDePara, DeParaDeDepartamentos",
@@ -94821,8 +94859,7 @@
     "usePerformanceOptimizations.ts: usePerformanceMetrics, useThrottledCallback, useIdleCallback, useIntersectionObserver, useMemoryPressure, useNetworkStatus",
     "usePerformanceSnapshots.ts: PerformanceSnapshot, usePerformanceSnapshots",
     "useQueueGoalAlerts.ts: QUEUE_GOAL_ALERTS_INTERVAL_MS, QUEUE_GOAL_ALERTS_STORAGE_KEY, useQueueGoalAlerts",
-    "useRealtimeDashboard.ts: RealtimeMetric, RealtimeDashboardState, RealtimeDashboardScope, useRealtimeDashboard",
-    "useRecentAnalyses.ts: RecentAnalysis, useRecentAnalyses, InsightPeriod, AIInsights, useAIInsights"
+    "useRealtimeDashboard.ts: RealtimeMetric, RealtimeDashboardState, RealtimeDashboardScope, useRealtimeDashboard"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -98840,9 +98877,6 @@
     "select": [
      "src/hooks/team-chat/useTeamChatMutations.ts",
      "src/hooks/team-chat/useTeamConversations.ts"
-    ],
-    "delete": [
-     "src/hooks/team-chat/useTeamChatMutations.ts"
     ]
    },
    "team_message_mentions": {
@@ -98872,9 +98906,6 @@
      "src/components/team-chat/__tests__/useTeamChatPanel.search-antigas.test.tsx"
     ],
     "insert": [
-     "src/hooks/team-chat/useTeamChatMutations.ts"
-    ],
-    "delete": [
      "src/hooks/team-chat/useTeamChatMutations.ts"
     ],
     "update": [
@@ -101968,6 +101999,9 @@
    "archive_talkx_template": [
     "src/hooks/integrations/useTalkXTemplates.ts"
    ],
+   "archive_team_conversation": [
+    "src/hooks/team-chat/useTeamChatMutations.ts"
+   ],
    "assume_conversation": [
     "src/hooks/chat/useConversationActions.ts"
    ],
@@ -102792,6 +102826,9 @@
    "set_default_whatsapp_connection": [
     "src/hooks/inbox/useConnectionsManager.ts"
    ],
+   "set_department_active": [
+    "src/hooks/admin/useSituacaoDoDepartamento.ts"
+   ],
    "set_department_whatsapp_config": [
     "src/hooks/team-chat/useDepartmentManagement.ts"
    ],
@@ -102818,6 +102855,9 @@
    ],
    "sla_first_response_metrics": [
     "src/hooks/sla/useSLAMetrics.ts"
+   ],
+   "soft_delete_team_message": [
+    "src/hooks/team-chat/useTeamChatMutations.ts"
    ],
    "store_gmail_tokens": [
     "supabase/functions/_shared/gmail-helpers.ts",
@@ -103106,6 +103146,9 @@
    ],
    "edge-a": [
     "scripts/ci/inventario-rotas.unit.mjs"
+   ],
+   "edge-com-caller": [
+    "scripts/ci/edges-sem-caller.unit.mjs"
    ],
    "elevenlabs-scribe-token": [
     "src/components/inbox/RealtimeTranscription.tsx",
@@ -109115,6 +109158,14 @@
     "msg": "Valor ausente para ${arg}."
    },
    {
+    "file": "scripts/ci/a11y-focus-outline-ratchet.mjs",
+    "msg": "Argumento desconhecido: ${arg}"
+   },
+   {
+    "file": "scripts/ci/a11y-focus-outline-ratchet.mjs",
+    "msg": "Valor ausente para ${arg}."
+   },
+   {
     "file": "scripts/ci/actions-kpi.mjs",
     "msg": "${metodo} ${caminho} -> ${r.status}"
    },
@@ -109527,6 +109578,18 @@
     "msg": "R1_SKIP"
    },
    {
+    "file": "scripts/ci/e2e-teardown.mjs",
+    "msg": "RPC ${rpc} recusada (HTTP ${resposta.status})"
+   },
+   {
+    "file": "scripts/ci/e2e-teardown.mjs",
+    "msg": "login do usuario de teste nao devolveu access_token"
+   },
+   {
+    "file": "scripts/ci/e2e-teardown.mjs",
+    "msg": "login do usuario de teste recusado (HTTP ${login.status})"
+   },
+   {
     "file": "scripts/ci/edge-coverage-authz.unit.mjs",
     "msg": "deno coverage falhou: ${cobertura.stderr}"
    },
@@ -109537,6 +109600,14 @@
    {
     "file": "scripts/ci/edge-coverage-authz.unit.mjs",
     "msg": "não gero docs com teste vermelho: ${falhas.join("
+   },
+   {
+    "file": "scripts/ci/edges-sem-caller.unit.mjs",
+    "msg": " em span"
+   },
+   {
+    "file": "scripts/ci/edges-sem-caller.unit.mjs",
+    "msg": "));\n  assert.ok(!nomes.has("
    },
    {
     "file": "scripts/ci/fila-merge.mjs",
@@ -113787,6 +113858,10 @@
     "msg": "Resposta vazia ou inválida da RPC search_insights."
    },
    {
+    "file": "src/hooks/admin/useSituacaoDoDepartamento.ts",
+    "msg": "situacao_nao_confirmada"
+   },
+   {
     "file": "src/hooks/admin/useTarefaTimesDp.ts",
     "msg": "Informe o departamento do Zapp que passa a valer."
    },
@@ -115477,10 +115552,6 @@
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
     "msg": "Erro ao enviar mensagem"
-   },
-   {
-    "file": "src/hooks/team-chat/useTeamChatMutations.ts",
-    "msg": "Erro ao excluir grupo"
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
@@ -171600,6 +171671,22 @@
     "name": "recusa do banco (42501) vira acesso negado com "
    },
    {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "DepartamentosTab — desativar em vez de excluir"
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "desativar pede confirmação, diz o que continua vinculado e chama a RPC"
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "o desativado volta com "
+   },
+   {
+    "file": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+    "name": "recusa do banco mostra erro, não anuncia sucesso e mantém o diálogo"
+   },
+   {
     "file": "src/components/admin/__tests__/ForceLogoutButton.test.tsx",
     "name": "ForceLogoutButton — revogação real via Edge Function"
    },
@@ -182126,6 +182213,10 @@
    {
     "file": "src/components/dashboard/__tests__/ProgressiveDisclosureDashboard.test.tsx",
     "name": "o botão Atualizar chama o refetch passado pelo pai"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/ProgressiveDisclosureDashboard.test.tsx",
+    "name": "busca que chega e abre outra busca num widget não atualiza a tela no meio do desenho"
    },
    {
     "file": "src/components/dashboard/__tests__/QueueHealthTable.test.tsx",
@@ -214712,6 +214803,10 @@
     "name": "com os estados abertos monta os diálogos; sair com sucesso fecha e volta"
    },
    {
+    "file": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+    "name": "arquivar grupo está ligado: chama a mutação, fecha o diálogo e volta"
+   },
+   {
     "file": "src/components/team-chat/__tests__/TeamChatPanel.digitando-f85.test.tsx",
     "name": "F85 — indicador de digitação no Team Chat"
    },
@@ -215137,7 +215232,7 @@
    },
    {
     "file": "src/components/team-chat/__tests__/team-chat-comprehensive.test.ts",
-    "name": "useDeleteTeamMessage apaga a mensagem e invalida as duas listas"
+    "name": "useDeleteTeamMessage guarda o original pela função, sem DELETE, e invalida as duas listas"
    },
    {
     "file": "src/components/team-chat/__tests__/team-chat-comprehensive.test.ts",
@@ -240062,6 +240157,18 @@
    {
     "file": "src/hooks/team-chat/__tests__/useCreateDepartmentInvite.rpc.test.tsx",
     "name": "recusa da RPC ({ok:false}) vira erro na mutacao"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDeleteConversation.arquiva.test.tsx",
+    "name": "useDeleteConversation arquiva o grupo"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDeleteConversation.arquiva.test.tsx",
+    "name": "chama a função de arquivar e nunca apaga a conversa"
+   },
+   {
+    "file": "src/hooks/team-chat/__tests__/useDeleteConversation.arquiva.test.tsx",
+    "name": "explica quem pode arquivar quando o banco recusa"
    },
    {
     "file": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
@@ -271236,6 +271343,10 @@
     "call": "messages.create"
    },
    {
+    "file": "src/components/dashboard/ProgressiveDisclosureDashboard.tsx",
+    "call": "notifyManager"
+   },
+   {
     "file": "src/components/diagnostics/ConnectionHealthPanel.tsx",
     "call": "invoke("
    },
@@ -271582,6 +271693,10 @@
    {
     "file": "src/hooks/team-chat/useTeamMentions.ts",
     "call": "notify_team_mentions"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamUnreadTotal.ts",
+    "call": "notifyManager"
    },
    {
     "file": "src/hooks/ui/useDeviceDetection.ts",
@@ -293254,7 +293369,40 @@
     "raises": [],
     "tables": []
    },
+   "set_department_active": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "archive_team_conversation": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "soft_delete_team_message": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -308620,6 +308768,8 @@
    "scripts/ci/e2e-isolated.unit.mjs",
    "scripts/ci/e2e-logado-workflow.unit.mjs",
    "scripts/ci/e2e-media-volume-fixture.unit.mjs",
+   "scripts/ci/e2e-teardown.mjs",
+   "scripts/ci/e2e-teardown.unit.mjs",
    "scripts/ci/edge-coverage-authz.unit.mjs",
    "scripts/ci/edge-http-harness.unit.mjs",
    "scripts/ci/message-delivery-phase1-rollout.unit.mjs",
@@ -333640,6 +333790,13 @@
    },
    {
     "kind": "edge",
+    "msg": "edge function `edge-com-caller` invocada mas não existe em supabase/functions/",
+    "where": [
+     "scripts/ci/edges-sem-caller.unit.mjs"
+    ]
+   },
+   {
+    "kind": "edge",
     "msg": "edge function `fixture-edge` invocada mas não existe em supabase/functions/",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -347849,6 +348006,42 @@
    ],
    "doc": "!/usr/bin/env node Unit tests for a11y-button-name-ratchet.mjs. Uses fixture files in a temp directory to exercise red and green cases."
   },
+  "scripts/ci/a11y-focus-outline-ratchet.mjs": {
+   "path": "scripts/ci/a11y-focus-outline-ratchet.mjs",
+   "lines": 147,
+   "exports": [
+    "function normalizeEol",
+    "function normalizeWhitespace",
+    "function isOutOfScope",
+    "function detectFocusOutlineViolations",
+    "function scanFile",
+    "function scanAll",
+    "function runRatchet",
+    "function main"
+   ],
+   "errors": [
+    "Argumento desconhecido: ${arg}",
+    "Valor ausente para ${arg}."
+   ],
+   "doc": "!/usr/bin/env node L11: guard de outline — elemento interativo com `outline-none` e sem nenhum indicador de foco (`focus-visible:` / `focus:`) na mesma classe remove o foco visivel do teclado. Baseline e ratchet, como o a11y-button-name. Fora do escopo: `src/components/ui/**` (shadcn, camada de prim …",
+   "calc_fns": [
+    {
+     "name": "scanFile",
+     "params": "filePath, root",
+     "body": "const relPath = path.relative(root, filePath).split(path.sep).join(\"/\"); if (isOutOfScope(relPath)) return []; return detectFocusOutlineViolations(normalizeEol(readFileSync(filePath, \"utf8\")), relPath);"
+    },
+    {
+     "name": "scanAll",
+     "params": "root",
+     "body": "const all = []; for (const file of listSourceFiles(root)) { try { all.push(...scanFile(file, root)); } catch { // arquivo ilegivel nao derruba o guard } } return all;"
+    }
+   ]
+  },
+  "scripts/ci/a11y-focus-outline-ratchet.unit.mjs": {
+   "path": "scripts/ci/a11y-focus-outline-ratchet.unit.mjs",
+   "lines": 95,
+   "doc": "!/usr/bin/env node Unit tests for a11y-focus-outline-ratchet.mjs (L11 — guard de outline)."
+  },
   "scripts/ci/actions-kpi.mjs": {
    "path": "scripts/ci/actions-kpi.mjs",
    "lines": 323,
@@ -350123,6 +350316,56 @@
     "R1_SKIP"
    ]
   },
+  "scripts/ci/e2e-teardown.mjs": {
+   "path": "scripts/ci/e2e-teardown.mjs",
+   "lines": 108,
+   "exports": [
+    "const VARIAVEIS_NECESSARIAS",
+    "const RPC_PADRAO",
+    "function limparFixture",
+    "function principal"
+   ],
+   "errors": [
+    "RPC ${rpc} recusada (HTTP ${resposta.status})",
+    "login do usuario de teste nao devolveu access_token",
+    "login do usuario de teste recusado (HTTP ${login.status})"
+   ],
+   "params": [
+    {
+     "name": "RPC_PADRAO",
+     "value": "'e2e_cleanup_conversation_closures'"
+    }
+   ],
+   "rule_comments": [
+    "* Variaveis sem as quais a limpeza nao pode rodar (secret ausente = passo pulado). */"
+   ],
+   "doc": "!/usr/bin/env node E25 (docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md, achado G-09): limpeza da fixture do E2E logado SEM a chave mestra do banco. Antes: o passo \"E2E teardown - limpar fixture de conversation_closures\" do .github/workflows/e2e-logado.yml apagava a linha de teste com um ` …",
+   "uses_service_role": true
+  },
+  "scripts/ci/e2e-teardown.unit.mjs": {
+   "path": "scripts/ci/e2e-teardown.unit.mjs",
+   "lines": 132,
+   "params": [
+    {
+     "name": "BASE",
+     "value": "'https://projeto-teste.supabase.co'"
+    },
+    {
+     "name": "CHAVE_PUBLICA",
+     "value": "'chave-publica-do-projeto'"
+    },
+    {
+     "name": "EMAIL",
+     "value": "'e2e@exemplo.invalid'"
+    },
+    {
+     "name": "SENTINELA_SERVICE_ROLE",
+     "value": "'valor-da-chave-mestra-que-nao-pode-viajar'"
+    }
+   ],
+   "doc": "E25: prova que a limpeza da fixture do E2E logado roda com o login do usuario de TESTE (JWT dele) e nao com a chave mestra do banco. Vermelho sem a correcao: antes, o passo do .github/workflows/e2e-logado.yml era um `curl DELETE` autenticado por SUPABASE_SERVICE_ROLE_KEY, e nem `scripts/ci/e2e-teard …",
+   "uses_service_role": true
+  },
   "scripts/ci/edge-coverage-authz.unit.mjs": {
    "path": "scripts/ci/edge-coverage-authz.unit.mjs",
    "lines": 498,
@@ -350215,6 +350458,40 @@
     "const results = await Promise.all([1, 2].map(() => execute(BIN.bash, [path.join(f.repo, HARNESSES.gmail)], { cwd: f.repo, env: f.env, timeout: 20000 })));"
    ],
    "uses_service_role": true
+  },
+  "scripts/ci/edges-sem-caller.unit.mjs": {
+   "path": "scripts/ci/edges-sem-caller.unit.mjs",
+   "lines": 289,
+   "exports": [
+    "const ARQUIVO_NAO_CHAMADOR",
+    "function edgesDoRepositorio",
+    "function corpusDeChamadores",
+    "function edgesPublicasNoConfig",
+    "function edgesPorSegredoVault",
+    "function citacoesDeEdge",
+    "function edgesCitadasNoDoc",
+    "function violacoesDasEdges"
+   ],
+   "invokes": [
+    "edge-com-caller"
+   ],
+   "errors": [
+    " em span",
+    "));\n  assert.ok(!nomes.has("
+   ],
+   "params": [
+    {
+     "name": "DOC",
+     "value": "'docs/agentes/funcoes-orfas-superadas.md'"
+    }
+   ],
+   "rule_comments": [
+    "* Limite conhecido: nome montado em runtime (variável, template) não é visto por"
+   ],
+   "doc": "!/usr/bin/env node",
+   "side_effects": [
+    "invoke("
+   ]
   },
   "scripts/ci/email-en088-medicao-docs.unit.mjs": {
    "path": "scripts/ci/email-en088-medicao-docs.unit.mjs",
@@ -359147,7 +359424,7 @@
   },
   "src/components/admin/DepartamentosTab.tsx": {
    "path": "src/components/admin/DepartamentosTab.tsx",
-   "lines": 158,
+   "lines": 227,
    "exports": [
     "function DepartamentosTab"
    ],
@@ -360667,7 +360944,7 @@
   },
   "src/components/admin/__tests__/DepartamentosTab.test.tsx": {
    "path": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
-   "lines": 135,
+   "lines": 185,
    "is_test": true,
    "errors": [
     ").textContent ?? "
@@ -360682,7 +360959,11 @@
     "aponta o ativo sem ninguém e o ativo sem fila",
     "busca filtra por nome e avisa quando o filtro não acha nada",
     "ambiente sem departamento mostra o vazio próprio, não o do filtro",
-    "recusa do banco (42501) vira acesso negado com "
+    "recusa do banco (42501) vira acesso negado com ",
+    "DepartamentosTab — desativar em vez de excluir",
+    "desativar pede confirmação, diz o que continua vinculado e chama a RPC",
+    "o desativado volta com ",
+    "recusa do banco mostra erro, não anuncia sucesso e mantém o diálogo"
    ]
   },
   "src/components/admin/__tests__/ForceLogoutButton.test.tsx": {
@@ -370536,10 +370817,13 @@
   },
   "src/components/dashboard/ProgressiveDisclosureDashboard.tsx": {
    "path": "src/components/dashboard/ProgressiveDisclosureDashboard.tsx",
-   "lines": 134,
+   "lines": 136,
    "exports": [
     "function EnhancedProgressiveDisclosure",
     "function ProgressiveDisclosureDashboard"
+   ],
+   "side_effects": [
+    "notifyManager"
    ]
   },
   "src/components/dashboard/SLAMetricsDashboard.tsx": {
@@ -371383,7 +371667,7 @@
   },
   "src/components/dashboard/__tests__/ProgressiveDisclosureDashboard.test.tsx": {
    "path": "src/components/dashboard/__tests__/ProgressiveDisclosureDashboard.test.tsx",
-   "lines": 70,
+   "lines": 98,
    "is_test": true,
    "temporal": [
     "const buscaEm = Date.now() - 3 * 60 * 60 * 1000;"
@@ -371391,7 +371675,8 @@
    "tests": [
     "EnhancedProgressiveDisclosure — carimbo Atualizado (L7)",
     "mostra a hora da última busca do React Query e não a hora do desenho",
-    "o botão Atualizar chama o refetch passado pelo pai"
+    "o botão Atualizar chama o refetch passado pelo pai",
+    "busca que chega e abre outra busca num widget não atualiza a tela no meio do desenho"
    ]
   },
   "src/components/dashboard/__tests__/QueueHealthTable.test.tsx": {
@@ -380621,7 +380906,7 @@
   },
   "src/components/inbox/chat/MessageActionMenuItems.tsx": {
    "path": "src/components/inbox/chat/MessageActionMenuItems.tsx",
-   "lines": 176,
+   "lines": 202,
    "exports": [
     "function MessageActionMenuItems"
    ],
@@ -406639,7 +406924,7 @@
   },
   "src/components/team-chat/TeamChatPanel.tsx": {
    "path": "src/components/team-chat/TeamChatPanel.tsx",
-   "lines": 276,
+   "lines": 280,
    "exports": [
     "function TeamChatPanel"
    ],
@@ -407082,7 +407367,7 @@
   },
   "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx": {
    "path": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
-   "lines": 124,
+   "lines": 137,
    "is_test": true,
    "doc": "F66 — o Panel liga as ações do cabeçalho: fixar/arquivar chamam a mutation da membership com o valor invertido, renomear/sair abrem o GroupManagementDialog e transferir abre o TransferConversationDialog. Sair com sucesso fecha o diálogo e volta para a lista (a conversa deixa de existir para o usuári …",
    "tests": [
@@ -407090,7 +407375,8 @@
     "passa permissões e estado de fixada/arquivada ao cabeçalho",
     "fixar/arquivar gravam o valor invertido na membership",
     "renomear, sair e transferir abrem os diálogos",
-    "com os estados abertos monta os diálogos; sair com sucesso fecha e volta"
+    "com os estados abertos monta os diálogos; sair com sucesso fecha e volta",
+    "arquivar grupo está ligado: chama a mutação, fecha o diálogo e volta"
    ]
   },
   "src/components/team-chat/__tests__/TeamChatPanel.digitando-f85.test.tsx": {
@@ -407317,7 +407603,7 @@
   },
   "src/components/team-chat/__tests__/team-chat-comprehensive.test.ts": {
    "path": "src/components/team-chat/__tests__/team-chat-comprehensive.test.ts",
-   "lines": 509,
+   "lines": 516,
    "is_test": true,
    "dyn_from": 1,
    "errors": [
@@ -407338,7 +407624,7 @@
     "useSendTeamMessage invalida a lista de mensagens da conversa e a de conversas",
     "erro do banco no envio propaga a falha, avisa e NÃO invalida o cache",
     "useEditTeamMessage grava o texto com is_edited e invalida as mensagens da conversa",
-    "useDeleteTeamMessage apaga a mensagem e invalida as duas listas",
+    "useDeleteTeamMessage guarda o original pela função, sem DELETE, e invalida as duas listas",
     "Team Chat — renderização de mídia",
     "mostra a imagem enviada e abre em nova aba ao clicar",
     "mostra vídeo e áudio com controles",
@@ -407650,7 +407936,7 @@
   },
   "src/components/team-chat/department-management/DepartmentAuditView.tsx": {
    "path": "src/components/team-chat/department-management/DepartmentAuditView.tsx",
-   "lines": 67,
+   "lines": 68,
    "exports": [
     "function DepartmentAuditView"
    ]
@@ -414632,6 +414918,24 @@
    ],
    "hooks": [
     "useSearchInsights"
+   ]
+  },
+  "src/hooks/admin/useSituacaoDoDepartamento.ts": {
+   "path": "src/hooks/admin/useSituacaoDoDepartamento.ts",
+   "lines": 41,
+   "exports": [
+    "interface SituacaoDoDepartamento",
+    "function useSituacaoDoDepartamento"
+   ],
+   "rpc": [
+    "set_department_active"
+   ],
+   "errors": [
+    "situacao_nao_confirmada"
+   ],
+   "doc": "Desativar e reativar departamento — `public.set_department_active()`. Substitui o \"excluir\": nada é apagado. Pessoas, conversas, convites e auditoria continuam no departamento, e reativar devolve tudo. Quem barra é a RPC (só admin).",
+   "hooks": [
+    "useSituacaoDoDepartamento"
    ]
   },
   "src/hooks/admin/useSupervisorQueue.ts": {
@@ -443288,7 +443592,7 @@
   },
   "src/hooks/team-chat/useTeamChatMutations.ts": {
    "path": "src/hooks/team-chat/useTeamChatMutations.ts",
-   "lines": 444,
+   "lines": 450,
    "exports": [
     "function useSendTeamMessage",
     "function useDeleteTeamMessage",
@@ -443322,10 +443626,6 @@
     },
     {
      "table": "team_messages",
-     "op": "delete"
-    },
-    {
-     "table": "team_messages",
      "op": "update"
     },
     {
@@ -443343,10 +443643,6 @@
     {
      "table": "team_conversation_members",
      "op": "select,update"
-    },
-    {
-     "table": "team_conversations",
-     "op": "delete"
     }
    ],
    "table_cols": {
@@ -443363,6 +443659,7 @@
     ]
    },
    "rpc": [
+    "archive_team_conversation",
     "create_team_group_conversation",
     "find_or_create_direct_conversation",
     "leave_team_group",
@@ -443370,6 +443667,7 @@
     "remove_team_member",
     "set_team_member_pref",
     "set_team_member_role",
+    "soft_delete_team_message",
     "transfer_team_conversation_department",
     "transfer_team_conversation_ownership"
    ],
@@ -443379,7 +443677,6 @@
     "Erro ao criar conversa",
     "Erro ao editar mensagem",
     "Erro ao enviar mensagem",
-    "Erro ao excluir grupo",
     "Erro ao excluir mensagem",
     "Erro ao renomear grupo",
     "Erro ao transferir grupo",
@@ -443949,7 +444246,7 @@
   },
   "src/hooks/team-chat/useTeamUnreadTotal.ts": {
    "path": "src/hooks/team-chat/useTeamUnreadTotal.ts",
-   "lines": 133,
+   "lines": 136,
    "exports": [
     "const teamUnreadTotalQueryKey",
     "function useTeamUnreadTotal"
@@ -443965,6 +444262,9 @@
    ],
    "hooks": [
     "useTeamUnreadTotal"
+   ],
+   "side_effects": [
+    "notifyManager"
    ]
   },
   "src/hooks/team-chat/__tests__/contratosModulo.test.ts": {
@@ -444078,6 +444378,16 @@
     "chama create_department_invite com o departamento, 1 uso e 7 dias",
     "nao grava convite nem auditoria direto em tabela",
     "recusa da RPC ({ok:false}) vira erro na mutacao"
+   ]
+  },
+  "src/hooks/team-chat/__tests__/useDeleteConversation.arquiva.test.tsx": {
+   "path": "src/hooks/team-chat/__tests__/useDeleteConversation.arquiva.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "useDeleteConversation arquiva o grupo",
+    "chama a função de arquivar e nunca apaga a conversa",
+    "explica quem pode arquivar quando o banco recusa"
    ]
   },
   "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx": {
@@ -497884,10 +498194,69 @@
   }
  },
  "git": {
-  "sha": "d93a745a175986d77f5cd0312098b99ff2e6cee8",
+  "sha": "e840be8388d514b7cc624a231d74b085203130ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "e840be83",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(team-chat): nada se apaga - grupo arquivado, mensagem soft delete e departamento desativado (#4692)",
+    "files": [
+     "scripts/db-audit/known-violations.json",
+     "src/components/admin/DepartamentosTab.tsx",
+     "src/components/admin/__tests__/DepartamentosTab.test.tsx",
+     "src/components/team-chat/GroupManagementDialog.tsx",
+     "src/components/team-chat/TeamChatPanel.tsx",
+     "src/components/team-chat/TeamMessageItem.tsx",
+     "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
+     "src/components/team-chat/__tests__/team-chat-comprehensive.test.ts",
+     "src/components/team-chat/department-management/DepartmentAuditView.tsx",
+     "src/hooks/admin/useSituacaoDoDepartamento.ts",
+     "src/hooks/team-chat/README.md",
+     "src/hooks/team-chat/__tests__/useDeleteConversation.arquiva.test.tsx",
+     "src/hooks/team-chat/useTeamChatMutations.ts",
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "762e03c0",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(inbox): bloqueio de contato no menu da mensagem (acao orfa do resgate) (#4689)",
+    "files": [
+     "src/components/inbox/chat/MessageActionMenuItems.tsx",
+     "src/components/inbox/chat/MessageHoverToolbar.tsx"
+    ]
+   },
+   {
+    "sha": "51ead1b3",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(ci): resgata guard de outline de foco, limpeza do E2E sem service role e contrato de edge órfã (#4687)",
+    "files": [
+     "docs/agentes/funcoes-orfas-superadas.md",
+     "scripts/automation.config.json",
+     "scripts/ci/a11y-focus-outline-baseline.json",
+     "scripts/ci/a11y-focus-outline-ratchet.mjs",
+     "scripts/ci/a11y-focus-outline-ratchet.unit.mjs",
+     "scripts/ci/e2e-teardown.mjs",
+     "scripts/ci/e2e-teardown.unit.mjs",
+     "scripts/ci/edges-sem-caller.unit.mjs"
+    ]
+   },
+   {
+    "sha": "114896bf",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): carimbo de atualização não redesenha a tela no meio de outro desenho (#4699)",
+    "files": [
+     "src/components/dashboard/ProgressiveDisclosureDashboard.tsx",
+     "src/components/dashboard/__tests__/ProgressiveDisclosureDashboard.test.tsx",
+     "src/hooks/team-chat/useTeamUnreadTotal.ts"
+    ]
+   },
    {
     "sha": "d93a745a",
     "date": "2026-12-29",
@@ -498417,94 +498786,28 @@
      "src/components/whatsapp-flows/FlowComponentPreview.tsx",
      "src/pages/admin/RolesPage.tsx"
     ]
-   },
-   {
-    "sha": "b4280707",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(front): acentua os textos visíveis escritos sem acento (#4600)",
-    "files": [
-     "src/components/admin/LinkPreviewCachePanel.tsx",
-     "src/components/calls/CallsKpiGrid.tsx",
-     "src/components/calls/__tests__/TelefoniaView.painel.test.tsx",
-     "src/components/contacts/BulkActionsBar.tsx",
-     "src/components/copilot/RadarLearningPanel.tsx",
-     "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
-     "src/components/gmail/GmailInboxView.tsx",
-     "src/components/monitoring/DeadLetterReplayPanel.tsx",
-     "src/components/multiplix/__tests__/MultiplixMonitor.estados.test.tsx",
-     "src/components/talkx/__tests__/TalkXTemplateEditor.variantsBatch.test.tsx",
-     "src/hooks/calls/__tests__/useCallRecording.test.tsx",
-     "src/hooks/calls/useCallRecording.ts",
-     "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
-     "src/hooks/chat/useForwardMessage.ts",
-     "src/hooks/chat/useMessageTemplates.ts",
-     "src/hooks/copilot/radarMockData.ts",
-     "src/hooks/integrations/useMultiplixDispatches.ts",
-     "src/hooks/integrations/useTalkXTemplates.ts",
-     "src/i18n/index.ts",
-     "src/providers/AppProviders.tsx",
-     "src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx",
-     "src/routes/AppRoutes.tsx"
-    ]
-   },
-   {
-    "sha": "d56a45c7",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(filas): comparação conta todos os contatos e mensagens (#4591)",
-    "files": [
-     "src/components/queues/QueuesComparisonDashboard.tsx",
-     "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
-     "src/hooks/__tests__/useQueuesComparison.test.tsx",
-     "src/hooks/business/useQueuesComparison.ts"
-    ]
-   },
-   {
-    "sha": "2d318a5a",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(settings): tela do de-para de departamentos do DP (#4641)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "src/components/settings/SettingsView.tsx",
-     "src/components/settings/TarefaTimesDpPanel.tsx",
-     "src/components/settings/__tests__/SettingsView.test.tsx",
-     "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
-     "src/hooks/admin/useTarefaTimesDp.ts",
-     "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql",
-     "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql"
-    ]
-   },
-   {
-    "sha": "3f92e3aa",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(edge): libera no CORS os três endereços em que o app abre (#4586)",
-    "files": [
-     "scripts/edge-deploy/allowed-origins.json",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/cors-origins.ts",
-     "tests/contracts/cors-origins.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/deployment-manifest.json",
-    5
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    3
-   ],
-   [
     "scripts/automation.config.json",
-    3
+    4
+   ],
+   [
+    "supabase/deployment-manifest.json",
+    4
    ],
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "src/hooks/team-chat/README.md",
+    2
+   ],
+   [
+    "docs/agentes/funcoes-orfas-superadas.md",
+    2
    ],
    [
     "supabase/functions/connection-health-check/index.ts",
@@ -498524,6 +498827,10 @@
    ],
    [
     "scripts/ci/github-settings-guard.unit.mjs",
+    2
+   ],
+   [
+    "docs/DB-INVENTORY.md",
     2
    ],
    [
@@ -498555,20 +498862,12 @@
     2
    ],
    [
-    "src/components/copilot/RadarLearningPanel.tsx",
-    2
+    "scripts/db-audit/known-violations.json",
+    1
    ],
    [
-    "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/copilot/radarMockData.ts",
-    2
-   ],
-   [
-    "src/hooks/integrations/useTalkXTemplates.ts",
-    2
+    "src/components/admin/DepartamentosTab.tsx",
+    1
    ]
   ]
  }

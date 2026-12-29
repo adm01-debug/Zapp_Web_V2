@@ -569,12 +569,15 @@
    "src/lib/crossTabSendDedupe.ts"
   ],
   "src/components/admin/DepartamentosTab.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
+   "src/hooks/admin/useSituacaoDoDepartamento.ts",
+   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
+   "src/lib/rlsError.ts"
   ],
   "src/components/admin/ForceLogoutButton.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -4306,6 +4309,7 @@
    "src/hooks/chat/useMessagePins.ts",
    "src/hooks/chat/useRemindMessage.ts",
    "src/hooks/chat/useReportMessage.ts",
+   "src/hooks/integrations/useEvolutionApi.ts",
    "src/lib/utils.ts",
    "src/types/chat.ts"
   ],
@@ -9023,6 +9027,11 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/admin/useSearchInsights.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/admin/useSituacaoDoDepartamento.ts": [
+   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts",
+   "src/hooks/team-chat/queryKeys.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/admin/useSupervisorQueue.ts": [

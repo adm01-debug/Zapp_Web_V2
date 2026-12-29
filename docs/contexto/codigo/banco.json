@@ -39867,6 +39867,11 @@
    "usada_em": 1
   },
   {
+   "nome": "archive_team_conversation",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "assume_conversation",
    "definida": true,
    "usada_em": 1
@@ -40967,6 +40972,11 @@
    "usada_em": 1
   },
   {
+   "nome": "set_department_active",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "set_department_whatsapp_config",
    "definida": true,
    "usada_em": 1
@@ -41004,6 +41014,11 @@
   {
    "nome": "sla_first_response_metrics",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "soft_delete_team_message",
+   "definida": false,
    "usada_em": 1
   },
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d93a745a17` · branch `main` · 2026-12-29 14:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e840be8388` · branch `main` · 2026-12-29 15:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4951,6 +4951,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | --out  | `scripts/ai-context/gerar.mjs` |
 | Argumento desconhecido: ${arg} | `scripts/ci/a11y-button-name-ratchet.mjs` |
 | Valor ausente para ${arg}. | `scripts/ci/a11y-button-name-ratchet.mjs` |
+| Argumento desconhecido: ${arg} | `scripts/ci/a11y-focus-outline-ratchet.mjs` |
+| Valor ausente para ${arg}. | `scripts/ci/a11y-focus-outline-ratchet.mjs` |
 | ${metodo} ${caminho} -> ${r.status} | `scripts/ci/actions-kpi.mjs` |
 | GitHub API ${metodo} ${path} → ${res.status}: ${(await res.text()).slice(0, 200)} | `scripts/ci/aplicar-perimetro.mjs` |
 | --level invalido: ${args.level} | `scripts/ci/audit-prod.mjs` |
@@ -5025,9 +5027,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | diagnostic-write-failed | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | disk-full | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
-| synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
-| private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2086 linhas — lista completa em `context.json` | |
+| … +2093 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5108,7 +5108,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26137 testes em 2797 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26146 testes em 2798 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5412,7 +5412,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
 | `src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx` | 17 | LiveSuggestions CV-041 · renderiza 3 cartões de sugestão · exibe labels de caminho corretos · chama onUse com o texto correto ao clicar em Usar … |
 | `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
-| … +2497 linhas — lista completa em `context.json` | | |
+| … +2498 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5458,6 +5458,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notifyDownloadBlocked` | `src/components/catalog/sendProductUtils.ts` |
 | `invoke(` | `src/components/connections/ConnectionsView.tsx` |
 | `messages.create` | `src/components/dashboard/ActivityHeatmap.tsx` |
+| `notifyManager` | `src/components/dashboard/ProgressiveDisclosureDashboard.tsx` |
 | `invoke(` | `src/components/diagnostics/ConnectionHealthPanel.tsx` |
 | `.add('disco-mode'` | `src/components/effects/EasterEggs.tsx` |
 | `.add('rainbow-mode'` | `src/components/effects/EasterEggs.tsx` |
@@ -5545,6 +5546,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify` | `src/hooks/system/useSecurityPushNotifications.ts` |
 | `notify_team_mentions` | `src/hooks/team-chat/useTeamChatMutations.ts` |
 | `notify_team_mentions` | `src/hooks/team-chat/useTeamMentions.ts` |
+| `notifyManager` | `src/hooks/team-chat/useTeamUnreadTotal.ts` |
 | `invoke(` | `src/hooks/ui/useDeviceDetection.ts` |
 | `.add('theme-transitioning'` | `src/hooks/ui/useTheme.ts` |
 | `notify` | `src/hooks/ui/useTheme.ts` |

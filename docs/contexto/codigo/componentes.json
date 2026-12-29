@@ -524,9 +524,10 @@
     "DepartamentosTab"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 227,
    "dominio": "components/admin",
    "hooks_locais": [
+    "useSituacaoDoDepartamento",
     "useVisaoGeralDeDepartamentos"
    ],
    "tabelas": [],
@@ -4401,7 +4402,7 @@
     "ProgressiveDisclosureDashboard"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 136,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -6170,9 +6171,10 @@
     "MessageActionMenuItems"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 202,
    "dominio": "components/inbox",
    "hooks_locais": [
+    "useEvolutionApi",
     "useMessageFavorites",
     "useMessagePins",
     "useRemindMessage",
@@ -13986,7 +13988,7 @@
     "DepartmentAuditView"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 68,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useDepartmentAuditLogs"
@@ -14221,7 +14223,7 @@
     "TeamChatPanel"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 280,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useTeamChatPanel"
@@ -14583,7 +14585,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {

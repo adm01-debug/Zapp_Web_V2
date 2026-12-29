@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5151)",
+   "TypeScript (5153)",
    "Markdown (4081)",
    "SQL (3234)",
-   "JSON (1945)",
-   "JavaScript (547)",
+   "JSON (1946)",
+   "JavaScript (552)",
    "Shell (274)",
    "Python (125)",
    "YAML (46)"
@@ -3171,12 +3171,12 @@
     "ocorrencias": 16
    },
    {
-    "papel": "service_role",
+    "papel": "listbox",
     "ocorrencias": 15
    },
    {
-    "papel": "listbox",
-    "ocorrencias": 14
+    "papel": "service_role",
+    "ocorrencias": 15
    },
    {
     "papel": "radiogroup",

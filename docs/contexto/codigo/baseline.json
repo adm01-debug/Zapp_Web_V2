@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d93a745a175986d77f5cd0312098b99ff2e6cee8",
+  "commit": "e840be8388d514b7cc624a231d74b085203130ee",
   "branch": "main",
-  "data_commit": "2026-12-29T13:43:45Z",
+  "data_commit": "2026-12-29T12:20:40-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "e840be83",
+    "data": "2026-12-29",
+    "assunto": "feat(team-chat): nada se apaga - grupo arquivado, mensagem soft delete e departamento desativado (#4692)"
+   },
+   {
+    "sha": "762e03c0",
+    "data": "2026-12-29",
+    "assunto": "feat(inbox): bloqueio de contato no menu da mensagem (acao orfa do resgate) (#4689)"
+   },
+   {
+    "sha": "51ead1b3",
+    "data": "2026-12-29",
+    "assunto": "chore(ci): resgata guard de outline de foco, limpeza do E2E sem service role e contrato de edge órfã (#4687)"
+   },
+   {
+    "sha": "114896bf",
+    "data": "2026-12-29",
+    "assunto": "fix(dashboard): carimbo de atualização não redesenha a tela no meio de outro desenho (#4699)"
+   },
    {
     "sha": "d93a745a",
     "data": "2026-12-29",
@@ -111,29 +131,9 @@
     "sha": "dfd51cde",
     "data": "2026-12-27",
     "assunto": "fix(gravacoes): falha ao salvar deixa de aparecer como sucesso (#4593)"
-   },
-   {
-    "sha": "a8f0aa8b",
-    "data": "2026-12-27",
-    "assunto": "fix(nav): esc com janela ou menu aberto não troca mais de tela (#4588)"
-   },
-   {
-    "sha": "676bc853",
-    "data": "2026-12-27",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#4647)"
-   },
-   {
-    "sha": "49f80015",
-    "data": "2026-12-27",
-    "assunto": "feat(edge): recusa de payload única em 422 e contratos para as funções (#4587)"
-   },
-   {
-    "sha": "af94aa45",
-    "data": "2026-12-27",
-    "assunto": "docs(agentes): registra a decisão sobre as 3 edges sem consumidor (#4646)"
    }
   ],
-  "arquivos_mudados_7d": 700,
+  "arquivos_mudados_7d": 715,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 771
+    "mudancas": 766
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 159
+    "mudancas": 161
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/settings",
-    "mudancas": 136
+    "mudancas": 135
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
@@ -226,23 +226,19 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/vercel-deploy.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/copilot/RadarPhase8to15Panel.tsx",
+    "arquivo": "docs/agentes/funcoes-orfas-superadas.md",
     "mudancas": 6
    },
    {
     "arquivo": "src/components/inbox/ChatPanel.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
     "mudancas": 6
    },
    {
@@ -254,7 +250,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/funcoes-orfas-superadas.md",
+    "arquivo": "docs/agentes/vercel-deploy.md",
     "mudancas": 5
    },
    {
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "playwright.config.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/copilot/RadarPhase8to15Panel.tsx",
     "mudancas": 5
    },
    {
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15756,
-  "arquivos_codigo": 5819,
-  "linhas_codigo": 1067090,
+  "arquivos_total": 15764,
+  "arquivos_codigo": 5826,
+  "linhas_codigo": 1068161,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 157,
   "componentes": 1007,
-  "hooks": 631,
+  "hooks": 632,
   "edge_functions": 102,
   "tabelas": 279,
   "migrations": 1323,
   "cron_jobs": 57,
-  "testes": 3206,
+  "testes": 3210,
   "workflows": 26,
-  "scripts": 479,
+  "scripts": 481,
   "docs_md": 4081
  },
  "por_pasta": {
@@ -663,8 +663,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 242,
-   "linhas": 52085
+   "arquivos": 247,
+   "linhas": 52856
   },
   "scripts/db": {
    "arquivos": 2,
@@ -772,7 +772,7 @@
   },
   "src/components": {
    "arquivos": 2554,
-   "linhas": 431227
+   "linhas": 431427
   },
   "src/config": {
    "arquivos": 3,
@@ -791,8 +791,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1236,
-   "linhas": 194896
+   "arquivos": 1238,
+   "linhas": 194987
   },
   "src/i18n": {
    "arquivos": 2,
@@ -800,7 +800,7 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 20351
+   "linhas": 20360
   },
   "src/lib": {
    "arquivos": 358,
@@ -874,7 +874,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 19850
+   "linhas": 19859
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -975,7 +975,7 @@
  ],
  "qualidade": {
   "any": 435,
-  "console_log": 525,
+  "console_log": 531,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 54,
@@ -1373,6 +1373,7 @@
   ],
   "rpcs_sem_definicao": [
    "admin_set_role",
+   "archive_team_conversation",
    "complete_crm_sync_outbox",
    "get_companies_by_phones_batch",
    "get_contact_360_by_phone",
@@ -1383,6 +1384,8 @@
    "multiplix_resolve_recipients",
    "multiplix_search_audience",
    "record_incoming_call_event",
+   "set_department_active",
+   "soft_delete_team_message",
    "sync_interaction_from_zapp",
    "zapp_catalog_stats"
   ],
