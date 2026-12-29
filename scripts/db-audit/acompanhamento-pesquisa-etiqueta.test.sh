@@ -1,0 +1,155 @@
+#!/usr/bin/env bash
+# Contrato do que acontece depois do encerramento e da etiqueta posta por pessoa (20261229113000):
+#   - a sequencia de acompanhamento comeca quando encerra quem atende, uma rotina ou uma automacao;
+#   - spam, duplicada, transferida, sem resposta e inatividade nao comecam sequencia nem pesquisa;
+#   - a pesquisa de satisfacao so sai quando uma pessoa resolveu;
+#   - falha na sequencia nao impede o encerramento e avisa quem encerrou;
+#   - etiqueta posta por pessoa dispara so a automacao dela, executada pelo servidor, e a falha avisa a pessoa.
+# Tabelas e papeis abaixo sao o minimo que as funcoes leem e gravam; as funcoes vem da migration,
+# menos run_automations, que aqui e reduzida a "so o servidor chama, e encerra a conversa".
+set -Eeuo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+migration="$repo_root/supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+postgres_image="${ENCERRAMENTO_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
+container_name="zapp-v2-encerramento-test-$$"
+cleanup() {
+  if [[ "$container_name" =~ ^zapp-v2-encerramento-test-[0-9]+$ ]]; then docker rm -f -v "$container_name" >/dev/null 2>&1 || true; fi
+}
+trap cleanup EXIT INT TERM
+fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
+psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
+
+command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
+[[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
+docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null
+ready=0
+for _ in $(seq 1 90); do
+  if docker exec "$container_name" pg_isready -q -h 127.0.0.1 -U postgres; then ready=1; break; fi
+  sleep 1
+done
+(( ready == 1 )) || fail 'PostgreSQL nao ficou pronto'
+
+psql_in <<'SQL'
+CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;
+CREATE SCHEMA auth;
+CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.role', true), '') $$;
+CREATE TABLE auth.users (id uuid PRIMARY KEY);
+INSERT INTO auth.users VALUES ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
+CREATE TABLE public.profiles (id uuid PRIMARY KEY, user_id uuid UNIQUE, name text);
+CREATE TABLE public.queues (id uuid PRIMARY KEY, name text);
+CREATE TABLE public.contacts (id uuid PRIMARY KEY, name text, assigned_to uuid, queue_id uuid, deleted_at timestamptz, tags text[], whatsapp_connection_id uuid);
+CREATE TABLE public.conversation_closures (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, closed_by uuid, close_reason text, created_at timestamptz DEFAULT now());
+CREATE TABLE public.followup_sequences (id uuid PRIMARY KEY, name text, trigger_event text, is_active boolean);
+CREATE TABLE public.followup_steps (sequence_id uuid, step_order int, delay_hours int, is_active boolean);
+CREATE TABLE public.followup_executions (sequence_id uuid, contact_id uuid, current_step int, status text, started_at timestamptz, next_step_at timestamptz);
+CREATE TABLE public.csat_auto_config (id uuid DEFAULT gen_random_uuid(), is_enabled boolean, delay_minutes int, message_template text, created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now());
+CREATE TABLE public.csat_surveys (contact_id uuid, agent_id uuid, conversation_id uuid UNIQUE, conversation_resolved_at timestamptz, status text, send_at timestamptz, message_text text);
+CREATE TABLE public.automations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text, is_active boolean, trigger_type text, trigger_config jsonb);
+CREATE TABLE public.automation_executions (automation_id uuid, contact_id uuid, event_key text, actions_skipped jsonb DEFAULT '[]', created_at timestamptz DEFAULT now());
+CREATE TABLE public.notifications (user_id uuid, title text, message text, type text, metadata jsonb, dedupe_key text);
+CREATE FUNCTION public.run_automation_time_inactive() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{}'::jsonb $$;
+CREATE FUNCTION public.run_automation_time_inactive_tick() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{}'::jsonb $$;
+REVOKE ALL ON FUNCTION public.run_automation_time_inactive_tick() FROM PUBLIC;
+CREATE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL, p_event_key text DEFAULT NULL, p_connection_id uuid DEFAULT NULL, p_agent_id uuid DEFAULT NULL)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER AS $$
+DECLARE a record;
+BEGIN
+  IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'so o servidor' USING ERRCODE = '42501'; END IF;
+  FOR a IN SELECT * FROM public.automations x WHERE x.is_active AND x.trigger_type = p_event
+              AND public.automation_trigger_matches(x.trigger_type, x.trigger_config, p_content, p_contact_id, p_connection_id, now()) LOOP
+    IF a.name = 'para' THEN RAISE EXCEPTION 'parou'; END IF;
+    IF a.name = 'encerra' THEN
+      INSERT INTO public.conversation_closures (contact_id, closed_by, close_reason)
+      VALUES (p_contact_id, (SELECT id FROM public.profiles WHERE user_id = auth.uid()), 'resolved');
+    END IF;
+    INSERT INTO public.automation_executions (automation_id, contact_id, event_key, actions_skipped)
+    VALUES (a.id, p_contact_id, p_event_key, CASE WHEN a.name = 'falha' THEN '["x: acao desconhecida"]' ELSE '[]' END::jsonb);
+  END LOOP;
+  RETURN '{}';
+END $$;
+CREATE FUNCTION public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER
+  AS $$ SELECT EXISTS (SELECT 1 FROM public.contacts c JOIN public.profiles p ON p.id = c.assigned_to WHERE c.id = _contact_id AND p.user_id = _user_id) $$;
+INSERT INTO public.profiles VALUES ('aa000000-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'Atende'),
+  ('bb000000-0000-0000-0000-000000000001', '22222222-2222-2222-2222-222222222222', 'Nao atende');
+INSERT INTO public.followup_sequences VALUES ('5e000000-0000-0000-0000-000000000001', 'Pos-venda', 'ticket_resolved', true);
+INSERT INTO public.followup_steps VALUES ('5e000000-0000-0000-0000-000000000001', 1, 24, true);
+INSERT INTO public.csat_auto_config (is_enabled, delay_minutes) VALUES (true, 5);
+INSERT INTO public.automations (name, is_active, trigger_type, trigger_config) VALUES
+  ('encerra', true, 'tag_added', '{"tag_id":"Resolvido"}'), ('falha', true, 'tag_added', '{"tag_id":"falha"}'),
+  ('para', true, 'tag_added', '{"tag_id":"para"}'), ('desligada', false, 'tag_added', '{"tag_id":"desligada"}');
+SQL
+psql_in < "$migration"
+psql_in < "$migration" # reaplicavel
+psql_in <<'SQL'
+CREATE TRIGGER trg_enroll_followup_on_close AFTER INSERT ON public.conversation_closures FOR EACH ROW EXECUTE FUNCTION public.trg_enroll_followup_on_close();
+CREATE TRIGGER trg_enqueue_csat_on_closure AFTER INSERT ON public.conversation_closures FOR EACH ROW EXECUTE FUNCTION public.fn_enqueue_csat_on_closure();
+CREATE TRIGGER trg_run_automations_on_tag_added AFTER UPDATE OF tags ON public.contacts FOR EACH ROW EXECUTE FUNCTION public.trg_run_automations_on_tag_added();
+CREATE FUNCTION public.etiqueta(p_uid text, p_role text, p_tag text, p_tira boolean) RETURNS text LANGUAGE plpgsql AS $$
+DECLARE v_c uuid := gen_random_uuid(); v_fila int;
+BEGIN
+  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
+  PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
+  UPDATE public.contacts SET tags = ARRAY[p_tag] WHERE id = v_c;
+  IF p_tira THEN UPDATE public.contacts SET tags = '{}' WHERE id = v_c; END IF;
+  SELECT count(*) INTO v_fila FROM public.automation_tag_events WHERE contact_id = v_c;
+  PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
+  PERFORM public.run_automation_time_inactive_tick();
+  RESET ROLE;
+  RETURN format('fila=%s fechada=%s autor=%s sequencia=%s pesquisa=%s aviso=%s pendente=%s', v_fila,
+    (SELECT count(*) FROM public.conversation_closures WHERE contact_id = v_c), (SELECT count(closed_by) FROM public.conversation_closures WHERE contact_id = v_c),
+    (SELECT count(*) FROM public.followup_executions WHERE contact_id = v_c), (SELECT count(*) FROM public.csat_surveys WHERE contact_id = v_c),
+    (SELECT count(*) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text AND user_id::text = p_uid),
+    (SELECT count(*) FROM public.automation_tag_events WHERE contact_id = v_c AND processed_at IS NULL));
+END $$;
+-- Encerra como close_conversation_atomic grava: autor so quando ha pessoa logada.
+CREATE FUNCTION public.encerra(p_uid text, p_role text, p_motivo text) RETURNS text LANGUAGE plpgsql AS $$
+DECLARE v_c uuid := gen_random_uuid();
+BEGIN
+  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
+  PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
+  INSERT INTO public.conversation_closures (contact_id, closed_by, close_reason)
+  VALUES (v_c, (SELECT id FROM public.profiles WHERE user_id = auth.uid()), p_motivo);
+  RETURN format('sequencia=%s pesquisa=%s aviso=%s fechada=%s', (SELECT count(*) FROM public.followup_executions WHERE contact_id = v_c),
+    (SELECT count(*) FROM public.csat_surveys WHERE contact_id = v_c), (SELECT count(*) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text),
+    (SELECT count(*) FROM public.conversation_closures WHERE contact_id = v_c));
+END $$;
+SQL
+
+caso() { # $1=rotulo $2=pessoa $3=papel $4=motivo $5=esperado
+  confere "$1" "$5" "SELECT public.encerra('$2', '$3', '$4')"
+}
+etiqueta() { # $1=rotulo $2=pessoa $3=papel $4=etiqueta $5=tira antes $6=esperado
+  confere "$1" "$6" "SELECT public.etiqueta('$2', '$3', '$4', $5)"
+}
+confere() {
+  local obtido; obtido="$(psql_in -c "$3" 2>/dev/null)" || true
+  [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
+  printf '[PASS] %s\n' "$1"
+}
+atende=11111111-1111-1111-1111-111111111111; outra=22222222-2222-2222-2222-222222222222
+caso 'quem atende resolve: sequencia e pesquisa' "$atende" authenticated resolved 'sequencia=1 pesquisa=1 aviso=0 fechada=1'
+caso 'cliente resolveu sozinho: sequencia e pesquisa' "$atende" authenticated self_resolved 'sequencia=1 pesquisa=1 aviso=0 fechada=1'
+caso 'automacao ou servidor resolve: sequencia, sem pesquisa' '' service_role resolved 'sequencia=1 pesquisa=0 aviso=0 fechada=1'
+caso 'rotina do banco resolve: sequencia, sem pesquisa' '' '' resolved 'sequencia=1 pesquisa=0 aviso=0 fechada=1'
+for motivo in spam duplicate transferred no_response inactivity; do
+  caso "$motivo: nem sequencia nem pesquisa" "$atende" authenticated "$motivo" 'sequencia=0 pesquisa=0 aviso=0 fechada=1'
+done
+caso 'quem nao atende nao comeca a sequencia, e fica sabendo' "$outra" authenticated resolved 'sequencia=0 pesquisa=1 aviso=1 fechada=1'
+etiqueta 'pessoa poe a etiqueta (outra caixa): o servidor encerra, sem autor e sem pesquisa' "$atende" authenticated resolvido false 'fila=1 fechada=1 autor=0 sequencia=1 pesquisa=0 aviso=0 pendente=0'
+etiqueta 'servidor poe a etiqueta: roda na hora, sem fila' '' service_role resolvido false 'fila=0 fechada=1 autor=0 sequencia=1 pesquisa=0 aviso=0 pendente=0'
+etiqueta 'etiqueta sem automacao nao dispara as outras' "$atende" authenticated vip false 'fila=0 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=0 pendente=0'
+etiqueta 'servidor com etiqueta sem automacao nao dispara as outras' '' service_role vip false 'fila=0 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=0 pendente=0'
+etiqueta 'automacao desligada nao entra na fila' "$atende" authenticated desligada false 'fila=0 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=0 pendente=0'
+etiqueta 'etiqueta retirada antes da rotina nao dispara' "$atende" authenticated resolvido true 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=0 pendente=0'
+etiqueta 'acao que falha avisa quem pos a etiqueta' "$atende" authenticated falha false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
+etiqueta 'automacao que quebra avisa e nao trava a fila' "$atende" authenticated para false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
+for chamada in 'SELECT count(*) FROM public.automation_tag_events' 'SELECT public.run_automation_tag_events(1)' "SELECT public.enroll_followup_sequence(gen_random_uuid(), 'ticket_resolved')"; do
+  if psql_in -c "SET ROLE authenticated; $chamada" >/dev/null 2>&1; then fail "pessoa logada nao deveria poder: $chamada"; fi
+  printf '[PASS] pessoa logada nao executa: %s\n' "$chamada"
+done
+psql_in -c 'ALTER TABLE public.followup_executions ADD CONSTRAINT quebra CHECK (false) NOT VALID'
+caso 'a sequencia quebra: a conversa fecha e quem encerrou e avisado' "$atende" authenticated resolved 'sequencia=0 pesquisa=1 aviso=1 fechada=1'
+
+printf '\n[OK] contrato de acompanhamento, pesquisa e automacao por etiqueta verificado\n'
