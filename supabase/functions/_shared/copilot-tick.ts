@@ -500,6 +500,8 @@ export interface CopilotTickPayload {
   session_id: string;
   contact_id: string;
   profile_id: string;
+  /** Quem abriu a conversa: dono da análise e do crédito. Job antigo não traz. */
+  aberta_por?: string;
 }
 
 export function isCopilotTickPayload(p: unknown): p is CopilotTickPayload {
@@ -574,6 +576,7 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
     throw new CopilotTickError("COPILOT_BAD_PAYLOAD", "payload sem session_id/contact_id/profile_id");
   }
   const payload = input.payload;
+  const dono = typeof payload.aberta_por === "string" && payload.aberta_por ? payload.aberta_por : payload.profile_id;
 
   // 1. Capacidade: desligada ou ilegível NÃO gasta provedor.
   const flag = await deps.readFlag(COPILOT_CAPABILITY_KEY);
@@ -605,7 +608,7 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
   const gen1 = await deps.generate({
     purpose: "analysis",
     functionName: COPILOT_FUNCTION_NAME,
-    userId: payload.profile_id,
+    userId: dono,
     jobId: input.job.id,
     attempt: input.job.attemptCount,
     idempotencyKey: `${idem}:t1`,
@@ -645,7 +648,7 @@ export async function handleCopilotTick(input: CopilotTickInput, deps: CopilotTi
     const gen2 = await deps.generate({
       purpose: "copilot",
       functionName: COPILOT_FUNCTION_NAME,
-      userId: payload.profile_id,
+      userId: dono,
       jobId: input.job.id,
       attempt: input.job.attemptCount,
       idempotencyKey: `${idem}:t2`,

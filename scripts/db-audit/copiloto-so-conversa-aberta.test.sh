@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Copiloto so analisa conversa que uma pessoa abriu no dia (20261227230000) e segue o atendente
-# quando a conversa e transferida (20261227231000), em PostgreSQL
+# Copiloto so analisa conversa que uma pessoa abriu no dia (20261229085000) e segue o atendente
+# quando a conversa e transferida (20261229085100), em PostgreSQL
 # descartavel. Prova: sem abertura nao ha pedido de IA; ao abrir, o que ficou para tras e pedido em
 # nome de quem abriu; abertura de ontem nao vale hoje; opt-out e capacidade desligada continuam.
 
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-migration="$repo_root/supabase/migrations/20261227230000_copiloto_so_conversa_aberta.sql"
-migration_transferida="$repo_root/supabase/migrations/20261227231000_copiloto_conversa_transferida.sql"
+migration="$repo_root/supabase/migrations/20261229085000_copiloto_so_conversa_aberta.sql"
+migration_transferida="$repo_root/supabase/migrations/20261229085100_copiloto_conversa_transferida.sql"
 postgres_image="${COPILOTO_ABERTA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-copiloto-aberta-test-$$"
 
