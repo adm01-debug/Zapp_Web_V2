@@ -432,6 +432,7 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
     const img = message.imageMessage as Record<string, unknown>;
     content = (img.caption as string) || '[Imagem]';
     caption = (img.caption as string) || null;
+    mediaFilename = (img.fileName as string) || null;
     mediaUrl = nodeUrl(img);
   } else if (message.videoMessage) {
     messageType = 'video';
@@ -446,7 +447,7 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
   } else if (message.documentMessage) {
     messageType = 'document';
     const doc = message.documentMessage as Record<string, unknown>;
-    content = (doc.fileName as string) || '[Documento]';
+    content = (doc.fileName as string) || (doc.caption as string) || '[Documento]';
     caption = (doc.caption as string) || null;
     mediaFilename = (doc.fileName as string) || null;
     mediaUrl = nodeUrl(doc);
