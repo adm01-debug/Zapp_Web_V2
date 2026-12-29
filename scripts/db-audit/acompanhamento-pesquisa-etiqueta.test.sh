@@ -200,7 +200,7 @@ CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text
 DECLARE v_c uuid := gen_random_uuid(); v_p text;
 BEGIN
   INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', p_atende);
-  FOR v_p IN SELECT c FROM regexp_split_to_table(p_passos, '.') AS c WHERE c <> '' LOOP
+  FOR v_p IN SELECT c FROM regexp_split_to_table(p_passos, '\.') AS c WHERE c <> '' LOOP
     -- is_local=false: dentro da funcao o valor local nao sobrevive ao bloco seguinte.
     PERFORM set_config('request.jwt.claim.sub', p_uid, false), set_config('request.jwt.claim.role', p_role, false);
     CASE v_p
@@ -234,8 +234,6 @@ passos 'servidor, conversa seguinte: roda de novo' '' service_role lead EFRE 'me
 passos 'automacao criada depois roda, e a antiga nao repete' '' service_role lead ENE 'mensagens=Ola+Nova avisados=-'
 passos 'notificacao chega ao login de quem atende, uma vez' "$atende" authenticated nota EE 'mensagens=- avisados=1'
 passos 'notificacao sem atendente vai para o administrador' '' service_role nota E 'mensagens=- avisados=2' NULL
-
-psql_in <<'SQL'
 
 printf '[PASS] pessoa logada nao executa contact_conversation_key\n'
 confere 'mesma conversa: por de novo depois de encerrar nao repete a mensagem' 'mensagens=Tchau avisados=-' "SELECT public.passos('', 'service_role', 'fim', 'EFE')"
