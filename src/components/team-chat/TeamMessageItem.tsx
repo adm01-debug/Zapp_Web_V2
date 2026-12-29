@@ -15,8 +15,6 @@ import { formatTime, formatDateSep, MediaContent, MediaTypeIcon } from './teamCh
 import { TeamReactionBar, TeamQuickReactionBarWrapper } from './TeamMessageReactionsWrapper';
 import { TeamSystemNoticeItem } from './TeamSystemNoticeItem';
 import { isSystemNotice } from '@/hooks/team-chat/systemNotice';
-import { TeamSystemNoticeItem } from './TeamSystemNoticeItem';
-import { isSystemNotice } from '@/hooks/team-chat/systemNotice';
 import type { ReactionGroup } from '@/components/ui/message-reactions';
 import { MessageStatus } from '@/components/inbox/MessageStatus';
 import { normalizeTeamMessageStatus } from '@/hooks/team-chat/teamMessageStatus';
