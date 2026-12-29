@@ -1,5 +1,5 @@
 // Ranking (public.dashboard_leaderboard) mostrava 0 resolvidas: contava as linhas 'resolution'
-// de agent_achievements, que nada mais grava. A 20261227220000 passa a contar
+// de agent_achievements, que nada mais grava. O lote 20261229110000 passa a contar
 // conversation_closures por closed_by, com a regra do dashboard_kpi / warroom_agent_today.
 //
 // Roda com `node --test scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs`
@@ -7,7 +7,7 @@
 // PostgreSQL descartavel, sempre com os ARQUIVOS REAIS do repositorio:
 //   ANTES  — corpo da 20261003272707 (md5 igual ao da funcao no banco oficial): 0 resolvidas
 //            mesmo havendo encerramentos.
-//   DEPOIS — 20261227220000: contagem por periodo, paridade com warroom_agent_today, e
+//   DEPOIS — parte RANKING do lote: contagem por periodo, paridade com warroom_agent_today, e
 //            assinatura / SECURITY INVOKER / search_path / trava de papel / ACL intactos.
 // Sem docker o teste FALHA — nunca sai pulado com codigo 0.
 import assert from 'node:assert/strict';
@@ -36,7 +36,14 @@ function extrairFuncao(arquivo, nome) {
 
 const ANTERIOR = extrairFuncao('20261003272707_reconcile_local_replay_with_canonical.sql', 'public.dashboard_leaderboard');
 const WARROOM = extrairFuncao('20261012225242_warroom_rpcs_agentes_filas.sql', 'public.warroom_agent_today');
-const NOVA = readFileSync(join(MIGRATIONS, '20261227220000_ranking_resolvidas_por_encerramentos.sql'), 'utf8');
+/** Trecho do lote entre os marcadores da parte. */
+function parteDoLote(nome) {
+  const lote = readFileSync(join(MIGRATIONS, '20261229110000_lote_oito_consertos.sql'), 'utf8');
+  const trecho = new RegExp(`^-- >>> PARTE ${nome} .*\\n([\\s\\S]*?)^-- <<< PARTE ${nome}$`, 'm').exec(lote);
+  if (!trecho) throw new Error(`parte ${nome} nao encontrada no lote`);
+  return trecho[1];
+}
+const NOVA = parteDoLote('RANKING');
 
 // md5(prosrc) medido no banco oficial (tnnnlkbymytvtqngbbqh) antes desta correcao.
 const MD5_PRODUCAO = 'af806f6c5b861d9255c6f202c431c85a';

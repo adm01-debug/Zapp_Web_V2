@@ -22,7 +22,8 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
 pre_state="$repo_root/supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql"
-migration_app="$repo_root/supabase/migrations/20261227063000_alteracao_de_perfil_pelo_app.sql"
+migration_app="$(mktemp)"
+bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$repo_root/supabase/migrations/20261229110000_lote_oito_consertos.sql" PERFIL_E_CONVITE > "$migration_app"
 postgres_image="${PROFILES_IS_ACTIVE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-profiles-is-active-test-$$"
 
@@ -93,7 +94,7 @@ done
 (( ready_checks >= 2 )) || fail 'PostgreSQL descartavel nao ficou pronto de forma estavel'
 
 tmp_dir="$(mktemp -d)"
-trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
+trap 'rm -rf "$tmp_dir" "$migration_app"; cleanup' EXIT INT TERM
 
 # ── Ambiente: roles reais, auth.uid(), predicados, profiles com as policies de producao e o gatilho ──
 cat > "$tmp_dir/pre.sql" <<'SQL'

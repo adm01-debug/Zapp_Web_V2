@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
-# Copiloto so analisa conversa que uma pessoa abriu no dia (20261229085000) e segue o atendente
-# quando a conversa e transferida (20261229085100), em PostgreSQL
+# Copiloto so analisa conversa que uma pessoa abriu no dia (lote 20261229110000) e segue o atendente
+# quando a conversa e transferida, em PostgreSQL
 # descartavel. Prova: sem abertura nao ha pedido de IA; ao abrir, o que ficou para tras e pedido em
 # nome de quem abriu; abertura de ontem nao vale hoje; opt-out e capacidade desligada continuam.
 
 set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-migration="$repo_root/supabase/migrations/20261229085000_copiloto_so_conversa_aberta.sql"
-migration_transferida="$repo_root/supabase/migrations/20261229085100_copiloto_conversa_transferida.sql"
+lote="$repo_root/supabase/migrations/20261229110000_lote_oito_consertos.sql"
+migration="$(mktemp)"; migration_transferida="$(mktemp)"
+bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote" COPILOTO_CONVERSA_ABERTA > "$migration"
+bash "$repo_root/scripts/db-audit/parte-da-migration.sh" "$lote" COPILOTO_TRANSFERENCIA > "$migration_transferida"
 postgres_image="${COPILOTO_ABERTA_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-copiloto-aberta-test-$$"
 
 cleanup() {
+  rm -f -- "$migration" "$migration_transferida"
   if [[ "$container_name" =~ ^zapp-v2-copiloto-aberta-test-[0-9]+$ ]]; then
     docker rm -f -v "$container_name" >/dev/null 2>&1 || true
   fi

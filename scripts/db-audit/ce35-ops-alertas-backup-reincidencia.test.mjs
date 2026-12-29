@@ -7,7 +7,7 @@
 //
 // PostgreSQL descartavel, com os ARQUIVOS REAIS de supabase/migrations/:
 //   BLOCO A — so a 20261205200000: os dois defeitos existem.
-//   BLOCO B — 20261227230000 aplicada: backup parado alarma, sinal reincidente avisa de novo,
+//   BLOCO B — parte BACKUP_PARADO do lote 20261229110000 aplicada: backup parado alarma, sinal reincidente avisa de novo,
 //             linha presa pelo corpo antigo e liberada, ACL/SECURITY DEFINER/search_path iguais.
 //
 // A idade do ultimo WAL e controlada por `public.pg_stat_archiver`, criada com LIKE da view do
@@ -18,7 +18,7 @@
 // Sem docker o teste FALHA — nunca sai pulado com codigo 0.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +27,14 @@ import { resolverExecutavel } from '../lib/seguranca-processo.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '../..');
 const BASE = join(ROOT, 'supabase/migrations/20261205200000_ce35_alertas_operacionais_servidor.sql');
-const FIX = join(ROOT, 'supabase/migrations/20261227230000_ce35_alerta_backup_wal_e_reincidencia.sql');
+const LOTE = join(ROOT, 'supabase/migrations/20261229110000_lote_oito_consertos.sql');
+
+/** Trecho do lote entre os marcadores da parte. */
+function parteDoLote(nome) {
+  const trecho = new RegExp(`^-- >>> PARTE ${nome} .*\\n([\\s\\S]*?)^-- <<< PARTE ${nome}$`, 'm').exec(readFileSync(LOTE, 'utf8'));
+  if (!trecho) throw new Error(`parte ${nome} nao encontrada no lote`);
+  return trecho[1];
+}
 const CONTAINER = `zapp-v2-ce35-backup-${process.pid}`;
 const DOCKER = resolverExecutavel('docker');
 const PSQL = ['psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'];
@@ -112,7 +119,7 @@ test('C-E35: alerta de backup dispara e sinal reincidente volta a avisar', { tim
     });
 
     // Sem o arquivo da correcao os passos abaixo falham: e a prova de que o verde vem dele.
-    if (existsSync(FIX)) psql(readFileSync(FIX, 'utf8'));
+    psql(parteDoLote('BACKUP_PARADO'));
 
     await t.test('B: a linha presa pelo corpo antigo e liberada e o sinal reabre', () => {
       psql(stubArquivador(1));

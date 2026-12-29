@@ -231,7 +231,8 @@ antes="$(encerrar 1)"
 expect_value 'antes: o encerramento conta, mas a conquista se perde' '1|0|' "$(estado 1)"
 
 if [[ "${ZAPP_CONQUISTA_SEM_CORRECAO:-0}" != 1 ]]; then
-  psql_file "$migrations/20261227250000_conquista_encerramento_xp_integer.sql" >/dev/null
+  bash "$(dirname "${BASH_SOURCE[0]}")/parte-da-migration.sh" "$migrations/20261229110000_lote_oito_consertos.sql" CONQUISTA > "$tmp_dir/conquista-parte.sql"
+  psql_file "$tmp_dir/conquista-parte.sql" >/dev/null
 fi
 expect_value 'aplicar a correcao nao concede nada' '0' 'SELECT count(*) FROM public.agent_achievements'
 
