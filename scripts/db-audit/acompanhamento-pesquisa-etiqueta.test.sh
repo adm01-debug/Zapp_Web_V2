@@ -214,7 +214,10 @@ BEGIN
         VALUES ('nova', true, 'tag_added', jsonb_build_object('tag_id', p_tag), '[{"type":"send_message","config":{"message":"Nova"}}]');
     END CASE;
     -- Servidor assume: a etiqueta posta por pessoa roda na rotina depois de sair do JWT dela.
-    PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
+    -- A rotina pega a fila inteira; aqui interessa so a conversa deste caso.
+    PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
+    UPDATE public.automation_tag_events SET processed_at = now(), error = 'de outro caso'
+     WHERE contact_id <> v_c AND processed_at IS NULL;
     PERFORM public.run_automation_tag_events();
     PERFORM public.run_automation_time_inactive_tick();
     RESET ROLE;
