@@ -78,8 +78,8 @@ export function SearchboxUsagePanel() {
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
               {passouDoLimiar
-                ? `Acima de ${LIMIAR_DEGRADACAO}: o guard já manda /forward em vez de /suggest.`
-                : `Degradação automática a partir de ${LIMIAR_DEGRADACAO} sessões.`}
+                ? `Acima de ${LIMIAR_DEGRADACAO}: a busca de endereço já usa o modo alternativo.`
+                : `A partir de ${LIMIAR_DEGRADACAO} sessões a busca passa sozinha ao modo alternativo.`}
             </p>
           </CardContent>
         </Card>
@@ -103,7 +103,7 @@ export function SearchboxUsagePanel() {
           <CardContent>
             <span className="text-2xl font-semibold tabular-nums">{data.degradacoesMes}</span>
             <p className="mt-1 text-xs text-muted-foreground">
-              Quantas vezes o guard recusou `/suggest` no mês corrente.
+              Quantas buscas foram para o modo alternativo neste mês.
             </p>
           </CardContent>
         </Card>
@@ -118,7 +118,7 @@ export function SearchboxUsagePanel() {
             <div className="py-8 text-center text-muted-foreground">
               <MapPin className="mx-auto mb-2 h-8 w-8 opacity-30" />
               <p className="text-sm font-medium">Nenhuma sessão do Search Box nos últimos 30 dias</p>
-              <p className="mt-1 text-xs">A view só grava dia com evento `searchbox_session`.</p>
+              <p className="mt-1 text-xs">Só aparece dia em que houve busca de endereço.</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
