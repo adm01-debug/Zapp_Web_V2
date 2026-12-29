@@ -67,21 +67,20 @@ export function descreverAcao(entrada: string): { rotulo: string; detalhe: strin
  * visao geral, sem filtro (painel de todas as execucoes).
  */
 export function useAutomationExecutions(automationId?: string | null) {
-  const { data = [], isLoading, isSuccess, isError, error, refetch, isFetching } = useQuery({
+  const habilitado = automationId !== null;
+  const { data, isLoading, isSuccess, isError, error, refetch, isFetching, fetchStatus } = useQuery({
     queryKey: ['automation-executions', automationId === undefined ? 'todas' : automationId],
-    // `useQuery` devolve `data` vazio quando desabilitado; o teste e o dialogo
-    // esperam `undefined` para separar "nao consultado" de "nunca executou".
-    enabled: automationId !== null,
-    queryFn: async () => {
-      let consulta = supabase
+    enabled: habilitado,
+    queryFn: async (): Promise<AutomationExecutionRow[]> => {
+      // Sem automacao escolhida a visao geral e o painel inteiro (sem filtro).
+      const consulta = supabase
         .from('automation_executions')
-        .select('*, contact:contacts(name, phone)')
+        .select('*, contact:contacts(name, phone)');
+      const filtrada = automationId ? consulta.eq('automation_id', automationId) : consulta;
+
+      const { data: linhas, error: erro } = await (filtrada as typeof consulta)
         .order('created_at', { ascending: false })
         .limit(AUTOMATION_EXECUTIONS_LIMIT);
-
-      if (automationId) consulta = consulta.eq('automation_id', automationId);
-
-      const { data: linhas, error: erro } = await consulta;
       if (erro) throw erro;
       return (linhas ?? []) as unknown as AutomationExecutionRow[];
     },
@@ -89,15 +88,16 @@ export function useAutomationExecutions(automationId?: string | null) {
 
   return {
     /** Alias de `execucoes` consumido pelo dialogo de historico. */
-    data: automationId === null ? undefined : data,
-    execucoes: data,
+    data,
+    execucoes: data as AutomationExecutionRow[] | undefined,
     isLoading,
-    isSuccess: automationId === null ? false : isSuccess,
+    isSuccess,
     isError,
+    fetchStatus: habilitado ? fetchStatus : 'idle',
     error: error as Error | null,
     refetch,
     isFetching,
     /** Quantas execuções falharam — o número que o supervisor procura primeiro. */
-    comErro: data.filter((e) => e.error !== null).length,
+    comErro: (data ?? []).filter((e) => e.error !== null).length,
   };
 }

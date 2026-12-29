@@ -17,6 +17,7 @@
 import { assertEquals, assertStringIncludes } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { persistMediaViaApi } from "../evolution-media.ts";
 import { resetInstanceTokenCache } from "../evolution-instance-token.ts";
+import type { EvolutionDbClient } from "../evolution-types.ts";
 
 type Captured = { url: string; apikey: string | null; body: unknown };
 
@@ -49,8 +50,12 @@ function vaultClient(tokens: Record<string, string | null>) {
       return Promise.resolve({ data: token, error: null });
     },
     // `as unknown as` em vez de `as any`: o resolvedor só usa `.rpc`, então o dublê
-    // não implementa o resto do SupabaseClient.
-  } as unknown as { calls: string[]; rpc: (fn: string, args?: Record<string, unknown>) => Promise<{ data: string | null; error: null }> };
+    // não implementa o resto do SupabaseClient. A anotacao casa com
+    // `EvolutionDbClient`, que e o parametro de `persistMediaViaApi`.
+  } as unknown as EvolutionDbClient & {
+    calls: string[];
+    rpc: (fn: string, args?: Record<string, unknown>) => Promise<{ data: string | null; error: null }>;
+  };
 }
 
 const ORIGINAL_FETCH = globalThis.fetch;
