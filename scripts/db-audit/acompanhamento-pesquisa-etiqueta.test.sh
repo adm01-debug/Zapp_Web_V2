@@ -176,6 +176,8 @@ etiqueta 'etiqueta retirada antes da rotina nao dispara' "$atende" authenticated
 etiqueta 'acao que falha avisa quem pos a etiqueta' "$atende" authenticated falha false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
 etiqueta 'automacao que quebra avisa e nao trava a fila' "$atende" authenticated para false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
 passos() { # $1=rotulo $2=pessoa $3=papel $4=etiqueta $5=passos $6=esperado [$7=atendente]
+  # Cada caso comeca com a fila vazia: pendencia de caso anterior nao pode ser drnenada por ele.
+  psql_in -c "UPDATE public.automation_tag_events SET processed_at = now(), error = 'de outro caso' WHERE processed_at IS NULL" >/dev/null
   confere "$1" "$6" "SELECT public.passos('$2', '$3', '$4', '$5', ${7:-'aa000000-0000-0000-0000-000000000001'})"
 }
 if psql_in -c "SET ROLE authenticated; SELECT public.contact_conversation_key(gen_random_uuid())" >/dev/null 2>&1; then fail 'pessoa logada nao deveria executar contact_conversation_key'; fi
@@ -201,7 +203,8 @@ DECLARE v_c uuid := gen_random_uuid(); v_p text;
 BEGIN
   INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', p_atende);
   FOR v_p IN SELECT c FROM regexp_split_to_table(p_passos, '.') AS c WHERE c <> '' LOOP
-    PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
+    -- is_local=false: dentro da funcao o valor local nao sobrevive ao bloco seguinte.
+    PERFORM set_config('request.jwt.claim.sub', p_uid, false), set_config('request.jwt.claim.role', p_role, false);
     CASE v_p
       WHEN 'E' THEN
         UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY[p_tag] THEN '{}'::text[] ELSE ARRAY[p_tag] END WHERE id = v_c;
@@ -214,10 +217,7 @@ BEGIN
         VALUES ('nova', true, 'tag_added', jsonb_build_object('tag_id', p_tag), '[{"type":"send_message","config":{"message":"Nova"}}]');
     END CASE;
     -- Servidor assume: a etiqueta posta por pessoa roda na rotina depois de sair do JWT dela.
-    -- A rotina pega a fila inteira; aqui interessa so a conversa deste caso.
-    PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
-    UPDATE public.automation_tag_events SET processed_at = now(), error = 'de outro caso'
-     WHERE contact_id <> v_c AND processed_at IS NULL;
+    PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
     PERFORM public.run_automation_tag_events();
     PERFORM public.run_automation_time_inactive_tick();
     RESET ROLE;
