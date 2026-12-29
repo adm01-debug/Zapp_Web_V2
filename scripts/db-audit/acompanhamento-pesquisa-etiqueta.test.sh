@@ -21,7 +21,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
-psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
+psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 --set=client_min_messages=error -U postgres -d postgres "$@"; }
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 [[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
@@ -171,6 +171,19 @@ etiqueta 'automacao desligada nao entra na fila' "$atende" authenticated desliga
 etiqueta 'etiqueta retirada antes da rotina nao dispara' "$atende" authenticated resolvido true 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=0 pendente=0'
 etiqueta 'acao que falha avisa quem pos a etiqueta' "$atende" authenticated falha false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
 etiqueta 'automacao que quebra avisa e nao trava a fila' "$atende" authenticated para false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
+passos() { # $1=rotulo $2=pessoa $3=papel $4=etiqueta $5=passos $6=esperado [$7=atendente]
+  confere "$1" "$6" "SELECT public.passos('$2', '$3', '$4', '$5', ${7:-'aa000000-0000-0000-0000-000000000001'})"
+passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
+passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
+passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
+passos 'automacao que manda e encerra nao repete' "$atende" authenticated fim EE 'mensagens=Tchau avisados=-'
+passos 'servidor repete a etiqueta: nao repete a mensagem' '' service_role lead EE 'mensagens=Ola avisados=-'
+passos 'servidor, conversa seguinte: roda de novo' '' service_role lead EFRE 'mensagens=Ola+Ola avisados=-'
+passos 'automacao criada depois roda, e a antiga nao repete' '' service_role lead ENE 'mensagens=Ola+Nova avisados=-'
+passos 'notificacao chega ao login de quem atende, uma vez' "$atende" authenticated nota EE 'mensagens=- avisados=1'
+passos 'notificacao sem atendente vai para o administrador' '' service_role nota E 'mensagens=- avisados=2' NULL
+if psql_in -c "SET ROLE authenticated; SELECT public.contact_conversation_key(gen_random_uuid())" >/dev/null 2>&1; then fail 'pessoa logada nao deveria executar contact_conversation_key'; fi
+
 confere 'por, tirar e por antes da rotina: uma mensagem so' 'mensagens=Ola historico=1 pendente=0' "SELECT public.repete('$atende', 'authenticated', 'antes')"
 confere 'tirar e por depois da rotina: nao repete a mensagem' 'mensagens=Ola historico=1 pendente=0' "SELECT public.repete('$atende', 'authenticated', 'depois')"
 for chamada in 'SELECT count(*) FROM public.automation_tag_events' 'SELECT public.run_automation_tag_events(1)' "SELECT public.enroll_followup_sequence(gen_random_uuid(), 'ticket_resolved')"; do
@@ -214,19 +227,7 @@ BEGIN
     COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text), '-'));
 END $$;
 SQL
-passos() { # $1=rotulo $2=pessoa $3=papel $4=etiqueta $5=passos $6=esperado [$7=atendente]
-  confere "$1" "$6" "SELECT public.passos('$2', '$3', '$4', '$5', ${7:-'aa000000-0000-0000-0000-000000000001'})"
 }
-passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
-passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
-passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
-passos 'automacao que manda e encerra nao repete' "$atende" authenticated fim EE 'mensagens=Tchau avisados=-'
-passos 'servidor repete a etiqueta: nao repete a mensagem' '' service_role lead EE 'mensagens=Ola avisados=-'
-passos 'servidor, conversa seguinte: roda de novo' '' service_role lead EFRE 'mensagens=Ola+Ola avisados=-'
-passos 'automacao criada depois roda, e a antiga nao repete' '' service_role lead ENE 'mensagens=Ola+Nova avisados=-'
-passos 'notificacao chega ao login de quem atende, uma vez' "$atende" authenticated nota EE 'mensagens=- avisados=1'
-passos 'notificacao sem atendente vai para o administrador' '' service_role nota E 'mensagens=- avisados=2' NULL
-if psql_in -c "SET ROLE authenticated; SELECT public.contact_conversation_key(gen_random_uuid())" >/dev/null 2>&1; then fail 'pessoa logada nao deveria executar contact_conversation_key'; fi
 printf '[PASS] pessoa logada nao executa contact_conversation_key\n'
 
 psql_in -c 'ALTER TABLE public.followup_executions ADD CONSTRAINT quebra CHECK (false) NOT VALID'
