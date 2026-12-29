@@ -30,11 +30,6 @@
  *         "sha256": "<64 hex>" }
  *     ]
  *   }
- *
- * STATUS (15/12/2026): guard pronto, ainda NAO ligado ao CI. Falta gerar
- * `supabase/migrations/ledger.json` a partir de `supabase_migrations` e decidir
- * o passo no workflow — as duas coisas sao regra 8 e vao em PR propria.
- * Enquanto nao houver ledger ele sai com `ledger_ausente` (nao e silencioso).
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';

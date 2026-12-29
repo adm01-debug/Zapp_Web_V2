@@ -5,11 +5,14 @@
 -- na PR de adoção (a versão segue a regra de cada repositório). Não é aplicado
 -- daqui: este repositório não tem banco.
 --
--- Tabelas (16 do módulo + acesso_usuario e acesso_papeis): tarefas, tarefa_quadros, tarefa_colunas,
+-- Tabelas (16 do módulo): tarefas, tarefa_quadros, tarefa_colunas,
 -- tarefa_checklist, tarefa_comentarios, tarefa_anexos, tarefa_eventos,
 -- regras_tarefa, tarefa_inbox, tarefa_feriados, tarefa_motivos_cancelamento,
 -- tarefa_times_dp, tarefa_config, tarefa_rodizio_posicao, tarefa_carteira,
 -- tarefa_papeis_vagos. GRANT + RLS + policy na mesma migration.
+-- Depende de `sql/promo_acessos_modelo.sql` (dono de acesso_usuario/acesso_papeis)
+-- e de `sql/promo_eventos_modelo.sql` (outbox, evento_destinos). Ordem:
+-- acessos -> eventos -> tarefas -> chaves mestras.
 --
 -- Quem é "eu": o colaborador do DP V3 ligado ao login (`acesso_usuario`,
 -- desenho de acessos §4.5/§4.9). Conta inativa ou vencida = ninguém (corrige K5).
@@ -17,42 +20,23 @@
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
--- 0. Quem é o usuário logado no vocabulário do DP V3
--- -----------------------------------------------------------------------------
--- Cópia local por sistema, alimentada pelos eventos `colaborador.*` e
--- `acesso.provisionar|alterado|revogar` do DP (RB-006); até lá, carga manual
--- pela TI (service_role). Quando o componente `promo-acessos` existir, ele é o
--- dono desta tabela (mesmo nome e colunas: `create ... if not exists`).
-create table if not exists public.acesso_usuario (
-  colaborador_id  uuid primary key,              -- colaboradores.id do DP V3
-  auth_user_id    uuid unique,                   -- auth.users.id deste sistema
-  email           text not null,                 -- e-mail corporativo (login Google)
-  ativo           boolean not null default true,
-  valido_ate      timestamptz,                   -- null = sem prazo
-  departamento_id text,                          -- taxonomia do DP V3 (Parte 4.0)
-  chefe_id        uuid,                          -- colaborador_id do chefe imediato
-  atualizado_em   timestamptz not null default now()
-);
-create index if not exists acesso_usuario_departamento_idx on public.acesso_usuario (departamento_id);
-create index if not exists acesso_usuario_chefe_idx on public.acesso_usuario (chefe_id);
--- Cargo do colaborador no DP V3 (plano 200, etapa A-03): decide quem vê o quadro
--- do tipo 'cargo'. Mesma origem das outras colunas (eventos colaborador.* do DP).
-alter table public.acesso_usuario add column if not exists cargo_id text;
--- A-08/A-09: situação do DP (status: ativo, ferias, afastado, desligado...). Quem
--- está de férias, afastado ou desligado continua com o login do jeito que o DP
--- mandou (ativo), mas sai da distribuição: não ocupa papel nem entra no rodízio.
--- dp_atualizado_em = atualizado_em do último colaborador.* aplicado: evento mais
--- velho que chega depois (colaborador.atualizado não tem chave) não desfaz o novo.
-alter table public.acesso_usuario add column if not exists situacao text;
-alter table public.acesso_usuario add column if not exists dp_atualizado_em timestamptz;
-
-alter table public.acesso_usuario enable row level security;
-revoke all on public.acesso_usuario from anon, authenticated;
-grant select on public.acesso_usuario to authenticated;
-grant all on public.acesso_usuario to service_role;
-drop policy if exists acesso_usuario_ler_proprio on public.acesso_usuario;
-create policy acesso_usuario_ler_proprio on public.acesso_usuario
-  for select to authenticated using (auth_user_id = auth.uid());
+-- Guarda de ordem (E027 / E074): `acesso_usuario` NAO nasce aqui. Ela tem um dono
+-- unico, o repo promo-acessos (sql/promo_acessos_modelo.sql), cuja copia vendorizada
+-- chega antes desta. Ate a 0.19.29 este arquivo criava a tabela; com dois criadores,
+-- a coluna nova (chefe_id, time_id, dp_colaborador_id) entrava num banco e nao no
+-- outro, e `tarefas_pode` lia o chefe do time de um lugar que podia nao existir.
+--
+-- Aviso de ordem: copie `promo_acessos_modelo.sql` (dono) ou rode a migration que o
+-- E031 aplica antes desta. Sem a tabela, a migration aborta inteira em vez de criar
+-- uma versao velha e divergir em silencio.
+do $$
+begin
+  if to_regclass('public.acesso_usuario') is null then
+    raise exception 'ERRO acesso_usuario_ausente'
+      using hint = 'aplique antes a copia de promo_acessos_modelo.sql (dono de acesso_usuario)';
+  end if;
+end
+$$;
 
 -- auth.uid() → colaborador_id; NULL se a conta está inativa ou vencida.
 create or replace function public.tarefas_meu_colaborador_id()
@@ -62,11 +46,8 @@ stable
 security definer
 set search_path = ''
 as $$
-  select u.colaborador_id
-    from public.acesso_usuario u
-   where u.auth_user_id = auth.uid()
-     and u.ativo
-     and (u.valido_ate is null or u.valido_ate > now())
+  -- A identidade e do promo-acessos: conta -> pessoa (colaborador_id).
+  select public.acesso_meu_colaborador_id()
 $$;
 
 -- Gancho de permissão das tarefas. Hoje: nível P (responsável ou criador),
@@ -87,8 +68,8 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_eu uuid := public.tarefas_meu_colaborador_id();
-  v_meu_dep text;
+  v_eu uuid := public.tarefas_meu_colaborador_id();   -- pessoa: e o que chefe_id guarda
+  v_meu_time text;
 begin
   if v_eu is null then
     return false;                                   -- sem login, inativo ou vencido
@@ -105,8 +86,8 @@ begin
     return true;                                    -- chefe imediato do responsável
   end if;
   if p_responsavel_id is null and p_time_id is not null then
-    select u.departamento_id into v_meu_dep from public.acesso_usuario u where u.colaborador_id = v_eu;
-    return v_meu_dep is not null and v_meu_dep = p_time_id;  -- fila sem dono do meu time
+    select u.time_id into v_meu_time from public.acesso_usuario u where u.colaborador_id = v_eu;
+    return v_meu_time is not null and v_meu_time = p_time_id;  -- fila sem dono do meu time
   end if;
   return false;
 end;
@@ -124,7 +105,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_eu uuid := public.tarefas_meu_colaborador_id();
+  v_eu uuid := public.tarefas_meu_colaborador_id();   -- pessoa: e o que chefe_id guarda
 begin
   if v_eu is null then
     return false;
@@ -784,12 +765,24 @@ create table if not exists public.regras_tarefa (
   prioridade        text not null default 'medium' check (prioridade in ('low','medium','high','urgent')),
   campos_travados   text[] not null default '{}',
   ativa             boolean not null default true,
+  -- A identidade da regra DENTRO do quadro (E074(j)): e o que faz duas PRs que
+  -- semeiam a mesma regra darem 1 linha em vez de 2. Sem nome, a semente a
+  -- preenche com o `nome` (R-01, R-21...) — nulo so em regra antiga/criada pela
+  -- tela sem chave, e nulo nao colide (unique parcial).
+  chave_regra       text,
   criado_em         timestamptz not null default now(),
   atualizado_em     timestamptz not null default now(),
   check (conclusao <> 'por_evento' or evento_conclusao is not null),
   -- fechar por evento precisa achar a MESMA tarefa no 2º evento: só pela chave de negócio.
   check (evento_conclusao is null or chave_negocio is not null)
 );
+-- Reaplicacao em banco que ja tinha a tabela (o create acima nao mexe nela).
+alter table public.regras_tarefa add column if not exists chave_regra text;
+-- E074(j): a semente (e o E031/E072/E077) faz upsert por (quadro_id, chave_regra);
+-- duas regras DIFERENTES do mesmo evento no mesmo quadro continuam aceitas porque
+-- a chave nao envolve o evento.
+create unique index if not exists regras_tarefa_chave_idx
+  on public.regras_tarefa (quadro_id, chave_regra) where chave_regra is not null;
 create index if not exists regras_tarefa_evento_idx on public.regras_tarefa (evento) where ativa;
 create index if not exists regras_tarefa_conclusao_idx on public.regras_tarefa (evento_conclusao) where ativa;
 create index if not exists regras_tarefa_quadro_id_idx on public.regras_tarefa (quadro_id);
@@ -1072,12 +1065,28 @@ as $$
   end
 $$;
 
+-- 0.19.30: eventos_publicar devolve TEXT (o id do outbox ou 'sem_destino_ativo'),
+-- nao mais uuid nulo, para o painel distinguir "sem assinante" de "nao publicou".
+-- Esta funcao traduz isso no status que o robo e a ponte devolvem ao chamador.
+create or replace function public.tarefas_status_publicacao(p_retorno text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when p_retorno is null then 'sem_destino'
+    when p_retorno = 'sem_destino_ativo' then 'sem_destino'
+    else 'ok'
+  end
+$$;
+
 create or replace function public.tarefas_publicar_ponte(
   t public.tarefas,
   p_status_anterior text,
   p_prazo_anterior timestamptz
 )
-returns uuid
+returns text
 language plpgsql
 security definer
 set search_path = ''
@@ -1088,7 +1097,7 @@ declare
   v_chave  text;
   v_prazo  timestamptz;
   v_atraso numeric;
-  v_id     uuid;
+  v_id     text;                       -- eventos_publicar devolve TEXT (id ou 'sem_destino_ativo')
 begin
   if p_status_anterior is null or t.status = p_status_anterior
      or not (t.status in ('done', 'cancelled') or p_status_anterior in ('done', 'cancelled')) then
@@ -1405,7 +1414,7 @@ declare
   v_chave text;
   v_dias  int;
   v_horas numeric;
-  v_id    uuid;
+  v_id    text;                        -- id do outbox ou 'sem_destino_ativo'
   v_n     int := 0;
   t       public.tarefas%rowtype;
 begin
@@ -1461,7 +1470,7 @@ begin
         jsonb_strip_nulls(jsonb_build_object('tarefa_dono_id', t.id, 'dp_colaborador_id', t.responsavel_id)),
         v_chave,
         1);
-      if v_id is not null then
+      if v_id is not null and v_id <> 'sem_destino_ativo' then
         v_n := v_n + 1;
       end if;
     exception when others then
@@ -1510,21 +1519,18 @@ end $$;
 -- coordenador e o prazo da tarefa de papel vago; o de-para dos departamentos do DP
 -- para os times fica em tarefa_times_dp.
 
--- Papéis provisionados (cópia local do promo-acessos; quando ele existir, é o dono
--- desta tabela: mesmo nome e colunas). Nada é apagado: revogar = ativo false.
-create table if not exists public.acesso_papeis (
-  id               uuid primary key default gen_random_uuid(),
-  colaborador_id   uuid not null,                       -- colaboradores.id do DP V3
-  sistema          text not null,                       -- dados.sistema do acesso.provisionar
-  papel            text not null check (length(btrim(papel)) between 1 and 120),  -- dados.perfil
-  ativo            boolean not null default true,
-  desde            timestamptz,                         -- vigencia.inicio
-  valido_ate       timestamptz,                         -- vigencia.fim (null = sem prazo)
-  origem_evento_id uuid,
-  atualizado_em    timestamptz not null default now(),
-  unique (colaborador_id, sistema, papel)
-);
-create index if not exists acesso_papeis_papel_idx on public.acesso_papeis (papel) where ativo;
+-- 0.19.30: `acesso_papeis` NAO nasce mais aqui — o dono e o promo-acessos
+-- (sql/promo_acessos_modelo.sql). Duas copias da mesma tabela divergiram em
+-- producao (uma com valido_ate, outra sem); a guarda do topo ja exige a tabela
+-- irma, esta confere a de papeis.
+do $$
+begin
+  if to_regclass('public.acesso_papeis') is null then
+    raise exception 'ERRO acesso_papeis_ausente'
+      using hint = 'aplique antes a copia de promo_acessos_modelo.sql (dono de acesso_papeis)';
+  end if;
+end
+$$;
 
 -- De-para do departamento do DP V3 (departamentos.id ou o nome em minúsculas) para
 -- o time_id dos quadros e regras ('financeiro', 'compras'...). Configuração da TI
@@ -1581,25 +1587,21 @@ create table if not exists public.tarefa_papeis_vagos (
 create unique index if not exists tarefa_papeis_vagos_aberta_uidx
   on public.tarefa_papeis_vagos (papel, escopo) where fechada_em is null;
 
-alter table public.acesso_papeis          enable row level security;
 alter table public.tarefa_times_dp        enable row level security;
 alter table public.tarefa_config          enable row level security;
 alter table public.tarefa_rodizio_posicao enable row level security;
 alter table public.tarefa_carteira        enable row level security;
 alter table public.tarefa_papeis_vagos    enable row level security;
-revoke all on public.acesso_papeis, public.tarefa_times_dp, public.tarefa_config,
+revoke all on public.tarefa_times_dp, public.tarefa_config,
               public.tarefa_rodizio_posicao, public.tarefa_carteira, public.tarefa_papeis_vagos
   from anon, authenticated;
-grant all on public.acesso_papeis, public.tarefa_times_dp, public.tarefa_config,
+grant all on public.tarefa_times_dp, public.tarefa_config,
              public.tarefa_rodizio_posicao, public.tarefa_carteira, public.tarefa_papeis_vagos
   to service_role;
 -- O colaborador vê os próprios papéis; a configuração e o de-para, qualquer
 -- colaborador ativo (não é dado de ninguém). Rodízio, carteira e vagas: só o
 -- servidor (a carteira diz quem é dono de qual cliente; o resolvedor lê como dono).
-grant select on public.acesso_papeis, public.tarefa_times_dp, public.tarefa_config to authenticated;
-drop policy if exists acesso_papeis_ler_proprio on public.acesso_papeis;
-create policy acesso_papeis_ler_proprio on public.acesso_papeis
-  for select to authenticated using (colaborador_id = public.tarefas_meu_colaborador_id());
+grant select on public.tarefa_times_dp, public.tarefa_config to authenticated;
 drop policy if exists tarefa_times_dp_ler on public.tarefa_times_dp;
 create policy tarefa_times_dp_ler on public.tarefa_times_dp
   for select to authenticated using (public.tarefas_meu_colaborador_id() is not null);
@@ -1631,7 +1633,8 @@ as $$
   select coalesce((
     select u.ativo and (u.valido_ate is null or u.valido_ate > now())
            and coalesce(u.situacao, 'ativo') not in ('ferias', 'afastado', 'desligado')
-      from public.acesso_usuario u where u.colaborador_id = p_colaborador_id), false)
+      from public.acesso_usuario u
+       where coalesce(u.dp_colaborador_id, u.colaborador_id) = p_colaborador_id), false)
 $$;
 
 -- Ocupantes disponíveis de um papel (null = qualquer papel) num departamento
@@ -1643,14 +1646,17 @@ stable
 security definer
 set search_path = ''
 as $$
-  select coalesce(array_agg(u.colaborador_id order by u.colaborador_id), '{}'::uuid[])
+  -- `coalesce`: a linha do DP sempre tem os dois; a da TI pode ter so um.
+  select coalesce(array_agg(coalesce(u.dp_colaborador_id, u.colaborador_id)
+                            order by coalesce(u.dp_colaborador_id, u.colaborador_id)), '{}'::uuid[])
     from public.acesso_usuario u
-   where public.tarefas_disponivel(u.colaborador_id)
+   where public.tarefas_disponivel(coalesce(u.dp_colaborador_id, u.colaborador_id))
      and (p_departamento is null or u.departamento_id = p_departamento)
      and (p_papel is null
           or u.cargo_id = p_papel
           or exists (select 1 from public.acesso_papeis ap
-                      where ap.colaborador_id = u.colaborador_id and ap.papel = p_papel and ap.ativo
+                      where ap.colaborador_id = coalesce(u.dp_colaborador_id, u.colaborador_id)
+                        and ap.papel = p_papel and ap.ativo
                         and (ap.desde is null or ap.desde <= now())
                         and (ap.valido_ate is null or ap.valido_ate > now())
                         and (p_sistema is null or ap.sistema = p_sistema)))
@@ -1741,7 +1747,8 @@ begin
     v_base := coalesce(case when p_resp ? 'campo'
                             then nullif(public.tarefas_valor(p_dados, p_resp->>'campo') #>> '{}', '')::uuid end,
                        p_base);
-    select u.chefe_id into v_id from public.acesso_usuario u where u.colaborador_id = v_base;
+    select u.chefe_id into v_id from public.acesso_usuario u
+     where coalesce(u.dp_colaborador_id, u.colaborador_id) = v_base;
     if v_id is null or not public.tarefas_disponivel(v_id) then
       return jsonb_build_object('colaborador_id', null, 'origem', 'fila', 'motivo', 'sem_chefe');
     end if;
@@ -1903,6 +1910,8 @@ $$;
 -- sem de-para, fica o que a TI carregou (colaborador novo fica com o id do DP).
 -- auth_user_id (o login deste sistema) nunca vem do DP. Evento mais velho que o último
 -- aplicado (atualizado_em) é ignorado: colaborador.atualizado não tem chave de negócio.
+-- E027 §1/§2: a pessoa do DP é `dp_colaborador_id`; `chefe_id` recebe a PESSOA que o
+-- DP manda, direto, porque a coluna e `references acesso_usuario(colaborador_id)`.
 create or replace function public.tarefas_aplicar_colaborador(p_tipo text, p_dados jsonb)
 returns jsonb
 language plpgsql
@@ -1922,7 +1931,7 @@ begin
   if v_id is null then
     raise exception 'colaborador_sem_id' using errcode = '22023';
   end if;
-  select * into u from public.acesso_usuario where colaborador_id = v_id for update;
+  select * into u from public.acesso_usuario where dp_colaborador_id = v_id for update;
   v_achou := found;
   if v_achou and u.dp_atualizado_em is not null and v_em is not null and v_em < u.dp_atualizado_em then
     return jsonb_build_object('colaborador_id', v_id, 'aplicado', false, 'motivo', 'evento_mais_velho');
@@ -1939,11 +1948,15 @@ begin
   v_cargo := case when p_dados ? 'cargo_id' or p_dados ? 'dp_cargo_id'
                   then coalesce(nullif(p_dados->>'cargo_id', ''), nullif(p_dados->>'dp_cargo_id', ''))
                   else u.cargo_id end;
-  v_chefe := case when p_dados ? 'chefe_id' then nullif(p_dados->>'chefe_id', '')::uuid else u.chefe_id end;
+  if p_dados ? 'chefe_id' then
+    v_chefe := nullif(p_dados->>'chefe_id', '')::uuid;   -- chefe_id e pessoa, como no DP
+  else
+    v_chefe := u.chefe_id;
+  end if;
 
-  insert into public.acesso_usuario (colaborador_id, email, ativo, departamento_id, chefe_id, cargo_id,
-                                     situacao, dp_atualizado_em, atualizado_em)
-  values (v_id,
+  insert into public.acesso_usuario (colaborador_id, dp_colaborador_id, email, ativo, departamento_id, chefe_id,
+                                     cargo_id, situacao, dp_atualizado_em, atualizado_em)
+  values (v_id, v_id,
           coalesce(nullif(p_dados->>'email_corporativo', ''), u.email, ''),
           case when p_tipo = 'colaborador.desligado' then false
                else coalesce((p_dados->>'ativo')::boolean, u.ativo, true) end,
@@ -1952,6 +1965,9 @@ begin
                else coalesce(nullif(p_dados->>'status', ''), u.situacao) end,
           coalesce(v_em, u.dp_atualizado_em), now())
   on conflict (colaborador_id) do update set
+    -- Espelho, nao sobrescrita: linha da TI pode ter so `auth_user_id` (login) ou so
+    -- `colaborador_id`; o evento do DP nao pode apagar o que o outro lado gravou.
+    dp_colaborador_id = coalesce(excluded.dp_colaborador_id, acesso_usuario.dp_colaborador_id),
     email = excluded.email, ativo = excluded.ativo, departamento_id = excluded.departamento_id,
     chefe_id = excluded.chefe_id, cargo_id = excluded.cargo_id, situacao = excluded.situacao,
     dp_atualizado_em = excluded.dp_atualizado_em, atualizado_em = now();
@@ -1979,7 +1995,13 @@ begin
     raise exception 'acesso_sem_colaborador_sistema_ou_perfil' using errcode = '22023';
   end if;
   if p_tipo = 'acesso.provisionar' then
-    insert into public.acesso_usuario (colaborador_id, email) values (v_id, '') on conflict (colaborador_id) do nothing;
+    -- `colaborador_id` e a pessoa (DP) e `auth_user_id`/`user_id` sao a conta desta
+    -- aplicacao (E027). O papel e da pessoa, entao `acesso_papeis.colaborador_id`
+    -- segue com o id do DP. A linha nasce pelo evento do DP (que traz e-mail e
+    -- situacao); aqui so garantir que ela exista sem apagar o que ja veio.
+    insert into public.acesso_usuario (colaborador_id, dp_colaborador_id, email)
+    values (v_id, v_id, '') on conflict (colaborador_id) do
+      update set dp_colaborador_id = coalesce(public.acesso_usuario.dp_colaborador_id, excluded.dp_colaborador_id);
     insert into public.acesso_papeis (colaborador_id, sistema, papel, ativo, desde, valido_ate, origem_evento_id)
     values (v_id, v_sistema, v_papel, true,
             nullif(p_dados #>> '{vigencia,inicio}', '')::timestamptz,
@@ -2924,7 +2946,7 @@ begin
     insert into public.regras_tarefa (
       sistema, nome, evento, condicao, tipo, titulo_modelo, descricao_modelo, time_id,
       quadro_id, coluna_id, responsavel, sla_horas_uteis, prazo_campo, checklist_modelo,
-      chave_negocio, conclusao, evento_conclusao, prioridade, campos_travados, ativa)
+      chave_negocio, conclusao, evento_conclusao, prioridade, campos_travados, ativa, chave_regra)
     values (
       btrim(p_regra->>'sistema'), btrim(p_regra->>'nome'), btrim(p_regra->>'evento'),
       v_cond, btrim(p_regra->>'tipo'), btrim(p_regra->>'titulo_modelo'),
@@ -2934,7 +2956,8 @@ begin
       v_chave, v_concl, v_evento_concl,
       coalesce(nullif(p_regra->>'prioridade', ''), 'medium'),
       coalesce((select array(select jsonb_array_elements_text(p_regra->'campos_travados'))), '{}'),
-      coalesce((p_regra->>'ativa')::boolean, true))
+      coalesce((p_regra->>'ativa')::boolean, true),
+      nullif(btrim(coalesce(p_regra->>'chave_regra', '')), ''))
     returning id into v_id;
   else
     update public.regras_tarefa set
@@ -3892,7 +3915,7 @@ declare
   v_dest uuid;
   v_chave text := 'robo:' || p_exec.id || ':' || p_ordem;
   v_sis text;
-  v_id uuid;
+  v_id text;                          -- eventos_publicar devolve TEXT (id ou 'sem_destino_ativo')
   v_base jsonb;
 begin
   select * into t from public.tarefas where id = p_exec.tarefa_id for update;
@@ -3943,8 +3966,9 @@ begin
         'sistema_dono', t.sistema, 'titulo', t.titulo, 'modelo_id', m.id, 'modelo_nome', m.nome, 'canal', m.canal,
         'texto', public.tarefas_preencher_modelo(m.texto, v_base), 'robo_id', p_robo.id, 'robo_nome', p_robo.nome)),
       jsonb_build_object('tarefa_dono_id', t.id, 'dp_colaborador_id', v_dest), v_chave, 1);
-    return jsonb_strip_nulls(jsonb_build_object('status', case when v_id is null then 'sem_destino' end,
-                                                'outbox_id', v_id, 'para', v_dest, 'canal', m.canal));
+    return jsonb_strip_nulls(jsonb_build_object('status', public.tarefas_status_publicacao(v_id),
+                                                'outbox_id', case when v_id = 'sem_destino_ativo' then null else v_id end,
+                                                'para', v_dest, 'canal', m.canal));
 
   elsif a->>'acao' = 'atribuir' then
     -- Trava K2: o vendedor da carteira só muda pelo Singu (singu.carteira.transferida).
@@ -4011,8 +4035,9 @@ begin
         'prioridade', nullif(a->>'prioridade', ''), 'prazo_horas_uteis', a->'prazo_horas_uteis',
         'robo_id', p_robo.id)),
       jsonb_strip_nulls(jsonb_build_object('tarefa_mae_id', t.id, 'pedido_id', t.pedido_id)), v_chave, 1);
-    return jsonb_strip_nulls(jsonb_build_object('status', case when v_id is null then 'sem_destino' end,
-                                                'outbox_id', v_id, 'sistema_destino', v_sis));
+    return jsonb_strip_nulls(jsonb_build_object('status', public.tarefas_status_publicacao(v_id),
+                                                'outbox_id', case when v_id = 'sem_destino_ativo' then null else v_id end,
+                                                'sistema_destino', v_sis));
   end if;
   raise exception 'ação de robô desconhecida: %', a->>'acao' using errcode = '22023', hint = 'robo_acao_desconhecida';
 end;
@@ -4254,3 +4279,89 @@ end;
 $$;
 revoke all on function public.promo_tarefas_agenda_saude() from public, anon, authenticated;
 grant execute on function public.promo_tarefas_agenda_saude() to service_role;
+
+-- -----------------------------------------------------------------------------
+-- Compatibilidade com o DP V3 (E027 §2, aplicada pelo E031/E072). O `acesso_usuario`
+-- e do promo-acessos, mas a alimentacao dele hoje e o DP V3, que entrega o
+-- colaborador como pessoa (`dp_colaborador_id`) e nao como conta desta aplicacao.
+-- Estas tres colunas chegam por ALTER, como o E031/E072 fazem no Finance:
+--   dp_colaborador_id  a pessoa no DP V3 (uuid de colaboradores.id), que o app ja
+--                      mostrava em acesso_usuario.exibir como `colaborador_id` antigo
+--   time_id            o time do DP (taxonomia Parte 4.0) que `tarefas_pode` compara
+--   chefe_id           PESSOA do chefe do time (id do DP), como sempre foi; a FK
+--                      aponta para `acesso_usuario(colaborador_id)`
+-- `add column if not exists` para a reaplicacao nao quebrar em banco que ja tem.
+-- -----------------------------------------------------------------------------
+alter table public.acesso_usuario add column if not exists dp_colaborador_id uuid;
+alter table public.acesso_usuario add column if not exists time_id text;
+alter table public.acesso_usuario add column if not exists chefe_id uuid;
+create index if not exists acesso_usuario_time_idx on public.acesso_usuario (time_id);
+create index if not exists acesso_usuario_dp_idx on public.acesso_usuario (dp_colaborador_id);
+
+-- FK do chefe para a PESSOA (`colaborador_id`), quando as duas colunas existem. NOT
+-- VALID porque banco antigo pode ter chefe de pessoa que ainda nao tem linha aqui.
+do $$
+begin
+  if to_regclass('public.acesso_usuario') is null then
+    return;
+  end if;
+  if not exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'acesso_usuario'
+                    and column_name in ('chefe_id', 'colaborador_id')
+                  having count(*) = 2) then
+    return;                                   -- tabela no desenho antigo: sem chefe para referenciar
+  end if;
+  if not exists (select 1 from pg_constraint
+                  where conrelid = 'public.acesso_usuario'::regclass
+                    and conname = 'acesso_usuario_chefe_fk') then
+    alter table public.acesso_usuario
+      add constraint acesso_usuario_chefe_fk
+      foreign key (chefe_id) references public.acesso_usuario (colaborador_id)
+      not valid;
+  end if;
+end
+$$;
+
+-- `tarefas_pode`: o chefe imediato do responsavel vem de `chefe_id` (o chefe do
+-- time) e o time sem dono compara `time_id`, nao mais `departamento_id`. Mesmas
+-- regras de antes (nivel P, chefe do responsavel, fila do meu time); so a coluna
+-- que alimenta cada uma mudou com o E027 §1.
+create or replace function public.tarefas_pode(
+  p_acao text,
+  p_responsavel_id uuid,
+  p_criado_por_id uuid,
+  p_time_id text
+)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_eu uuid := public.tarefas_meu_colaborador_id();   -- pessoa (dp_colaborador_id)
+  v_meu_time text;
+begin
+  if v_eu is null then
+    return false;                                   -- sem login, inativo ou vencido
+  end if;
+  if p_acao not in ('ler', 'editar', 'comentar') then
+    return false;                                   -- outras ações nascem com o promo-acessos
+  end if;
+  if p_responsavel_id = v_eu or p_criado_por_id = v_eu then
+    return true;                                    -- nível P
+  end if;
+  if p_responsavel_id is not null and exists (
+       select 1 from public.acesso_usuario r
+        where r.colaborador_id = p_responsavel_id and r.chefe_id = v_eu) then
+    return true;                                    -- chefe imediato do responsável
+  end if;
+  if p_responsavel_id is null and p_time_id is not null then
+    select u.time_id into v_meu_time from public.acesso_usuario u where u.colaborador_id = v_eu;
+    return v_meu_time is not null and v_meu_time = p_time_id;  -- fila sem dono do meu time
+  end if;
+  return false;
+end;
+$$;
+revoke all on function public.tarefas_pode(text, uuid, uuid, text) from public, anon;
+grant execute on function public.tarefas_pode(text, uuid, uuid, text) to authenticated, service_role;
