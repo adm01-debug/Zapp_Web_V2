@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b1f055127` · branch `main` · 2026-12-28 23:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be399679ed` · branch `main` · 2026-12-29 09:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `CHAVE_LINK_PREVIEW_CACHE_METRICS` (TS) | 'admin-link-preview-cache-metrics' |  | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | `CHAVE_RETENCAO_LGPD` (TS) | 'admin-retencao-lgpd' |  | `src/components/admin/useRetencaoLgpd.ts` |
 | `CHAVE_TAREFAS_AGENDADAS` (TS) | 'admin-cron-jobs' |  | `src/components/admin/useTarefasAgendadas.ts` |
-| … +542 linhas — lista completa em `context.json` | | | |
+| … +544 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -357,6 +357,7 @@
 | status | valor `testing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/monitoring/MonitoringConnectionsList.tsx`<br>`compara:src/components/monitoring/MonitoringWebhookPanel.tsx`<br>`escreve:src/components/monitoring/hooks/useMonitoringActions.ts` |
 | status | valor `pending_setup` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/omnichannel/OmnichannelInbox.tsx`<br>`compara:src/components/omnichannel/OmnichannelManager.tsx`<br>`escreve:src/components/omnichannel/OmnichannelManager.tsx` |
 | status | valor `qr_pending` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/omnichannel/OmnichannelInbox.tsx`<br>`compara:supabase/functions/_shared/evolution-webhook-handlers.ts`<br>`compara:supabase/functions/connection-health-check/index.ts`<br>`compara:supabase/functions/evolution-webhook/index.ts` |
+| status | valor `paid` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/payments/PaymentLinksView.tsx` |
 | status | valor `unmeasured` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/security/SecurityOverview.tsx` |
 | status | valor `on` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecurityOverview.tsx` |
 | status | valor `enabled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SecuritySettingsPanel.tsx`<br>`escreve:src/components/security/SecuritySettingsPanel.tsx` |

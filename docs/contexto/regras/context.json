@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4b1f055127cef2571d32fb9441ec759c2e830584",
+  "sha": "be399679ed25689b4fd81eeff192e0ac5291094e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-28 23:26 UTC",
-  "files_total": 15587,
-  "code_files": 8993,
-  "code_lines": 1355229
+  "generated_at": "2026-12-29 09:13 UTC",
+  "files_total": 15594,
+  "code_files": 9000,
+  "code_lines": 1355935
  },
  "version": "1.3.2",
- "facts_hash": "53006e15130c68d4",
+ "facts_hash": "8d7f8116d0b967ee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,8 +373,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3233,
-   ".tsx": 2769,
-   ".ts": 2346,
+   ".tsx": 2771,
+   ".ts": 2351,
    ".mjs": 519,
    ".py": 125,
    ".cjs": 19,
@@ -90366,7 +90366,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2550,
+  "components_count": 2554,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -90779,6 +90779,14 @@
    {
     "name": "useVisaoGeralDeDepartamentos",
     "file": "src/hooks/admin/useVisaoGeralDeDepartamentos.ts"
+   },
+   {
+    "name": "useAgentPendingCounts",
+    "file": "src/hooks/agents/useAgentPendingCounts.ts"
+   },
+   {
+    "name": "useAgentRecentSends",
+    "file": "src/hooks/agents/useAgentRecentSends.ts"
    },
    {
     "name": "useAgentWorkload",
@@ -92525,6 +92533,10 @@
     "file": "src/hooks/operacao/operacaoMetricas.ts"
    },
    {
+    "name": "usePaymentLinks",
+    "file": "src/hooks/payments/usePaymentLinks.ts"
+   },
+   {
     "name": "useOptimizedList",
     "file": "src/hooks/performance/useDataOptimization.ts"
    },
@@ -94249,8 +94261,8 @@
   },
   {
    "module": "src/components",
-   "files": 2548,
-   "lines": 430461,
+   "files": 2552,
+   "lines": 430978,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94600,8 +94612,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1228,
-   "lines": 194290,
+   "files": 1231,
+   "lines": 194479,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -94758,6 +94770,8 @@
     "useTarefaTimesDp.ts: DEPARA_QUERY_KEY, LIMITE_DE_LINHAS, DeParaDeDepartamento, OrigemEmUso, EntradaDeDePara, DeParaDeDepartamentos",
     "useUtilidadeIa.ts: JanelaUtilidadeIa, JANELAS_UTILIDADE_IA, MotivoDeDescarte, SaudeDaUtilidadeIa, mapUtilidadeIa, mensagemDeFalhaDaUtilidade",
     "useVisaoGeralDeDepartamentos.ts: DepartamentoVisaoGeral, ResumoDeDepartamentos, CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS, mapDepartamentos, departamentoPrecisaDeAtencao, resumirDepartamentos",
+    "useAgentPendingCounts.ts: AgentPendingCounts, AGENT_PENDING_COUNTS_KEY, useAgentPendingCounts",
+    "useAgentRecentSends.ts: RECENT_SENDS_WINDOW_DAYS, AgentRecentSends, AGENT_RECENT_SENDS_KEY, useAgentRecentSends",
     "useAgentWorkload.ts: AgentWorkloadRow, AgentWorkloadMap, AGENT_WORKLOAD_KEY, useAgentWorkload",
     "goalCounts.ts: contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao",
     "useAIAnomalias.ts: IncidenteIA, CapacidadeBloqueada, rotuloCapacidade, textoDoSinal, useAIAnomalias, useAIAnomaliaAcoes",
@@ -94774,9 +94788,7 @@
     "usePerformanceSnapshots.ts: PerformanceSnapshot, usePerformanceSnapshots",
     "useQueueGoalAlerts.ts: QUEUE_GOAL_ALERTS_INTERVAL_MS, QUEUE_GOAL_ALERTS_STORAGE_KEY, useQueueGoalAlerts",
     "useRealtimeDashboard.ts: RealtimeMetric, RealtimeDashboardState, RealtimeDashboardScope, useRealtimeDashboard",
-    "useRecentAnalyses.ts: RecentAnalysis, useRecentAnalyses, InsightPeriod, AIInsights, useAIInsights",
-    "useRecentSentimentAlerts.ts: AlertSentiment, RecentSentimentAlert, DepartmentNegativeShare, useRecentSentimentAlerts",
-    "useSentimentSummary.ts: SENTIMENT_SUMMARY_MIN_DAYS, SENTIMENT_SUMMARY_MAX_DAYS, SentimentSummaryBucket, SentimentSummary, mapSentimentSummary, useSentimentSummary"
+    "useRecentAnalyses.ts: RecentAnalysis, useRecentAnalyses, InsightPeriod, AIInsights, useAIInsights"
    ],
    "docs": [
     "realtimeSharedTopic.test.tsx: Regressao do bump supabase-js 2.116 (#460): desde a realtime-js 2.101, `.on()` em canal ja inscrito lanca erro e `supabase.channel(nome)` reaproveita o canal de mesmo nome. Hooks com topico fixo montados em dois componentes ao mesmo tempo (TalkXView > TalkXCampaignScheduled, QueuesView > QueueGoalsD …",
@@ -96850,6 +96862,7 @@
      "src/components/settings/sla/SLARuleFormDialog.tsx",
      "src/components/talkx/TalkXSuppression.tsx",
      "src/hooks/admin/useSupervisorQueue.ts",
+     "src/hooks/agents/useAgentPendingCounts.ts",
      "src/hooks/analytics/useRealtimeDashboard.ts",
      "src/hooks/business/useQueueAnalytics.ts",
      "src/hooks/business/useQueuesComparison.ts",
@@ -97731,6 +97744,7 @@
      "src/components/reports/PeriodComparison.tsx",
      "src/components/reports/useReportsData.ts",
      "src/components/transcriptions/TranscriptionsHistoryView.tsx",
+     "src/hooks/agents/useAgentRecentSends.ts",
      "src/hooks/analytics/useAIStats.ts",
      "src/hooks/analytics/useGoalNotifications.ts",
      "src/hooks/analytics/useGoalsDashboard.ts",
@@ -106074,6 +106088,16 @@
     "values": "'admin-departments-overview'"
    },
    {
+    "file": "src/hooks/agents/useAgentPendingCounts.ts",
+    "name": "AGENT_PENDING_COUNTS_KEY",
+    "values": "'agents-pending-counts'"
+   },
+   {
+    "file": "src/hooks/agents/useAgentRecentSends.ts",
+    "name": "AGENT_RECENT_SENDS_KEY",
+    "values": "'agents-recent-sends'"
+   },
+   {
     "file": "src/hooks/agents/useAgentWorkload.ts",
     "name": "AGENT_WORKLOAD_KEY",
     "values": "'agents-workload'"
@@ -112850,6 +112874,10 @@
     "msg": " className="
    },
    {
+    "file": "src/components/payments/PaymentLinksView.tsx",
+    "msg": ";\nimport {\n  Plus, DollarSign, Link2, Trash2, CheckCircle, Clock, XCircle,\n  CreditCard, QrCode, ExternalLink, Send, FlaskConical\n} from "
+   },
+   {
     "file": "src/components/permissions/PermissionMatrix.tsx",
     "msg": "Erro ao atualizar permissão"
    },
@@ -115092,6 +115120,10 @@
    {
     "file": "src/hooks/integrations/useWhatsAppTemplates.ts",
     "msg": "Nome e conteúdo são obrigatórios"
+   },
+   {
+    "file": "src/hooks/payments/usePaymentLinks.ts",
+    "msg": "usePaymentLinks: não implementado"
    },
    {
     "file": "src/hooks/reactions/useReactionMutations.ts",
@@ -120774,6 +120806,10 @@
     "text": "* Traduz a falha da RPC: recusa de permissão, função ainda não publicada no"
    },
    {
+    "file": "src/hooks/agents/useAgentRecentSends.ts",
+    "text": "agora — não é um relatório histórico. Lemos apenas os envios dos últimos"
+   },
+   {
     "file": "src/hooks/analytics/useAIStats.ts",
     "text": "como número no card fazia o painel mostrar no máximo \"5\" mesmo com 40"
    },
@@ -122444,6 +122480,14 @@
    {
     "file": "src/hooks/operacao/operacaoMetricas.ts",
     "text": "- `ops_metrics` aceita APENAS 24, 168 ou 720 horas (`invalid_window_hours`, 22023);"
+   },
+   {
+    "file": "src/hooks/payments/usePaymentLinks.ts",
+    "text": "* Este arquivo é um stub mínimo criado para que `PaymentLinksView` e seus"
+   },
+   {
+    "file": "src/hooks/payments/usePaymentLinks.ts",
+    "text": "testes compilem. A implementação real deve integrar com o provider de"
    },
    {
     "file": "src/hooks/queues/useInboxWaitSummary.ts",
@@ -140135,6 +140179,16 @@
     "value": "200"
    },
    {
+    "file": "src/hooks/agents/useAgentRecentSends.ts",
+    "name": "RECENT_SENDS_WINDOW_DAYS",
+    "value": "30"
+   },
+   {
+    "file": "src/hooks/agents/useAgentRecentSends.ts",
+    "name": "DAY_MS",
+    "value": "24"
+   },
+   {
     "file": "src/hooks/analytics/useAIUsageDashboard.ts",
     "name": "LOGS_PER_PAGE",
     "value": "50"
@@ -150155,6 +150209,24 @@
     "kind": "filtra"
    },
    {
+    "file": "src/components/payments/PaymentLinksView.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/payments/PaymentLinksView.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/payments/PaymentLinksView.tsx",
+    "field": "status",
+    "value": "paid",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/performance/LazyRoutes.tsx",
     "field": "type",
     "value": "dashboard",
@@ -151257,6 +151329,12 @@
     "field": "status",
     "value": "approved",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/talkxCampaignDraft.ts",
+    "field": "status",
+    "value": "draft",
+    "kind": "escreve"
    },
    {
     "file": "src/components/talkx/talkxInteractive.ts",
@@ -153165,6 +153243,18 @@
     "field": "status",
     "value": "up",
     "kind": "compara"
+   },
+   {
+    "file": "src/hooks/agents/useAgentPendingCounts.ts",
+    "field": "conversation_status",
+    "value": "waiting",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/agents/useAgentPendingCounts.ts",
+    "field": "conversation_status",
+    "value": "waiting",
+    "kind": "filtra"
    },
    {
     "file": "src/hooks/analytics/useAIAnomalias.ts",
@@ -155336,6 +155426,12 @@
     "file": "src/hooks/integrations/useWhatsAppTemplates.ts",
     "field": "status",
     "value": "draft",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/payments/usePaymentLinks.ts",
+    "field": "status",
+    "value": "active",
     "kind": "escreve"
    },
    {
@@ -163855,6 +163951,10 @@
    {
     "file": "src/components/ui/supabase-connectivity-banner.tsx",
     "line": "const timer = setTimeout(() => setRestored(false), 4000);"
+   },
+   {
+    "file": "src/hooks/agents/useAgentRecentSends.ts",
+    "line": "const DAY_MS = 24 * 60 * 60 * 1000;"
    },
    {
     "file": "src/hooks/analytics/useAIStats.ts",
@@ -201945,6 +202045,30 @@
     "name": "espera o papel carregar antes de decidir"
    },
    {
+    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+    "name": "PaymentLinksView"
+   },
+   {
+    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+    "name": "não renderiza o botão copiar link (rota /pay inexistente)"
+   },
+   {
+    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+    "name": "nenhuma ação do componente chama navigator.clipboard"
+   },
+   {
+    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+    "name": "botão excluir tem nome acessível (aria-label)"
+   },
+   {
+    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+    "name": "seletor de método tem nome acessível (Label associada ao Select real)"
+   },
+   {
+    "file": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+    "name": "axe zerado — sem violações graves de acessibilidade"
+   },
+   {
     "file": "src/components/performance/__tests__/HotRoutePrefetcher.test.tsx",
     "name": "HotRoutePrefetcher (E35)"
    },
@@ -211447,6 +211571,14 @@
    {
     "file": "src/components/talkx/__tests__/segmentValidation.test.ts",
     "name": "segmento válido não deixa erro nenhum"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCampaignDraft.test.ts",
+    "name": "duplicateTalkXCampaignDraft"
+   },
+   {
+    "file": "src/components/talkx/__tests__/talkxCampaignDraft.test.ts",
+    "name": "copies configuration but never execution, schedule or authorship"
    },
    {
     "file": "src/components/talkx/__tests__/talkxCronRuns.test.ts",
@@ -302048,7 +302180,9 @@
      ],
      "waiting": [
       "compara:src/features/talk-me/useTalkMeQueue.ts",
-      "compara:src/hooks/inbox/chipCounts.ts"
+      "compara:src/hooks/agents/useAgentPendingCounts.ts",
+      "compara:src/hooks/inbox/chipCounts.ts",
+      "filtra:src/hooks/agents/useAgentPendingCounts.ts"
      ]
     },
     "status": {
@@ -302422,6 +302556,7 @@
      "active": [
       "compara:src/components/calls/CallDialog.tsx",
       "compara:src/components/calls/NewCallPanel.tsx",
+      "compara:src/components/payments/PaymentLinksView.tsx",
       "compara:src/components/talkx/TalkXCampaignWizard.tsx",
       "compara:src/components/talkx/TalkXSegments.tsx",
       "compara:src/components/talkx/segments/SegmentSideList.tsx",
@@ -302429,8 +302564,10 @@
       "compara:src/lib/calls/adapters/CallEngine.ts",
       "compara:src/lib/calls/session.ts",
       "compara:src/providers/CallSessionProvider.tsx",
+      "escreve:src/components/payments/PaymentLinksView.tsx",
       "escreve:src/components/talkx/TalkXSegments.tsx",
       "escreve:src/hooks/integrations/useTalkXSegments.ts",
+      "escreve:src/hooks/payments/usePaymentLinks.ts",
       "escreve:src/lib/calls/session.ts"
      ],
      "ending": [
@@ -302828,6 +302965,7 @@
       "escreve:src/components/talkx/TalkXCampaignScheduled.tsx",
       "escreve:src/components/talkx/TalkXTemplateApprovalControl.tsx",
       "escreve:src/components/talkx/TalkXTemplateEditor.tsx",
+      "escreve:src/components/talkx/talkxCampaignDraft.ts",
       "escreve:src/hooks/integrations/useMultiplixDispatches.ts",
       "escreve:src/hooks/integrations/useTalkXTemplates.ts",
       "escreve:src/hooks/integrations/useWhatsAppTemplates.ts",
@@ -302886,6 +303024,9 @@
       "escreve:supabase/functions/evolution-api/index.ts",
       "escreve:supabase/functions/evolution-webhook/index.ts",
       "filtra:supabase/functions/evolution-api/index.ts"
+     ],
+     "paid": [
+      "compara:src/components/payments/PaymentLinksView.tsx"
      ],
      "good": [
       "compara:src/components/performance/PerformanceMonitor.tsx",
@@ -331988,6 +332129,13 @@
      "compara:supabase/functions/_shared/evolution-webhook-handlers.ts",
      "compara:supabase/functions/connection-health-check/index.ts",
      "compara:supabase/functions/evolution-webhook/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `paid` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/payments/PaymentLinksView.tsx"
     ]
    },
    {
@@ -391629,6 +391777,46 @@
     "espera o papel carregar antes de decidir"
    ]
   },
+  "src/components/payments/PaymentLinksView.tsx": {
+   "path": "src/components/payments/PaymentLinksView.tsx",
+   "lines": 251,
+   "exports": [
+    "function PaymentLinksView"
+   ],
+   "errors": [
+    ";\nimport {\n  Plus, DollarSign, Link2, Trash2, CheckCircle, Clock, XCircle,\n  CreditCard, QrCode, ExternalLink, Send, FlaskConical\n} from "
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "paid",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/components/payments/__tests__/PaymentLinksView.test.tsx": {
+   "path": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+   "lines": 165,
+   "is_test": true,
+   "tests": [
+    "PaymentLinksView",
+    "não renderiza o botão copiar link (rota /pay inexistente)",
+    "nenhuma ação do componente chama navigator.clipboard",
+    "botão excluir tem nome acessível (aria-label)",
+    "seletor de método tem nome acessível (Label associada ao Select real)",
+    "axe zerado — sem violações graves de acessibilidade"
+   ]
+  },
   "src/components/performance/HotRoutePrefetcher.tsx": {
    "path": "src/components/performance/HotRoutePrefetcher.tsx",
    "lines": 60,
@@ -398096,6 +398284,20 @@
    ],
    "doc": "X185 — filtros da barra do Analytics (tela 07) e as contas puras que a tela usa. Módulo .ts de propósito: não exporta componente nenhum (a tela mora em `TalkXAnalytics.tsx`, que só exporta o componente)."
   },
+  "src/components/talkx/talkxCampaignDraft.ts": {
+   "path": "src/components/talkx/talkxCampaignDraft.ts",
+   "lines": 28,
+   "exports": [
+    "function duplicateTalkXCampaignDraft"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "draft",
+     "kind": "escreve"
+    }
+   ]
+  },
   "src/components/talkx/talkxInteractive.ts": {
    "path": "src/components/talkx/talkxInteractive.ts",
    "lines": 163,
@@ -402067,6 +402269,15 @@
     "junta todos os motivos de recusa",
     "nome repetido entra na validação de conjunto",
     "segmento válido não deixa erro nenhum"
+   ]
+  },
+  "src/components/talkx/__tests__/talkxCampaignDraft.test.ts": {
+   "path": "src/components/talkx/__tests__/talkxCampaignDraft.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "duplicateTalkXCampaignDraft",
+    "copies configuration but never execution, schedule or authorship"
    ]
   },
   "src/components/talkx/__tests__/talkxCronRuns.test.ts": {
@@ -414161,6 +414372,97 @@
     "resumirDepartamentos",
     "conta ativos, pendências e soma pessoas e conversas",
     "lista vazia não inventa número"
+   ]
+  },
+  "src/hooks/agents/useAgentPendingCounts.ts": {
+   "path": "src/hooks/agents/useAgentPendingCounts.ts",
+   "lines": 61,
+   "exports": [
+    "type AgentPendingCounts",
+    "const AGENT_PENDING_COUNTS_KEY",
+    "function useAgentPendingCounts"
+   ],
+   "tables": [
+    {
+     "table": "contacts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contacts": [
+     "assigned_to",
+     "conversation_status",
+     "deleted_at"
+    ]
+   },
+   "enums": [
+    {
+     "name": "AGENT_PENDING_COUNTS_KEY",
+     "values": "'agents-pending-counts'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "conversation_status",
+     "value": "waiting",
+     "kind": "compara"
+    },
+    {
+     "field": "conversation_status",
+     "value": "waiting",
+     "kind": "filtra"
+    }
+   ],
+   "hooks": [
+    "useAgentPendingCounts"
+   ]
+  },
+  "src/hooks/agents/useAgentRecentSends.ts": {
+   "path": "src/hooks/agents/useAgentRecentSends.ts",
+   "lines": 73,
+   "exports": [
+    "const RECENT_SENDS_WINDOW_DAYS",
+    "type AgentRecentSends",
+    "const AGENT_RECENT_SENDS_KEY",
+    "function useAgentRecentSends"
+   ],
+   "tables": [
+    {
+     "table": "messages",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "messages": [
+     "agent_id",
+     "created_at",
+     "sender"
+    ]
+   },
+   "enums": [
+    {
+     "name": "AGENT_RECENT_SENDS_KEY",
+     "values": "'agents-recent-sends'"
+    }
+   ],
+   "params": [
+    {
+     "name": "RECENT_SENDS_WINDOW_DAYS",
+     "value": "30"
+    },
+    {
+     "name": "DAY_MS",
+     "value": "24"
+    }
+   ],
+   "rule_comments": [
+    "agora — não é um relatório histórico. Lemos apenas os envios dos últimos"
+   ],
+   "hooks": [
+    "useAgentRecentSends"
+   ],
+   "temporal": [
+    "const DAY_MS = 24 * 60 * 60 * 1000;"
    ]
   },
   "src/hooks/agents/useAgentWorkload.ts": {
@@ -436581,6 +436883,34 @@
    ],
    "hooks": [
     "useOperacaoMetricas"
+   ]
+  },
+  "src/hooks/payments/usePaymentLinks.ts": {
+   "path": "src/hooks/payments/usePaymentLinks.ts",
+   "lines": 55,
+   "exports": [
+    "interface PaymentLink",
+    "interface CreatePaymentLinkInput",
+    "interface UsePaymentLinksResult",
+    "function usePaymentLinks"
+   ],
+   "errors": [
+    "usePaymentLinks: não implementado"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Este arquivo é um stub mínimo criado para que `PaymentLinksView` e seus",
+    "testes compilem. A implementação real deve integrar com o provider de"
+   ],
+   "doc": "TODO: hook de links de pagamento — não implementado. Este arquivo é um stub mínimo criado para que `PaymentLinksView` e seus testes compilem. A implementação real deve integrar com o provider de pagamentos escolhido (Stripe, Asaas, etc.) e acessar a tabela correspondente no Supabase.",
+   "hooks": [
+    "usePaymentLinks"
    ]
   },
   "src/hooks/performance/index.ts": {
@@ -496193,10 +496523,25 @@
   }
  },
  "git": {
-  "sha": "4b1f055127cef2571d32fb9441ec759c2e830584",
+  "sha": "be399679ed25689b4fd81eeff192e0ac5291094e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "be399679",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(pagamentos,agentes,talkx): resgata links de pagamento, envios dos agentes e rascunho de campanha (#4683)",
+    "files": [
+     "src/components/payments/PaymentLinksView.tsx",
+     "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+     "src/components/talkx/__tests__/talkxCampaignDraft.test.ts",
+     "src/components/talkx/talkxCampaignDraft.ts",
+     "src/hooks/agents/useAgentPendingCounts.ts",
+     "src/hooks/agents/useAgentRecentSends.ts",
+     "src/hooks/payments/usePaymentLinks.ts"
+    ]
+   },
    {
     "sha": "4b1f0551",
     "date": "2026-12-28",
@@ -496752,25 +497097,6 @@
      ".github/workflows/dependency-review.yml",
      "docs/ci/ARQUITETURA_SEM_DESPERDICIO.md"
     ]
-   },
-   {
-    "sha": "f08e0707",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(radar): montar oferta de troca, quantidade mínima e frete estimado no RADAR (#4631)",
-    "files": [
-     "src/components/copilot/RadarPhase8to15Panel.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.cv105.test.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
-     "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
-     "src/components/inbox/__tests__/ChatPanel.atalhos-busca.test.tsx",
-     "src/components/inbox/__tests__/ChatPanel.ghost-text.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatInputArea.limite-enter.test.tsx",
-     "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -496851,7 +497177,7 @@
     2
    ],
    [
-    "AUDIT-A-PROCESSAR-261031.md",
+    "src/components/payments/PaymentLinksView.tsx",
     1
    ]
   ]

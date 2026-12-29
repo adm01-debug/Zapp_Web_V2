@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b1f055127cef2571d32fb9441ec759c2e830584",
+  "commit": "be399679ed25689b4fd81eeff192e0ac5291094e",
   "branch": "main",
-  "data_commit": "2026-12-28T22:34:20Z",
+  "data_commit": "2026-12-29T05:40:35-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "be399679",
+    "data": "2026-12-29",
+    "assunto": "feat(pagamentos,agentes,talkx): resgata links de pagamento, envios dos agentes e rascunho de campanha (#4683)"
+   },
    {
     "sha": "4b1f0551",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "e3bf800f",
     "data": "2026-12-27",
     "assunto": "feat(chat): segura recarga automatica com texto digitado no compositor (#4372)"
-   },
-   {
-    "sha": "e923bdbb",
-    "data": "2026-12-27",
-    "assunto": "chore(db): sincronizar artefatos derivados do banco (#4550)"
    }
   ],
-  "arquivos_mudados_7d": 736,
+  "arquivos_mudados_7d": 690,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 400
+    "mudancas": 402
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -278,10 +278,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/pendencias/pesquisa-csat-ao-cliente-l12.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 5
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15723,
-  "arquivos_codigo": 5788,
-  "linhas_codigo": 1063699,
+  "arquivos_total": 15730,
+  "arquivos_codigo": 5795,
+  "linhas_codigo": 1064405,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
-  "modulos": 155,
-  "componentes": 1004,
-  "hooks": 625,
+  "modulos": 157,
+  "componentes": 1005,
+  "hooks": 628,
   "edge_functions": 102,
   "tabelas": 279,
   "migrations": 1322,
   "cron_jobs": 57,
-  "testes": 3195,
+  "testes": 3197,
   "workflows": 26,
   "scripts": 478,
   "docs_md": 4081
@@ -771,8 +771,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2548,
-   "linhas": 430461
+   "arquivos": 2552,
+   "linhas": 430978
   },
   "src/config": {
    "arquivos": 3,
@@ -791,8 +791,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1228,
-   "linhas": 194290
+   "arquivos": 1231,
+   "linhas": 194479
   },
   "src/i18n": {
    "arquivos": 2,
@@ -978,7 +978,7 @@
   "console_log": 525,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 53,
+  "todos": 54,
   "arquivos_acima_500_linhas": 123
  },
  "todos": [
@@ -1125,6 +1125,12 @@
    "linha": 9,
    "tipo": "TODO",
    "texto": "fetch. Um `delivered`/conteúdo antigo (evento ocorrido antes da consulta) voltava"
+  },
+  {
+   "arquivo": "src/hooks/payments/usePaymentLinks.ts",
+   "linha": 2,
+   "tipo": "TODO",
+   "texto": "hook de links de pagamento — não implementado."
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamFiles.ts",
@@ -1392,6 +1398,7 @@
    "src/components/inbox/copilot/InsightCard.tsx",
    "src/components/inbox/MessagePreview.tsx",
    "src/components/inbox/tabs/ContactStatsStrip.tsx",
+   "src/components/payments/PaymentLinksView.tsx",
    "src/components/SearchInput.tsx",
    "src/components/settings/ConnectionAlertPreferences.tsx",
    "src/components/talkx/TalkXHelp.tsx",

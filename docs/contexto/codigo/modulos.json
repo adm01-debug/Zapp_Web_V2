@@ -5064,6 +5064,7 @@
     "components/knowledge",
     "components/meta-capi",
     "components/mobile",
+    "components/payments",
     "components/queues",
     "components/schedule",
     "components/settings",
@@ -6450,6 +6451,51 @@
     "hooks/system"
    ],
    "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/payments",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 251,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useLayoutContext",
+    "usePaymentLinks",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "link",
+    "presentation"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [
+    "components/layout",
+    "components/ui",
+    "hooks/payments",
+    "hooks/ui",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
     "lucide-react"
    ]
   },
@@ -8276,9 +8322,9 @@
   },
   {
    "modulo": "components/talkx",
-   "arquivos": 143,
-   "testes": 216,
-   "linhas": 32993,
+   "arquivos": 144,
+   "testes": 217,
+   "linhas": 33021,
    "itens_menu": [
     "Campanhas"
    ],
@@ -9117,6 +9163,7 @@
     "components/omnichannel",
     "components/onboarding",
     "components/operacao",
+    "components/payments",
     "components/performance",
     "components/permissions",
     "components/queues",
@@ -9803,21 +9850,28 @@
   },
   {
    "modulo": "hooks/agents",
-   "arquivos": 1,
+   "arquivos": 3,
    "testes": 1,
-   "linhas": 70,
+   "linhas": 204,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
+    "useAgentPendingCounts",
+    "useAgentRecentSends",
     "useAgentWorkload"
    ],
    "hooks_definidos": [
+    "useAgentPendingCounts",
+    "useAgentRecentSends",
     "useAgentWorkload"
    ],
    "edges": [],
-   "tabelas": [],
+   "tabelas": [
+    "contacts",
+    "messages"
+   ],
    "rpcs": [
     "agent_workload"
    ],
@@ -9828,7 +9882,10 @@
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "contacts",
+     "messages"
+    ],
     "rpcs": [
      "agent_workload"
     ]
@@ -9837,7 +9894,8 @@
     "components/agents"
    ],
    "depende_de_modulos": [
-    "integrations/supabase"
+    "integrations/supabase",
+    "lib"
    ],
    "pacotes_externos": [
     "@tanstack/react-query"
@@ -13241,6 +13299,40 @@
    ]
   },
   {
+   "modulo": "hooks/payments",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 55,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "usePaymentLinks"
+   ],
+   "hooks_definidos": [
+    "usePaymentLinks"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/payments"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "hooks/performance",
    "arquivos": 5,
    "testes": 0,
@@ -15833,6 +15925,7 @@
     "components/layout",
     "components/mobile",
     "components/notifications",
+    "components/payments",
     "components/security",
     "components/settings",
     "components/team-chat",
@@ -16315,6 +16408,7 @@
     "components/notifications",
     "components/omnichannel",
     "components/onboarding",
+    "components/payments",
     "components/performance",
     "components/queues",
     "components/reports",
@@ -16334,6 +16428,7 @@
     "components/whatsapp-flows",
     "features/talk-me",
     "hooks/admin",
+    "hooks/agents",
     "hooks/analytics",
     "hooks/assistant",
     "hooks/auth",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 625,
+ "total": 628,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -2417,6 +2417,46 @@
     "src/components/admin/DepartamentosTab.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/agents/useAgentPendingCounts.ts",
+   "hooks_exportados": [
+    "useAgentPendingCounts"
+   ],
+   "linhas": 61,
+   "dominio": "hooks/agents",
+   "tabelas": [
+    "contacts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/agents/useAgentRecentSends.ts",
+   "hooks_exportados": [
+    "useAgentRecentSends"
+   ],
+   "linhas": 73,
+   "dominio": "hooks/agents",
+   "tabelas": [
+    "messages"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/agents/useAgentWorkload.ts",
@@ -10692,7 +10732,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "usado_por_arquivos": [
     "src/components/talkx/TalkXAnalytics.tsx",
     "src/components/talkx/TalkXCampaignPaused.tsx",
@@ -10706,6 +10746,7 @@
     "src/components/talkx/TalkXView.tsx",
     "src/components/talkx/TalkXWizardDelivery.tsx",
     "src/components/talkx/report/TalkXCampaignReport.tsx",
+    "src/components/talkx/talkxCampaignDraft.ts",
     "src/components/talkx/talkxScheduleStatus.ts",
     "src/components/talkx/tracking/TalkXPausedAnalyticsTab.tsx",
     "src/components/talkx/tracking/TalkXPausedConfigTab.tsx",
@@ -10720,7 +10761,7 @@
     "src/lib/talkxCsv.ts",
     "src/lib/talkxReportPdf.ts"
    ],
-   "coberto_por_testes": 31
+   "coberto_por_testes": 32
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXAbStats.ts",
@@ -11939,6 +11980,24 @@
     "src/components/operacao/OperacaoView.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/payments/usePaymentLinks.ts",
+   "hooks_exportados": [
+    "usePaymentLinks"
+   ],
+   "linhas": 55,
+   "dominio": "hooks/payments",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/payments/PaymentLinksView.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/performance/useDataOptimization.ts",
@@ -14816,7 +14875,7 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "usado_por_arquivos": [
     "src/components/connections/ConnectionCapabilitiesDialog.tsx",
     "src/components/connections/ConnectionCard.tsx",
@@ -14838,6 +14897,7 @@
     "src/components/inbox/tabs/NotesTab.tsx",
     "src/components/inbox/useChatMediaSending.ts",
     "src/components/notifications/NotificationSettingsPanel.tsx",
+    "src/components/payments/PaymentLinksView.tsx",
     "src/components/settings/AssistantProfileSettings.tsx",
     "src/components/settings/CSATAutoConfig.tsx",
     "src/components/settings/ChatbotL1Config.tsx",
@@ -14846,8 +14906,7 @@
     "src/components/settings/SkillBasedRoutingSettings.tsx",
     "src/components/settings/ai-providers/useAIProviders.ts",
     "src/components/team-chat/department-management/DepartmentWhatsAppView.tsx",
-    "src/components/ui/toaster.tsx",
-    "src/components/ui/use-toast.ts"
+    "src/components/ui/toaster.tsx"
    ],
    "coberto_por_testes": 14
   },

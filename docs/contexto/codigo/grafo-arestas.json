@@ -6134,6 +6134,21 @@
    "src/hooks/operacao/operacaoMetricas.ts",
    "src/hooks/system/useUserRole.ts"
   ],
+  "src/components/payments/PaymentLinksView.tsx": [
+   "src/components/layout/PageHeader.tsx",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/payments/usePaymentLinks.ts",
+   "src/hooks/ui/use-toast.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/performance/HotRoutePrefetcher.tsx": [
    "src/components/performance/hotRoutePrefetch.ts",
    "src/lib/logger.ts"
@@ -7905,6 +7920,9 @@
   "src/components/talkx/suppression/talkxSuppressionLedger.ts": [
    "src/components/talkx/kit/constants.ts"
   ],
+  "src/components/talkx/talkxCampaignDraft.ts": [
+   "src/hooks/integrations/useTalkX.ts"
+  ],
   "src/components/talkx/talkxLimits.ts": [
    "src/components/talkx/talkxShared.ts"
   ],
@@ -9022,6 +9040,14 @@
   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/rlsError.ts"
+  ],
+  "src/hooks/agents/useAgentPendingCounts.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/fetchAllRows.ts"
+  ],
+  "src/hooks/agents/useAgentRecentSends.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/fetchAllRows.ts"
   ],
   "src/hooks/agents/useAgentWorkload.ts": [
    "src/integrations/supabase/client.ts"
