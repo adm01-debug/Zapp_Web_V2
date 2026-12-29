@@ -144,7 +144,7 @@ END $$;
 SQL
 
 confere() {
-  local obtido; obtido="$(psql_in -c "$3" 2>/dev/null)" || true
+  local obtido; obtido="$(psql_in -c "$3" 2>/dev/null | grep -v "^WARNING:")" || true
   [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
   printf '[PASS] %s\n' "$1"
 }
