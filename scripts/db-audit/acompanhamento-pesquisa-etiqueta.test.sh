@@ -146,8 +146,8 @@ SQL
 
 confere() {
   # Sem pipe no lado bash: o psql roda com docker exec -i e um pipe roubaria o stdin.
-  local obtido; obtido="$(psql_in -c "$3" 2>/dev/null)" || true
-  obtido="$(printf '%s' "$obtido" | tr '\n' ' ' | sed -e 's/  */ /g' -e 's/^ //' -e 's/ $//')"
+  # Aviso do banco nao e resposta: fica so na linha que comeca por WARNING.
+  local obtido; obtido="$(psql_in -c "$3" 2>&1 | sed -e '/^WARNING:/d' -e '/^NOTICE:/d')"
   [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
   printf '[PASS] %s\n' "$1"
 }
