@@ -11450,6 +11450,21 @@
         "manual"
       ],
       "reason": "Teste de tela com sessão falsa não alcança a produção. Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-copiloto-so-conversa-aberta",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/copiloto-so-conversa-aberta.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/copiloto-so-conversa-aberta.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato de banco do copiloto so conversa aberta; roda sob demanda, fora da CI."
     }
   ],
   "ci": [
