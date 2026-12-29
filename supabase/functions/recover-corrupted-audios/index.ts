@@ -26,6 +26,7 @@ function isValidAudioBytes(bytes: Uint8Array): boolean {
 // então na GO este utilitário só recupera o que ainda estiver acessível e
 // reporta o resto como falha, sem quebrar.
 async function getMediaBase64(
+  supabase: { rpc: (fn: string, args?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: { message?: string } | null }> },
   evolutionUrl: string,
   evolutionKey: string,
   instanceName: string,
@@ -199,6 +200,7 @@ export async function handleRecoverCorruptedAudios(
         }
 
         const base64 = await getMediaBase64(
+          supabase,
           evolutionUrl,
           evolutionKey,
           await resolveInstance(msg.whatsapp_connection_id, msg.external_id ?? msg.id),
