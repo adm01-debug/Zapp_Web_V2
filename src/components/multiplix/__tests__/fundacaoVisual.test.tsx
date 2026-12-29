@@ -277,6 +277,12 @@ vi.mock('@/vendor/promo-tarefas/hooks/tasks/useMyWorkItems', () => ({
 }));
 
 import { MultiplixMonitor } from '@/components/multiplix/MultiplixMonitor';
+// O painel de vozes consulta a edge `multiplix-voices` (React Query): aqui ele
+// nao e o objeto do teste e sem provider quebraria a arvore.
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({
+  MultiplixVoicesPanel: () => null,
+}));
+
 
 function comQueryClient(ui: ReactElement) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
