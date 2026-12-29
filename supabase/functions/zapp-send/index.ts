@@ -305,7 +305,7 @@ export async function handleZappSend(req: Request, deps: ZappSendDeps = {}): Pro
     const bearer = req.headers.get("Authorization")?.startsWith("Bearer ")
       ? req.headers.get("Authorization")!.slice(7)
       : "";
-    const serviceAutorizado = serviceKey !== "" && bearer !== "" && timingSafeStringEqual(bearer, serviceKey);
+    const serviceAutorizado = serviceKey.length > 0 && bearer.length > 0 && timingSafeStringEqual(bearer, serviceKey);
     if (!cronAutorizado && !serviceAutorizado) return unauthorizedResponse(headers);
 
     if (req.method !== "POST") {
@@ -374,7 +374,7 @@ export async function handleZappSend(req: Request, deps: ZappSendDeps = {}): Pro
       .select("id")
       .maybeSingle();
 
-    let messageId = typeof enfileirada?.id === "string" ? enfileirada.id : null;
+    const messageId = typeof enfileirada?.id === "string" ? enfileirada.id : null;
 
     if (enqueueErr) {
       if (enqueueErr.code !== "23505") {
