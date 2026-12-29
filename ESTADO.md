@@ -61,7 +61,7 @@ partir do código e falha quando:
 | `chatbot-l1` | A | `src/components/settings/ChatbotL1Config.tsx:248` · `supabase/functions/_shared/evolution-webhook-messages.ts:653` |
 | `classify-audio-meme` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:59` · `src/hooks/communication/useAudioMemes.ts:250` |
 | `classify-emoji` | A | `src/hooks/integrations/useCustomEmojis.ts:142` |
-| `classify-sticker` | A | `src/components/inbox/chat/MessageBubble.tsx:341` · `src/hooks/sticker-picker/useStickerPicker.ts:148` · `supabase/functions/_shared/evolution-webhook-messages.ts:1689` |
+| `classify-sticker` | A | `src/components/inbox/chat/MessageBubble.tsx:341` · `src/hooks/sticker-picker/useStickerPicker.ts:148` · `supabase/functions/_shared/evolution-webhook-messages.ts:1709` |
 | `cleanup-rate-limit-logs` | A | `src/hooks/security/useLimpezaSeguranca.ts:67` |
 | `connection-health-check` | A | `src/components/connections/ConnectionsView.tsx:136` · `src/components/diagnostics/ConnectionHealthPanel.tsx:116` · `src/components/monitoring/hooks/useMonitoringActions.ts:18` · `supabase/migrations/20260924100800_schedule_connection_health_check_cron.sql:16` · `supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:56` · `supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:87` · `supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:116` · `supabase/config.toml:23` |
 | `copilot-live` | E | — sem chamador no repositório — |
@@ -89,6 +89,7 @@ partir do código e falha quando:
 | `import-recovered-messages` | D | `supabase/config.toml:182` |
 | `followup-dispatch` | D | `supabase/config.toml:186` |
 | `aviso-sistema` | D | `supabase/config.toml:204` |
+| `bitrix-api` | E | — sem chamador no repositório — |
 | `chatbot-engine` | C | `supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql:136` · `supabase/config.toml:190` |
 | `vigia-sistemas` | D | `supabase/config.toml:194` |
 | `ai-briefing-comercial` | D | `supabase/config.toml:198` |
@@ -146,7 +147,7 @@ partir do código e falha quando:
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
 
-## Órfãs (12) — GATE B
+## Órfãs (13) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -155,6 +156,7 @@ Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dis
 As auditorias de migração de 2026-08 já apontavam parte destes nomes; a guarda agora
 mantém a lista honesta.
 
+- `bitrix-api`
 - `copilot-live`
 - `elevenlabs-agent-token`
 - `external-db-bridge`

@@ -117,6 +117,9 @@ const suites: Record<string, Suite> = {
   AiProductRecommendationSchema: { schema: S.AiProductRecommendationSchema, valid: [{ messages: [] }, { messages: [{}], eventType: 'e', budget: 100, quantity: 1 }], invalid: [
     { payload: {}, hint: 'ausente' }, { payload: { messages: [], budget: 'x' }, hint: 'tipo' },
     { payload: { messages: [], quantity: 0 }, hint: 'faixa' }] },
+  AiBriefingComercialSchema: { schema: S.AiBriefingComercialSchema, valid: [{ messages: [] }, { messages: [{}], requestId: UUID }], invalid: [
+    { payload: {}, hint: 'ausente' }, { payload: { messages: 'x' }, hint: 'tipo' },
+    { payload: { messages: [], requestId: 'x' }, hint: 'requestId uuid' }] },
   AiMultimodalAnalysisSchema: { schema: S.AiMultimodalAnalysisSchema, valid: [{ imageUrl: 'https://x.co/a.png' }, { imageUrl: 'https://x.co/a.png', context: 'c', requestId: UUID }], invalid: [
     { payload: {}, hint: 'ausente' }, { payload: { imageUrl: 'x' }, hint: 'url' }, { payload: { imageUrl: 5 }, hint: 'tipo' },
     { payload: { imageUrl: '' }, hint: 'vazio' }] },
