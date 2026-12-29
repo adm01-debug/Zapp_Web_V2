@@ -4683,6 +4683,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-dashboard-leaderboard-resolvidas",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-5345da912ab1d62b",
       "kind": "legacy",
       "files": [
@@ -11205,6 +11221,22 @@
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente e no fluxo existente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-ce35-backup-reincidencia",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-fb7205862f847820",
       "kind": "legacy",
       "files": [
@@ -11465,6 +11497,21 @@
         "manual"
       ],
       "reason": "Contrato de banco do copiloto so conversa aberta; roda sob demanda, fora da CI."
+    },
+    {
+      "id": "legacy-parte-da-migration",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/parte-da-migration.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/parte-da-migration.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Recorta uma parte de uma migration de lote para os testes de contrato; so le arquivo do repositorio. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
