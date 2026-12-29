@@ -723,7 +723,7 @@ export async function handleMessageDeliveryRequest(
   let externalId: string | null = null;
   try {
     if (claim.media_url) {
-      // Formato exato e pasta do contato, como na gravação (20261229084000). Fora disso é conteúdo, não infra.
+      // Formato exato e pasta do contato, como na gravação (20261229111500). Fora disso é conteúdo, não infra.
       const pasta = pastaDeOutroContato(claim.media_url, claim.contact_id);
       if (pasta) {
         const { data: atende, error: visibilidadeError } = await caller.rpc('is_contact_visible_to_user', {

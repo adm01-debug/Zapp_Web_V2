@@ -516,9 +516,9 @@ expect_value 'B2 nada foi gravado pela tentativa recusada (3 mensagens do seed)'
   "SELECT count(*) FROM public.messages"
 
 echo
-echo '-- BLOCO F: formato e pasta do anexo (20261229084000) --'
+echo '-- BLOCO F: formato e pasta do anexo (20261229111500) --'
 # Os enderecos sao os mesmos do teste da funcao de envio. Daqui em diante tudo roda com a conferencia ligada.
-migration_formato="$repo_root/supabase/migrations/20261229084000_endereco_de_anexo_formato_exato.sql"
+migration_formato="$repo_root/supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
 casos_formato="$repo_root/supabase/functions/_shared/endereco-anexo.casos.json"
 for arquivo in "$migration_formato" "$casos_formato"; do
   [[ -f "$arquivo" ]] || fail "arquivo nao encontrado: $arquivo"

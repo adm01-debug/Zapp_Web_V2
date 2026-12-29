@@ -222,7 +222,7 @@
     {
       "path": "supabase/functions/_shared/endereco-anexo.ts",
       "bytes": 2332,
-      "sha256": "8b5ecc2de61c3c2491f3868c9f14ed44321fca356452d84a261623a1d29b60ee"
+      "sha256": "a74fc12a90fd07349af322ff32be37bab91429248d8520f79c135579f3b30dd5"
     },
     {
       "path": "supabase/functions/_shared/evolution-api-proxy.ts",
@@ -962,7 +962,7 @@
     {
       "path": "supabase/functions/message-delivery/index.ts",
       "bytes": 42658,
-      "sha256": "bda3ce78be46be34c1b351707d22a3b1b47001b059caa5e414d47c5fa4a1f5e5"
+      "sha256": "6ff598818ca20707ce4377a10240751edd28d6257fbd8c6ef5b2dccba92a7f6f"
     },
     {
       "path": "supabase/functions/metrics/index.ts",
@@ -2919,7 +2919,7 @@
       "name": "message-delivery",
       "entrypoint": "supabase/functions/message-delivery/index.ts",
       "verify_jwt": true,
-      "source_sha256": "5be6352a98423554b03461ccb3396178f6eaccd6d88bee65c64151b9c85108db",
+      "source_sha256": "859004b8141a8e0adf86c5916cc61fc303961d894d116218547d4ffc17181473",
       "source_files": [
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/client-ip.ts",
@@ -3724,5 +3724,5 @@
       ]
     }
   ],
-  "manifest_sha256": "6f476eb31fb546102a9d86a4591c24e8ced0aad29bb0766975073adb709bd0ec"
+  "manifest_sha256": "4c5feb2ca94660980f91349dfefbef9c8b6f6a8c25e781e7923c3c78aa1018b8"
 }

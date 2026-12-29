@@ -1,6 +1,6 @@
 /**
  * Formato do endereço de anexo de saída. Espelho de `public.pasta_do_anexo`
- * (20261229084000): o banco confere na gravação, a função de envio confere de
+ * (20261229111500): o banco confere na gravação, a função de envio confere de
  * novo antes de assinar. Mudou um lado, mude o outro.
  */
 const DO_SUPABASE = /^https:\/\/(?:[A-Za-z0-9.-]+\.)?supabase\.(?:co|in)\.?(?::[0-9]+)?\//i;
