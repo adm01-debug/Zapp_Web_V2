@@ -48,6 +48,9 @@ import { LeadThermometerBadge } from './LeadThermometerBadge';
 import { PurchaseSignalAlert } from './PurchaseSignalAlert';
 import { CoachingTipBanner } from './CoachingTipBanner';
 import { ProductRecommendationCard } from './ProductRecommendationCard';
+// IA-151 — briefing comercial extraido da conversa (sob demanda, custa IA).
+import { BriefingComercialCard } from './BriefingComercialCard';
+import { useBriefingComercial } from '@/hooks/copilot/useBriefingComercial';
 
 import { useCallback, useMemo, useState } from 'react';
 import { AlertTriangle, Clock, Ear, Flame, Handshake, MessageCircle, MessageSquareWarning, Package, Scale, Shield, ShieldAlert, Target, Truck, Zap } from 'lucide-react';
@@ -165,6 +168,18 @@ export function RadarPhase8to15Panel({
       context: clientName || undefined,
     });
   }, [clientName, lastClientMessage, produto]);
+
+  // IA-151 — o briefing tambem so existe sob demanda; o payload e o historico
+  // que o painel ja recebe (sem inventar mensagem que nao foi dita).
+  const briefingComercial = useBriefingComercial();
+  const pedirBriefing = useCallback(() => {
+    if (!lastClientMessage) return;
+    void briefingComercial.gerar({
+      messages: (messages ?? []).length > 0
+        ? messages!.map((m) => ({ content: m.content, sender: m.sender }))
+        : [{ content: lastClientMessage, sender: 'contact' }],
+    });
+  }, [briefingComercial, lastClientMessage, messages]);
 
   // CV-105 e o termometro so dependem de haver mensagem do cliente. Antes, o
   // portao abaixo escondia o painel inteiro quando nenhum card de REGRA tinha
@@ -448,6 +463,20 @@ export function RadarPhase8to15Panel({
           error={produto.error}
           onRecommend={pedirRecomendacao}
           onUseSuggestion={onInsertText}
+        />
+      )}
+
+      {/* IA-151 — briefing comercial por IA (sob demanda) */}
+      {lastClientMessage && (
+        <BriefingComercialCard
+          finalidade={briefingComercial.finalidade}
+          publico={briefingComercial.publico}
+          quantidade={briefingComercial.quantidade}
+          orcamento={briefingComercial.orcamento}
+          isLoading={briefingComercial.isLoading}
+          error={briefingComercial.error}
+          onGerar={pedirBriefing}
+          disabled={!lastClientMessage}
         />
       )}
 
