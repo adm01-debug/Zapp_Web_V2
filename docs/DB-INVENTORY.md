@@ -200,7 +200,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `nps_surveys` | Respostas de pesquisa NPS (nota, comentário e agente avaliado) | ativo | `src/components/nps/__tests__/NPSDashboard.erro.test.tsx`, `src/hooks/business/__tests__/useNPSSurveys.falha.test.tsx`, `src/hooks/business/useNPSSurveys.ts` |
 | `number_reputation` | Reputação do número por conexão (saúde, envios, falhas e reclamações) | ativo | `src/components/connections/NumberReputationMonitor.tsx`, `src/components/connections/__tests__/NumberReputationMonitor.test.tsx` |
 | `outbox` | Fila de saída do sincronismo com o CRM | ativo | `src/components/inbox/CRMAutoSync.tsx`, `src/hooks/admin/useCrmOutboxCadastroPendente.ts`, `src/hooks/admin/useCrmSyncHealth.ts` … |
-| `outbox_entregas` | Tentativas de entrega de cada item da fila de saída | roadmap | — |
+| `outbox_entregas` | Tentativas de entrega de cada item da fila de saída | ativo | `src/components/admin/EventosTab.tsx` |
 | `outbox_events` | Eventos de saída de uso de IA (drenagem de ai_usage_outbox) | ativo | `supabase/functions/_shared/ai-usage.ts` |
 | `passkey_credentials` | Credenciais WebAuthn (passkeys) do usuário | ativo | `src/hooks/auth/useWebAuthn.ts`, `supabase/functions/webauthn/index.test.ts`, `supabase/functions/webauthn/index.ts` |
 | `password_reset_requests` | Pedidos de redefinição de senha (motivo, estado e revisor) | ativo | `src/components/security/__tests__/PasswordResetRequestsPanel.acesso-negado.test.tsx`, `src/pages/ForgotPassword.tsx`, `src/pages/__tests__/ForgotPassword.test.tsx` … |
@@ -214,7 +214,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `qr_attempts` | Tentativas de leitura de QR Code (instância, carimbo e desfecho) | ativo | `src/components/connections/ConnectionAuditDialog.tsx`, `src/hooks/inbox/useQrAttempts.ts`, `supabase/functions/_shared/qr-attempts.ts` … |
 | `query_telemetry` | Telemetria das operações de banco feitas pelo app (operação, tabela e duração) | ativo | `src/pages/AdminTelemetriaPage.tsx`, `src/pages/admin-telemetria/__tests__/AdminTelemetriaPage.leitura-falha.test.tsx`, `supabase/functions/_shared/observability.ts` … |
 | `queue_goals` | Metas por fila (espera máxima, média de espera e taxa de atribuição) | ativo | `src/components/queues/__tests__/QueueGoalsDialog.salvarMetas.test.tsx`, `src/components/queues/__tests__/QueuesView.editar.test.tsx`, `src/components/queues/__tests__/QueuesView.metricasRpc.test.tsx` … |
-| `queue_alert_dismissals` | Dispensa de alerta de fila por usuário (qual alerta, severidade e valor medido no momento) | parcial | `scripts/db-audit/migration-evidence.json` |
+| `queue_alert_dismissals` | Dispensa de alerta de fila por usuário (qual alerta, severidade e valor medido no momento) | ativo | `src/hooks/queues/useQueueAlertDismissals.ts` |
 | `queue_members` | Agentes vinculados a cada fila | ativo | `src/components/agents/__tests__/AgentsView.capacidade.test.tsx`, `src/components/queues/__tests__/QueuesView.editar.test.tsx`, `src/components/queues/__tests__/QueuesView.metricasRpc.test.tsx` … |
 | `queue_positions` | Posição do contato na fila, com espera estimada | ativo | `src/components/inbox/__tests__/queue-position-removido.test.ts` |
 | `queue_skill_requirements` | Habilidade mínima exigida por fila | ativo | `src/components/settings/SkillBasedRoutingSettings.tsx`, `src/components/settings/__tests__/SkillBasedRoutingSettings.skills-assign.test.tsx`, `src/components/settings/__tests__/SkillBasedRoutingSettings.test.tsx` … |
@@ -323,7 +323,7 @@ RLS em `supabase/schema-manifest.json`; este documento não os repete.
 | `automation_executions` | Execuções de automação com chave de idempotência por evento (L-05/L-06). Escrita por `run_automations` (SECURITY DEFINER); o histórico aparece no botão Histórico do gerenciador de automações, visível para admin e supervisor pela policy `Authenticated can view automation executions` | ativo | `src/components/automations/AutomationsManager.tsx`, `src/hooks/automations/useAutomationExecutions.ts`, `src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx` … |
 | `knowledge_base_chunks` | Trechos vetorizados dos artigos da base de conhecimento, gravados pela ingestão | ativo | `supabase/functions/ai-kb-ingest/index.test.ts`, `supabase/functions/ai-kb-ingest/index.ts` |
 | `mfa_backup_codes` | Códigos de backup do segundo fator (MFA), guardados com hash (L-39) | ativo | `src/components/mfa/MFABackupCodes.tsx`, `scripts/db-audit/l39-codigos-backup-mfa.test.mjs` |
-| `ops_alert_thresholds` | Limiares dos alertas operacionais calculados no servidor (CE-35) | parcial | `scripts/db-audit/ce35-ops-alertas.test.sh` |
+| `ops_alert_thresholds` | Limiares dos alertas operacionais calculados no servidor (CE-35) | ativo | `src/hooks/admin/useLimiaresEAlertas.ts` |
 | `talkx_crm_link_issues` | Pendências do vínculo em lote Talk X ↔ CRM 360 (contato sem par ou ambíguo) | ativo | `src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx`, `src/hooks/integrations/useTalkXCrmLinkBatch.ts`, `supabase/functions/crm-integration/index.test.ts` … |
 | `talkx_segment_count_history` | Ponto diário da contagem de contatos por segmento (X103) | ativo | `src/hooks/integrations/useTalkXSegmentCountHistory.ts`, `scripts/db-audit/talkx-segment-count-history.test.mjs` |
 
