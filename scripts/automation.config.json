@@ -8392,14 +8392,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-encerramento-acompanhamento-pesquisa",
+      "id": "legacy-acompanhamento-pesquisa-etiqueta",
       "kind": "legacy",
       "files": [
-        "scripts/db-audit/encerramento-acompanhamento-pesquisa.test.sh"
+        "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh"
       ],
       "manual": [
         "bash",
-        "scripts/db-audit/encerramento-acompanhamento-pesquisa.test.sh"
+        "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh"
       ],
       "triggers": [
         "manual"
