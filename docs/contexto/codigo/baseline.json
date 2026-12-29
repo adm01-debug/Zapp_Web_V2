@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "38e3e5e08bfea26c77f0c71954da56247a3c9e92",
+  "commit": "78038105fd8b2bd936135e57f8071e9d15a5c2fb",
   "branch": "main",
-  "data_commit": "2026-12-29T13:44:27-03:00",
+  "data_commit": "2026-12-29T18:31:24-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "78038105",
+    "data": "2026-12-29",
+    "assunto": "feat(anexos): formato exato do endereco de midia recebida (#4708)"
+   },
    {
     "sha": "38e3e5e0",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "87c6814e",
     "data": "2026-12-27",
     "assunto": "fix(front): topo de cinco telas cabe no celular (#4602)"
-   },
-   {
-    "sha": "f3ef9df3",
-    "data": "2026-12-27",
-    "assunto": "fix(celular): botões do topo deixam de sair da tela (#4594)"
    }
   ],
-  "arquivos_mudados_7d": 731,
+  "arquivos_mudados_7d": 721,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 297
+    "mudancas": 300
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
@@ -207,19 +207,19 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/db-guard.yml",
+    "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 9
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -274,6 +274,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "scripts/db-audit/whatsapp-media-select-scope.test.sh",
+    "mudancas": 5
+   },
+   {
     "arquivo": "src/components/copilot/RadarPhase8to15Panel.tsx",
     "mudancas": 5
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
-    "mudancas": 4
-   },
-   {
-    "arquivo": "docs/pendencias/abster-se-sem-fundamento-ia089.md",
     "mudancas": 4
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15771,
-  "arquivos_codigo": 5830,
-  "linhas_codigo": 1068856,
+  "arquivos_total": 15775,
+  "arquivos_codigo": 5832,
+  "linhas_codigo": 1069027,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,9 +326,9 @@
   "hooks": 632,
   "edge_functions": 102,
   "tabelas": 279,
-  "migrations": 1325,
+  "migrations": 1326,
   "cron_jobs": 57,
-  "testes": 3214,
+  "testes": 3215,
   "workflows": 26,
   "scripts": 482,
   "docs_md": 4081
@@ -847,8 +847,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 531,
-   "linhas": 157349
+   "arquivos": 533,
+   "linhas": 157520
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5155)",
+   "TypeScript (5157)",
    "Markdown (4081)",
-   "SQL (3236)",
-   "JSON (1946)",
+   "SQL (3237)",
+   "JSON (1947)",
    "JavaScript (554)",
    "Shell (275)",
    "Python (125)",
@@ -1941,7 +1941,7 @@
    },
    {
     "host": "proj.supabase.co",
-    "arquivos": 25
+    "arquivos": 26
    },
    {
     "host": "edge.test",
@@ -2080,6 +2080,10 @@
     "arquivos": 6
    },
    {
+    "host": "imagedelivery.net",
+    "arquivos": 6
+   },
+   {
     "host": "provider.invalid",
     "arquivos": 6
    },
@@ -2093,10 +2097,6 @@
    },
    {
     "host": "fonts.googleapis.com",
-    "arquivos": 5
-   },
-   {
-    "host": "imagedelivery.net",
     "arquivos": 5
    },
    {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "38e3e5e08bfea26c77f0c71954da56247a3c9e92",
+  "sha": "78038105fd8b2bd936135e57f8071e9d15a5c2fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 17:09 UTC",
-  "files_total": 15635,
-  "code_files": 9038,
-  "code_lines": 1361690
+  "generated_at": "2026-12-29 21:36 UTC",
+  "files_total": 15639,
+  "code_files": 9041,
+  "code_lines": 1361989
  },
  "version": "1.3.2",
- "facts_hash": "04f182e8b384ca81",
+ "facts_hash": "1643ed149ad615f7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3236,
+   ".sql": 3237,
    ".tsx": 2778,
-   ".ts": 2372,
+   ".ts": 2374,
    ".mjs": 526,
    ".py": 125,
    ".cjs": 19,
@@ -31884,6 +31884,15 @@
     "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
    },
    {
+    "name": "trg_confere_endereco_de_anexo",
+    "when": "BEFORE INSERT",
+    "table": "messages",
+    "function": "confere_endereco_de_anexo",
+    "condition": "NEW.sender = 'agent' AND NEW.media_url IS NOT NULL",
+    "each": "row",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -44589,6 +44598,35 @@
      "profiles",
      "v_novo"
     ]
+   },
+   "pasta_do_anexo": {
+    "args": "p_url text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_partes text[]; BEGIN IF p_url IS NULL THEN RETURN NULL; END IF; IF p_url !~ '^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?/' OR p_url ~ '[[:cntrl:][:space:]]' OR position(chr(92) IN p_url) > 0 THEN RAISE EXCEPTION 'invalid_outbound_media_url' USING ERRCODE = '22023'; END IF; IF p_url !~* '^https://([A-Za-z0-9.-]+\\.)?supabase\\.(co|in)\\.?(:[0-9]+)?/' AND p_url !~* '/storage/v1/' THEN IF p_url ~* '/(whatsapp-media|audio-messages)/' THEN RAISE EXCEPTION 'invalid_outbound_media_url' USING ERRCODE = '22023'; END IF; RETURN NULL; END IF; v_partes := regexp_match( p_url, '^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?/storage/v1/(?:object|render/image)/(?:public|sign|authenticated)/' || '([a-z0-9_-]+)/(( …",
+    "raises": [
+     "invalid_outbound_media_url",
+     "invalid_outbound_media_url",
+     "invalid_outbound_media_url",
+     "invalid_outbound_media_url"
+    ],
+    "tables": []
+   },
+   "confere_endereco_de_anexo": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_quem uuid := auth.uid(); v_lugar text; v_pasta text; BEGIN IF v_quem IS NULL THEN RETURN NEW; END IF; v_lugar := public.pasta_do_anexo(NEW.media_url); IF v_lugar IS NULL OR split_part(v_lugar, '/', 1) NOT IN ('whatsapp-media', 'audio-messages') THEN RETURN NEW; END IF; v_pasta := split_part(v_lugar, '/', 2); IF v_pasta = NEW.contact_id::text OR (NEW.contact_id IS NULL AND v_pasta IN (NEW.whatsapp_group_id::text, v_quem::text)) THEN RETURN NEW; END IF; IF v_pasta ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' AND public.is_contact_visible_to_user(v_pasta::uuid, v_quem) IS TRUE THEN RETURN NEW; END IF; RAISE EXCEPTION 'media_url_out_of_contact_scope' USING ERRCODE …",
+    "raises": [
+     "media_url_out_of_contact_scope"
+    ],
+    "tables": []
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -59120,6 +59158,7 @@
    "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
    "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+   "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -78922,6 +78961,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pasta_do_anexo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pasta_do_anexo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "confere_endereco_de_anexo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -86083,6 +86146,31 @@
     "function": "copilot_conversa_aberta",
     "msg": "sem_acesso_ao_contato",
     "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "function": "pasta_do_anexo",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "pasta_do_anexo",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "pasta_do_anexo",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "pasta_do_anexo",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "confere_endereco_de_anexo",
+    "msg": "media_url_out_of_contact_scope",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
    },
    {
     "function": "eventos_publicar",
@@ -96051,8 +96139,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 531,
-   "lines": 157349,
+   "files": 533,
+   "lines": 157520,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -96273,6 +96361,8 @@
     "supabase/functions/_shared/edge-boot.ts",
     "supabase/functions/_shared/effect-reconcile.ts",
     "supabase/functions/_shared/email-font-stack.ts",
+    "supabase/functions/_shared/endereco-anexo.test.ts",
+    "supabase/functions/_shared/endereco-anexo.ts",
     "supabase/functions/_shared/evolution-api-proxy.ts",
     "supabase/functions/_shared/evolution-control-authz.ts",
     "supabase/functions/_shared/evolution-go-adapter.ts",
@@ -96299,15 +96389,13 @@
     "supabase/functions/_shared/kb-search.ts",
     "supabase/functions/_shared/large-webhook-body.ts",
     "supabase/functions/_shared/lid-held-messages.ts",
-    "supabase/functions/_shared/media-egress.ts",
-    "supabase/functions/_shared/media-not-stored.ts",
-    "supabase/functions/_shared/multiplix-content.ts"
+    "supabase/functions/_shared/media-egress.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1325,
-   "lines": 145489,
+   "files": 1326,
+   "lines": 145617,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -102689,7 +102777,8 @@
     "supabase/functions/webhook-replay/index.ts"
    ],
    "is_contact_visible_to_user": [
-    "supabase/functions/evolution-api/index.ts"
+    "supabase/functions/evolution-api/index.ts",
+    "supabase/functions/message-delivery/index.ts"
    ],
    "is_instance_paused": [
     "supabase/functions/_shared/instance_pause.ts"
@@ -117272,6 +117361,14 @@
    },
    {
     "file": "supabase/functions/message-delivery/index.ts",
+    "msg": "media_scope_read_failed"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.ts",
+    "msg": "media_url_out_of_contact_scope"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.ts",
     "msg": "missing_media_url"
    },
    {
@@ -125425,6 +125522,10 @@
    {
     "file": "supabase/functions/_shared/effect-reconcile.ts",
     "text": "* Confirmador de efeitos externos (kind `effect.reconcile`). SOMENTE-LEITURA no"
+   },
+   {
+    "file": "supabase/functions/_shared/endereco-anexo.ts",
+    "text": "Nos demais casos quem decide é a regra de leitura, na assinatura."
    },
    {
     "file": "supabase/functions/_shared/evolution-api-proxy.ts",
@@ -254546,6 +254647,18 @@
     "name": "playbook: catálogo de objeções entra no bloco de prompt"
    },
    {
+    "file": "supabase/functions/_shared/endereco-anexo.test.ts",
+    "name": "endereço de anexo aceito: ${nome}"
+   },
+   {
+    "file": "supabase/functions/_shared/endereco-anexo.test.ts",
+    "name": "endereço de anexo sem https ou com espaço é recusado"
+   },
+   {
+    "file": "supabase/functions/_shared/endereco-anexo.test.ts",
+    "name": "só a pasta de outro contato, em conversa, pede conferência"
+   },
+   {
     "file": "supabase/functions/_shared/evolution-webhook-messages.test.ts",
     "name": "AWAY: client_message_id determinístico por (contato, dia), válido e sem colisão"
    },
@@ -263656,6 +263769,22 @@
    {
     "file": "supabase/functions/message-delivery/index.test.ts",
     "name": "P1-1: falha ao gravar a tentativa não derruba o envio"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "anexo da pasta do próprio contato sai sem consulta a mais"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "anexo da pasta de outro contato só sai se a pessoa atende esse contato"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "anexo fora do formato não é assinado nem enviado"
+   },
+   {
+    "file": "supabase/functions/message-delivery/index.test.ts",
+    "name": "falha ao conferir o contato do anexo é infra: nada sai e pode tentar de novo"
    },
    {
     "file": "supabase/functions/metrics/index.test.ts",
@@ -280640,6 +280769,15 @@
     "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
    },
    {
+    "name": "trg_confere_endereco_de_anexo",
+    "when": "BEFORE INSERT",
+    "table": "messages",
+    "function": "confere_endereco_de_anexo",
+    "condition": "NEW.sender = 'agent' AND NEW.media_url IS NOT NULL",
+    "each": "row",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -293346,6 +293484,35 @@
      "v_novo"
     ]
    },
+   "pasta_do_anexo": {
+    "args": "p_url text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_partes text[]; BEGIN IF p_url IS NULL THEN RETURN NULL; END IF; IF p_url !~ '^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?/' OR p_url ~ '[[:cntrl:][:space:]]' OR position(chr(92) IN p_url) > 0 THEN RAISE EXCEPTION 'invalid_outbound_media_url' USING ERRCODE = '22023'; END IF; IF p_url !~* '^https://([A-Za-z0-9.-]+\\.)?supabase\\.(co|in)\\.?(:[0-9]+)?/' AND p_url !~* '/storage/v1/' THEN IF p_url ~* '/(whatsapp-media|audio-messages)/' THEN RAISE EXCEPTION 'invalid_outbound_media_url' USING ERRCODE = '22023'; END IF; RETURN NULL; END IF; v_partes := regexp_match( p_url, '^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?/storage/v1/(?:object|render/image)/(?:public|sign|authenticated)/' || '([a-z0-9_-]+)/(( …",
+    "raises": [
+     "invalid_outbound_media_url",
+     "invalid_outbound_media_url",
+     "invalid_outbound_media_url",
+     "invalid_outbound_media_url"
+    ],
+    "tables": []
+   },
+   "confere_endereco_de_anexo": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_quem uuid := auth.uid(); v_lugar text; v_pasta text; BEGIN IF v_quem IS NULL THEN RETURN NEW; END IF; v_lugar := public.pasta_do_anexo(NEW.media_url); IF v_lugar IS NULL OR split_part(v_lugar, '/', 1) NOT IN ('whatsapp-media', 'audio-messages') THEN RETURN NEW; END IF; v_pasta := split_part(v_lugar, '/', 2); IF v_pasta = NEW.contact_id::text OR (NEW.contact_id IS NULL AND v_pasta IN (NEW.whatsapp_group_id::text, v_quem::text)) THEN RETURN NEW; END IF; IF v_pasta ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' AND public.is_contact_visible_to_user(v_pasta::uuid, v_quem) IS TRUE THEN RETURN NEW; END IF; RAISE EXCEPTION 'media_url_out_of_contact_scope' USING ERRCODE …",
+    "raises": [
+     "media_url_out_of_contact_scope"
+    ],
+    "tables": []
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -299803,6 +299970,31 @@
     "function": "copilot_conversa_aberta",
     "msg": "sem_acesso_ao_contato",
     "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "function": "pasta_do_anexo",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "pasta_do_anexo",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "pasta_do_anexo",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "pasta_do_anexo",
+    "msg": "invalid_outbound_media_url",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "confere_endereco_de_anexo",
+    "msg": "media_url_out_of_contact_scope",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
    },
    {
     "function": "eventos_publicar",
@@ -310112,6 +310304,7 @@
    "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
    "supabase/migrations/20261229110000_lote_oito_consertos.sql",
+   "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -310295,6 +310488,7 @@
    "complete_outbound_message",
    "complete_talkx_campaign_if_drained",
    "complete_talkx_recipient",
+   "confere_endereco_de_anexo",
    "confirm_talkx_campaign_launch",
    "consume_gmail_oauth_state",
    "consume_login_gate",
@@ -330251,6 +330445,30 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pasta_do_anexo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pasta_do_anexo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "confere_endereco_de_anexo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
    },
    {
     "kind": "revoke",
@@ -464844,6 +465062,44 @@
     }
    ]
   },
+  "supabase/functions/_shared/endereco-anexo.test.ts": {
+   "path": "supabase/functions/_shared/endereco-anexo.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "errors": [
+    "${url}: esperava ${esperado}, veio ${obtido}",
+    "deveria recusar: ${url}",
+    "esperava ${esperado}, veio ${obtido}"
+   ],
+   "params": [
+    {
+     "name": "CONTATO",
+     "value": "'c0000000-0000-0000-0000-000000000001'"
+    },
+    {
+     "name": "OUTRO",
+     "value": "'c0000000-0000-0000-0000-000000000002'"
+    }
+   ],
+   "tests": [
+    "endereço de anexo aceito: ${nome}",
+    "endereço de anexo sem https ou com espaço é recusado",
+    "só a pasta de outro contato, em conversa, pede conferência"
+   ]
+  },
+  "supabase/functions/_shared/endereco-anexo.ts": {
+   "path": "supabase/functions/_shared/endereco-anexo.ts",
+   "lines": 51,
+   "exports": [
+    "class EnderecoDeAnexoInvalido",
+    "function pastaDoAnexo",
+    "function pastaDeOutroContato"
+   ],
+   "rule_comments": [
+    "Nos demais casos quem decide é a regra de leitura, na assinatura."
+   ],
+   "doc": "Formato do endereço de anexo de saída. Espelho de `public.pasta_do_anexo` (20261229111500): o banco confere na gravação, a função de envio confere de novo antes de assinar. Mudou um lado, mude o outro."
+  },
   "supabase/functions/_shared/evolution-api-proxy.ts": {
    "path": "supabase/functions/_shared/evolution-api-proxy.ts",
    "lines": 396,
@@ -481157,7 +481413,7 @@
   },
   "supabase/functions/message-delivery/index.test.ts": {
    "path": "supabase/functions/message-delivery/index.test.ts",
-   "lines": 1007,
+   "lines": 1074,
    "is_test": true,
    "errors": [
     "${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}",
@@ -481201,6 +481457,14 @@
     {
      "name": "CONTACT_PHONE",
      "value": "'5511999999999'"
+    },
+    {
+     "name": "CONTATO_DA_CONVERSA",
+     "value": "'c0000000-0000-0000-0000-000000000001'"
+    },
+    {
+     "name": "OUTRO_CONTATO",
+     "value": "'c0000000-0000-0000-0000-000000000002'"
     }
    ],
    "rule_comments": [
@@ -481264,13 +481528,17 @@
     "P1-1: caminho feliz grava claimed + sent em message_attempts, sem corpo do provedor",
     "P1-1: recusa definitiva grava failed_final com código estável e status do provedor",
     "P1-1: 5xx (ambíguo) grava failed_retryable, nunca failed_final",
-    "P1-1: falha ao gravar a tentativa não derruba o envio"
+    "P1-1: falha ao gravar a tentativa não derruba o envio",
+    "anexo da pasta do próprio contato sai sem consulta a mais",
+    "anexo da pasta de outro contato só sai se a pessoa atende esse contato",
+    "anexo fora do formato não é assinado nem enviado",
+    "falha ao conferir o contato do anexo é infra: nada sai e pode tentar de novo"
    ],
    "uses_service_role": true
   },
   "supabase/functions/message-delivery/index.ts": {
    "path": "supabase/functions/message-delivery/index.ts",
-   "lines": 893,
+   "lines": 905,
    "exports": [
     "type DeliveryErrorCode",
     "interface DeliveryFailure",
@@ -481352,6 +481620,7 @@
     "claim_outbound_message",
     "complete_outbound_message",
     "fail_outbound_message",
+    "is_contact_visible_to_user",
     "log_message_attempt",
     "mark_outbound_post_started"
    ],
@@ -481364,6 +481633,8 @@
     "invalid_poll_payload",
     "mark_outbound_post_started_failed",
     "media_resolve_failed",
+    "media_scope_read_failed",
+    "media_url_out_of_contact_scope",
     "missing_media_url",
     "missing_rich_delivery_payload",
     "rich_payload_read_failed",
@@ -494756,6 +495027,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql": {
+   "path": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+   "lines": 128,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -498938,10 +499214,26 @@
   }
  },
  "git": {
-  "sha": "38e3e5e08bfea26c77f0c71954da56247a3c9e92",
+  "sha": "78038105fd8b2bd936135e57f8071e9d15a5c2fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "78038105",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(anexos): formato exato do endereco de midia recebida (#4708)",
+    "files": [
+     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/endereco-anexo.casos.json",
+     "supabase/functions/_shared/endereco-anexo.test.ts",
+     "supabase/functions/_shared/endereco-anexo.ts",
+     "supabase/functions/message-delivery/index.test.ts",
+     "supabase/functions/message-delivery/index.ts",
+     "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+    ]
+   },
    {
     "sha": "38e3e5e0",
     "date": "2026-12-29",
@@ -499423,32 +499715,23 @@
      "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
      "src/hooks/ui/useKeyboardNavigation.ts"
     ]
-   },
-   {
-    "sha": "676bc853",
-    "date": "2026-12-27",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar artefatos derivados do banco (#4647)",
-    "files": [
-     "supabase/schema-manifest.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    5
+   ],
    [
     "scripts/automation.config.json",
     5
    ],
    [
-    "supabase/deployment-manifest.json",
-    4
+    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
+    3
    ],
    [
     "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
-    2
-   ],
-   [
-    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     2
    ],
    [
@@ -499492,27 +499775,27 @@
     2
    ],
    [
-    "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+    "supabase/functions/_shared/endereco-anexo.casos.json",
     1
    ],
    [
-    "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+    "supabase/functions/_shared/endereco-anexo.test.ts",
     1
    ],
    [
-    "scripts/db-audit/parte-da-migration.sh",
+    "supabase/functions/_shared/endereco-anexo.ts",
     1
    ],
    [
-    "scripts/db-audit/profiles-is-active-authorization.test.sh",
+    "supabase/functions/message-delivery/index.test.ts",
     1
    ],
    [
-    "scripts/db-audit/secdef-guard-check.test.sh",
+    "supabase/functions/message-delivery/index.ts",
     1
    ],
    [
-    "scripts/db-audit/storage-buckets-baseline.json",
+    "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
     1
    ]
   ]

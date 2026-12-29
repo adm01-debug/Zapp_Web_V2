@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (2421)",
    "outro (274)",
-   "co-localizado (*.test) (239)"
+   "co-localizado (*.test) (240)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(anexos): formato exato do endereco de midia recebida (#4708)",
    "fix(db): lote de oito consertos já conferidos, com as telas e testes deles (#4704)",
    "fix(db): mídia do contato abre pela pasta do contato (#4694)",
    "fix(telas): exclusão e edição alheias, fila com histórico e Fechar conversa avisam a verdade (#4703)",
-   "feat(team-chat): nada se apaga - grupo arquivado, mensagem soft delete e departamento desativado (#4692)",
-   "feat(inbox): bloqueio de contato no menu da mensagem (acao orfa do resgate) (#4689)"
+   "feat(team-chat): nada se apaga - grupo arquivado, mensagem soft delete e departamento desativado (#4692)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

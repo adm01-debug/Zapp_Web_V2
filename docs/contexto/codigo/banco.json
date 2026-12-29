@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1325,
+ "migrations": 1326,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -228,6 +228,7 @@
   "complete_outbound_message",
   "complete_talkx_campaign_if_drained",
   "complete_talkx_recipient",
+  "confere_endereco_de_anexo",
   "confirm_talkx_campaign_launch",
   "consume_gmail_oauth_state",
   "consume_login_gate",
@@ -483,6 +484,7 @@
   "ops_alert_check",
   "ops_health_snapshot",
   "ops_metrics",
+  "pasta_do_anexo",
   "pause_dispatches_for_connection",
   "pause_instance",
   "perfil_alteracao_pela_tabela",
@@ -1416,6 +1418,13 @@
    "evento": "insert",
    "tabela": "messages",
    "funcao": "cliente_respondeu_outbox_enfileirar"
+  },
+  {
+   "nome": "trg_confere_endereco_de_anexo",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "messages",
+   "funcao": "confere_endereco_de_anexo"
   },
   {
    "nome": "trg_conversation_reopen_on_inbound",
@@ -19973,6 +19982,7 @@
    ],
    "triggers": [
     "trg_cliente_respondeu_outbox",
+    "trg_confere_endereco_de_anexo",
     "trg_conversation_reopen_on_inbound",
     "trg_copilot_tick_on_contact_message",
     "trg_gamification_on_message_sent",
@@ -40476,7 +40486,7 @@
   {
    "nome": "is_contact_visible_to_user",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "is_instance_paused",

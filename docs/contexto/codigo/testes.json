@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3214,
+ "total": 3215,
  "por_tipo": {
   "contrato": 124,
   "e2e": 83,
   "pytest": 3,
   "qa": 10,
-  "unit": 2901
+  "unit": 2902
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 239
+   "arquivos": 240
   },
   {
    "padrao": "tests/",
@@ -26774,6 +26774,16 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/endereco-anexo.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "supabase/functions/_shared/endereco-anexo.casos.json",
+    "supabase/functions/_shared/endereco-anexo.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/evolution-webhook-messages.test.ts",
    "tipo": "unit",
    "linhas": 537,
@@ -27826,12 +27836,12 @@
   {
    "arquivo": "supabase/functions/message-delivery/index.test.ts",
    "tipo": "unit",
-   "linhas": 1007,
+   "linhas": 1074,
    "testa": [
     "supabase/functions/_shared/evolution-instance-token.ts",
     "supabase/functions/message-delivery/index.ts"
    ],
-   "casos": 55
+   "casos": 59
   },
   {
    "arquivo": "supabase/functions/metrics/index.test.ts",
@@ -31107,6 +31117,8 @@
   "supabase/functions/_shared/crm-integration-contract.ts": 4,
   "supabase/functions/_shared/edge-boot.ts": 1,
   "supabase/functions/_shared/effect-reconcile.ts": 1,
+  "supabase/functions/_shared/endereco-anexo.casos.json": 1,
+  "supabase/functions/_shared/endereco-anexo.ts": 1,
   "supabase/functions/_shared/evolution-api-proxy.ts": 4,
   "supabase/functions/_shared/evolution-control-authz.ts": 1,
   "supabase/functions/_shared/evolution-go-adapter.ts": 9,

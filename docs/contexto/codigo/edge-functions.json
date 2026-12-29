@@ -191,6 +191,9 @@
   "supabase/functions/_shared/edge-boot.ts",
   "supabase/functions/_shared/effect-reconcile.ts",
   "supabase/functions/_shared/email-font-stack.ts",
+  "supabase/functions/_shared/endereco-anexo.casos.json",
+  "supabase/functions/_shared/endereco-anexo.test.ts",
+  "supabase/functions/_shared/endereco-anexo.ts",
   "supabase/functions/_shared/evolution-api-proxy.ts",
   "supabase/functions/_shared/evolution-control-authz.ts",
   "supabase/functions/_shared/evolution-go-adapter.ts",
@@ -2625,7 +2628,7 @@
    "nome": "message-delivery",
    "entrada": "supabase/functions/message-delivery/index.ts",
    "arquivos": 1,
-   "linhas": 893,
+   "linhas": 905,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2641,6 +2644,7 @@
     "claim_outbound_message",
     "complete_outbound_message",
     "fail_outbound_message",
+    "is_contact_visible_to_user",
     "log_message_attempt",
     "mark_outbound_post_started"
    ],
@@ -2651,6 +2655,7 @@
    "usa_shared": [
     "contract-kit.ts",
     "effect-reconcile.ts",
+    "endereco-anexo.ts",
     "errors.ts",
     "evolution-api-proxy.ts",
     "evolution-instance-token.ts",
