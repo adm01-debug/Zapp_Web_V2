@@ -137,7 +137,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
       await result.current.handleToggleActive(admin);
     });
 
-    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: adminId, _active: false });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: admin.id, _active: false });
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
   });
 
