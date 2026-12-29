@@ -1,5 +1,5 @@
 /**
- * RLS só deixa o dono excluir message_templates. Para a linha de outra
+ * RLS só deixa o dono excluir e editar message_templates. Para a linha de outra
  * pessoa o PostgREST responde sem erro e com 0 linhas: isso não é sucesso.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -29,11 +29,11 @@ import { useMessageTemplates } from '@/hooks/chat/useMessageTemplates';
 const alheio = { id: 't1', user_id: 'u2', title: 'Saudação', content: 'Olá', shortcut: null, category: 'geral', is_global: true, use_count: 0 };
 const favoritos = JSON.stringify([{ id: 'f1', templateId: 't1', order: 0 }]);
 
-/** `linhas` = o que o banco devolve no delete com `.select('id')`. */
+/** `linhas` = o que o banco devolve no delete e no update com `.select('id')`. */
 function banco(linhas: { id: string }[]) {
   const listagem = { order: () => Promise.resolve({ data: [alheio], error: null }) };
   const escrita = () => ({ eq: () => ({ select: () => Promise.resolve({ data: linhas, error: null }) }) });
-  h.from.mockReturnValue({ select: () => ({ ...listagem, or: () => listagem }), delete: escrita });
+  h.from.mockReturnValue({ select: () => ({ ...listagem, or: () => listagem }), delete: escrita, update: escrita });
 }
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
@@ -83,5 +83,23 @@ describe('exclusão de template de outra pessoa', () => {
     banco([{ id: 't1' }]);
     expect(await excluir()).toBe(true);
     expect(h.toast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Template excluído' }));
+  });
+
+  it('template: editar só confirma quando o banco afetou a linha', async () => {
+    const { result } = renderHook(() => useMessageTemplates());
+    const editar = async () => {
+      let ok: boolean | undefined;
+      await act(async () => { ok = await result.current.updateTemplate({ ...alheio, title: 'Novo' }); });
+      return ok;
+    };
+
+    banco([]);
+    expect(await editar()).toBe(false);
+    expect(h.toast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Erro ao atualizar', variant: 'destructive' }));
+    expect(h.toast).not.toHaveBeenCalledWith(expect.objectContaining({ title: 'Template atualizado!' }));
+
+    banco([{ id: 't1' }]);
+    expect(await editar()).toBe(true);
+    expect(h.toast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Template atualizado!' }));
   });
 });
