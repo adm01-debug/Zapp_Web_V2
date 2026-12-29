@@ -63,6 +63,7 @@ vi.mock('@/components/copilot/RadarPhase8to15Panel', () => ({ RadarPhase8to15Pan
 vi.mock('@/components/inbox/copilot/RadarLive', () => ({ default: () => null }));
 vi.mock('@/components/inbox/copilot/RadarBoundary', () => ({ RadarBoundary: ({ children }: { children?: React.ReactNode }) => <>{children}</> }));
 
+import { queryClient } from '@/lib/queryClient';
 import { ChatInputArea } from '../ChatInputArea';
 
 function Harness({ onSend, texto = 'mensagem pronta' }: { onSend: () => void; texto?: string }) {
@@ -119,6 +120,9 @@ function edgeResponde(primeira: { data?: unknown; error?: unknown }) {
 describe('ChatInputArea — janela de manutenção trava o envio com motivo (E02)', () => {
   beforeEach(() => {
     cleanup();
+    // A resposta da edge fica no cache compartilhado: sem limpar, o caso anterior
+    // responde pelo seguinte e a sonda nem chega a ser chamada.
+    queryClient.clear();
     edgeResponde({ data: { active: false, until: null }, error: null });
   });
 
