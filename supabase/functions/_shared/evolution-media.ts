@@ -3,6 +3,7 @@ import { isRecord } from "./evolution-helpers.ts";
 import { evoFetch, extractBase64Media } from "./evolution-send.ts";
 import { downloadMediaWithEgressPolicy } from "./media-egress.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
+import { LargeMediaError, storeLargeMedia } from "./whatsapp-large-media.ts";
 
 export function isValidMediaBytes(bytes: Uint8Array, messageType: string): boolean {
   if (bytes.length < 4) return false;
@@ -305,6 +306,31 @@ export async function persistBase64Media(
     console.log(`[MEDIA] Persisted ${messageType} base64 (${(bytes.length / 1024).toFixed(1)}KB)`);
     return urlData.publicUrl;
   } catch (err) { console.error(`[MEDIA] persistBase64Media error:`, err); return fail('erro_interno'); }
+}
+
+/** Anexo grande: vai do WhatsApp para o Storage em pedaços, no mesmo caminho que os outros usam. */
+export async function persistLargeMedia(
+  supabase: EvolutionDbClient,
+  message: unknown,
+  messageType: string,
+  messageId: string,
+  contactId?: string,
+  options: PersistMediaOptions = {},
+): Promise<string | null> {
+  const known: Record<string, [string, string]> = { image: ['jpg', 'image/jpeg'], video: ['mp4', 'video/mp4'], audio: ['ogg', 'audio/ogg'] };
+  const [ext, contentType] = known[messageType] ??
+    [documentExtension(options.fileName, options.mimetype), documentContentType(options.mimetype)];
+  const path = `${contactId ? `${contactId}/` : ''}${messageType}/${messageId.replace(/[^a-zA-Z0-9]/g, '')}.${ext}`;
+  const bucket = messageType === 'audio' ? 'audio-messages' : 'whatsapp-media';
+  try {
+    const bytes = await storeLargeMedia(message, messageType, { bucket, path, contentType });
+    console.log(`[MEDIA] Persisted ${messageType} em fluxo (${(bytes / 1048576).toFixed(1)}MB)`);
+    return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  } catch (err) {
+    const reason = err instanceof LargeMediaError ? err.message : 'erro_interno';
+    console.error(`[MEDIA] anexo grande nao guardado: ${reason}`);
+    return noteFailure(options.failure, reason);
+  }
 }
 
 // deno-lint-ignore no-explicit-any
