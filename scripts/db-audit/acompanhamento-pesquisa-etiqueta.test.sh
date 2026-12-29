@@ -196,7 +196,7 @@ INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, a
   ('despede', true, 'tag_added', '{"tag_id":"fim"}', '[{"type":"send_message","config":{"message":"Tchau"}},{"type":"close_conversation","config":{"reason":"resolved"}}]'),
   ('notifica', true, 'tag_added', '{"tag_id":"nota"}', '[{"type":"send_notification","config":{"message":"veja"}}]');
 -- E = poe a etiqueta (tirando antes), F = encerra, N = cria outra automacao para a etiqueta.
-CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text, p_atende uuid DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $$
+CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text, p_atende uuid DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $funcao$
 DECLARE v_c uuid := gen_random_uuid(); v_p text;
 BEGIN
   INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', p_atende);
@@ -223,7 +223,7 @@ BEGIN
   DELETE FROM public.automations WHERE name = 'nova';
   RETURN format('mensagens=%s avisados=%s', COALESCE((SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c), '-'),
     COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text), '-'));
-END $$;
+END $funcao$;
 SQL
 passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
 passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
