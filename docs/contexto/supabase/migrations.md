@@ -1329,3 +1329,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261227060000 | [envio_aceita_anexo_de_nome_comum](migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql) | 4 |
 | 20261227062000 | [midia_abre_pela_pasta_do_contato](migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql) | 13 |
 | 20261229110000 | [lote_oito_consertos](migrations/20261229110000_lote_oito_consertos.sql) | 37 |
+| 20261229111500 | [endereco_de_anexo_formato_exato](migrations/20261229111500_endereco_de_anexo_formato_exato.sql) | 11 |

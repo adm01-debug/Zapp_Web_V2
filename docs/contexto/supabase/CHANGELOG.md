@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 22:11 UTC
+
+- **functions** adicionado (2): `public.confere_endereco_de_anexo()`, `public.pasta_do_anexo(p_url text)`
+- **functions** alterado (1): `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`
+- **migrations** adicionado (1): `20261229111500_endereco_de_anexo_formato_exato`
+- **triggers** adicionado (1): `public.messages.trg_confere_endereco_de_anexo`
+
 ## 2026-12-29 17:25 UTC
 
 - **colunas** adicionado (2): `public.copilot_sessions.aberta_em`, `public.copilot_sessions.aberta_por`

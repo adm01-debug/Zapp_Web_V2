@@ -66214,6 +66214,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.messages.trg_confere_endereco_de_anexo"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "555ecfb8e9d76ad9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "confere_endereco_de_anexo",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_campaign_id uuid, p_expected_revision bigint, p_confirmations jsonb",
         "callers": {
           "code": [
@@ -74543,6 +74580,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/message-delivery/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260409190343_9e6b4939-a27d-4294-b9d8-516db9a02b21.sql",
               "hits": 4
             },
@@ -74649,17 +74690,14 @@
             {
               "file": "supabase/migrations/20261005130925_interactive_buttons_list_rich_outbound.sql",
               "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20261009032406_talkx_v4_x040_rfm_local_purchases.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 72,
+          "code_total_files": 74,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
             "public.close_conversation_atomic",
+            "public.confere_endereco_de_anexo",
             "public.copilot_conversa_aberta",
             "public.delivery_stats",
             "public.dispatch_scheduled_messages",
@@ -77709,6 +77747,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_url text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.confere_endereco_de_anexo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Devolve <espaco>/<pasta> de um endereco do armazenamento no formato do app; NULL para endereco de fora; erro 22023 fora do formato.",
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "caa65a3d4c78a558",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pasta_do_anexo",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_connection_id uuid, p_reason text",
@@ -115574,6 +115649,12 @@
         "statements": 37,
         "statements_sha": "b61c31c09aca72aa",
         "version": "20261229110000"
+      },
+      {
+        "name": "endereco_de_anexo_formato_exato",
+        "statements": 11,
+        "statements_sha": "0887097ac6f38c4e",
+        "version": "20261229111500"
       }
     ],
     "policies": [
@@ -128906,6 +128987,17 @@
         "status": "enabled",
         "table": "messages",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_confere_endereco_de_anexo BEFORE INSERT ON messages FOR EACH ROW WHEN (new.sender = 'agent'::text AND new.media_url IS NOT NULL) EXECUTE FUNCTION confere_endereco_de_anexo()",
+        "events": "INSERT",
+        "function": "public.confere_endereco_de_anexo",
+        "level": "ROW",
+        "name": "trg_confere_endereco_de_anexo",
+        "schema": "public",
+        "status": "enabled",
+        "table": "messages",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_conversation_reopen_on_inbound AFTER INSERT ON messages FOR EACH ROW WHEN (new.sender = 'contact'::text AND new.contact_id IS NOT NULL AND new.is_deleted IS NOT TRUE) EXECUTE FUNCTION handle_inbound_message_reopen()",
