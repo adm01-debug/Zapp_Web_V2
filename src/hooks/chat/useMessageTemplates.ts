@@ -80,8 +80,12 @@ export function useMessageTemplates() {
 
   const deleteTemplate = useCallback(async (id: string) => {
     try {
-      const { error } = await supabase.from('message_templates').delete().eq('id', id);
+      const { data, error } = await supabase.from('message_templates').delete().eq('id', id).select('id');
       if (error) throw error;
+      if (!data?.length) {
+        toast({ title: "Erro ao excluir", description: "Só quem criou o template pode excluí-lo (ou ele já foi removido).", variant: "destructive" });
+        return false;
+      }
       toast({ title: "Template excluído", description: "O template foi removido." });
       await fetchTemplates();
       return true;
