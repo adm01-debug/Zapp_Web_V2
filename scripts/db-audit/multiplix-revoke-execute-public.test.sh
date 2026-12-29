@@ -135,9 +135,9 @@ CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   )::uuid
 $$;
 
-CREATE ROLE anon;
-CREATE ROLE authenticated;
-CREATE ROLE service_role;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end $guard$;
 ALTER ROLE service_role BYPASSRLS;
 
 GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;

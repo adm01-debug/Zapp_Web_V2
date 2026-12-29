@@ -70,8 +70,8 @@ wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pr
 # constraints de contacts medidas em produzido (contacts_phone_key UNIQUE NOT
 # DEFERRABLE + contacts_phone_not_empty CHECK).
 psql_sql "
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
+  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
   CREATE ROLE service_role NOLOGIN BYPASSRLS;
   CREATE SCHEMA auth;
   CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql AS \$\$ SELECT 'service_role'::text \$\$;

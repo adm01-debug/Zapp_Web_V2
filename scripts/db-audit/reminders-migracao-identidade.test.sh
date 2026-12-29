@@ -76,8 +76,8 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # ── Schema da cópia, no estado ANTERIOR à correção: reminders.migrated_task_id
 #    existe (20260928140000:166-167) e NÃO existe origem nem função de reparo.
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 CREATE TABLE public.profiles (id uuid PRIMARY KEY);

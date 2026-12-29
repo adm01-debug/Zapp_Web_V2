@@ -130,12 +130,12 @@ SET client_min_messages TO warning;
 -- Fase A: papeis. O bootstrap superuser e supabase_admin (como em Supabase);
 -- 'postgres' e criado como papel NAO-superuser e vira DONO do database (medido em
 -- producao) — e isso que lhe da CREATE no schema public sem ser superuser.
-CREATE ROLE service_role NOLOGIN NOSUPERUSER;
-CREATE ROLE authenticated NOLOGIN NOSUPERUSER;
-CREATE ROLE anon NOLOGIN NOSUPERUSER;
-CREATE ROLE authenticator LOGIN NOSUPERUSER NOINHERIT;
-CREATE ROLE talkx_owner NOLOGIN NOSUPERUSER;
-CREATE ROLE postgres LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role NOLOGIN NOSUPERUSER; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN NOSUPERUSER; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN NOSUPERUSER; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticator') then create role authenticator LOGIN NOSUPERUSER NOINHERIT; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'talkx_owner') then create role talkx_owner NOLOGIN NOSUPERUSER; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'postgres') then create role postgres LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE; end if; end $guard$;
 GRANT service_role, authenticated, anon TO authenticator;
 GRANT service_role TO postgres;   -- medido em producao
 GRANT anon, authenticated TO postgres;   -- medido: postgres e member de anon/authenticated
