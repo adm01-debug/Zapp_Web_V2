@@ -516,6 +516,44 @@ expect_value 'B2 nada foi gravado pela tentativa recusada (3 mensagens do seed)'
   "SELECT count(*) FROM public.messages"
 
 echo
+echo '-- BLOCO F: formato e pasta do anexo (20261229084000) --'
+# Os enderecos sao os mesmos do teste da funcao de envio. Daqui em diante tudo roda com a conferencia ligada.
+migration_formato="$repo_root/supabase/migrations/20261229084000_endereco_de_anexo_formato_exato.sql"
+casos_formato="$repo_root/supabase/functions/_shared/endereco-anexo.casos.json"
+for arquivo in "$migration_formato" "$casos_formato"; do
+  [[ -f "$arquivo" ]] || fail "arquivo nao encontrado: $arquivo"
+done
+psql_sql 'ALTER TABLE public.messages ADD COLUMN IF NOT EXISTS whatsapp_group_id uuid, ALTER COLUMN contact_id DROP NOT NULL' >/dev/null
+psql_file "$migration_formato" 2>/dev/null
+psql_file "$migration_formato" # reaplicavel
+{ printf "CREATE TABLE public.casos AS SELECT \$casos\$"; cat "$casos_formato"; printf "\$casos\$::jsonb AS j;\n"; } > "$tmp_dir/casos.sql"
+psql_file "$tmp_dir/casos.sql"
+psql_sql "CREATE FUNCTION public.tenta_pasta(p text) RETURNS text LANGUAGE plpgsql AS \$\$
+  BEGIN RETURN coalesce(public.pasta_do_anexo(p), 'de fora'); EXCEPTION WHEN SQLSTATE '22023' THEN RETURN 'recusado'; END \$\$" >/dev/null
+expect_value 'F0 a tabela de casos chegou inteira' 't' "SELECT jsonb_array_length(j->'aceitos') >= 10 FROM public.casos"
+expect_value 'F1 todo endereco aceito devolve a pasta certa' '' \
+  "SELECT coalesce(string_agg(c->>0 || ' => ' || public.tenta_pasta(c->>1), '; '), '') FROM public.casos, jsonb_array_elements(j->'aceitos') c
+   WHERE public.tenta_pasta(c->>1) IS DISTINCT FROM coalesce(c->>2, 'de fora')"
+envia_f() { # $1=numero do envio $2=caminho no bucket
+  printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims','%s',false); SELECT count(*) FROM (%s) q;" \
+    "$CARLA" "$(enq_media "$contact_carla" "$(printf 'f1000000-0000-0000-0000-%012d' "$1")" "$base/whatsapp-media/$2")"
+}
+expect_value 'F2 envio da propria pasta continua saindo' '1' "$(envia_f 1 "$contact_carla/image/depois.png")"
+psql_sql "INSERT INTO public.contacts (id, whatsapp_connection_id, assigned_to) SELECT 'c0000000-0000-0000-0000-000000000003', whatsapp_connection_id, assigned_to FROM public.contacts WHERE id = '$contact_carla'" >/dev/null
+expect_value 'F3 arquivo de outro contato que a pessoa atende continua saindo' '1' \
+  "$(envia_f 2 'c0000000-0000-0000-0000-000000000003/image/depois.png')"
+expect_error 'F4 endereco fora do formato nao passa no envio' 'invalid_outbound_media_url' "$(envia_f 3 "$contact_carla/a b.png")"
+grupo='d0000000-0000-0000-0000-000000000001'
+grava() { # $1=claims $2=contato ou NULL $3=grupo ou NULL $4=endereco: o que a funcao de envio grava
+  printf "SELECT set_config('request.jwt.claims','%s',false); INSERT INTO public.messages (contact_id, whatsapp_group_id, sender, message_type, media_url) VALUES (%s, %s, 'agent', 'image', '%s') RETURNING 1" "$1" "$2" "$3" "$4"
+}
+expect_value 'F5 grupo: pasta do grupo e aceita' '1' "$(grava "$CARLA" NULL "'$grupo'" "$base/whatsapp-media/$grupo/a.png")"
+expect_value 'F6 servidor (sem pessoa logada) grava como antes' '1' \
+  "$(grava '{"role":"service_role"}' "'$contact_carla'" NULL "$base/whatsapp-media/image/eco-do-aparelho.jpg")"
+expect_value 'F7 mensagem recebida nao passa pela conferencia' '1' \
+  "SELECT set_config('request.jwt.claims','$CARLA',false); INSERT INTO public.messages (contact_id, sender, message_type, media_url) VALUES ('$contact_carla','contact','image','https://mmg.whatsapp.net/a b') RETURNING 1"
+
+echo
 echo '-- B3-B4: fluxo legitimo preservado (leitura da propria midia recebida) --'
 expect_value 'B3 CARLA LE a propria midia recebida (caminho novo <contato>/...)' '1' \
   "$(leitura "$CARLA" whatsapp-media "$carla_obj")"
