@@ -152,3 +152,48 @@ verify_jwt = true
 # usuario logado") descrevia um chamador que nunca existiu: nenhuma tela chama a edge.
 [functions.tarefas-api]
 verify_jwt = false
+
+# Resgate (30/12): funcoes que existiam em branches de outros agentes e nunca
+# tinham sido registradas aqui. Sem secao, o CLI sobe com o default (verify_jwt=true)
+# e o cron/chamador servidor-a-servidor tomaria 401 na porta. Cada uma autentica
+# por dentro: x-cron-secret, HMAC do proprio segredo ou JWT conferido na funcao.
+
+# Porta unica de recado de maquina para colaborador (substitui o Bitrix24). Cron.
+[functions.zapp-notify]
+verify_jwt = false
+
+# Entrega dos webhooks de saida, com HMAC-SHA256. Cron.
+[functions.webhook-dispatch]
+verify_jwt = false
+
+# Reconciliacao de chamadas (voximplant.statistic.get). Cron.
+[functions.sync-call-records]
+verify_jwt = false
+
+# Gate pos-login: o chamador ainda tem a sessao; a funcao confere o JWT por dentro.
+[functions.post-login-gate]
+verify_jwt = false
+
+# Recuperacao de midia a partir da copia de seguranca externa. Segredo proprio.
+[functions.import-archived-media]
+verify_jwt = false
+
+# Recuperacao de mensagens de cliente perdidas. Segredo proprio.
+[functions.import-recovered-messages]
+verify_jwt = false
+
+# Entrega de sequencias de follow-up e de envios agendados. Cron.
+[functions.followup-dispatch]
+verify_jwt = false
+
+# Tick do motor de fluxos do Chatbot (nos AGUARDAR vencidos). Cron.
+[functions.chatbot-engine]
+verify_jwt = false
+
+# Vigia dos sistemas da Promo: pergunta quem esta vivo e avisa o TI. Cron.
+[functions.vigia-sistemas]
+verify_jwt = false
+
+# Briefing comercial por IA: tela autenticada.
+[functions.ai-briefing-comercial]
+verify_jwt = true

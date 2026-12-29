@@ -102,6 +102,91 @@ export const RecoverMessageMediaSchema = z.object({
   message_id: z.string().uuid('message_id inválido'),
 }).passthrough();
 
+const importArchivedMediaBase = {
+  message_id: z.string().uuid('message_id inválido'),
+  source: z.string().regex(/^[a-z0-9_-]{1,30}$/, 'source inválido'),
+};
+const importArchivedMediaFile = {
+  ...importArchivedMediaBase,
+  source_id: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/, 'source_id inválido'),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/, 'sha256 inválido'),
+  bytes: z.number().int().positive().max(100 * 1024 * 1024),
+  file_name: texto(255),
+  mimetype: z.string().trim().max(150).nullish(),
+};
+
+export const ImportArchivedMediaSchema = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('prepare'), ...importArchivedMediaFile }).strict(),
+  z.object({ action: z.literal('confirm'), ...importArchivedMediaFile }).strict(),
+  z.object({
+    action: z.literal('record'), ...importArchivedMediaBase, result: z.enum(['nao_encontrado', 'em_duvida', 'erro']),
+  }).strict(),
+]);
+
+const recoveryInstant = z.string().datetime({ offset: true, message: 'data inválida' });
+const recoverySourceId = z.string().regex(/^[A-Za-z0-9_-]{1,80}$/, 'source_id inválido');
+const recoveryPhone = z.string().regex(/^\d{8,15}$/, 'phone inválido');
+const recoveryKind = z.enum(['text', 'image', 'audio', 'video', 'document']);
+const recoveryCount = z.number().int().min(0).max(1_000_000);
+
+/** Rodada de recuperação de mensagem: abrir, comparar conversa por conversa, gravar o que falta, fechar. `alert` é a rodada que nem abriu. */
+export const ImportRecoveredMessagesSchema = z.discriminatedUnion('action', [
+  z.object({
+    action: z.literal('start'),
+    source: z.string().regex(/^[a-z0-9_-]{1,30}$/, 'source inválido'),
+    source_phone: recoveryPhone,
+    from: recoveryInstant,
+    to: recoveryInstant,
+    max_messages: z.number().int().min(1).max(300),
+  }).strict(),
+  z.object({
+    action: z.literal('check'),
+    run_id: z.string().uuid('run_id inválido'),
+    phone: recoveryPhone,
+    items: z.array(z.object({
+      source_id: recoverySourceId,
+      created_at: recoveryInstant,
+      message_type: recoveryKind,
+      // O texto não sai da cópia para comparar: só a assinatura.
+      text_hash: z.string().regex(/^[0-9a-f]{64}$/, 'text_hash inválido'),
+      has_file: z.boolean().optional(),
+    }).strict()).min(1).max(3_000),
+  }).strict(),
+  z.object({
+    action: z.literal('message'),
+    run_id: z.string().uuid('run_id inválido'),
+    source_id: recoverySourceId,
+    phone: recoveryPhone,
+    name: z.string().trim().max(200).nullish(),
+    content: texto(20_000),
+    message_type: recoveryKind,
+    created_at: recoveryInstant,
+    paired_ids: z.array(z.string().uuid()).max(3_000).optional(),
+  }).strict(),
+  z.object({
+    action: z.literal('finish'),
+    run_id: z.string().uuid('run_id inválido'),
+    total: recoveryCount,
+    present: recoveryCount,
+    missing: recoveryCount,
+    not_checked: recoveryCount,
+    recovered: recoveryCount,
+    already: recoveryCount,
+    pending: recoveryCount,
+    problem: z.string().trim().min(1).max(200).optional(),
+  }).strict(),
+  z.object({ action: z.literal('alert'), problem: z.string().trim().min(1).max(200) }).strict(),
+]).superRefine((r, ctx) => {
+  // A conta tem de fechar: relatório que não soma esconde mensagem que ninguém conferiu.
+  if (r.action !== 'finish') return;
+  if (r.total !== r.present + r.missing + r.not_checked) {
+    ctx.addIssue({ code: 'custom', path: ['total'], message: 'conferidas, faltando e não conferidas não somam o total' });
+  }
+  if (r.missing !== r.recovered + r.already + r.pending) {
+    ctx.addIssue({ code: 'custom', path: ['missing'], message: 'recuperadas, já existentes e pendentes não somam o que faltava' });
+  }
+});
+
 export const VoiceAgentTranscriptSchema = z.object({
   transcript: texto(2000),
 }).passthrough();
