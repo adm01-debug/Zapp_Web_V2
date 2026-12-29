@@ -29,6 +29,7 @@ vi.mock('@/lib/logger', () => ({
 import { StickerGrid } from '../StickerGrid';
 import type { StickerItem } from '../StickerTypes';
 import { PRODUCTION_SUPABASE_URL } from '@/config/supabase';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 
 const ORIGIN = new URL(PRODUCTION_SUPABASE_URL).origin;
 const LOCATOR = `${ORIGIN}/storage/v1/object/public/whatsapp-media/recebida.webp`;
@@ -77,6 +78,9 @@ function gridImg(container: HTMLElement) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // A assinatura fica guardada por locator entre um caso e outro; sem limpar, o
+  // caso seguinte reaproveita a URL (ou a falha) do anterior.
+  limparUrlsAssinadas();
   storageMocks.from.mockReturnValue({ createSignedUrl: storageMocks.createSignedUrl });
   storageMocks.createSignedUrl.mockImplementation(async (path: string) => ({
     data: { signedUrl: signedUrlFor(path) },
