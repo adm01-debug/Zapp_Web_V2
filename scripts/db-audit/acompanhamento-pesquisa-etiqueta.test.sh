@@ -122,9 +122,10 @@ BEGIN
       RESET ROLE;
       UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY['lead'] THEN '{}'::text[] ELSE ARRAY['lead'] END WHERE id = v_c;
     END IF;
-    PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
-    PERFORM public.run_automation_time_inactive_tick();
     RESET ROLE;
+    PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
+    PERFORM public.run_automation_time_inactive_tick();
+    PERFORM public.run_automation_tag_events();
   END LOOP;
   RETURN format('mensagens=%s historico=%s pendente=%s', (SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c),
     (SELECT count(*) FROM public.automation_executions WHERE contact_id = v_c), (SELECT count(*) FROM public.automation_tag_events WHERE contact_id = v_c AND processed_at IS NULL));
@@ -218,10 +219,13 @@ BEGIN
     END CASE;
     -- Servidor assume: a etiqueta posta por pessoa roda na rotina depois de sair do JWT dela.
     PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
-    PERFORM public.run_automation_tag_events();
     PERFORM public.run_automation_time_inactive_tick();
+    -- A rotina le a fila como servidor, nao na sessao de quem pos a etiqueta (a fila nao tem permissao para pessoa logada).
     RESET ROLE;
+    PERFORM set_config('request.jwt.claim.role', 'service_role', false);
+    PERFORM public.run_automation_tag_events();
   END LOOP;
+  RESET ROLE;
   DELETE FROM public.automations WHERE name = 'nova';
   RETURN format('mensagens=%s avisados=%s', COALESCE((SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c), '-'),
     COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text), '-'));
