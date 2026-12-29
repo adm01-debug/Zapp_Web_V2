@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b79f08d30cd90d9c91129b4b4a68ae30f59efd1f",
+  "sha": "d931d237265dad683b8b906de253acc20bab21f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 09:57 UTC",
-  "files_total": 15603,
-  "code_files": 9009,
-  "code_lines": 1356652
+  "generated_at": "2026-12-29 10:33 UTC",
+  "files_total": 15615,
+  "code_files": 9020,
+  "code_lines": 1357649
  },
  "version": "1.3.2",
- "facts_hash": "63ebf0fa10da6585",
+ "facts_hash": "a29fed7abe930bf0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,8 +373,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3233,
-   ".tsx": 2771,
-   ".ts": 2360,
+   ".tsx": 2775,
+   ".ts": 2367,
    ".mjs": 519,
    ".py": 125,
    ".cjs": 19,
@@ -86506,6 +86506,7 @@
      "audit_logs",
      "external_channel_routing",
      "external_projects",
+     "searchbox_usage_daily",
      "whatsapp_connections"
     ],
     "invokes_transitive": [
@@ -86522,7 +86523,7 @@
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 49
+    "deps_count": 51
    },
    {
     "path": "",
@@ -90367,7 +90368,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2554,
+  "components_count": 2556,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -91416,6 +91417,10 @@
    {
     "name": "useAudioTranscription",
     "file": "src/hooks/copilot/useAudioTranscription.ts"
+   },
+   {
+    "name": "useAvisarConversaAberta",
+    "file": "src/hooks/copilot/useAvisarConversaAberta.ts"
    },
    {
     "name": "useBattleCard",
@@ -92946,6 +92951,10 @@
     "file": "src/hooks/system/useSearchHistory.ts"
    },
    {
+    "name": "useSearchboxUsage",
+    "file": "src/hooks/system/useSearchboxUsage.ts"
+   },
+   {
     "name": "useSecurityPushNotifications",
     "file": "src/hooks/system/useSecurityPushNotifications.ts"
    },
@@ -93120,6 +93129,10 @@
    {
     "name": "useTeamMemberDetails",
     "file": "src/hooks/team-chat/useTeamMemberDetails.ts"
+   },
+   {
+    "name": "useTeamMentions",
+    "file": "src/hooks/team-chat/useTeamMentions.ts"
    },
    {
     "name": "useTeamMessageReactions",
@@ -94262,8 +94275,8 @@
   },
   {
    "module": "src/components",
-   "files": 2552,
-   "lines": 430978,
+   "files": 2554,
+   "lines": 431215,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94613,8 +94626,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1232,
-   "lines": 194547,
+   "files": 1236,
+   "lines": 194896,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -94713,6 +94726,7 @@
     "scheduled_messages",
     "scheduled_report_configs",
     "scheduled_reports",
+    "searchbox_usage_daily",
     "security_alerts",
     "sla_alert_events",
     "sla_alert_preferences",
@@ -94736,6 +94750,7 @@
     "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
+    "team_message_mentions",
     "team_message_reactions",
     "team_message_read_state",
     "team_messages",
@@ -94974,8 +94989,8 @@
   },
   {
    "module": "src/lib",
-   "files": 355,
-   "lines": 45241,
+   "files": 358,
+   "lines": 45377,
    "tables": [
     "ai_suggestion_outcomes",
     "audit_logs",
@@ -95161,8 +95176,8 @@
   },
   {
    "module": "src/pages",
-   "files": 102,
-   "lines": 15516,
+   "files": 104,
+   "lines": 15791,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -95210,9 +95225,9 @@
     "ExternalChannelRoutingPanel.tsx: ExternalChannelRoutingPanel",
     "ExternalEcosystemPanel.tsx: ExternalEcosystemPanel",
     "OperationsMetricsPanel.tsx: OperationsMetricsPanel",
+    "SearchboxUsagePanel.tsx: SearchboxUsagePanel",
     "SystemHealthPanel.tsx: SystemHealthPanel",
-    "TelemetryStatsCards.tsx: TelemetryStatsCards",
-    "TelemetryTable.tsx: TelemetryTable"
+    "TelemetryStatsCards.tsx: TelemetryStatsCards"
    ],
    "docs": [
     "AccessDenied.test.tsx: Tela de acesso negado: explica e dá saída. O ponto de controle de \"reduzir movimento\" é o `useReducedMotion` do framer-motion (é ele que lê `prefers-reduced-motion` no app), por isso o mock está no hook. A rota atual é lida de verdade pelo router (`useLocation`) — o teste prova o destino de cada bot …",
@@ -95322,10 +95337,10 @@
     "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
     "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
     "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+    "src/pages/admin-telemetria/SearchboxUsagePanel.tsx",
     "src/pages/admin-telemetria/SystemHealthPanel.tsx",
     "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
-    "src/pages/admin-telemetria/TelemetryTable.tsx",
-    "src/pages/admin-telemetria/TelemetryTopOffenders.tsx"
+    "src/pages/admin-telemetria/TelemetryTable.tsx"
    ]
   },
   {
@@ -98440,6 +98455,7 @@
    },
    "searchbox_usage_daily": {
     "select": [
+     "src/hooks/system/useSearchboxUsage.ts",
      "supabase/functions/searchbox-budget-alert/index.ts"
     ]
    },
@@ -98803,6 +98819,11 @@
     ],
     "delete": [
      "src/hooks/team-chat/useTeamChatMutations.ts"
+    ]
+   },
+   "team_message_mentions": {
+    "select": [
+     "src/hooks/team-chat/useTeamMentions.ts"
     ]
    },
    "team_message_reactions": {
@@ -100151,7 +100172,10 @@
     "id"
    ],
    "searchbox_usage_daily": [
-    "sessoes"
+    "degradacoes",
+    "dia",
+    "sessoes",
+    "ultimo_evento_em"
    ],
    "security_alerts": [
     "created_at",
@@ -100348,6 +100372,9 @@
    ],
    "team_conversations": [
     "id"
+   ],
+   "team_message_mentions": [
+    "mentioned_profile_id"
    ],
    "team_message_reactions": [
     "conversation_id"
@@ -103930,7 +103957,6 @@
    "tarefa_rodizio_posicao",
    "tarefas",
    "team_chat_media_acl_r2_db_020_rb",
-   "team_message_mentions",
    "team_message_receipts",
    "users",
    "version_reservations",
@@ -107130,7 +107156,7 @@
    {
     "file": "src/lib/audit.ts",
     "name": "AuditAction",
-    "values": "login | logout | message_sent | message_received | contact_created | contact_updated | connection_created | connection_deleted | call_started | call_ended | transfer | settings_changed | client_error | searchbox_session | searchbox_cost_guard | searchbox_budget_warning | searchbox_selected | location_sent | unauthorized_access"
+    "values": "login | logout | message_sent | message_received | contact_created | contact_updated | connection_created | connection_deleted | call_started | call_ended | transfer | settings_changed | client_error | searchbox_session | searchbox_cost_guard | searchbox_budget_warning | searchbox_selected | location_sent | screen_protection_changed | unauthorized_access"
    },
    {
     "file": "src/lib/chartColors.ts",
@@ -115535,6 +115561,10 @@
     "msg": "tamanho precisa ser inteiro > 0 e alfabeto nao pode ser vazio"
    },
    {
+    "file": "src/lib/sessaoDoUsuario.ts",
+    "msg": "perfil da sessão indisponível"
+   },
+   {
     "file": "src/lib/storage_object_upload.ts",
     "msg": "Não foi possível gerar um identificador seguro para o arquivo"
    },
@@ -123019,6 +123049,10 @@
     "text": "— e o render não pode estourar por causa do histórico. Sem identidade não"
    },
    {
+    "file": "src/hooks/system/useSearchboxUsage.ts",
+    "text": "Aqui só somamos o que a tela mostra — nenhuma regra nova, nenhum número"
+   },
+   {
     "file": "src/hooks/system/useSecurityPushNotifications.ts",
     "text": "O laço lê o enviador pelo ref: trocar de permissão não reinicia o polling"
    },
@@ -123679,6 +123713,10 @@
     "text": "(_shared/validation.ts), entao hoje esse 503 chega mascarado e cai no ramo"
    },
    {
+    "file": "src/lib/sessaoDoUsuario.ts",
+    "text": "`fetchProfile` devolve null também na falha: não pode ficar guardado como resposta."
+   },
+   {
     "file": "src/lib/singuLabels.ts",
     "text": "* Regra de ouro: valor fora do dicionário devolve o valor cru — nunca quebra."
    },
@@ -124097,6 +124135,10 @@
    {
     "file": "src/lib/schemas/slaRule.ts",
     "text": "* Teto do nome da regra: o mesmo número vale no `maxLength` do input e no schema. */"
+   },
+   {
+    "file": "src/lib/security/screenProtection.ts",
+    "text": "admin/supervisor. O mínimo que o achado pede sem decisão de dono: saber quem desligou,"
    },
    {
     "file": "src/lib/whatsapp/sendConnection.ts",
@@ -141596,6 +141638,16 @@
     "value": "'useAuth must be used within an AuthProvider'"
    },
    {
+    "file": "src/hooks/system/useSearchboxUsage.ts",
+    "name": "TETO_MENSAL",
+    "value": "500"
+   },
+   {
+    "file": "src/hooks/system/useSearchboxUsage.ts",
+    "name": "LIMIAR_DEGRADACAO",
+    "value": "450"
+   },
+   {
     "file": "src/hooks/system/useSecurityPushNotifications.ts",
     "name": "POLL_INTERVAL_MS",
     "value": "20"
@@ -141693,6 +141745,11 @@
    {
     "file": "src/hooks/team-chat/useTeamFiles.ts",
     "name": "TEAM_FILES_PAGE_SIZE",
+    "value": "50"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamMentions.ts",
+    "name": "LIMITE",
     "value": "50"
    },
    {
@@ -142594,6 +142651,16 @@
     "file": "src/lib/security/externalHandoff.ts",
     "name": "EXTERNAL_HANDOFF_ACTION",
     "value": "'external_handoff'"
+   },
+   {
+    "file": "src/lib/security/screenProtection.ts",
+    "name": "SCREEN_PROTECTION_ACTION",
+    "value": "'screen_protection_changed'"
+   },
+   {
+    "file": "src/lib/security/screenProtection.ts",
+    "name": "SCREEN_PROTECTION_CHANGE_EVENT",
+    "value": "'screen-protection-change'"
    },
    {
     "file": "src/lib/whatsapp/sendConnection.ts",
@@ -164412,6 +164479,14 @@
     "line": "timeoutId = setTimeout(prefetchAll, 1000);"
    },
    {
+    "file": "src/hooks/system/useSearchboxUsage.ts",
+    "line": "const brt = new Date(agora.getTime() - 3 * 60 * 60 * 1000);"
+   },
+   {
+    "file": "src/hooks/system/useSearchboxUsage.ts",
+    "line": "const desde = new Date(agora.getTime() - 3 * 60 * 60 * 1000 - 30 * 24 * 60 * 60 * 1000);"
+   },
+   {
     "file": "src/hooks/system/useSendMetrics.ts",
     "line": "const MARGEM_JANELA_MS = 10 * 60 * 1000;"
    },
@@ -164466,6 +164541,10 @@
    {
     "file": "src/lib/rascunhoExterno.ts",
     "line": "const VALIDADE_MS = 10 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/sessaoDoUsuario.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/lib/assistant/dailyBrief.ts",
@@ -214768,6 +214847,34 @@
     "name": "só quem está online/away ganha bolinha"
    },
    {
+    "file": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+    "name": "TeamMentionsDialog — menções ao usuário logado (TC-79)"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+    "name": "pede ao banco só as menções do próprio perfil, da mais nova para a mais antiga"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+    "name": "mostra quem marcou, em qual conversa e o trecho da mensagem"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+    "name": "clicar na menção abre a conversa dela"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+    "name": "mensagem só de mídia aparece sem trecho inventado"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+    "name": "sem menção nenhuma a tela diz isso, em vez de ficar vazia"
+   },
+   {
+    "file": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+    "name": "recusa do banco vira aviso, não lista vazia silenciosa"
+   },
+   {
     "file": "src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx",
     "name": "TeamMessageItem — ticks de estado da mensagem própria (PE-69)"
    },
@@ -229750,6 +229857,38 @@
    {
     "file": "src/hooks/copilot/__tests__/useAttachmentSuggestion.test.ts",
     "name": "limita ao maxSuggestions"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+    "name": "useAvisarConversaAberta"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+    "name": "avisa uma vez por conversa, mesmo com mensagens novas"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+    "name": "copiloto desligado pela pessoa: nenhum aviso"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+    "name": "tela que virou a noite avisa de novo na primeira mensagem do dia"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+    "name": "falhou: não quebra a tela e tenta de novo na próxima mensagem"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+    "name": "conversa ainda sem sessão: avisa de novo na mensagem seguinte"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+    "name": "assumir a conversa avisa na hora, sem esperar mensagem, e o painel recarrega"
+   },
+   {
+    "file": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+    "name": "o dia é o de São Paulo"
    },
    {
     "file": "src/hooks/copilot/__tests__/useContinuousImprovement.test.ts",
@@ -249952,6 +250091,30 @@
     "name": "não lança quando a trilha falha (o clique segue)"
    },
    {
+    "file": "src/lib/security/__tests__/screenProtection.test.ts",
+    "name": "proteção de tela (SEC-SAIDAS_DE_INFORMACAO-07)"
+   },
+   {
+    "file": "src/lib/security/__tests__/screenProtection.test.ts",
+    "name": "nasce ligada quando não há preferência salva"
+   },
+   {
+    "file": "src/lib/security/__tests__/screenProtection.test.ts",
+    "name": "desligar persiste no armazenamento e avisa as outras telas"
+   },
+   {
+    "file": "src/lib/security/__tests__/screenProtection.test.ts",
+    "name": "registra quem desligou na trilha de auditoria, com o lugar da mudança"
+   },
+   {
+    "file": "src/lib/security/__tests__/screenProtection.test.ts",
+    "name": "registra também o religar (a trilha mostra as duas pontas)"
+   },
+   {
+    "file": "src/lib/security/__tests__/screenProtection.test.ts",
+    "name": "a mudança local não é desfeita quando a trilha falha"
+   },
+   {
     "file": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
     "name": "promiseTaskKey"
    },
@@ -251186,6 +251349,38 @@
    {
     "file": "src/pages/admin-telemetria/__tests__/OperationsMetricsPanel.test.tsx",
     "name": "fila sem resposta no período mostra traço, não "
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    "name": "SearchboxUsagePanel (E53)"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    "name": "mostra as sessões do mês contra o teto da Mapbox e as degradações"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    "name": "avisa quando passou do limiar de degradação em vez de dizer que está tudo bem"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    "name": "falha de leitura aparece como falha, nunca como zero sessões"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    "name": "sem nenhum dia registrado mostra estado vazio explicito"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    "name": "useSearchboxUsage (E53)"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    "name": "soma só as linhas do mês corrente em sessoesMes e degradacoesMes"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    "name": "a janela cobre 30 dias e o mes corrente comeca no dia 1 (fuso BRT)"
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
@@ -271093,6 +271288,10 @@
    },
    {
     "file": "src/hooks/team-chat/useTeamChatMutations.ts",
+    "call": "notify_team_mentions"
+   },
+   {
+    "file": "src/hooks/team-chat/useTeamMentions.ts",
     "call": "notify_team_mentions"
    },
    {
@@ -406143,7 +406342,7 @@
   },
   "src/components/team-chat/TeamConversationList.tsx": {
    "path": "src/components/team-chat/TeamConversationList.tsx",
-   "lines": 289,
+   "lines": 308,
    "exports": [
     "function TeamConversationList"
    ],
@@ -406261,6 +406460,13 @@
    ],
    "rule_comments": [
     "Antes do early return: a ordem dos hooks não pode depender do loading."
+   ]
+  },
+  "src/components/team-chat/TeamMentionsDialog.tsx": {
+   "path": "src/components/team-chat/TeamMentionsDialog.tsx",
+   "lines": 83,
+   "exports": [
+    "function TeamMentionsDialog"
    ]
   },
   "src/components/team-chat/TeamMessageItem.tsx": {
@@ -406752,6 +406958,20 @@
     "alternar entre loading e carregado não quebra a ordem dos hooks",
     "TeamMemberDetails — bolinha dos membros do grupo",
     "só quem está online/away ganha bolinha"
+   ]
+  },
+  "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx": {
+   "path": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+   "lines": 135,
+   "is_test": true,
+   "tests": [
+    "TeamMentionsDialog — menções ao usuário logado (TC-79)",
+    "pede ao banco só as menções do próprio perfil, da mais nova para a mais antiga",
+    "mostra quem marcou, em qual conversa e o trecho da mensagem",
+    "clicar na menção abre a conversa dela",
+    "mensagem só de mídia aparece sem trecho inventado",
+    "sem menção nenhuma a tela diz isso, em vez de ficar vazia",
+    "recusa do banco vira aviso, não lista vazia silenciosa"
    ]
   },
   "src/components/team-chat/__tests__/TeamMessageItem.status.test.tsx": {
@@ -423478,6 +423698,17 @@
     "useAudioTranscription"
    ]
   },
+  "src/hooks/copilot/useAvisarConversaAberta.ts": {
+   "path": "src/hooks/copilot/useAvisarConversaAberta.ts",
+   "lines": 56,
+   "exports": [
+    "function diaEmSaoPaulo",
+    "function useAvisarConversaAberta"
+   ],
+   "hooks": [
+    "useAvisarConversaAberta"
+   ]
+  },
   "src/hooks/copilot/useBattleCard.ts": {
    "path": "src/hooks/copilot/useBattleCard.ts",
    "lines": 43,
@@ -425340,6 +425571,21 @@
     "sugere mockup quando cliente pede ",
     "não sugere tipo de ativo inexistente nos assets disponíveis",
     "limita ao maxSuggestions"
+   ]
+  },
+  "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts": {
+   "path": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "useAvisarConversaAberta",
+    "avisa uma vez por conversa, mesmo com mensagens novas",
+    "copiloto desligado pela pessoa: nenhum aviso",
+    "tela que virou a noite avisa de novo na primeira mensagem do dia",
+    "falhou: não quebra a tela e tenta de novo na próxima mensagem",
+    "conversa ainda sem sessão: avisa de novo na mensagem seguinte",
+    "assumir a conversa avisa na hora, sem esperar mensagem, e o painel recarrega",
+    "o dia é o de São Paulo"
    ]
   },
   "src/hooks/copilot/__tests__/useContinuousImprovement.test.ts": {
@@ -441343,6 +441589,54 @@
     "useSearchHistory"
    ]
   },
+  "src/hooks/system/useSearchboxUsage.ts": {
+   "path": "src/hooks/system/useSearchboxUsage.ts",
+   "lines": 103,
+   "exports": [
+    "const TETO_MENSAL",
+    "const LIMIAR_DEGRADACAO",
+    "interface SearchboxUsageRow",
+    "interface SearchboxUsageData",
+    "function inicioDoMes",
+    "function inicioJanela30d",
+    "function somarUso",
+    "function useSearchboxUsage"
+   ],
+   "tables": [
+    {
+     "table": "searchbox_usage_daily",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "searchbox_usage_daily": [
+     "degradacoes",
+     "dia",
+     "sessoes",
+     "ultimo_evento_em"
+    ]
+   },
+   "params": [
+    {
+     "name": "TETO_MENSAL",
+     "value": "500"
+    },
+    {
+     "name": "LIMIAR_DEGRADACAO",
+     "value": "450"
+    }
+   ],
+   "rule_comments": [
+    "Aqui só somamos o que a tela mostra — nenhuma regra nova, nenhum número"
+   ],
+   "hooks": [
+    "useSearchboxUsage"
+   ],
+   "temporal": [
+    "const brt = new Date(agora.getTime() - 3 * 60 * 60 * 1000);",
+    "const desde = new Date(agora.getTime() - 3 * 60 * 60 * 1000 - 30 * 24 * 60 * 60 * 1000);"
+   ]
+  },
   "src/hooks/system/useSecurityPushNotifications.ts": {
    "path": "src/hooks/system/useSecurityPushNotifications.ts",
    "lines": 245,
@@ -442386,7 +442680,7 @@
   },
   "src/hooks/team-chat/queryKeys.ts": {
    "path": "src/hooks/team-chat/queryKeys.ts",
-   "lines": 79,
+   "lines": 87,
    "exports": [
     "const queryKeys"
    ]
@@ -442962,6 +443256,38 @@
    ],
    "hooks": [
     "useTeamMemberDetails"
+   ]
+  },
+  "src/hooks/team-chat/useTeamMentions.ts": {
+   "path": "src/hooks/team-chat/useTeamMentions.ts",
+   "lines": 102,
+   "exports": [
+    "interface TeamMention",
+    "function mapMentionRows",
+    "function useTeamMentions"
+   ],
+   "tables": [
+    {
+     "table": "team_message_mentions",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "team_message_mentions": [
+     "mentioned_profile_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE",
+     "value": "50"
+    }
+   ],
+   "hooks": [
+    "useTeamMentions"
+   ],
+   "side_effects": [
+    "notify_team_mentions"
    ]
   },
   "src/hooks/team-chat/useTeamMessageReactions.ts": {
@@ -445415,7 +445741,7 @@
   },
   "src/lib/audit.ts": {
    "path": "src/lib/audit.ts",
-   "lines": 54,
+   "lines": 55,
    "exports": [
     "type AuditAction",
     "function logAudit"
@@ -445426,7 +445752,7 @@
    "enums": [
     {
      "name": "AuditAction",
-     "values": "login | logout | message_sent | message_received | contact_created | contact_updated | connection_created | connection_deleted | call_started | call_ended | transfer | settings_changed | client_error | searchbox_session | searchbox_cost_guard | searchbox_budget_warning | searchbox_selected | location_sent | unauthorized_access"
+     "values": "login | logout | message_sent | message_received | contact_created | contact_updated | connection_created | connection_deleted | call_started | call_ended | transfer | settings_changed | client_error | searchbox_session | searchbox_cost_guard | searchbox_budget_warning | searchbox_selected | location_sent | screen_protection_changed | unauthorized_access"
     }
    ]
   },
@@ -447925,6 +448251,22 @@
     "O chamador deve falhar fechado e nunca recorrer ao GoTrue diretamente, para que",
     "generico de networkPolicyDenialResponse — nunca por detalhe de IP/pais/regra.",
     "(_shared/validation.ts), entao hoje esse 503 chega mascarado e cai no ramo"
+   ]
+  },
+  "src/lib/sessaoDoUsuario.ts": {
+   "path": "src/lib/sessaoDoUsuario.ts",
+   "lines": 17,
+   "exports": [
+    "function perfilDaSessaoQuery"
+   ],
+   "errors": [
+    "perfil da sessão indisponível"
+   ],
+   "rule_comments": [
+    "`fetchProfile` devolve null também na falha: não pode ficar guardado como resposta."
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/lib/singuLabels.ts": {
@@ -454508,6 +454850,32 @@
     }
    ]
   },
+  "src/lib/security/screenProtection.ts": {
+   "path": "src/lib/security/screenProtection.ts",
+   "lines": 53,
+   "exports": [
+    "const SCREEN_PROTECTION_STORAGE_KEY",
+    "const SCREEN_PROTECTION_ACTION",
+    "const SCREEN_PROTECTION_CHANGE_EVENT",
+    "function lerProtecaoDeTela",
+    "function gravarProtecaoDeTela",
+    "function registrarMudancaDeProtecao",
+    "function alternarProtecaoDeTela"
+   ],
+   "params": [
+    {
+     "name": "SCREEN_PROTECTION_ACTION",
+     "value": "'screen_protection_changed'"
+    },
+    {
+     "name": "SCREEN_PROTECTION_CHANGE_EVENT",
+     "value": "'screen-protection-change'"
+    }
+   ],
+   "rule_comments": [
+    "admin/supervisor. O mínimo que o achado pede sem decisão de dono: saber quem desligou,"
+   ]
+  },
   "src/lib/security/__tests__/externalHandoff.test.ts": {
    "path": "src/lib/security/__tests__/externalHandoff.test.ts",
    "lines": 51,
@@ -454517,6 +454885,19 @@
     "reconhece WhatsApp, e-mail e telefone pelo link",
     "grava o disparo em audit_logs com canal, destino e origem",
     "não lança quando a trilha falha (o clique segue)"
+   ]
+  },
+  "src/lib/security/__tests__/screenProtection.test.ts": {
+   "path": "src/lib/security/__tests__/screenProtection.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "tests": [
+    "proteção de tela (SEC-SAIDAS_DE_INFORMACAO-07)",
+    "nasce ligada quando não há preferência salva",
+    "desligar persiste no armazenamento e avisa as outras telas",
+    "registra quem desligou na trilha de auditoria, com o lugar da mudança",
+    "registra também o religar (a trilha mostra as duas pontas)",
+    "a mudança local não é desfeita quando a trilha falha"
    ]
   },
   "src/lib/talkme/telemetry.ts": {
@@ -454614,7 +454995,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 255,
+   "lines": 261,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -456263,6 +456644,13 @@
     }
    ]
   },
+  "src/pages/admin-telemetria/SearchboxUsagePanel.tsx": {
+   "path": "src/pages/admin-telemetria/SearchboxUsagePanel.tsx",
+   "lines": 163,
+   "exports": [
+    "function SearchboxUsagePanel"
+   ]
+  },
   "src/pages/admin-telemetria/SystemHealthPanel.tsx": {
    "path": "src/pages/admin-telemetria/SystemHealthPanel.tsx",
    "lines": 156,
@@ -456530,6 +456918,24 @@
     "corpo fora do contrato é erro, não zero",
     "período sem mensagens diz que não há registro, e latência ausente aparece como traço",
     "fila sem resposta no período mostra traço, não "
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "temporal": [
+    "const d = new Date(Date.now() - offset * 24 * 60 * 60 * 1000);"
+   ],
+   "tests": [
+    "SearchboxUsagePanel (E53)",
+    "mostra as sessões do mês contra o teto da Mapbox e as degradações",
+    "avisa quando passou do limiar de degradação em vez de dizer que está tudo bem",
+    "falha de leitura aparece como falha, nunca como zero sessões",
+    "sem nenhum dia registrado mostra estado vazio explicito",
+    "useSearchboxUsage (E53)",
+    "soma só as linhas do mês corrente em sessoesMes e degradacoesMes",
+    "a janela cobre 30 dias e o mes corrente comeca no dia 1 (fuso BRT)"
    ]
   },
   "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx": {
@@ -496908,10 +497314,46 @@
   }
  },
  "git": {
-  "sha": "b79f08d30cd90d9c91129b4b4a68ae30f59efd1f",
+  "sha": "d931d237265dad683b8b906de253acc20bab21f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d931d237",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(team-chat,telemetria): menções ao usuário logado e consumo do Search Box na tela (#4686)",
+    "files": [
+     "docs/DB-INVENTORY.md",
+     "src/components/team-chat/TeamConversationList.tsx",
+     "src/components/team-chat/TeamMentionsDialog.tsx",
+     "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+     "src/hooks/system/useSearchboxUsage.ts",
+     "src/hooks/team-chat/README.md",
+     "src/hooks/team-chat/queryKeys.ts",
+     "src/hooks/team-chat/useTeamMentions.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin-telemetria/SearchboxUsagePanel.tsx",
+     "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx"
+    ]
+   },
+   {
+    "sha": "4b3d9127",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(copiloto,seguranca): aviso de conversa aberta, protecao de tela e sessao do usuario (#4685)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "scripts/automation.config.json",
+     "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
+     "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+     "src/hooks/copilot/useAvisarConversaAberta.ts",
+     "src/lib/audit.ts",
+     "src/lib/security/__tests__/screenProtection.test.ts",
+     "src/lib/security/screenProtection.ts",
+     "src/lib/sessaoDoUsuario.ts"
+    ]
+   },
    {
     "sha": "b79f08d3",
     "date": "2026-12-29",
@@ -497467,43 +497909,24 @@
      "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
      "src/hooks/automations/useAutomationExecutions.ts"
     ]
-   },
-   {
-    "sha": "b45166db",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(db): declara o que não tem consumidor — 2 tabelas e 2 RPCs (#4629)",
-    "files": [
-     "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql"
-    ]
-   },
-   {
-    "sha": "8c4211cd",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): destrava a main (teste do anexo e 80 KB a menos no pacote) (#4644)",
-    "files": [
-     "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/DB-INVENTORY.md",
+    4
+   ],
    [
     "supabase/deployment-manifest.json",
     4
    ],
    [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
     "ESTADO.md",
     3
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
-    2
    ],
    [
     "supabase/functions/recover-message-media/index.ts",
@@ -497562,11 +497985,11 @@
     2
    ],
    [
-    "src/hooks/gamification/lerAgentStats.ts",
+    "src/components/team-chat/TeamConversationList.tsx",
     1
    ],
    [
-    "src/hooks/system/useAppBootstrap.ts",
+    "src/components/team-chat/TeamMentionsDialog.tsx",
     1
    ]
   ]

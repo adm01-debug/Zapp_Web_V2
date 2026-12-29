@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 628,
+ "total": 631,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -3106,7 +3106,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 129,
+   "usado_por": 130,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -6152,6 +6152,25 @@
     "src/hooks/copilot/index.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/copilot/useAvisarConversaAberta.ts",
+   "hooks_exportados": [
+    "useAvisarConversaAberta"
+   ],
+   "linhas": 56,
+   "dominio": "hooks/copilot",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/copilot/useBattleCard.ts",
@@ -13991,6 +14010,28 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/system/useSearchboxUsage.ts",
+   "hooks_exportados": [
+    "useSearchboxUsage"
+   ],
+   "linhas": 103,
+   "dominio": "hooks/system",
+   "tabelas": [
+    "searchbox_usage_daily"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/admin-telemetria/SearchboxUsagePanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/system/useSearchHistory.ts",
    "hooks_exportados": [
     "useSearchHistory"
@@ -14621,6 +14662,28 @@
     "src/components/team-chat/TeamMemberProfileHeader.tsx"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/team-chat/useTeamMentions.ts",
+   "hooks_exportados": [
+    "useTeamMentions"
+   ],
+   "linhas": 102,
+   "dominio": "hooks/team-chat",
+   "tabelas": [
+    "team_message_mentions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/team-chat/TeamMentionsDialog.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/team-chat/useTeamMessageReactions.ts",

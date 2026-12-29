@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1005,
+ "total": 1007,
  "orfaos": 18,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -14275,7 +14275,7 @@
     "TeamConversationList"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 308,
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useActiveDepartments",
@@ -14333,6 +14333,22 @@
    "dominio": "components/team-chat",
    "hooks_locais": [
     "useAgentPresenceMap"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/team-chat/TeamMentionsDialog.tsx",
+   "exports": [
+    "TeamMentionsDialog"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "dominio": "components/team-chat",
+   "hooks_locais": [
+    "useTeamMentions"
    ],
    "tabelas": [],
    "edges": [],
@@ -14619,7 +14635,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 264,
    "orfao": false
   },
   {
@@ -14656,7 +14672,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 475,
+   "usado_por": 476,
    "orfao": false
   },
   {
@@ -14691,7 +14707,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 237,
+   "usado_por": 238,
    "orfao": false
   },
   {
@@ -14831,7 +14847,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 107,
+   "usado_por": 108,
    "orfao": false
   },
   {
@@ -15536,7 +15552,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 102,
    "orfao": false
   },
   {
@@ -16116,7 +16132,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 129,
+   "usado_por": 130,
    "orfao": false
   },
   {
@@ -16277,6 +16293,22 @@
    "dominio": "pages/admin-telemetria",
    "hooks_locais": [
     "useMetricasOperacao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin-telemetria/SearchboxUsagePanel.tsx",
+   "exports": [
+    "SearchboxUsagePanel"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "dominio": "pages/admin-telemetria",
+   "hooks_locais": [
+    "useSearchboxUsage"
    ],
    "tabelas": [],
    "edges": [],
@@ -16492,7 +16524,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 255,
+   "linhas": 261,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [

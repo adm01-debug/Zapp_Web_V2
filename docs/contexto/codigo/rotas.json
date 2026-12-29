@@ -559,6 +559,7 @@
     "useSearchHistory",
     "useSearchInsights",
     "useSearchParams",
+    "useSearchboxUsage",
     "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
@@ -673,6 +674,7 @@
     "useTeamConversations",
     "useTeamFiles",
     "useTeamMemberDetails",
+    "useTeamMentions",
     "useTeamMessageReactions",
     "useTeamMessageSearch",
     "useTeamMessages",
@@ -1229,6 +1231,7 @@
     "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
+    "useSearchboxUsage",
     "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
@@ -1338,6 +1341,7 @@
     "useTeamConversations",
     "useTeamFiles",
     "useTeamMemberDetails",
+    "useTeamMentions",
     "useTeamMessageReactions",
     "useTeamMessageSearch",
     "useTeamMessages",
@@ -1516,6 +1520,7 @@
     "scheduled_messages",
     "scheduled_report_configs",
     "scheduled_reports",
+    "searchbox_usage_daily",
     "security_alerts",
     "sla_alert_preferences",
     "sla_configurations",
@@ -1538,6 +1543,7 @@
     "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
+    "team_message_mentions",
     "team_message_reactions",
     "team_message_read_state",
     "team_messages",
@@ -1861,7 +1867,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1861
+   "arquivos_puxados": 1865
   },
   {
    "protegida": false,
@@ -10080,6 +10086,7 @@
     "useSearchHistory",
     "useSearchInsights",
     "useSearchParams",
+    "useSearchboxUsage",
     "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
@@ -10189,6 +10196,7 @@
     "useTeamConversations",
     "useTeamFiles",
     "useTeamMemberDetails",
+    "useTeamMentions",
     "useTeamMessageReactions",
     "useTeamMessageSearch",
     "useTeamMessages",
@@ -10715,6 +10723,7 @@
     "useScheduledReports",
     "useSearchHistory",
     "useSearchInsights",
+    "useSearchboxUsage",
     "useSecureProfileUpdate",
     "useSecurityPushNotifications",
     "useSegmentCountTrend",
@@ -10819,6 +10828,7 @@
     "useTeamConversations",
     "useTeamFiles",
     "useTeamMemberDetails",
+    "useTeamMentions",
     "useTeamMessageReactions",
     "useTeamMessageSearch",
     "useTeamMessages",
@@ -10987,6 +10997,7 @@
     "scheduled_messages",
     "scheduled_report_configs",
     "scheduled_reports",
+    "searchbox_usage_daily",
     "security_alerts",
     "sla_configurations",
     "sla_rules",
@@ -11008,6 +11019,7 @@
     "tarefa_times_dp",
     "team_conversation_members",
     "team_conversations",
+    "team_message_mentions",
     "team_message_reactions",
     "team_message_read_state",
     "team_messages",
@@ -11324,7 +11336,7 @@
     "user",
     "vendor"
    ],
-   "arquivos_puxados": 1756
+   "arquivos_puxados": 1760
   },
   {
    "id": "team-chat",
@@ -11411,6 +11423,7 @@
     "useTeamConversations",
     "useTeamFiles",
     "useTeamMemberDetails",
+    "useTeamMentions",
     "useTeamMessageReactions",
     "useTeamMessageSearch",
     "useTeamMessages",
@@ -11493,6 +11506,7 @@
     "useTeamConversations",
     "useTeamFiles",
     "useTeamMemberDetails",
+    "useTeamMentions",
     "useTeamMessageReactions",
     "useTeamMessageSearch",
     "useTeamMessages",
@@ -11521,6 +11535,7 @@
     "stickers",
     "team_conversation_members",
     "team_conversations",
+    "team_message_mentions",
     "team_message_reactions",
     "team_message_read_state",
     "team_messages",
@@ -11603,7 +11618,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 183
+   "arquivos_puxados": 185
   },
   {
    "id": "telemetry",
@@ -11626,6 +11641,7 @@
     "useQueryClient",
     "useReparoAudios",
     "useSaudeSistema",
+    "useSearchboxUsage",
     "useState",
     "useUtilidadeIa"
    ],
@@ -11640,6 +11656,7 @@
     "useMetricasOperacao",
     "useReparoAudios",
     "useSaudeSistema",
+    "useSearchboxUsage",
     "useUtilidadeIa"
    ],
    "tabelas": [
@@ -11647,6 +11664,7 @@
     "external_channel_routing",
     "external_projects",
     "query_telemetry",
+    "searchbox_usage_daily",
     "whatsapp_connections"
    ],
    "rpcs": [
@@ -11671,7 +11689,7 @@
     "note",
     "status"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 52
   },
   {
    "id": "themes",

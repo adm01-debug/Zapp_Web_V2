@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5136)",
+   "TypeScript (5147)",
    "Markdown (4081)",
    "SQL (3233)",
    "JSON (1945)",
    "JavaScript (547)",
-   "Shell (273)",
+   "Shell (274)",
    "Python (125)",
    "YAML (46)"
   ],
@@ -483,6 +483,7 @@
     "scripts/db-audit/conversation-tasks-completed-indexes.test.sh",
     "scripts/db-audit/conversation-tasks-events-insert-authorization.test.sh",
     "scripts/db-audit/copilot-rls-supervisor.test.sh",
+    "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
     "scripts/db-audit/crisis-room-snapshot.test.sh",
     "scripts/db-audit/crm-outbox-cadastro-pendente.test.sh",
     "scripts/db-audit/crm-sync-outbox-behavior.test.sh",
@@ -3119,7 +3120,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 151
+    "ocorrencias": 152
    },
    {
     "papel": "admin",

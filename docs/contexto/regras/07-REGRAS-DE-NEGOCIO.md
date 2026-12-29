@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b79f08d30c` · branch `main` · 2026-12-29 09:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d931d23726` · branch `main` · 2026-12-29 10:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4253,7 +4253,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `RAIO` | `46` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
-| … +928 linhas — lista completa em `context.json` | | |
+| … +933 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4437,6 +4437,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `staleTime: 5 * 60 * 1000, // 5 min — deduplicate across all consumers` | `src/hooks/system/useNotificationSettings.ts` |
 | `cacheDuration = 5 * 60 * 1000, // 5 minutes` | `src/hooks/system/useResourcePrefetch.ts` |
 | `timeoutId = setTimeout(prefetchAll, 1000);` | `src/hooks/system/useResourcePrefetch.ts` |
+| `const brt = new Date(agora.getTime() - 3 * 60 * 60 * 1000);` | `src/hooks/system/useSearchboxUsage.ts` |
+| `const desde = new Date(agora.getTime() - 3 * 60 * 60 * 1000 - 30 * 24 * 60 * 60 * 1000);` | `src/hooks/system/useSearchboxUsage.ts` |
 | `const MARGEM_JANELA_MS = 10 * 60 * 1000;` | `src/hooks/system/useSendMetrics.ts` |
 | `return new Date(agora - horas * 60 * 60 * 1000 + MARGEM_JANELA_MS).toISOString();` | `src/hooks/system/useSendMetrics.ts` |
 | `const FAILURE_WINDOW_MS = 24 * 60 * 60 * 1000;` | `src/hooks/system/useSystemHealthSignals.ts` |
@@ -4451,6 +4453,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `setTimeout(() => resolve(load()), 1000 * attempt)` | `src/lib/lazyWithRetry.ts` |
 | `const POLL_INTERVAL_MS = 5 * 60 * 1000;` | `src/lib/mapboxCostGuard.ts` |
 | `const VALIDADE_MS = 10 * 60 * 1000;` | `src/lib/rascunhoExterno.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/lib/sessaoDoUsuario.ts` |
 | `const STALLED_AFTER_MS = 2 * 60 * 60 * 1000;` | `src/lib/assistant/dailyBrief.ts` |
 | `export const MESSAGE_GROUP_WINDOW_MS = 10 * 60 * 1000;` | `src/lib/journey/mappers.ts` |
 | `const DIA_MS = 24 * 60 * 60 * 1000;` | `src/lib/journey/periodRange.ts` |
@@ -4556,10 +4559,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `AND r.status_changed_at >= now() - interval '24 hours'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
 | `WHERE a.last_activity_at < now() - interval '15 minutes'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
 | `WHERE r.status_changed_at >= now() - interval '15 minutes'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
-| `-- Rollback: UPDATE public.talkx_settings SET description = 'X032: dias de retencao de linhas terminais de IA (ai_jobs).' WHERE key = 'retention_days_ai'; CREAT …` | `supabase/migrations/20261006205053_talkx_expurgo_escopo_ai_jobs.sql` |
-| `WHERE log.created_at < v_now - interval '30 days'` | `supabase/migrations/20261006205053_talkx_expurgo_escopo_ai_jobs.sql` |
-| `-- CREATE OR REPLACE FUNCTION public.talkx_connection_send_budget(p_connection_id uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = …` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
-| … +167 linhas — lista completa em `context.json` | |
+| … +170 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5023,7 +5023,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
 | private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2085 linhas — lista completa em `context.json` | |
+| … +2086 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5104,7 +5104,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26076 testes em 2791 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26105 testes em 2795 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5408,7 +5408,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
 | `src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx` | 17 | LiveSuggestions CV-041 · renderiza 3 cartões de sugestão · exibe labels de caminho corretos · chama onUse com o texto correto ao clicar em Usar … |
 | `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
-| … +2491 linhas — lista completa em `context.json` | | |
+| … +2495 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5540,6 +5540,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `messages.create` | `src/hooks/system/useCRUD.ts` |
 | `notify` | `src/hooks/system/useSecurityPushNotifications.ts` |
 | `notify_team_mentions` | `src/hooks/team-chat/useTeamChatMutations.ts` |
+| `notify_team_mentions` | `src/hooks/team-chat/useTeamMentions.ts` |
 | `invoke(` | `src/hooks/ui/useDeviceDetection.ts` |
 | `.add('theme-transitioning'` | `src/hooks/ui/useTheme.ts` |
 | `notify` | `src/hooks/ui/useTheme.ts` |
@@ -5951,4 +5952,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não editável, sem permissão). Sem este mapa o atendente via só "Não foi possível | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | editar" e não sabia se era prazo, permissão ou mensagem apagada. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2103 linhas — lista completa em `context.json` | |
+| … +2106 linhas — lista completa em `context.json` | |

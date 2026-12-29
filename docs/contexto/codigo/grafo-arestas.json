@@ -8343,6 +8343,7 @@
   ],
   "src/components/team-chat/TeamConversationList.tsx": [
    "src/components/team-chat/DepartmentManagementDialog.tsx",
+   "src/components/team-chat/TeamMentionsDialog.tsx",
    "src/components/team-chat/teamPresence.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
@@ -8397,6 +8398,11 @@
    "src/hooks/team-chat/useTeamMemberDetails.ts",
    "src/lib/birthday.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/team-chat/TeamMentionsDialog.tsx": [
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/team-chat/useTeamMentions.ts"
   ],
   "src/components/team-chat/TeamMessageItem.tsx": [
    "src/components/inbox/MessageStatus.tsx",
@@ -9880,6 +9886,10 @@
    "src/hooks/copilot/useConversionFunnelAnalysis.ts",
    "src/hooks/copilot/useRolePlaySimulator.ts"
   ],
+  "src/hooks/copilot/useAvisarConversaAberta.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/hooks/copilot/useContinuousImprovement.ts": [
    "src/hooks/copilot/radarMockData.ts"
   ],
@@ -11228,6 +11238,9 @@
   "src/hooks/system/useSearchHistory.ts": [
    "src/hooks/auth/useAuth.tsx"
   ],
+  "src/hooks/system/useSearchboxUsage.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/system/useSecurityPushNotifications.ts": [
    "src/hooks/auth/useAuth.tsx",
    "src/hooks/system/usePushNotifications.ts",
@@ -11345,6 +11358,12 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/birthday.ts"
+  ],
+  "src/hooks/team-chat/useTeamMentions.ts": [
+   "src/hooks/auth/useAuth.tsx",
+   "src/hooks/team-chat/queryKeys.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/team-chat/useTeamMessageReactions.ts": [
    "src/components/ui/message-reactions.tsx",
@@ -11807,6 +11826,10 @@
   "src/lib/security/externalHandoff.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/lib/security/screenProtection.ts": [
+   "src/lib/audit.ts",
+   "src/lib/safeStorage.ts"
+  ],
   "src/lib/securityAlerts.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -11821,6 +11844,10 @@
   ],
   "src/lib/serverLogin.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/lib/sessaoDoUsuario.ts": [
+   "src/services/auth.service.ts",
+   "src/types/index.ts"
   ],
   "src/lib/speed-insights.ts": [
    "src/lib/logger.ts"
@@ -11896,6 +11923,7 @@
    "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx",
    "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx",
    "src/pages/admin-telemetria/OperationsMetricsPanel.tsx",
+   "src/pages/admin-telemetria/SearchboxUsagePanel.tsx",
    "src/pages/admin-telemetria/SystemHealthPanel.tsx",
    "src/pages/admin-telemetria/TelemetryStatsCards.tsx",
    "src/pages/admin-telemetria/TelemetryTable.tsx",
@@ -12122,6 +12150,13 @@
    "src/components/ui/card.tsx",
    "src/hooks/admin/useMetricasOperacao.ts",
    "src/lib/formatDuration.ts"
+  ],
+  "src/pages/admin-telemetria/SearchboxUsagePanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/system/useSearchboxUsage.ts",
+   "src/lib/utils.ts"
   ],
   "src/pages/admin-telemetria/SystemHealthPanel.tsx": [
    "src/components/ui/button.tsx",

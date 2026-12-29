@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 478,
+ "total": 479,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1325,6 +1325,17 @@
    "arquivo": "scripts/db-audit/copilot-rls-supervisor.test.sh",
    "descricao": "Contrato de RLS das 3 tabelas de SUPERVISOR do Copiloto (Fase 13). Migration do estado de autoria (o que está em produção hoje):",
    "linhas": 234,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
+   "descricao": "Copiloto so analisa conversa que uma pessoa abriu no dia (20261227230000) e segue o atendente quando a conversa e transferida (20261227231000), em PostgreSQL",
+   "linhas": 150,
    "env": [],
    "npm_scripts": [],
    "workflows": [

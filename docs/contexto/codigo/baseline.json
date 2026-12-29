@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b79f08d30cd90d9c91129b4b4a68ae30f59efd1f",
+  "commit": "d931d237265dad683b8b906de253acc20bab21f8",
   "branch": "main",
-  "data_commit": "2026-12-29T05:40:39-03:00",
+  "data_commit": "2026-12-29T07:08:33-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d931d237",
+    "data": "2026-12-29",
+    "assunto": "feat(team-chat,telemetria): menções ao usuário logado e consumo do Search Box na tela (#4686)"
+   },
+   {
+    "sha": "4b3d9127",
+    "data": "2026-12-29",
+    "assunto": "feat(copiloto,seguranca): aviso de conversa aberta, protecao de tela e sessao do usuario (#4685)"
+   },
    {
     "sha": "b79f08d3",
     "data": "2026-12-29",
@@ -121,19 +131,9 @@
     "sha": "d56a45c7",
     "data": "2026-12-27",
     "assunto": "fix(filas): comparação conta todos os contatos e mensagens (#4591)"
-   },
-   {
-    "sha": "2d318a5a",
-    "data": "2026-12-27",
-    "assunto": "feat(settings): tela do de-para de departamentos do DP (#4641)"
-   },
-   {
-    "sha": "3f92e3aa",
-    "data": "2026-12-27",
-    "assunto": "fix(edge): libera no CORS os três endereços em que o app abre (#4586)"
    }
   ],
-  "arquivos_mudados_7d": 700,
+  "arquivos_mudados_7d": 714,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -207,19 +207,19 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 14
+    "mudancas": 15
+   },
+   {
+    "arquivo": ".github/workflows/db-guard.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "src/components/inbox/ChatPanel.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 6
    },
    {
@@ -290,10 +294,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-    "mudancas": 5
-   },
-   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
    }
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15739,
-  "arquivos_codigo": 5804,
-  "linhas_codigo": 1065122,
+  "arquivos_total": 15751,
+  "arquivos_codigo": 5815,
+  "linhas_codigo": 1066119,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 157,
-  "componentes": 1005,
-  "hooks": 628,
+  "componentes": 1007,
+  "hooks": 631,
   "edge_functions": 102,
   "tabelas": 279,
   "migrations": 1322,
   "cron_jobs": 57,
-  "testes": 3200,
+  "testes": 3204,
   "workflows": 26,
-  "scripts": 478,
+  "scripts": 479,
   "docs_md": 4081
  },
  "por_pasta": {
@@ -771,8 +771,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2552,
-   "linhas": 430978
+   "arquivos": 2554,
+   "linhas": 431215
   },
   "src/config": {
    "arquivos": 3,
@@ -791,8 +791,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1232,
-   "linhas": 194547
+   "arquivos": 1236,
+   "linhas": 194896
   },
   "src/i18n": {
    "arquivos": 2,
@@ -803,16 +803,16 @@
    "linhas": 20351
   },
   "src/lib": {
-   "arquivos": 355,
-   "linhas": 45241
+   "arquivos": 358,
+   "linhas": 45377
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 131
   },
   "src/pages": {
-   "arquivos": 102,
-   "linhas": 15516
+   "arquivos": 104,
+   "linhas": 15791
   },
   "src/providers": {
    "arquivos": 10,

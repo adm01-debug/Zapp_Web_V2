@@ -7,29 +7,29 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (956)",
-   "src/pages (40)",
+   "src/components (957)",
+   "src/pages (41)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (540)",
+   "src/hooks (543)",
    "src/components (75)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (186)",
+   "src/lib (188)",
    "src/services (23)",
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2414)",
+   "co-localizado (__tests__) (2418)",
    "outro (271)",
    "co-localizado (*.test) (235)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (325)",
+   "scripts/db-audit (326)",
    "scripts/ci (44)",
    "scripts/e2e-isolated (41)"
   ],
@@ -42,13 +42,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (74%)",
+  "servicos": "camelCase (75%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (1005)"
+  ".tsx (1007)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(team-chat,telemetria): menções ao usuário logado e consumo do Search Box na tela (#4686)",
+   "feat(copiloto,seguranca): aviso de conversa aberta, protecao de tela e sessao do usuario (#4685)",
    "feat(desempenho): leitura unica de configuracoes, ficha da conversa e URLs assinadas em lote (#4684)",
    "feat(pagamentos,agentes,talkx): resgata links de pagamento, envios dos agentes e rascunho de campanha (#4683)",
-   "docs: fichas F12 e R9 neutras e documentos sem caminho de computador (#4681)",
-   "test(e2e): sessão falsa não alcança a produção, e a guarda do GitHub confere cada regra (#4676)",
-   "fix(whatsapp): mensagem recebida entra sempre na conversa, com ou sem anexo (#4668)"
+   "docs: fichas F12 e R9 neutras e documentos sem caminho de computador (#4681)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

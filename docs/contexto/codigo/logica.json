@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 250,
+ "total": 252,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 186,
+  "lib": 188,
   "providers": 1,
   "python": 15,
   "segments": 1,
@@ -920,7 +920,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 487,
+   "usado_por": 490,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -1503,7 +1503,7 @@
     "logAudit"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 55,
    "tabelas": [],
    "rpcs": [
     "log_audit_event"
@@ -1514,13 +1514,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/auth",
     "components/calls",
     "components/inbox",
     "hooks/admin",
     "lib",
+    "lib/security",
     "pages"
    ],
    "coberto_por_testes": 6,
@@ -4268,7 +4269,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 238,
+   "usado_por": 240,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -5400,7 +5401,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components",
     "components/mobile",
@@ -5409,7 +5410,8 @@
     "components/ui",
     "hooks/chat",
     "hooks/ui",
-    "lib"
+    "lib",
+    "lib/security"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -5563,6 +5565,33 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/security/screenProtection.ts",
+   "camada": "lib",
+   "exports": [
+    "SCREEN_PROTECTION_ACTION",
+    "SCREEN_PROTECTION_CHANGE_EVENT",
+    "SCREEN_PROTECTION_STORAGE_KEY",
+    "alternarProtecaoDeTela",
+    "gravarProtecaoDeTela",
+    "lerProtecaoDeTela",
+    "registrarMudancaDeProtecao"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/securityAlerts.ts",
@@ -5736,6 +5765,27 @@
    ],
    "coberto_por_testes": 2,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sessaoDoUsuario.ts",
+   "camada": "lib",
+   "exports": [
+    "perfilDaSessaoQuery"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/singuLabels.ts",
@@ -6396,7 +6446,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 497,
+   "usado_por": 498,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -6782,12 +6832,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/auth",
     "components/inbox",
     "hooks/auth",
     "hooks/crm",
+    "lib",
     "services"
    ],
    "coberto_por_testes": 6,
