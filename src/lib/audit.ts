@@ -22,6 +22,7 @@ export type AuditAction =
   | 'searchbox_budget_warning'
   | 'searchbox_selected'
   | 'location_sent'
+  | 'screen_protection_changed'
   | 'unauthorized_access';
 
 interface AuditLogParams {
