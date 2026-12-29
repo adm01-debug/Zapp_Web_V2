@@ -111,12 +111,20 @@ BEGIN
   INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
   FOR i IN 1..2 LOOP
     PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
-    UPDATE public.contacts SET tags = ARRAY['lead'] WHERE id = v_c;
-    IF i = 1 AND p_quando = 'antes' THEN UPDATE public.contacts SET tags = '{}' WHERE id = v_c; CONTINUE; END IF;
+    IF p_quando = 'antes' THEN
+      -- As duas antes da rotina: o servidor tira a etiqueta entre por e tirar, e nao entre as duas.
+      UPDATE public.contacts SET tags = '{}' WHERE id = v_c;
+      UPDATE public.contacts SET tags = ARRAY['lead'] WHERE id = v_c;
+    ELSE
+      UPDATE public.contacts SET tags = ARRAY['lead'] WHERE id = v_c;
+      PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
+      PERFORM public.run_automation_time_inactive_tick();
+      RESET ROLE;
+      UPDATE public.contacts SET tags = '{}' WHERE id = v_c;
+    END IF;
     PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
     PERFORM public.run_automation_time_inactive_tick();
     RESET ROLE;
-    IF i = 1 THEN UPDATE public.contacts SET tags = '{}' WHERE id = v_c; END IF;
   END LOOP;
   RETURN format('mensagens=%s historico=%s pendente=%s', (SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c),
     (SELECT count(*) FROM public.automation_executions WHERE contact_id = v_c), (SELECT count(*) FROM public.automation_tag_events WHERE contact_id = v_c AND processed_at IS NULL));
@@ -182,12 +190,13 @@ CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text
 DECLARE v_c uuid := gen_random_uuid(); v_p text;
 BEGIN
   INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', p_atende);
-  FOREACH v_p IN ARRAY string_to_array(p_passos, NULL) LOOP
+  FOR v_p IN SELECT c FROM regexp_split_to_table(p_passos, '.') AS c WHERE c <> '' LOOP
     PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
     CASE v_p
       WHEN 'E' THEN
-        UPDATE public.contacts SET tags = '{}' WHERE id = v_c;
-        UPDATE public.contacts SET tags = ARRAY[p_tag] WHERE id = v_c;
+        -- Tirar e por no mesmo comando: e um evento so, como se a pessoa tirasse e pusesse antes da rotina rodar.
+        UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY[p_tag] THEN '{}'::text[] ELSE ARRAY[p_tag] END WHERE id = v_c;
+        PERFORM public.run_automation_time_inactive_tick();
         PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
         PERFORM public.run_automation_time_inactive_tick();
         RESET ROLE;
