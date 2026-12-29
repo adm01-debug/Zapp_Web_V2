@@ -213,7 +213,9 @@ BEGIN
         INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions)
         VALUES ('nova', true, 'tag_added', jsonb_build_object('tag_id', p_tag), '[{"type":"send_message","config":{"message":"Nova"}}]');
     END CASE;
+    -- Servidor assume: a etiqueta posta por pessoa roda na rotina depois de sair do JWT dela.
     PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
+    PERFORM public.run_automation_tag_events();
     PERFORM public.run_automation_time_inactive_tick();
     RESET ROLE;
   END LOOP;
