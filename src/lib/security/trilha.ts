@@ -8,10 +8,16 @@ import { reportClientError } from '@/lib/errorReporter';
  * O alerta leva só o nome da ação: telefone e e-mail do cliente ficam fora dele.
  */
 export async function registrarTrilha(...args: Parameters<typeof logAudit>): Promise<boolean> {
-  const gravou = await logAudit(...args);
-  if (gravou) return true;
   const { action } = args[0];
-  reportClientError(new Error(`trilha_nao_gravada: ${action}`), { source: 'trilha-de-auditoria', action });
+  let erro: string | null = null;
+  try {
+    // `logAudit` não devolve resultado, então a falha chega por exceção do RPC.
+    await logAudit(...args);
+  } catch (err: unknown) {
+    erro = err instanceof Error ? err.message : 'unknown';
+  }
+  if (!erro) return true;
+  reportClientError(new Error(`trilha_nao_gravada: ${action}`), { source: 'trilha-de-auditoria', action, erro });
   toast.warning('Esta ação não ficou registrada. Pode continuar o atendimento e avise o administrador.', {
     id: 'trilha-nao-gravada',
   });

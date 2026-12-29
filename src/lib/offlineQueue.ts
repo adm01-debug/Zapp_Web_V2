@@ -113,10 +113,13 @@ export interface OfflineQueueOptions {
   lock?: CrossTabDrainLock | null;
 }
 
+/** Drivers de memória criados aqui — é por eles que a fila sabe se sobrevive ao fechar a aba. */
+const memoryDrivers = new WeakMap<OfflineQueueDriver, true>();
+
 /** Driver de memória: fallback de ambiente sem IndexedDB e base dos testes de regra. */
 export function createMemoryOfflineQueueDriver(): OfflineQueueDriver {
   const store = new Map<string, OfflineQueuedMessage>();
-  return {
+  const driver: OfflineQueueDriver = {
     async readAll() {
       return Array.from(store.values());
     },
@@ -130,6 +133,8 @@ export function createMemoryOfflineQueueDriver(): OfflineQueueDriver {
       store.clear();
     },
   };
+  memoryDrivers.set(driver, true);
+  return driver;
 }
 
 function requestError<T>(request: IDBRequest<T>, fallback: string): Error {
@@ -219,7 +224,7 @@ export function resolveOfflineQueueDriver(): OfflineQueueDriver {
 
 /** E009: o driver é de memória quando não há IndexedDB (modo privado/aba sem persistência). */
 function driverDuravel(driver: OfflineQueueDriver): boolean {
-  return driver !== memoryDrivers.get(driver);
+  return !memoryDrivers.has(driver);
 }
 
 export function createOfflineQueue(options: OfflineQueueOptions = {}): OfflineQueue {

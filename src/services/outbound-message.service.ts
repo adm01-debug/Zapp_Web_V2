@@ -398,6 +398,37 @@ drainOfflineQueueOnReconnect(offlineSendQueue, deliverQueuedOfflineMessage, {
   shouldDeliver: pertenceAoUsuarioAtual,
 });
 
+/**
+ * E009: fila do usuário logado, com a mesma regra de dono da drenagem (item sem
+ * dono ou de outro usuário não aparece nem pode ser reenviado/descartado aqui).
+ */
+export async function listOfflineQueueForCurrentUser(): Promise<OfflineQueuedMessage[]> {
+  const userId = readAuthenticatedUserId();
+  if (!userId) return [];
+  return offlineSendQueue.listForUser(userId);
+}
+
+/** E009: "Reenviar" de um item que desistiu: ele volta para a drenagem e já tenta sair. */
+export async function retryOfflineQueuedMessage(clientMessageId: string): Promise<void> {
+  await offlineSendQueue.retry(clientMessageId);
+  void drainOfflineSendQueue();
+}
+
+/** E009: "Descartar": tira da fila; o texto não sai e não volta mais. */
+export async function discardOfflineQueuedMessage(clientMessageId: string): Promise<void> {
+  await offlineSendQueue.remove(clientMessageId);
+}
+
+/** E009: a fila só sobrevive a fechar a aba quando grava em IndexedDB. */
+export function isOfflineQueueDurable(): boolean {
+  return offlineSendQueue.isDurable();
+}
+
+/** E009: assina mudanças da fila, para o indicador de fila. */
+export function subscribeOfflineQueue(listener: () => void): () => void {
+  return offlineSendQueue.subscribe(listener);
+}
+
 async function enqueueOffline(
   input: SendOutboundMessageInput,
   clientMessageId: string,
