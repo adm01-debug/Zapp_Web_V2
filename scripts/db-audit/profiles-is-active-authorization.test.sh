@@ -22,6 +22,7 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261130160000_profiles_is_active_so_admin.sql"
 pre_state="$repo_root/supabase/migrations/20261015232546_profiles_self_update_sensitive_columns.sql"
+migration_app="$repo_root/supabase/migrations/20261227063000_alteracao_de_perfil_pelo_app.sql"
 postgres_image="${PROFILES_IS_ACTIVE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-profiles-is-active-test-$$"
 
@@ -75,6 +76,7 @@ command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
 [[ -f "$pre_state" ]] || fail "migration de estado anterior nao encontrada: $pre_state"
+[[ -f "$migration_app" ]] || fail "migration nao encontrada: $migration_app"
 
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null
 
@@ -186,16 +188,9 @@ CREATE POLICY "Users can update own profile" ON public.profiles
   FOR UPDATE TO authenticated USING ((SELECT auth.uid()) = user_id) WITH CHECK ((SELECT auth.uid()) = user_id);
 CREATE POLICY "Admins can update any profile" ON public.profiles
   FOR UPDATE TO authenticated USING (is_admin_or_supervisor((SELECT auth.uid()))) WITH CHECK (is_admin_or_supervisor((SELECT auth.uid())));
--- A policy RESTRICTIVE "Block sensitive field changes by non-admins" de producao NAO entra neste
--- fixture de proposito. Os subselects do WITH CHECK dela leem a propria public.profiles, e num fixture
--- nu o planejador do PostgreSQL recusa com "infinite recursion detected in policy for relation
--- profiles" antes de qualquer execucao. Em producao esse caminho nao e exercitado porque a tela do
--- proprio usuario grava pela RPC update_own_profile (SECURITY DEFINER, fora da RLS) e, para
--- admin/supervisor, o primeiro ramo do OR e verdadeiro. Isso esta registrado como observacao na
--- auditoria; aqui nao muda nada, porque:
---   * o sujeito deste teste e o GATILHO, que dispara em todo UPDATE, com ou sem RLS; e
---   * a evidencia de que as policies NAO barram o supervisor esta no cabecalho da migration, medida
---     em pg_policies de producao.
+-- A policy RESTRICTIVE "Block sensitive field changes by non-admins" entra so no BLOCO C: no texto antigo
+-- ela le a propria public.profiles e o PostgreSQL recusa todo UPDATE de pessoa logada (42P17). Nos blocos
+-- A e B o sujeito e o GATILHO, que dispara em todo UPDATE, com ou sem RLS.
 -- As duas policies permissivas de UPDATE abaixo ficam porque sao elas que dao ao supervisor o alcance
 -- da linha do admin -- ou seja, elas provam que a RLS deixa ele chegar la.
 
@@ -308,5 +303,75 @@ expect_value 'B9 trilha nao carrega nome do perfil' '0' \
 
 expect_value 'Z1 nenhuma mudanca de is_active por service_role gera trilha (sem ator)' '0' \
   "SELECT count(*) FROM public.audit_logs WHERE user_id IS NULL"
+
+echo
+echo '── BLOCO C: a alteracao de perfil pelo app ─────────────────────────────────────'
+psql_file "$tmp_dir/seed.sql"
+# Colunas que existem em producao e faltavam aqui, e a regra como esta no ar em 2026-12-29.
+cat > "$tmp_dir/regra-no-ar.sql" <<'SQL'
+GRANT USAGE ON SCHEMA auth TO authenticated;
+ALTER TABLE public.profiles ADD COLUMN email text, ADD COLUMN avatar_url text, ADD COLUMN phone text,
+  ADD COLUMN signature text, ADD COLUMN birthday date, ADD COLUMN job_title text, ADD COLUMN nickname text,
+  ADD COLUMN created_at timestamptz NOT NULL DEFAULT now(), ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now();
+CREATE POLICY "Block sensitive field changes by non-admins" ON public.profiles
+  AS RESTRICTIVE FOR UPDATE TO authenticated
+  WITH CHECK (is_admin_or_supervisor((SELECT auth.uid())) OR (
+    role = (SELECT p.role FROM profiles p WHERE p.user_id = (SELECT auth.uid()))
+    AND access_level = (SELECT p.access_level FROM profiles p WHERE p.user_id = (SELECT auth.uid()))
+    AND permissions = (SELECT p.permissions FROM profiles p WHERE p.user_id = (SELECT auth.uid()))
+    AND is_active = (SELECT p.is_active FROM profiles p WHERE p.user_id = (SELECT auth.uid()))));
+CREATE FUNCTION public.muda_nome_por_funcao(p text) RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path = public
+  AS $$ UPDATE public.profiles SET name = p, nickname = p WHERE user_id = auth.uid() $$;
+SQL
+psql_file "$tmp_dir/regra-no-ar.sql"
+foto() { printf "UPDATE public.profiles SET avatar_url = 'foto.png' WHERE id = '%s';" "$1"; }
+expect_erro 'C0 ANTES: a pessoa nao troca a propria foto (defeito)' "$(agente "$(foto "$P_AGENTE")")" 'infinite recursion detected in policy'
+expect_erro 'C0 ANTES: nem o administrador edita uma conta (defeito)' "$(admin "$(foto "$P_AGENTE")")" 'infinite recursion detected in policy'
+
+psql_file "$migration_app" 2>/dev/null
+psql_file "$migration_app"
+expect_value 'C1 a pessoa troca a propria foto' 'foto.png' \
+  "$(agente "$(foto "$P_AGENTE") SELECT avatar_url FROM public.profiles WHERE id = '$P_AGENTE'")"
+expect_value 'C2 a pessoa tira a propria foto e muda nome, telefone, assinatura e aniversario' '1' \
+  "$(agente "WITH u AS (UPDATE public.profiles SET avatar_url = NULL, name = 'N', phone = '1', signature = 's', birthday = '2000-01-01' WHERE id = '$P_AGENTE' RETURNING 1) SELECT count(*) FROM u")"
+expect_value 'C3 a pessoa nao altera o perfil de outra' '0' \
+  "$(agente "WITH u AS (UPDATE public.profiles SET avatar_url = 'x' WHERE id = '$P_SUPER' RETURNING 1) SELECT count(*) FROM u")"
+antes="$(psql_sql "SELECT to_jsonb(p) - 'updated_at' FROM public.profiles p WHERE id = '$P_AGENTE'")"
+while IFS='|' read -r campo valor; do
+  if saida="$(docker exec "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres \
+      -c "$(agente "UPDATE public.profiles SET $campo = $valor WHERE id = '$P_AGENTE';")" 2>&1)"; then
+    fail "C4 a pessoa conseguiu mudar o proprio $campo"
+  fi
+  printf '[PASS] C4 a pessoa nao muda o proprio %s\n' "$campo"
+done <<'CASOS'
+role|'admin'
+access_level|'full'
+permissions|'{"x": true}'
+is_active|false
+can_download|true
+max_chats|99
+session_invalidated_at|now()
+department|'Diretoria'
+department_id|gen_random_uuid()
+email|'outro@exemplo.com'
+job_title|'Diretor'
+nickname|'x'
+created_at|'2000-01-01'
+id|gen_random_uuid()
+user_id|gen_random_uuid()
+CASOS
+expect_value 'C4 nada mudou no perfil' "$antes" "SELECT to_jsonb(p) - 'updated_at' FROM public.profiles p WHERE id = '$P_AGENTE'"
+expect_erro 'C5 junto com um campo livre, o protegido continua recusado' \
+  "$(agente "UPDATE public.profiles SET name = 'ok', role = 'admin' WHERE id = '$P_AGENTE';")" 'ERROR'
+expect_erro 'C6 supervisor nao vira administrador' \
+  "$(supervisor "UPDATE public.profiles SET role = 'admin' WHERE id = '$P_SUPER';")" 'Only administrators can modify role'
+expect_erro 'C7 supervisor nao desativa conta' \
+  "$(supervisor "UPDATE public.profiles SET is_active = false WHERE id = '$P_AGENTE';")" 'Only administrators can activate or deactivate'
+expect_value 'C8 administrador edita, desativa e reativa conta' '1|1' \
+  "$(admin "UPDATE public.profiles SET name = 'Novo', email = 'a@exemplo.com', job_title = 'Vendas', nickname = 'n', is_active = false WHERE id = '$P_AGENTE'; UPDATE public.profiles SET is_active = true WHERE id = '$P_AGENTE'; SELECT count(*) FILTER (WHERE name = 'Novo') || '|' || count(*) FILTER (WHERE is_active) FROM public.profiles WHERE id = '$P_AGENTE'")"
+expect_value 'C9 funcao do banco nao passa pelo gatilho novo' 'pela funcao' \
+  "$(agente "SELECT public.muda_nome_por_funcao('pela funcao'); SELECT nickname FROM public.profiles WHERE id = '$P_AGENTE'")"
+expect_value 'C10 servidor grava como antes' '1' \
+  "SET ROLE service_role; WITH u AS (UPDATE public.profiles SET email = 'b@exemplo.com' WHERE id = '$P_AGENTE' RETURNING 1) SELECT count(*) FROM u"
 
 printf '\n[OK] contrato de ativar/desativar perfil (admin-only) e a trilha de privilegio verificados\n'
