@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
+import { ACTION_TYPES } from '@/components/automations/automationConstants';
 
 /**
  * Histórico de execução das automações (`public.automation_executions`).
@@ -48,13 +49,26 @@ export function listaDeAcoes(valor: Json): string[] {
   return valor.filter((item): item is string => typeof item === 'string');
 }
 
+/**
+ * Separa `send_message:<uuid>` em rotulo em pt-BR ("Enviar Mensagem") e o
+ * detalhe que veio do banco. Tipo desconhecido mantem o texto cru: o historico
+ * nao pode esconder uma acao que a automacao registrou.
+ */
+export function descreverAcao(entrada: string): { rotulo: string; detalhe: string } {
+  const separador = entrada.indexOf(':');
+  const tipo = separador === -1 ? entrada : entrada.slice(0, separador);
+  const detalhe = separador === -1 ? '' : entrada.slice(separador + 1).trim();
+  const conhecida = ACTION_TYPES.find((acao) => acao.type === tipo);
+  return { rotulo: conhecida?.label ?? tipo, detalhe };
+}
+
 export function useAutomationExecutions(automationId?: string) {
   const { data = [], isLoading, isError, error, refetch, isFetching } = useQuery({
     queryKey: ['automation-executions', automationId ?? 'todas'],
     queryFn: async () => {
       let consulta = supabase
         .from('automation_executions')
-        .select('id, automation_id, contact_id, trigger_type, event_key, matched_keyword, actions_planned, actions_applied, actions_skipped, error, created_at')
+        .select('*, contact:contacts(name, phone)')
         .order('created_at', { ascending: false })
         .limit(AUTOMATION_EXECUTIONS_LIMIT);
 
