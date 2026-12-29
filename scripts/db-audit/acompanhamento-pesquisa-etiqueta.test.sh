@@ -176,8 +176,6 @@ etiqueta 'etiqueta retirada antes da rotina nao dispara' "$atende" authenticated
 etiqueta 'acao que falha avisa quem pos a etiqueta' "$atende" authenticated falha false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
 etiqueta 'automacao que quebra avisa e nao trava a fila' "$atende" authenticated para false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
 passos() { # $1=rotulo $2=pessoa $3=papel $4=etiqueta $5=passos $6=esperado [$7=atendente]
-  # Cada caso comeca com a fila vazia: pendencia de caso anterior nao pode ser drnenada por ele.
-  psql_in -c "UPDATE public.automation_tag_events SET processed_at = now(), error = 'de outro caso' WHERE processed_at IS NULL" >/dev/null
   confere "$1" "$6" "SELECT public.passos('$2', '$3', '$4', '$5', ${7:-'aa000000-0000-0000-0000-000000000001'})"
 }
 if psql_in -c "SET ROLE authenticated; SELECT public.contact_conversation_key(gen_random_uuid())" >/dev/null 2>&1; then fail 'pessoa logada nao deveria executar contact_conversation_key'; fi
@@ -227,7 +225,6 @@ BEGIN
     COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text), '-'));
 END $$;
 SQL
-
 passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
 passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
 passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
