@@ -1,6 +1,6 @@
 # Auditoria DBA — Onda 3 (a1-db)
 Banco canônico de produção ref `tnnnlkbymytvtqngbbqh` — consultas SOMENTE SELECT via gateway MCP (`db_query`).
-Repo de referência (somente leitura): `/home/joaquim_ataides/projetos/Zapp_Web_V2`, `origin/main` = `92e884ee`.
+Repo de referência (somente leitura): `~/projetos/Zapp_Web_V2`, `origin/main` = `92e884ee`.
 Hora do banco no encerramento: `2026-09-30T18:21:09Z` (~15:21 -03:00).
 
 > **AVISO DE ESTADO MUTÁVEL (CRÍTICO PARA A LEITURA DESTE RELATÓRIO):** o banco de produção **mudou durante a auditoria**. A migration `20260930300000` (`multiplix_guards_fail_closed`, commit `9845569d`, PR #1267) **NÃO existia no ledger no início** e **foi aplicada no meio da auditoria**. Isso inverte o resultado do item 3 e do item 4. As duas medições (antes/depois) estão coladas abaixo com a saída crua de cada momento.

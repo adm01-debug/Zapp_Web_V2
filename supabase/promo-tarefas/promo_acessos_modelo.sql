@@ -40,7 +40,7 @@ create table if not exists public.acesso_usuario (
   valido_ate      timestamptz,
   departamento_id text,
   time_id         text,
-  chefe_id        uuid,                                   -- pessoa do chefe (DP); sem FK, ver abaixo
+  chefe_id        uuid,                                   -- pessoa do chefe (DP); FK no bloco 2
   cargo_id        text,
   situacao        text,
   dp_atualizado_em timestamptz,
@@ -93,22 +93,42 @@ create unique index if not exists acesso_usuario_colaborador_uidx
 create index if not exists acesso_usuario_time_idx on public.acesso_usuario (time_id);
 create index if not exists acesso_usuario_dp_idx   on public.acesso_usuario (dp_colaborador_id);
 create index if not exists acesso_usuario_chefe_idx on public.acesso_usuario (chefe_id);
--- A conta do login tem de ter um unico dono, que e o que o PostgREST/RLS espera: `user_id`
--- e unico e e a conta. `auth_user_id` continua sendo o nome do desenho do E031.
+-- A conta do login tem de ser a PK que o PostgREST/RLS espera (`id`); alem disso a
+-- FK do chefe precisa de um unico dono. `user_id` cobre os dois: e unico e e a
+-- conta. `auth_user_id` continua sendo o nome do desenho do E031.
 create unique index if not exists acesso_usuario_conta_uidx
   on public.acesso_usuario (coalesce(user_id, auth_user_id))
   where coalesce(user_id, auth_user_id) is not null;
 -- Uma pessoa = uma linha. Sem isto, dois UPDATE do DP criam duas linhas da mesma
 -- pessoa e a permissao passa a depender da ordem da consulta.
 
--- `chefe_id` guarda a PESSOA do chefe (`colaborador_id`), nao a conta: e o que o DP entrega
--- e o que `tarefas_pode` / `tarefas_pode_mudar_prazo` comparam. A conta do chefe se resolve
--- por `acesso_usuario.user_id where colaborador_id = chefe_id`.
--- SEM chave estrangeira (0.23.1): os avisos do DP nao vem em ordem de hierarquia. Com ela
--- (mesmo NOT VALID, que confere linha nova), o aviso de quem tem chefe ainda fora do espelho
--- falhava inteiro, e com ele cargo, departamento e situacao. Chefe que ainda nao chegou fica
--- so anotado: `tarefas_disponivel` diz que nao ha a quem entregar e a tarefa vai para a fila.
-alter table public.acesso_usuario drop constraint if exists acesso_usuario_chefe_fk;
+-- FK do chefe: aponta para a PESSOA (`colaborador_id`), nao para a conta. E o que
+-- o DP entrega no evento `colaborador.atualizado` (o chefe de alguem sempre foi id de
+-- colaborador) e o que `tarefas_pode` / `tarefas_pode_mudar_prazo` comparam. A conta
+-- do chefe se resolve por `acesso_usuario.user_id where colaborador_id = chefe_id`.
+-- A FK e NOT VALID + validacao separada: banco antigo pode ter chefe apontando para
+-- pessoa que ainda nao tem linha aqui, e isso nao pode derrubar a aplicacao do modelo.
+do $$
+begin
+  if to_regclass('public.acesso_usuario') is null then
+    return;
+  end if;
+  if not exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'acesso_usuario'
+                    and column_name in ('chefe_id', 'colaborador_id')
+                  having count(*) = 2) then
+    return;
+  end if;
+  if not exists (select 1 from pg_constraint
+                  where conrelid = 'public.acesso_usuario'::regclass
+                    and conname = 'acesso_usuario_chefe_fk') then
+    alter table public.acesso_usuario
+      add constraint acesso_usuario_chefe_fk
+      foreign key (chefe_id) references public.acesso_usuario (colaborador_id)
+      not valid;
+  end if;
+end
+$$;
 
 -- Papel por SISTEMA (colaborador_id = pessoa). Um colaborador pode ter papeis
 -- diferentes em sistemas diferentes; `ativo` + `valido_ate` recortam no tempo e
@@ -383,26 +403,6 @@ grant all on public.acesso_usuario, public.acesso_papeis, public.acesso_delegaca
   public.acesso_auditoria to service_role;
 grant usage on sequence public.acesso_auditoria_id_seq to service_role;
 
--- Time de quem esta logado, para a policy abaixo. A policy lia a propria tabela e o
--- Postgres recusa ("infinite recursion detected in policy"): nenhum usuario logado
--- conseguia ler acesso_usuario, nem a propria linha (0.23.0).
-create or replace function public.acesso_meu_time_id()
-returns text
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select u.time_id
-    from public.acesso_usuario u
-   where (u.user_id = auth.uid() or u.auth_user_id = auth.uid())
-     and u.ativo
-     and (u.valido_ate is null or u.valido_ate > now())
-   limit 1
-$$;
-revoke all on function public.acesso_meu_time_id() from public, anon;
-grant execute on function public.acesso_meu_time_id() to authenticated, service_role;
-
 -- acesso_usuario: vejo a minha linha; vejo tambem as linhas dos meus colegas de
 -- time (a fila sem dono precisa saber quem e quem), mas so leitura.
 drop policy if exists acesso_usuario_ler_proprio on public.acesso_usuario;
@@ -414,7 +414,10 @@ drop policy if exists acesso_usuario_ler_time on public.acesso_usuario;
 create policy acesso_usuario_ler_time on public.acesso_usuario
   for select to authenticated
   using (
-    time_id is not null and time_id = public.acesso_meu_time_id()
+    time_id is not null
+    and time_id = (select x.time_id from public.acesso_usuario x
+                    where x.user_id = auth.uid() or x.auth_user_id = auth.uid()
+                    limit 1)
   );
 
 -- O app atualiza apenas contato proprio (email/apelido do perfil); ativo, papel,

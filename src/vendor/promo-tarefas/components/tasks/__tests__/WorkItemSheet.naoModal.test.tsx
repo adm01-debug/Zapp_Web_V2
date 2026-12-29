@@ -23,8 +23,10 @@ import type { WorkItem } from '../../../hooks/tasks/workItem.types';
 const matchMediaOriginal = window.matchMedia;
 
 /** O `useNarrowViewport` (max-width: 767px) é a única resposta de ambiente aqui. */
+// `Object.defineProperty` porque no Estoki o setup já definiu `matchMedia`
+// (não configurável); atribuição direta seria ignorada em silêncio.
 function telaDe(narrow: boolean) {
-  window.matchMedia = ((query: string) => ({
+  const mq = ((query: string) => ({
     matches: narrow && query.includes('max-width: 767px'),
     media: query,
     onchange: null,
@@ -34,6 +36,7 @@ function telaDe(narrow: boolean) {
     removeEventListener: () => {},
     dispatchEvent: () => false,
   })) as unknown as typeof window.matchMedia;
+  Object.defineProperty(window, "matchMedia", { writable: true, configurable: true, value: mq });
 }
 
 beforeEach(() => {
@@ -93,8 +96,10 @@ function props(over: Record<string, unknown> = {}) {
 const umTick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 /** O overlay do Sheet é o que existe SÓ no modo modal. */
+// O host do Estoki pinta o véu do Sheet com `bg-black/80` (o host de teste do
+// kit usava `bg-background/80`); os dois seletores cobrem os dois hosts.
 function overlay(): HTMLElement | null {
-  return document.querySelector('[class*="bg-background/80"]');
+  return document.querySelector('[class*="bg-background/80"], [class*="bg-black/80"]');
 }
 
 describe('WorkItemSheet — etapas 145–146 (painel não modal e largura lembrada)', () => {
@@ -129,7 +134,6 @@ describe('WorkItemSheet — etapas 145–146 (painel não modal e largura lembra
     expect(p.onOpenChange).not.toHaveBeenCalledWith(false);
     // Nem com edição pendente: sem overlay não há "clicar fora" que descarte.
     fireEvent.change(screen.getByTestId('sheet-titulo'), { target: { value: 'Outro título' } });
-    await umTick();
     fireEvent.pointerDown(document.body, { button: 0 });
     fireEvent.click(document.body);
     expect(screen.queryByTestId('sheet-descartar')).toBeNull();
@@ -183,7 +187,10 @@ describe('WorkItemSheet — etapas 145–146 (painel não modal e largura lembra
     fireEvent.change(screen.getByTestId('sheet-titulo'), { target: { value: 'Outro título' } });
     await umTick();
     fireEvent.pointerDown(fundo as HTMLElement, { button: 0 });
+    // Clique fora é assíncrono no Radix (o `click` chega depois do `pointerdown`
+    // e a proteção só abre a confirmação depois do próximo tick).
     fireEvent.click(fundo as HTMLElement);
+    await umTick();
 
     expect(screen.getByTestId('sheet-descartar')).toHaveTextContent('Descartar alterações?');
     expect(p.onOpenChange).not.toHaveBeenCalledWith(false);

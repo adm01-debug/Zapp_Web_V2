@@ -9,7 +9,7 @@ criada sem justificativa**.
 
 | Item | Valor |
 |---|---|
-| Repositório lido (somente leitura) | `/home/joaquim_ataides/projetos/Zapp_Web_V2` |
+| Repositório lido (somente leitura) | `~/projetos/Zapp_Web_V2` |
 | Referência congelada do Bloco 01 | `0ab84095d34548124d0feefb6cdec0dedda7c5fe` (ver `IA-001`) |
 | Banco de produção | **não consultado** (nenhuma query; só código, migrations e docs) |
 | Comandos proibidos | nenhum `git`, `supabase` CLI ou chamada de rede foi executado |

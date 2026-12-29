@@ -139,8 +139,9 @@ node --test scripts/ci/dashboard-readme-drift.unit.mjs
 
 ## Resultado dos jobs obrigatórios
 
-`ci-gate.unit.mjs` executa o Bash real do `ci-gate` com resultados sintéticos dospete jobs obrigatórios. O gate exige `success`; em PR draft, aceita somente os
-skips já previstos de `unit-tests` e `build`, indicando validação parcial.
+`ci-gate.unit.mjs` executa o Bash real do `ci-gate` com resultados sintéticos dospete jobs obrigatórios. O gate exige `success`; em PR draft, os skips
+previstos de `unit-tests` e `build` contam como validação parcial e também reprovam:
+o commit é o mesmo ao sair do draft, e um verde parcial valeria até a nova rodada começar.
 Falhas, cancelamentos e resultados ausentes ou inesperados continuam bloqueantes.
 O teste requer Bash, não usa rede ou secrets e já integra o glob Node da CI.
 

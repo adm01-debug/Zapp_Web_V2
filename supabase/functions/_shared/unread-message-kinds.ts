@@ -56,9 +56,9 @@ export function openEnvelopes(message: Record<string, unknown> | undefined): Rec
   let node = message;
   for (let depth = 0; depth < 6 && node; depth += 1) {
     const current: Record<string, unknown> = node;
-    const name = Object.keys(current).find((key) =>
-      key !== KEEP_CLOSED && !TECHNICAL_NODES.has(key) && isRecord(current[key]) &&
-      isRecord((current[key] as Record<string, unknown>).message)
+    const name = Object.keys(current).find((nodeName) =>
+      nodeName !== KEEP_CLOSED && !TECHNICAL_NODES.has(nodeName) && isRecord(current[nodeName]) &&
+      isRecord((current[nodeName] as Record<string, unknown>).message)
     );
     if (!name) break;
     const { [name]: envelope, ...siblings } = current;
@@ -146,7 +146,7 @@ function compact(value: unknown, depth = 0): unknown {
   if (depth > 12) return "[…]";
   if (Array.isArray(value)) return value.length > 200 ? `[${value.length} itens]` : value.map((item) => compact(item, depth + 1));
   return Object.fromEntries(
-    Object.entries(value).filter(([key]) => key !== "base64").map(([key, item]) => [key, compact(item, depth + 1)]),
+    Object.entries(value).filter(([field]) => field !== "base64").map(([field, item]) => [field, compact(item, depth + 1)]),
   );
 }
 

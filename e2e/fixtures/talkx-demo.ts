@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page, Route } from '@playwright/test';
+import { fecharRedeReal } from './rede-fechada';
 import { SUPABASE_URL, SUPABASE_STORAGE_KEY } from './supabase-env';
 
 /**
@@ -337,6 +338,8 @@ const FAKE_SESSION = {
 };
 
 export async function installFakeSession(page: Page) {
+  // Token sem assinatura nunca vai à produção: o que a spec não simular para na trava.
+  await fecharRedeReal(page.context());
   await page.addInitScript(
     ({ storageKey, session, themeKey, onboardingKey }) => {
       localStorage.setItem(storageKey, JSON.stringify(session));

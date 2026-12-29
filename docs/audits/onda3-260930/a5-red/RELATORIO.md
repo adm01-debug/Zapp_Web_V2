@@ -1,7 +1,7 @@
 # A5 — RED TEAM DE NÚMEROS (Onda 3 / Multiplix guards)
 
 **Alvo:** afirmações que o coordenador pretende publicar sobre o PR #1314 (`20260930300000_multiplix_guards_fail_closed`).
-**Repositório (referência, somente leitura):** `/home/joaquim_ataides/projetos/Zapp_Web_V2` — `git fetch origin -q` antes de cada verificação.
+**Repositório (referência, somente leitura):** `~/projetos/Zapp_Web_V2` — `git fetch origin -q` antes de cada verificação.
 **`origin/main` no MOMENTO DA AUDITORIA:** começou em `d3ed11cba198bbdaa96b12c08145aa84c12ae7f0` e avançou para **`3393b540c8eff4f12fe73ed0eff42e789584cff1`** (`fix(ci): fila de deploy de edge por funcao (#1315)`) durante a janela. **Todos os números abaixo foram RE-CHECADOS em `3393b540` e não mudaram** (o PR #1315 só altera CI; nenhuma migration nova além das listadas).
 **Banco canônico:** `tnnnlkbymytvtqngbbqh`, somente leitura via `python3 ~/projetos/mcp-clone-bwwbey/zapp_db.py`.
 **Método:** `git grep`/`git ls-tree`/`git log` em `origin/main`; catálogo via `pg_proc`/`pg_policies`/`pg_trigger`/`cron.job`/`supabase_migrations.schema_migrations`.
@@ -263,7 +263,7 @@ python3 zapp_db.py "SELECT proname, chk('is_team_conversation_member'), chk('tea
 
 ### Falhas de infraestrutura que atrapalharam esta auditoria
 1. **CWD padrão do terminal quebrado.** Toda chamada `terminal` sem `workdir` explícito falhava com
-   `bash: line 4: cd: \wsl.localhost\Ubuntu-24.04\home\joaquim_ataides\projetos: No such file or directory` (exit 126), antes de executar o comando. Contornado passando `workdir=/…` em **todas** as chamadas. Se outro agente da onda não souber disso, ele "não consegue rodar nada" e pode reportar NÃO VERIFICÁVEL por engano.
+   `bash: line 4: cd: \wsl.localhost\<distribuição>\home\<usuário>\projetos: No such file or directory` (exit 126), antes de executar o comando. Contornado passando `workdir=/…` em **todas** as chamadas. Se outro agente da onda não souber disso, ele "não consegue rodar nada" e pode reportar NÃO VERIFICÁVEL por engano.
 2. **Guard bloqueia redirecionamento com `cd` no repo de referência.** `cd ~/projetos/Zapp_Web_V2 && … > /sandbox/arquivo` disparou `HERMES-GUARD: escrever em ~/projetos/<Projeto> é proibido`, mesmo com o destino fora do repo. Contornado rodando com `workdir` no sandbox e `git -C <repo>`.
 3. **Gateway MCP trunca a resposta em 4000 bytes.** `db_query` com `string_agg`/`prosrc` grandes volta cortado e o JSON não parseia; foi preciso quebrar em consultas menores (por função). Não é bloqueio, mas custa rodadas.
 

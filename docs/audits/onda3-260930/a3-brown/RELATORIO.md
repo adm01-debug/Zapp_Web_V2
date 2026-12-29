@@ -1,6 +1,6 @@
 # Auditoria Onda 3 — a3-brown (consumidores / over-closing / brownfield)
 
-- Ref (somente leitura): `/home/joaquim_ataides/projetos/Zapp_Web_V2` — `git fetch origin -q` feito; `origin/main = 92e884eef21d86ec05ba5659feb8e63c4f2799f4` (2026-09-30 14:56 -0300, alvo confirmado = 92e884ee).
+- Ref (somente leitura): `~/projetos/Zapp_Web_V2` — `git fetch origin -q` feito; `origin/main = 92e884eef21d86ec05ba5659feb8e63c4f2799f4` (2026-09-30 14:56 -0300, alvo confirmado = 92e884ee).
 - Banco canônico (ref `tnnnlkbymytvtqngbbqh`) lido somente-SELECT via `zapp_db.py`.
 - PRs: #1309 (MERGED, mergeCommit b4581381) fix #1265 reação cross-team; #1313 (MERGED, 9d37567e) fix #1266 RPC ambígua + recursão da policy; #1314 (OPEN, head `hermes/multiplix-guards-fail-closed-26093014476657`, MERGEABLE) fix #1267 guards Multiplix fail-closed.
 - Não usei sandbox separado: `git grep -n <token> origin/main -- <path>` e `git show origin/main:<path>` leem o objeto direto, sem checkout e sem escrever em `~/projetos` (proibição respeitada).
