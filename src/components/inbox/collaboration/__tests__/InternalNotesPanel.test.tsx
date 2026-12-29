@@ -23,7 +23,10 @@ vi.mock('@/integrations/supabase/client', () => ({
       }
       return {
         select: () => ({
-          eq: () => ({ order: () => ({ limit: async () => ({ data: db.notes, error: db.notesError }) }) }),
+          // `.is('deleted_at', null)` filtra a nota arquivada (Audit ZAPP-18).
+          eq: () => ({
+            is: () => ({ order: () => ({ limit: async () => ({ data: db.notes, error: db.notesError }) }) }),
+          }),
         }),
         insert: (row: Record<string, unknown>) => {
           db.insertSpy(row);

@@ -46,6 +46,7 @@ vi.mock('@/integrations/supabase/client', () => {
       return q;
     });
     q.in = vi.fn(() => q);
+    q.is = vi.fn(() => q);
     q.range = vi.fn(() => q);
     // PostgREST: ordena primeiro, corta no limite depois.
     q.order = vi.fn((col: string, opts?: { ascending?: boolean }) => {
