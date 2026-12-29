@@ -8486,6 +8486,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-acompanhamento-pesquisa-etiqueta",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-73aa3757da0c4355",
       "kind": "legacy",
       "files": [
