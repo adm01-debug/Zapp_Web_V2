@@ -213,6 +213,8 @@ BEGIN
       WHEN 'N' THEN
         INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions)
         VALUES ('nova', true, 'tag_added', jsonb_build_object('tag_id', p_tag), '[{"type":"send_message","config":{"message":"Nova"}}]');
+      ELSE
+        CONTINUE; -- o split devolve um item a menos (o separador engole o ultimo); so E, F, R e N contam.
     END CASE;
     -- Servidor assume: a etiqueta posta por pessoa roda na rotina depois de sair do JWT dela.
     PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
