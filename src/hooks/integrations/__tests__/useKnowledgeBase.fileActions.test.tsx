@@ -11,10 +11,11 @@ import { renderHook, act } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
-  deleteEq: vi.fn(),
-  deleteTabela: vi.fn(),
+  updateEq: vi.fn(),
+  updateIs: vi.fn(),
+  updateResult: vi.fn(),
   invalidateQueries: vi.fn(),
-  deleteResult: vi.fn(),
+
   invoke: vi.fn(),
   remove: vi.fn(),
   createSignedUrl: vi.fn(),
@@ -43,28 +44,43 @@ import { useKnowledgeBase } from '../useKnowledgeBase';
 
 const OBJETO = 'https://projeto.supabase.co/storage/v1/object/public/whatsapp-media/kb/1_manual.md';
 
-/** Monta as tabelas que o hook usa: artigos vazios + `knowledge_base_files`. */
+/**
+ * Monta as tabelas que o hook usa: artigos vazios + `knowledge_base_files`.
+ * Desde o lote de arquivamento (#4631) excluir é ARQUIVAR: o hook lê a linha
+ * (select ... maybeSingle) e grava `deleted_at`/`deleted_by` por `update`,
+ * conferindo as linhas atingidas com `.select('id')`.
+ */
 function montarTabelas(opts: {
   row?: { id: string; file_url: string; article_id?: string | null } | null;
   readError?: { message: string } | null;
 } = {}) {
-  mocks.from.mockImplementation((table: string) => {
-    const remover = () => ({
+  const update = () => {
+    const filtro = {
       eq: (coluna: string, valor: string) => {
-        mocks.deleteTabela(table);
-        mocks.deleteEq(coluna, valor);
-        return { select: () => mocks.deleteResult() };
+        mocks.updateEq(coluna, valor);
+        return filtro;
       },
-    });
+      is: (coluna: string, valor: unknown) => {
+        mocks.updateIs(coluna, valor);
+        return filtro;
+      },
+      select: () => mocks.updateResult(),
+    };
+    return filtro;
+  };
+  mocks.from.mockImplementation((table: string) => {
     if (table !== 'knowledge_base_files') {
-      return { select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }), delete: remover };
+      return {
+        select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }),
+        update,
+      };
     }
     return {
       select: () => ({
         order: () => Promise.resolve({ data: [], error: null }),
         eq: () => ({ maybeSingle: () => Promise.resolve({ data: opts.row ?? null, error: opts.readError ?? null }) }),
       }),
-      delete: remover,
+      update,
     };
   });
 }
@@ -72,8 +88,7 @@ function montarTabelas(opts: {
 beforeEach(() => {
   vi.clearAllMocks();
   montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO } });
-  mocks.deleteResult.mockResolvedValue({ data: [{ id: 'arquivo-1' }], error: null });
-  mocks.remove.mockResolvedValue({ error: null });
+  mocks.updateResult.mockResolvedValue({ data: [{ id: 'arquivo-1' }], error: null });
 });
 
 describe('useKnowledgeBase.deleteFile — linha + objeto, só o permitido', () => {
