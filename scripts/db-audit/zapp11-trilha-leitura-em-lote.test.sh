@@ -96,10 +96,10 @@ done
 # Esqueleto mínimo: papéis reais, auth.uid(), is_admin_or_supervisor e as tabelas
 # do achado (só o suficiente para exercitar a migration real).
 docker exec -i "$pg_name" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres >/dev/null <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
-CREATE ROLE authenticator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD 'zapp11_test_only';
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticator') then create role authenticator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD 'zapp11_test_only'; end if; end $guard$;
 GRANT anon, authenticated, service_role TO authenticator;
 CREATE SCHEMA auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$

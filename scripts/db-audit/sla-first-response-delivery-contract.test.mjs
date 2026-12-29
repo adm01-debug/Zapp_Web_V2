@@ -353,7 +353,7 @@ ALTER TABLE public.contacts ADD COLUMN phone text, ADD COLUMN conversation_statu
   ADD COLUMN deleted_at timestamptz;
 ALTER TABLE public.messages ADD COLUMN whatsapp_group_id uuid, ADD COLUMN is_deleted boolean DEFAULT false;
 CREATE TABLE public.whatsapp_groups (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), group_id text);
-CREATE ROLE anon; CREATE ROLE authenticated;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end $guard$; end if; end $guard$; end if; end $guard$; do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end $guard$; end if; end $guard$; end if; end $guard$;
 INSERT INTO public.whatsapp_groups (group_id) VALUES ('5511900000004@g.us');
 INSERT INTO public.contacts (id, phone) SELECT ('55555555-5555-5555-5555-55555555555' || g)::uuid, '551190000000' || g
   FROM generate_series(1, 8) g;

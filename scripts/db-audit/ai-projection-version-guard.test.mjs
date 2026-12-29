@@ -132,8 +132,8 @@ const RESET = `DELETE FROM public.conversation_analyses WHERE contact_id='${CONT
 UPDATE public.contacts SET ai_sentiment=null, ai_priority=null, ai_projection_updated_at=null, ai_projection_analysis_id=null WHERE id='${CONTATO}';`;
 
 const PRE_SQL = `
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 -- Superfície mínima fiel ao banco real: as migrations aplicadas em seguida

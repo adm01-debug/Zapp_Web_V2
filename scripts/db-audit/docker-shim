@@ -108,7 +108,11 @@ _remover_container_sem_estado() {
   # would hit roles the *next* contract already created -- `DROP ROLE IF EXISTS
   # anon CASCADE` does not care that `anon` was rebuilt.
   for role in "${_REMOVER_ROLES_FIXTURE[@]}"; do
-    _svc -d postgres -c "DROP ROLE IF EXISTS \"$role\" CASCADE;" >/dev/null 2>&1 || continue
+    # `DROP ROLE ... CASCADE` nao existe na gramatica do PostgreSQL — a sentenca
+    # inteira falhava em silencio e a role ficava no cluster compartilhado. O
+    # que precisa ser solto antes sao os objetos que ela possui e os privilegios
+    # que ela recebeu: `DROP OWNED`/`REASSIGN OWNED` fazem isso.
+    _svc -d postgres -c "DO \$\$ BEGIN IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '$role') THEN EXECUTE 'REASSIGN OWNED BY \"$role\" TO postgres'; EXECUTE 'DROP OWNED BY \"$role\"'; EXECUTE 'DROP ROLE \"$role\"'; END IF; END \$\$;" >/dev/null 2>&1 || continue
     # `$RELEASED` sits OUTSIDE `$STATE`: the owner's cleanup wipes
     # `$STATE/<name>.*`, and a memory kept there would be erased with it.
     # `DOCKER_SHIM_STATE_DIR` is pinned to an empty string instead of inheriting

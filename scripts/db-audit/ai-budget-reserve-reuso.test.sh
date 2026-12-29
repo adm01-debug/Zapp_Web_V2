@@ -77,7 +77,7 @@ docker run -d --name "$container_name" -e POSTGRES_PASSWORD=postgres "$postgres_
 wait_for_postgres || { docker logs "$container_name" 2>&1 | tail -20; fail "Postgres descartavel nao subiu"; }
 
 # Papéis do Supabase usados pelos grants das migrations.
-psql_sql "create role anon; create role authenticated; create role service_role;"
+psql_sql "do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end $guard$; end if; end $guard$; do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end $guard$; end if; end $guard$; do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end $guard$; end if; end $guard$;"
 # pg_cron nao existe no Postgres descartavel: stub do schema/funcao usada pela migration de rate limit.
 psql_sql "create schema if not exists cron; create or replace function cron.schedule(text, text, text) returns bigint language sql as \$\$ select 1::bigint \$\$;"
 

@@ -67,6 +67,12 @@ vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
 }));
 
 import MultiplixView from '@/components/multiplix/MultiplixView';
+// O painel de vozes consulta a edge `multiplix-voices` (React Query): aqui ele
+// nao e o objeto do teste e sem provider quebraria a arvore.
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({
+  MultiplixVoicesPanel: () => null,
+}));
+
 
 async function selecionarEmpresaA() {
   fireEvent.change(screen.getByLabelText('Buscar por nome'), { target: { value: 'a' } });

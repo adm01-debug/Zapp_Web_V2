@@ -75,6 +75,12 @@ vi.mock('@/components/multiplix/MultiplixMonitor', () => ({
 // composição passou para a região 02 da própria tela).
 
 import MultiplixView from '@/components/multiplix/MultiplixView';
+// O painel de vozes consulta a edge `multiplix-voices` (React Query): aqui ele
+// nao e o objeto do teste e sem provider quebraria a arvore.
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({
+  MultiplixVoicesPanel: () => null,
+}));
+
 
 // EVO-2: o componente consulta a pressao de contato no servidor; aqui nao ha
 // QueryClient nem RPC, entao o hook entra vazio (nenhuma empresa acionada).

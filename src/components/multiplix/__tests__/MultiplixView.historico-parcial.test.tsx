@@ -51,6 +51,12 @@ vi.mock('@/components/multiplix/MultiplixMonitor', () => ({ MultiplixMonitor: ()
 vi.mock('@/components/multiplix/MultiplixComposerDialog', () => ({ MultiplixComposerDialog: () => null }));
 
 import MultiplixView from '@/components/multiplix/MultiplixView';
+// O painel de vozes consulta a edge `multiplix-voices` (React Query): aqui ele
+// nao e o objeto do teste e sem provider quebraria a arvore.
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({
+  MultiplixVoicesPanel: () => null,
+}));
+
 
 /** Total EXATO do servidor (o `meta.total` do `dispatch.list`). */
 const HISTORY_TOTAL = 137;

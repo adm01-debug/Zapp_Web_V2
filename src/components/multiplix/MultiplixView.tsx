@@ -32,6 +32,7 @@ import { MultiplixReviewPanel } from './MultiplixReviewPanel';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
 import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
+import { MultiplixVoicesPanel } from './MultiplixVoicesPanel';
 
 const DISPATCH_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'warning' | 'info' | 'violet' | 'muted' }> = {
   draft: { label: 'Rascunho', tone: 'muted' },
@@ -850,6 +851,10 @@ export default function MultiplixView() {
         title="Multiplix"
         subtitle="Envio em massa para fornecedores, transportadoras e clientes"
       />
+
+      {/* F64/F65 — a edge `multiplix-voices` existia sem tela: o operador nao
+          tinha como ver para quais vozes tem permissao nem ouvir a previa. */}
+      <MultiplixVoicesPanel />
 
       {historyRows.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-4">
