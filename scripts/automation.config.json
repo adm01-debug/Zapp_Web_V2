@@ -11590,6 +11590,23 @@
         "manual"
       ],
       "reason": "Recorta uma parte de uma migration de lote para os testes de contrato; so le arquivo do repositorio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "recuperar-midia-do-arquivo",
+      "kind": "legacy",
+      "files": [
+        "scripts/midia/importar-do-arquivo.mjs",
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Devolve a mensagem o arquivo que nao foi guardado, a partir de uma copia local; sem --enviar so confere o disco. O teste roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher nao executa a gravacao."
     }
   ],
   "ci": [
