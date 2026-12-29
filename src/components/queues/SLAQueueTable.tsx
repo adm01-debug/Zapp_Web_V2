@@ -1,18 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Timer, MessageSquare } from 'lucide-react';
+import { MessageSquare, RefreshCw, Timer } from 'lucide-react';
 import { getRateBadge } from './slaRateBadge';
-
-interface QueueData {
-  queueId: string;
-  queueName: string;
-  overallRate: number;
-  firstResponse: { rate: number; onTime: number; total: number; pending: number };
-}
+import type { QueueSLARow } from '@/hooks/sla/useSLAByQueue';
 
 interface SLAQueueTableProps {
-  queues: QueueData[];
+  queues?: QueueSLARow[];
+  loading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
 /**
@@ -22,8 +19,11 @@ interface SLAQueueTableProps {
  * mas nenhuma tela consumia: o painel só mostrava o eixo agente. A fila exibida
  * aqui é a que estava com a conversa quando a primeira resposta saiu, não a fila
  * atual do contato — por isso a contagem pode divergir de "conversas por fila".
+ *
+ * Fila só com conversas ainda sem resposta não tem amostra: mostrar 0% nela
+ * faria parecer descumprimento de prazo o que é apenas falta de desfecho.
  */
-export function SLAQueueTable({ queues = [] }: Partial<SLAQueueTableProps> = {}) {
+export function SLAQueueTable({ queues = [], loading = false, isError = false, onRetry }: SLAQueueTableProps) {
   return (
     <Card className="rounded-2xl shadow-sm">
       <CardHeader>
@@ -33,7 +33,28 @@ export function SLAQueueTable({ queues = [] }: Partial<SLAQueueTableProps> = {})
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {queues.length === 0 ? (
+        {isError ? (
+          <div className="flex flex-col items-center justify-center py-10">
+            <p className="font-medium text-foreground mb-1">Não foi possível ler o SLA por fila</p>
+            <p className="text-sm text-muted-foreground text-center max-w-sm mb-4">
+              A leitura falhou. Os números antigos não substituem os atuais.
+            </p>
+            {onRetry && (
+              <button
+                type="button"
+                onClick={onRetry}
+                className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-md bg-primary text-primary-foreground"
+              >
+                <RefreshCw className="h-4 w-4" />
+                Tentar de novo
+              </button>
+            )}
+          </div>
+        ) : loading ? (
+          <div className="flex flex-col items-center justify-center py-10">
+            <p className="text-sm text-muted-foreground">Carregando SLA por fila…</p>
+          </div>
+        ) : queues.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-10">
             <div className="w-14 h-14 rounded-full bg-muted/50 flex items-center justify-center mb-4">
               <MessageSquare className="w-7 h-7 text-muted-foreground/40" />
@@ -53,27 +74,34 @@ export function SLAQueueTable({ queues = [] }: Partial<SLAQueueTableProps> = {})
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="font-medium truncate">{queue.queueName}</p>
-                    <Badge className={getRateBadge(queue.overallRate)}>{queue.overallRate.toFixed(0)}% SLA</Badge>
+                    {queue.hasSample ? (
+                      <Badge className={getRateBadge(queue.rate)}>{queue.rate.toFixed(0)}% SLA</Badge>
+                    ) : (
+                      <Badge variant="secondary">Sem amostra</Badge>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-x-6 gap-y-1 mt-2 text-sm">
                     <div className="flex items-center gap-2">
                       <Timer className="h-4 w-4 text-info" />
-                      <span className="text-muted-foreground">1ª Resposta:</span>
-                      <span className={queue.firstResponse.rate >= 90 ? 'text-success' : queue.firstResponse.rate >= 70 ? 'text-warning' : 'text-destructive'}>
-                        {queue.firstResponse.rate.toFixed(0)}%
-                      </span>
-                      <span className="text-muted-foreground">({queue.firstResponse.onTime}/{queue.firstResponse.total})</span>
-                    </div>
-                    {queue.firstResponse.pending > 0 && (
                       <span className="text-muted-foreground">
-                        {queue.firstResponse.pending} sem desfecho de 1ª resposta
+                        {queue.hasSample ? `${queue.onTime} de ${queue.evaluated} dentro do prazo` : 'Nenhuma conversa avaliada'}
                       </span>
+                    </div>
+                    {queue.breached > 0 && (
+                      <span className="text-muted-foreground">{queue.breached} fora do prazo</span>
+                    )}
+                    {queue.pending > 0 && (
+                      <span className="text-muted-foreground">{queue.pending} ainda sem resposta</span>
                     )}
                   </div>
                 </div>
 
                 <div className="hidden md:block w-32">
-                  <Progress value={queue.overallRate} aria-label={`Taxa de SLA da fila ${queue.queueName}`} className="h-2" />
+                  <Progress
+                    value={queue.hasSample ? queue.rate : 0}
+                    aria-label={`Taxa de SLA da fila ${queue.queueName}`}
+                    className="h-2"
+                  />
                 </div>
               </div>
             ))}

@@ -30,6 +30,12 @@ vi.mock('@/services/fileSecurityScanner.service', () => ({
   scanFileForSecurity: vi.fn(async () => ({ veredito: 'limpo', liberado: true, motivo: null, analise_id: null })),
 }));
 
+// E028: o ChatPanel lê a identidade do atendente pelo AuthProvider; estes testes
+// montam o painel isolado, então a sessão vem de um dublê fixo.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ profile: { id: 'profile-dono' }, session: null }),
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     // O ChatPanel consome useConversationActions (favoritos/adiamento), que lê o

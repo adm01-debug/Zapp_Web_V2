@@ -49,7 +49,7 @@ describe('useAdminData.handleRoleChange — RPC atômica admin_set_role', () => 
   });
 
   it('chama admin_set_role uma única vez e NÃO usa delete+insert em user_roles', async () => {
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.handleRoleChange('auth-1', 'admin');
     });
@@ -66,7 +66,7 @@ describe('useAdminData.handleRoleChange — RPC atômica admin_set_role', () => 
   it('em erro da RPC anuncia erro, não anuncia sucesso e não refaz o fetch', async () => {
     mockRpc.mockResolvedValue({ data: null, error: { message: 'cannot_demote_last_admin' } });
 
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.handleRoleChange('auth-1', 'agent');
     });
@@ -79,7 +79,7 @@ describe('useAdminData.handleRoleChange — RPC atômica admin_set_role', () => 
   it('em erro da RPC traduz o código para mensagem clara', async () => {
     mockRpc.mockResolvedValue({ data: null, error: { message: 'cannot_demote_self' } });
 
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.handleRoleChange('auth-1', 'agent');
     });
@@ -100,7 +100,7 @@ describe('useAdminData.handleRoleChange — RPC atômica admin_set_role', () => 
       },
     });
 
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.handleRoleChange('auth-1', 'agent');
     });
@@ -114,7 +114,7 @@ describe('useAdminData.handleRoleChange — RPC atômica admin_set_role', () => 
   });
 
   it('em sucesso anuncia o novo papel e refaz o fetch', async () => {
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.handleRoleChange('auth-1', 'admin');
     });

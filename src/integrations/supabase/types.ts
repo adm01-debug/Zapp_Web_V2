@@ -15443,6 +15443,10 @@ export type Database = {
         Returns: undefined
       }
       admin_cron_jobs_permitidos: { Args: never; Returns: string[] }
+      admin_set_user_active: {
+        Args: { _user_id: string; _active: boolean }
+        Returns: undefined
+      }
       admin_inbox_silence: {
         Args: never
         Returns: {

@@ -142,6 +142,7 @@ export function TeamChatView() {
           loading={conversationsLoading}
           currentUserId={user?.id}
           canManageDepartments={podeGerenciarDepartamento}
+          canReadDepartmentChannels={adminDepartamentos === true}
           currentUserName={profile?.name ?? ''}
         />
       </div>

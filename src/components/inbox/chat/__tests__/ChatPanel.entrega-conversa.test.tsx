@@ -7,7 +7,7 @@
  * são os componentes REAIS.
  */
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Conversation, Message } from '@/types/chat';
 
@@ -17,6 +17,12 @@ const rotuloAutoriaDesligado = vi.hoisted(() => () => ({
   agentName: '',
   toggleSignature: vi.fn(),
   applySignature: vi.fn(),
+}));
+
+// E028: o aviso de envio falho passa a olhar o dono da mensagem; aqui o painel
+// roda sem AuthProvider, então a identidade vem de um dublê fixo.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ profile: { id: 'profile-dono' }, session: null }),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -210,8 +216,14 @@ function msg(over: Partial<Message> = {}): Message {
     type: 'text',
     created_at: '2026-10-11T10:00:00.000Z',
     status: 'sending',
+    agent_id: 'profile-dono',
     ...over,
   } as Message;
+}
+
+// E028: toda falha deste arquivo é do atendente logado (senão o aviso a descarta por autor).
+function msgDoAtendente(over: Partial<Message> = {}): Message {
+  return msg({ agent_id: 'profile-dono', type: 'text', ...over });
 }
 
 function renderPanel(messages: Message[], onSendMessage: (content: string) => void = vi.fn()) {
@@ -226,6 +238,13 @@ function renderPanel(messages: Message[], onSendMessage: (content: string) => vo
 describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)', () => {
   beforeEach(() => {
     areaCtrl.scrollToMessage.mockClear();
+    // E028: o aviso desabilita o reenvio de falha com mais de 24 h. As falhas
+    // deste arquivo são de 11/10/2026, então o relógio do teste fica no mesmo dia.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-11T12:00:00.000Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
   });
   it('sem falha e sem fila não renderiza o resumo nem o aviso', () => {
     renderPanel([msg({ status: 'delivered' }), msg({ status: 'read' })]);
@@ -238,8 +257,8 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
     renderPanel(
       [
         msg({ id: 'q1', status: 'sending', content: 'na fila' }),
-        msg({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
-        msg({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
+        msgDoAtendente({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
+        msgDoAtendente({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
         msg({ id: 'ok', status: 'delivered', content: 'entregue' }),
       ],
       onSendMessage,
@@ -249,14 +268,24 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
     expect(screen.getByRole('button', { name: 'Ir para a primeira mensagem com falha (2)' })).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('2 mensagens não foram enviadas');
 
+    // E028: o texto sai da falha escolhida no seletor (a mais recente vem marcada).
+    expect(screen.getByLabelText('Escolher qual mensagem reenviar')).toHaveValue('f2');
+    // O banner foca na montagem; com "reduzir movimento" ele já nasce no lugar.
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar de novo' }));
+    // Falha de mais de 1h pede confirmação antes de reenviar (E028).
+    fireEvent.click(
+      within(screen.getByTestId('send-error-banner-confirmacao')).getByRole('button', { name: 'Reenviar' }),
+    );
     await waitFor(() => expect(onSendMessage).toHaveBeenCalledWith('segunda'));
   });
 
   it('com busca ativa, clicar na pílula não altera os realces da busca', async () => {
     renderPanel([
       msg({ id: 's1', status: 'delivered', content: 'resultado da busca' }),
-      msg({ id: 'f1', status: 'failed', content: 'falhou', created_at: '2026-10-11T10:00:01.000Z' }),
+      msgDoAtendente({ id: 'f1', status: 'failed', content: 'falhou', created_at: '2026-10-11T10:00:01.000Z' }),
     ]);
 
     // A área avisa a busca ativa pelo mesmo canal do painel real.
@@ -281,8 +310,8 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
 
   it('clicar na pílula de falha realça a primeira mensagem naquele estado', () => {
     renderPanel([
-      msg({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
-      msg({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
+      msgDoAtendente({ id: 'f1', status: 'failed', content: 'primeira', created_at: '2026-10-11T10:00:01.000Z' }),
+      msgDoAtendente({ id: 'f2', status: 'failed', content: 'segunda', created_at: '2026-10-11T10:00:02.000Z' }),
     ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Ir para a primeira mensagem com falha (2)' }));
@@ -296,7 +325,7 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
   it('pilula na fila foca mensagem com claim invalido (mesma regua do resumo)', () => {
     renderPanel([
       msg({ id: 'q1', status: 'sending', delivery_claimed_at: 'nao-data' }),
-      msg({ id: 'f1', status: 'failed', content: 'x', created_at: '2026-10-11T10:00:01.000Z' }),
+      msgDoAtendente({ id: 'f1', status: 'failed', content: 'x', created_at: '2026-10-11T10:00:01.000Z' }),
     ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Ir para a primeira mensagem na fila (1)' }));
@@ -307,7 +336,7 @@ describe('ChatPanel — resumo de entrega e aviso de não enviada (paridade V3)'
   it('"Dispensar" esconde o aviso mas mantém o resumo da fila', async () => {
     renderPanel([
       msg({ id: 'q1', status: 'sending' }),
-      msg({ id: 'f1', status: 'failed', content: 'oi', created_at: '2026-10-11T10:00:01.000Z' }),
+      msgDoAtendente({ id: 'f1', status: 'failed', content: 'oi', created_at: '2026-10-11T10:00:01.000Z' }),
     ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Dispensar' }));

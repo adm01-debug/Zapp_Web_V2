@@ -10,8 +10,9 @@ import { renderHook, act, waitFor } from '@testing-library/react';
  * server-side), o piso é client-side: `handleToggleActive` recusa desativar
  * um admin quando ele é o único admin ATIVO na lista já carregada.
  */
-const { mockUpdate, mockEq, mockFrom } = vi.hoisted(() => ({
+const { mockUpdate, mockEq, mockFrom, mockRpc } = vi.hoisted(() => ({
   mockUpdate: vi.fn(),
+  mockRpc: vi.fn(),
   mockEq: vi.fn(),
   mockFrom: vi.fn(),
 }));
@@ -75,6 +76,7 @@ vi.mock('@/integrations/supabase/client', () => ({
       return { select: vi.fn().mockResolvedValue({ data: [], error: null }) };
     }),
     storage: { from: vi.fn() },
+    rpc: mockRpc.mockResolvedValue({ error: null }),
     functions: { invoke: vi.fn() },
   },
 }));
@@ -89,6 +91,7 @@ import { toast } from 'sonner';
 describe('useAdminData.handleToggleActive — piso do último admin ativo', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockRpc.mockResolvedValue({ error: null });
     mockEq.mockResolvedValue({ error: null });
     profiles = [];
     roles = [];
@@ -98,7 +101,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
     profiles = [makeProfile({ id: 'p1', user_id: 'u1', name: 'Admin Único' })];
     roles = [{ user_id: 'u1', role: 'admin' }];
 
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.fetchData();
     });
@@ -107,6 +110,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
 
     await act(async () => {
       await result.current.handleToggleActive(admin);
+    const adminId = admin.id;
     });
 
     expect(mockUpdate).not.toHaveBeenCalled();
@@ -123,7 +127,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
     ];
     roles = [{ user_id: 'u1', role: 'admin' }, { user_id: 'u2', role: 'admin' }];
 
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.fetchData();
     });
@@ -133,7 +137,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
       await result.current.handleToggleActive(admin);
     });
 
-    expect(mockUpdate).toHaveBeenCalledWith({ is_active: false });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: admin.id, _active: false });
     await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
   });
 
@@ -144,7 +148,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
     ];
     roles = [{ user_id: 'u1', role: 'admin' }, { user_id: 'u2', role: 'agent' }];
 
-    const { result } = renderHook(() => useAdminData('users'));
+    const { result } = renderHook(() => useAdminData('users', undefined, true));
     await act(async () => {
       await result.current.fetchData();
     });
@@ -155,7 +159,7 @@ describe('useAdminData.handleToggleActive — piso do último admin ativo', () =
       await result.current.handleToggleActive(agente);
     });
 
-    expect(mockUpdate).toHaveBeenCalledWith({ is_active: false });
+    expect(mockRpc).toHaveBeenCalledWith('admin_set_user_active', { _user_id: agente.id, _active: false });
     expect(toast.error).not.toHaveBeenCalled();
   });
 });
