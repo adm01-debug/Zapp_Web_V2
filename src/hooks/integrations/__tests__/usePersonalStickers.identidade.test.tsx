@@ -77,6 +77,10 @@ function makeBuilder(table: string) {
     filters.push([col, val]);
     return builder;
   });
+  builder.is = vi.fn((col: string, val: unknown) => {
+    filters.push([col, val]);
+    return builder;
+  });
   builder.order = vi.fn((col: string, opts?: { ascending?: boolean }) => {
     sortCol = col;
     sortAsc = opts?.ascending ?? true;
