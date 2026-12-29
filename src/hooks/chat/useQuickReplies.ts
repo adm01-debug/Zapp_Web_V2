@@ -33,6 +33,7 @@ export interface CreateTemplateInput {
 }
 
 const FAVORITES_STORAGE_KEY = 'quick-reply-favorites';
+const EXCLUSAO_RECUSADA = 'Não foi possível excluir: só quem criou a resposta pode excluí-la (ou ela já foi removida)';
 
 export function useQuickReplies() {
   const { user } = useAuth();
@@ -171,24 +172,30 @@ export function useQuickReplies() {
   // Delete template mutation
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('message_templates')
         .delete()
-        .eq('id', id);
+        .eq('id', id)
+        .select('id');
 
       if (error) throw error;
+      // RLS filtra a linha alheia sem erro: 0 linhas = nada foi excluído
+      if (!data?.length) throw new Error(EXCLUSAO_RECUSADA);
       
       // Also remove from favorites
       const newFavorites = favorites.filter(f => f.templateId !== id);
       saveFavorites(newFavorites);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['quick-replies'] });
       toast.success('Resposta rápida excluída!');
     },
     onError: (error) => {
-      toast.error('Erro ao excluir resposta rápida');
+      toast.error(error.message === EXCLUSAO_RECUSADA ? EXCLUSAO_RECUSADA : 'Erro ao excluir resposta rápida');
       log.error('Error deleting quick reply:', error);
+    },
+    // Também na falha: uma linha já removida precisa sair da lista
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['quick-replies'] });
     },
   });
 
@@ -296,7 +303,8 @@ export function useQuickReplies() {
     incrementUseCount,
     createTemplate: createMutation.mutateAsync,
     updateTemplate: updateMutation.mutateAsync,
-    deleteTemplate: deleteMutation.mutateAsync,
+    // `mutate`: a recusa já vira aviso no onError; o chamador não precisa tratar rejeição
+    deleteTemplate: deleteMutation.mutate,
     
     // Favorites
     toggleFavorite,
