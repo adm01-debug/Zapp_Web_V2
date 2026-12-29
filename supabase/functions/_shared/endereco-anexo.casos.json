@@ -1,0 +1,15 @@
+{
+  "_": "Enderecos que o app gera. O teste da funcao (endereco-anexo.test.ts) e o do banco (scripts/db-audit/whatsapp-media-select-scope.test.sh) leem daqui.",
+  "aceitos": [
+    ["publico", "https://proj.supabase.co/storage/v1/object/public/whatsapp-media/c0000000-0000-0000-0000-000000000001/a.png", "whatsapp-media/c0000000-0000-0000-0000-000000000001"],
+    ["audio", "https://proj.supabase.co/storage/v1/object/public/audio-messages/c0000000-0000-0000-0000-000000000001/1735400000000.webm", "audio-messages/c0000000-0000-0000-0000-000000000001"],
+    ["subpasta", "https://proj.supabase.co/storage/v1/object/public/whatsapp-media/c0000000-0000-0000-0000-000000000001/image/a-b_c.1.png", "whatsapp-media/c0000000-0000-0000-0000-000000000001"],
+    ["pasta antiga por tipo", "https://proj.supabase.co/storage/v1/object/public/whatsapp-media/image/3f9c1e2a.jpg", "whatsapp-media/image"],
+    ["acento e espaco no nome", "https://proj.supabase.co/storage/v1/object/public/whatsapp-media/c0000000-0000-0000-0000-000000000001/or%C3%A7amento%20final.pdf", "whatsapp-media/c0000000-0000-0000-0000-000000000001"],
+    ["assinado", "https://proj.supabase.co/storage/v1/object/sign/whatsapp-media/c0000000-0000-0000-0000-000000000001/a.png?token=eyJh.b-c_d~e", "whatsapp-media/c0000000-0000-0000-0000-000000000001"],
+    ["figurinha", "https://proj.supabase.co/storage/v1/object/public/stickers/a.webp", "stickers/"],
+    ["servidor com porta", "https://127.0.0.1:5173/storage/v1/object/public/whatsapp-media/c0000000-0000-0000-0000-000000000001/a.png", "whatsapp-media/c0000000-0000-0000-0000-000000000001"],
+    ["catalogo", "https://imagedelivery.net/conta/foto/public", null],
+    ["de fora com parametro", "https://cdn.exemplo.com/foto%20nova.jpg?w=300&h=200", null]
+  ]
+}
