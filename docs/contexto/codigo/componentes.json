@@ -5613,7 +5613,7 @@
     "AudioMessagePlayer"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 246,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAudioPlayer"

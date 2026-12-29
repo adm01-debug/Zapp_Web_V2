@@ -279,6 +279,8 @@
   "supabase/functions/_shared/secure-random.ts",
   "supabase/functions/_shared/sentry-transport.test.ts",
   "supabase/functions/_shared/sentry-transport.ts",
+  "supabase/functions/_shared/servico-fora.test.ts",
+  "supabase/functions/_shared/servico-fora.ts",
   "supabase/functions/_shared/ssrf.ts",
   "supabase/functions/_shared/sts-upload.ts",
   "supabase/functions/_shared/talkx-delivery-connection.ts",
@@ -850,12 +852,14 @@
   {
    "nome": "ai-transcribe-audio",
    "entrada": "supabase/functions/ai-transcribe-audio/index.ts",
-   "arquivos": 3,
-   "linhas": 1419,
+   "arquivos": 4,
+   "linhas": 1675,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
-    "messages"
+    "feature_flags",
+    "messages",
+    "warroom_alerts"
    ],
    "rpcs": [],
    "env": [
@@ -877,6 +881,7 @@
     "ai-usage.ts",
     "media.ts",
     "schemas.ts",
+    "servico-fora.ts",
     "ssrf.ts",
     "validation.ts"
    ],
@@ -886,7 +891,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 4
+   "testes": 5
   },
   {
    "nome": "ai-usage-outbox-drain",
@@ -1337,7 +1342,7 @@
    "nome": "connection-health-check",
    "entrada": "supabase/functions/connection-health-check/index.ts",
    "arquivos": 1,
-   "linhas": 1134,
+   "linhas": 1137,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [

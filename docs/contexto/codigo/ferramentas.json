@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5147)",
+   "TypeScript (5151)",
    "Markdown (4081)",
    "SQL (3234)",
    "JSON (1945)",
@@ -1968,11 +1968,11 @@
     "arquivos": 16
    },
    {
-    "host": "api.openai.com",
-    "arquivos": 14
+    "host": "example.supabase.co",
+    "arquivos": 15
    },
    {
-    "host": "example.supabase.co",
+    "host": "api.openai.com",
     "arquivos": 14
    },
    {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d5237f825c9ec64c87aa2e42fa356395186a7cfc",
+  "commit": "d93a745a175986d77f5cd0312098b99ff2e6cee8",
   "branch": "main",
-  "data_commit": "2026-12-29T13:06:24Z",
+  "data_commit": "2026-12-29T13:43:45Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "d93a745a",
+    "data": "2026-12-29",
+    "assunto": "fix(ia): transcrição que falha sai da ordem, e alerta de caixa muda volta a sair (#4695)"
+   },
    {
     "sha": "d5237f82",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "af94aa45",
     "data": "2026-12-27",
     "assunto": "docs(agentes): registra a decisão sobre as 3 edges sem consumidor (#4646)"
-   },
-   {
-    "sha": "98c794e4",
-    "data": "2026-12-27",
-    "assunto": "fix(a11y): botões só com ícone passam a ter nome (#4590)"
    }
   ],
-  "arquivos_mudados_7d": 691,
+  "arquivos_mudados_7d": 700,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 769
+    "mudancas": 771
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 294
+    "mudancas": 296
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15752,
-  "arquivos_codigo": 5815,
-  "linhas_codigo": 1066152,
+  "arquivos_total": 15756,
+  "arquivos_codigo": 5819,
+  "linhas_codigo": 1067090,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 279,
   "migrations": 1323,
   "cron_jobs": 57,
-  "testes": 3204,
+  "testes": 3206,
   "workflows": 26,
   "scripts": 479,
   "docs_md": 4081
@@ -772,7 +772,7 @@
   },
   "src/components": {
    "arquivos": 2554,
-   "linhas": 431215
+   "linhas": 431227
   },
   "src/config": {
    "arquivos": 3,
@@ -847,8 +847,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 527,
-   "linhas": 156420
+   "arquivos": 531,
+   "linhas": 157346
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -946,11 +946,15 @@
   },
   {
    "arquivo": "supabase/functions/connection-health-check/index.ts",
-   "linhas": 1134
+   "linhas": 1137
   },
   {
    "arquivo": "supabase/functions/send-scheduled-report/index.ts",
    "linhas": 1126
+  },
+  {
+   "arquivo": "supabase/functions/ai-transcribe-audio/index.ts",
+   "linhas": 1104
   },
   {
    "arquivo": "scripts/ci/ci-local-lib.mjs",
@@ -967,10 +971,6 @@
   {
    "arquivo": "src/lib/journey/mappers.ts",
    "linhas": 1075
-  },
-  {
-   "arquivo": "supabase/functions/multiplix-dispatch/actions/audience.ts",
-   "linhas": 1068
   }
  ],
  "qualidade": {

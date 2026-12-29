@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3204,
+ "total": 3206,
  "por_tipo": {
   "contrato": 124,
   "e2e": 83,
   "pytest": 3,
   "qa": 10,
-  "unit": 2891
+  "unit": 2893
  },
  "onde_ficam": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 235
+   "arquivos": 237
   },
   {
    "padrao": "tests/",
@@ -7799,12 +7799,12 @@
   {
    "arquivo": "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 100,
    "testa": [
     "src/components/inbox/AudioMessagePlayer.tsx",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/inbox/__tests__/AudioMessagePlayer.transcricao-acessivel.test.tsx",
@@ -26907,6 +26907,15 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/servico-fora.test.ts",
+   "tipo": "unit",
+   "linhas": 112,
+   "testa": [
+    "supabase/functions/_shared/servico-fora.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/_shared/validation.cors.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -27150,21 +27159,22 @@
   {
    "arquivo": "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
    "tipo": "unit",
-   "linhas": 122,
+   "linhas": 154,
    "testa": [
     "supabase/functions/ai-transcribe-audio/deepseek-stt.ts",
     "supabase/functions/ai-transcribe-audio/index.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/ai-transcribe-audio/index.test.ts",
    "tipo": "unit",
-   "linhas": 1141,
+   "linhas": 1251,
    "testa": [
+    "supabase/functions/_shared/servico-fora.ts",
     "supabase/functions/ai-transcribe-audio/index.ts"
    ],
-   "casos": 32
+   "casos": 38
   },
   {
    "arquivo": "supabase/functions/ai-transcribe-audio/openrouter-stt.test.ts",
@@ -27174,6 +27184,15 @@
     "supabase/functions/ai-transcribe-audio/openrouter-stt.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+   "tipo": "unit",
+   "linhas": 229,
+   "testa": [
+    "supabase/functions/ai-transcribe-audio/retomada.ts"
+   ],
+   "casos": 16
   },
   {
    "arquivo": "supabase/functions/ai-usage-outbox-drain/index.test.ts",
@@ -27303,7 +27322,7 @@
   {
    "arquivo": "supabase/functions/connection-health-check/index.test.ts",
    "tipo": "unit",
-   "linhas": 1188,
+   "linhas": 1197,
    "testa": [
     "supabase/functions/connection-health-check/index.ts"
    ],
@@ -31082,6 +31101,7 @@
   "supabase/functions/_shared/schemas.ts": 16,
   "supabase/functions/_shared/secure-egress.ts": 1,
   "supabase/functions/_shared/sentry-transport.ts": 1,
+  "supabase/functions/_shared/servico-fora.ts": 2,
   "supabase/functions/_shared/ssrf.ts": 1,
   "supabase/functions/_shared/sts-upload.ts": 2,
   "supabase/functions/_shared/talkx-delivery-connection.ts": 1,
@@ -31115,6 +31135,7 @@
   "supabase/functions/ai-transcribe-audio/deepseek-stt.ts": 1,
   "supabase/functions/ai-transcribe-audio/index.ts": 3,
   "supabase/functions/ai-transcribe-audio/openrouter-stt.ts": 2,
+  "supabase/functions/ai-transcribe-audio/retomada.ts": 1,
   "supabase/functions/ai-usage-outbox-drain/index.ts": 1,
   "supabase/functions/approve-password-reset/index.ts": 1,
   "supabase/functions/assistant-gateway/index.ts": 1,

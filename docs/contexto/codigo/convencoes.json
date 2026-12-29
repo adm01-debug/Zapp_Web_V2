@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (2418)",
    "outro (271)",
-   "co-localizado (*.test) (235)"
+   "co-localizado (*.test) (237)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ia): transcrição que falha sai da ordem, e alerta de caixa muda volta a sair (#4695)",
    "chore(ci): vigia aceita o ramo em dia desligado até 15/01/2027 (#4696)",
    "fix(db): envio deixa de recusar anexo de nome comum (#4693)",
    "feat(team-chat,telemetria): menções ao usuário logado e consumo do Search Box na tela (#4686)",
-   "feat(copiloto,seguranca): aviso de conversa aberta, protecao de tela e sessao do usuario (#4685)",
-   "feat(desempenho): leitura unica de configuracoes, ficha da conversa e URLs assinadas em lote (#4684)"
+   "feat(copiloto,seguranca): aviso de conversa aberta, protecao de tela e sessao do usuario (#4685)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

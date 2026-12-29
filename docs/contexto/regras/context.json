@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d5237f825c9ec64c87aa2e42fa356395186a7cfc",
+  "sha": "d93a745a175986d77f5cd0312098b99ff2e6cee8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 13:15 UTC",
-  "files_total": 15616,
-  "code_files": 9021,
-  "code_lines": 1357910
+  "generated_at": "2026-12-29 14:23 UTC",
+  "files_total": 15620,
+  "code_files": 9025,
+  "code_lines": 1358848
  },
  "version": "1.3.2",
- "facts_hash": "9ca7eb544adaeaa3",
+ "facts_hash": "b04ec85325997693",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".sql": 3234,
    ".tsx": 2775,
-   ".ts": 2367,
+   ".ts": 2371,
    ".mjs": 519,
    ".py": 125,
    ".cjs": 19,
@@ -87341,12 +87341,13 @@
     "methods": [
      "POST?"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "ai_usage_logs",
      "feature_flags",
      "messages",
-     "profiles"
+     "profiles",
+     "warroom_alerts"
     ],
     "env": [
      "OPENROUTER_STT_MODEL",
@@ -94293,7 +94294,7 @@
   {
    "module": "src/components",
    "files": 2554,
-   "lines": 431215,
+   "lines": 431227,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -95773,8 +95774,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 527,
-   "lines": 156420,
+   "files": 531,
+   "lines": 157346,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -97491,10 +97492,15 @@
      "src/hooks/system/useFeatureFlag.ts",
      "supabase/functions/_shared/ai-feature-flags.ts",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
+     "supabase/functions/_shared/servico-fora.ts",
      "supabase/functions/crm-integration/index.ts"
     ],
     "upsert": [
      "src/hooks/admin/useAiKillSwitch.ts"
+    ],
+    "ref": [
+     "supabase/functions/_shared/servico-fora.ts",
+     "supabase/functions/ai-transcribe-audio/retomada.ts"
     ]
    },
    "fixture_table": {
@@ -97835,7 +97841,8 @@
      "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
      "supabase/functions/_shared/evolution-webhook-messages.ts",
      "supabase/functions/_shared/evolution-webhook-msg-handlers.ts",
-     "supabase/functions/_shared/media-not-stored.ts"
+     "supabase/functions/_shared/media-not-stored.ts",
+     "supabase/functions/ai-transcribe-audio/retomada.ts"
     ],
     "update": [
      "src/components/inbox/__tests__/AudioMessagePlayer.transcricao.test.tsx",
@@ -98996,11 +99003,14 @@
     "update": [
      "src/hooks/business/useWarRoomAlerts.ts",
      "supabase/functions/_shared/evolution-webhook-handlers.ts",
+     "supabase/functions/_shared/servico-fora.ts",
      "supabase/functions/connection-health-check/index.ts"
     ],
     "insert": [
      "src/hooks/business/useWarRoomAlerts.ts",
      "supabase/functions/_shared/evolution-webhook-handlers.ts",
+     "supabase/functions/_shared/servico-fora.ts",
+     "supabase/functions/ai-transcribe-audio/retomada.ts",
      "supabase/functions/connection-health-check/index.ts"
     ]
    },
@@ -99795,6 +99805,7 @@
     "description",
     "enabled",
     "key",
+    "metadata",
     "updated_at",
     "updated_by"
    ],
@@ -107939,6 +107950,16 @@
     "file": "supabase/functions/_shared/sentry-transport.ts",
     "name": "NivelSentry",
     "values": "fatal | error | warning | info"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.ts",
+    "name": "Servico",
+    "values": "deepseek | elevenlabs | openrouter"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.ts",
+    "name": "MotivoFora",
+    "values": "chave | credito | acesso"
    },
    {
     "file": "supabase/functions/_shared/sts-upload.ts",
@@ -125602,6 +125623,22 @@
     "text": "- A função NUNCA lança. Reportar erro não pode virar erro (mesma regra do"
    },
    {
+    "file": "supabase/functions/_shared/servico-fora.ts",
+    "text": "- `credito` (saldo, cota ou orçamento) e `acesso` (região, permissão): a chave é boa. Fica fora por"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.ts",
+    "text": "um prazo que dobra a cada nova recusa, de 1 hora até 1 dia, e volta a ser tentado."
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.ts",
+    "text": "|budget|monthly|daily|weekly) limit/i.test(texto)) {"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.ts",
+    "text": "* Por que este serviço não deve ser tentado agora com esta chave; `null` = na ordem. */"
+   },
+   {
     "file": "supabase/functions/_shared/ssrf.ts",
     "text": "* Fail-closed URL validation for Edge Functions that make outbound requests."
    },
@@ -126091,7 +126128,7 @@
    },
    {
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
-    "text": "(401/403). Recusa de áudio (400) e rate limit (429) NÃO caem aqui: repetir em"
+    "text": "chamada (401/402/403). Recusa de áudio (400) e rate limit (429) NÃO caem aqui: repetir em"
    },
    {
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
@@ -126100,6 +126137,14 @@
    {
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
     "text": "o segredo pelo tempo de resposta e não tinha limite nenhum."
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.ts",
+    "text": "Serviço fora da ordem vale como ausente até voltar (chave trocada ou prazo vencido)."
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "text": "Relê a configuração: um limite mudado no meio da rodada não pode ser desfeito por esta gravação."
    },
    {
     "file": "supabase/functions/ai-usage-outbox-drain/index.ts",
@@ -143555,6 +143600,11 @@
     "value": "2"
    },
    {
+    "file": "supabase/functions/_shared/servico-fora.ts",
+    "name": "HORA_MS",
+    "value": "3"
+   },
+   {
     "file": "supabase/functions/_shared/sts-upload.ts",
     "name": "MAX_STS_AUDIO_BYTES",
     "value": "25"
@@ -143828,6 +143878,46 @@
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
     "name": "SERVICE_PER_MINUTE",
     "value": "60"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "CHAVE_DA_RETOMADA",
+    "value": "\"ia.transcricao.retomada\""
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "CABECALHO_DA_RETOMADA",
+    "value": "\"x-transcricao-retomada\""
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "SEGUNDOS_SE_NAO_SOUBER",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "TRAVA_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "RODADA_MS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "PRESO_MS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "CHEGANDO_MS",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "TENTATIVAS",
+    "value": "3"
    },
    {
     "file": "supabase/functions/ai-usage-outbox-drain/index.ts",
@@ -159852,7 +159942,7 @@
    {
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
     "field": "status",
-    "value": "unavailable",
+    "value": "rejected",
     "kind": "escreve"
    },
    {
@@ -159883,12 +159973,6 @@
     "file": "supabase/functions/ai-transcribe-audio/index.ts",
     "field": "status",
     "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/ai-transcribe-audio/index.ts",
-    "field": "status",
-    "value": "unavailable",
     "kind": "escreve"
    },
    {
@@ -159928,6 +160012,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/ai-transcribe-audio/index.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/ai-transcribe-audio/openrouter-stt.ts",
     "field": "role",
     "value": "user",
@@ -159944,6 +160034,54 @@
     "field": "type",
     "value": "input_audio",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "field": "tipo",
+    "value": "info",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "field": "transcription_status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "field": "transcription_status",
+    "value": "processing",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "field": "transcription_status",
+    "value": "rejected",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "field": "transcription_status",
+    "value": "processing",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "field": "transcription_status",
+    "value": "pending",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "field": "transcription_status",
+    "value": "processing",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "field": "transcription_status",
+    "value": "failed",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/approve-password-reset/index.ts",
@@ -163690,6 +163828,12 @@
     "name": "validarContrato",
     "params": "tipo: string, versao: number, payload: unknown",
     "body": "const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const erros: string[] = []; conferir(esquema, payload, 'payload', erros); return { ok: erros.length === 0, erros };"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.ts",
+    "name": "total",
+    "params": "",
+    "body": "Object.values(dias).reduce((t, d) => ({"
    },
    {
     "file": "supabase/functions/copilot-live/index.ts",
@@ -185322,6 +185466,10 @@
    {
     "file": "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
     "name": "mostra "
+   },
+   {
+    "file": "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
+    "name": "audio barrado pelo provedor tem selo proprio, sem botao de repetir"
    },
    {
     "file": "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
@@ -254156,6 +254304,30 @@
     "name": "breadcrumb fora do catálogo é descartado"
    },
    {
+    "file": "supabase/functions/_shared/servico-fora.test.ts",
+    "name": "o motivo vem do corpo da recusa, não só do código"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.test.ts",
+    "name": "chave recusada: fora até trocar, sem prazo"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.test.ts",
+    "name": "sem crédito: volta a tentar em 1 h, e o prazo dobra até 1 dia"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.test.ts",
+    "name": "um aviso por motivo; depois que o serviço volta, uma recusa nova avisa de novo"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.test.ts",
+    "name": "nem o registro nem o aviso guardam a chave"
+   },
+   {
+    "file": "supabase/functions/_shared/servico-fora.test.ts",
+    "name": "banco fora: não tira ninguém da ordem nem lança"
+   },
+   {
     "file": "supabase/functions/_shared/validation.cors.test.ts",
     "name": "allow-headers cobre os 3 cabecalhos que o front manda"
    },
@@ -259364,6 +259536,18 @@
     "name": "sem outro provedor, recusa é estado terminal"
    },
    {
+    "file": "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
+    "name": "retomada devolve a duração, que é a base do teto de gasto"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
+    "name": "retomada nunca usa outro serviço, e o áudio recusado sai da busca"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
+    "name": "retomada com o DeepSeek sem crédito ou com chave ruim: o áudio espera, sem culpa"
+   },
+   {
     "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
     "name": "SL-195a: magic bytes vencem metadado divergente — OGG servido como audio/mpeg vai como audio/ogg"
    },
@@ -259492,6 +259676,30 @@
     "name": "sem nenhuma credencial configurada o estado tambem e terminal"
    },
    {
+    "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
+    "name": "chave inválida: o segundo áudio já não tenta o serviço, e a chave trocada volta"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
+    "name": "401 por falta de crédito não é chave inválida"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
+    "name": "nenhum serviço pode atender: a mensagem espera a volta, sem laço de chamadas"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
+    "name": "403 de moderação marca só aquele áudio; o serviço continua na ordem"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
+    "name": "limite de uso (429) não tira o serviço da ordem"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/index.test.ts",
+    "name": "só a transcrição automática que deu certo puxa áudios parados, e a retomada não puxa outra"
+   },
+   {
     "file": "supabase/functions/ai-transcribe-audio/openrouter-stt.test.ts",
     "name": "formato: containers que a edge reconhece viram a extensão do input_audio"
    },
@@ -259558,6 +259766,70 @@
    {
     "file": "supabase/functions/ai-transcribe-audio/openrouter-stt.test.ts",
     "name": "transcrever: JSON inválido ou resposta sem choices não é confundido com transcrição"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "desligada ou sem registro: não gasta nada"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "volta aos poucos, até o teto do dia, e recomeça no dia seguinte"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "só recebidos de cliente, com arquivo e sem texto; os que falharam entram"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "áudio novo chegando passa na frente"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "dois áudios chegando juntos: só uma retomada anda, e nada se repete"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "trava de gasto: chegou no teto, para, desliga e avisa uma vez"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "prova dos primeiros: para no número pedido e só segue quando religam sem o limite"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "sem configuração: teto de US$ 4 no total e 500 por dia"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "relatório por dia: quantos, minutos, dólares e sem texto, sem conteúdo"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "serviço falhou: para a rodada; o áudio que falha 3 vezes sai da busca"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "nenhum serviço na ordem: para sem culpar o áudio"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "arquivo que o serviço recusa sai da fila, e os outros seguem"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "áudio sem fala: não volta, e o relatório conta como sem texto"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "limite mudado no meio da rodada vale na hora e não é desfeito"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "áudio preso em andamento por queda da função volta; o que está mesmo em andamento, não"
+   },
+   {
+    "file": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+    "name": "desligaram no meio: para no áudio seguinte e o gasto fica gravado"
    },
    {
     "file": "supabase/functions/ai-usage-outbox-drain/index.test.ts",
@@ -302830,6 +303102,7 @@
       "compara:src/components/admin/ObjectionCatalogReview.tsx",
       "compara:src/components/security/PasswordResetRequestsPanel.tsx",
       "compara:src/hooks/integrations/useTalkXSegments.ts",
+      "escreve:supabase/functions/ai-transcribe-audio/index.ts",
       "escreve:supabase/functions/approve-password-reset/index.ts"
      ],
      "pending_review": [
@@ -302850,6 +303123,7 @@
       "compara:src/components/talkx/talkxRoute.ts",
       "compara:src/components/talkx/useCampaignRowActions.tsx",
       "compara:src/hooks/integrations/useKnowledgeBase.ts",
+      "compara:supabase/functions/ai-transcribe-audio/index.ts",
       "escreve:src/components/admin/TrainingMode.tsx",
       "escreve:src/components/talkx/__dev__/TalkXKit.tsx",
       "escreve:supabase/functions/ai-kb-ingest/index.ts",
@@ -303825,6 +304099,9 @@
      ],
      "tipo_invalido": [
       "escreve:supabase/functions/_shared/promo-tarefas/eventos.ts"
+     ],
+     "info": [
+      "escreve:supabase/functions/ai-transcribe-audio/retomada.ts"
      ]
     },
     "estado": {
@@ -304062,14 +304339,24 @@
       "escreve:supabase/functions/_shared/evolution-webhook-messages.ts"
      ],
      "failed": [
-      "escreve:supabase/functions/_shared/evolution-webhook-messages.ts"
+      "escreve:supabase/functions/_shared/evolution-webhook-messages.ts",
+      "escreve:supabase/functions/ai-transcribe-audio/retomada.ts",
+      "filtra:supabase/functions/ai-transcribe-audio/retomada.ts"
      ],
      "processing": [
       "escreve:supabase/functions/_shared/evolution-webhook-messages.ts",
-      "filtra:supabase/functions/_shared/evolution-webhook-messages.ts"
+      "escreve:supabase/functions/ai-transcribe-audio/retomada.ts",
+      "filtra:supabase/functions/_shared/evolution-webhook-messages.ts",
+      "filtra:supabase/functions/ai-transcribe-audio/retomada.ts"
      ],
      "string": [
       "compara:supabase/functions/ai-transcribe-audio/index.ts"
+     ],
+     "rejected": [
+      "escreve:supabase/functions/ai-transcribe-audio/retomada.ts"
+     ],
+     "pending": [
+      "filtra:supabase/functions/ai-transcribe-audio/retomada.ts"
      ]
     },
     "sale_stage": {
@@ -374104,7 +374391,7 @@
   },
   "src/components/inbox/AudioMessagePlayer.tsx": {
    "path": "src/components/inbox/AudioMessagePlayer.tsx",
-   "lines": 240,
+   "lines": 246,
    "exports": [
     "function AudioMessagePlayer"
    ],
@@ -376325,7 +376612,7 @@
   },
   "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx": {
    "path": "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
-   "lines": 94,
+   "lines": 100,
    "is_test": true,
    "rule_comments": [
     "recusada: o estado terminal nao pode ser oferecido como tentavel."
@@ -376333,6 +376620,7 @@
    "tests": [
     "selo de transcricao indisponivel (credencial recusada nos dois provedores)",
     "mostra ",
+    "audio barrado pelo provedor tem selo proprio, sem botao de repetir",
     "o selo NAO e um botao: tentar de novo so gastaria outra chamada recusada"
    ]
   },
@@ -467037,6 +467325,93 @@
     "- A função NUNCA lança. Reportar erro não pode virar erro (mesma regra do"
    ]
   },
+  "supabase/functions/_shared/servico-fora.test.ts": {
+   "path": "supabase/functions/_shared/servico-fora.test.ts",
+   "lines": 112,
+   "is_test": true,
+   "params": [
+    {
+     "name": "HORA",
+     "value": "3"
+    }
+   ],
+   "tests": [
+    "o motivo vem do corpo da recusa, não só do código",
+    "chave recusada: fora até trocar, sem prazo",
+    "sem crédito: volta a tentar em 1 h, e o prazo dobra até 1 dia",
+    "um aviso por motivo; depois que o serviço volta, uma recusa nova avisa de novo",
+    "nem o registro nem o aviso guardam a chave",
+    "banco fora: não tira ninguém da ordem nem lança"
+   ]
+  },
+  "supabase/functions/_shared/servico-fora.ts": {
+   "path": "supabase/functions/_shared/servico-fora.ts",
+   "lines": 175,
+   "exports": [
+    "type Servico",
+    "type MotivoFora",
+    "function classificarRecusa",
+    "interface ServicosFora",
+    "const SEM_REGISTRO",
+    "function impressaoDaChave",
+    "const prazoFora",
+    "function servicosForaNoBanco"
+   ],
+   "tables": [
+    {
+     "table": "feature_flags",
+     "op": "select"
+    },
+    {
+     "table": "feature_flags",
+     "op": "ref"
+    },
+    {
+     "table": "warroom_alerts",
+     "op": "insert"
+    },
+    {
+     "table": "feature_flags",
+     "op": "ref"
+    },
+    {
+     "table": "warroom_alerts",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "feature_flags": [
+     "enabled",
+     "key",
+     "metadata"
+    ],
+    "warroom_alerts": [
+     "dedupe_key"
+    ]
+   },
+   "enums": [
+    {
+     "name": "Servico",
+     "values": "deepseek | elevenlabs | openrouter"
+    },
+    {
+     "name": "MotivoFora",
+     "values": "chave | credito | acesso"
+    }
+   ],
+   "params": [
+    {
+     "name": "HORA_MS",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "- `credito` (saldo, cota ou orçamento) e `acesso` (região, permissão): a chave é boa. Fica fora por",
+    "um prazo que dobra a cada nova recusa, de 1 hora até 1 dia, e volta a ser tentado.",
+    "|budget|monthly|daily|weekly) limit/i.test(texto)) {",
+    "* Por que este serviço não deve ser tentado agora com esta chave; `null` = na ordem. */"
+   ]
+  },
   "supabase/functions/_shared/ssrf.ts": {
    "path": "supabase/functions/_shared/ssrf.ts",
    "lines": 112,
@@ -472687,8 +473062,12 @@
   },
   "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts": {
    "path": "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
-   "lines": 122,
+   "lines": 154,
    "is_test": true,
+   "errors": [
+    "bad audio",
+    "blocked by content filter"
+   ],
    "params": [
     {
      "name": "PAGINA",
@@ -472702,7 +473081,10 @@
     "DeepSeek é o principal: transcreve sem chamar os outros",
     "instabilidade do DeepSeek deixa a mensagem para nova tentativa",
     "credencial recusada no DeepSeek segue para o provedor anterior",
-    "sem outro provedor, recusa é estado terminal"
+    "sem outro provedor, recusa é estado terminal",
+    "retomada devolve a duração, que é a base do teto de gasto",
+    "retomada nunca usa outro serviço, e o áudio recusado sai da busca",
+    "retomada com o DeepSeek sem crédito ou com chave ruim: o áudio espera, sem culpa"
    ]
   },
   "supabase/functions/ai-transcribe-audio/deepseek-stt.ts": {
@@ -472743,10 +473125,11 @@
   },
   "supabase/functions/ai-transcribe-audio/index.test.ts": {
    "path": "supabase/functions/ai-transcribe-audio/index.test.ts",
-   "lines": 1141,
+   "lines": 1251,
    "is_test": true,
    "errors": [
     "${msg}: esperava ${JSON.stringify(expected)}, veio ${JSON.stringify(actual)}",
+    "User not found.",
     "forbidden",
     "invalid api key",
     "segredo-interno-do-banco",
@@ -472790,13 +473173,19 @@
     "credencial recusada nos dois provedores grava ",
     "falha do fallback que NAO e de credencial continua ",
     "producao: credencial ausente nao vira excecao — a guarda e alcancavel sem ",
-    "sem nenhuma credencial configurada o estado tambem e terminal"
+    "sem nenhuma credencial configurada o estado tambem e terminal",
+    "chave inválida: o segundo áudio já não tenta o serviço, e a chave trocada volta",
+    "401 por falta de crédito não é chave inválida",
+    "nenhum serviço pode atender: a mensagem espera a volta, sem laço de chamadas",
+    "403 de moderação marca só aquele áudio; o serviço continua na ordem",
+    "limite de uso (429) não tira o serviço da ordem",
+    "só a transcrição automática que deu certo puxa áudios parados, e a retomada não puxa outra"
    ],
    "uses_service_role": true
   },
   "supabase/functions/ai-transcribe-audio/index.ts": {
    "path": "supabase/functions/ai-transcribe-audio/index.ts",
-   "lines": 1033,
+   "lines": 1104,
    "exports": [
     "const DOWNLOAD_TIMEOUT_MS",
     "const STT_TIMEOUT_MS",
@@ -472909,7 +473298,7 @@
     },
     {
      "field": "status",
-     "value": "unavailable",
+     "value": "rejected",
      "kind": "escreve"
     },
     {
@@ -472935,11 +473324,6 @@
     {
      "field": "status",
      "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "unavailable",
      "kind": "escreve"
     },
     {
@@ -472971,6 +473355,11 @@
      "field": "transcription_status",
      "value": "string",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -472979,9 +473368,10 @@
     "leitura + realtime). Sem env configurada não há cliente e o handler apenas não",
     "precisa do mundo externo (auth, rate limit, env, download do objeto e o",
     "* Transcrição pelo OpenRouter quando o provedor principal não pode atender.",
-    "(401/403). Recusa de áudio (400) e rate limit (429) NÃO caem aqui: repetir em",
+    "chamada (401/402/403). Recusa de áudio (400) e rate limit (429) NÃO caem aqui: repetir em",
     "* Rate limit local por IP (default: `checkRateLimit`). */",
-    "o segredo pelo tempo de resposta e não tinha limite nenhum."
+    "o segredo pelo tempo de resposta e não tinha limite nenhum.",
+    "Serviço fora da ordem vale como ausente até voltar (chave trocada ou prazo vencido)."
    ],
    "percents": [
     "// Producao 14/11 -> 02/12: 5.331 chamadas, 100% HTTP 401 nos DOIS provedores e"
@@ -473053,6 +473443,145 @@
    "doc": "Fallback de STT pelo OpenRouter. Motivo (2026-11-23): a credencial `ELEVENLABS_API_KEY` em produção está recusada — 1.414 chamadas no mês, 100% HTTP 401, zero transcrições desde 14/11. A rota `/v1/speech-to-text` cobra por segundo e não devolve a quantidade faturada; já o OpenRouter aceita o áudio c …",
    "percents": [
     "* recusada — 1.414 chamadas no mês, 100% HTTP 401, zero transcrições desde"
+   ]
+  },
+  "supabase/functions/ai-transcribe-audio/retomada.test.ts": {
+   "path": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+   "lines": 229,
+   "is_test": true,
+   "params": [
+    {
+     "name": "UM_DIA",
+     "value": "24"
+    }
+   ],
+   "tests": [
+    "desligada ou sem registro: não gasta nada",
+    "volta aos poucos, até o teto do dia, e recomeça no dia seguinte",
+    "só recebidos de cliente, com arquivo e sem texto; os que falharam entram",
+    "áudio novo chegando passa na frente",
+    "dois áudios chegando juntos: só uma retomada anda, e nada se repete",
+    "trava de gasto: chegou no teto, para, desliga e avisa uma vez",
+    "prova dos primeiros: para no número pedido e só segue quando religam sem o limite",
+    "sem configuração: teto de US$ 4 no total e 500 por dia",
+    "relatório por dia: quantos, minutos, dólares e sem texto, sem conteúdo",
+    "serviço falhou: para a rodada; o áudio que falha 3 vezes sai da busca",
+    "nenhum serviço na ordem: para sem culpar o áudio",
+    "arquivo que o serviço recusa sai da fila, e os outros seguem",
+    "áudio sem fala: não volta, e o relatório conta como sem texto",
+    "limite mudado no meio da rodada vale na hora e não é desfeito",
+    "áudio preso em andamento por queda da função volta; o que está mesmo em andamento, não",
+    "desligaram no meio: para no áudio seguinte e o gasto fica gravado"
+   ]
+  },
+  "supabase/functions/ai-transcribe-audio/retomada.ts": {
+   "path": "supabase/functions/ai-transcribe-audio/retomada.ts",
+   "lines": 185,
+   "exports": [
+    "const CHAVE_DA_RETOMADA",
+    "const CABECALHO_DA_RETOMADA",
+    "interface RetomadaDeps",
+    "function retomarParados"
+   ],
+   "tables": [
+    {
+     "table": "warroom_alerts",
+     "op": "insert"
+    },
+    {
+     "table": "feature_flags",
+     "op": "ref"
+    },
+    {
+     "table": "messages",
+     "op": "ref"
+    }
+   ],
+   "params": [
+    {
+     "name": "CHAVE_DA_RETOMADA",
+     "value": "\"ia.transcricao.retomada\""
+    },
+    {
+     "name": "CABECALHO_DA_RETOMADA",
+     "value": "\"x-transcricao-retomada\""
+    },
+    {
+     "name": "SEGUNDOS_SE_NAO_SOUBER",
+     "value": "60"
+    },
+    {
+     "name": "TRAVA_MS",
+     "value": "5"
+    },
+    {
+     "name": "RODADA_MS",
+     "value": "60"
+    },
+    {
+     "name": "PRESO_MS",
+     "value": "10"
+    },
+    {
+     "name": "CHEGANDO_MS",
+     "value": "3"
+    },
+    {
+     "name": "TENTATIVAS",
+     "value": "3"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "info",
+     "kind": "escreve"
+    },
+    {
+     "field": "transcription_status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "transcription_status",
+     "value": "processing",
+     "kind": "escreve"
+    },
+    {
+     "field": "transcription_status",
+     "value": "rejected",
+     "kind": "escreve"
+    },
+    {
+     "field": "transcription_status",
+     "value": "processing",
+     "kind": "filtra"
+    },
+    {
+     "field": "transcription_status",
+     "value": "pending",
+     "kind": "filtra"
+    },
+    {
+     "field": "transcription_status",
+     "value": "processing",
+     "kind": "filtra"
+    },
+    {
+     "field": "transcription_status",
+     "value": "failed",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "Relê a configuração: um limite mudado no meio da rodada não pode ser desfeito por esta gravação."
+   ],
+   "calc_fns": [
+    {
+     "name": "total",
+     "params": "",
+     "body": "Object.values(dias).reduce((t, d) => ({"
+    }
    ]
   },
   "supabase/functions/ai-usage-outbox-drain/index.test.ts": {
@@ -474603,7 +475132,7 @@
   },
   "supabase/functions/connection-health-check/index.test.ts": {
    "path": "supabase/functions/connection-health-check/index.test.ts",
-   "lines": 1188,
+   "lines": 1197,
    "is_test": true,
    "env": [
     "RESEND_API_KEY"
@@ -474684,7 +475213,7 @@
   },
   "supabase/functions/connection-health-check/index.ts": {
    "path": "supabase/functions/connection-health-check/index.ts",
-   "lines": 1134,
+   "lines": 1137,
    "exports": [
     "type ReconnectDecision",
     "function decideReconnect",
@@ -497355,10 +497884,30 @@
   }
  },
  "git": {
-  "sha": "d5237f825c9ec64c87aa2e42fa356395186a7cfc",
+  "sha": "d93a745a175986d77f5cd0312098b99ff2e6cee8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "d93a745a",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(ia): transcrição que falha sai da ordem, e alerta de caixa muda volta a sair (#4695)",
+    "files": [
+     "src/components/inbox/AudioMessagePlayer.tsx",
+     "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/servico-fora.test.ts",
+     "supabase/functions/_shared/servico-fora.ts",
+     "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
+     "supabase/functions/ai-transcribe-audio/index.test.ts",
+     "supabase/functions/ai-transcribe-audio/index.ts",
+     "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+     "supabase/functions/ai-transcribe-audio/retomada.ts",
+     "supabase/functions/connection-health-check/index.test.ts",
+     "supabase/functions/connection-health-check/index.ts"
+    ]
+   },
    {
     "sha": "d5237f82",
     "date": "2026-12-29",
@@ -497938,22 +498487,12 @@
      "supabase/functions/_shared/cors-origins.ts",
      "tests/contracts/cors-origins.contract.test.ts"
     ]
-   },
-   {
-    "sha": "e3bf800f",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(chat): segura recarga automatica com texto digitado no compositor (#4372)",
-    "files": [
-     "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
-     "src/components/inbox/chat/useChatInputLogic.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/deployment-manifest.json",
-    4
+    5
    ],
    [
     "docs/DB-INVENTORY.md",
@@ -497966,6 +498505,10 @@
    [
     "ESTADO.md",
     3
+   ],
+   [
+    "supabase/functions/connection-health-check/index.ts",
+    2
    ],
    [
     "docs/agentes/github-ci.md",
@@ -498025,10 +498568,6 @@
    ],
    [
     "src/hooks/integrations/useTalkXTemplates.ts",
-    2
-   ],
-   [
-    "src/components/contacts/BulkActionsBar.tsx",
     2
    ]
   ]
