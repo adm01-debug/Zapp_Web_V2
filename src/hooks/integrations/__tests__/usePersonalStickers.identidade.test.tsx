@@ -98,8 +98,9 @@ function makeBuilder(table: string) {
   });
   // Consultas sem `.single()/.maybeSingle()` são aguardadas direto (ex.: a lista
   // de figurinhas termina em `.order(...)`): o builder é "thenable".
-  builder.then = (resolve: (value: unknown) => unknown) =>
-    resolve({ data: apply(), error: null });
+  builder.then = vi.fn((resolve: (value: unknown) => unknown) =>
+    resolve({ data: apply(), error: null }),
+  );
   return builder;
 }
 
@@ -169,6 +170,8 @@ describe('usePersonalStickers — identidade por user_id (R2-API-051)', () => {
         image_url: 'https://exemplo/stickers/minha.png',
         owner_id: 'p-admin',
         category: 'pessoal',
+        // ZAPP-14: a lista passou a filtrar `.is('archived_at', null)`; figurinha viva tem nulo.
+        archived_at: null,
         is_favorite: false,
         use_count: 0,
         created_at: '2026-10-01T00:00:00Z',
@@ -179,6 +182,7 @@ describe('usePersonalStickers — identidade por user_id (R2-API-051)', () => {
         image_url: 'https://exemplo/stickers/outro.png',
         owner_id: 'p-outro-1',
         category: 'pessoal',
+        archived_at: null,
         is_favorite: false,
         use_count: 0,
         created_at: '2026-10-02T00:00:00Z',
@@ -205,6 +209,7 @@ describe('usePersonalStickers — identidade por user_id (R2-API-051)', () => {
         image_url: 'https://exemplo/stickers/agent.png',
         owner_id: 'p-agent',
         category: 'pessoal',
+        archived_at: null,
         is_favorite: false,
         use_count: 0,
         created_at: '2026-10-01T00:00:00Z',
