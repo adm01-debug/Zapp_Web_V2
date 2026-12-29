@@ -546,6 +546,41 @@ expect_value 'B11 a mensagem forjada de saida existe (a negacao e da policy, nao
   "SELECT count(*) FROM public.messages WHERE external_id = 'ext-forjada-legado'"
 
 echo
+echo '-- BLOCO P: a midia abre pela pasta do contato (20261227062000) --'
+# Daqui em diante, B12 a B18 tambem rodam com as regras novas.
+migration_leitura="$repo_root/supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+[[ -f "$migration_leitura" ]] || fail "migration nao encontrada: $migration_leitura"
+psql_sql "ALTER TABLE public.messages ADD COLUMN IF NOT EXISTS is_deleted boolean DEFAULT false,
+    ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now();
+  INSERT INTO public.queues (id, name) VALUES ('f0000000-0000-0000-0000-000000000001', 'Fila');
+  INSERT INTO public.queue_members (queue_id, profile_id) SELECT 'f0000000-0000-0000-0000-000000000001', id FROM public.profiles WHERE user_id = '22222222-2222-2222-2222-222222222222';
+  INSERT INTO public.contacts (id, queue_id) VALUES ('c0000000-0000-0000-0000-0000000000f1', 'f0000000-0000-0000-0000-000000000001');
+  INSERT INTO storage.objects (bucket_id, name) VALUES
+    ('whatsapp-media', 'c0000000-0000-0000-0000-0000000000f1/image/da-fila.jpg'),
+    ('whatsapp-media', 'image/apagada.jpg'), ('whatsapp-media', 'image/enviada-antiga.jpg'),
+    ('audio-messages', '11111111-1111-1111-1111-111111111111/sussurro.webm');
+  INSERT INTO public.messages (contact_id, sender, message_type, media_url, is_deleted, created_at) VALUES
+    ('$contact_carla', 'contact', 'image', '$base/whatsapp-media/image/apagada.jpg', true, now()),
+    ('$contact_carla', 'agent', 'image', '$base/whatsapp-media/image/enviada-antiga.jpg', false, '2026-09-10')" >/dev/null
+psql_file "$migration_leitura"
+psql_file "$migration_leitura" # reaplicavel
+le() { expect_value "$1" "$2" "$(leitura "$3" "$4" "$5")"; }
+le 'P1 quem atende abre a midia do contato' '1' "$DORA" whatsapp-media "$dora_obj"
+le 'P2 quem nao atende nao abre' '0' "$CARLA" whatsapp-media "$dora_obj"
+le 'P3 midia recebida do contato continua abrindo' '1' "$CARLA" whatsapp-media "$carla_obj"
+le 'P4 acervo antigo, recebida' '1' "$CARLA" whatsapp-media "$legacy_obj"
+le 'P5 acervo antigo, enviada pela empresa' '1' "$CARLA" whatsapp-media image/enviada-antiga.jpg
+le 'P6 acervo antigo nao abre para quem nao atende' '0' "$DORA" whatsapp-media "$legacy_obj"
+le 'P7 acervo antigo, mensagem apagada nao abre para o atendente' '0' "$CARLA" whatsapp-media image/apagada.jpg
+le 'P8 e continua abrindo para administrador e supervisor' '1' "$ADM" whatsapp-media image/apagada.jpg
+le 'P9 contato da fila abre para quem e da fila' '1' "$DORA" whatsapp-media c0000000-0000-0000-0000-0000000000f1/image/da-fila.jpg
+le 'P10 contato da fila nao abre para quem nao e da fila' '0' "$CARLA" whatsapp-media c0000000-0000-0000-0000-0000000000f1/image/da-fila.jpg
+le 'P11 sussurro abre para quem gravou' '1' "$CARLA" audio-messages 11111111-1111-1111-1111-111111111111/sussurro.webm
+le 'P12 sussurro nao abre para outra pessoa' '0' "$DORA" audio-messages 11111111-1111-1111-1111-111111111111/sussurro.webm
+expect_value 'P13 administrador abre tudo' 't' \
+  "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$ADM',false); SELECT count(*) = (SELECT count(*) FROM storage.objects) AND count(*) >= 7 FROM storage.objects"
+
+echo
 echo '-- B12-B16 (ARQ-39): copia no Storage e leitura dos 4 tipos de midia recebida --'
 # O Storage implementa `copy` como INSERT do objeto de destino. A copia so e permitida quando o
 # DESTINO esta na pasta de um contato do chamador (policy de INSERT); a leitura do ORIGEM e
