@@ -36,7 +36,7 @@ export function OfflineQueueIndicator({ className }: OfflineQueueIndicatorProps)
   const [confirmando, setConfirmando] = useState<string | null>(null);
 
   useEffect(() => {
-    // Sem sessão não h? fila a mostrar: a lista fica vazia pela leitura abaixo.
+    // Sem sessão não há fila a mostrar: a lista fica vazia pela leitura abaixo.
     if (!userId) return;
     let ativo = true;
     const recarregar = () => {
