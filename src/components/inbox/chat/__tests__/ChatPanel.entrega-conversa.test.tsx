@@ -19,6 +19,12 @@ const rotuloAutoriaDesligado = vi.hoisted(() => () => ({
   applySignature: vi.fn(),
 }));
 
+// E028: o aviso de envio falho passa a olhar o dono da mensagem; aqui o painel
+// roda sem AuthProvider, então a identidade vem de um dublê fixo.
+vi.mock('@/hooks/auth/useAuth', () => ({
+  useAuth: () => ({ profile: { id: 'profile-dono' }, session: null }),
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     channel: () => ({
@@ -210,6 +216,7 @@ function msg(over: Partial<Message> = {}): Message {
     type: 'text',
     created_at: '2026-10-11T10:00:00.000Z',
     status: 'sending',
+    agent_id: 'profile-dono',
     ...over,
   } as Message;
 }
