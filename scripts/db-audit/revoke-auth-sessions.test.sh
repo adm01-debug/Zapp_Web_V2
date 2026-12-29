@@ -28,9 +28,9 @@ bash scripts/db-audit/wait-postgres-final-start.sh "$CNAME" 60
 
 # ---- fixtures: schema auth + public mínimo que a migration espera
 "${PSQL[@]}" <<'SQL'
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end $guard$;
+create role anon;
+create role authenticated;
+create role service_role;
 create schema auth;
 create table auth.users (id uuid primary key);
 create table auth.sessions (

@@ -36,9 +36,9 @@ psql_test() { docker exec -i "$container_name" psql -X -v ON_ERROR_STOP=1 -U pos
 
 psql_test >/dev/null <<'SQL'
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role NOLOGIN; end if; end $guard$;
+CREATE ROLE anon NOLOGIN;
+CREATE ROLE authenticated NOLOGIN;
+CREATE ROLE service_role NOLOGIN;
 CREATE SCHEMA auth;
 CREATE TYPE public.app_role AS ENUM ('admin', 'supervisor', 'agent');
 CREATE TABLE public.feature_flags (

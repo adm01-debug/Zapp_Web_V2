@@ -164,12 +164,12 @@ docker run --rm -d \
 wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto em 60s"
 
 psql_sql "
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role NOLOGIN; end if; end $guard$;
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticator') then create role authenticator NOLOGIN NOINHERIT; end if; end $guard$;
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'supabase_realtime_admin') then create role supabase_realtime_admin NOLOGIN NOINHERIT; end if; end $guard$;
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'supabase_storage_admin') then create role supabase_storage_admin NOLOGIN NOINHERIT; end if; end $guard$;
+  CREATE ROLE service_role NOLOGIN;
+  CREATE ROLE authenticated NOLOGIN;
+  CREATE ROLE anon NOLOGIN;
+  CREATE ROLE authenticator NOLOGIN NOINHERIT;
+  CREATE ROLE supabase_realtime_admin NOLOGIN NOINHERIT;
+  CREATE ROLE supabase_storage_admin NOLOGIN NOINHERIT;
 " >/dev/null
 
 reset_fixture
@@ -210,7 +210,7 @@ reset_fixture
 # Simula uma ACL restaurada de dump com grantor superuser diferente. A alteracao
 # direta de catalogo ocorre somente dentro deste PostgreSQL descartavel.
 psql_sql "
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'acl_alt_grantor') then create role acl_alt_grantor SUPERUSER NOLOGIN; end if; end $guard$;
+  CREATE ROLE acl_alt_grantor SUPERUSER NOLOGIN;
   SET allow_system_table_mods = on;
   UPDATE pg_catalog.pg_proc
   SET proacl = ARRAY[
@@ -223,7 +223,7 @@ assert_guard_passes 'grant explicito legitimo com grantor diferente'
 
 reset_fixture
 psql_sql "
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'cli_login_postgres') then create role cli_login_postgres NOLOGIN NOINHERIT; end if; end $guard$;
+  CREATE ROLE cli_login_postgres NOLOGIN NOINHERIT;
   GRANT postgres TO cli_login_postgres;
 "
 assert_guard_passes 'aresta tolerada da Supabase CLI (postgres->cli_login_postgres) presente'
@@ -238,7 +238,7 @@ run_negative_sql_case \
 
 run_negative_sql_case \
   'owner inesperado' \
-  'do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'acl_owner') then create role acl_owner NOLOGIN; end if; end $guard$; ALTER FUNCTION public.mcp_exec(text, integer) OWNER TO acl_owner'
+  'CREATE ROLE acl_owner NOLOGIN; ALTER FUNCTION public.mcp_exec(text, integer) OWNER TO acl_owner'
 
 run_negative_sql_case \
   'SECURITY INVOKER' \
@@ -262,7 +262,7 @@ run_negative_sql_case \
 
 run_negative_sql_case \
   'grant direto para role custom' \
-  'do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'acl_direct') then create role acl_direct NOLOGIN; end if; end $guard$; GRANT EXECUTE ON FUNCTION public.mcp_exec(text, integer) TO acl_direct'
+  'CREATE ROLE acl_direct NOLOGIN; GRANT EXECUTE ON FUNCTION public.mcp_exec(text, integer) TO acl_direct'
 
 run_negative_sql_case \
   'role custom herdando service_role' \
@@ -270,7 +270,7 @@ run_negative_sql_case \
 
 run_negative_sql_case \
   'role custom NOINHERIT alcancando service_role' \
-  'do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'acl_reachable') then create role acl_reachable NOLOGIN NOINHERIT; end if; end $guard$; GRANT service_role TO acl_reachable'
+  'CREATE ROLE acl_reachable NOLOGIN NOINHERIT; GRANT service_role TO acl_reachable'
 
 run_negative_sql_case \
   'authenticator deixou de ser NOINHERIT' \

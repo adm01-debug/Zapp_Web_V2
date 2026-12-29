@@ -14,6 +14,7 @@ import { useSLAMetrics, PeriodFilter } from '@/hooks/sla/useSLAMetrics';
 import { useSLAHistory } from '@/hooks/sla/useSLAHistory';
 import { SLAMetricCards } from './SLAMetricCards';
 import { SLAAgentTable } from './SLAAgentTable';
+import { SLAQueueTable } from './SLAQueueTable';
 
 /**
  * O denominador da sparkline de 1ª resposta é a conversa com desfecho de 1ª resposta (avaliada),
@@ -111,14 +112,14 @@ export const SLADashboard = () => {
   return (
     <div className="space-y-6 w-full min-w-0">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold">Dashboard de SLA</h2>
           <p className="text-muted-foreground">
             Métricas de tempo de primeira resposta
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-3">
           <Button
             variant="outline" 
             onClick={() => navigate('/sla/history')}
@@ -155,6 +156,9 @@ export const SLADashboard = () => {
       />
 
       <SLAAgentTable agents={data.byAgent} />
+
+      {/* DASH-022 (eixo fila): a fila do instante da 1ª resposta, não a fila atual do contato. */}
+      <SLAQueueTable queues={data.byQueue ?? []} />
 
       {/* Base do cálculo de 1ª resposta — só o dado que os cards de métrica
           acima ainda NÃO mostram. Antes havia dois cards ("Visão Geral do SLA" e

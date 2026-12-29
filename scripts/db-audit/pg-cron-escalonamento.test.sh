@@ -47,9 +47,9 @@ aplica() { docker exec -i -e PGPASSWORD=teste "$NAME" psql -U postgres -d teste 
 
 # --------------------------------------------------------------- bootstrap (A)
 q >/dev/null <<'SQL'
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role NOLOGIN; end if; end $guard$;
+CREATE ROLE anon NOLOGIN;
+CREATE ROLE authenticated NOLOGIN;
+CREATE ROLE service_role NOLOGIN;
 CREATE SCHEMA cron;
 CREATE TABLE cron.job (
   jobid    bigserial PRIMARY KEY,

@@ -116,8 +116,8 @@ extrair_funcao "$arq_grant"   grant_agent_achievement    >> "$tmp_dir/funcoes.sq
 extrair_funcao "$arq_canonico" handle_message_gamification >> "$tmp_dir/funcoes.sql"
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+CREATE ROLE anon NOLOGIN;
+CREATE ROLE authenticated NOLOGIN;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 CREATE SCHEMA auth;

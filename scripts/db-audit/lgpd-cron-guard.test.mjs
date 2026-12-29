@@ -127,8 +127,8 @@ const CHAMADA_SERVICE_ROLE = `SET request.jwt.claims = '{"role":"service_role"}'
  * `anonymized_at` NAO entram aqui: quem as cria e a propria migration sob teste.
  */
 const PRE_SQL = `
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+CREATE ROLE anon NOLOGIN;
+CREATE ROLE authenticated NOLOGIN;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 CREATE SCHEMA auth;

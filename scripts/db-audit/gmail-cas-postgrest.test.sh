@@ -99,11 +99,11 @@ pass 'PostgreSQL descartável no ar; cron off e host oficial neutralizado'
 # Pré-requisitos de plataforma da fixture; tabelas Gmail vêm das migrations reais.
 psql_script >/dev/null <<'SQL'
 CREATE SCHEMA auth;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+CREATE ROLE anon NOLOGIN;
+CREATE ROLE authenticated NOLOGIN;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticator') then create role authenticator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE
-  PASSWORD 'gmail_cas_test_only'; end if; end $guard$;
+CREATE ROLE authenticator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE
+  PASSWORD 'gmail_cas_test_only';
 GRANT anon, authenticated, service_role TO authenticator;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT COALESCE(

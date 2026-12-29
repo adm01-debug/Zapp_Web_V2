@@ -120,8 +120,8 @@ docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=live_inv_test_o
 wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto"
 
 psql_sql "
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-  do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+  CREATE ROLE anon NOLOGIN;
+  CREATE ROLE authenticated NOLOGIN;
   CREATE ROLE service_role NOLOGIN BYPASSRLS;
 " >/dev/null
 
@@ -199,7 +199,7 @@ assert_mutation_blocked 'policy de INSERT true para PUBLIC e bloqueada' \
   'public.t_base: policy p_ins_publica'
 
 assert_mutation_blocked 'policy de escrita true para role herdada por authenticated e bloqueada' \
-  'do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'zz_pai') then create role zz_pai NOLOGIN; end if; end $guard$; GRANT zz_pai TO authenticated; CREATE POLICY p_herdada ON public.t_base FOR ALL TO zz_pai USING (true) WITH CHECK (true)' \
+  'CREATE ROLE zz_pai NOLOGIN; GRANT zz_pai TO authenticated; CREATE POLICY p_herdada ON public.t_base FOR ALL TO zz_pai USING (true) WITH CHECK (true)' \
   'DROP POLICY p_herdada ON public.t_base; DROP ROLE zz_pai' \
   'public.t_base: policy p_herdada'
 

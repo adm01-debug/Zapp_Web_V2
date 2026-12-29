@@ -25,6 +25,7 @@ import { EditQueueDialog } from './EditQueueDialog';
 import { AddMemberDialog } from './AddMemberDialog';
 import { QueueGoalsDialog } from './QueueGoalsDialog';
 import { QueueAlertsDisplay } from './QueueAlertsDisplay';
+import { useQueueAlertDismissals, alertaDispensado, chaveDoAlerta } from '@/hooks/queues/useQueueAlertDismissals';
 import { QueueCard } from './QueueCard';
 import { useInboxWaitSummary } from '@/hooks/queues/useInboxWaitSummary';
 
@@ -59,9 +60,10 @@ export function QueuesView() {
   const [selectedQueue, setSelectedQueue] = useState<QueueWithMembers | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [queueToDelete, setQueueToDelete] = useState<QueueWithMembers | null>(null);
-  const [dismissedAlerts, setDismissedAlerts] = useState<Set<string>>(new Set());
+  // FILA-PER: a dispensa vem do banco (histórico por usuário), não de estado local.
+  const { maisRecente: dispensas, erro: erroDispensa, dismiss: dispensarAlerta, restore: reexibirAlerta } = useQueueAlertDismissals();
 
-  const alerts = useMemo<QueueAlert[]>(() => {
+  const { alerts } = useMemo<{ alerts: QueueAlert[] }>(() => {
     const allAlerts: QueueAlert[] = [];
     queues.forEach(queue => {
       const queueGoal = goals[queue.id];
@@ -87,25 +89,22 @@ export function QueuesView() {
         const band = worstCrossedGoalBand(percent, def.direction);
         if (band === null) return;
 
-        const alertKey = `${queue.id}-${def.alertType}`;
-        if (dismissedAlerts.has(alertKey)) return;
-
         allAlerts.push({
           type: def.alertType,
           queueId: queue.id,
           queueName: metric.queue_name || queue.name,
           queueColor: queue.color,
           message: queueAlertMessage(def, value, target),
-          severity: def.direction === 'max'
-            ? (band >= 100 ? 'critical' : 'warning')
-            : (band <= 25 ? 'critical' : 'warning'),
+          severity,
           currentValue: value,
           threshold: target,
         });
       });
     });
-    return allAlerts;
-  }, [queues, goals, metrics, dismissedAlerts]);
+    // `estaSilenciado` já é consultado na geração de cada alerta: o que piorou (era "atenção",
+    // virou "crítico") reaparece sozinho mesmo estando dispensado.
+    return { alerts: allAlerts };
+  }, [queues, goals, metrics, estaSilenciado]);
 
   const getQueueAlertCount = (queueId: string) => alerts.filter(a => a.queueId === queueId).length;
 
@@ -136,10 +135,28 @@ export function QueuesView() {
         }
       />
 
-      {alerts.length > 0 && (
+      {(alerts.length > 0 || !!erroDispensa) && (
         <div className="space-y-2">
           <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas Ativos ({alerts.length})</h2>
-          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => setDismissedAlerts(prev => new Set([...prev, `${a.queueId}-${a.type}`]))} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
+          {erroDispensa && (
+            <p className="text-xs text-destructive" data-testid="filaper-erro-dispensa">Histórico de dispensa indisponível: {erroDispensa}</p>
+          )}
+          <QueueAlertsDisplay alerts={alerts} onDismiss={(a) => { void dispensarAlerta(a); }} onNavigate={(queueId) => navigate(`/queue/${queueId}`)} />
+        </div>
+      )}
+
+
+      {totalSilenciado > 0 && (
+        <div className="flex items-center gap-2 text-xs text-muted-foreground" data-testid="filaper-dispensados">
+          <span>{totalSilenciado} alerta(s) dispensado(s) por você</span>
+          <Button
+            variant="link"
+            size="sm"
+            className="h-auto p-0 text-xs"
+            onClick={() => { void reexibirTudo(); }}
+          >
+            Reexibir
+          </Button>
         </div>
       )}
 
