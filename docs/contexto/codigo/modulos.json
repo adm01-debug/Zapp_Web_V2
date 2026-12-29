@@ -870,8 +870,8 @@
   {
    "modulo": "components/automations",
    "arquivos": 6,
-   "testes": 6,
-   "linhas": 831,
+   "testes": 7,
+   "linhas": 849,
    "itens_menu": [
     "Automações"
    ],
@@ -10409,7 +10409,7 @@
    "modulo": "hooks/business",
    "arquivos": 18,
    "testes": 12,
-   "linhas": 3461,
+   "linhas": 3470,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10694,8 +10694,8 @@
   {
    "modulo": "hooks/chat",
    "arquivos": 54,
-   "testes": 58,
-   "linhas": 9651,
+   "testes": 59,
+   "linhas": 9669,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

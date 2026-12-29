@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e840be8388d514b7cc624a231d74b085203130ee",
+  "commit": "f00aac1a537d9163a259d11804a80315cbde192d",
   "branch": "main",
-  "data_commit": "2026-12-29T12:20:40-03:00",
+  "data_commit": "2026-12-29T13:12:22-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "f00aac1a",
+    "data": "2026-12-29",
+    "assunto": "fix(db): mídia do contato abre pela pasta do contato (#4694)"
+   },
+   {
+    "sha": "5489c103",
+    "data": "2026-12-29",
+    "assunto": "fix(telas): exclusão e edição alheias, fila com histórico e Fechar conversa avisam a verdade (#4703)"
+   },
    {
     "sha": "e840be83",
     "data": "2026-12-29",
@@ -121,19 +131,9 @@
     "sha": "f8188b4c",
     "data": "2026-12-27",
     "assunto": "fix(queues): popover de periodo personalizado nao fecha no proprio clique (#4373)"
-   },
-   {
-    "sha": "630b9694",
-    "data": "2026-12-27",
-    "assunto": "fix(copilot): radar não mostra mais números simulados como reais (#4589)"
-   },
-   {
-    "sha": "dfd51cde",
-    "data": "2026-12-27",
-    "assunto": "fix(gravacoes): falha ao salvar deixa de aparecer como sucesso (#4593)"
    }
   ],
-  "arquivos_mudados_7d": 715,
+  "arquivos_mudados_7d": 723,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/components/contacts",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "ESTADO.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15764,
-  "arquivos_codigo": 5826,
-  "linhas_codigo": 1068161,
+  "arquivos_total": 15767,
+  "arquivos_codigo": 5828,
+  "linhas_codigo": 1068444,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,9 +326,9 @@
   "hooks": 632,
   "edge_functions": 102,
   "tabelas": 279,
-  "migrations": 1323,
+  "migrations": 1324,
   "cron_jobs": 57,
-  "testes": 3210,
+  "testes": 3212,
   "workflows": 26,
   "scripts": 481,
   "docs_md": 4081
@@ -771,8 +771,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2554,
-   "linhas": 431427
+   "arquivos": 2555,
+   "linhas": 431536
   },
   "src/config": {
    "arquivos": 3,
@@ -791,8 +791,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1238,
-   "linhas": 194987
+   "arquivos": 1239,
+   "linhas": 195161
   },
   "src/i18n": {
    "arquivos": 2,

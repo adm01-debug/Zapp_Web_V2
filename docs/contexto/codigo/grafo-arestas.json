@@ -912,7 +912,11 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/auth/useAuth.tsx"
   ],
+  "src/components/automations/automationConstants.ts": [
+   "src/integrations/supabase/types.ts"
+  ],
   "src/components/automations/useAutomations.ts": [
+   "src/components/automations/automationConstants.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],

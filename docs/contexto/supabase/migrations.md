@@ -1326,3 +1326,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261225210000 | [declara_automation_executions_e_tarefa_times_dp](migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql) | 4 |
 | 20261227050000 | [tarefa_times_dp_escrita_admin](migrations/20261227050000_tarefa_times_dp_escrita_admin.sql) | 8 |
 | 20261227051000 | [corrige_comment_tarefa_times_dp](migrations/20261227051000_corrige_comment_tarefa_times_dp.sql) | 1 |
+| 20261227060000 | [envio_aceita_anexo_de_nome_comum](migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql) | 4 |
+| 20261227062000 | [midia_abre_pela_pasta_do_contato](migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql) | 13 |

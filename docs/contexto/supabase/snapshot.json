@@ -68978,7 +68978,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "59e90310a5c0b366",
+        "definition_sha": "503660f3c5dba944",
         "execute_api_roles": "authenticated",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -74169,7 +74169,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 483,
+          "code_total_files": 484,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -74356,6 +74356,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_path text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Formato aceito para caminho de midia de saida nos buckets internos: <contact_uuid>/<arquivo>, sem ., .., % nem ?. Usado pelas policies de storage.objects.",
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "bd728dd4cf7eed84",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "is_canonical_outbound_media_locator",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "_contact_id uuid, _user_id uuid",
         "callers": {
           "code": [
@@ -74480,7 +74515,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 70,
+          "code_total_files": 71,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -115300,6 +115335,18 @@
         "statements": 1,
         "statements_sha": "8734d98043460f86",
         "version": "20261227051000"
+      },
+      {
+        "name": "envio_aceita_anexo_de_nome_comum",
+        "statements": 4,
+        "statements_sha": "c35811d52a5926b4",
+        "version": "20261227060000"
+      },
+      {
+        "name": "midia_abre_pela_pasta_do_contato",
+        "statements": 13,
+        "statements_sha": "5e0a1443674a159a",
+        "version": "20261227062000"
       }
     ],
     "policies": [
@@ -122597,7 +122644,7 @@
         ],
         "schema": "storage",
         "table": "objects",
-        "using": "((bucket_id = 'audio-messages'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (c.id)::text AS id\n   FROM contacts c\n  WHERE (c.assigned_to IN ( SELECT p.id\n           FROM profiles p\n          WHERE (p.user_id = auth.uid()))))) OR (EXISTS ( SELECT 1\n   FROM (messages m\n     JOIN contacts c ON ((c.id = m.contact_id)))\n  WHERE ((m.media_url IS NOT NULL) AND ((\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || objects.name))) = ((('/'::text || objects.bucket_id) || '/'::text) || objects.name)) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || objects.name) || '?'::text)) IN (m.media_url)) > 0) OR (\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)))) = ((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text))) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)) || '?'::text)) IN (m.media_url)) > 0)) AND (c.assigned_to IN ( SELECT p.id\n           FROM profiles p\n          WHERE (p.user_id = auth.uid()))))))))",
+        "using": "((bucket_id = 'audio-messages'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())::text) OR (is_canonical_outbound_media_locator(name) AND (is_contact_visible_to_user(((storage.foldername(name))[1])::uuid, auth.uid()) IS TRUE)) OR (EXISTS ( SELECT 1\n   FROM messages m\n  WHERE ((m.media_url IS NOT NULL) AND ((m.sender = 'contact'::text) OR (m.created_at < '2026-11-01 00:00:00+00'::timestamp with time zone)) AND (COALESCE(m.is_deleted, false) = false) AND (is_contact_visible_to_user(m.contact_id, auth.uid()) IS TRUE) AND ((\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || objects.name))) = ((('/'::text || objects.bucket_id) || '/'::text) || objects.name)) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || objects.name) || '?'::text)) IN (m.media_url)) > 0) OR (\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)))) = ((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text))) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)) || '?'::text)) IN (m.media_url)) > 0)))))))",
         "with_check": null
       },
       {
@@ -122609,7 +122656,7 @@
         ],
         "schema": "storage",
         "table": "objects",
-        "using": "((bucket_id = 'whatsapp-media'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (c.id)::text AS id\n   FROM contacts c\n  WHERE (c.assigned_to IN ( SELECT p.id\n           FROM profiles p\n          WHERE (p.user_id = auth.uid()))))) OR (EXISTS ( SELECT 1\n   FROM (messages m\n     JOIN contacts c ON ((c.id = m.contact_id)))\n  WHERE ((m.media_url IS NOT NULL) AND ((\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || objects.name))) = ((('/'::text || objects.bucket_id) || '/'::text) || objects.name)) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || objects.name) || '?'::text)) IN (m.media_url)) > 0) OR (\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)))) = ((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text))) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)) || '?'::text)) IN (m.media_url)) > 0)) AND (c.assigned_to IN ( SELECT p.id\n           FROM profiles p\n          WHERE (p.user_id = auth.uid())))))) OR ((storage.foldername(name))[1] = (auth.uid())::text)))",
+        "using": "((bucket_id = 'whatsapp-media'::text) AND (is_admin_or_supervisor(auth.uid()) OR (is_canonical_outbound_media_locator(name) AND (is_contact_visible_to_user(((storage.foldername(name))[1])::uuid, auth.uid()) IS TRUE)) OR (EXISTS ( SELECT 1\n   FROM messages m\n  WHERE ((m.media_url IS NOT NULL) AND ((m.sender = 'contact'::text) OR (m.created_at < '2026-11-01 00:00:00+00'::timestamp with time zone)) AND (COALESCE(m.is_deleted, false) = false) AND (is_contact_visible_to_user(m.contact_id, auth.uid()) IS TRUE) AND ((\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || objects.name))) = ((('/'::text || objects.bucket_id) || '/'::text) || objects.name)) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || objects.name) || '?'::text)) IN (m.media_url)) > 0) OR (\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)))) = ((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text))) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)) || '?'::text)) IN (m.media_url)) > 0)))))))",
         "with_check": null
       },
       {
@@ -122897,7 +122944,7 @@
         ],
         "schema": "storage",
         "table": "objects",
-        "using": "((bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text])) AND (EXISTS ( SELECT 1\n   FROM messages m\n  WHERE ((m.media_url IS NOT NULL) AND (is_contact_visible_to_user(m.contact_id, auth.uid()) IS TRUE) AND (((m.contact_id)::text = (storage.foldername(objects.name))[1]) OR ((m.sender = 'contact'::text) AND ((storage.foldername(objects.name))[1] = m.message_type))) AND ((\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || objects.name))) = ((('/'::text || objects.bucket_id) || '/'::text) || objects.name)) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || objects.name) || '?'::text)) IN (m.media_url)) > 0) OR (\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)))) = ((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text))) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)) || '?'::text)) IN (m.media_url)) > 0))))))",
+        "using": "((bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text])) AND ((is_canonical_outbound_media_locator(name) AND (is_contact_visible_to_user(((storage.foldername(name))[1])::uuid, auth.uid()) IS TRUE)) OR (EXISTS ( SELECT 1\n   FROM messages m\n  WHERE ((m.media_url IS NOT NULL) AND ((m.sender = 'contact'::text) OR (m.created_at < '2026-11-01 00:00:00+00'::timestamp with time zone)) AND (COALESCE(m.is_deleted, false) = false) AND (is_contact_visible_to_user(m.contact_id, auth.uid()) IS TRUE) AND ((\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || objects.name))) = ((('/'::text || objects.bucket_id) || '/'::text) || objects.name)) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || objects.name) || '?'::text)) IN (m.media_url)) > 0) OR (\"right\"(m.media_url, length(((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)))) = ((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text))) OR (POSITION(((((('/'::text || objects.bucket_id) || '/'::text) || replace(objects.name, ' '::text, '%20'::text)) || '?'::text)) IN (m.media_url)) > 0)))))))",
         "with_check": null
       }
     ],

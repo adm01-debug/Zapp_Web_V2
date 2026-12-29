@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 16:50 UTC
+
+- **functions** adicionado (1): `public.is_canonical_outbound_media_locator(p_path text)`
+- **functions** alterado (3): `public.enqueue_outbound_message(p_contact_id uuid, p_client_message_id uuid, p_content text, p_message_type text, p_media_url text, p_reply_to_id uuid, p_whatsapp_connection_id uuid, p_caption text)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`
+- **migrations** adicionado (2): `20261227060000_envio_aceita_anexo_de_nome_comum`, `20261227062000_midia_abre_pela_pasta_do_contato`
+- **policies (RLS)** alterado (3): `storage.objects.Users can read assigned audio messages`, `storage.objects.Users can read assigned whatsapp media`, `storage.objects.whatsapp media readable via visible message`
+
 ## 2026-12-29 13:17 UTC
 
 - **functions** alterado (5): `public.enqueue_outbound_message(p_contact_id uuid, p_client_message_id uuid, p_content text, p_message_type text, p_media_url text, p_reply_to_id uuid, p_whatsapp_connection_id uuid, p_caption text)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.resolve_outbound_whatsapp_connection(p_explicit_connection_id uuid, p_assigned_connection_id uuid)`, `public.user_has_permission(_user_id uuid, _permission_name text)`

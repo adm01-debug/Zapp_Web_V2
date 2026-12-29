@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3210,
+ "total": 3212,
  "por_tipo": {
   "contrato": 124,
   "e2e": 83,
   "pytest": 3,
   "qa": 10,
-  "unit": 2897
+  "unit": 2899
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2419
+   "arquivos": 2421
   },
   {
    "padrao": "outro",
@@ -4348,6 +4348,16 @@
     "src/components/automations/useAutomations.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "src/components/automations/automationConstants.ts",
+    "src/components/automations/useAutomations.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/calls/__tests__/ActiveCallBar.test.tsx",
@@ -17942,11 +17952,11 @@
   {
    "arquivo": "src/hooks/__tests__/useQueues.test.tsx",
    "tipo": "unit",
-   "linhas": 137,
+   "linhas": 178,
    "testa": [
     "src/hooks/business/useQueues.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
@@ -19147,6 +19157,16 @@
     "src/hooks/chat/useForwardMessage.ts",
     "src/hooks/chat/useMessageTemplates.ts",
     "src/hooks/chat/useScheduledReports.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "src/hooks/chat/useMessageTemplates.ts",
+    "src/hooks/chat/useQuickReplies.ts"
    ],
    "casos": 4
   },
@@ -29486,7 +29506,8 @@
   "src/components/automations/AutomationEditorDialog.tsx": 1,
   "src/components/automations/AutomationExecutionsPanel.tsx": 1,
   "src/components/automations/AutomationsManager.tsx": 3,
-  "src/components/automations/useAutomations.ts": 4,
+  "src/components/automations/automationConstants.ts": 1,
+  "src/components/automations/useAutomations.ts": 5,
   "src/components/calls/ActiveCallBar.tsx": 1,
   "src/components/calls/ActiveCallPanel.tsx": 3,
   "src/components/calls/CallChannelBadge.tsx": 3,
@@ -30420,12 +30441,12 @@
   "src/hooks/chat/useMessageReactions.ts": 4,
   "src/hooks/chat/useMessageSignature.ts": 2,
   "src/hooks/chat/useMessageStatus.ts": 1,
-  "src/hooks/chat/useMessageTemplates.ts": 1,
+  "src/hooks/chat/useMessageTemplates.ts": 2,
   "src/hooks/chat/useMessages.ts": 6,
   "src/hooks/chat/useNewConversation.ts": 2,
   "src/hooks/chat/useNextBestAction.ts": 1,
   "src/hooks/chat/usePdfThumbnail.ts": 2,
-  "src/hooks/chat/useQuickReplies.ts": 5,
+  "src/hooks/chat/useQuickReplies.ts": 6,
   "src/hooks/chat/useRealtimeMessages.ts": 21,
   "src/hooks/chat/useRecommendedProducts.ts": 1,
   "src/hooks/chat/useRemindMessage.ts": 1,

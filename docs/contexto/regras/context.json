@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e840be8388d514b7cc624a231d74b085203130ee",
+  "sha": "f00aac1a537d9163a259d11804a80315cbde192d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 15:59 UTC",
-  "files_total": 15628,
-  "code_files": 9032,
-  "code_lines": 1359910
+  "generated_at": "2026-12-29 16:50 UTC",
+  "files_total": 15631,
+  "code_files": 9035,
+  "code_lines": 1360345
  },
  "version": "1.3.2",
- "facts_hash": "92ffbeffff776f29",
+ "facts_hash": "9926cfdff97ba957",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,8 +372,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3234,
-   ".tsx": 2776,
+   ".sql": 3235,
+   ".tsx": 2778,
    ".ts": 2372,
    ".mjs": 524,
    ".py": 125,
@@ -28183,26 +28183,6 @@
     "src": "supabase/migrations/20261011003023_harden_conversation_tasks_events_insert.sql"
    },
    {
-    "name": "Users can read assigned whatsapp media",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'whatsapp-media' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(name))[1] IN ( SELECT c.id::text FROM public.contacts c WHERE c.assigned_to IN ( SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() ) ) OR EXISTS ( SELECT 1 FROM public.messages m JOIN public.co …",
-    "check": "",
-    "src": "supabase/migrations/20261011003024_whatsapp_media_policies_sem_curinga_like.sql"
-   },
-   {
-    "name": "Users can read assigned audio messages",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'audio-messages' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(name))[1] IN ( SELECT c.id::text FROM public.contacts c WHERE c.assigned_to IN ( SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() ) ) OR EXISTS ( SELECT 1 FROM public.messages m JOIN public.co …",
-    "check": "",
-    "src": "supabase/migrations/20261011003024_whatsapp_media_policies_sem_curinga_like.sql"
-   },
-   {
     "name": "message_attempts_select_admin",
     "table": "message_attempts",
     "cmd": "SELECT",
@@ -28981,16 +28961,6 @@
     "using": "",
     "check": "public.is_contact_visible_to_user(contact_id, auth.uid()) AND closed_by IS NOT DISTINCT FROM public.get_profile_id_for_user(auth.uid())",
     "src": "supabase/migrations/20261113130300_conversation_closures_closed_by_do_autor.sql"
-   },
-   {
-    "name": "whatsapp media readable via visible message",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND EXISTS ( SELECT 1 FROM public.messages m WHERE m.media_url IS NOT NULL AND public.is_contact_visible_to_user(m.contact_id, auth.uid()) IS TRUE AND ( m.contact_id::text = (storage.foldername(objects.name))[1] OR (m.se …",
-    "check": "",
-    "src": "supabase/migrations/20261113170400_reaplica_whatsapp_media_select_scope.sql"
    },
    {
     "name": "Users can delete own team chat files",
@@ -29931,6 +29901,36 @@
     "using": "public.is_admin_or_supervisor(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
+    "name": "Users can read assigned whatsapp media",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'whatsapp-media' AND ( is_admin_or_supervisor(auth.uid()) OR ( public.is_canonical_outbound_media_locator(objects.name) AND public.is_contact_visible_to_user((storage.foldername(objects.name))[1]::uuid, auth.uid()) IS TRUE ) OR EXISTS ( SELECT 1 FROM public.messages m WHERE m.media_url I …",
+    "check": "",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+   },
+   {
+    "name": "Users can read assigned audio messages",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'audio-messages' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(objects.name))[1] = auth.uid()::text OR ( public.is_canonical_outbound_media_locator(objects.name) AND public.is_contact_visible_to_user((storage.foldername(objects.name))[1]::uuid, auth.uid()) IS TRUE ) OR …",
+    "check": "",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+   },
+   {
+    "name": "whatsapp media readable via visible message",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND ( ( public.is_canonical_outbound_media_locator(objects.name) AND public.is_contact_visible_to_user((storage.foldername(objects.name))[1]::uuid, auth.uid()) IS TRUE ) OR EXISTS ( SELECT 1 FROM public.messages m WHERE …",
+    "check": "",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -44452,6 +44452,19 @@
      "v_discard",
      "v_gen",
      "v_sent"
+    ]
+   },
+   "is_canonical_outbound_media_locator": {
+    "args": "p_path text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT p_path IS NOT NULL AND length(p_path) BETWEEN 3 AND 4096 AND split_part(p_path, '/', 1) ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' AND position('/' IN p_path) > 0 AND split_part(p_path, '/', 2) <> '' AND position('?' IN p_path) = 0 AND position('%' IN p_path) = 0 AND NOT EXISTS ( SELECT 1 FROM unnest(string_to_array(lower(p_path), '/')) AS segmento WHERE segmento IN ('.', '..') OR segmento ~ '%2e' OR position(chr(92) IN segmento) > 0 );",
+    "raises": [],
+    "tables": [
+     "unnest"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -58982,6 +58995,7 @@
    "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql",
    "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
    "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
+   "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -78704,6 +78718,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "is_canonical_outbound_media_locator",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_canonical_outbound_media_locator",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -90419,7 +90449,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2556,
+  "components_count": 2557,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -94330,8 +94360,8 @@
   },
   {
    "module": "src/components",
-   "files": 2554,
-   "lines": 431427,
+   "files": 2555,
+   "lines": 431536,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -94681,8 +94711,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1238,
-   "lines": 194987,
+   "files": 1239,
+   "lines": 195161,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -96066,8 +96096,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1323,
-   "lines": 144404,
+   "files": 1324,
+   "lines": 144556,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -96620,7 +96650,7 @@
     "insert": [
      "src/components/automations/useAutomations.ts"
     ],
-    "update": [
+    "ref": [
      "src/components/automations/useAutomations.ts"
     ],
     "delete": [
@@ -114035,10 +114065,6 @@
    },
    {
     "file": "src/hooks/business/useQueues.ts",
-    "msg": "Erro ao excluir fila"
-   },
-   {
-    "file": "src/hooks/business/useQueues.ts",
     "msg": "Erro ao remover membro"
    },
    {
@@ -114208,10 +114234,6 @@
    {
     "file": "src/hooks/chat/useQuickReplies.ts",
     "msg": "Erro ao criar resposta rápida"
-   },
-   {
-    "file": "src/hooks/chat/useQuickReplies.ts",
-    "msg": "Erro ao excluir resposta rápida"
    },
    {
     "file": "src/hooks/chat/useQuickReplies.ts",
@@ -121152,6 +121174,10 @@
    {
     "file": "src/hooks/business/useQueueGoals.ts",
     "text": "* Grava as metas da fila e devolve `true` SOMENTE quando a gravacao foi"
+   },
+   {
+    "file": "src/hooks/business/useQueues.ts",
+    "text": "23503: FK sem cascata (histórico de atendimentos, regra de roteamento) segura a fila."
    },
    {
     "file": "src/hooks/business/useWarRoomAlerts.ts",
@@ -145819,6 +145845,12 @@
     "field": "type",
     "value": "close_conversation",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/automations/automationConstants.ts",
+    "field": "type",
+    "value": "close_conversation",
+    "kind": "compara"
    },
    {
     "file": "src/components/calls/ActiveCallPanel.tsx",
@@ -173637,6 +173669,30 @@
    {
     "file": "src/components/automations/__tests__/AutomationsManager.persistencia.test.tsx",
     "name": "rejeição: o diálogo continua aberto e preserva os campos digitados para retry"
+   },
+   {
+    "file": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+    "name": "useAutomations — motivo de encerramento da ação "
+   },
+   {
+    "file": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+    "name": "criação (e duplicação) grava reason="
+   },
+   {
+    "file": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+    "name": "edição grava reason="
+   },
+   {
+    "file": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+    "name": "gatilho de inatividade grava reason="
+   },
+   {
+    "file": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+    "name": "ligar/desligar não injeta actions no update"
+   },
+   {
+    "file": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+    "name": "trocar o tipo da ação remove reason"
    },
    {
     "file": "src/components/calls/__tests__/ActiveCallBar.test.tsx",
@@ -221743,6 +221799,10 @@
     "name": "returns loading=true initially"
    },
    {
+    "file": "src/hooks/__tests__/useQueues.test.tsx",
+    "name": "explica a recusa ao excluir a fila: $caso"
+   },
+   {
     "file": "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
     "name": "useQueuesComparison — troca de período (R2-QUE-010)"
    },
@@ -226689,6 +226749,26 @@
    {
     "file": "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
     "name": "avisa quando nao consegue ligar/desligar o relatorio"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+    "name": "exclusão de template de outra pessoa"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+    "name": "resposta rápida: 0 linhas avisa erro e mantém o favorito"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+    "name": "resposta rápida: linha excluída confirma e remove o favorito"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+    "name": "template: excluir só confirma quando o banco afetou a linha"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+    "name": "template: editar só confirma quando o banco afetou a linha"
    },
    {
     "file": "src/hooks/chat/__tests__/interactiveResponses.test.ts",
@@ -276575,26 +276655,6 @@
     "src": "supabase/migrations/20261011003023_harden_conversation_tasks_events_insert.sql"
    },
    {
-    "name": "Users can read assigned whatsapp media",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'whatsapp-media' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(name))[1] IN ( SELECT c.id::text FROM public.contacts c WHERE c.assigned_to IN ( SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() ) ) OR EXISTS ( SELECT 1 FROM public.messages m JOIN public.co …",
-    "check": "",
-    "src": "supabase/migrations/20261011003024_whatsapp_media_policies_sem_curinga_like.sql"
-   },
-   {
-    "name": "Users can read assigned audio messages",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'audio-messages' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(name))[1] IN ( SELECT c.id::text FROM public.contacts c WHERE c.assigned_to IN ( SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() ) ) OR EXISTS ( SELECT 1 FROM public.messages m JOIN public.co …",
-    "check": "",
-    "src": "supabase/migrations/20261011003024_whatsapp_media_policies_sem_curinga_like.sql"
-   },
-   {
     "name": "message_attempts_select_admin",
     "table": "message_attempts",
     "cmd": "SELECT",
@@ -277373,16 +277433,6 @@
     "using": "",
     "check": "public.is_contact_visible_to_user(contact_id, auth.uid()) AND closed_by IS NOT DISTINCT FROM public.get_profile_id_for_user(auth.uid())",
     "src": "supabase/migrations/20261113130300_conversation_closures_closed_by_do_autor.sql"
-   },
-   {
-    "name": "whatsapp media readable via visible message",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND EXISTS ( SELECT 1 FROM public.messages m WHERE m.media_url IS NOT NULL AND public.is_contact_visible_to_user(m.contact_id, auth.uid()) IS TRUE AND ( m.contact_id::text = (storage.foldername(objects.name))[1] OR (m.se …",
-    "check": "",
-    "src": "supabase/migrations/20261113170400_reaplica_whatsapp_media_select_scope.sql"
    },
    {
     "name": "Users can delete own team chat files",
@@ -278323,6 +278373,36 @@
     "using": "public.is_admin_or_supervisor(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261227050000_tarefa_times_dp_escrita_admin.sql"
+   },
+   {
+    "name": "Users can read assigned whatsapp media",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'whatsapp-media' AND ( is_admin_or_supervisor(auth.uid()) OR ( public.is_canonical_outbound_media_locator(objects.name) AND public.is_contact_visible_to_user((storage.foldername(objects.name))[1]::uuid, auth.uid()) IS TRUE ) OR EXISTS ( SELECT 1 FROM public.messages m WHERE m.media_url I …",
+    "check": "",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+   },
+   {
+    "name": "Users can read assigned audio messages",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'audio-messages' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(objects.name))[1] = auth.uid()::text OR ( public.is_canonical_outbound_media_locator(objects.name) AND public.is_contact_visible_to_user((storage.foldername(objects.name))[1]::uuid, auth.uid()) IS TRUE ) OR …",
+    "check": "",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+   },
+   {
+    "name": "whatsapp media readable via visible message",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND ( ( public.is_canonical_outbound_media_locator(objects.name) AND public.is_contact_visible_to_user((storage.foldername(objects.name))[1]::uuid, auth.uid()) IS TRUE ) OR EXISTS ( SELECT 1 FROM public.messages m WHERE …",
+    "check": "",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -292846,6 +292926,19 @@
      "v_sent"
     ]
    },
+   "is_canonical_outbound_media_locator": {
+    "args": "p_path text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT p_path IS NOT NULL AND length(p_path) BETWEEN 3 AND 4096 AND split_part(p_path, '/', 1) ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' AND position('/' IN p_path) > 0 AND split_part(p_path, '/', 2) <> '' AND position('?' IN p_path) = 0 AND position('%' IN p_path) = 0 AND NOT EXISTS ( SELECT 1 FROM unnest(string_to_array(lower(p_path), '/')) AS segmento WHERE segmento IN ('.', '..') OR segmento ~ '%2e' OR position(chr(92) IN segmento) > 0 );",
+    "raises": [],
+    "tables": [
+     "unnest"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -301437,6 +301530,7 @@
       "escreve:src/components/automations/automationConstants.ts"
      ],
      "close_conversation": [
+      "compara:src/components/automations/automationConstants.ts",
       "escreve:src/components/automations/automationConstants.ts"
      ],
      "spring": [
@@ -304656,6 +304750,7 @@
    "has_role",
    "is_admin",
    "is_admin_or_supervisor",
+   "is_canonical_outbound_media_locator",
    "is_contact_visible_to_user",
    "is_last_team_conversation_owner",
    "is_privileged_contact_caller",
@@ -307285,13 +307380,13 @@
      "authenticated: (bucket_id = 'audio-memes'::text)",
      "authenticated: (bucket_id = 'custom-emojis'::text)",
      "authenticated: bucket_id = 'avatars'",
-     "authenticated: bucket_id = 'whatsapp-media' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(name))[1] IN ( SELECT c.id::text",
-     "authenticated: bucket_id = 'audio-messages' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(name))[1] IN ( SELECT c.id::text",
      "authenticated: objects.bucket_id = 'team-chat-files' AND ( public.is_admin_or_supervisor(auth.uid()) OR (storage.foldername(objects.name))[1",
      "authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(",
      "authenticated: bucket_id = 'audio-messages' and exists ( select 1 from public.whisper_messages as w where w.audio_path = storage.objects.nam",
-     "authenticated: objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND EXISTS ( SELECT 1 FROM public.messages m ",
-     "authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text"
+     "authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text",
+     "authenticated: bucket_id = 'whatsapp-media' AND ( is_admin_or_supervisor(auth.uid()) OR ( public.is_canonical_outbound_media_locator(objects",
+     "authenticated: bucket_id = 'audio-messages' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(objects.name))[1] = auth.uid()::",
+     "authenticated: objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND ( ( public.is_canonical_outbound_media_lo"
     ],
     "INSERT": [
      "authenticated: ((bucket_id = 'custom-emojis'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())",
@@ -309585,6 +309680,7 @@
    "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
    "supabase/migrations/20261227051000_corrige_comment_tarefa_times_dp.sql",
    "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql",
+   "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -329641,6 +329737,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_canonical_outbound_media_locator",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_canonical_outbound_media_locator",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
    },
    {
     "kind": "revoke",
@@ -362504,7 +362616,7 @@
   },
   "src/components/automations/automationConstants.ts": {
    "path": "src/components/automations/automationConstants.ts",
-   "lines": 131,
+   "lines": 146,
    "exports": [
     "const TRIGGER_TYPES",
     "const ACTION_TYPES",
@@ -362515,7 +362627,8 @@
     "function triggerConfigFields",
     "function filterTriggerConfig",
     "function validateTriggerConfig",
-    "function filterActionConfig"
+    "function filterActionConfig",
+    "function withActionDefaults"
    ],
    "enums": [
     {
@@ -362573,6 +362686,11 @@
      "field": "type",
      "value": "close_conversation",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "close_conversation",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -362588,7 +362706,7 @@
   },
   "src/components/automations/useAutomations.ts": {
    "path": "src/components/automations/useAutomations.ts",
-   "lines": 82,
+   "lines": 85,
    "exports": [
     "interface AutomationRow",
     "function useAutomations"
@@ -362604,7 +362722,7 @@
     },
     {
      "table": "automations",
-     "op": "update"
+     "op": "ref"
     },
     {
      "table": "automations",
@@ -362731,6 +362849,19 @@
     "criação: a Promise pendente mantém o diálogo aberto e ele fecha só depois de resolver",
     "edição: a Promise pendente mantém o diálogo aberto e ele fecha só depois de resolver",
     "rejeição: o diálogo continua aberto e preserva os campos digitados para retry"
+   ]
+  },
+  "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx": {
+   "path": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "useAutomations — motivo de encerramento da ação ",
+    "criação (e duplicação) grava reason=",
+    "edição grava reason=",
+    "gatilho de inatividade grava reason=",
+    "ligar/desligar não injeta actions no update",
+    "trocar o tipo da ação remove reason"
    ]
   },
   "src/components/calls/ActiveCallBar.tsx": {
@@ -412964,7 +413095,7 @@
   },
   "src/hooks/__tests__/useQueues.test.tsx": {
    "path": "src/hooks/__tests__/useQueues.test.tsx",
-   "lines": 137,
+   "lines": 178,
    "is_test": true,
    "doc": "R2-QUE-002 (item 106 / P1): useQueues sobrescrevia `waiting_count` com 0 e QueuesView usa esse valor nos alertas configurados de fila — a tela mostrava \"0 aguardando\" e nenhum alerta de espera/atribuição disparava. O teste abaixo fixa a contagem real por fila: o PostgREST devolve `count: 'exact'` (h …",
    "tests": [
@@ -412972,7 +413103,8 @@
     "fetches queues with members and waiting counts",
     "maps members to correct queues",
     "exposes the real waiting count per queue (R2-QUE-002)",
-    "returns loading=true initially"
+    "returns loading=true initially",
+    "explica a recusa ao excluir a fila: $caso"
    ]
   },
   "src/hooks/__tests__/useQueuesComparison.race.test.tsx": {
@@ -418387,7 +418519,7 @@
   },
   "src/hooks/business/useQueues.ts": {
    "path": "src/hooks/business/useQueues.ts",
-   "lines": 270,
+   "lines": 279,
    "exports": [
     "interface QueueMember",
     "interface QueueWithMembers",
@@ -418411,8 +418543,10 @@
     "Erro ao adicionar membro",
     "Erro ao atribuir contato",
     "Erro ao criar fila",
-    "Erro ao excluir fila",
     "Erro ao remover membro"
+   ],
+   "rule_comments": [
+    "23503: FK sem cascata (histórico de atendimentos, regra de roteamento) segura a fila."
    ],
    "hooks": [
     "useQueues"
@@ -420480,7 +420614,7 @@
   },
   "src/hooks/chat/useMessageTemplates.ts": {
    "path": "src/hooks/chat/useMessageTemplates.ts",
-   "lines": 100,
+   "lines": 110,
    "exports": [
     "interface Template",
     "function useMessageTemplates"
@@ -420496,11 +420630,11 @@
     },
     {
      "table": "message_templates",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "message_templates",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "message_templates",
@@ -420764,7 +420898,7 @@
   },
   "src/hooks/chat/useQuickReplies.ts": {
    "path": "src/hooks/chat/useQuickReplies.ts",
-   "lines": 315,
+   "lines": 323,
    "exports": [
     "interface QuickReplyTemplate",
     "interface QuickReplyFavorite",
@@ -420786,7 +420920,7 @@
     },
     {
      "table": "message_templates",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "message_templates",
@@ -420801,7 +420935,6 @@
    "errors": [
     "Erro ao atualizar resposta rápida",
     "Erro ao criar resposta rápida",
-    "Erro ao excluir resposta rápida",
     "User not authenticated"
    ],
    "hooks": [
@@ -421394,6 +421527,19 @@
     "avisa quando a busca falha e a lista fica vazia",
     "useScheduledReports — falha silenciosa de toggle avisa",
     "avisa quando nao consegue ligar/desligar o relatorio"
+   ]
+  },
+  "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx": {
+   "path": "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "doc": "RLS só deixa o dono excluir e editar message_templates. Para a linha de outra pessoa o PostgREST responde sem erro e com 0 linhas: isso não é sucesso.",
+   "tests": [
+    "exclusão de template de outra pessoa",
+    "resposta rápida: 0 linhas avisa erro e mantém o favorito",
+    "resposta rápida: linha excluída confirma e remove o favorito",
+    "template: excluir só confirma quando o banco afetou a linha",
+    "template: editar só confirma quando o banco afetou a linha"
    ]
   },
   "src/hooks/chat/__tests__/interactiveResponses.test.ts": {
@@ -494012,6 +494158,11 @@
    "lines": 228,
    "uses_service_role": true
   },
+  "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql": {
+   "path": "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
+   "lines": 152,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -498194,10 +498345,36 @@
   }
  },
  "git": {
-  "sha": "e840be8388d514b7cc624a231d74b085203130ee",
+  "sha": "f00aac1a537d9163a259d11804a80315cbde192d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "f00aac1a",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(db): mídia do contato abre pela pasta do contato (#4694)",
+    "files": [
+     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
+     "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+    ]
+   },
+   {
+    "sha": "5489c103",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(telas): exclusão e edição alheias, fila com histórico e Fechar conversa avisam a verdade (#4703)",
+    "files": [
+     "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+     "src/components/automations/automationConstants.ts",
+     "src/components/automations/useAutomations.ts",
+     "src/hooks/__tests__/useQueues.test.tsx",
+     "src/hooks/business/useQueues.ts",
+     "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+     "src/hooks/chat/useMessageTemplates.ts",
+     "src/hooks/chat/useQuickReplies.ts"
+    ]
+   },
    {
     "sha": "e840be83",
     "date": "2026-12-29",
@@ -498749,43 +498926,6 @@
      "tests/contracts/request-contracts.contract.test.ts",
      "tests/contracts/webhooks-versioning.contract.test.ts"
     ]
-   },
-   {
-    "sha": "af94aa45",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): registra a decisão sobre as 3 edges sem consumidor (#4646)",
-    "files": [
-     "docs/agentes/funcoes-orfas-superadas.md"
-    ]
-   },
-   {
-    "sha": "98c794e4",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): botões só com ícone passam a ter nome (#4590)",
-    "files": [
-     "src/__tests__/a11y/icon-buttons-baseline.json",
-     "src/components/admin/VisibilityGrantsManager.tsx",
-     "src/components/ai/AutoTicketClassifier.tsx",
-     "src/components/calls/CallDialog.tsx",
-     "src/components/catalog/CatalogBulkBar.tsx",
-     "src/components/cognitive/FeatureSpotlight.tsx",
-     "src/components/contacts/BulkActionsBar.tsx",
-     "src/components/contacts/ContactBulkTagDialog.tsx",
-     "src/components/contacts/FilterPresets.tsx",
-     "src/components/dashboard/SatisfactionMetrics.tsx",
-     "src/components/dashboard/sla/SLAAgentTable.tsx",
-     "src/components/inbox/AudioMemePicker.tsx",
-     "src/components/inbox/CustomEmojiPicker.tsx",
-     "src/components/inbox/LinkPreview.tsx",
-     "src/components/inbox/quick-replies/QuickReplyCardList.tsx",
-     "src/components/inbox/stickers/PersonalStickers.tsx",
-     "src/components/reports/ScheduledReportsManager.tsx",
-     "src/components/settings/SkillBasedRoutingSettings.tsx",
-     "src/components/whatsapp-flows/FlowComponentPreview.tsx",
-     "src/pages/admin/RolesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -498802,11 +498942,11 @@
     3
    ],
    [
-    "src/hooks/team-chat/README.md",
+    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     2
    ],
    [
-    "docs/agentes/funcoes-orfas-superadas.md",
+    "src/hooks/team-chat/README.md",
     2
    ],
    [
@@ -498858,15 +498998,15 @@
     2
    ],
    [
-    "src/components/ai/AutoTicketClassifier.tsx",
-    2
-   ],
-   [
-    "scripts/db-audit/known-violations.json",
+    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
     1
    ],
    [
-    "src/components/admin/DepartamentosTab.tsx",
+    "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+    1
+   ],
+   [
+    "src/components/automations/automationConstants.ts",
     1
    ]
   ]
