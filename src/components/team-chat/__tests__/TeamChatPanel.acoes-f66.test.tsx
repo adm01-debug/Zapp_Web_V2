@@ -39,6 +39,7 @@ const h = vi.hoisted(() => {
     removeMemberMutation: { mutate: vi.fn() },
     setMemberRoleMutation: { mutate: vi.fn(), isPending: false },
     leaveMutation: { mutate: vi.fn(), isPending: false },
+    deleteConvMutation: { mutate: vi.fn(), isPending: false },
     isGroupCreator: false, canManageMembers: true, canTransferOwnership: true,
     conversationPinned: true, conversationArchived: false,
     showGroupManagement: false, setShowGroupManagement: vi.fn(),
@@ -119,5 +120,17 @@ describe('TeamChatPanel — ações do cabeçalho (F66)', () => {
     opts.onSuccess();
     expect(h.panel.setShowGroupManagement).toHaveBeenCalledWith(false);
     expect(onBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('arquivar grupo está ligado: chama a mutação, fecha o diálogo e volta', () => {
+    h.panel.showGroupManagement = true;
+    const onBack = vi.fn();
+    render(<TeamChatPanel conversation={conversation} onBack={onBack} />);
+    (h.groupDialog.props!.onDelete as () => void)();
+    const [args, opts] = h.panel.deleteConvMutation.mutate.mock.calls[0] as [unknown, { onSuccess: () => void }];
+    expect(args).toEqual({ conversationId: 'conv-a' });
+    opts.onSuccess();
+    expect(h.panel.setShowGroupManagement).toHaveBeenCalledWith(false);
+    expect(onBack).toHaveBeenCalled();
   });
 });

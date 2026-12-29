@@ -41,7 +41,7 @@ Storage.
 | `useTeamMessageReactions`          | `useTeamMessageReactions.ts` | canal   | `team-reactions-<conversationId>`      |
 | `useSendTeamMessage`               | `useTeamChatMutations.ts`    | tabela  | `team_messages`                        |
 | `useSendTeamMessage`               | `useTeamChatMutations.ts`    | tabela  | `team_conversations`                   |
-| `useDeleteTeamMessage`             | `useTeamChatMutations.ts`    | tabela  | `team_messages`                        |
+| `useDeleteTeamMessage`             | `useTeamChatMutations.ts`    | rpc     | `soft_delete_team_message`             |
 | `useEditTeamMessage`               | `useTeamChatMutations.ts`    | tabela  | `team_messages`                        |
 | `useCreateTeamConversation`        | `useTeamChatMutations.ts`    | tabela  | `team_conversations`                   |
 | `useCreateTeamConversation`        | `useTeamChatMutations.ts`    | rpc     | `find_or_create_direct_conversation`   |
@@ -52,7 +52,7 @@ Storage.
 | `useLeaveConversation`             | `useTeamChatMutations.ts`    | rpc     | `leave_team_group`                     |
 | `useTransferConversation`          | `useTeamChatMutations.ts`    | rpc     | `transfer_team_conversation_ownership` |
 | `useTransferConversationDepartment` | `useTeamChatMutations.ts`   | rpc     | `transfer_team_conversation_department` |
-| `useDeleteConversation`            | `useTeamChatMutations.ts`    | tabela  | `team_conversations`                   |
+| `useDeleteConversation`            | `useTeamChatMutations.ts`    | rpc     | `archive_team_conversation`            |
 | `useAddConversationMembers`        | `useTeamChatMembers.ts`      | tabela  | `team_conversation_members`            |
 | `useTeamMemberDetails`             | `useTeamMemberDetails.ts`    | rpc     | `get_team_birthdays`                   |
 | `useTeamPerformance`               | `useTeamPerformance.ts`      | tabela  | `team_messages`                        |
@@ -98,8 +98,6 @@ a fábrica sem argumento devolve a raiz (não um `undefined` no lugar do id):
 - `queryKeys.unreadTotal(profileId)` — total do badge "Teams" com o módulo
   fechado (`useTeamUnreadTotal`); separada do inbox de propósito.
 - `queryKeys.messages(conversationId)`
-- `queryKeys.mentions()` — raiz `['team-mentions']` (TC-79); `queryKeys.mentions(profileId)`
-  é a chave de `useTeamMentions` (menções ao usuário logado em `team_message_mentions`).
 - `queryKeys.readState(conversationId, idsKey)` — estado de leitura das mensagens
   próprias (view `team_message_read_state`); a raiz (sem `idsKey`) é o prefixo
   que a revalidação do realtime usa.
