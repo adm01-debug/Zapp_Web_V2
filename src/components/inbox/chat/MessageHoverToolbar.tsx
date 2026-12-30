@@ -203,7 +203,7 @@ export function MessageHoverToolbar({
               com handler real, em MessageActionMenuItems — montado só com o menu
               aberto, para a conversa não carregar estado que ninguém vê.
             */}
-            <MessageActionMenuItems message={message} />
+            <MessageActionMenuItems message={message} contactJid={contactJid} instanceName={instanceName} />
 
             <DropdownMenuItem className="gap-2 cursor-pointer" onClick={handleMarkRead}>
               <CheckCheck className="w-4 h-4" /> Marcar como lida

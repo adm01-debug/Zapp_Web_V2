@@ -191,6 +191,8 @@ function makeClient(cfg: {
   connections?: RpcResult[];
   /** C121: resposta de `is_instance_paused` (default: não pausada). */
   instancePaused?: boolean;
+  /** Resposta de `is_contact_visible_to_user` (default: não atende). */
+  contatoVisivel?: boolean;
 }): FakeClient {
   const rpcCalls: { fn: string; args?: Row }[] = [];
   const messagesQueue: RpcResult[] = [...(cfg.messages ?? [])];
@@ -222,6 +224,7 @@ function makeClient(cfg: {
       if (fn === 'complete_outbound_message') return cfg.complete ?? { data: { id: 'msg-1', status: 'sent' }, error: null };
       if (fn === 'enqueue_ai_job') return { data: 'job-1', error: null };
       if (fn === 'is_instance_paused') return { data: cfg.instancePaused === true, error: null };
+      if (fn === 'is_contact_visible_to_user') return { data: cfg.contatoVisivel === true, error: null };
       return { data: null, error: null };
     },
   };
@@ -1003,4 +1006,68 @@ Deno.test('P1-1: falha ao gravar a tentativa não derruba o envio', async () => 
   const response = await handleMessageDeliveryRequest(postRequest(), makeDeps(client, async () =>
     jsonOf(200, { key: { id: 'wamid.provider-4' } })));
   assertStatus(response.status, 200);
+});
+
+// ── Endereço de anexo: formato exato e pasta do contato, de novo antes de assinar ──
+const CONTATO_DA_CONVERSA = 'c0000000-0000-0000-0000-000000000001';
+const OUTRO_CONTATO = 'c0000000-0000-0000-0000-000000000002';
+
+async function enviaAnexo(caminho: string, cfg: { contatoVisivel?: boolean; rpcErrors?: Record<string, { code?: string }> } = {}) {
+  const claim = {
+    ...CLAIM, contact_id: CONTATO_DA_CONVERSA, message_type: 'image',
+    media_url: `https://supabase.invalid/storage/v1/object/public/whatsapp-media/${caminho}`,
+  };
+  const client = makeClient({ claim: { data: [claim], error: null }, ...cfg });
+  const assinados: string[] = [];
+  (client as unknown as Row).storage = {
+    from: () => ({
+      createSignedUrl: async (path: string) => {
+        assinados.push(path);
+        return { data: { signedUrl: `https://supabase.invalid/assinado/${path}` }, error: null };
+      },
+    }),
+  };
+  let enviou = false;
+  const response = await handleMessageDeliveryRequest(postRequest(), {
+    ...makeDeps(client, async () => { enviou = true; return jsonOf(200, { key: { id: 'wa-1' } }); }),
+    requireEnv: (name: string) => (name === 'EVOLUTION_API_URL' ? 'https://evolution.invalid' : 'https://supabase.invalid'),
+  });
+  return { status: response.status, corpo: await response.json() as Row, assinados, enviou, client };
+}
+
+Deno.test('anexo da pasta do próprio contato sai sem consulta a mais', async () => {
+  const r = await enviaAnexo(`${CONTATO_DA_CONVERSA}/image/a.png`);
+  assertEqual(r.status, 200, 'status');
+  assertEqual(r.enviou, true, 'enviou');
+  assertEqual(rpcCalled(r.client, 'is_contact_visible_to_user'), false, 'consulta de visibilidade');
+});
+
+Deno.test('anexo da pasta de outro contato só sai se a pessoa atende esse contato', async () => {
+  const atende = await enviaAnexo(`${OUTRO_CONTATO}/image/a.png`, { contatoVisivel: true });
+  assertEqual(atende.status, 200, 'atende: status');
+  assertEqual(rpcArgs(atende.client, 'is_contact_visible_to_user')?._contact_id, OUTRO_CONTATO, 'contato conferido');
+  assertEqual(rpcArgs(atende.client, 'is_contact_visible_to_user')?._user_id, 'user-1', 'pessoa conferida');
+
+  const naoAtende = await enviaAnexo(`${OUTRO_CONTATO}/image/a.png`);
+  assertEqual(naoAtende.status, 422, 'não atende: status');
+  assertEqual(naoAtende.corpo.code, 'media_invalid', 'não atende: code');
+  assertEqual(naoAtende.assinados.length, 0, 'não atende: assinou');
+  assertEqual(naoAtende.enviou, false, 'não atende: enviou');
+  assertFailClaim(naoAtende.client);
+});
+
+Deno.test('anexo fora do formato não é assinado nem enviado', async () => {
+  const r = await enviaAnexo(`${CONTATO_DA_CONVERSA}/image/a b.png`);
+  assertEqual(r.status, 422, 'status');
+  assertEqual(r.corpo.code, 'media_invalid', 'code');
+  assertEqual(r.assinados.length, 0, 'assinou');
+  assertEqual(r.enviou, false, 'enviou');
+});
+
+Deno.test('falha ao conferir o contato do anexo é infra: nada sai e pode tentar de novo', async () => {
+  const r = await enviaAnexo(`${OUTRO_CONTATO}/image/a.png`, { rpcErrors: { is_contact_visible_to_user: { code: '57014' } } });
+  assertEqual(r.status, 503, 'status');
+  assertEqual(r.corpo.retryable, true, 'retryable');
+  assertEqual(r.assinados.length, 0, 'assinou');
+  assertEqual(r.enviou, false, 'enviou');
 });

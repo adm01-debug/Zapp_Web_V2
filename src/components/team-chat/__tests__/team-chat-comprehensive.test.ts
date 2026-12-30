@@ -24,7 +24,7 @@ const f = vi.hoisted(() => {
   const inserts: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const deletes: Array<{ table: string }> = [];
-  const rpcs: Array<{ nome: string; args: unknown }> = [];
+  const rpcs: Array<{ fn: string; args: Record<string, unknown> }> = [];
   // Falha injetada na fronteira do banco (o cliente real responde `{ data, error }`).
   const banco = { erro: null as { message: string } | null };
   // Estado do resolvedor de URL assinada (fronteira de rede): o componente REAL
@@ -38,6 +38,10 @@ const f = vi.hoisted(() => {
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      f.rpcs.push({ fn, args });
+      return Promise.resolve({ data: null, error: f.banco.erro });
+    },
     from: (table: string) => {
       const no: Record<string, unknown> = {};
       no.insert = (payload: Record<string, unknown>) => {
@@ -57,12 +61,6 @@ vi.mock('@/integrations/supabase/client', () => ({
       // (mesmo formato do PostgREST: objeto com `message`).
       no.then = (resolve: (v: unknown) => unknown) => resolve({ error: f.banco.erro });
       return no;
-    },
-    // Apagar mensagem passou a usar o RPC `soft_delete_team_message` (arquiva em vez
-    // de apagar): o mock precisa responder como o PostgREST responderia.
-    rpc: (nome: string, args: unknown) => {
-      f.rpcs.push({ nome, args });
-      return Promise.resolve({ data: null, error: f.banco.erro });
     },
   },
 }));
@@ -215,6 +213,7 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
     f.inserts.length = 0;
     f.updates.length = 0;
     f.deletes.length = 0;
+    f.rpcs.length = 0;
     f.banco.erro = null;
     f.perfil = { id: 'eu', role: 'admin' };
     vi.clearAllMocks();
@@ -294,7 +293,7 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-messages', 'conv-a'] });
   });
 
-  it('useDeleteTeamMessage arquiva a mensagem e invalida as duas listas', async () => {
+  it('useDeleteTeamMessage guarda o original pela função, sem DELETE, e invalida as duas listas', async () => {
     const { invalidar, wrapper } = clienteDeTeste();
     const { result } = renderHook(() => useDeleteTeamMessage(), { wrapper });
 
@@ -302,7 +301,8 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
       await result.current.mutateAsync({ messageId: 'msg-1', conversationId: 'conv-a' });
     });
 
-    expect(f.rpcs).toContainEqual({ nome: 'soft_delete_team_message', args: { p_message_id: 'msg-1' } });
+    expect(f.rpcs).toEqual([{ fn: 'soft_delete_team_message', args: { p_message_id: 'msg-1' } }]);
+    expect(f.deletes).toEqual([]);
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-messages', 'conv-a'] });
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-conversations'] });
   });

@@ -47,8 +47,7 @@
       "id": "whatsapp-media",
       "name": "whatsapp-media",
       "public": false,
-      "file_size_limit": 26214400,
-      "allowed_mime_types": ["image/jpeg", "image/png", "image/webp", "video/mp4", "audio/ogg", "audio/mpeg"]
+      "file_size_limit": 104857600
     },
     {
       "id": "multiplix-voice",

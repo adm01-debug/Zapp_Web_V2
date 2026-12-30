@@ -23,6 +23,8 @@ set -Eeuo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration_policy="$repo_root/supabase/migrations/20261011010000_fix_whatsapp_media_select_contact_scope.sql"
 migration_rpc="$repo_root/supabase/migrations/20261010211000_enqueue_outbound_message_media_url_scope.sql"
+migration_conexao="$repo_root/supabase/migrations/20261113130000_envio_sem_conexao_de_teste_nem_fallback_silencioso.sql"
+migration_nome="$repo_root/supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
 postgres_image="${WHATSAPP_MEDIA_SCOPE_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-whatsapp-media-scope-test-$$"
 
@@ -59,6 +61,8 @@ command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 docker info >/dev/null 2>&1 || fail 'Docker daemon nao esta acessivel'
 [[ -f "$migration_policy" ]] || fail "migration nao encontrada: $migration_policy"
 [[ -f "$migration_rpc" ]] || fail "migration nao encontrada: $migration_rpc"
+[[ -f "$migration_conexao" ]] || fail "migration nao encontrada: $migration_conexao"
+[[ -f "$migration_nome" ]] || fail "migration nao encontrada: $migration_nome"
 
 docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=test_only "$postgres_image" >/dev/null
 
@@ -512,6 +516,44 @@ expect_value 'B2 nada foi gravado pela tentativa recusada (3 mensagens do seed)'
   "SELECT count(*) FROM public.messages"
 
 echo
+echo '-- BLOCO F: formato e pasta do anexo (20261229111500) --'
+# Os enderecos sao os mesmos do teste da funcao de envio. Daqui em diante tudo roda com a conferencia ligada.
+migration_formato="$repo_root/supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+casos_formato="$repo_root/supabase/functions/_shared/endereco-anexo.casos.json"
+for arquivo in "$migration_formato" "$casos_formato"; do
+  [[ -f "$arquivo" ]] || fail "arquivo nao encontrado: $arquivo"
+done
+psql_sql 'ALTER TABLE public.messages ADD COLUMN IF NOT EXISTS whatsapp_group_id uuid, ALTER COLUMN contact_id DROP NOT NULL' >/dev/null
+psql_file "$migration_formato" 2>/dev/null
+psql_file "$migration_formato" # reaplicavel
+{ printf "CREATE TABLE public.casos AS SELECT \$casos\$"; cat "$casos_formato"; printf "\$casos\$::jsonb AS j;\n"; } > "$tmp_dir/casos.sql"
+psql_file "$tmp_dir/casos.sql"
+psql_sql "CREATE FUNCTION public.tenta_pasta(p text) RETURNS text LANGUAGE plpgsql AS \$\$
+  BEGIN RETURN coalesce(public.pasta_do_anexo(p), 'de fora'); EXCEPTION WHEN SQLSTATE '22023' THEN RETURN 'recusado'; END \$\$" >/dev/null
+expect_value 'F0 a tabela de casos chegou inteira' 't' "SELECT jsonb_array_length(j->'aceitos') >= 10 FROM public.casos"
+expect_value 'F1 todo endereco aceito devolve a pasta certa' '' \
+  "SELECT coalesce(string_agg(c->>0 || ' => ' || public.tenta_pasta(c->>1), '; '), '') FROM public.casos, jsonb_array_elements(j->'aceitos') c
+   WHERE public.tenta_pasta(c->>1) IS DISTINCT FROM coalesce(c->>2, 'de fora')"
+envia_f() { # $1=numero do envio $2=caminho no bucket
+  printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims','%s',false); SELECT count(*) FROM (%s) q;" \
+    "$CARLA" "$(enq_media "$contact_carla" "$(printf 'f1000000-0000-0000-0000-%012d' "$1")" "$base/whatsapp-media/$2")"
+}
+expect_value 'F2 envio da propria pasta continua saindo' '1' "$(envia_f 1 "$contact_carla/image/depois.png")"
+psql_sql "INSERT INTO public.contacts (id, whatsapp_connection_id, assigned_to) SELECT 'c0000000-0000-0000-0000-000000000003', whatsapp_connection_id, assigned_to FROM public.contacts WHERE id = '$contact_carla'" >/dev/null
+expect_value 'F3 arquivo de outro contato que a pessoa atende continua saindo' '1' \
+  "$(envia_f 2 'c0000000-0000-0000-0000-000000000003/image/depois.png')"
+expect_error 'F4 endereco fora do formato nao passa no envio' 'invalid_outbound_media_url' "$(envia_f 3 "$contact_carla/a b.png")"
+grupo='d0000000-0000-0000-0000-000000000001'
+grava() { # $1=claims $2=contato ou NULL $3=grupo ou NULL $4=endereco: o que a funcao de envio grava
+  printf "SELECT set_config('request.jwt.claims','%s',false); INSERT INTO public.messages (contact_id, whatsapp_group_id, sender, message_type, media_url) VALUES (%s, %s, 'agent', 'image', '%s') RETURNING 1" "$1" "$2" "$3" "$4"
+}
+expect_value 'F5 grupo: pasta do grupo e aceita' '1' "$(grava "$CARLA" NULL "'$grupo'" "$base/whatsapp-media/$grupo/a.png")"
+expect_value 'F6 servidor (sem pessoa logada) grava como antes' '1' \
+  "$(grava '{"role":"service_role"}' "'$contact_carla'" NULL "$base/whatsapp-media/image/eco-do-aparelho.jpg")"
+expect_value 'F7 mensagem recebida nao passa pela conferencia' '1' \
+  "SELECT set_config('request.jwt.claims','$CARLA',false); INSERT INTO public.messages (contact_id, sender, message_type, media_url) VALUES ('$contact_carla','contact','image','https://mmg.whatsapp.net/a b') RETURNING 1"
+
+echo
 echo '-- B3-B4: fluxo legitimo preservado (leitura da propria midia recebida) --'
 expect_value 'B3 CARLA LE a propria midia recebida (caminho novo <contato>/...)' '1' \
   "$(leitura "$CARLA" whatsapp-media "$carla_obj")"
@@ -540,6 +582,41 @@ expect_value 'B10 mensagem de SAIDA (agent) com message_type igual a pasta legad
   "$(leitura "$DORA" whatsapp-media "$legacy_obj")"
 expect_value 'B11 a mensagem forjada de saida existe (a negacao e da policy, nao da ausencia da linha)' '1' \
   "SELECT count(*) FROM public.messages WHERE external_id = 'ext-forjada-legado'"
+
+echo
+echo '-- BLOCO P: a midia abre pela pasta do contato (20261227062000) --'
+# Daqui em diante, B12 a B18 tambem rodam com as regras novas.
+migration_leitura="$repo_root/supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql"
+[[ -f "$migration_leitura" ]] || fail "migration nao encontrada: $migration_leitura"
+psql_sql "ALTER TABLE public.messages ADD COLUMN IF NOT EXISTS is_deleted boolean DEFAULT false,
+    ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now();
+  INSERT INTO public.queues (id, name) VALUES ('f0000000-0000-0000-0000-000000000001', 'Fila');
+  INSERT INTO public.queue_members (queue_id, profile_id) SELECT 'f0000000-0000-0000-0000-000000000001', id FROM public.profiles WHERE user_id = '22222222-2222-2222-2222-222222222222';
+  INSERT INTO public.contacts (id, queue_id) VALUES ('c0000000-0000-0000-0000-0000000000f1', 'f0000000-0000-0000-0000-000000000001');
+  INSERT INTO storage.objects (bucket_id, name) VALUES
+    ('whatsapp-media', 'c0000000-0000-0000-0000-0000000000f1/image/da-fila.jpg'),
+    ('whatsapp-media', 'image/apagada.jpg'), ('whatsapp-media', 'image/enviada-antiga.jpg'),
+    ('audio-messages', '11111111-1111-1111-1111-111111111111/sussurro.webm');
+  INSERT INTO public.messages (contact_id, sender, message_type, media_url, is_deleted, created_at) VALUES
+    ('$contact_carla', 'contact', 'image', '$base/whatsapp-media/image/apagada.jpg', true, now()),
+    ('$contact_carla', 'agent', 'image', '$base/whatsapp-media/image/enviada-antiga.jpg', false, '2026-09-10')" >/dev/null
+psql_file "$migration_leitura"
+psql_file "$migration_leitura" # reaplicavel
+le() { expect_value "$1" "$2" "$(leitura "$3" "$4" "$5")"; }
+le 'P1 quem atende abre a midia do contato' '1' "$DORA" whatsapp-media "$dora_obj"
+le 'P2 quem nao atende nao abre' '0' "$CARLA" whatsapp-media "$dora_obj"
+le 'P3 midia recebida do contato continua abrindo' '1' "$CARLA" whatsapp-media "$carla_obj"
+le 'P4 acervo antigo, recebida' '1' "$CARLA" whatsapp-media "$legacy_obj"
+le 'P5 acervo antigo, enviada pela empresa' '1' "$CARLA" whatsapp-media image/enviada-antiga.jpg
+le 'P6 acervo antigo nao abre para quem nao atende' '0' "$DORA" whatsapp-media "$legacy_obj"
+le 'P7 acervo antigo, mensagem apagada nao abre para o atendente' '0' "$CARLA" whatsapp-media image/apagada.jpg
+le 'P8 e continua abrindo para administrador e supervisor' '1' "$ADM" whatsapp-media image/apagada.jpg
+le 'P9 contato da fila abre para quem e da fila' '1' "$DORA" whatsapp-media c0000000-0000-0000-0000-0000000000f1/image/da-fila.jpg
+le 'P10 contato da fila nao abre para quem nao e da fila' '0' "$CARLA" whatsapp-media c0000000-0000-0000-0000-0000000000f1/image/da-fila.jpg
+le 'P11 sussurro abre para quem gravou' '1' "$CARLA" audio-messages 11111111-1111-1111-1111-111111111111/sussurro.webm
+le 'P12 sussurro nao abre para outra pessoa' '0' "$DORA" audio-messages 11111111-1111-1111-1111-111111111111/sussurro.webm
+expect_value 'P13 administrador abre tudo' 't' \
+  "SET ROLE authenticated; SELECT set_config('request.jwt.claims','$ADM',false); SELECT count(*) = (SELECT count(*) FROM storage.objects) AND count(*) >= 7 FROM storage.objects"
 
 echo
 echo '-- B12-B16 (ARQ-39): copia no Storage e leitura dos 4 tipos de midia recebida --'
@@ -590,5 +667,47 @@ expect_value 'B17 midia recebida audio/ legivel pelo dono do contato' '1' \
   "$(leitura "$CARLA" audio-messages "$contact_carla/audio/carla-audio.ogg")"
 expect_value 'B18 midia recebida audio/ NAO legivel por outro agente' '0' \
   "$(leitura "$DORA" audio-messages "$contact_carla/audio/carla-audio.ogg")"
+
+echo
+echo '-- BLOCO C: nome de arquivo comum nao e caminho disfarcado --------------------------'
+# "2e" duas vezes aparece ao acaso nos codigos. O LIKE '%2e%2e%' antigo recusava, porque ali o "%" e curinga.
+contato_2e='c2e00000-0000-0000-0000-0000000002e1'
+psql_sql "INSERT INTO public.contacts (id, whatsapp_connection_id, assigned_to)
+  SELECT '$contato_2e', whatsapp_connection_id, assigned_to FROM public.contacts WHERE id = '$contact_carla'" >/dev/null
+tentativa=0
+envia_caminho() { # $1=contato $2=caminho no bucket
+  tentativa=$((tentativa + 1))
+  printf "SET ROLE authenticated; SELECT set_config('request.jwt.claims','%s',false); SELECT count(*) FROM (%s) q;" \
+    "$CARLA" "$(enq_media "$1" "$(printf 'a1000000-0000-0000-0000-%012d' "$tentativa")" "$base/whatsapp-media/$2")"
+}
+comum="$contact_carla/image/1a2e4f00-0000-4000-8000-00002e000000.png"
+expect_error 'C0 ANTES: arquivo com "2e" duas vezes no nome e recusado (defeito)' 'invalid_outbound_media_url' \
+  "$(envia_caminho "$contact_carla" "$comum")"
+
+# O envio de hoje escolhe a conexao por resolve_outbound_whatsapp_connection: entra so essa funcao.
+sed -n '/^CREATE OR REPLACE FUNCTION public.resolve_outbound_whatsapp_connection(/,/^\$function\$;/p' "$migration_conexao" > "$tmp_dir/conexao.sql"
+psql_file "$tmp_dir/conexao.sql"
+psql_file "$migration_nome"
+
+expect_value 'C1 arquivo com "2e" duas vezes no nome e aceito' '1' "$(envia_caminho "$contact_carla" "$comum")"
+expect_value 'C2 contato com "2e" duas vezes no codigo envia anexo' '1' \
+  "$(envia_caminho "$contato_2e" "$contato_2e/image/foto.png")"
+gravadas="$(psql_sql 'SELECT count(*) FROM public.messages')"
+while IFS='|' read -r nome caminho; do
+  expect_error "C3 recusado: $nome" 'invalid_outbound_media_url' "$(envia_caminho "$contact_carla" "$contact_carla/$caminho")"
+done <<'CASOS'
+dois pontos|../outro/foto.png
+ponto disfarcado|%2e%2e/outro/foto.png
+ponto disfarcado em maiuscula|%2E%2e/outro/foto.png
+ponto disfarcado duas vezes|%252e%252e/outro/foto.png
+um ponto claro e um disfarcado|.%2e/outro/foto.png
+um ponto disfarcado|%2e/foto.png
+barra invertida|image\foto.png
+dois pontos com barra invertida|..\outro\foto.png
+CASOS
+expect_error 'C4 recusado: caminho absoluto' 'media_url_out_of_contact_scope' "$(envia_caminho "$contact_carla" "/$dora_obj")"
+expect_error 'C5 recusado: caminho vazio' 'invalid_outbound_media_url' "$(envia_caminho "$contact_carla" '')"
+expect_error 'C6 recusado: pasta de contato de outra pessoa' 'media_url_out_of_contact_scope' "$(envia_caminho "$contact_carla" "$dora_obj")"
+expect_value 'C7 nenhuma recusa gravou mensagem' "$gravadas" 'SELECT count(*) FROM public.messages'
 
 printf '\n[OK] contrato de escopo de posse da midia privada do Storage verificado\n'

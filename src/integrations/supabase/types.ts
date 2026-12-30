@@ -15593,6 +15593,10 @@ export type Database = {
         Args: { p_department_id: string; p_profile_id: string }
         Returns: Json
       }
+      set_department_active: {
+        Args: { p_department_id: string; p_active: boolean }
+        Returns: Json
+      }
       add_wa_tag_if_not_exists: {
         Args: { p_contact_id: string; p_prefix: string; p_tag: string }
         Returns: undefined

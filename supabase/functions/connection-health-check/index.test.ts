@@ -339,6 +339,15 @@ function makeDeps(fake: Fake): any {
         }
         // PE-87: dentro/fora do horário comercial (contracheque da "caixa muda").
         if (name === 'is_within_business_hours') {
+          // O banco nomeia o argumento `connection_id`. O PostgREST resolve a RPC
+          // pelo NOME do argumento, entao um nome errado nao acha funcao nenhuma:
+          // reproduzimos a recusa para que renomear o parametro quebre o teste.
+          if (typeof params?.connection_id !== 'string') {
+            return Promise.resolve({
+              data: null,
+              error: new Error('Could not find the function public.is_within_business_hours(...) in the schema cache'),
+            });
+          }
           return Promise.resolve({ data: fake.withinHours, error: null });
         }
         if (name === 'transition_talkx_campaign') {
