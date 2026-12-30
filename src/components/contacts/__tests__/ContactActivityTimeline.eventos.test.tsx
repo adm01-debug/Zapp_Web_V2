@@ -27,6 +27,7 @@ vi.mock('@/integrations/supabase/client', () => {
     const chain: Record<string, unknown> = {};
     chain.select = () => chain;
     chain.eq = () => chain;
+    chain.is = () => chain;
     chain.order = () => chain;
     chain.limit = (n: number) => {
       h.limitePorTabela[tabela] = n;

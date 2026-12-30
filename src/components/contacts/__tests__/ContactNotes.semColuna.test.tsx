@@ -36,6 +36,7 @@ vi.mock('@/integrations/supabase/client', () => {
       order: () => q,
       range: () => q,
       eq: (c: string, v: unknown) => { f[c] = v; return q; },
+      is: () => q,
       single: () => { single = true; return q; },
       insert: (p: Record<string, unknown>) => { op = 'insert'; h.inserts.push(p); return q; },
       update: (p: Record<string, unknown>) => { op = 'update'; patch = p; return q; },
