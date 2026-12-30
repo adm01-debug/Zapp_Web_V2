@@ -87,7 +87,6 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
    */
   const handleFailure = useCallback(
     (audio: HTMLAudioElement) => {
-
       if (failedRef.current || retryingRef.current) return;
       if (retriedRef.current) {
         failPlayback();
@@ -97,12 +96,8 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
       retryingRef.current = true;
       void refresh().then((fresh) => {
         retryingRef.current = false;
-
         if (!isPlayIntentCurrent()) return;
         if (!fresh) {
-          // Sem URL nova (renovação recusada ou com falha): libera a nova tentativa, senão o
-          // botão fica surdo daqui em diante.
-          retriedRef.current = false;
           failPlayback();
           return;
         }

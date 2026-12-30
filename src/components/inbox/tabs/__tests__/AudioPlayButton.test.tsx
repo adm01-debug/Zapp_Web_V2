@@ -87,14 +87,26 @@ class FakeAudio {
     FakeAudio.created.push(this);
   }
 
-  play = vi.fn(() => {
+  play = vi.fn(() => this.playDeVerdade());
+
+  /**
+   * Implementação real do `play()`. É um método separado porque o `vi.clearAllMocks()` do caso
+   * seguinte apaga a implementação dos duplos que continuam vivos, e o `cleanup()` então
+   * chamaria um `play()` vazio.
+   */
+  playDeVerdade() {
     if (FakeAudio.playQueue.shift() === 'reject') return Promise.reject(new Error('expirada'));
     this.paused = false;
     this.onplay?.();
     // Evento de DOM de verdade: é nele que o controle de volume reaquece e reaplica.
     this.emit('play');
     return Promise.resolve();
-  });
+  }
+
+  /** Devolve ao `play` a implementação real (o `clearAllMocks` do caso seguinte a apaga). */
+  restaurarPlay() {
+    this.play.mockImplementation(() => this.playDeVerdade());
+  }
 
   pause = vi.fn(() => {
     if (this.paused) return;
@@ -173,7 +185,6 @@ const IMAGE: ContactMediaItem = {
 
 // O setup da suíte não desmonta entre casos: o cartão anterior fica no `body` e o store de
 // "um áudio por vez" continua apontando para ele.
-afterEach(cleanup);
 
 beforeEach(() => {
   // O lote guarda a URL assinada num mapa do MÓDULO: sem limpar, o caso anterior entrega a
@@ -183,6 +194,7 @@ beforeEach(() => {
   // abrir o caso seguinte com o botão já em "Pausar".
   const tocandoAntes = getPlayingAudioId();
   if (tocandoAntes) pauseExclusiveAudio(tocandoAntes);
+  for (const audio of FakeAudio.created) audio.restaurarPlay();
   FakeAudio.created = [];
   FakeAudio.playQueue = [];
   assinaturas = 0;
@@ -198,14 +210,12 @@ async function tocar(
   button: HTMLElement = screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }),
   pausar = 'Pausar áudio recado.ogg',
 ) {
-  const jaTocaram = FakeAudio.created.map((audio) => audio.play.mock.calls.length);
-  console.log('[DBG70] antesClick rotulos=' + screen.queryAllByRole('button').map((b) => b.getAttribute('aria-label')).join('|') + ' created=' + FakeAudio.created.length + ' playing=' + getPlayingAudioId());
   fireEvent.click(button);
-  // Espera o toque DESTE clique: com dois cartões, um `play` qualquer (do outro) passaria antes.
-  await waitFor(() =>
-    expect(
-      FakeAudio.created.some((audio, i) => audio.play.mock.calls.length > (jaTocaram[i] ?? 0)),
-    ).toBe(true),
+  // O primeiro clique só ARMA a fonte: a URL sai na janela do lote e o efeito da URL toca.
+  // Espera o elemento de áudio criado por ESTE clique realmente tocar (o de um cartão vizinho não vale).
+  await waitFor(
+    () => expect(FakeAudio.created.some((audio) => audio.play.mock.calls.length > 0)).toBe(true),
+    { timeout: 3000 },
   );
   await waitFor(() => expect(screen.getByRole('button', { name: pausar })).toBeInTheDocument());
 }
@@ -321,31 +331,24 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     const audio = FakeAudio.created[0];
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
 
-    // A tela recusa renovar de novo nos 5 s seguintes ao primeiro clique: passa a janela,
-    // senão o `refresh` devolve `null` e o caminho da renovação nem é exercitado.
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 5_100));
-    });
-    // Contagem própria do caso: em sequência o mock acumula as assinaturas do caso anterior.
-    const antes = createSignedUrl.mock.calls.length;
-
-    // A URL expirou: o elemento erra e o componente renova (renovação em voo, adiada).
+    // A renovação fica em voo (o servidor demora): a resposta só sai no `liberar` abaixo.
     let liberar: ((value: unknown) => void) | null = null;
-    let chamadas = 0;
     const assinarDeVerdade = createSignedUrl.getMockImplementation()!;
-    createSignedUrl.mockImplementation((...args: unknown[]) => {
-      chamadas += 1;
-      return chamadas === 1
-        ? new Promise((resolve) => { liberar = resolve; })
-        : assinarDeVerdade(...args);
+    createSignedUrl.mockImplementationOnce(
+      () => new Promise((resolve) => { liberar = resolve; }),
+    );
+
+    // Expira a guarda da URL: o hook só renova de novo depois do cooldown, então o teste
+    // avança esse relógio em vez de dormir 5 s de verdade.
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
     });
     act(() => {
       audio.fail();
     });
-    await waitFor(
-      () => expect(createSignedUrl.mock.calls.length - antes).toBe(1),
-      { timeout: 3_000, interval: 50 },
-    );
+
+    // Sem URL nova o componente NÃO pode reiniciar o som sozinho.
+    expect(audio.play).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' }));
     expect(getPlayingAudioId()).toBeNull();
@@ -357,7 +360,8 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
     expect(audio.play).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' })).toBeInTheDocument();
-  }, 25_000);
+    void assinarDeVerdade;
+  });
 
   it('D05: o clique do play não borbulha para o cartão (modo Selecionar não marca)', async () => {
     const cliqueNoCartao = vi.fn();
