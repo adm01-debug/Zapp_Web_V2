@@ -11590,6 +11590,68 @@
         "manual"
       ],
       "reason": "Recorta uma parte de uma migration de lote para os testes de contrato; so le arquivo do repositorio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "whaticket-historico-teste",
+      "kind": "legacy",
+      "files": [
+        "scripts/whaticket/mapear.py",
+        "scripts/whaticket/autoria.py",
+        "scripts/whaticket/test_mapear.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/whaticket/test_mapear.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "tradução e autoria do histórico do WhaTicket, com os testes (dados fictícios); roda sob demanda"
+    },
+    {
+      "id": "whaticket-historico-envio",
+      "kind": "legacy",
+      "files": [
+        "scripts/whaticket/enviar_arquivos.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/whaticket/enviar_arquivos.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "envia os anexos do WhaTicket ao Storage a partir da cópia local; roda sob demanda, só na máquina que tem a cópia"
+    },
+    {
+      "id": "whaticket-historico-carga",
+      "kind": "legacy",
+      "files": [
+        "scripts/whaticket/carregar.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/whaticket/carregar.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "carrega o histórico do WhaTicket nas tabelas próprias; roda sob demanda, sem --gravar só simula"
+    },
+    {
+      "id": "whaticket-historico-conferencia",
+      "kind": "legacy",
+      "files": [
+        "scripts/whaticket/conferir.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/whaticket/conferir.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "compara o histórico gravado com a cópia local, mensagem por mensagem; só leitura, sob demanda"
     }
   ],
   "ci": [
