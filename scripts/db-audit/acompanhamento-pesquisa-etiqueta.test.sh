@@ -126,6 +126,9 @@ BEGIN
     RESET ROLE;
     PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
     PERFORM public.run_automation_tag_events();
+    RAISE WARNING 'DIAG % chave=% status=% execs=%', v_p, public.contact_conversation_key(v_c),
+      (SELECT conversation_status FROM public.contacts WHERE id = v_c),
+      (SELECT string_agg(x.event_key || '/' || x.actions_applied::text, ' | ') FROM public.automation_executions x WHERE x.contact_id = v_c);
   END LOOP;
   RETURN format('mensagens=%s historico=%s pendente=%s', (SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c),
     (SELECT count(*) FROM public.automation_executions WHERE contact_id = v_c), (SELECT count(*) FROM public.automation_tag_events WHERE contact_id = v_c AND processed_at IS NULL));
@@ -147,7 +150,7 @@ SQL
 confere() {
   # Sem pipe no lado bash: o psql roda com docker exec -i e um pipe roubaria o stdin.
   # Aviso do banco nao e resposta: fica so na linha que comeca por WARNING.
-  local obtido; obtido="$(psql_in -c "$3" 2>&1 | sed -e '/^WARNING:/d' -e '/^NOTICE:/d')"
+  local obtido; obtido="$(psql_in -c "$3" 2>&1)"; printf '%s\n' "$obtido" >> /tmp/e79.diag
   [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
   printf '[PASS] %s\n' "$1"
 }
@@ -198,11 +201,12 @@ INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, a
   ('notifica', true, 'tag_added', '{"tag_id":"nota"}', '[{"type":"send_notification","config":{"message":"veja"}}]');
 -- E = poe a etiqueta (tirando antes), F = encerra, N = cria outra automacao para a etiqueta.
 CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text, p_atende uuid DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $funcao$
-DECLARE v_c uuid := gen_random_uuid(); v_p text;
+DECLARE v_c uuid := gen_random_uuid(); v_p text; i int;
 BEGIN
   INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), p_atende);
-  -- Um item por passo: dentro da funcao o regexp_split_to_table nao separa; o split de texto separa.
-  FOR v_p IN SELECT unnest(string_to_array(p_passos, '.')) LOOP
+  -- Um passo por vez, pelo tamanho do texto: dentro da funcao o split e o FOREACH entregam tudo junto.
+  FOR i IN 1..length(p_passos) LOOP
+    v_p := substr(p_passos, i, 1);
     -- is_local=false: dentro da funcao o valor local nao sobrevive ao bloco seguinte.
     PERFORM set_config('request.jwt.claim.sub', p_uid, false), set_config('request.jwt.claim.role', p_role, false);
     CASE v_p
@@ -211,7 +215,10 @@ BEGIN
         UPDATE public.contacts SET tags = '{}'::text[] WHERE id = v_c;
         UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY[p_tag] THEN '{}'::text[] ELSE ARRAY[p_tag] END WHERE id = v_c;
       WHEN 'F' THEN
-        INSERT INTO public.conversation_closures (contact_id, close_reason, created_at) VALUES (v_c, 'resolved', clock_timestamp());
+        -- Um toque a cada encerramento: a conversa e identificada pelo encerramento, e no mesmo instante o
+        -- desempate cai no id (aleatorio), que ora acha conversa nova, ora a antiga.
+        INSERT INTO public.conversation_closures (contact_id, close_reason, created_at)
+        VALUES (v_c, 'resolved', clock_timestamp() + make_interval(secs => i));
         UPDATE public.contacts SET conversation_status = 'resolved' WHERE id = v_c;
       WHEN 'R' THEN UPDATE public.contacts SET conversation_status = 'open' WHERE id = v_c;
       WHEN 'N' THEN
@@ -225,6 +232,9 @@ BEGIN
     RESET ROLE;
     PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
     PERFORM public.run_automation_tag_events();
+    RAISE WARNING 'DIAG % chave=% status=% execs=%', v_p, public.contact_conversation_key(v_c),
+      (SELECT conversation_status FROM public.contacts WHERE id = v_c),
+      (SELECT string_agg(x.event_key || '/' || x.actions_applied::text, ' | ') FROM public.automation_executions x WHERE x.contact_id = v_c);
   END LOOP;
   RESET ROLE;
   DELETE FROM public.automations WHERE name = 'nova';
