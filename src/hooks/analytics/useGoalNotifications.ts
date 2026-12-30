@@ -303,13 +303,13 @@ export function useGoalNotifications() {
           toast.success(title, { description: message });
 
           // Play sound if enabled
-          const { isQuietHours: emSilencio } = preferenciasRef.current;
-          if (settings.soundEnabled && !emSilencio()) {
-            playNotificationSound('goal_achieved', settings.goalSoundType, settings.soundVolume);
+          const { settings: preferencias, isQuietHours: emSilencio } = preferenciasRef.current;
+          if (preferencias.soundEnabled && !emSilencio()) {
+            playNotificationSound('goal_achieved', preferencias.goalSoundType, preferencias.soundVolume);
           }
 
           // Browser notification
-          if (settings.browserNotifications) {
+          if (preferencias.browserNotifications) {
             showBrowserNotification(title, message);
           }
         }
