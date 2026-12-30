@@ -228,9 +228,11 @@ EXCEPTION WHEN OTHERS THEN
 END;
 $$;
 REVOKE ALL ON FUNCTION public.trg_enroll_followup_on_close() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.trg_enroll_followup_on_close() TO authenticated;
 REVOKE ALL ON FUNCTION public.automation_trigger_matches(text, jsonb, text, uuid, uuid, timestamptz) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.automation_trigger_matches(text, jsonb, text, uuid, uuid, timestamptz) TO service_role;
 REVOKE ALL ON FUNCTION public.trg_run_automations_on_tag_added() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.trg_run_automations_on_tag_added() TO authenticated;
 REVOKE ALL ON FUNCTION public.fn_enqueue_csat_on_closure() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.fn_enqueue_csat_on_closure() TO service_role;
 
