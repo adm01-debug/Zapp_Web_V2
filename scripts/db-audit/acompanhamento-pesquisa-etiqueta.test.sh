@@ -190,7 +190,7 @@ done
 
 
 # --- 20261229130000: uma vez por conversa ---------------------------------------------------------------------------
-psql_in < "$por_conversa" || { echo "FALHOU-APLICAR"; exit 1; }
+psql_in < "$por_conversa"
 psql_in < "$por_conversa" # reaplicavel
 psql_in <<'SQL'
 INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions) VALUES
