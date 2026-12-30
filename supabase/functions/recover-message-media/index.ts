@@ -46,7 +46,6 @@ import { parseOrReject } from "../_shared/contract-kit.ts";
 import { RecoverMessageMediaSchema, readJsonBody } from "../_shared/request-contracts.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
 import { persistBase64Media } from "../_shared/evolution-media.ts";
-import { withoutNotStoredMark } from "../_shared/media-not-stored.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
 
 // ─── Regras puras (testáveis sem rede/banco) ─────────────────────────────────
@@ -127,7 +126,7 @@ export interface RecoverPorts {
   fetchMedia(instance: string, externalId: string): Promise<RecoveryMedia | null>;
   persistMedia(row: RecoveryRow, media: RecoveryMedia): Promise<string | null>;
   markAttempt(messageId: string, mergedMeta: Record<string, unknown>, previousAttemptAt: string | null): Promise<boolean>;
-  saveMediaUrl(messageId: string, url: string, mimetype: string, messageType: string, mediaMeta: Record<string, unknown>): Promise<boolean>;
+  saveMediaUrl(messageId: string, url: string, mimetype: string, messageType: string): Promise<boolean>;
 }
 
 export interface RecoverDeps {
@@ -196,10 +195,10 @@ function buildPorts(req: Request, deps: RecoverDeps): RecoverPorts {
       const { error, count } = await filtered;
       return !error && count === 1;
     },
-    async saveMediaUrl(messageId, url, mimetype, messageType, mediaMeta) {
+    async saveMediaUrl(messageId, url, mimetype, messageType) {
       const { error, count } = await service
         .from("messages")
-        .update({ media_url: url, media_type: messageType, media_mimetype: mimetype || null, media_meta: mediaMeta }, { count: "exact" })
+        .update({ media_url: url, media_type: messageType, media_mimetype: mimetype || null }, { count: "exact" })
         .eq("id", messageId);
       return !error && count === 1;
     },
@@ -294,7 +293,7 @@ export async function handleRecoverMessageMedia(req: Request, deps: RecoverDeps 
       return jsonResponse({ status: "indisponivel" }, 200, req);
     }
 
-    if (!(await ports.saveMediaUrl(messageId, url, media.mimetype, row.message_type, withoutNotStoredMark(mergedMeta)))) {
+    if (!(await ports.saveMediaUrl(messageId, url, media.mimetype, row.message_type))) {
       log.done(200, { status: "indisponivel", reason: "update_mensagem_falhou" });
       return jsonResponse({ status: "indisponivel" }, 200, req);
     }

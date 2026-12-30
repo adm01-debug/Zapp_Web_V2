@@ -446,84 +446,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/branch-hygiene-audit.yml, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-a11y-focus-outline-ratchet",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/a11y-focus-outline-ratchet.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/ci/a11y-focus-outline-ratchet.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "L11: guard de outline de foco (baseline + ratchet), rodado a mao como o a11y-button-name. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-a11y-focus-outline-ratchet-unit",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste do guard de outline de foco; roda junto do ratchet. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-edges-sem-caller",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/edges-sem-caller.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/edges-sem-caller.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Contrato: edge function sem chamador precisa de linha em docs/agentes/funcoes-orfas-superadas.md. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-e2e-teardown",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/e2e-teardown.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/ci/e2e-teardown.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "E25: limpa a fixture do E2E logado pelo JWT do usuario de teste, sem a service role. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-e2e-teardown-unit",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/e2e-teardown.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/e2e-teardown.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste da limpeza do E2E logado sem service role. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-c29f252692806070",
       "kind": "legacy",
       "files": [
@@ -4759,22 +4681,6 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-dashboard-leaderboard-resolvidas",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-5345da912ab1d62b",
@@ -11299,22 +11205,6 @@
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente e no fluxo existente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     },
     {
-      "id": "legacy-ce35-backup-reincidencia",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
-    },
-    {
       "id": "legacy-fb7205862f847820",
       "kind": "legacy",
       "files": [
@@ -11544,52 +11434,6 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencia literal: .github/workflows/db-guard.yml. O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "e2e-rede-fechada",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/e2e-rede-fechada.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/e2e-rede-fechada.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de tela com sessão falsa não alcança a produção. Roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs (.github/workflows/ci.yml). O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-copiloto-so-conversa-aberta",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/copiloto-so-conversa-aberta.test.sh"
-      ],
-      "manual": [
-        "sh",
-        "scripts/db-audit/copiloto-so-conversa-aberta.test.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Contrato de banco do copiloto so conversa aberta; roda sob demanda, fora da CI."
-    },
-    {
-      "id": "legacy-parte-da-migration",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/parte-da-migration.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/db-audit/parte-da-migration.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Recorta uma parte de uma migration de lote para os testes de contrato; so le arquivo do repositorio. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

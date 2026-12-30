@@ -39,10 +39,6 @@ const REVIEWED_VAULT = {
   // so a ausencia do schema vault vira NOTICE (falha de criacao aborta); RPC de
   // leitura restrita a service_role.
   '20261209031000_csat_enfileirar_e_despachar.sql': 'd85791f90674d07a42a0413f4d83e39f6f8c0d88',
-  // L-04: segredo do cron de retomada dos fluxos. Gerado in-db, so se ausente; leitura
-  // restrita a service_role. O job aponta para producao, mas aqui o agendador esta
-  // desligado (run.mjs exige cron.launch_active_jobs=off antes e depois das migrations).
-  '20261209130000_l04_motor_de_fluxos_chatbot.sql': '59e7d7dea9bdd48303f8767ccaeeaa7ec9d24825',
   // cliente.respondeu v1: segredo dedicado do cron do despachante, gerado in-db
   // (gen_random_bytes), criado so se ausente; leitura restrita a service_role.
   '20261219130000_cliente_respondeu_outbox_v1.sql': 'ced28411a3011aecfb0d14d2e38b2c7f5383f51b',

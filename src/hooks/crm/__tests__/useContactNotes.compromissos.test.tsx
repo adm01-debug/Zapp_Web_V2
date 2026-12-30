@@ -25,18 +25,17 @@ const h = vi.hoisted(() => {
       select: () => q,
       eq: () => q,
       in: () => q,
-      is: () => q,
       order: () => q,
       single: () => q,
       insert: (payload: Record<string, unknown>) => { op = 'insert'; state.insertPayload = payload; return q; },
       update: (payload: Record<string, unknown>) => { op = 'update'; state.updatePayload = payload; return q; },
       range: (f: number, t: number) => { from = f; to = t; return q; },
-      then: (resolve: (value: unknown) => unknown, reject?: (reason: unknown) => unknown) => {
-        if (table === 'profiles') return Promise.resolve(resolve({ data: [], error: null })).then(undefined, reject);
-        if (op === 'insert') return Promise.resolve(resolve({ data: { id: 'novo' }, error: null })).then(undefined, reject);
-        if (op === 'update') return Promise.resolve(resolve({ data: state.updateRow, error: null })).then(undefined, reject);
+      then: (resolve: (value: unknown) => unknown) => {
+        if (table === 'profiles') return Promise.resolve(resolve({ data: [], error: null }));
+        if (op === 'insert') return Promise.resolve(resolve({ data: { id: 'novo' }, error: null }));
+        if (op === 'update') return Promise.resolve(resolve({ data: state.updateRow, error: null }));
         const data = from === null ? state.notes : state.notes.slice(from, (to ?? 0) + 1);
-        return Promise.resolve(resolve({ data, error: null })).then(undefined, reject);
+        return Promise.resolve(resolve({ data, error: null }));
       },
     };
     return q;

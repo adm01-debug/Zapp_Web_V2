@@ -47,10 +47,7 @@ export function usePersonalStickers() {
     queryKey: ['personal-stickers', profile?.id],
     queryFn: async () => {
       if (!profile?.id) return [];
-      const { data, error } = await supabase.from('stickers').select('*')
-        // ZAPP-14: figurinha arquivada nao aparece mais.
-        .is('archived_at', null)
-        .eq('owner_id', profile.id).order('created_at', { ascending: false });
+      const { data, error } = await supabase.from('stickers').select('*').eq('owner_id', profile.id).order('created_at', { ascending: false });
       if (error) throw error;
       return (data || []) as StickerItem[];
     },
@@ -109,14 +106,14 @@ export function usePersonalStickers() {
 
   const deleteSticker = useMutation({
     mutationFn: async (sticker: StickerItem) => {
-      // ZAPP-14: arquiva em vez de apagar; o arquivo continua no bucket.
-      const { error } = await supabase.rpc('archive_media_item', {
-        p_table: 'stickers',
-        p_id: sticker.id,
-      });
+      const url = sticker.image_url;
+      const storagePrefix = '/storage/v1/object/public/stickers/';
+      const idx = url.indexOf(storagePrefix);
+      if (idx !== -1) { await supabase.storage.from('stickers').remove([url.substring(idx + storagePrefix.length)]); }
+      const { error } = await supabase.from('stickers').delete().eq('id', sticker.id);
       if (error) throw error;
     },
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['personal-stickers'] }); toast.success('Figurinha arquivada'); },
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['personal-stickers'] }); toast.success('Figurinha removida'); },
   });
 
   // R2-API-055 (item 485): o contador de uso era escrito com o builder do PostgREST

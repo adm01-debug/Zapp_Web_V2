@@ -11,7 +11,6 @@ import {
 import { parseOrReject } from '../_shared/contract-kit.ts';
 import { MessageDeliverySchema, readJsonBody } from '../_shared/request-contracts.ts';
 import { resolvePrivateBucketUrl } from '../_shared/evolution-api-proxy.ts';
-import { pastaDeOutroContato } from '../_shared/endereco-anexo.ts';
 import { evoFetch, extractMessageId } from '../_shared/evolution-send.ts';
 import { AUTO_PAUSE_MINUTES, AUTO_PAUSE_REASON } from '../_shared/instance-pause-actions.ts';
 import { isInstancePaused } from '../_shared/instance_pause.ts';
@@ -722,17 +721,6 @@ export async function handleMessageDeliveryRequest(
   let providerPostAttempted = false;
   let externalId: string | null = null;
   try {
-    if (claim.media_url) {
-      // Formato exato e pasta do contato, como na gravação (20261229111500). Fora disso é conteúdo, não infra.
-      const pasta = pastaDeOutroContato(claim.media_url, claim.contact_id);
-      if (pasta) {
-        const { data: atende, error: visibilidadeError } = await caller.rpc('is_contact_visible_to_user', {
-          _contact_id: pasta, _user_id: auth.userId,
-        });
-        if (visibilidadeError) throw new PreDispatchInfraError('media_scope_read_failed');
-        if (atende !== true) throw new Error('media_url_out_of_contact_scope');
-      }
-    }
     let mediaUrl: string | null = null;
     try {
       mediaUrl = claim.media_url

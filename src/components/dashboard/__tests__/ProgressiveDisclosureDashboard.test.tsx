@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { EnhancedProgressiveDisclosure } from '../ProgressiveDisclosureDashboard';
 
@@ -65,33 +65,5 @@ describe('EnhancedProgressiveDisclosure — carimbo Atualizado (L7)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }));
 
     expect(onRefresh).toHaveBeenCalledTimes(1);
-  });
-
-  it('busca que chega e abre outra busca num widget não atualiza a tela no meio do desenho', async () => {
-    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
-    queryClient.setQueryData(['periodo'], 1, { updatedAt: 1_000 });
-    // A chave da segunda busca depende da primeira: quando ela chega, o widget registra uma busca nova
-    // no cache enquanto é desenhado, e o carimbo também mudou.
-    function Widget() {
-      const { data } = useQuery({ queryKey: ['periodo'], queryFn: () => 1 });
-      useQuery({ queryKey: ['detalhe', data], queryFn: () => Promise.resolve('ok') });
-      return <p>período {data}</p>;
-    }
-    const erros = vi.spyOn(console, 'error').mockImplementation(() => undefined);
-    const widget = { id: 'w', title: 'W', type: 'stats', visible: true, order: 0, size: 'medium', level: 1 } as const;
-    renderComCache(
-      queryClient,
-      <EnhancedProgressiveDisclosure
-        sections={[{ id: 's', title: 'S', description: '', icon: () => null, widgets: [widget] }]}
-        renderWidget={() => <Widget />}
-      />,
-    );
-    erros.mockClear();
-
-    await act(async () => { queryClient.setQueryData(['periodo'], 2); });
-
-    await waitFor(() => expect(screen.getByText('período 2')).toBeInTheDocument());
-    expect(erros.mock.calls.map((c) => String(c[0]))).toEqual([]);
-    erros.mockRestore();
   });
 });

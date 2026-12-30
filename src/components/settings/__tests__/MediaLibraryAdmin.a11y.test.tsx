@@ -129,14 +129,14 @@ describe('N-151 — controles sem nome na Biblioteca de Mídia', () => {
 
     for (const nome of [ALFA, BETA]) {
       expect(screen.getByRole('button', { name: `Renomear ${nome}` })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: `Arquivar ${nome}` })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: `Excluir ${nome}` })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: `Favoritar ${nome}` })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: `Tocar prévia de ${nome}` })).toBeInTheDocument();
     }
 
     // O defeito era exatamente este: rótulos iguais para itens diferentes.
     expect(screen.queryByRole('button', { name: 'Renomear' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Arquivar' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Excluir' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Favoritar' })).toBeNull();
   });
 

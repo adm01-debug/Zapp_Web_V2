@@ -74,11 +74,11 @@ function cenario(respostas: Record<string, () => Response>, chaves: string[], au
       return Promise.resolve(respostas[chave]());
     }) as typeof fetch,
   };
-  const chamar = (cabecalhos: Record<string, string> = {}) =>
+  const chamar = () =>
     handleTranscribeAudio(
       new Request("https://edge.test/ai-transcribe-audio", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...cabecalhos },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           audioUrl: "https://local.test/storage/v1/object/public/whatsapp-media/audio.ogg",
           messageId: "11111111-1111-4111-8111-111111111111",
@@ -118,36 +118,4 @@ Deno.test("sem outro provedor, recusa é estado terminal", async () => {
   const c = cenario({ "deepseek": () => new Response("x", { status: 401 }) }, ["DEEPSEEK_API_KEY"]);
   assertEquals((await c.chamar()).status, 500);
   assertEquals(c.estados.at(-1), "unavailable");
-});
-
-// ─── Retomada dos áudios antigos: só DeepSeek, e o defeito do áudio fica no áudio ───
-const RETOMADA = { "x-transcricao-retomada": "1" };
-const TODAS = ["DEEPSEEK_API_KEY", "ELEVENLABS_API_KEY", "OPENROUTER_API_KEY"];
-
-Deno.test("retomada devolve a duração, que é a base do teto de gasto", async () => {
-  const c = cenario({ "deepseek": OK }, TODAS);
-  assertEquals((await (await c.chamar(RETOMADA)).json()).audio_seconds, 3);
-  assertEquals("audio_seconds" in await (await c.chamar()).json(), false, "a resposta de sempre não muda");
-});
-
-Deno.test("retomada nunca usa outro serviço, e o áudio recusado sai da busca", async () => {
-  for (const recusa of [
-    () => new Response("bad audio", { status: 400 }),
-    () => new Response("blocked by content filter", { status: 403 }),
-    () => Response.json({ duration_ms: 3000 }),
-  ]) {
-    const c = cenario({ "deepseek": recusa }, TODAS);
-    assertEquals((await c.chamar(RETOMADA)).status, 422);
-    assertEquals(c.urls, [DEEPSEEK_ASR_ENDPOINT]);
-    assertEquals(c.estados.at(-1), "rejected");
-  }
-});
-
-Deno.test("retomada com o DeepSeek sem crédito ou com chave ruim: o áudio espera, sem culpa", async () => {
-  for (const http of [401, 402]) {
-    const c = cenario({ "deepseek": () => new Response("x", { status: http }) }, TODAS);
-    assertEquals((await c.chamar(RETOMADA)).status, 500);
-    assertEquals(c.urls, [DEEPSEEK_ASR_ENDPOINT]);
-    assertEquals(c.estados.at(-1), "unavailable");
-  }
 });

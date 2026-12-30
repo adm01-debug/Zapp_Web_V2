@@ -1,7 +1,4 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import test from 'node:test';
 
 import { principal, resumoMarkdown, TARGETS, verificarAlvo } from '../vercel/verify-release-targets.mjs';
@@ -11,8 +8,8 @@ const pausado = async () => new Response('The deployment is currently unavailabl
   headers: { 'content-type': 'text/plain', 'x-vercel-error': 'DEPLOYMENT_PAUSED' },
 });
 
-test('alvo V2 aponta para o endereco em uso, nao para o projeto antigo', () => {
-  assert.equal(TARGETS.v2.url, 'https://app.zappweb.app.br');
+test('alvo V2 aponta para o projeto que publica a main, nao para o antigo', () => {
+  assert.equal(TARGETS.v2.url, 'https://zapp-web-v2-rosy.vercel.app');
 });
 
 test('site pausado na Vercel e um resultado proprio, sem repetir tentativas', async () => {
@@ -62,56 +59,7 @@ test('texto DEPLOYMENT_PAUSED no corpo, sem o cabecalho da Vercel, nao vale como
 
 test('dominio sem DNS diz o motivo em vez de so "fetch failed", e reprova', async () => {
   const semDns = async () => { throw new TypeError('fetch failed', { cause: Object.assign(new Error('getaddrinfo ENOTFOUND'), { code: 'ENOTFOUND' }) }); };
-  const r = await verificarAlvo({ target: 'dominio', fetchImpl: semDns });
+  const r = await verificarAlvo({ target: 'v3', fetchImpl: semDns });
   assert.equal(r.ok, false);
   assert.match(r.error, /ENOTFOUND/u);
-});
-
-const semDns = (code = 'ENOTFOUND') => async () => { throw Object.assign(new TypeError('fetch failed'), { cause: { code } }); };
-const conferirV3 = (extra) => verificarAlvo({ target: 'v3', attempts: 3, sleepImpl: async () => {}, ...extra });
-
-test('V3 fora do DNS e retirada de proposito, e nao reprova', async () => {
-  const r = await conferirV3({ fetchImpl: semDns() });
-  assert.equal(r.retirado, true);
-  assert.equal(r.attempts, 1);
-  assert.match(resumoMarkdown(r), /RETIRADO — retirado de propósito em 16\/12\/2026/u);
-  assert.doesNotMatch(resumoMarkdown(r), /FALHOU|Resultado: OK/u);
-});
-
-test('V3 que ja voltou e some de novo do DNS e queda', async () => {
-  const r = await conferirV3({ fetchImpl: semDns(), jaVoltou: true });
-  assert.equal(r.retirado, undefined);
-  assert.match(resumoMarkdown(r), /FALHOU — .*ENOTFOUND/u);
-});
-
-test('endereco que existe e nao responde, ou DNS que nao atendeu, continua sendo falha', async () => {
-  for (const code of ['ECONNREFUSED', 'ETIMEDOUT', 'EAI_AGAIN']) {
-    assert.equal((await conferirV3({ fetchImpl: semDns(code) })).retirado, undefined, code);
-  }
-  const r = await conferirV3({ fetchImpl: async () => new Response('x', { status: 500 }) });
-  assert.match(resumoMarkdown(r), /FALHOU/u);
-});
-
-test('a retirada vale so para a V3: V2 fora do DNS reprova', async () => {
-  const r = await verificarAlvo({ target: 'v2', fetchImpl: semDns() });
-  assert.equal(r.retirado, undefined);
-  assert.match(resumoMarkdown(r), /FALHOU/u);
-});
-
-test('principal: retirada sai 0 e nao marca que voltou; com a marca, sai 1', async () => {
-  const original = globalThis.fetch;
-  const log = console.log;
-  const pasta = mkdtempSync(join(tmpdir(), 'v3-'));
-  const saida = join(pasta, 'out');
-  globalThis.fetch = semDns();
-  console.log = () => {};
-  try {
-    assert.equal(await principal(['--target=v3', '--ja-voltou='], { GITHUB_OUTPUT: saida }), 0);
-    assert.throws(() => readFileSync(saida, 'utf8'), /ENOENT/u);
-    assert.equal(await principal(['--target=v3', '--ja-voltou=true'], { GITHUB_OUTPUT: saida }), 1);
-  } finally {
-    globalThis.fetch = original;
-    console.log = log;
-    rmSync(pasta, { recursive: true, force: true });
-  }
 });

@@ -86,9 +86,6 @@ vi.mock('@/components/inbox/chat/MarkdownPreview', () => ({ MarkdownPreview: () 
 vi.mock('@/components/inbox/chat/AIRewriteButton', () => ({ AIRewriteButton: () => null }));
 vi.mock('@/components/inbox/SlashCommands', () => ({ SlashCommands: () => null }));
 vi.mock('@/components/inbox/AudioRecorder', () => ({ AudioRecorder: () => null }));
-vi.mock('@/components/inbox/copilot/RadarLive', () => ({
-  default: ({ contactId, donoId }: { contactId: string; donoId?: string | null }) => <span data-testid="radar-live">{`${contactId}:${donoId}`}</span>,
-}));
 vi.mock('@/components/inbox/StickerPicker', () => ({ StickerPicker: () => null }));
 vi.mock('@/components/inbox/CustomEmojiPicker', () => ({ CustomEmojiPicker: () => null }));
 
@@ -101,7 +98,7 @@ function msgCliente(content: string, daysAgo = 0): Message {
   return { id: `m-${content}`, content, sender: 'contact', timestamp: ts, type: 'text' };
 }
 
-function Harness({ messages, editarDeInicio, donoId }: { messages: Message[]; editarDeInicio?: Message; donoId?: string | null }) {
+function Harness({ messages, editarDeInicio }: { messages: Message[]; editarDeInicio?: Message }) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const fileUploaderRef = useRef<FileUploaderRef>(null);
 
@@ -129,7 +126,6 @@ function Harness({ messages, editarDeInicio, donoId }: { messages: Message[]; ed
         isRecordingAudio={handlers.isRecordingAudio}
         showSlashCommands={false}
         contactId="contato-radar"
-        donoId={donoId}
         contactPhone="5511000000001"
         contactName="Cliente Radar"
         instanceName="instancia-1"
@@ -188,13 +184,6 @@ describe('ChatInputArea — painel RADAR fases 8-15 (CV-071..150)', () => {
 
     // O painel não renderiza; o card de objeção não está presente.
     expect(screen.queryByText(/Objeção:/i)).not.toBeInTheDocument();
-  });
-
-  it('o copiloto recebe quem atende, para começar quando a conversa é assumida', async () => {
-    const { rerender } = render(<Harness messages={[msgCliente('oi')]} donoId={null} />);
-    expect(await screen.findByTestId('radar-live')).toHaveTextContent('contato-radar:null');
-    rerender(<Harness messages={[msgCliente('oi')]} donoId="perfil-1" />);
-    expect(screen.getByTestId('radar-live')).toHaveTextContent('contato-radar:perfil-1');
   });
 
   it('sem mensagens do cliente o painel não exibe cards de objeção', () => {

@@ -32,148 +32,6 @@ export function isValidMediaBytes(bytes: Uint8Array, messageType: string): boole
   return true;
 }
 
-// ── Documento: qualquer arquivo que o cliente mandar (pdf, docx, xlsx, zip, cdr, ai…) ──
-
-/** Nome e tipo declarados no payload do documento. */
-export interface MediaHint {
-  mimetype?: string | null;
-  fileName?: string | null;
-}
-
-/** Por que a mídia não ficou guardada; preenchido por quem falhou por último. */
-export interface MediaFailure {
-  reason?: string;
-}
-
-export interface PersistMediaOptions extends MediaHint {
-  failure?: MediaFailure;
-}
-
-const OCTET_STREAM = 'application/octet-stream';
-
-const DOCUMENT_EXTENSION_BY_MIME: Record<string, string> = {
-  'application/pdf': 'pdf',
-  'application/msword': 'doc',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
-  'application/vnd.ms-excel': 'xls',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
-  'application/vnd.ms-powerpoint': 'ppt',
-  'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx',
-  'application/zip': 'zip',
-  'application/x-zip-compressed': 'zip',
-  'application/vnd.rar': 'rar',
-  'application/x-rar-compressed': 'rar',
-  'application/postscript': 'ai',
-  'application/illustrator': 'ai',
-  'application/vnd.corel-draw': 'cdr',
-  'application/x-coreldraw': 'cdr',
-  'application/xml': 'xml',
-  'text/xml': 'xml',
-  'text/plain': 'txt',
-  'text/csv': 'csv',
-  'image/jpeg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-  'video/mp4': 'mp4',
-};
-
-/** Tipos que o navegador executaria ao abrir: ficam guardados como arquivo comum. */
-const ACTIVE_CONTENT_MIME = /html|svg|javascript|ecmascript/;
-
-/** Tipo limpo para o Storage: sem parâmetros, sempre `tipo/subtipo`, nunca conteúdo ativo. */
-export function documentContentType(mimetype: string | null | undefined): string {
-  const mime = (mimetype ?? '').split(';')[0].trim().toLowerCase();
-  if (!/^[a-z0-9][a-z0-9.+-]*\/[a-z0-9][a-z0-9.+-]*$/.test(mime)) return OCTET_STREAM;
-  return ACTIVE_CONTENT_MIME.test(mime) ? OCTET_STREAM : mime;
-}
-
-/**
- * Extensão do documento: a do nome que o cliente mandou, senão a do tipo, senão `bin`.
- * Só letras e números entram no caminho do Storage — nome com acento, espaço, `..` ou
- * `%` nunca vira caminho; o nome original fica em `messages.media_filename`.
- */
-export function documentExtension(fileName: string | null | undefined, mimetype: string | null | undefined): string {
-  const name = (fileName ?? '').trim();
-  const dot = name.lastIndexOf('.');
-  const fromName = dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
-  if (/^[a-z0-9]{1,8}$/.test(fromName)) return fromName;
-  const mime = (mimetype ?? '').split(';')[0].trim().toLowerCase();
-  return DOCUMENT_EXTENSION_BY_MIME[mime] ?? 'bin';
-}
-
-/** Nome e tipo do documento no payload, também dentro dos envelopes do WhatsApp. */
-export function documentHint(message: Record<string, unknown> | undefined): MediaHint {
-  let node: unknown = message;
-  for (let depth = 0; depth < 6 && isRecord(node); depth += 1) {
-    if (isRecord(node.documentMessage)) {
-      const doc = node.documentMessage;
-      const mimetype = doc.mimetype ?? doc.Mimetype;
-      return {
-        mimetype: typeof mimetype === 'string' ? mimetype : null,
-        fileName: typeof doc.fileName === 'string' ? doc.fileName : null,
-      };
-    }
-    const wrapper: unknown = node.documentWithCaptionMessage ?? node.ephemeralMessage ?? node.viewOnceMessage ??
-      node.viewOnceMessageV2 ?? node.viewOnceMessageV2Extension ?? node.editedMessage;
-    node = isRecord(wrapper) ? wrapper.message : undefined;
-  }
-  return {};
-}
-
-/**
- * O CDN do WhatsApp entrega a mídia CIFRADA. Imagem, áudio e vídeo cifrados caem na
- * conferência de assinatura; documento não tinha conferência nenhuma e o arquivo cifrado
- * seria guardado como se fosse o original.
- */
-export function isWhatsAppEncryptedUrl(url: string): boolean {
-  try {
-    const host = new URL(url).hostname.toLowerCase().replace(/\.+$/, '');
-    return host === 'whatsapp.net' || host.endsWith('.whatsapp.net');
-  } catch {
-    return false;
-  }
-}
-
-const startsWithBytes = (bytes: Uint8Array, ...signature: number[]): boolean =>
-  signature.every((value, index) => bytes[index] === value);
-
-/**
- * Documento baixado por URL: confere a assinatura dos formatos conhecidos. Formato sem
- * assinatura conhecida passa — recusar aqui seria perder o arquivo.
- */
-export function documentBytesMatch(bytes: Uint8Array, extension: string): boolean {
-  if (bytes.length === 0) return false;
-  const pdf = () => new TextDecoder('latin1').decode(bytes.subarray(0, 1024)).includes('%PDF-');
-  const zip = () => startsWithBytes(bytes, 0x50, 0x4B);
-  const ole = () => startsWithBytes(bytes, 0xD0, 0xCF, 0x11, 0xE0);
-  switch (extension) {
-    case 'pdf': return pdf();
-    case 'docx': case 'xlsx': case 'pptx': case 'zip': return zip();
-    // Planilha e texto antigos às vezes são OOXML com a extensão velha.
-    case 'doc': case 'xls': case 'ppt': return ole() || zip();
-    // CorelDRAW: RIFF até a versão X3, zip depois. Illustrator: PDF ou PostScript.
-    case 'cdr': return startsWithBytes(bytes, 0x52, 0x49, 0x46, 0x46) || zip();
-    case 'ai': case 'eps': return pdf() || startsWithBytes(bytes, 0x25, 0x21) || startsWithBytes(bytes, 0xC5, 0xD0, 0xD3, 0xC6);
-    case 'png': return startsWithBytes(bytes, 0x89, 0x50, 0x4E, 0x47);
-    case 'jpg': case 'jpeg': return startsWithBytes(bytes, 0xFF, 0xD8, 0xFF);
-    default: return true;
-  }
-}
-
-/** Guarda o motivo da falha. Recusa do Storage é a causa que importa: as tentativas seguintes não a apagam. */
-function noteFailure(failure: MediaFailure | undefined, reason: string): null {
-  if (failure && !(failure.reason?.startsWith('armazenamento_recusou') && !reason.startsWith('armazenamento_recusou'))) {
-    failure.reason = reason;
-  }
-  return null;
-}
-
-/** Motivo curto e sem dado pessoal: vai para `messages.media_meta` e para o aviso. */
-function storageFailureReason(error: unknown): string {
-  const code = isRecord(error) ? error.statusCode ?? error.status : undefined;
-  return `armazenamento_recusou${typeof code === 'string' || typeof code === 'number' ? `_${code}` : ''}`;
-}
-
 function detectExtension(respContentType: string, defaultExt: string): string {
   if (respContentType.includes('png')) return 'png';
   if (respContentType.includes('webp')) return 'webp';
@@ -191,33 +49,26 @@ export async function persistMediaToStorage(
   messageType: string,
   messageId: string,
   contactId?: string,
-  options: PersistMediaOptions = {},
 ): Promise<string | null> {
-  const fail = (reason: string): null => noteFailure(options.failure, reason);
   try {
-    if (messageType === 'document' && isWhatsAppEncryptedUrl(cdnUrl)) return fail('link_cifrado');
-
     // R2-API-009: a URL vem do payload do webhook — só sai para destino da
     // política de egress (CDN WhatsApp https + origens confiáveis), com
     // redirect revalidado e teto de bytes em streaming.
     const download = await downloadMediaWithEgressPolicy(cdnUrl, { timeoutMs: 15000, logTag: "MEDIA" });
-    if (!download) return fail('download_falhou');
+    if (!download) return null;
 
     const bytes = download.bytes;
-    if (messageType !== 'document' && bytes.length < 100) { console.error(`[MEDIA] File too small (${bytes.length} bytes)`); return fail('arquivo_vazio'); }
+    if (bytes.length < 100) { console.error(`[MEDIA] File too small (${bytes.length} bytes)`); return null; }
 
-    const documentExt = documentExtension(options.fileName, options.mimetype || download.contentType);
-    if (messageType === 'document' ? !documentBytesMatch(bytes, documentExt) : !isValidMediaBytes(bytes, messageType)) {
+    if (!isValidMediaBytes(bytes, messageType)) {
       console.warn(`[MEDIA] Downloaded ${messageType} file (${bytes.length} bytes) appears encrypted or corrupted — magic bytes: ${Array.from(bytes.slice(0, 4)).map(b => b.toString(16).padStart(2, '0')).join(' ')}. Falling back to API.`);
-      return fail('conteudo_nao_confere');
+      return null;
     }
 
     const extMap: Record<string, string> = { image: 'jpg', video: 'mp4', audio: 'ogg', document: 'bin' };
     const contentTypeMap: Record<string, string> = { image: 'image/jpeg', video: 'video/mp4', audio: 'audio/ogg', document: 'application/octet-stream' };
-    const respContentType = messageType === 'document'
-      ? documentContentType(options.mimetype || download.contentType)
-      : download.contentType || contentTypeMap[messageType] || OCTET_STREAM;
-    const ext = messageType === 'document' ? documentExt : detectExtension(respContentType, extMap[messageType] || 'bin');
+    const respContentType = download.contentType || contentTypeMap[messageType] || 'application/octet-stream';
+    const ext = detectExtension(respContentType, extMap[messageType] || 'bin');
 
     // Nome deterministico por mensagem (sem carimbo de hora): a Evolution reentrega
     // o mesmo key.id em retry/reconexao, e com o timestamp cada reentrega gravava um
@@ -233,12 +84,12 @@ export async function persistMediaToStorage(
     const { error: uploadErr } = await supabase.storage.from(bucket).upload(fileName, bytes, {
       contentType: respContentType, cacheControl: '31536000', upsert: true,
     });
-    if (uploadErr) { console.error(`[MEDIA] Upload error for ${messageType}:`, uploadErr); return fail(storageFailureReason(uploadErr)); }
+    if (uploadErr) { console.error(`[MEDIA] Upload error for ${messageType}:`, uploadErr); return null; }
 
     const { data: urlData } = supabase.storage.from(bucket).getPublicUrl(fileName);
     console.log(`[MEDIA] Persisted ${messageType} (${(bytes.length / 1024).toFixed(1)}KB) → ${urlData.publicUrl}`);
     return urlData.publicUrl;
-  } catch (err) { console.error(`[MEDIA] persistMediaToStorage error:`, err); return fail('erro_interno'); }
+  } catch (err) { console.error(`[MEDIA] persistMediaToStorage error:`, err); return null; }
 }
 
 // Decodifica um base64 (com ou sem prefixo data:) e sobe para o bucket certo.
@@ -252,25 +103,20 @@ export async function persistBase64Media(
   messageType: string,
   messageId: string,
   contactId?: string,
-  options: PersistMediaOptions = {},
 ): Promise<string | null> {
-  const fail = (reason: string): null => noteFailure(options.failure, reason);
   try {
-    const isDocument = messageType === 'document';
     let mimeType = mimetypeHint || '';
-    // `octet-stream` é o mesmo que "não sei": vale o tipo declarado na mensagem.
-    if (isDocument && (!mimeType || mimeType === OCTET_STREAM)) mimeType = options.mimetype || mimeType;
     if (!mimeType && b64.startsWith('data:')) mimeType = b64.slice(5, b64.indexOf(';')) || '';
 
     const raw = b64.includes(',') ? b64.split(',')[1] : b64;
     const binaryStr = atob(raw);
     const bytes = new Uint8Array(binaryStr.length);
     for (let i = 0; i < binaryStr.length; i++) bytes[i] = binaryStr.charCodeAt(i);
-    if (bytes.length < (isDocument ? 1 : 100)) return fail('arquivo_vazio');
+    if (bytes.length < 100) return null;
 
-    if (!isValidMediaBytes(bytes, messageType) && !isDocument) {
+    if (!isValidMediaBytes(bytes, messageType)) {
       console.warn(`[MEDIA] base64 ${messageType} reprovado em magic-bytes (${bytes.length}B)`);
-      return fail('conteudo_nao_confere');
+      return null;
     }
 
     if (!mimeType) {
@@ -285,10 +131,6 @@ export async function persistBase64Media(
     else if (mimeType.includes('ogg') || mimeType.includes('opus')) ext = 'ogg';
     else if (mimeType.includes('mpeg')) ext = 'mp3';
     else if (mimeType.includes('pdf')) ext = 'pdf';
-    if (isDocument) {
-      ext = documentExtension(options.fileName, mimeType);
-      mimeType = documentContentType(mimeType);
-    }
 
     const safeId = messageId.replace(/[^a-zA-Z0-9]/g, '');
     const fileName = contactId
@@ -299,12 +141,12 @@ export async function persistBase64Media(
     const { error: uploadErr } = await supabase.storage.from(bucket).upload(fileName, bytes, {
       contentType: mimeType, cacheControl: '31536000', upsert: true,
     });
-    if (uploadErr) { console.error(`[MEDIA] base64 upload error:`, uploadErr); return fail(storageFailureReason(uploadErr)); }
+    if (uploadErr) { console.error(`[MEDIA] base64 upload error:`, uploadErr); return null; }
 
     const { data: urlData } = supabase.storage.from(bucket).getPublicUrl(fileName);
     console.log(`[MEDIA] Persisted ${messageType} base64 (${(bytes.length / 1024).toFixed(1)}KB)`);
     return urlData.publicUrl;
-  } catch (err) { console.error(`[MEDIA] persistBase64Media error:`, err); return fail('erro_interno'); }
+  } catch (err) { console.error(`[MEDIA] persistBase64Media error:`, err); return null; }
 }
 
 // deno-lint-ignore no-explicit-any
@@ -315,13 +157,11 @@ export async function persistMediaViaApi(
   messageType: string,
   messageId: string,
   contactId?: string,
-  options: PersistMediaOptions = {},
 ): Promise<string | null> {
-  const fail = (reason: string): null => noteFailure(options.failure, reason);
   try {
     const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
     const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
-    if (!evolutionUrl || !evolutionKey) return fail('servidor_whatsapp_sem_configuracao');
+    if (!evolutionUrl || !evolutionKey) return null;
 
     const baseUrl = evolutionUrl.replace(/\/+$/, '');
     const resp = await evoFetch(baseUrl, evolutionKey,
@@ -329,13 +169,13 @@ export async function persistMediaViaApi(
       { message: { key: data.key, message: data.message }, convertToMp4: false },
       (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
 
-    if (!resp.ok) { console.error(`[MEDIA] getBase64 API error (${resp.status})`); return fail(`servidor_whatsapp_${resp.status}`); }
+    if (!resp.ok) { console.error(`[MEDIA] getBase64 API error (${resp.status})`); return null; }
 
     const result = await resp.json();
     const media = extractBase64Media(result);
-    if (!media) return fail('servidor_whatsapp_sem_conteudo');
-    return await persistBase64Media(supabase, media.base64, media.mimetype, messageType, messageId, contactId, options);
-  } catch (err) { console.error(`[MEDIA] persistMediaViaApi error:`, err); return fail('servidor_whatsapp_nao_respondeu'); }
+    if (!media) return null;
+    return await persistBase64Media(supabase, media.base64, media.mimetype, messageType, messageId, contactId);
+  } catch (err) { console.error(`[MEDIA] persistMediaViaApi error:`, err); return null; }
 }
 
 export interface ParsedMessage {

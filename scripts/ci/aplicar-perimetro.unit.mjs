@@ -60,9 +60,9 @@ describe('aplicar-perimetro (GA80)', () => {
     assert.deepEqual(await planejar(ler), []);
   });
 
-  it('planejar: strict diferente do baseline vira 1 PATCH (sem aplicar)', async () => {
+  it('planejar: strict=false no vivo vira 1 PATCH (sem aplicar)', async () => {
     const vivo = vivoIgualAoBaseline();
-    vivo.protection.required_status_checks.strict = !BASE.branch_protection_main.strict;
+    vivo.protection.required_status_checks.strict = false;
     const ler = async (path) =>
       path.endsWith('/protection') ? vivo.protection
       : path.endsWith('/selected-actions') ? { patterns_allowed: vivo.patterns }
@@ -70,7 +70,7 @@ describe('aplicar-perimetro (GA80)', () => {
     const planos = await planejar(ler);
     assert.equal(planos.length, 1);
     assert.ok(planos[0].path.endsWith('required_status_checks'));
-    assert.equal(planos[0].corpo.strict, BASE.branch_protection_main.strict);
+    assert.equal(planos[0].corpo.strict, true);
   });
 
   it('dry-run (padrao): vivo igual = "sem diferenca", exit 0, nenhum PATCH', () => {
@@ -81,7 +81,7 @@ describe('aplicar-perimetro (GA80)', () => {
 
   it('dry-run: vivo divergente lista PATCHes e NAO aplica', () => {
     const vivo = vivoIgualAoBaseline();
-    vivo.protection.required_status_checks.strict = !BASE.branch_protection_main.strict;
+    vivo.protection.required_status_checks.strict = false;
     const r = rodar([], vivo);
     assert.equal(r.code, 0, r.out);
     assert.ok(r.out.includes('PATCH'), r.out);

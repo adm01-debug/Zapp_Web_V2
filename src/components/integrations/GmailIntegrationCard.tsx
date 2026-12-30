@@ -20,15 +20,15 @@ import { AlertTriangle, KeyRound, Loader2, RefreshCw } from 'lucide-react';
 /** Texto por tipo de falha do RPC (42501 admin_required / 22023 purge_not_allowed). */
 function purgeErrorCopy(error: GmailPurgeError | null | undefined): string {
   const code = error?.code;
-  if (code === '42501') return 'Só administradores podem apagar os dados de e-mail de uma conta.';
+  if (code === '42501') return 'Só administradores podem apagar os dados de e-mail.';
   if (code === '22023') return 'A conta precisa estar desconectada e o e-mail digitado precisa ser o da conta.';
-  return 'Não foi possível apagar os dados de e-mail. Nada mudou — tente de novo.';
+  return 'Não foi possível apagar os dados. Nada foi apagado — tente de novo.';
 }
 
 /**
  * PM-48 (t_8b39959f) — o `disconnect` zera os tokens e marca `is_active=false`,
  * mas o corpo dos e-mails (conversas, mensagens e anexos) fica no banco para
- * sempre. Este dialogo e o unico caminho para tira-lo das telas (o banco arquiva, nao apaga): so admin, so conta
+ * sempre. Este dialogo e o unico caminho para apaga-lo: so admin, so conta
  * desconectada, digitando o e-mail da conta, e com o resultado (quantas linhas
  * sairam) confirmado na tela. Nao ha volta.
  */
@@ -52,7 +52,7 @@ function PurgeGmailDataDialog({ account, onClose }: { account: GmailAccount; onC
       open
       onOpenChange={(next) => {
         // Enquanto a limpeza roda nao fecha por clique fora/Esc: a transacao ja
-        // pode ter arquivado, e fechar sem ver o resultado esconderia o desfecho.
+        // pode ter apagado, e fechar sem ver o resultado esconderia o desfecho.
         if (!next && !purge.isPending) onClose();
       }}
     >
@@ -69,9 +69,9 @@ function PurgeGmailDataDialog({ account, onClose }: { account: GmailAccount; onC
         <DialogHeader>
           <DialogTitle className="text-destructive">Apagar os e-mails guardados desta conta?</DialogTitle>
           <DialogDescription>
-            Tira das telas as conversas, mensagens e anexos já baixados da conta{' '}
-            <strong className="break-all">{accountEmail}</strong>. A limpeza é definitiva. A conta
-            continua desconectada.
+            Apaga do banco as conversas, mensagens e anexos ja baixados da conta{' '}
+            <strong className="break-all">{accountEmail}</strong>. <strong>Não pode ser desfeito.</strong>{' '}
+            A conta continua desconectada.
           </DialogDescription>
         </DialogHeader>
 
@@ -79,13 +79,13 @@ function PurgeGmailDataDialog({ account, onClose }: { account: GmailAccount; onC
           <div className="rounded-lg border border-border/60 bg-muted/40 p-3 text-xs" aria-live="polite">
             {countsError ? (
               <p className="text-destructive">
-                Não foi possível contar os dados guardados. Dá para arquivar mesmo assim — o resultado aparece depois.
+                Não foi possível contar os dados guardados. A limpeza continua possível — o resultado aparece depois.
               </p>
             ) : countsLoading ? (
               <p className="text-muted-foreground">Contando os dados guardados…</p>
             ) : (
               <>
-                <p className="font-medium">Será arquivado:</p>
+                <p className="font-medium">Será apagado:</p>
                 <ul className="mt-1 space-y-0.5 text-muted-foreground">
                   <li>Conversas: <span className="font-medium text-foreground">{counts?.threads ?? 0}</span></li>
                   <li>Mensagens: <span className="font-medium text-foreground">{counts?.messages ?? 0}</span></li>

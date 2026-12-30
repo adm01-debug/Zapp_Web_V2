@@ -19,7 +19,6 @@ vi.mock('@/integrations/supabase/client', () => {
       insert: (payload: Record<string, unknown>) => { h.insertPayloads.push(payload); return q; },
       eq: () => q,
       in: () => q,
-      is: () => q,
       order: () => q,
       range: () => q,
       single: () => q,

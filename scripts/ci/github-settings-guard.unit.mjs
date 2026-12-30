@@ -1,7 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assinaturaDe } from './github-settings-guard.mjs';
@@ -27,20 +26,6 @@ const SELECTED_PATTERNS = "['oven-sh/setup-bun','denoland/setup-deno','supabase/
 // Refs mais restritos (@v1, @sha) não são stripped — o guard os detecta como divergência.
 const SELECTED_OK = "send({ patterns_allowed: ['oven-sh/setup-bun@*','denoland/setup-deno@*','supabase/setup-cli@*','peter-evans/create-pull-request@*','gitleaks/gitleaks-action@*','actions/cache@*','actions/checkout@*','actions/github-script@*','actions/setup-go@*','actions/setup-node@*','actions/upload-artifact@*','github/codeql-action/init@*','github/codeql-action/analyze@*','actions/dependency-review-action@*','ossf/scorecard-action@*'], verified_allowed: false, github_owned_allowed: true })";
 const SELECTED_API = SELECTED_OK;
-const BASELINE = JSON.parse(readFileSync(new URL('./github-settings-baseline.json', import.meta.url), 'utf8'));
-/** Ultimo minuto (Sao Paulo) da dispensa do `strict`; sem dispensa no baseline, o relogio e o real. */
-const DISPENSA_ATE = BASELINE.branch_protection_main.strict_dispensado_ate ?? null;
-const FIM_DA_DISPENSA = DISPENSA_ATE && Date.parse(`${DISPENSA_ATE}T23:59:00-03:00`);
-/** As regras de protecao no formato da API, iguais ao baseline. */
-const REGRAS_OK = BASELINE.rulesets.map((r, i) => ({
-  id: i + 1,
-  name: r.nome,
-  enforcement: r.situacao,
-  target: 'branch',
-  bypass_actors: [],
-  conditions: { ref_name: { include: r.ramos, exclude: [] } },
-  rules: [{ type: 'required_status_checks', parameters: { required_status_checks: r.verificacoes.map((context) => ({ context })) } }],
-}));
 const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 403)";
 
 /**
@@ -63,8 +48,6 @@ const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 
  *   autorMarcador  — quem escreveu o comentario com o marcador (default: o proprio guard)
  *   patchStatus    — status HTTP devolvido a qualquer PATCH (403 = restauracao falha)
  *   selected       — resposta de /actions/permissions/selected-actions (default: SELECTED_OK)
- *   regras         — regras de protecao existentes (default: as do baseline)
- *   agora          — relogio do guard, em ms (default: um dia depois da dispensa do `strict`)
  */
 const GUARD = 'github-actions[bot]';
 function stub(
@@ -77,8 +60,6 @@ function stub(
     autorMarcador = GUARD,
     patchStatus = 200,
     selected = SELECTED_OK,
-    regras = REGRAS_OK,
-    agora = FIM_DA_DISPENSA ? FIM_DA_DISPENSA + 86_400_000 : Date.now(),
   } = {},
 ) {
   const prot = {
@@ -109,7 +90,7 @@ function stub(
   const envs =
     "send({ environments: [{ name: 'banco-leitura' },{ name: 'copilot' },{ name: 'db-ledger-evidence' },{ name: 'legacy-import-destrutivo' },{ name: 'perimetro-leitura' },{ name: 'Preview' },{ name: 'producao-ddl' },{ name: 'producao-edge-functions' },{ name: 'Production' }] })";
 
-  const criadoEm = new Date(agora - idadeMs).toISOString();
+  const criadoEm = new Date(Date.now() - idadeMs).toISOString();
   const totalComentarios = comentarioDepois ? 2 : 1;
   const issues = issue
     ? `send([{ number: 42, title: ${JSON.stringify(TITULO)}, comments: ${totalComentarios}, created_at: '2026-10-01T00:00:00Z', body: '', user: { login: '${GUARD}' } }])`
@@ -119,17 +100,12 @@ function stub(
   ];
   if (comentarioDepois) {
     listaComentarios.push(
-      `{ body: 'comentario humano sem marcador, posterior ao do guard', created_at: '${new Date(agora).toISOString()}', user: { login: 'humano' } }`,
+      `{ body: 'comentario humano sem marcador, posterior ao do guard', created_at: '${new Date().toISOString()}', user: { login: 'humano' } }`,
     );
   }
   const comentarios = `send([${listaComentarios.join(', ')}])`;
 
   return [
-    `const Relogio = Date, desvio = ${agora} - Relogio.now();`,
-    'globalThis.Date = class extends Relogio {',
-    '  constructor(...a) { super(...(a.length ? a : [Relogio.now() + desvio])); }',
-    '  static now() { return Relogio.now() + desvio; }',
-    '};',
     'const send = (obj, status) => {',
     '  status = status || 200;',
     '  return {',
@@ -150,10 +126,7 @@ function stub(
     "  if (p.endsWith('/actions/permissions/workflow')) return " + workflowPerms + ';',
     "  if (p.endsWith('/actions/permissions/selected-actions')) return " + selected + ';',
     "  if (p.indexOf('/actions/permissions') !== -1) return " + actions + ';',
-    `  const regras = ${JSON.stringify(regras)};`,
-    "  if (p.indexOf('/rulesets') !== -1 && method !== 'GET') throw new Error('a guarda nao escreve em regra');",
-    "  if (p.endsWith('/rulesets')) return send(regras.map((r) => ({ id: r.id, name: r.name })));",
-    "  if (p.indexOf('/rulesets/') !== -1) return send(regras.find((r) => p.endsWith('/' + r.id)));",
+    "  if (method === 'GET' && p.endsWith('/rulesets')) return send([]);",
     "  if (p.indexOf('/environments') !== -1) return " + envs + ';',
     "  if (method === 'GET' && p === '/repos/o/r') return " + repo + ';',
     "  if (method === 'GET') return send({});",
@@ -231,22 +204,6 @@ describe('settings-guard: perimetro conforme o baseline', () => {
     assert.ok(r.out.includes('Restaurado'), `nao tentou restaurar o que sabe restaurar:\n${r.out}`);
   });
 
-  it('strict=false com dispensa valendo: nao avisa nem religa; no minuto seguinte ao prazo volta a cobrar', { skip: !DISPENSA_ATE }, () => {
-    const valendo = rodarGuard('regressao', { agora: FIM_DA_DISPENSA });
-    assert.equal(valendo.code, 0, `esperava exit 0, veio ${valendo.code}:\n${valendo.out}`);
-    assert.ok(valendo.out.includes('Perimetro OK'), `avisou dentro do prazo:\n${valendo.out}`);
-    assert.ok(!valendo.out.includes('Restaurado'), `religou dentro do prazo:\n${valendo.out}`);
-    const vencida = rodarGuard('regressao', { agora: FIM_DA_DISPENSA + 60_000 });
-    assert.equal(vencida.code, 1, `esperava exit 1, veio ${vencida.code}:\n${vencida.out}`);
-    assert.ok(vencida.out.includes('branch_protection_main.strict'), `nao cobrou depois do prazo:\n${vencida.out}`);
-  });
-
-  it('a dispensa do strict nao esconde checks apagados', { skip: !DISPENSA_ATE }, () => {
-    const r = rodarGuard('semChecks', { agora: FIM_DA_DISPENSA });
-    assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
-    assert.ok(r.out.includes('required_status_checks desligado'), `nao nomeou a causa:\n${r.out}`);
-  });
-
   it('required_status_checks: null e regressao (checks apagados), nunca ponto cego', () => {
     // A API usa `null` para DESLIGAR os checks obrigatorios. Tratar isso como
     // "campo nao lido" deixaria passar a pior regressao possivel: zero checks na main.
@@ -257,41 +214,6 @@ describe('settings-guard: perimetro conforme o baseline', () => {
     assert.ok(!r.out.includes('NAO VERIFICAVEL'), `tratou checks apagados como ponto cego:\n${r.out}`);
     // Sem o bloco de checks o PATCH do sub-recurso nao tem o que atualizar: nao tenta.
     assert.ok(!r.out.includes('Restaurado'), `tentou restaurar sem o bloco de checks:\n${r.out}`);
-  });
-});
-
-describe('settings-guard: regra de protecao', () => {
-  const [trava] = REGRAS_OK;
-  const casos = {
-    apagada: [],
-    desligada: [{ ...trava, enforcement: 'disabled' }],
-    'em outro ramo': [{ ...trava, conditions: { ref_name: { include: ['refs/heads/outro'] } } }],
-    'sem a verificacao exigida': [{ ...trava, rules: [] }],
-    'exclui a main': [{ ...trava, conditions: { ref_name: { ...trava.conditions.ref_name, exclude: ['refs/heads/main'] } } }],
-    'alguem pode pular': [{ ...trava, bypass_actors: [{ actor_type: 'RepositoryRole', actor_id: 5, bypass_mode: 'always' }] }],
-    'vale para etiqueta': [{ ...trava, target: 'tag' }],
-    'duas com o mesmo nome, a primeira desligada': [{ ...trava, id: 98, enforcement: 'disabled' }, trava],
-    'duas iguais com o mesmo nome': [trava, { ...trava, id: 98 }],
-    'verificacao presa a outro app': [{
-      ...trava, rules: [{ type: 'required_status_checks', parameters: { required_status_checks: [{ context: 'Liberacao de banco', integration_id: 42 }] } }],
-    }],
-    'uma a mais': [...REGRAS_OK, { ...trava, id: 99, name: 'nova' }],
-  };
-  for (const [caso, regras] of Object.entries(casos)) {
-    it(`acusa: ${caso}`, () => {
-      const r = rodarGuard('ok', { regras });
-      assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
-      assert.ok(r.out.includes(`divergencia: rulesets.${caso === 'uma a mais' ? 'nova' : trava.name}`), `nao nomeou a regra:\n${r.out}`);
-      assert.ok(!r.out.includes('Restaurado'), `tentou mexer na regra:\n${r.out}`);
-    });
-  }
-
-  it('sem enxergar quem pode pular a regra, declara ponto cego em vez de OK', () => {
-    const { bypass_actors: _oculto, ...semCampo } = trava;
-    const r = rodarGuard('ok', { regras: [semCampo] });
-    assert.equal(r.code, 0, r.out);
-    assert.ok(r.out.includes('rulesets: PARCIALMENTE VERIFICAVEL') && r.out.includes('bypass_actors'), `escondeu o ponto cego:\n${r.out}`);
-    assert.ok(!r.out.includes('Perimetro OK'), r.out);
   });
 });
 

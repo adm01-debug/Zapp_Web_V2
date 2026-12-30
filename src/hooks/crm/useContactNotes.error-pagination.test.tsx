@@ -49,7 +49,6 @@ const h = vi.hoisted(() => {
     const q: any = {
       select: () => q,
       eq: () => q,
-      is: () => q,
       in: () => q,
       order: () => q,
       single: () => q,

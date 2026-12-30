@@ -1,5 +1,4 @@
 import { MessageSquare, Tag, Clock, Users, AlertCircle, CheckCircle2 } from 'lucide-react';
-import type { Json } from '@/integrations/supabase/types';
 
 export const TRIGGER_TYPES = [
   { type: 'new_message', label: 'Nova Mensagem', icon: MessageSquare, description: 'Quando uma nova mensagem é recebida' },
@@ -25,7 +24,6 @@ const ACTION_CONFIG_OWNERS: Record<string, string[]> = {
   agent_id: ['assign_agent'],
   tag_id: ['add_tag'],
   priority: ['send_notification'],
-  reason: ['close_conversation'],
 };
 
 // Tipos que este editor consegue configurar pelo campo de mensagem. Fonte única:
@@ -129,17 +127,4 @@ export function filterActionConfig(actionType: string, config: Record<string, un
       return owners === undefined || owners.includes(actionType);
     })
   );
-}
-
-// `run_automations` encerra com `config.reason`; sem ele o padrão do executor é
-// recusado por `close_conversation_atomic`. O editor não expõe o motivo, então
-// a gravação preenche o padrão (um motivo já existente é mantido).
-export function withActionDefaults(actions: Json[], triggerType?: string): Json[] {
-  // Encerrar por inatividade usa 'inactivity', que não dispara a pesquisa de satisfação
-  const reason = triggerType === 'time_inactive' ? 'inactivity' : 'resolved';
-  return actions.map((action) => {
-    if (!action || typeof action !== 'object' || Array.isArray(action) || action.type !== 'close_conversation') return action;
-    const config = action.config && typeof action.config === 'object' && !Array.isArray(action.config) ? action.config : {};
-    return config.reason ? action : { ...action, config: { ...config, reason } };
-  });
 }

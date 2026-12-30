@@ -65,8 +65,6 @@ interface ChatInputAreaProps {
   isRecordingAudio: boolean;
   showSlashCommands: boolean;
   contactId: string;
-  /** Quem atende o contato (perfil), para o copiloto começar quando a conversa é assumida. */
-  donoId?: string | null;
   contactPhone: string;
   contactName: string;
   instanceName?: string;
@@ -116,7 +114,7 @@ interface ChatInputAreaProps {
 export function ChatInputArea(props: ChatInputAreaProps) {
   const {
     inputValue, replyToMessage, editingMessage, isRecordingAudio, showSlashCommands,
-    contactId, donoId, contactPhone, contactName, instanceName, onPollSent, onContactSent,
+    contactId, contactPhone, contactName, instanceName, onPollSent, onContactSent,
     messages, quickReplies, isSending = false,
     onInputChange, onKeyDown, onBlur, onSend, onCancelReply, onCancelEdit,
     onSlashCommand, onCloseSlashCommands, onQuickReply, onRecordToggle,
@@ -359,7 +357,6 @@ export function ChatInputArea(props: ChatInputAreaProps) {
               className="px-4 pt-2"
               contactId={contactId}
               lastContactMessageId={lastContactMessageId}
-              donoId={donoId}
               onDraftText={(text) => { setNativeValue(inputRef, text); markAiDraftOrigin(contactId, text, 'radar'); }}
             />
           </Suspense>

@@ -13,6 +13,7 @@ const SEM_CORPO = 'não lê o corpo da requisição';
 const KIT_TAREFAS = 'contrato próprio entre sistemas em _shared/promo-tarefas';
 const ISENTAS: Record<string, string> = {
   'ai-jobs-worker': SEM_CORPO,
+  'ai-usage-outbox-drain': 'cron: o único campo é um limite opcional com padrão',
   'auto-close-conversations': SEM_CORPO,
   'batch-fetch-avatars': SEM_CORPO,
   'cleanup-rate-limit-logs': SEM_CORPO,

@@ -3,7 +3,6 @@ import { Json } from '@/integrations/supabase/types';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
-import { withActionDefaults } from './automationConstants';
 
 export interface AutomationRow {
   id: string;
@@ -44,7 +43,7 @@ export function useAutomations() {
           description: automation.description || '',
           trigger_type: automation.trigger_type || 'new_message',
           trigger_config: automation.trigger_config || {},
-          actions: withActionDefaults(automation.actions || [], automation.trigger_type),
+          actions: automation.actions || [],
           is_active: automation.is_active ?? true,
           created_by: automation.created_by,
         } as unknown as Database['public']['Tables']['automations']['Insert'])
@@ -61,9 +60,7 @@ export function useAutomations() {
     mutationFn: async ({ id, ...updates }: Partial<AutomationRow> & { id: string }) => {
       const { error } = await supabase
         .from('automations')
-        .update((updates.actions
-          ? { ...updates, actions: withActionDefaults(updates.actions, updates.trigger_type) }
-          : updates) as unknown as Database['public']['Tables']['automations']['Update'])
+        .update(updates as unknown as Database['public']['Tables']['automations']['Update'])
         .eq('id', id);
       if (error) throw error;
     },

@@ -25,7 +25,6 @@ type Builder = {
   select: (...args: unknown[]) => Builder;
   update: (payload: Row) => Builder;
   eq: (coluna: string, valor: unknown) => Builder;
-  is: (coluna: string, valor: unknown) => Builder;
   order: (...args: unknown[]) => Builder;
   limit: (...args: unknown[]) => Builder;
   insert: (payload: Row) => Promise<{ error: unknown }>;
@@ -104,10 +103,6 @@ function makeBuilder(table: string): Builder {
       filters.push([coluna, valor]);
       return builder;
     }),
-    is: vi.fn((coluna: string, valor: unknown) => {
-      filters.push([coluna, valor]);
-      return builder;
-    }),
     order: vi.fn(() => builder),
     limit: vi.fn(() => builder),
     insert: vi.fn(async () => ({ error: null })),
@@ -168,8 +163,6 @@ function figurinhas(useCount: number | null): Row[] {
       category: 'pessoal',
       is_favorite: false,
       use_count: useCount,
-      // ZAPP-14: a lista filtra `.is('archived_at', null)`.
-      archived_at: null,
       created_at: '2026-10-01T00:00:00Z',
     },
   ];

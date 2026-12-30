@@ -14,8 +14,7 @@ vi.mock('@/integrations/supabase/client', () => ({
         return {
           select: () => ({
             eq: () => ({
-              // `.is('deleted_at', null)` filtra a nota arquivada (Audit ZAPP-18).
-              is: () => ({ order: () => ({ limit: async () => ({ data: db.notes, error: null }) }) }),
+              order: () => ({ limit: async () => ({ data: db.notes, error: null }) }),
             }),
           }),
         };

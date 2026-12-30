@@ -22,11 +22,6 @@ const mockMembers = [
 // Contagem real devolvida pelo PostgREST por fila (count exact + head).
 const mockWaitingCounts: Record<string, number> = { q1: 2, q2: 0 };
 
-const { toastMock, deleteQueueMock } = vi.hoisted(() => ({
-  toastMock: vi.fn(),
-  deleteQueueMock: vi.fn(),
-}));
-
 function contactsCountBuilder(queueIdRef: { id: string }) {
   return {
     eq: vi.fn((column: string, value: unknown) => {
@@ -58,7 +53,6 @@ vi.mock('@/integrations/supabase/client', () => ({
               single: vi.fn().mockResolvedValue({ data: { id: 'q3', name: 'New' }, error: null }),
             }),
           }),
-          delete: vi.fn(() => ({ eq: deleteQueueMock })),
         };
       }
       if (table === 'queue_members') {
@@ -85,7 +79,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 vi.mock('@/hooks/ui/use-toast', () => ({
-  useToast: () => ({ toast: toastMock }),
+  useToast: () => ({ toast: vi.fn() }),
 }));
 
 vi.mock('@/lib/logger', () => ({
@@ -138,40 +132,5 @@ describe('useQueues', () => {
   it('returns loading=true initially', () => {
     const { result } = renderHook(() => useQueues());
     expect(result.current.loading).toBe(true);
-  });
-
-  it.each([
-    {
-      caso: 'histórico de atendimentos',
-      code: '23503',
-      message: 'update or delete on table "queues" violates foreign key constraint "conversation_events_to_queue_id_fkey" on table "conversation_events"',
-      title: 'Fila com histórico',
-      description: 'Esta fila tem histórico de atendimentos e não pode ser excluída. Para parar a distribuição automática, pause-a em Editar.',
-    },
-    {
-      caso: 'regra de roteamento',
-      code: '23503',
-      message: 'update or delete on table "queues" violates foreign key constraint "channel_routing_rules_queue_id_fkey" on table "channel_routing_rules"',
-      title: 'Fila em uso no roteamento',
-      description: 'Há regras de roteamento apontando para esta fila. Remova-as em Canais Omnichannel e tente de novo.',
-    },
-    {
-      caso: 'erro qualquer',
-      code: '42501',
-      message: 'permission denied for table queues',
-      title: 'Erro ao excluir fila',
-      description: 'Não foi possível excluir a fila.',
-    },
-  ])('explica a recusa ao excluir a fila: $caso', async ({ code, message, title, description }) => {
-    const dbError = { code, message };
-    deleteQueueMock.mockResolvedValue({ error: dbError });
-    const { result } = renderHook(() => useQueues());
-    await waitFor(() => {
-      expect(result.current.loading).toBe(false);
-    });
-
-    await expect(result.current.deleteQueue('q1')).rejects.toBe(dbError);
-
-    expect(toastMock).toHaveBeenCalledWith({ title, description, variant: 'destructive' });
   });
 });

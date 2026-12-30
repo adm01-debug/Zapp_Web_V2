@@ -4,8 +4,6 @@ import { parseOrReject } from "../_shared/contract-kit.ts";
 import { WebhookReplaySchema, readOptionalJsonBody } from "../_shared/request-contracts.ts";
 import { decideControlAuthz } from "../_shared/evolution-control-authz.ts";
 import { WEBHOOK_DEAD_LETTER_ENDPOINT } from "../_shared/webhook-dead-letter.ts";
-import { deliverHeldMessages, isHeldMessage, phoneFromKnownLid } from "../_shared/lid-held-messages.ts";
-import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
 
 /**
  * webhook-replay — AÇÃO ADMIN que reprocessa itens da dead-letter.
@@ -136,17 +134,6 @@ export async function handleWebhookReplay(req: Request, _injected?: WebhookRepla
 
     for (const row of (rows ?? []) as Array<Record<string, unknown>>) {
       const externalId = typeof row.external_id === "string" ? row.external_id : null;
-      if (isHeldMessage(row.replay_payload)) {
-        // Espera pelo telefone do LID: entrega se ele já for conhecido, senão continua esperando.
-        const db = supabase as unknown as EvolutionDbClient;
-        const phone = await phoneFromKnownLid(db, row.replay_payload.p_lid);
-        const delivered = phone ? await deliverHeldMessages(db, row.replay_payload.p_lid, phone) : 0;
-        if (phone) result.reprocessados += 1;
-        if (delivered > 0) result.resolvidos += 1;
-        else if (phone) result.falhas += 1;
-        else result.ignorados += 1;
-        continue;
-      }
       if (!hasReplayArgs(row.replay_payload)) {
         // Payload incompleto (linha antiga, anterior ao replay_payload): não há
         // como reprocessar sem inventar argumento. Fica na fila, contabilizada.

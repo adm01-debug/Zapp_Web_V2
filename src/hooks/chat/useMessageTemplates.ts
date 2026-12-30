@@ -65,16 +65,10 @@ export function useMessageTemplates() {
 
   const updateTemplate = useCallback(async (template: Template) => {
     try {
-      const { data, error } = await supabase.from('message_templates')
+      const { error } = await supabase.from('message_templates')
         .update({ title: template.title, content: template.content, shortcut: template.shortcut, category: template.category })
-        .eq('id', template.id)
-        .select('id');
+        .eq('id', template.id);
       if (error) throw error;
-      // RLS filtra a linha alheia sem erro: 0 linhas = nada foi salvo
-      if (!data?.length) {
-        toast({ title: "Erro ao atualizar", description: "Só quem criou o template pode editá-lo (ou ele já foi removido).", variant: "destructive" });
-        return false;
-      }
       toast({ title: "Template atualizado!", description: "As alterações foram salvas." });
       await fetchTemplates();
       return true;
@@ -86,12 +80,8 @@ export function useMessageTemplates() {
 
   const deleteTemplate = useCallback(async (id: string) => {
     try {
-      const { data, error } = await supabase.from('message_templates').delete().eq('id', id).select('id');
+      const { error } = await supabase.from('message_templates').delete().eq('id', id);
       if (error) throw error;
-      if (!data?.length) {
-        toast({ title: "Erro ao excluir", description: "Só quem criou o template pode excluí-lo (ou ele já foi removido).", variant: "destructive" });
-        return false;
-      }
       toast({ title: "Template excluído", description: "O template foi removido." });
       await fetchTemplates();
       return true;

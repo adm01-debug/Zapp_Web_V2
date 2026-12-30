@@ -6,7 +6,6 @@ import {
   handleReactionEvent,
   type WebhookPayload,
 } from "../_shared/evolution-helpers.ts";
-import { withoutLargeAttachment } from "../_shared/large-webhook-body.ts";
 import { parseMessageContent } from "../_shared/evolution-media.ts";
 import { EvolutionWebhookEnvelopeV1Schema, EvolutionWebhookEnvelopeV2Schema, validationErrorResponse } from "../_shared/schemas.ts";
 import { parseVersioned } from "../_shared/contracts.ts";
@@ -133,7 +132,7 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
     // pro fallback também, senão '' seria tratado como "secret configurado".
     const webhookSecret = Deno.env.get('EVOLUTION_WEBHOOK_SECRET') || Deno.env.get('WEBHOOK_SECRET') || '';
     const hmacSecurity = new WebhookSecurityService(webhookSecret, /* strictMode */ false);
-    const validation = await hmacSecurity.validateRequest(await withoutLargeAttachment(req));
+    const validation = await hmacSecurity.validateRequest(req);
 
     // R2-API-021: assinatura PRESENTE porém inválida é sempre 401 — inclusive
     // sem secret configurado para conferi-la (fail-closed). A ausência de

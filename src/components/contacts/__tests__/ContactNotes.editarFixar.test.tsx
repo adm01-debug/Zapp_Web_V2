@@ -50,7 +50,6 @@ vi.mock('@/integrations/supabase/client', () => {
       return q;
     });
     q.in = vi.fn(() => q);
-    q.is = vi.fn(() => q);
     q.order = vi.fn(() => q);
     q.limit = vi.fn(() => q);
     q.range = vi.fn(() => q);

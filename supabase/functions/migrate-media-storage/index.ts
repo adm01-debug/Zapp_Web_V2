@@ -16,7 +16,6 @@ import {
   type MediaEgressPolicy,
 } from "../_shared/media-egress.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
-import { documentContentType, isValidMediaBytes } from "../_shared/evolution-media.ts";
 
 /**
  * R2-API-0XX (P0) — migração de mídia do CDN do WhatsApp para o Storage.
@@ -272,10 +271,6 @@ async function downloadAndUpload(
   log: Logger,
   fetcher?: MediaEgressFetcher,
 ): Promise<string | null> {
-  // O CDN do WhatsApp entrega a mídia CIFRADA. Documento não tem assinatura única que
-  // denuncie isso: baixar daqui trocaria o link pelo arquivo ilegível.
-  if (messageType === "document") return null;
-
   const download = await downloadMediaWithEgressPolicy(cdnUrl, {
     policy: MIGRATION_EGRESS_POLICY,
     fetcher,
@@ -287,11 +282,6 @@ async function downloadAndUpload(
 
   if (download.bytes.length < 100) {
     log.warn(`File too small for ${messageId}`, { size: download.bytes.length });
-    return null;
-  }
-
-  if (!isValidMediaBytes(download.bytes, messageType)) {
-    log.warn(`Conteúdo cifrado ou corrompido, não guardado: ${messageId}`, { type: messageType });
     return null;
   }
 
@@ -334,11 +324,7 @@ async function getBase64Fallback(
 
     if (bytes.length < 100) return null;
 
-    if (messageType !== "document" && !isValidMediaBytes(bytes, messageType)) return null;
-
-    const mimeType = messageType === "document"
-      ? documentContentType(media.mimetype)
-      : media.mimetype || "application/octet-stream";
+    const mimeType = media.mimetype || "application/octet-stream";
     const ext = detectExtension(mimeType, messageType);
     return await uploadToStorage(supabase, bytes, mimeType, messageType, messageId, ext);
   } catch (err) {

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { toast } from 'sonner';
-import { Ban, Clock, Flag, Pin, PinOff, Star } from 'lucide-react';
+import { Clock, Flag, Pin, PinOff, Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/types/chat';
 import {
@@ -14,7 +14,6 @@ import { PIN_LIMIT, useMessagePins } from '@/hooks/chat/useMessagePins';
 import { useMessageFavorites, useToggleMessageFavorite } from '@/hooks/chat/useMessageFavorites';
 import { useRemindMessage } from '@/hooks/chat/useRemindMessage';
 import { useReportMessage, type ReportReason } from '@/hooks/chat/useReportMessage';
-import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
 
 /**
  * Acoes por mensagem que dependem de operacao de banco: favoritar, fixar,
@@ -34,10 +33,6 @@ import { useEvolutionApi } from '@/hooks/integrations/useEvolutionApi';
  */
 interface MessageActionMenuItemsProps {
   message: Message;
-  /** JID do contato na conversa — e o numero que o bloqueio recebe. */
-  contactJid?: string;
-  /** Instancia do WhatsApp — sem ela o bloqueio nao tem por onde sair. */
-  instanceName?: string;
 }
 
 const REPORT_REASON_LABELS: ReadonlyArray<{ reason: ReportReason; label: string }> = [
@@ -62,14 +57,13 @@ const REMIND_PRESETS: ReadonlyArray<{ label: string; at: () => Date }> = [
   { label: 'Em 3 dias às 9h', at: () => lembreteEmDias(3, 9) },
 ];
 
-export function MessageActionMenuItems({ message, contactJid, instanceName }: MessageActionMenuItemsProps) {
+export function MessageActionMenuItems({ message }: MessageActionMenuItemsProps) {
   const contactId = message.contact_id ?? null;
   const { isFavorite } = useMessageFavorites(contactId);
   const { toggleFavorite, isToggling } = useToggleMessageFavorite();
   const { pins, isPinned, pin, unpin, isPinning, isUnpinning } = useMessagePins(contactId);
   const { remind, isSaving: isSavingRemind } = useRemindMessage();
   const { report, isReported, isReporting } = useReportMessage(contactId);
-  const { updateBlockStatus } = useEvolutionApi();
 
   const jaFavorita = isFavorite(message.id);
   const jaFixada = isPinned(message.id);
@@ -121,19 +115,6 @@ export function MessageActionMenuItems({ message, contactJid, instanceName }: Me
     },
     [message.id, report],
   );
-
-  // O bloqueio existia no hook e nenhuma tela o chamava (a acao so vivia no
-  // componente antigo do inbox, que foi removido). O numero do contato vem do JID
-  // da mensagem: sem ele nao ha o que bloquear.
-  const numeroDoContato = (contactJid ?? '').split('@')[0] || null;
-  const handleBlock = useCallback(async () => {
-    if (!instanceName || !numeroDoContato) return;
-    try {
-      await updateBlockStatus(instanceName, numeroDoContato, 'block');
-    } catch {
-      /* erro ja notificado pelo withToast do hook */
-    }
-  }, [instanceName, numeroDoContato, updateBlockStatus]);
 
   return (
     <>
@@ -188,13 +169,6 @@ export function MessageActionMenuItems({ message, contactJid, instanceName }: Me
           ))}
         </DropdownMenuSubContent>
       </DropdownMenuSub>
-
-      {instanceName && numeroDoContato && (
-        <DropdownMenuItem className="gap-2 cursor-pointer text-destructive" onClick={handleBlock}>
-          <Ban className="w-4 h-4" />
-          Bloquear contato
-        </DropdownMenuItem>
-      )}
 
       <DropdownMenuSeparator />
     </>

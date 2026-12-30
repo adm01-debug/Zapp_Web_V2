@@ -6,12 +6,12 @@ import { pathToFileURL } from 'node:url';
 
 const SHA = /^[0-9a-f]{40}$/u;
 const ASSET = /^assets\/[A-Za-z0-9._/-]+$/u;
-const ARGUMENTOS = new Set(['target', 'expected-sha', 'attempts', 'interval-ms', 'ja-voltou']);
+const ARGUMENTOS = new Set(['target', 'expected-sha', 'attempts', 'interval-ms']);
 
 export const TARGETS = Object.freeze({
   v2: Object.freeze({
     label: 'V2 · alias Vercel',
-    url: 'https://app.zappweb.app.br',
+    url: 'https://zapp-web-v2-rosy.vercel.app',
     frame: 'DENY',
     robots: 'noindex, nofollow',
   }),
@@ -20,10 +20,6 @@ export const TARGETS = Object.freeze({
     url: 'https://zappweb.app.br',
     frame: 'SAMEORIGIN',
     robots: null,
-    // O dono tirou o endereco do DNS de proposito; os enderecos se decidem depois do
-    // desenvolvimento. Enquanto ele nao existir no DNS, o resultado e RETIRADO, nao falha.
-    // Quando voltar a responder, a conferencia vale de novo (ver `jaVoltou`).
-    retirada: Object.freeze({ em: '16/12/2026' }),
   }),
   // Virada de producao: o dominio principal servindo o build do V2. Ligado pela
   // variable ZAPP_PROD_TARGET=v2 do repositorio; nunca roda junto com o alvo v3.
@@ -66,7 +62,6 @@ export function parseArgs(argv) {
   return {
     target,
     expectedSha,
-    ...(args['ja-voltou'] === 'true' ? { jaVoltou: true } : {}),
     attempts: inteiro('--attempts', args.attempts ?? '1', { min: 1, max: 60 }),
     intervalMs: inteiro('--interval-ms', args['interval-ms'] ?? '0', { min: 0, max: 60_000 }),
   };
@@ -131,10 +126,6 @@ const REQUEST_TIMEOUT_MS = 15_000;
 // A Vercel responde 503 com este cabeçalho quando o projeto está pausado (decisão de
 // economia, não publicação quebrada). Só o cabeçalho vale: corpo ou 503 comum reprovam.
 class SitePausado extends Error {}
-// So a inexistencia do nome no DNS conta como retirada: nome que resolve e nao responde, ou DNS
-// que nao atendeu (EAI_AGAIN), continua sendo falha.
-const semRegistroNoDns = (cause) => cause?.cause?.code === 'ENOTFOUND';
-
 const pausadoNaVercel = (res) => res?.status === 503 && res.headers.get('x-vercel-error') === 'DEPLOYMENT_PAUSED';
 
 async function resposta(fetchImpl, url, kind, requestTimeoutMs, consume) {
@@ -222,8 +213,6 @@ export async function verificarAlvo({
   nowImpl = () => Date.now(),
   requestTimeoutMs = REQUEST_TIMEOUT_MS,
   ancestralImpl = gitEhAncestral,
-  // Ja respondeu depois da retirada: sumir de novo do DNS e queda.
-  jaVoltou = false,
 } = {}) {
   if (!Object.hasOwn(TARGETS, target)) return { ok: false, target, error: 'alvo inválido' };
   let error = 'falha desconhecida';
@@ -234,13 +223,6 @@ export async function verificarAlvo({
     } catch (cause) {
       if (cause instanceof SitePausado) {
         return { ok: false, pausado: true, target, attempts: attempt, url: TARGETS[target].url, error: cause.message };
-      }
-      const { retirada } = TARGETS[target];
-      if (retirada && !jaVoltou && semRegistroNoDns(cause)) {
-        return {
-          ok: false, retirado: true, target, attempts: attempt, url: TARGETS[target].url,
-          error: `retirado de propósito em ${retirada.em}`,
-        };
       }
       error = cause instanceof Error ? cause.message : 'falha não identificada';
       if (cause?.cause?.code) error += ` (${cause.cause.code})`;
@@ -258,8 +240,6 @@ export function resumoMarkdown(result) {
     if (result.builtAt) lines.push(`- Build V3: ${result.builtAt}`);
   } else if (result.pausado) {
     lines.push(`- Resultado: PAUSADO — ${result.error}; a publicação não foi conferida`);
-  } else if (result.retirado) {
-    lines.push(`- Resultado: RETIRADO — ${result.error}; volta a ser conferido sozinho quando o endereço responder`);
   } else {
     lines.push(`- Resultado: FALHOU — ${result.error}`);
   }
@@ -276,8 +256,6 @@ export async function principal(argv = process.argv.slice(2), env = process.env)
   const summary = resumoMarkdown(result);
   console.log(summary.trimEnd());
   if (result.pausado) console.log(`::warning title=Site pausado::${TARGETS[result.target].label}: ${result.error}`);
-  if (result.retirado) console.log(`::notice title=Endereço retirado::${TARGETS[result.target].label}: ${result.error}`);
-  if (result.ok && env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, 'respondeu=true\n');
   if (env.GITHUB_STEP_SUMMARY) {
     try {
       appendFileSync(env.GITHUB_STEP_SUMMARY, `${summary}\n`);
@@ -285,7 +263,7 @@ export async function principal(argv = process.argv.slice(2), env = process.env)
       console.error(`release-targets: falha ao gravar GITHUB_STEP_SUMMARY: ${error.message}`);
     }
   }
-  return result.ok || result.pausado || result.retirado ? 0 : 1;
+  return result.ok || result.pausado ? 0 : 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -104,12 +104,10 @@ test('guarda Mapa real registra e nega uma API sem mock específico',async()=>{
 for(const origin of [ORIGIN,'https://official.invalid']) {
   test('sessão falsa real deriva storage e issuer do backend '+origin,async()=>{
     const key='sb-'+new URL(origin).hostname.split('.')[0]+'-auth-token';
-    const ordem=[];
-    const context={SUPABASE_URL:origin,SUPABASE_STORAGE_KEY:key,Buffer,join:path.join,fecharRedeReal:async(alvo)=>{ordem.push(alvo);}};
+    const context={SUPABASE_URL:origin,SUPABASE_STORAGE_KEY:key,Buffer,join:path.join};
     vm.runInNewContext(javascript('e2e/fixtures/talkx-demo.ts')+'\nglobalThis.install=installFakeSession;',context);
     let payload;
-    await context.install({context:()=>'contexto',addInitScript:async(_callback,data)=>{ordem.push('sessao');payload=data;}});
-    assert.deepEqual(ordem,['contexto','sessao'],'a rede fecha antes de a sessão falsa existir');
+    await context.install({addInitScript:async(_callback,data)=>{payload=data;}});
     assert.equal(payload.storageKey,key);
     const claims=JSON.parse(Buffer.from(payload.session.access_token.split('.')[1],'base64url').toString());
     assert.equal(claims.iss,origin+'/auth/v1');

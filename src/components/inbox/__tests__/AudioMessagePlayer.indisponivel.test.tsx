@@ -76,12 +76,6 @@ describe('selo de transcricao indisponivel (credencial recusada nos dois provedo
     expect(await screen.findByText('Transcrição indisponível')).toBeInTheDocument();
   });
 
-  it('audio barrado pelo provedor tem selo proprio, sem botao de repetir', async () => {
-    render(<AudioMessagePlayer {...props} transcriptionStatus="rejected" />);
-    expect(await screen.findByText('Áudio não aceito para transcrição')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /tentar transcrever novamente/i })).toBeNull();
-  });
-
   it('o selo NAO e um botao: tentar de novo so gastaria outra chamada recusada', async () => {
     render(<AudioMessagePlayer {...props} transcriptionStatus="unavailable" />);
     await screen.findByText('Transcrição indisponível');

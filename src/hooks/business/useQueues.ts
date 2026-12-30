@@ -149,18 +149,9 @@ export function useQueues() {
       await fetchQueues();
     } catch (err) {
       log.error('Error deleting queue:', err);
-      // 23503: FK sem cascata (histórico de atendimentos, regra de roteamento) segura a fila.
-      // A mensagem do PostgREST só escolhe o texto; nunca é exibida.
-      const pgError = err as { code?: string; message?: string } | null;
-      const inUse = pgError?.code === '23503';
-      const inRouting = inUse && !!pgError?.message?.includes('channel_routing_rules');
       toast({
-        title: inRouting ? 'Fila em uso no roteamento' : inUse ? 'Fila com histórico' : 'Erro ao excluir fila',
-        description: inRouting
-          ? 'Há regras de roteamento apontando para esta fila. Remova-as em Canais Omnichannel e tente de novo.'
-          : inUse
-            ? 'Esta fila tem histórico de atendimentos e não pode ser excluída. Para parar a distribuição automática, pause-a em Editar.'
-            : 'Não foi possível excluir a fila.',
+        title: 'Erro ao excluir fila',
+        description: 'Não foi possível excluir a fila.',
         variant: 'destructive'
       });
       throw err;

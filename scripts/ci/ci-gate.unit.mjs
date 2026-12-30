@@ -61,11 +61,11 @@ const normalEvent = { pull_request: { draft: false } };
 const draftEvent = { pull_request: { draft: true } };
 const draftSkips = { 'unit-tests': 'skipped', build: 'skipped' };
 const scenarios = [];
-function add(name, changes, passes, event = normalEvent, partialDraft = false) {
-  scenarios.push({ name, states: { ...success, ...changes }, event, passes, partialDraft });
+function add(name, changes, passes, event = normalEvent, fullSuccess = false) {
+  scenarios.push({ name, states: { ...success, ...changes }, event, passes, fullSuccess });
 }
 
-add('all_success', {}, true);
+add('all_success', {}, true, normalEvent, true);
 for (const name of required) {
   for (const result of ['failure', 'cancelled', 'skipped']) {
     add('single_' + name + '_' + result, { [name]: result }, false);
@@ -81,8 +81,7 @@ for (let left = 0; left < required.length; left++) {
 for (const result of ['failure', 'cancelled', 'skipped']) {
   add('all_' + result, Object.fromEntries(required.map((name) => [name, result])), false);
 }
-// Verde em rascunho valeria no mesmo commit logo após sair dele: o parcial reprova.
-add('draft_intentional_skips', draftSkips, false, draftEvent, true);
+add('draft_intentional_skips', draftSkips, true, draftEvent);
 for (const name of ['node-scripts', 'lint-ratchet', 'edge-contracts', 'security', 'workflow-lint']) {
   add('draft_' + name + '_cancelled', { ...draftSkips, [name]: 'cancelled' }, false, draftEvent);
 }
@@ -97,9 +96,9 @@ for (const name of required) {
     add('single_' + name + '_' + (result ?? 'missing'), { [name]: result }, false);
   }
 }
-add('draft_all_success', {}, true, draftEvent);
-add('draft_only_unit_skipped', { 'unit-tests': 'skipped' }, false, draftEvent, true);
-add('draft_only_build_skipped', { build: 'skipped' }, false, draftEvent, true);
+add('draft_all_success', {}, true, draftEvent, true);
+add('draft_only_unit_skipped', { 'unit-tests': 'skipped' }, true, draftEvent);
+add('draft_only_build_skipped', { build: 'skipped' }, true, draftEvent);
 for (const name of ['unit-tests', 'build']) {
   for (const result of ['failure', 'cancelled', undefined, 'unknown']) {
     add('draft_' + name + '_' + (result ?? 'missing'), { ...draftSkips, [name]: result }, false, draftEvent);
@@ -124,7 +123,7 @@ for (const scenario of scenarios) {
     assert.equal(result.signal, null);
     assert.equal(result.stderr, '');
     assert.equal(result.status, scenario.passes ? 0 : 1, result.stdout);
-    assert.equal(result.stdout.includes('Todos os jobs obrigatórios passaram'), scenario.passes, result.stdout);
-    assert.equal(result.stdout.includes('Validação parcial de draft'), scenario.partialDraft, result.stdout);
+    assert.equal(result.stdout.includes('Todos os jobs obrigatórios passaram'), scenario.fullSuccess, result.stdout);
+    assert.equal(result.stdout.includes('Validação parcial de draft'), scenario.passes && !scenario.fullSuccess, result.stdout);
   });
 }

@@ -2,9 +2,7 @@ import { useEffect } from 'react';
 import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { configuracoesQuery } from '@/lib/configuracoesDoUsuario';
-import { queryClient as sessionQueryClient } from '@/lib/queryClient';
-import { RoleService, type AppRole } from '@/services/role.service';
+import type { AppRole } from '@/services/role.service';
 
 /**
  * Boot do app em UMA chamada (RPC `app_bootstrap`, migration 20261015223614).
@@ -54,8 +52,6 @@ export interface AppBootstrapData {
 }
 
 export const APP_BOOTSTRAP_STALE_TIME_MS = 1000 * 60 * 5;
-/** Leitura de acesso que falhou tenta de novo sozinha neste ritmo, nunca a cada componente montado. */
-export const ACESSO_NOVA_TENTATIVA_MS = 60_000;
 
 /** Erro do boot: nem silencio, nem lista vazia disfarcada de "sem papel". */
 export class AppBootstrapError extends Error {
@@ -122,52 +118,6 @@ export function seedAppBootstrapCaches(
       name: profile.name ?? null,
     });
   }
-  // A linha inteira de user_settings vem no boot. Só na primeira vez: um boot revalidado
-  // depois não pode repor um valor que o usuário acabou de gravar.
-  const { queryKey } = configuracoesQuery(userId);
-  if (data.user_settings !== undefined && queryClient.getQueryData(queryKey) === undefined) {
-    queryClient.setQueryData(queryKey, data.user_settings);
-  }
-}
-
-/** Consulta do boot: uma só para os hooks e para quem lê fora do React. */
-function appBootstrapQuery(queryClient: QueryClient, userId: string | null) {
-  return {
-    queryKey: appBootstrapQueryKey(userId),
-    queryFn: async (): Promise<AppBootstrapData> => {
-      const data = await fetchAppBootstrap();
-      // Hidrata ANTES de resolver: quando o consumidor vir o `data` do boot, a
-      // chave ['user-roles', userId] ja esta fresca e nao dispara a leitura
-      // direta de user_roles (era essa a segunda requisicao do boot).
-      if (userId) seedAppBootstrapCaches(queryClient, userId, data);
-      return data;
-    },
-    staleTime: APP_BOOTSTRAP_STALE_TIME_MS,
-    // Sem retry: o boot nao segura a tela. Se o RPC falhar, o caminho antigo
-    // (leitura direta + checagens nomeadas) assume na hora e o erro fica
-    // exposto em `bootstrapError`.
-    retry: 0,
-  };
-}
-
-/** Boot do usuario logado para quem le fora do React; `null` quando a RPC falha. */
-export function lerBootDaSessao(userId: string): Promise<AppBootstrapData | null> {
-  return sessionQueryClient.fetchQuery(appBootstrapQuery(sessionQueryClient, userId)).catch(() => null);
-}
-
-/**
- * Permissao pela matriz do boot — a MESMA regra de `user_has_permission` (user_roles x
- * role_permissions). `null` = a matriz nao veio (a RLS so a libera a admin/supervisor): quem
- * chama consulta o banco.
- */
-export function permissaoNoBoot(boot: AppBootstrapData | null, permissao: string): boolean | null {
-  if (!boot || boot.role_permissions.length === 0) return null;
-  return boot.role_permissions.some((rp) => boot.roles.includes(rp.role) && rp.permission?.name === permissao);
-}
-
-/** Papeis do usuario logado para quem roda antes da tela (monitores, ligacoes): espera o boot em vez de consultar user_roles por conta propria. */
-export async function lerPapeisDaSessao(userId: string): Promise<AppRole[]> {
-  return (await lerBootDaSessao(userId))?.roles ?? RoleService.fetchUserRoles(userId);
 }
 
 export function useAppBootstrap() {
@@ -176,13 +126,22 @@ export function useAppBootstrap() {
   const userId = user?.id ?? null;
 
   const query = useQuery({
-    ...appBootstrapQuery(queryClient, userId),
+    queryKey: appBootstrapQueryKey(userId),
+    queryFn: async ({ queryKey }) => {
+      const data = await fetchAppBootstrap();
+      // Hidrata ANTES de resolver: quando o consumidor vir o `data` do boot, a
+      // chave ['user-roles', userId] ja esta fresca e nao dispara a leitura
+      // direta de user_roles (era essa a segunda requisicao do boot).
+      const alvo = queryKey[1];
+      if (typeof alvo === 'string') seedAppBootstrapCaches(queryClient, alvo, data);
+      return data;
+    },
     enabled: !!userId,
-    // Sem isto, cada componente que monta refaz a consulta que falhou: a rota voltava para
-    // "Verificando acesso", desmontava a tela, montava de novo e pedia tudo outra vez — um
-    // laço (197 montagens por minuto) justamente quando o banco está lento.
-    retryOnMount: false,
-    refetchInterval: (consulta) => (consulta.state.status === 'error' ? ACESSO_NOVA_TENTATIVA_MS : false),
+    staleTime: APP_BOOTSTRAP_STALE_TIME_MS,
+    // Sem retry: o boot nao segura a tela. Se o RPC falhar, o caminho antigo
+    // (leitura direta + checagens nomeadas) assume na hora e o erro fica
+    // exposto em `bootstrapError`.
+    retry: 0,
   });
 
   const data = query.data ?? null;
@@ -194,9 +153,8 @@ export function useAppBootstrap() {
 
   return {
     data,
-    // Só a PRIMEIRA leitura segura a tela; a nova tentativa depois de falha corre por trás.
-    isLoading: !!userId && query.isLoading && !query.isFetched,
-    isError: !!userId && (query.isError || (query.isPending && query.isFetched)),
+    isLoading: !!userId && query.isLoading,
+    isError: !!userId && query.isError,
     error: (query.error as Error | null) ?? null,
     refetch: query.refetch,
   };
