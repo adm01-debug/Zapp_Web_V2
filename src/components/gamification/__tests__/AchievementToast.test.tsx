@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { queryClient as clienteCompartilhado } from '@/lib/queryClient';
 
 /**
  * O host do toast de gamificação mostra, na tela, o que o `useAgentCelebrations`
@@ -136,6 +137,10 @@ let contagem = 2;
 describe('AchievementCelebrationToaster', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // `lerAgentStats` le pelo `queryClient` de modulo (nao pelo provider local);
+    // a resposta guardada de um caso sobrevive ao proximo e a consulta a
+    // `agent_stats` deixa de acontecer. Limpar repoe o estado de partida.
+    clienteCompartilhado.clear();
     prefersReduzido.valor = false;
     contagem = 2;
     h.stats = {
