@@ -73,9 +73,12 @@ def enviar(base: Path, sha: str, relativo: str, bytes_: int, mime: str) -> int:
     st, _, r = pedir("POST", f"/storage/v1/object/{alvo}", dados, {"Content-Type": mime, "x-upsert": "false", "Cache-Control": "max-age=31536000"})
     if st != 200 and b"Duplicate" not in r and b"already exists" not in r:
         raise PermissionError(f"HTTP {st}: {r[:200].decode(errors='replace')}")
-    st, h, _ = pedir("HEAD", f"/storage/v1/object/authenticated/{alvo}")
-    if st != 200 or int(h.get("content-length", -1)) != bytes_ or not confere_etag(h.get("etag", "").strip('W/"'), dados):
-        raise ValueError(f"Storage devolveu arquivo diferente (HTTP {st}, {h.get('content-length')} bytes, etag {h.get('etag')})")
+    # `info` devolve só os metadados: HEAD no objeto entra no log como se o arquivo inteiro tivesse saído.
+    st, _, r = pedir("GET", f"/storage/v1/object/info/authenticated/{alvo}")
+    d = json.loads(r) if st == 200 else {}
+    etag = str(d.get("etag", "")).strip('W/"')
+    if st != 200 or int(d.get("size") or -1) != bytes_ or not confere_etag(etag, dados):
+        raise ValueError(f"Storage devolveu arquivo diferente (HTTP {st}, {d.get('size')} bytes, etag {etag})")
     return bytes_
 
 
