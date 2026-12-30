@@ -274,4 +274,13 @@ DROP INDEX IF EXISTS public."automation_tag_events_contact_id_idx";
 DROP INDEX IF EXISTS public."automation_tag_events_pendentes_idx";
 DROP INDEX IF EXISTS public."automation_tag_events_pkey";
 DROP INDEX IF EXISTS public."automation_tag_events_requested_by_idx";
+DO $g$ BEGIN IF to_regclass('automation_tag_events') IS NOT NULL THEN IF EXISTS (SELECT 1 FROM automation_tag_events) THEN RAISE EXCEPTION 'desfazer recusado: automation_tag_events tem dado'; END IF; DROP TABLE automation_tag_events; END IF; END $g$;
+ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_contact_id_fkey";
+ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_pkey";
+ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_requested_by_fkey";
+DROP INDEX IF EXISTS public."automation_tag_events_contact_id_idx";
+DROP INDEX IF EXISTS public."automation_tag_events_pendentes_idx";
+DROP INDEX IF EXISTS public."automation_tag_events_pkey";
+DROP INDEX IF EXISTS public."automation_tag_events_requested_by_idx";
+
 COMMIT;
