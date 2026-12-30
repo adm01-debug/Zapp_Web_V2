@@ -19,10 +19,11 @@ import { useKnowledgeBase } from '../useKnowledgeBase';
 
 interface Resultado { data: unknown; error: unknown }
 
-/** Builder mínimo: `select(...).order(...)` resolve o resultado da tabela. */
+/** Builder mínimo: `select(...).is(...).order(...)` resolve o resultado da tabela. */
 function tabela(resultado: Resultado) {
   const builder = {
     select: () => builder,
+    is: () => builder,
     order: () => Promise.resolve(resultado),
   };
   return builder;
@@ -67,7 +68,7 @@ describe('useKnowledgeBase — leitura inicial', () => {
 
   it('rejeição de rede não deixa loading preso e preenche `error`', async () => {
     mocks.from.mockImplementation(() => ({
-      select: () => ({ order: () => Promise.reject(new Error('Failed to fetch')) }),
+      select: () => ({ is: () => ({ order: () => Promise.reject(new Error('Failed to fetch')) }) }),
     }));
 
     const { result } = renderHook(() => useKnowledgeBase());

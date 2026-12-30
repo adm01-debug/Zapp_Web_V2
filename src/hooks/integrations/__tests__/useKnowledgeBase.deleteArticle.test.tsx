@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: mocks.tableFrom,
+    auth: { getUser: vi.fn(async () => ({ data: { user: { id: 'u1' } }, error: null })) },
     storage: { from: vi.fn(() => ({ upload: vi.fn(), getPublicUrl: vi.fn(), remove: vi.fn() })) },
   },
 }));
@@ -29,15 +30,19 @@ import { useKnowledgeBase } from '../useKnowledgeBase';
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.tableFrom.mockImplementation(() => ({
-    select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }),
-    delete: () => ({ eq: (column: string, value: string) => mocks.deleteEq(column, value) }),
+    select: () => ({ is: () => ({ order: () => Promise.resolve({ data: [], error: null }) }) }),
+    update: () => ({
+      eq: (column: string, value: string) => ({
+        is: () => ({ select: () => mocks.deleteEq(column, value) }),
+      }),
+    }),
   }));
-  mocks.deleteEq.mockResolvedValue({ error: null });
+  mocks.deleteEq.mockResolvedValue({ data: [{ id: 'artigo-1' }], error: null });
 });
 
 describe('useKnowledgeBase.deleteArticle — confirma só depois da persistência', () => {
   it('falha do DELETE mostra erro e NÃO anuncia "Artigo removido"', async () => {
-    mocks.deleteEq.mockResolvedValue({ error: { message: 'rls denied' } });
+    mocks.deleteEq.mockResolvedValue({ data: null, error: { message: 'rls denied' } });
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
