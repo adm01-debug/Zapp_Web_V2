@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { contarArquivosHistorico } from '@/lib/historicoArquivos';
 
 export interface ConversationTabCounts {
   tasksOpen: number;
@@ -34,9 +35,10 @@ export function useConversationTabCounts(contactId: string | null | undefined) {
     queryFn: async (): Promise<ConversationTabCounts> => {
       if (!contactId) return EMPTY;
 
-      const { data, error } = await supabase.rpc('get_conversation_tab_counts', {
-        p_contact_id: contactId,
-      });
+      const [{ data, error }, historico] = await Promise.all([
+        supabase.rpc('get_conversation_tab_counts', { p_contact_id: contactId }),
+        contarArquivosHistorico(contactId),
+      ]);
       if (error) throw error;
 
       const row = (Array.isArray(data) ? data[0] : data) as TabCountsRpcRow | null;
@@ -45,7 +47,8 @@ export function useConversationTabCounts(contactId: string | null | undefined) {
       return {
         tasksOpen: Number(row.tasks_open ?? 0),
         notesTotal: Number(row.notes_total ?? 0),
-        filesTotal: Number(row.files_total ?? 0),
+        // Mesma soma do chip "Todos": arquivos do Zapp e do histórico do WhaTicket.
+        filesTotal: Number(row.files_total ?? 0) + Object.values(historico).reduce((soma, n) => soma + n, 0),
       };
     },
     enabled: !!contactId,

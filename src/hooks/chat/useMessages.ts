@@ -51,6 +51,9 @@ function soMudouRecibo(anterior: Message | undefined, nova: Message): boolean {
   return CAMPOS_DO_PAINEL.every((campo) => (antes[campo] ?? null) === (depois[campo] ?? null));
 }
 
+/** O que o histórico do WhaTicket recebe do Zapp para intercalar as duas listas. */
+export type MensagensDoZapp = ReturnType<typeof useMessages>;
+
 export function useMessages({ contactId, enabled = true }: UseMessagesOptions) {
   const queryClient = useQueryClient();
   const [messages, setMessages] = useState<Message[]>([]);

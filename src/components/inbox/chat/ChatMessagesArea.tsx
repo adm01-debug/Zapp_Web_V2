@@ -16,6 +16,7 @@ import { TypingIndicator } from '../TypingIndicator';
 import { isSameDay } from 'date-fns';
 import { agrupaComJanela } from './groupWindow';
 import { formatDateSeparator } from './messageUtils';
+import { HistoricoBubble } from './HistoricoBubble';
 import { MessageBubble } from './MessageBubble';
 import { ReactionsBatchProvider } from '@/hooks/reactions/useBatchReactions';
 import { useChatKeyboardNavigation } from '@/hooks/chat/useChatKeyboardNavigation';
@@ -368,7 +369,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
   // Ids da conversa cobertos pelo lote de reações: uma consulta só para todas
   // as mensagens, semeando o cache por mensagem (em vez de um GET por balão).
   const reactionMessageIds = useMemo(
-    () => messages.map((message) => message.id).filter(Boolean),
+    () => messages.filter((message) => !message.historico).map((message) => message.id).filter(Boolean),
     [messages],
   );
   messageIdsSetRef.current = useMemo(() => new Set(reactionMessageIds), [reactionMessageIds]);
@@ -474,6 +475,15 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
                 </div>
               )}
 
+              {message.historico ? (
+                <HistoricoBubble
+                  message={message}
+                  mostrarNome={isFirstInGroup || prevMsg?.historico?.atendente !== message.historico.atendente}
+                  searchQuery={searchQuery}
+                  destacada={highlightedMessageIds?.has(message.id)}
+                  registerRef={(el) => { messageRefs.current[message.id] = el; }}
+                />
+              ) : (
               <MessageBubble
                 message={message}
                 isFirstInGroup={isFirstInGroup}
@@ -500,6 +510,7 @@ export const ChatMessagesArea = memo(forwardRef<ChatMessagesAreaRef, ChatMessage
                 onMessageDeleted={handleMessageDeleted}
                 registerRef={(el) => { messageRefs.current[message.id] = el; }}
               />
+              )}
               </motion.div>
             </div>
           );

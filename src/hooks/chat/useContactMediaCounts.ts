@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { contarArquivosHistorico } from '@/lib/historicoArquivos';
 import type { ContactMediaKind } from '@/hooks/chat/useContactMedia';
 
 /**
@@ -56,7 +57,8 @@ function countByKind(contactId: string, kind?: ContactMediaKind) {
 }
 
 export async function fetchContactMediaCounts(contactId: string): Promise<ContactMediaCounts> {
-  const [all, image, video, audio, document, sticker] = await Promise.all([
+  const [historico, all, image, video, audio, document, sticker] = await Promise.all([
+    contarArquivosHistorico(contactId),
     countByKind(contactId),
     countByKind(contactId, 'image'),
     countByKind(contactId, 'video'),
@@ -69,12 +71,12 @@ export async function fetchContactMediaCounts(contactId: string): Promise<Contac
   if (failure?.error) throw failure.error;
 
   return {
-    all: all.count ?? 0,
-    image: image.count ?? 0,
-    video: video.count ?? 0,
-    audio: audio.count ?? 0,
-    document: document.count ?? 0,
-    sticker: sticker.count ?? 0,
+    all: (all.count ?? 0) + Object.values(historico).reduce((soma, n) => soma + n, 0),
+    image: (image.count ?? 0) + historico.image,
+    video: (video.count ?? 0) + historico.video,
+    audio: (audio.count ?? 0) + historico.audio,
+    document: (document.count ?? 0) + historico.document,
+    sticker: (sticker.count ?? 0) + historico.sticker,
   };
 }
 
