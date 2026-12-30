@@ -151,6 +151,12 @@ function fonteDaLeituraAdmin() {
 // Cada checagem devolve { campo, esperado, encontrado } ou lança NaoVerificavel.
 // `restauravel` diz se o guard sabe desfazer a divergência sozinho.
 
+/** Ate o fim do dia (Sao Paulo) de `strict_dispensado_ate`, o ramo em dia desligado nao e divergencia. */
+export function strictDispensado(esperado, agora = new Date()) {
+  const ate = esperado.strict_dispensado_ate;
+  return /^\d{4}-\d{2}-\d{2}$/.test(ate ?? '') && agora.toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }) <= ate;
+}
+
 async function checarBranchProtection() {
   const protection = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/branches/${BRANCH}/protection`);
   const esperado = baseline.branch_protection_main;
@@ -167,7 +173,8 @@ async function checarBranchProtection() {
   const checksDesligados = checks === null || typeof checks !== 'object';
 
   const strict = checksDesligados ? null : (checks.strict ?? null);
-  if (strict !== esperado.strict) {
+  // Dispensa com prazo: vale so para o valor de `strict`, nunca para checks apagados.
+  if (strict !== esperado.strict && !(strict === false && strictDispensado(esperado))) {
     divergencias.push({
       campo: 'branch_protection_main.strict',
       esperado: esperado.strict,
