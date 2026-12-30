@@ -62,7 +62,6 @@ ALTER TABLE public.automation_executions ADD COLUMN IF NOT EXISTS idempotentes i
 -- sairia pela regra velha, sem a conversa na chave. Quem chama e a 130000, que ja passa p_desde.
 DROP FUNCTION IF EXISTS public.run_automations(text, uuid, text, text, uuid, uuid);
 
-
 CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid, p_desde timestamptz DEFAULT NULL::timestamptz)
  RETURNS jsonb
  LANGUAGE plpgsql
