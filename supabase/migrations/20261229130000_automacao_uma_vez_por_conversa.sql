@@ -249,8 +249,22 @@ BEGIN
       v_matched, COALESCE(v_automation.actions, '[]'::jsonb),
       to_jsonb(v_applied), to_jsonb(v_skipped), v_idem
     )
-    ON CONFLICT (automation_id, event_key) DO NOTHING
+    -- Sem alvo: o historico tem dois unicos (automation_id+event_key e
+    -- user_id+dedupe_key no aviso, ambos parciais). Alvo fixo em um deles nao
+    -- protege o outro. Com DO NOTHING o RETURNING fica vazio quando a linha ja
+    -- existia -- e ai nada e reaplicado.
+    ON CONFLICT DO NOTHING
     RETURNING id INTO v_execution_id;
+
+    -- A repeticao pode ter caido no aviso (unique_violation) e mesmo assim ter
+    -- gravado o historico: ai RETURNING devolve id vazio. Gravar o contador
+    -- antes de sair, senao a fila le idempotentes=0 e avisa quem pos a
+    -- etiqueta de uma repeticao inofensiva.
+    IF v_idem > 0 THEN
+      UPDATE public.automation_executions x SET idempotentes = v_idem
+       WHERE x.automation_id = v_automation.id
+         AND x.event_key = COALESCE(p_event_key, v_automation.id::text || ':' || p_contact_id::text || ':' || clock_timestamp()::text);
+    END IF;
 
     CONTINUE WHEN v_execution_id IS NULL;
 
@@ -265,6 +279,12 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'executadas', v_total);
 END;
 $function$;
+
+-- Funcao recriada nasce com EXECUTE para PUBLIC: o run_automations anterior
+-- tinha esse acesso tirado em migration passada, e sem este par ele volta a
+-- ser chamavel por visitante sem login.
+REVOKE ALL ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid, timestamptz) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid, timestamptz) TO service_role;
 
 CREATE OR REPLACE FUNCTION public.trg_run_automations_on_tag_added()
  RETURNS trigger
