@@ -16,6 +16,7 @@ import { axe } from 'vitest-axe';
  * provando QUEM foi ligado e que o desligamento roda no unmount.
  */
 const { createSignedUrl } = vi.hoisted(() => ({ createSignedUrl: vi.fn() }));
+const { assinaturas } = vi.hoisted(() => ({ assinaturas: { valor: 0 } }));
 const { attachMediaVolume } = vi.hoisted(() => ({ attachMediaVolume: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -28,7 +29,7 @@ vi.mock('@/integrations/supabase/client', () => ({
           paths.map((path) => {
             // O lote é montado POR CIMA de `createSignedUrl` do mock: a contagem que os
             // testes conferem é a de assinaturas pedidas, uma por caminho.
-            const url = `https://signed.test/audio-${(assinaturas += 1)}.ogg`;
+            const url = `https://signed.test/audio-${(assinaturas.valor += 1)}.ogg`;
             void ttl;
             return Promise.resolve({ path, signedUrl: url, error: null });
           }),
@@ -50,6 +51,7 @@ import { FilesListView } from '../FilesListView';
 import { FilesTableView } from '../FilesTableView';
 import { getPlayingAudioId } from '@/hooks/chat/useExclusiveAudio';
 import { setMuted, setVolume } from '@/lib/mediaVolumeStore';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 import { SUPABASE_URL } from '@/config/supabase';
 import { toast } from 'sonner';
 import type { ContactMediaItem } from '@/hooks/chat/useContactMedia';
@@ -134,7 +136,6 @@ class FakeAudio {
 // O jsdom não decodifica mídia: o `new Audio()` do componente é este duplo controlável.
 vi.stubGlobal('Audio', FakeAudio);
 
-let assinaturas = 0;
 
 const MEDIA_URL = (bucket: string, path: string) =>
   `${SUPABASE_URL}/storage/v1/object/sign/${bucket}/${path}`;
@@ -170,15 +171,25 @@ const IMAGE: ContactMediaItem = {
 };
 
 beforeEach(() => {
+  // O lote guarda a URL assinada por chave num mapa do MÓDULO: sem limpar, o caso anterior
+  // entrega a URL dele e o teste nem chega a assinar.
+  limparUrlsAssinadas();
   FakeAudio.created = [];
   FakeAudio.playQueue = [];
-  assinaturas = 0;
+  assinaturas.valor = 0;
   vi.clearAllMocks();
   createSignedUrl.mockImplementation(() => {
-    assinaturas += 1;
-    return Promise.resolve({ data: { signedUrl: `https://signed.test/audio-${assinaturas}.ogg` }, error: null });
+    assinaturas.valor += 1;
+    return Promise.resolve({ data: { signedUrl: `https://signed.test/audio-${assinaturas.valor}.ogg` }, error: null });
   });
 });
+
+/** O lote só chama `createSignedUrl` depois da janela dele: avança o tempo real e deixa entregar. */
+async function fecharLote() {
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 80));
+  });
+}
 
 /** Clica e espera o áudio REALMENTE tocar (URL assinada resolvida → elemento tocando). */
 async function tocar(
@@ -307,7 +318,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     act(() => {
       audio.fail();
     });
-    await waitFor(() => expect(createSignedUrl).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(refreshPedido()).toBe(true));
 
     fireEvent.click(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' }));
     expect(getPlayingAudioId()).toBeNull();
