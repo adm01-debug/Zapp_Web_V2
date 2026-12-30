@@ -239,6 +239,12 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $
       ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);
 $function$;
 
+-- Pasta privada dos anexos; só o carregador grava, com a chave de serviço.
+INSERT INTO storage.buckets (id, name, public, file_size_limit)
+VALUES ('whaticket-historico', 'whaticket-historico', false, 1073741824) ON CONFLICT (id) DO NOTHING;
+CREATE POLICY historico_whaticket_le_quem_ve_a_conversa ON storage.objects FOR SELECT TO authenticated
+  USING (bucket_id = 'whaticket-historico' AND public.historico_pode_abrir_arquivo(name));
+
 REVOKE ALL ON FUNCTION public.historico_nao_se_apaga(), public.historico_contato_nao_anonimiza(),
   public.historico_ligar_conversas(uuid, uuid, jsonb), public.historico_gravar_lote(uuid, jsonb, jsonb),
   public.historico_da_conversa(uuid, timestamptz, integer, uuid, integer), public.historico_pode_abrir_arquivo(text)
