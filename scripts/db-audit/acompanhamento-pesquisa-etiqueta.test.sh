@@ -192,13 +192,13 @@ done
 # --- 20261229130000: uma vez por conversa ---------------------------------------------------------------------------
 psql_in < "$por_conversa"
 psql_in < "$por_conversa" # reaplicavel
-if ! psql_in 2>/tmp/e2.sql <<'SQL'
+psql_in <<'SQL'
 INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions) VALUES
   ('despede', true, 'tag_added', '{"tag_id":"fim"}', '[{"type":"send_message","config":{"message":"Tchau"}},{"type":"close_conversation","config":{"reason":"resolved"}}]'),
   ('notifica', true, 'tag_added', '{"tag_id":"nota"}', '[{"type":"send_notification","config":{"message":"veja"}}]');
 -- E = poe a etiqueta (tirando antes), F = encerra, N = cria outra automacao para a etiqueta.
 CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text, p_atende uuid DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $funcao$
-DECLARE v_c uuid := gen_random_uuid(); v_p text; i int; r record;
+DECLARE v_c uuid := gen_random_uuid(); v_p text; i int;
 BEGIN
   INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), p_atende);
   -- Um passo por vez, pelo tamanho do texto: dentro da funcao o split e o FOREACH entregam tudo junto.
@@ -231,16 +231,12 @@ BEGIN
     PERFORM public.run_automation_tag_events();
   END LOOP;
   RESET ROLE;
-  FOR r IN SELECT dedupe_key, count(*) AS q, string_agg(left(user_id::text,8), ',') AS quem
-             FROM public.notifications WHERE metadata->>'contact_id' = v_c::text GROUP BY dedupe_key LOOP
-    RAISE NOTICE 'XXnotif v_c=% q=% dk=% quem=%', left(v_c::text,8), r.q, left(r.dedupe_key, 50), r.quem;
-  END LOOP;
+  RAISE NOTICE 'XXv=% lixo=% avisos=%', left(v_c::text,8), (SELECT count(*) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text AND dedupe_key NOT LIKE 'automation:%'), (SELECT count(*) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text AND dedupe_key LIKE 'automation:%');
   DELETE FROM public.automations WHERE name = 'nova';
   RETURN format('mensagens=%s avisados=%s', COALESCE((SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c), '-'),
-    COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text AND not (dedupe_key LIKE 'followup-falhou:%' OR dedupe_key LIKE 'automacao-etiqueta-falhou:%')), '-'));
+    COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE dedupe_key LIKE 'automation:%' AND metadata->>'contact_id' = v_c::text), '-'));
 END $funcao$;
 SQL
-then echo HEREDOC-FALHOU >&2; cat /tmp/e2.sql >&2; fi
 passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
 passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
 passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
@@ -254,7 +250,6 @@ passos 'notificacao sem atendente vai para o administrador' '' service_role nota
 printf '[PASS] pessoa logada nao executa contact_conversation_key\n'
 confere 'mesma conversa: por de novo depois de encerrar nao repete a mensagem' 'mensagens=Tchau avisados=-' "SELECT public.passos('', 'service_role', 'fim', 'EFE')"
 confere 'mesma conversa: automacao que so avisa nao repete o aviso' 'mensagens=- avisados=1' "SELECT public.passos('', 'service_role', 'nota', 'EE')"
-confere 'XX-DUMP' 'x' "SELECT string_agg(left(user_id::text,1)||'|'||dedupe_key||'|'||id_probe, ' ; ') FROM (SELECT user_id, dedupe_key, left(metadata->>'contact_id',8) AS id_probe FROM public.notifications WHERE dedupe_key LIKE 'automation:%' ORDER BY dedupe_key) s"
 
 psql_in -c 'ALTER TABLE public.followup_executions ADD CONSTRAINT quebra CHECK (false) NOT VALID'
 caso 'a sequencia quebra: a conversa fecha e quem encerrou e avisado' "$atende" authenticated resolved 'sequencia=0 pesquisa=1 aviso=1 fechada=1'
