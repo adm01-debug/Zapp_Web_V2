@@ -55,6 +55,10 @@ COMMENT ON FUNCTION public.contact_conversation_key(uuid, timestamptz) IS
 REVOKE ALL ON FUNCTION public.contact_conversation_key(uuid, timestamptz) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.contact_conversation_key(uuid, timestamptz) TO service_role;
 
+-- Repeticoes (que nao sao falha) vao para actions_skipped junto com os erros; esta coluna diz quantas
+-- do total sao so repeticao, para a fila avisar quem pos a etiqueta apenas quando algo quebrou de verdade.
+ALTER TABLE public.automation_executions ADD COLUMN IF NOT EXISTS idempotentes integer NOT NULL DEFAULT 0;
+
 CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid, p_desde timestamptz DEFAULT NULL::timestamptz)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -71,6 +75,7 @@ DECLARE
   v_matched text;
   v_keywords text[];
   v_total integer := 0;
+  v_idem integer;
 BEGIN
   IF COALESCE(auth.role(), '') <> 'service_role' THEN
     RAISE EXCEPTION 'run_automations: acesso restrito ao service_role' USING ERRCODE = '42501';
@@ -116,6 +121,7 @@ BEGIN
 
     v_applied := '{}';
     v_skipped := '{}';
+    v_idem := 0;
 
     FOR v_action IN SELECT jsonb_array_elements(COALESCE(v_automation.actions, '[]'::jsonb))
     LOOP
@@ -219,8 +225,10 @@ BEGIN
         END CASE;
       EXCEPTION
         WHEN unique_violation THEN
-          -- Já aplicado neste mesmo fato: repetir não é erro, é idempotência.
+          -- "Ja aplicado" e repeticao do mesmo fato, nao falha: fica no historico, mas nao
+          -- faz a fila avisar quem pos a etiqueta. So o que quebrou de verdade gera aviso.
           v_skipped := array_append(v_skipped, COALESCE(v_action->>'type', '?') || ': ja aplicado');
+          v_idem := v_idem + 1;
         WHEN OTHERS THEN
           -- Uma ação quebrada não impede as outras: registra e segue.
           v_skipped := array_append(v_skipped, COALESCE(v_action->>'type', '?') || ': ' || SQLERRM);
@@ -236,7 +244,7 @@ BEGIN
       v_automation.id, p_contact_id, v_automation.trigger_type,
       COALESCE(p_event_key, v_automation.id::text || ':' || p_contact_id::text || ':' || clock_timestamp()::text),
       v_matched, COALESCE(v_automation.actions, '[]'::jsonb),
-      to_jsonb(v_applied), to_jsonb(v_skipped)
+      to_jsonb(v_applied), to_jsonb(v_skipped), v_idem
     )
     ON CONFLICT (automation_id, event_key) DO NOTHING
     RETURNING id INTO v_execution_id;
@@ -349,11 +357,15 @@ BEGIN
         CONTINUE;
       END IF;
       -- run_automations nao para quando uma acao falha: guarda o motivo no historico.
-      SELECT string_agg(s, '; ') INTO v_erro
+      -- actions_skipped tambem guarda o que so foi repetido; o que quebrou esta marcado em idempotentes.
+      SELECT CASE WHEN jsonb_array_length(x.actions_skipped) > COALESCE(x.idempotentes, 0)
+                  THEN (SELECT string_agg(s, '; ')
+                          FROM jsonb_array_elements_text(x.actions_skipped) AS s
+                         WHERE s NOT LIKE '%: ja aplicado')
+             END
+        INTO v_erro
         FROM public.automation_executions x
-       CROSS JOIN LATERAL jsonb_array_elements_text(x.actions_skipped) AS s
-       WHERE x.contact_id = v_ev.contact_id AND x.event_key = v_chave AND x.created_at = now()
-         AND s NOT LIKE '%: ja aplicado';
+       WHERE x.contact_id = v_ev.contact_id AND x.event_key = v_chave AND x.created_at = now();
     EXCEPTION WHEN OTHERS THEN
       v_erro := SQLERRM;
     END;

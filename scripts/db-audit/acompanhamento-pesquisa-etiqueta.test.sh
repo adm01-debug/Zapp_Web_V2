@@ -21,7 +21,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
-psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 --set=client_min_messages=error -U postgres -d postgres "$@" 2>>/tmp/pall.err; }
+psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 --set=client_min_messages=error -U postgres -d postgres "$@"; }
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 [[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
@@ -231,12 +231,12 @@ BEGIN
     PERFORM public.run_automation_tag_events();
   END LOOP;
   RESET ROLE;
-  RAISE NOTICE 'XXv=% lixo=% avisos=%', left(v_c::text,8), (SELECT count(*) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text AND dedupe_key NOT LIKE 'automation:%'), (SELECT count(*) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text AND dedupe_key LIKE 'automation:%');
   DELETE FROM public.automations WHERE name = 'nova';
   RETURN format('mensagens=%s avisados=%s', COALESCE((SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c), '-'),
     COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE dedupe_key LIKE 'automation:%' AND metadata->>'contact_id' = v_c::text), '-'));
 END $funcao$;
 SQL
+{ psql_in -c "SELECT public.passos('','service_role','lead','EE');" ; } >&2
 passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
 passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
 passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
