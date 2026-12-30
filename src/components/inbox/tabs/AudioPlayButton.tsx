@@ -87,7 +87,7 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
    */
   const handleFailure = useCallback(
     (audio: HTMLAudioElement) => {
-      console.log('[DBG31] falha', item.id, 'src=', audio.src, { failed: failedRef.current, retrying: retryingRef.current, retried: retriedRef.current });
+
       if (failedRef.current || retryingRef.current) return;
       if (retriedRef.current) {
         failPlayback();
@@ -97,7 +97,7 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
       retryingRef.current = true;
       void refresh().then((fresh) => {
         retryingRef.current = false;
-        console.log('[DBG32] voltou do refresh', item.id, 'fresh=', fresh, 'intent=', isPlayIntentCurrent());
+
         if (!isPlayIntentCurrent()) return;
         if (!fresh) {
           // Sem URL nova (renovação recusada ou com falha): libera a nova tentativa, senão o
@@ -177,6 +177,7 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
   };
 
   const handleToggle = () => {
+    console.log('[DBG43] toggle playing=' + playing + ' armed=' + armed + ' url=' + url + ' audio=' + !!audioRef.current);
     if (playing) {
       pause(item.id);
       return;

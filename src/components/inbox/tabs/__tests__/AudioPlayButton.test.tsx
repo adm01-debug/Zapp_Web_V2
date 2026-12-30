@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, it, expect, vi, beforeEach } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 
 /**
@@ -17,7 +17,11 @@ import { axe } from 'vitest-axe';
  */
 const { createSignedUrl } = vi.hoisted(() => ({ createSignedUrl: vi.fn() }));
 const { assinaturas } = vi.hoisted(() => ({ assinaturas: { valor: 0 } }));
-const { attachMediaVolume } = vi.hoisted(() => ({ attachMediaVolume: vi.fn() }));
+const { attachMediaVolume, createSignedUrlsPedidos } = vi.hoisted(() => ({
+  attachMediaVolume: vi.fn(),
+  /** Assinaturas pedidas pela porta de lote (`createSignedUrls`), contadas por caminho. */
+  createSignedUrlsPedidos: { valor: 0 },
+}));
 
 vi.mock('@/integrations/supabase/client', () => ({
   // A assinatura sai em lote: um caminho pede `createSignedUrl`, vários pedem `createSignedUrls`.
@@ -27,6 +31,7 @@ vi.mock('@/integrations/supabase/client', () => ({
         createSignedUrl: (...args: unknown[]) => createSignedUrl(...args),
         createSignedUrls: (paths: string[], ttl: number) => Promise.all(
           paths.map((path) => {
+            createSignedUrlsPedidos.valor += 1;
             // O lote é montado POR CIMA de `createSignedUrl` do mock: a contagem que os
             // testes conferem é a de assinaturas pedidas, uma por caminho.
             const url = `https://signed.test/audio-${(assinaturas.valor += 1)}.ogg`;
@@ -179,6 +184,10 @@ const IMAGE: ContactMediaItem = {
 };
 
 beforeEach(() => {
+  // O `refresh` do hook recusa renovar por 5 s usando `performance.now()`: num teste o relógio
+  // precisa andar, senão a proteção da tela bloqueia o caso seguinte.
+  const inicio = Date.now();
+  vi.spyOn(performance, 'now').mockImplementation(() => Date.now() - inicio);
   // O lote guarda a URL assinada por chave num mapa do MÓDULO: sem limpar, o caso anterior
   // entrega a URL dele e o teste nem chega a assinar.
   limparUrlsAssinadas();
@@ -193,11 +202,18 @@ beforeEach(() => {
   FakeAudio.created = [];
   FakeAudio.playQueue = [];
   assinaturas.valor = 0;
+  createSignedUrlsPedidos.valor = 0;
   vi.clearAllMocks();
   createSignedUrl.mockImplementation(() => {
     assinaturas.valor += 1;
     return Promise.resolve({ data: { signedUrl: `https://signed.test/audio-${assinaturas.valor}.ogg` }, error: null });
   });
+});
+
+afterEach(() => {
+  // O cleanup automático não está descartando a árvore deste arquivo: sem ele, o `<button>`
+  // do cartão anterior continua no `body` e o clique do caso seguinte cai no placeholder.
+  cleanup();
 });
 
 /** Assinaturas pedidas até agora (o pedido é o `mock.calls`, a entrega depende da janela do lote). */
@@ -209,11 +225,20 @@ async function esperarAssinatura(total: number) {
   await waitFor(() => expect(assinaturasPedidas()).toBe(total));
 }
 
-/** O lote só chama `createSignedUrl` depois da janela dele: avança o tempo real e deixa entregar. */
+/**
+ * O lote só chama `createSignedUrl` depois da janela dele: avança o tempo real e espera o
+ * pedido sair. Só pausar 80 ms não basta — quando a janela já passou no mesmo tick, o
+ * `setTimeout` anterior não abre outra e o pedido fica na fila até o próximo.
+ */
 async function fecharLote() {
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 80));
-  });
+  // A janela do lote pode já ter passado no mesmo tick: nesse caso o pedido só sai na próxima,
+  // então espera de verdade até a assinatura sair (ou até ficar claro que não há pedido).
+  for (let tentativa = 0; tentativa < 12; tentativa += 1) {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 80));
+    });
+    if (assinaturasPedidas() + createSignedUrlsPedidos.valor > 0) return;
+  }
 }
 
 /** Clica e espera o áudio REALMENTE tocar (URL assinada resolvida → elemento tocando). */
@@ -224,17 +249,7 @@ async function tocar(
   const t = Math.round(performance.now());
   fireEvent.click(button);
   await fecharLote();
-  console.log('[DBG15] tocar ANTES', 'created=', FakeAudio.created.length, 'playing=', getPlayingAudioId());
-  try {
-    await waitFor(() => expect(FakeAudio.created.some((audio) => audio.play.mock.calls.length > 0)).toBe(true));
-  } catch (e) {
-    console.log('[DBG14] FALHOU tocar', 'created=', FakeAudio.created.length,
-      'calls=', JSON.stringify(FakeAudio.created.map((a) => a.play.mock.calls.length)),
-      'src=', JSON.stringify(FakeAudio.created.map((a) => a.src)),
-      'labels=', screen.getAllByRole('button').map((b) => b.getAttribute('aria-label')).join('|'),
-      'playing=', getPlayingAudioId());
-    throw e;
-  }
+  await waitFor(() => expect(FakeAudio.created.some((audio) => audio.play.mock.calls.length > 0)).toBe(true));
   await waitFor(() => expect(screen.getByRole('button', { name: pausar })).toBeInTheDocument());
 }
 
@@ -347,14 +362,12 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
   });
 
   it('D03: pausar durante a renovação da URL não reinicia o som depois', async () => {
+    console.log('[DBG42] entrou no caso 7');
     render(<AudioPlayButton item={audioItem()} />);
-    try {
-      await tocar();
-    } catch (e) {
-      console.log('[DBG34] tocar falhou aqui; refresh=', createSignedUrl.mock.calls.length, 'labels=', screen.getAllByRole('button').map((b) => b.getAttribute('aria-label')).join('|'));
-      throw e;
-    }
+    await tocar();
+    console.log('[DBG42] tocou');
     const audio = FakeAudio.created[0];
+    console.log('[DBG44] src=' + audio.src + ' armedNoDom=' + screen.getAllByRole('button').map((b) => b.getAttribute('aria-label')).join('|'));
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
 
     // A URL expirou: o elemento erra e o componente renova (renovação em voo, adiada).
@@ -365,11 +378,10 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 5_100));
     });
-    console.log('[DBG33] antes do fail', 'onerror=', typeof audio.onerror, 'created0=', FakeAudio.created[0] === audio, 'onerror0=', typeof FakeAudio.created[0].onerror);
+    console.log('[DBG41] espera ok; refresh=', assinaturasPedidas(), 'lote=', createSignedUrlsPedidos.valor);
     act(() => {
       audio.fail();
     });
-    console.log('[DBG33] depois do fail');
     await esperarAssinatura(2);
 
     fireEvent.click(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' }));
@@ -380,7 +392,6 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     });
 
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
-    console.log('[DBG13] created=', FakeAudio.created.length, 'audioNoCreated=', FakeAudio.created.includes(audio), 'srcIgual=', audio.src, 'todasSrc=', FakeAudio.created.map((a) => a.src).join('|'));
     expect(audio.play).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' })).toBeInTheDocument();
   });

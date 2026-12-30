@@ -88,7 +88,7 @@ export function useResolvedStorageUrl(
   const refresh = useCallback(async (): Promise<string | null> => {
     if (!reference) return source;
     if (refreshPromiseRef.current) return refreshPromiseRef.current;
-    console.log('[DBG30] refresh', { passouDesde: Date.now() - lastRefreshAtRef.current, temPromessa: !!refreshPromiseRef.current });
+
     if (Date.now() - lastRefreshAtRef.current < REFRESH_COOLDOWN_MS) {
       return null;
     }
