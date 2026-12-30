@@ -10,6 +10,7 @@ const { mockFrom, selectSpy, orMock, inMock } = vi.hoisted(() => ({
   inMock: vi.fn(),
 }));
 
+vi.mock('@/lib/historicoArquivos');
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: (...args: unknown[]) => mockFrom(...args) },
 }));

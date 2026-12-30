@@ -43,6 +43,10 @@ export function useFilesActions({ contactId, onRemoved }: FilesActionsParams): F
 
   const deleteMessage = useCallback(
     async (item: ContactMediaItem): Promise<boolean> => {
+      if (item.historico) {
+        toast.info('Arquivo do histórico do WhaTicket não pode ser apagado');
+        return false;
+      }
       setIsDeleting(true);
       try {
         const { error } = await supabase

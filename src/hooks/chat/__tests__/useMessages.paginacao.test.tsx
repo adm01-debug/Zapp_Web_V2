@@ -24,7 +24,7 @@ vi.mock('@/services/chat.service', () => ({
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { channel: vi.fn(), removeChannel: vi.fn(), from: vi.fn(), rpc: vi.fn() },
+  supabase: { channel: vi.fn(), removeChannel: vi.fn(), from: vi.fn(), rpc: () => Promise.resolve({ data: [], error: null }) },
 }));
 
 import { useMessages } from '@/hooks/chat/useMessages';

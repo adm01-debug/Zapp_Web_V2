@@ -73,6 +73,7 @@ function queryBuilder() {
 
 const mockUseContactMedia = vi.fn();
 
+vi.mock('@/lib/historicoArquivos');
 vi.mock('@/hooks/chat/useContactMedia', async () => {
   const actual = await vi.importActual<typeof import('@/hooks/chat/useContactMedia')>('@/hooks/chat/useContactMedia');
   return { ...actual, useContactMedia: (...args: unknown[]) => mockUseContactMedia(...args) };
