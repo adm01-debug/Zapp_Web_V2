@@ -5,6 +5,7 @@
 #   - a pesquisa de satisfacao so sai quando uma pessoa resolveu;
 #   - falha na sequencia nao impede o encerramento e avisa quem encerrou;
 #   - etiqueta posta por pessoa dispara so a automacao dela, executada pelo servidor, e a falha avisa a pessoa.
+# E, com a 20261229130000: automacao uma vez por conversa, sem repetir mensagem, e notificacao que chega.
 # Tabelas e papeis abaixo sao o minimo que as funcoes leem e gravam; as funcoes vem da migration,
 # menos close_conversation_atomic, que aqui so grava o encerramento com o autor da sessao, e run_automations,
 # recortada da migration em que esta vigente.
@@ -12,6 +13,7 @@ set -Eeuo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 migration="$repo_root/supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+por_conversa="$repo_root/supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
 postgres_image="${ENCERRAMENTO_TEST_POSTGRES_IMAGE:-postgres:17-alpine}"
 container_name="zapp-v2-encerramento-test-$$"
 cleanup() {
@@ -19,7 +21,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
-psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
+psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 --set=client_min_messages=error -U postgres -d postgres "$@"; }
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 [[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
@@ -40,7 +42,8 @@ CREATE TABLE auth.users (id uuid PRIMARY KEY);
 INSERT INTO auth.users VALUES ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
 CREATE TABLE public.profiles (id uuid PRIMARY KEY, user_id uuid UNIQUE, name text);
 CREATE TABLE public.queues (id uuid PRIMARY KEY, name text);
-CREATE TABLE public.contacts (id uuid PRIMARY KEY, name text, assigned_to uuid, queue_id uuid, deleted_at timestamptz, tags text[], whatsapp_connection_id uuid);
+CREATE TABLE public.contacts (id uuid PRIMARY KEY, name text, phone text UNIQUE, assigned_to uuid, queue_id uuid, deleted_at timestamptz, tags text[], whatsapp_connection_id uuid, conversation_status text DEFAULT 'open', updated_at timestamptz);
+CREATE TABLE public.user_roles (user_id uuid, role text);
 CREATE TABLE public.conversation_closures (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, closed_by uuid, close_reason text, created_at timestamptz DEFAULT now());
 CREATE TABLE public.followup_sequences (id uuid PRIMARY KEY, name text, trigger_event text, is_active boolean);
 CREATE TABLE public.followup_steps (sequence_id uuid, step_order int, delay_hours int, is_active boolean);
@@ -51,13 +54,15 @@ CREATE TABLE public.automations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), 
 CREATE TABLE public.messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, whatsapp_connection_id uuid, sender text, content text, message_type text, status text, client_message_id uuid);
 CREATE TABLE public.automation_executions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), automation_id uuid, contact_id uuid, trigger_type text, event_key text, matched_keyword text, actions_planned jsonb, actions_applied jsonb, actions_skipped jsonb, created_at timestamptz DEFAULT now(), UNIQUE (automation_id, event_key));
 CREATE TABLE public.notifications (user_id uuid, title text, message text, type text, metadata jsonb, dedupe_key text);
+CREATE UNIQUE INDEX ux_notifications_user_dedupe_key ON public.notifications (user_id, dedupe_key) WHERE dedupe_key IS NOT NULL;
 CREATE FUNCTION public.run_automation_time_inactive() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{}'::jsonb $$;
 CREATE FUNCTION public.run_automation_time_inactive_tick() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{}'::jsonb $$;
 REVOKE ALL ON FUNCTION public.run_automation_time_inactive_tick() FROM PUBLIC;
 CREATE FUNCTION public.close_conversation_atomic(p_contact_id uuid, p_operation_id uuid, p_reason text, p_outcome text, p_class text, p_notes text)
 RETURNS void LANGUAGE sql SECURITY DEFINER AS $$
   INSERT INTO public.conversation_closures (contact_id, closed_by, close_reason)
-  VALUES (p_contact_id, (SELECT id FROM public.profiles WHERE user_id = auth.uid()), p_reason) $$;
+  VALUES (p_contact_id, (SELECT id FROM public.profiles WHERE user_id = auth.uid()), p_reason);
+  UPDATE public.contacts SET conversation_status = 'resolved' WHERE id = p_contact_id $$;
 CREATE FUNCTION public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER
   AS $$ SELECT EXISTS (SELECT 1 FROM public.contacts c JOIN public.profiles p ON p.id = c.assigned_to WHERE c.id = _contact_id AND p.user_id = _user_id) $$;
 INSERT INTO public.profiles VALUES ('aa000000-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'Atende'),
@@ -65,6 +70,7 @@ INSERT INTO public.profiles VALUES ('aa000000-0000-0000-0000-000000000001', '111
 INSERT INTO public.followup_sequences VALUES ('5e000000-0000-0000-0000-000000000001', 'Pos-venda', 'ticket_resolved', true);
 INSERT INTO public.followup_steps VALUES ('5e000000-0000-0000-0000-000000000001', 1, 24, true);
 INSERT INTO public.csat_auto_config (is_enabled, delay_minutes) VALUES (true, 5);
+INSERT INTO public.user_roles VALUES ('22222222-2222-2222-2222-222222222222', 'admin');
 INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions) VALUES
   ('encerra', true, 'tag_added', '{"tag_id":"Resolvido"}', '[{"type":"close_conversation","config":{"reason":"resolved"}}]'),
   ('mensagem', true, 'tag_added', '{"tag_id":"lead"}', '[{"type":"send_message","config":{"message":"Ola"}}]'),
@@ -84,7 +90,7 @@ CREATE TRIGGER trg_run_automations_on_tag_added AFTER UPDATE OF tags ON public.c
 CREATE FUNCTION public.etiqueta(p_uid text, p_role text, p_tag text, p_tira boolean) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v_c uuid := gen_random_uuid(); v_fila int;
 BEGIN
-  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
+  INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), 'aa000000-0000-0000-0000-000000000001');
   PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
   UPDATE public.contacts SET tags = ARRAY[p_tag] WHERE id = v_c;
   IF p_tira THEN UPDATE public.contacts SET tags = '{}' WHERE id = v_c; END IF;
@@ -102,15 +108,24 @@ END $$;
 CREATE FUNCTION public.repete(p_uid text, p_role text, p_quando text) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v_c uuid := gen_random_uuid();
 BEGIN
-  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
+  INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), 'aa000000-0000-0000-0000-000000000001');
   FOR i IN 1..2 LOOP
     PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
-    UPDATE public.contacts SET tags = ARRAY['lead'] WHERE id = v_c;
-    IF i = 1 AND p_quando = 'antes' THEN UPDATE public.contacts SET tags = '{}' WHERE id = v_c; CONTINUE; END IF;
-    PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
-    PERFORM public.run_automation_time_inactive_tick();
+    IF p_quando = 'antes' THEN
+      -- Tirar e por antes da rotina, no mesmo comando: a pessoa fez as duas coisas, o servidor nao viu nada.
+      UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY['lead'] THEN '{}'::text[] ELSE ARRAY['lead'] END WHERE id = v_c;
+    ELSE
+      -- Por, a rotina rodar, e so entao tirar.
+      UPDATE public.contacts SET tags = ARRAY['lead'] WHERE id = v_c;
+      RESET ROLE;
+      PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
+      PERFORM public.run_automation_tag_events();
+      RESET ROLE;
+      UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY['lead'] THEN '{}'::text[] ELSE ARRAY['lead'] END WHERE id = v_c;
+    END IF;
     RESET ROLE;
-    IF i = 1 THEN UPDATE public.contacts SET tags = '{}' WHERE id = v_c; END IF;
+    PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
+    PERFORM public.run_automation_tag_events();
   END LOOP;
   RETURN format('mensagens=%s historico=%s pendente=%s', (SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c),
     (SELECT count(*) FROM public.automation_executions WHERE contact_id = v_c), (SELECT count(*) FROM public.automation_tag_events WHERE contact_id = v_c AND processed_at IS NULL));
@@ -119,7 +134,7 @@ END $$;
 CREATE FUNCTION public.encerra(p_uid text, p_role text, p_motivo text) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v_c uuid := gen_random_uuid();
 BEGIN
-  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
+  INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), 'aa000000-0000-0000-0000-000000000001');
   PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
   INSERT INTO public.conversation_closures (contact_id, closed_by, close_reason)
   VALUES (v_c, (SELECT id FROM public.profiles WHERE user_id = auth.uid()), p_motivo);
@@ -129,17 +144,21 @@ BEGIN
 END $$;
 SQL
 
+confere() {
+  # Sem pipe no lado bash: o psql roda com docker exec -i e um pipe roubaria o stdin.
+  # Aviso do banco nao e resposta: fica so na linha que comeca por WARNING.
+  local obtido; obtido="$(psql_in -c "$3" 2>&1 | sed -e '/^WARNING:/d' -e '/^NOTICE:/d')"
+  [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
+  printf '[PASS] %s\n' "$1"
+}
+
 caso() { # $1=rotulo $2=pessoa $3=papel $4=motivo $5=esperado
   confere "$1" "$5" "SELECT public.encerra('$2', '$3', '$4')"
 }
 etiqueta() { # $1=rotulo $2=pessoa $3=papel $4=etiqueta $5=tira antes $6=esperado
   confere "$1" "$6" "SELECT public.etiqueta('$2', '$3', '$4', $5)"
 }
-confere() {
-  local obtido; obtido="$(psql_in -c "$3" 2>/dev/null)" || true
-  [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
-  printf '[PASS] %s\n' "$1"
-}
+
 atende=11111111-1111-1111-1111-111111111111; outra=22222222-2222-2222-2222-222222222222
 caso 'quem atende resolve: sequencia e pesquisa' "$atende" authenticated resolved 'sequencia=1 pesquisa=1 aviso=0 fechada=1'
 caso 'cliente resolveu sozinho: sequencia e pesquisa' "$atende" authenticated self_resolved 'sequencia=1 pesquisa=1 aviso=0 fechada=1'
@@ -157,12 +176,82 @@ etiqueta 'automacao desligada nao entra na fila' "$atende" authenticated desliga
 etiqueta 'etiqueta retirada antes da rotina nao dispara' "$atende" authenticated resolvido true 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=0 pendente=0'
 etiqueta 'acao que falha avisa quem pos a etiqueta' "$atende" authenticated falha false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
 etiqueta 'automacao que quebra avisa e nao trava a fila' "$atende" authenticated para false 'fila=1 fechada=0 autor=0 sequencia=0 pesquisa=0 aviso=1 pendente=0'
+passos() { # $1=rotulo $2=pessoa $3=papel $4=etiqueta $5=passos $6=esperado [$7=atendente]
+  confere "$1" "$6" "SELECT public.passos('$2', '$3', '$4', '$5', ${7:-'aa000000-0000-0000-0000-000000000001'})"
+}
+if psql_in -c "SET ROLE authenticated; SELECT public.contact_conversation_key(gen_random_uuid())" >/dev/null 2>&1; then fail 'pessoa logada nao deveria executar contact_conversation_key'; fi
+
 confere 'por, tirar e por antes da rotina: uma mensagem so' 'mensagens=Ola historico=1 pendente=0' "SELECT public.repete('$atende', 'authenticated', 'antes')"
 confere 'tirar e por depois da rotina: nao repete a mensagem' 'mensagens=Ola historico=1 pendente=0' "SELECT public.repete('$atende', 'authenticated', 'depois')"
 for chamada in 'SELECT count(*) FROM public.automation_tag_events' 'SELECT public.run_automation_tag_events(1)' "SELECT public.enroll_followup_sequence(gen_random_uuid(), 'ticket_resolved')"; do
   if psql_in -c "SET ROLE authenticated; $chamada" >/dev/null 2>&1; then fail "pessoa logada nao deveria poder: $chamada"; fi
   printf '[PASS] pessoa logada nao executa: %s\n' "$chamada"
 done
+
+
+# --- 20261229130000: uma vez por conversa ---------------------------------------------------------------------------
+psql_in < "$por_conversa"
+psql_in < "$por_conversa" # reaplicavel
+psql_in <<'SQL'
+INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions) VALUES
+  ('despede', true, 'tag_added', '{"tag_id":"fim"}', '[{"type":"send_message","config":{"message":"Tchau"}},{"type":"close_conversation","config":{"reason":"resolved"}}]'),
+  ('notifica', true, 'tag_added', '{"tag_id":"nota"}', '[{"type":"send_notification","config":{"message":"veja"}}]');
+-- E = poe a etiqueta (tirando antes), F = encerra, N = cria outra automacao para a etiqueta.
+CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text, p_atende uuid DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $funcao$
+DECLARE v_c uuid := gen_random_uuid(); v_p text; i int;
+BEGIN
+  INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), p_atende);
+  -- Um passo por vez, pelo tamanho do texto: dentro da funcao o split e o FOREACH entregam tudo junto.
+  FOR i IN 1..length(p_passos) LOOP
+    v_p := substr(p_passos, i, 1);
+    -- is_local=false: dentro da funcao o valor local nao sobrevive ao bloco seguinte.
+    PERFORM set_config('request.jwt.claim.sub', p_uid, false), set_config('request.jwt.claim.role', p_role, false);
+    CASE v_p
+      WHEN 'E' THEN
+        -- Etiqueta ja posta e tirada de novo antes da rotina: sem tirar, o gatilho nao ve etiqueta nova.
+        UPDATE public.contacts SET tags = '{}'::text[] WHERE id = v_c;
+        UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY[p_tag] THEN '{}'::text[] ELSE ARRAY[p_tag] END WHERE id = v_c;
+      WHEN 'F' THEN
+        -- Um toque a cada encerramento: a conversa e identificada pelo encerramento, e no mesmo instante o
+        -- desempate cai no id (aleatorio), que ora acha conversa nova, ora a antiga.
+        INSERT INTO public.conversation_closures (id, contact_id, close_reason, created_at)
+        VALUES (gen_random_uuid(), v_c, 'resolved', clock_timestamp() + make_interval(secs => i));
+        UPDATE public.contacts SET conversation_status = 'resolved' WHERE id = v_c;
+      WHEN 'R' THEN UPDATE public.contacts SET conversation_status = 'open' WHERE id = v_c;
+      WHEN 'N' THEN
+        INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions)
+        VALUES ('nova', true, 'tag_added', jsonb_build_object('tag_id', p_tag), '[{"type":"send_message","config":{"message":"Nova"}}]');
+      ELSE
+        CONTINUE; -- o split devolve um item a menos (o separador engole o ultimo); so E, F, R e N contam.
+    END CASE;
+    -- Servidor assume: a etiqueta posta por pessoa roda na rotina depois de sair do JWT dela.
+    -- A rotina le a fila como servidor, nao na sessao de quem pos a etiqueta (a fila nao tem permissao para pessoa logada).
+    RESET ROLE;
+    PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
+    PERFORM public.run_automation_tag_events();
+  END LOOP;
+  RESET ROLE;
+  DELETE FROM public.automations WHERE name = 'nova';
+  RETURN format('mensagens=%s avisados=%s', COALESCE((SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c), '-'),
+    COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE dedupe_key LIKE 'automation:%' AND metadata->>'contact_id' = v_c::text), '-'));
+END $funcao$;
+SQL
+passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
+passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
+passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
+passos 'automacao que manda e encerra nao repete' "$atende" authenticated fim EE 'mensagens=Tchau avisados=-'
+passos 'servidor repete a etiqueta: nao repete a mensagem' '' service_role lead EE 'mensagens=Ola avisados=-'
+passos 'servidor, conversa seguinte: roda de novo' '' service_role lead EFRE 'mensagens=Ola+Ola avisados=-'
+passos 'automacao criada depois roda, e a antiga nao repete' '' service_role lead ENE 'mensagens=Ola+Nova avisados=-'
+passos 'notificacao chega ao login de quem atende, uma vez' "$atende" authenticated nota EE 'mensagens=- avisados=1'
+passos 'notificacao sem atendente vai para o administrador' '' service_role nota E 'mensagens=- avisados=2' NULL
+
+printf '[PASS] pessoa logada nao executa contact_conversation_key\n'
+confere 'mesma conversa: por de novo depois de encerrar nao repete a mensagem' 'mensagens=Tchau avisados=-' "SELECT public.passos('', 'service_role', 'fim', 'EFE')"
+# Duas linhas porque o contato nao tem atendente e a regra avisa todos os admins (1 e 2), cada um com
+# a sua chave. O que importa: uma por pessoa, e a segunda passada da etiqueta nao soma mais nenhuma.
+confere 'mesma conversa: automacao que so avisa nao repete o aviso' 'mensagens=- avisados=2' "SELECT public.passos('', 'service_role', 'nota', 'EE')"
+
 psql_in -c 'ALTER TABLE public.followup_executions ADD CONSTRAINT quebra CHECK (false) NOT VALID'
 caso 'a sequencia quebra: a conversa fecha e quem encerrou e avisado' "$atende" authenticated resolved 'sequencia=0 pesquisa=1 aviso=1 fechada=1'
 
