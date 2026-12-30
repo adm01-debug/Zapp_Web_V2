@@ -27,6 +27,7 @@ const mocks = vi.hoisted(() => ({
   storageRemove: vi.fn(),
   getPublicUrl: vi.fn(),
   invoke: vi.fn(),
+  archiveRpc: vi.fn(),
   getUser: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
@@ -40,6 +41,7 @@ vi.mock('@/integrations/supabase/client', () => ({
     storage: { from: mocks.storageFrom },
     auth: { getUser: mocks.getUser },
     functions: { invoke: mocks.invoke },
+    rpc: mocks.archiveRpc,
   },
 }));
 
@@ -85,6 +87,7 @@ beforeEach(() => {
   mocks.tableFrom.mockImplementation(() => {
     const builder: Record<string, unknown> = {};
     builder.select = () => builder;
+    builder.is = () => builder;
     builder.order = (...args: unknown[]) => { mocks.order(...args); return builder; };
     builder.range = (from: number, to: number) => mocks.range(from, to);
     builder.insert = (payload: unknown) => mocks.insert(payload);
@@ -100,6 +103,7 @@ beforeEach(() => {
     getPublicUrl: (path: string) => mocks.getPublicUrl(path),
   }));
   mocks.range.mockResolvedValue({ data: page(0, 2), error: null });
+  mocks.archiveRpc.mockResolvedValue({ error: null });
   mocks.updateEq.mockResolvedValue({ error: null });
   mocks.deleteEq.mockResolvedValue({ error: null });
   mocks.storageUpload.mockResolvedValue({ error: null });
@@ -205,7 +209,7 @@ describe('useCustomEmojis — exclusão com confirmação', () => {
     expect(mocks.storageRemove).not.toHaveBeenCalled();
   });
 
-  it('confirmDelete remove a linha, apaga o arquivo e anuncia sucesso', async () => {
+  it('confirmDelete arquiva o emoji, mantém o arquivo e anuncia sucesso', async () => {
     const view = montar();
     await waitFor(() => expect(view.result.current.emojis).toHaveLength(2));
 
@@ -216,8 +220,12 @@ describe('useCustomEmojis — exclusão com confirmação', () => {
       await view.result.current.confirmDelete();
     });
 
-    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'e0');
-    expect(mocks.storageRemove).toHaveBeenCalledWith(BUCKET, ['e0.png']);
+    // ZAPP-14: arquivamento por RPC; nada é apagado.
+    expect(mocks.archiveRpc).toHaveBeenCalledWith('archive_media_item', {
+      p_table: 'custom_emojis',
+      p_id: 'e0',
+    });
+    expect(mocks.storageRemove).not.toHaveBeenCalled();
     expect(view.result.current.emojis.map((em) => em.id)).toEqual(['e1']);
     expect(view.result.current.pendingDelete).toBeNull();
     expect(mocks.toastSuccess).toHaveBeenCalledTimes(1);

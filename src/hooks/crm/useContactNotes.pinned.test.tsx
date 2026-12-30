@@ -34,22 +34,25 @@ const h = vi.hoisted(() => {
       select: () => q,
       eq: () => q,
       in: () => q,
+      is: () => q,
       order: () => q,
       single: () => q,
       insert: (payload: Record<string, unknown>) => { op = 'insert'; state.insertPayload = payload; return q; },
       update: (payload: Record<string, unknown>) => { op = 'update'; state.updatePayload = payload; return q; },
       delete: () => { op = 'delete'; return q; },
       range: (f: number, t: number) => { from = f; to = t; return q; },
-      then: (resolve: (value: unknown) => unknown) => {
+      // PostgREST builder "aguardável": `fetchAllRows` faz `await fetchPage(...)`,
+      // e o await só respeita um thenable cujo `then` devolve Promise e chama o resolve.
+      then: (resolve: (value: unknown) => unknown, reject?: (reason: unknown) => unknown) => {
         // Nenhum perfil na tabela `profiles`: força o caminho do autor ausente.
-        if (table === 'profiles') return Promise.resolve(resolve({ data: [], error: null }));
+        if (table === 'profiles') return Promise.resolve(resolve({ data: [], error: null })).then(undefined, reject);
 
         if (op === 'insert' || op === 'update') {
-          return Promise.resolve(resolve({ data: state.updateRow, error: state.mutationError }));
+          return Promise.resolve(resolve({ data: state.updateRow, error: state.mutationError })).then(undefined, reject);
         }
 
         const data = from === null ? state.notes : state.notes.slice(from, (to ?? 0) + 1);
-        return Promise.resolve(resolve({ data, error: null }));
+        return Promise.resolve(resolve({ data, error: null })).then(undefined, reject);
       },
     };
     return q;

@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   tableFrom: vi.fn(),
   updateEq: vi.fn(),
   deleteEq: vi.fn(),
+  archiveRpc: vi.fn(),
   storageFrom: vi.fn(),
   storageRemove: vi.fn(),
   toastSuccess: vi.fn(),
@@ -30,6 +31,7 @@ vi.mock('@/integrations/supabase/client', () => ({
     storage: { from: mocks.storageFrom },
     auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'user-1' } } }) },
     functions: { invoke: vi.fn().mockResolvedValue({ data: null, error: null }) },
+    rpc: mocks.archiveRpc,
   },
 }));
 
@@ -69,9 +71,11 @@ const click = { stopPropagation: vi.fn() } as unknown as React.MouseEvent;
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.tableFrom.mockImplementation(() => ({
-    // t_9d534f75: fetchEmojis passou a encadear .order().order().range().
+    // t_9d534f75: fetchEmojis passou a encadear .order().order().range() e, com o
+    // arquivamento (ZAPP-15), tambem .is('deleted_at', null).
     select: () => {
       const chain: Record<string, unknown> = {};
+      chain.is = () => chain;
       chain.order = () => chain;
       chain.range = () => Promise.resolve({ data: LISTA, error: null });
       return chain;
@@ -88,6 +92,7 @@ beforeEach(() => {
     getPublicUrl: () => ({ data: { publicUrl: `${BASE}novo.png` } }),
   }));
   mocks.updateEq.mockResolvedValue({ error: null });
+  mocks.archiveRpc.mockResolvedValue({ error: null });
   mocks.deleteEq.mockResolvedValue({ error: null });
   mocks.storageRemove.mockResolvedValue({ data: null, error: null });
 });
@@ -156,9 +161,9 @@ describe('useCustomEmojis — categoria', () => {
 });
 
 describe('useCustomEmojis — exclusão', () => {
-  it('falha do DELETE devolve o emoji à lista e não anuncia sucesso', async () => {
+  it('falha do arquivamento devolve o emoji à lista e não anuncia sucesso', async () => {
     const { result } = await montar();
-    mocks.deleteEq.mockResolvedValue({ error: { message: 'rls denied' } });
+    mocks.archiveRpc.mockResolvedValue({ error: { message: 'rls denied' } });
 
     // t_9d534f75: a exclusão passou a exigir confirmação (handleDelete só marca o alvo).
     act(() => {
@@ -168,15 +173,18 @@ describe('useCustomEmojis — exclusão', () => {
       await result.current.confirmDelete();
     });
 
-    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'emoji-1');
+    expect(mocks.archiveRpc).toHaveBeenCalledWith('archive_media_item', {
+      p_table: 'custom_emojis',
+      p_id: 'emoji-1',
+    });
     expect(result.current.emojis.map((em) => em.id)).toEqual(['emoji-1', 'emoji-2']);
     expect(mocks.toastSuccess).not.toHaveBeenCalled();
     expect(mocks.toastError).toHaveBeenCalledTimes(1);
-    // A linha é a referência durável: o arquivo só é tocado depois do DELETE aceito.
+    // ZAPP-14: nada e apagado, nem no Storage.
     expect(mocks.storageRemove).not.toHaveBeenCalled();
   });
 
-  it('DELETE aceito remove o arquivo e só então anuncia sucesso', async () => {
+  it('arquivamento aceito tira o emoji da lista, mantém o arquivo e anuncia sucesso', async () => {
     const { result } = await montar();
 
     act(() => {
@@ -186,31 +194,23 @@ describe('useCustomEmojis — exclusão', () => {
       await result.current.confirmDelete();
     });
 
-    expect(mocks.storageRemove).toHaveBeenCalledWith(BUCKET, ['emoji_1.png']);
     expect(result.current.emojis.map((em) => em.id)).toEqual(['emoji-2']);
     expect(mocks.toastSuccess).toHaveBeenCalledTimes(1);
     expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(mocks.storageRemove).not.toHaveBeenCalled();
   });
 
-  it('linha apagada + arquivo recusado: sem toast de sucesso e a limpeza pendente é retomada ao reabrir', async () => {
-    const view = await montar();
-    mocks.storageRemove.mockResolvedValueOnce({ data: null, error: { message: 'network error' } });
+  it('cancelar a confirmação mantém o emoji na lista', async () => {
+    const { result } = await montar();
 
     act(() => {
-      view.result.current.handleDelete(click, view.result.current.emojis[0]);
+      result.current.handleDelete(click, result.current.emojis[0]);
     });
-    await act(async () => {
-      await view.result.current.confirmDelete();
+    act(() => {
+      result.current.cancelDelete();
     });
 
-    expect(view.result.current.emojis.map((em) => em.id)).toEqual(['emoji-2']);
-    expect(mocks.toastSuccess).not.toHaveBeenCalled();
-    expect(mocks.toastWarning).toHaveBeenCalledTimes(1);
-
-    await act(async () => { view.rerender({ open: false }); });
-    await act(async () => { view.rerender({ open: true }); });
-
-    await waitFor(() => expect(mocks.storageRemove).toHaveBeenCalledTimes(2));
-    expect(mocks.storageRemove).toHaveBeenLastCalledWith(BUCKET, ['emoji_1.png']);
+    expect(mocks.archiveRpc).not.toHaveBeenCalled();
+    expect(result.current.emojis.map((em) => em.id)).toEqual(['emoji-1', 'emoji-2']);
   });
 });
