@@ -317,7 +317,7 @@ export function useGoalNotifications() {
     } catch (error) {
       log.error('Error checking goal progress:', error);
     }
-  }, [user, createNotification]);
+  }, [user, createNotification, settings]);
 
   // Check goals periodically
   useEffect(() => {
