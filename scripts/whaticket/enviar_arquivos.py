@@ -131,6 +131,7 @@ def main() -> int:
     ap.add_argument("--limite", type=int)
     ap.add_argument("--paralelo", type=int, default=4)
     ap.add_argument("--so-grandes", action="store_true")
+    ap.add_argument("--primeiro", type=Path, help="arquivo com os sha256 que passam à frente na fila")
     a = ap.parse_args()
     trava = open(a.raiz / "estado/envio-zapp.trava", "w")
     try:
@@ -145,6 +146,9 @@ def main() -> int:
     fila = [x for x in ix.execute(
         "select sha256, caminho, bytes, content_type from anexos where status='ok' group by sha256 "
         "order by bytes > ?, tipo not in ('document','application'), max(atualizado) desc, sha256", (MAXIMO,)) if x[0] not in feitos]
+    if a.primeiro:
+        frente = set(a.primeiro.read_text().split())
+        fila.sort(key=lambda x: x[0] not in frente)
     if a.so_grandes:
         fila = [x for x in fila if x[2] > MAXIMO]
     base, inicio, n, enviados, falhas = (a.raiz / "midia").resolve(), time.time(), 0, 0, []
