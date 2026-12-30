@@ -21,7 +21,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 fail() { printf '[FAIL] %s\n' "$1" >&2; exit 1; }
-psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 --set=client_min_messages=error -U postgres -d postgres "$@"; }
+psql_in() { docker exec -i "$container_name" psql -X -qAt -v ON_ERROR_STOP=1 --set=client_min_messages=error -U postgres -d postgres "$@" 2>>/tmp/pall.err; }
 
 command -v docker >/dev/null 2>&1 || fail 'Docker nao esta instalado'
 [[ -f "$migration" ]] || fail "migration nao encontrada: $migration"
@@ -192,7 +192,7 @@ done
 # --- 20261229130000: uma vez por conversa ---------------------------------------------------------------------------
 psql_in < "$por_conversa"
 psql_in < "$por_conversa" # reaplicavel
-psql_in <<'SQL'
+if ! psql_in 2>/tmp/e2.sql <<'SQL'
 INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions) VALUES
   ('despede', true, 'tag_added', '{"tag_id":"fim"}', '[{"type":"send_message","config":{"message":"Tchau"}},{"type":"close_conversation","config":{"reason":"resolved"}}]'),
   ('notifica', true, 'tag_added', '{"tag_id":"nota"}', '[{"type":"send_notification","config":{"message":"veja"}}]');
@@ -231,16 +231,21 @@ BEGIN
     PERFORM public.run_automation_tag_events();
   END LOOP;
   RESET ROLE;
-  FOR r IN SELECT id, user_id, dedupe_key, created_at FROM public.notifications WHERE metadata->>'contact_id' = v_c::text LOOP
-    RAISE NOTICE 'XXaviso % user=% dedupe=% em=%', left(r.id::text,8), left(r.user_id::text,8), r.dedupe_key, r.created_at;
+  FOR r IN SELECT user_id, dedupe_key FROM public.notifications WHERE metadata->>'contact_id' = v_c::text LOOP
+    RAISE NOTICE 'XXaviso user=% dedupe=%', left(r.user_id::text,8), r.dedupe_key;
+    RAISE NOTICE 'XXmeta %', (SELECT string_agg(DISTINCT coalesce(metadata->>'contact_id','nulo'), ',') FROM public.notifications);
+    RAISE NOTICE 'XXall %', (SELECT string_agg(DISTINCT to_char(created_at,'HH24:MI:SS.US') || '#' || left(coalesce(metadata->>'automation_id','n'),4) || '#' || coalesce(metadata->>'contact_id','nulo'), ' ; ') FROM public.notifications WHERE created_at > now() - interval '40 seconds');
+    RAISE NOTICE 'XXcont %', v_c;
   END LOOP;
   RAISE NOTICE 'XXexec %', (SELECT string_agg(event_key, ' ;; ') FROM public.automation_executions WHERE contact_id = v_c);
   RAISE NOTICE 'XXchave %', public.contact_conversation_key(v_c);
+  RAISE NOTICE 'XXconta %', (SELECT count(*) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text);
   DELETE FROM public.automations WHERE name = 'nova';
   RETURN format('mensagens=%s avisados=%s', COALESCE((SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c), '-'),
     COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text), '-'));
 END $funcao$;
 SQL
+then echo HEREDOC-FALHOU >&2; cat /tmp/e2.sql >&2; fi
 passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
 passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
 passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
