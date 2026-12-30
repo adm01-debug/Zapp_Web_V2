@@ -84,7 +84,6 @@ function enfileirar(bucket: string, path: string, ttlSeconds: number): Promise<s
   return new Promise<string>((resolver, rejeitar) => {
     const chave = `${bucket}|${ttlSeconds}`;
     const fila = filas.get(chave);
-
     if (fila) {
       fila.esperas.push({ path, resolver, rejeitar });
       return;
@@ -92,7 +91,6 @@ function enfileirar(bucket: string, path: string, ttlSeconds: number): Promise<s
     filas.set(chave, { bucket, ttlSeconds, esperas: [{ path, resolver, rejeitar }] });
     setTimeout(() => {
       const pronta = filas.get(chave);
-
       filas.delete(chave);
       if (!pronta) return;
       for (let i = 0; i < pronta.esperas.length; i += MAXIMO_POR_CHAMADA) {
@@ -106,7 +104,6 @@ function enfileirar(bucket: string, path: string, ttlSeconds: number): Promise<s
 export function obterUrlAssinada({ source, bucket, path, ttlSeconds, renovar = false }: PedidoDeAssinatura): Promise<string> {
   const chave = `${ttlSeconds}|${source}`;
   const atual = guardadas.get(chave);
-
   if (atual && !renovar && atual.valeAte > Date.now()) return atual.url;
 
   const url = enfileirar(bucket, path, ttlSeconds);
@@ -125,12 +122,7 @@ export function obterUrlAssinada({ source, bucket, path, ttlSeconds, renovar = f
   return url;
 }
 
-/**
- * Saída ou troca de usuário: a assinatura carrega o acesso de quem a pediu. Some também o
- * que ainda não voltou — senão a próxima rodada herda a promessa velha, ou acha o lote
- * "no ar" e nunca vê o pedido sair.
- */
+/** Saída ou troca de usuário: a assinatura carrega o acesso de quem a pediu. */
 export function limparUrlsAssinadas(): void {
   guardadas.clear();
-  filas.clear();
 }

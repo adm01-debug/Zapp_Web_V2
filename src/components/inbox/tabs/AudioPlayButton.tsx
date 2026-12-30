@@ -98,6 +98,9 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
         retryingRef.current = false;
         if (!isPlayIntentCurrent()) return;
         if (!fresh) {
+          // Sem URL nova não houve tentativa: devolver o direito de tentar de novo, senão
+          // o botão fica surdo para sempre depois de um único refresh sem resposta.
+          retriedRef.current = false;
           failPlayback();
           return;
         }
