@@ -1,7 +1,17 @@
--- Desfaz a 20261230200000_historico_whaticket. Só antes da virada e com ordem do dono: remove o histórico do
--- Zapp (a cópia local do WhaTicket continua intacta). Não toca em public.messages nem em contato que já existia.
--- Contato criado pela carga só sai se nada mais o usa; o que já recebeu mensagem fica.
+-- Desfaz a 20261230200000_historico_whaticket (a cópia local do WhaTicket continua intacta). Não toca em
+-- public.messages nem em contato que já existia; contato criado pela carga só sai se nada mais o usa.
+-- Com mensagem guardada, RECUSA: histórico carregado não se apaga. A única exceção é ordem expressa do dono,
+-- dita na mesma sessão: SET historico.ordem_do_dono = 'apagar historico carregado';
 BEGIN;
+LOCK TABLE public.mensagens_historico IN ACCESS EXCLUSIVE MODE;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM public.mensagens_historico)
+     AND current_setting('historico.ordem_do_dono', true) IS DISTINCT FROM 'apagar historico carregado' THEN
+    RAISE EXCEPTION 'há mensagem do WhaTicket guardada: desfazer recusado';
+  END IF;
+END
+$$;
 DROP TRIGGER contacts_historico_nao_anonimiza ON public.contacts;
 CREATE TEMP TABLE criados ON COMMIT DROP AS SELECT DISTINCT contact_id AS id FROM public.historico_conversas WHERE situacao = 'criado';
 DROP POLICY historico_whaticket_le_quem_ve_a_conversa ON storage.objects;
