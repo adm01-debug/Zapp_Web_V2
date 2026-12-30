@@ -236,7 +236,6 @@ BEGIN
     COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE dedupe_key LIKE 'automation:%' AND metadata->>'contact_id' = v_c::text), '-'));
 END $funcao$;
 SQL
-{ psql_in -c "SELECT public.passos('','service_role','lead','EE');" ; } >&2
 passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
 passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
 passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
@@ -249,7 +248,9 @@ passos 'notificacao sem atendente vai para o administrador' '' service_role nota
 
 printf '[PASS] pessoa logada nao executa contact_conversation_key\n'
 confere 'mesma conversa: por de novo depois de encerrar nao repete a mensagem' 'mensagens=Tchau avisados=-' "SELECT public.passos('', 'service_role', 'fim', 'EFE')"
-confere 'mesma conversa: automacao que so avisa nao repete o aviso' 'mensagens=- avisados=1' "SELECT public.passos('', 'service_role', 'nota', 'EE')"
+# Duas linhas porque o contato nao tem atendente e a regra avisa todos os admins (1 e 2), cada um com
+# a sua chave. O que importa: uma por pessoa, e a segunda passada da etiqueta nao soma mais nenhuma.
+confere 'mesma conversa: automacao que so avisa nao repete o aviso' 'mensagens=- avisados=2' "SELECT public.passos('', 'service_role', 'nota', 'EE')"
 
 psql_in -c 'ALTER TABLE public.followup_executions ADD CONSTRAINT quebra CHECK (false) NOT VALID'
 caso 'a sequencia quebra: a conversa fecha e quem encerrou e avisado' "$atende" authenticated resolved 'sequencia=0 pesquisa=1 aviso=1 fechada=1'

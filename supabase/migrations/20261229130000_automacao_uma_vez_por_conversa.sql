@@ -58,6 +58,10 @@ GRANT EXECUTE ON FUNCTION public.contact_conversation_key(uuid, timestamptz) TO 
 -- Repeticoes (que nao sao falha) vao para actions_skipped junto com os erros; esta coluna diz quantas
 -- do total sao so repeticao, para a fila avisar quem pos a etiqueta apenas quando algo quebrou de verdade.
 ALTER TABLE public.automation_executions ADD COLUMN IF NOT EXISTS idempotentes integer NOT NULL DEFAULT 0;
+-- A versao anterior (sem p_desde) ficaria lado a lado e receberia as chamadas de 6 argumentos: o aviso
+-- sairia pela regra velha, sem a conversa na chave. Quem chama e a 130000, que ja passa p_desde.
+DROP FUNCTION IF EXISTS public.run_automations(text, uuid, text, text, uuid, uuid);
+
 
 CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid, p_desde timestamptz DEFAULT NULL::timestamptz)
  RETURNS jsonb
@@ -239,7 +243,7 @@ BEGIN
     -- que esta automação já tratou este fato: nada é reaplicado.
     INSERT INTO public.automation_executions (
       automation_id, contact_id, trigger_type, event_key, matched_keyword,
-      actions_planned, actions_applied, actions_skipped
+      actions_planned, actions_applied, actions_skipped, idempotentes
     ) VALUES (
       v_automation.id, p_contact_id, v_automation.trigger_type,
       COALESCE(p_event_key, v_automation.id::text || ':' || p_contact_id::text || ':' || clock_timestamp()::text),
