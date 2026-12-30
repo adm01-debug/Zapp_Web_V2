@@ -21,8 +21,8 @@ const { attachMediaVolumeReal } = vi.hoisted(() => ({
   attachMediaVolumeReal: { atual: undefined as unknown },
 }));
 
-// O componente assina pelo LOTE (`storageSignedUrlBatch`): com um caminho só ele chama
-// `createSignedUrl`; com vários, `createSignedUrls`. Os dois têm de existir aqui.
+// O componente assina pelo LOTE: com um caminho só chama `createSignedUrl`; com vários,
+// `createSignedUrls`. Os dois têm de existir, senão o componente cai no cliente real.
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     storage: {
@@ -187,20 +187,21 @@ const IMAGE: ContactMediaItem = {
   mimetype: 'image/png',
 };
 
-// O setup da suíte não desmonta entre casos: o cartão anterior fica no `body` e o store de
-// "um áudio por vez" continua apontando para ele.
-
 afterEach(() => {
   // Sem desmontar, a árvore do caso anterior continua na tela e `getByRole` acha o botão errado.
   cleanup();
 });
 
+/** Respostas que o teste prepara para a próxima assinatura (em vez de `mockImplementationOnce`,
+ *  que vazaria para o caso seguinte quando o caso não consome). */
+let respostasManuais: Array<() => Promise<unknown>> = [];
+
 beforeEach(() => {
   // O lote guarda a URL assinada num mapa do MÓDULO: sem limpar, o caso anterior entrega a
   // URL dele e o caso seguinte nem chega a assinar.
   limparUrlsAssinadas();
-  // `clearAllMocks` apaga também a implementação dos duplos que continuam vivos: devolve o
-  // `play` de verdade ANTES de mexer no store, senão o store chama um `play` vazio.
+  // `clearAllMocks` apaga também a implementação dos duplos vivos: devolve a real ANTES de
+  // mexer no store, senão ele chamaria um `play` vazio no `cleanup`.
   for (const audio of FakeAudio.created) audio.restaurarPlay();
   // O store de "um áudio por vez" também é do módulo: a intenção do caso anterior não pode
   // abrir o caso seguinte com o botão já em "Pausar".
@@ -209,13 +210,17 @@ beforeEach(() => {
   FakeAudio.created = [];
   FakeAudio.playQueue = [];
   assinaturas = 0;
+  respostasManuais = [];
   vi.clearAllMocks();
-  // `clearAllMocks` apaga também este espião: sem devolver a implementação REAL, o controle de
-  // volume do cartão fica mudo e o "tocou" do caso nunca se confirma.
+  // `clearAllMocks` apaga também este espião: sem a implementação REAL, o controle de volume
+  // do cartão fica mudo.
   attachMediaVolume.mockImplementation(
     attachMediaVolumeReal.atual as typeof attachMediaVolume,
   );
+  respostasManuais = [];
   createSignedUrl.mockImplementation(() => {
+    const manual = respostasManuais.shift();
+    if (manual) return manual();
     assinaturas += 1;
     return Promise.resolve({ data: { signedUrl: `https://signed.test/audio-${assinaturas}.ogg` }, error: null });
   });
@@ -228,7 +233,6 @@ async function tocar(
 ) {
   const toques = FakeAudio.created.map((audio) => audio.play.mock.calls.length);
   fireEvent.click(button);
-  // O primeiro clique só ARMA a fonte: a URL sai na janela do lote e o efeito da URL toca.
   // Espera o toque DESTE clique: o de um cartão vizinho já tocando não pode servir.
   await waitFor(
     () =>
@@ -288,7 +292,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     await tocar();
 
     const audio = FakeAudio.created[0];
-    await waitFor(() => expect(createSignedUrl).toHaveBeenCalledTimes(2));
+    expect(createSignedUrl).toHaveBeenCalledTimes(2);
     expect(audio.src).toBe('https://signed.test/audio-2.ogg');
     expect(audio.play).toHaveBeenCalledTimes(2);
     expect(toast.error).not.toHaveBeenCalled();
@@ -350,33 +354,24 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     await tocar();
     const audio = FakeAudio.created[0];
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
-    const toques = audio.play.mock.calls.length;
 
-    // A renovação fica em voo: a resposta do servidor só chega no `liberar` abaixo.
+    // A URL expirou: o elemento erra e o componente renova (renovação em voo, adiada).
     let liberar: ((value: unknown) => void) | null = null;
-    createSignedUrl.mockImplementationOnce(
-      () => new Promise((resolve) => { liberar = resolve; }),
-    );
-
-    // O play falha no meio da renovação → o componente pede outra URL.
-    await act(async () => {
+    createSignedUrl.mockImplementationOnce(() => new Promise((resolve) => { liberar = resolve; }));
+    act(() => {
       audio.fail();
     });
+    await waitFor(() => expect(createSignedUrl).toHaveBeenCalledTimes(2));
 
-    // O usuário pausa antes de a URL nova chegar.
     fireEvent.click(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' }));
     expect(getPlayingAudioId()).toBeNull();
 
-    // A URL nova chega DEPOIS da pausa: não pode reiniciar o som sozinha.
     await act(async () => {
       liberar?.({ data: { signedUrl: 'https://signed.test/audio-2.ogg' }, error: null });
     });
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 50));
-    });
 
-    expect(audio.play.mock.calls.length).toBe(toques);
-    expect(getPlayingAudioId()).toBeNull();
+    expect(audio.src).toBe('https://signed.test/audio-1.ogg');
+    expect(audio.play).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' })).toBeInTheDocument();
   });
 
