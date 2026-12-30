@@ -121,6 +121,7 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
   );
 
   useEffect(() => {
+    if (url || error) console.log('[DBG10] efeito', { waiting: waitingUrlRef.current, url, erro: !!error, audio: !!audioRef.current, intent: isPlayIntentCurrent() });
     if (!waitingUrlRef.current) return;
     const audio = audioRef.current;
     if (!audio) return;
@@ -199,6 +200,7 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
       });
       return;
     }
+    console.log('[DBG10] armando', { url, armed });
     waitingUrlRef.current = true;
     setArmed(true);
   };

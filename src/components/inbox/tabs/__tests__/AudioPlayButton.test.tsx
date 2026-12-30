@@ -49,7 +49,7 @@ import { AudioPlayButton } from '../AudioPlayButton';
 import { FileCard } from '../FileCard';
 import { FilesListView } from '../FilesListView';
 import { FilesTableView } from '../FilesTableView';
-import { getPlayingAudioId } from '@/hooks/chat/useExclusiveAudio';
+import { getPlayingAudioId, pauseExclusiveAudio } from '@/hooks/chat/useExclusiveAudio';
 import { setMuted, setVolume } from '@/lib/mediaVolumeStore';
 import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 import { SUPABASE_URL } from '@/config/supabase';
@@ -87,14 +87,22 @@ class FakeAudio {
     FakeAudio.created.push(this);
   }
 
-  play = vi.fn(() => {
+  /** Tocar de verdade: o comportamento que o duplo devolve depois de um `clearAllMocks`. */
+  private playDeVerdade(): Promise<void> {
     if (FakeAudio.playQueue.shift() === 'reject') return Promise.reject(new Error('expirada'));
     this.paused = false;
     this.onplay?.();
     // Evento de DOM de verdade: é nele que o controle de volume reaquece e reaplica.
     this.emit('play');
     return Promise.resolve();
-  });
+  }
+
+  play = vi.fn(this.playDeVerdade.bind(this));
+
+  /** `clearAllMocks` apaga a implementação do `play()`: devolve o tocar de verdade ao duplo. */
+  restaurarPlay() {
+    this.play.mockImplementation(this.playDeVerdade.bind(this));
+  }
 
   pause = vi.fn(() => {
     if (this.paused) return;
@@ -174,6 +182,14 @@ beforeEach(() => {
   // O lote guarda a URL assinada por chave num mapa do MÓDULO: sem limpar, o caso anterior
   // entrega a URL dele e o teste nem chega a assinar.
   limparUrlsAssinadas();
+  // Os duplos do caso anterior ainda existem aqui: o `play()` deles perdeu a implementação
+  // com o `clearAllMocks` do caso passado, e o cleanup deles pausa DEPOIS que este caso já
+  // tocou, zerando a intenção de tocar do store. Devolve o tocar e o estado inicial de cada.
+  for (const audio of FakeAudio.created) {
+    audio.restaurarPlay();
+    audio.paused = true;
+  }
+  if (getPlayingAudioId()) pauseExclusiveAudio(getPlayingAudioId()!);
   FakeAudio.created = [];
   FakeAudio.playQueue = [];
   assinaturas.valor = 0;
@@ -183,6 +199,15 @@ beforeEach(() => {
     return Promise.resolve({ data: { signedUrl: `https://signed.test/audio-${assinaturas.valor}.ogg` }, error: null });
   });
 });
+
+/** Assinaturas pedidas até agora (o pedido é o `mock.calls`, a entrega depende da janela do lote). */
+const assinaturasPedidas = () => createSignedUrl.mock.calls.length;
+
+/** Libera a janela do lote e espera o pedido sair: `createSignedUrl` só é chamado aí. */
+async function esperarAssinatura(total: number) {
+  await fecharLote();
+  await waitFor(() => expect(assinaturasPedidas()).toBe(total));
+}
 
 /** O lote só chama `createSignedUrl` depois da janela dele: avança o tempo real e deixa entregar. */
 async function fecharLote() {
@@ -196,7 +221,9 @@ async function tocar(
   button: HTMLElement = screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }),
   pausar = 'Pausar áudio recado.ogg',
 ) {
+  const t = Math.round(performance.now());
   fireEvent.click(button);
+  await fecharLote();
   await waitFor(() => expect(FakeAudio.created.some((audio) => audio.play.mock.calls.length > 0)).toBe(true));
   await waitFor(() => expect(screen.getByRole('button', { name: pausar })).toBeInTheDocument());
 }
@@ -247,6 +274,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     render(<AudioPlayButton item={audioItem()} />);
 
     await tocar();
+    await esperarAssinatura(2);
 
     const audio = FakeAudio.created[0];
     expect(createSignedUrl).toHaveBeenCalledTimes(2);
@@ -261,8 +289,10 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     render(<AudioPlayButton item={audioItem()} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }));
+    await fecharLote();
 
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Não foi possível tocar'));
+    await fecharLote();
     expect(createSignedUrl).toHaveBeenCalledTimes(2);
     expect(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' })).toBeInTheDocument();
     expect(getPlayingAudioId()).toBeNull();
@@ -318,7 +348,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     act(() => {
       audio.fail();
     });
-    await waitFor(() => expect(refreshPedido()).toBe(true));
+    await esperarAssinatura(2);
 
     fireEvent.click(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' }));
     expect(getPlayingAudioId()).toBeNull();
