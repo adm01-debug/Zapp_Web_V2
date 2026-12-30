@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { SUPABASE_URL } from '@/config/supabase';
 import {
   parseSupabaseStorageObjectUrl,
   PRIVATE_MEDIA_BUCKETS,
 } from '@/lib/storage_object_reference';
 import { log } from '@/lib/logger';
+import { obterUrlAssinada } from '@/lib/storageSignedUrlBatch';
 
 const STORAGE_ORIGINS = [new URL(SUPABASE_URL).origin] as const;
 const DEFAULT_TTL_SECONDS = 3600;
@@ -82,13 +82,15 @@ export function useResolvedStorageUrl(
 
   const resolve = useCallback(async (): Promise<string> => {
     if (!reference) return source;
-    const { data, error } = await supabase.storage
-      .from(reference.bucket)
-      .createSignedUrl(reference.path, ttlSeconds);
-    if (error || !data?.signedUrl) {
-      throw error || new Error('Failed to sign private storage object');
-    }
-    return data.signedUrl;
+    // Pelo lote compartilhado: o mesmo avatar aparecia na lista, no cabeçalho e no painel e
+    // cada um assinava por conta própria — 16 `POST /object/sign` da mesma foto numa rajada
+    // (medido por `e2e/pedidos-ao-abrir.spec.ts`: 76 assinaturas no 1º minuto com 50 conversas).
+    return obterUrlAssinada({
+      source,
+      bucket: reference.bucket,
+      path: reference.path,
+      ttlSeconds,
+    });
   }, [reference, source, ttlSeconds]);
 
   const refresh = useCallback(async (): Promise<string | null> => {
