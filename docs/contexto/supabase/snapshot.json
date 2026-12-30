@@ -71681,7 +71681,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 93,
+          "code_total_files": 94,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -72362,7 +72362,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 41,
+          "code_total_files": 42,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -74345,7 +74345,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 485,
+          "code_total_files": 486,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -74692,7 +74692,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 74,
+          "code_total_files": 75,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -74983,9 +74983,13 @@
             {
               "file": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.lgpd_purge_por_prazo",
@@ -78126,9 +78130,13 @@
             {
               "file": "supabase/migrations/20261014160000_ingest_inbound_message_reabre_conversa.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.ingest_inbound_message"
@@ -78891,9 +78899,13 @@
             {
               "file": "supabase/migrations/20261011193310_queues_distribution_overflow.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.auto_assign_to_queue_agent",

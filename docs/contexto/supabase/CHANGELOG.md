@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 21:11 UTC
+
+- **functions** alterado (7): `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`, `public.is_privileged_contact_caller()`, `public.phone_variants(p_phone text)`, `public.queue_pick_agent(p_queue_id uuid, p_contact_id uuid)`
+
 ## 2026-12-29 22:11 UTC
 
 - **functions** adicionado (2): `public.confere_endereco_de_anexo()`, `public.pasta_do_anexo(p_url text)`
