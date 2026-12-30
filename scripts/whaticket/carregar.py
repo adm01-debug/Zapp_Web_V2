@@ -43,7 +43,8 @@ class Copia:
             for l in open(raiz / f"complemento-20261226/{nome}.jsonl", encoding="utf-8"):
                 d = json.loads(l)
                 self.complemento[d["id"]] = {k: v for k, v in d["dados"].items() if k != "conversa"}
-        self.autoria = Autoria(json.loads((raiz / "autoria.json").read_text(encoding="utf-8")))  # gerado por autoria.py
+        self.autoria = Autoria(json.loads((raiz / "autoria.json").read_text(encoding="utf-8")),
+                               json.loads(a.read_text(encoding="utf-8")) if (a := raiz / "nomes_atuais.json").exists() else None)  # gerado por autoria.py
 
     def linhas(self, r: dict) -> list[dict]:
         if not r["jsonl"]:
@@ -159,6 +160,7 @@ def main() -> int:
                     "message_type AS tipo, md5(regexp_replace(lower(content), '\\s+', '', 'g')) AS resumo FROM public.messages "
                     f"WHERE contact_id = '{liga['contact_id']}' AND created_at >= '{ZAPP_DESDE}'"))
                 conta.update(conciliar(msgs, zapp))
+            copia.autoria.assinar_com_nome_atual(msgs)
             for j in range(0, len(msgs), a.lote):
                 parte = msgs[j:j + a.lote]
                 shas = {m["arquivo_sha256"] for m in parte if m["arquivo_sha256"]}
