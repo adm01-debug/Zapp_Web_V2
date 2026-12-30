@@ -147,7 +147,9 @@ SQL
 confere() {
   # Sem pipe no lado bash: o psql roda com docker exec -i e um pipe roubaria o stdin.
   # Aviso do banco nao e resposta: fica so na linha que comeca por WARNING.
-  local obtido; obtido="$(psql_in -c "$3" 2>&1 | sed -e '/^WARNING:/d' -e '/^NOTICE:/d')"
+  local bruto; bruto="$(psql_in -c "$3" 2>&1)"
+  printf '%s\n' "$bruto" | grep -E '^WARNING:|^NOTICE:|^DIAG-' >&2 || true
+  local obtido; obtido="$(printf '%s\n' "$bruto" | grep -Ev '^(WARNING:|NOTICE:|DIAG-)')"
   [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
   printf '[PASS] %s\n' "$1"
 }
@@ -229,11 +231,14 @@ BEGIN
     RESET ROLE;
     PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
     PERFORM public.run_automation_tag_events();
-    INSERT INTO public.diag (marca, chave, status, fech, execs)
-    SELECT v_p, public.contact_conversation_key(v_c),
-           (SELECT conversation_status FROM public.contacts WHERE id = v_c),
-           (SELECT string_agg(left(x.id::text, 8) || '@' || to_char(x.created_at, 'HH24:MI:SS.US'), ' ; ') FROM public.conversation_closures x WHERE x.contact_id = v_c),
-           (SELECT string_agg(x.event_key || ' / ' || COALESCE(x.actions_applied::text, '-'), ' || ') FROM public.automation_executions x WHERE x.contact_id = v_c);
+    RAISE NOTICE 'DIAG-% chave=% status=% fech=% rel=%',
+      v_p,
+      public.contact_conversation_key(v_c),
+      (SELECT conversation_status FROM public.contacts WHERE id = v_c),
+      (SELECT string_agg(left(x.id::text, 8) || '@' || to_char(x.created_at, 'HH24:MI:SS.US'), ' ; ') FROM public.conversation_closures x WHERE x.contact_id = v_c),
+      (SELECT string_agg(coalesce(x.event_key, '?'), ' || ') || ' ;; agora=' || to_char(now(), 'HH24:MI:SS.US')
+         FROM public.automation_executions x WHERE x.contact_id = v_c);
+    RAISE NOTICE 'DIAG+ fechado_em=% hora_do_banco=%', (SELECT to_char(now(), 'HH24:MI:SS.US')), clock_timestamp();
   END LOOP;
   RESET ROLE;
   DELETE FROM public.automations WHERE name = 'nova';
@@ -244,9 +249,7 @@ SQL
 passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
 passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
 passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
-psql_in -c 'TRUNCATE public.diag'
 passos 'automacao que manda e encerra nao repete' "$atende" authenticated fim EE 'mensagens=Tchau avisados=-'
-psql_in -c "SELECT marca || ' :: ' || chave || ' :: ' || status || ' :: ' || coalesce(fech, '-') || ' :: ' || coalesce(execs, '-') FROM public.diag"
 passos 'servidor repete a etiqueta: nao repete a mensagem' '' service_role lead EE 'mensagens=Ola avisados=-'
 passos 'servidor, conversa seguinte: roda de novo' '' service_role lead EFRE 'mensagens=Ola+Ola avisados=-'
 passos 'automacao criada depois roda, e a antiga nao repete' '' service_role lead ENE 'mensagens=Ola+Nova avisados=-'
