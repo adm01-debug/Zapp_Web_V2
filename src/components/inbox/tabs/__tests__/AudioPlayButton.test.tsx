@@ -289,7 +289,11 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     FakeAudio.playQueue = ['reject'];
     render(<AudioPlayButton item={audioItem()} />);
 
-    await tocar();
+    fireEvent.click(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }));
+
+    // A renovação devolve outra URL e o som volta a tocar sozinho.
+    await waitFor(() => expect(createSignedUrl).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' })).toBeInTheDocument());
 
     const audio = FakeAudio.created[0];
     expect(createSignedUrl).toHaveBeenCalledTimes(2);
@@ -332,9 +336,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
 
   it('D03/D02: pausar antes de a URL chegar não deixa o som começar sozinho depois', async () => {
     let liberar: ((value: unknown) => void) | null = null;
-    createSignedUrl.mockImplementationOnce(
-      () => new Promise((resolve) => { liberar = resolve; }),
-    );
+    respostasManuais.push(() => new Promise((resolve) => { liberar = resolve; }));
     render(<AudioPlayButton item={audioItem()} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }));
@@ -357,7 +359,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
 
     // A URL expirou: o elemento erra e o componente renova (renovação em voo, adiada).
     let liberar: ((value: unknown) => void) | null = null;
-    createSignedUrl.mockImplementationOnce(() => new Promise((resolve) => { liberar = resolve; }));
+    respostasManuais.push(() => new Promise((resolve) => { liberar = resolve; }));
     act(() => {
       audio.fail();
     });

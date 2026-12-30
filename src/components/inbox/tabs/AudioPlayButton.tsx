@@ -94,7 +94,7 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
       }
       retriedRef.current = true;
       retryingRef.current = true;
-      void refresh().then((fresh) => {
+      void refresh(true).then((fresh) => {
         retryingRef.current = false;
         if (!isPlayIntentCurrent()) return;
         if (!fresh) {

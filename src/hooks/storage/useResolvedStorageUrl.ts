@@ -85,10 +85,14 @@ export function useResolvedStorageUrl(
     return obterUrlAssinada({ source, bucket: reference.bucket, path: reference.path, ttlSeconds, renovar });
   }, [reference, source, ttlSeconds]);
 
-  const refresh = useCallback(async (): Promise<string | null> => {
+  /**
+   * `forcar` ignora o cooldown anti-spam por TEMPO. Use quando a URL atual acabou de falhar na
+   * reprodução: aí a renovação é recuperação, não repetição — sem ela o áudio fica mudo.
+   */
+  const refresh = useCallback(async (forcar = false): Promise<string | null> => {
     if (!reference) return source;
     if (refreshPromiseRef.current) return refreshPromiseRef.current;
-    if (Date.now() - lastRefreshAtRef.current < REFRESH_COOLDOWN_MS) {
+    if (!forcar && Date.now() - lastRefreshAtRef.current < REFRESH_COOLDOWN_MS) {
       return null;
     }
 
