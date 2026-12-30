@@ -177,7 +177,6 @@ export function AudioPlayButton({ item }: AudioPlayButtonProps) {
   };
 
   const handleToggle = () => {
-    console.log('[DBG43] toggle playing=' + playing + ' armed=' + armed + ' url=' + url + ' audio=' + !!audioRef.current);
     if (playing) {
       pause(item.id);
       return;
