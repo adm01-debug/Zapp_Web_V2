@@ -69,15 +69,18 @@ class Autoria:
 
     def __init__(self, dados: dict, nomes_atuais: dict | None = None):
         self.atuais = {chave(k): v for k, v in (nomes_atuais or {}).items()}
+        # Nome antigo por extenso ("Fulana - Compras"), com espaço, hífen e maiúscula livres.
+        self.antigos = [(re.compile(r"(?<!\w)" + r"\s*-\s*".join(re.escape(p).replace(r"\ ", r"\s+") for p in c.split(" - ")) + r"(?!\w)", re.I), v)
+                        for c, v in sorted(self.atuais.items(), key=lambda x: -len(x[0]))]
         self.nomes, self.contas = {**dados["nomes"], **self.atuais}, dados["contas"]
         self.dias = {c: [d for d, _ in v] for c, v in self.contas.items()}
 
     def assinar_com_nome_atual(self, msgs: list[dict]) -> list[dict]:
-        """Troca o nome antigo na assinatura do texto. Chamar depois de conciliar, que compara o texto original."""
-        for m in msgs if self.atuais else ():
-            a = nome_na_assinatura(m["conteudo"]) if m["autor"] == "atendente" else None
-            if a and chave(a) in self.atuais:
-                m["conteudo"] = m["conteudo"].replace(a, self.atuais[chave(a)], 1)
+        """Troca o nome antigo na assinatura e nos avisos do sistema ("Fulana - Compras aceitou a conversa"). Chamar depois de conciliar, que compara o texto original."""
+        for m in msgs if self.antigos else ():
+            if m["autor"] == "atendente":
+                for antigo, atual in self.antigos:
+                    m["conteudo"] = antigo.sub(lambda _: atual, m["conteudo"])
         return msgs
 
     def quem(self, linha: dict) -> tuple[str | None, str | None]:

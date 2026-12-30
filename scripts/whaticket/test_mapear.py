@@ -105,6 +105,8 @@ class DeQuemE(unittest.TestCase):
         self.assertEqual((m["atendente_nome"], m["dados"]), ("Leo - Compras", {"atendente_origem": "assinatura"}))
         self.assertEqual(a.assinar_com_nome_atual([m])[0]["conteudo"], "*Leo - Compras:*\nFalar com Ana")
         self.assertEqual(a.quem({**l, "texto": "oi", "data_utc": "2024-05-01T12:00:00.000Z"}), ("Leo - Compras", "periodo"))
+        aviso = {**m, "conteudo": "Bia - Compras *transferiu* a conversa para ANA  -Compras"}
+        self.assertEqual(a.assinar_com_nome_atual([aviso])[0]["conteudo"], "Bia - Compras *transferiu* a conversa para Leo - Compras")
         cliente = {**m, "autor": "cliente", "conteudo": "*Ana - Compras:*\nOi"}
         self.assertEqual(a.assinar_com_nome_atual([cliente])[0]["conteudo"], "*Ana - Compras:*\nOi")
 
