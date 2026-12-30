@@ -178,6 +178,14 @@ export function useAppBootstrap() {
   const query = useQuery({
     ...appBootstrapQuery(queryClient, userId),
     enabled: !!userId,
+<<<<<<< HEAD
+=======
+    staleTime: APP_BOOTSTRAP_STALE_TIME_MS,
+    // Sem retry: o boot nao segura a tela. Se o RPC falhar, o caminho antigo
+    // (leitura direta + checagens nomeadas) assume na hora e o erro fica
+    // exposto em `bootstrapError`.
+    retry: 0,
+>>>>>>> 77f44f96606 (fix(auth): falha na carga inicial não remonta a tela em laço)
     // Sem isto, cada componente que monta refaz a consulta que falhou: a rota voltava para
     // "Verificando acesso", desmontava a tela, montava de novo e pedia tudo outra vez — um
     // laço (197 montagens por minuto) justamente quando o banco está lento.
