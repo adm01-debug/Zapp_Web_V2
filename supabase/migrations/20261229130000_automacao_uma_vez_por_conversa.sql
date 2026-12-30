@@ -10,6 +10,9 @@
 --
 -- O QUE MUDA
 --   * contact_conversation_key: a conversa atual do contato, identificada pelo encerramento que veio antes dela.
+--   * A conversa que comeca ja tem o seu encerramento gravado quando a automacao que encerra roda, porque
+--     close_conversation_atomic grava o encerramento antes de marcar o contato como resolvido. Sem descartar esse
+--     encerramento, a chave pulava de conversa a cada fechamento e a mesma mensagem saia de novo (p_depois_de).
 --   * A conferencia e por automacao, antes das acoes. Automacao criada depois para a mesma etiqueta roda.
 --   * A notificacao vai para o login de quem atende o contato; sem atendente, para administradores e supervisores.
 --     Uma por automacao e por conversa.
@@ -28,7 +31,7 @@ END $$;
 
 -- Encerrada a conversa, o ultimo encerramento e o dela: a que ele fechou comecou depois do penultimo. Assim, etiqueta posta
 -- de novo logo depois de encerrar ainda e da mesma conversa. Reaberta, comeca outra.
-CREATE OR REPLACE FUNCTION public.contact_conversation_key(p_contact_id uuid)
+CREATE OR REPLACE FUNCTION public.contact_conversation_key(p_contact_id uuid, p_depois_de timestamptz DEFAULT NULL::timestamptz)
  RETURNS text
  LANGUAGE sql
  STABLE
@@ -38,16 +41,21 @@ AS $function$
     SELECT x.id::text
       FROM public.conversation_closures x
      WHERE x.contact_id = p_contact_id
+       AND x.created_at > COALESCE(p_depois_de, '-infinity'::timestamptz)
      ORDER BY x.created_at DESC, x.id DESC
     OFFSET (SELECT CASE WHEN c.conversation_status IN ('resolved', 'archived') THEN 1 ELSE 0 END
               FROM public.contacts c WHERE c.id = p_contact_id)
      LIMIT 1
   ), 'inicio');
 $function$;
-REVOKE ALL ON FUNCTION public.contact_conversation_key(uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.contact_conversation_key(uuid) TO service_role;
+-- p_depois_de: a conversa que esta comecando ja tem o seu encerramento gravado, e close_conversation_atomic o grava
+-- antes de marcar o contato como resolvido. So contam os encerramentos anteriores a essa marca.
+COMMENT ON FUNCTION public.contact_conversation_key(uuid, timestamptz) IS
+  'Conversa atual do contato, pelo encerramento que veio antes dela; p_depois_de descarta o encerramento da conversa nova.';
+REVOKE ALL ON FUNCTION public.contact_conversation_key(uuid, timestamptz) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.contact_conversation_key(uuid, timestamptz) TO service_role;
 
-CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid)
+CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid, p_desde timestamptz DEFAULT NULL::timestamptz)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -183,7 +191,7 @@ BEGIN
                    jsonb_build_object('source', 'automation', 'automation_id', v_automation.id,
                                       'contact_id', p_contact_id),
                    'automation:' || v_automation.id || ':' || p_contact_id || ':' || v_automation.trigger_type
-                     || ':' || public.contact_conversation_key(p_contact_id)
+                     || ':' || public.contact_conversation_key(p_contact_id, p_desde)
               FROM (
                 -- assigned_to e o perfil; a notificacao vai para o login dele.
                 SELECT p.user_id AS destino FROM public.contacts c JOIN public.profiles p ON p.id = c.assigned_to
@@ -278,8 +286,8 @@ BEGIN
   LOOP
     PERFORM public.run_automations(
       'tag_added', NEW.id, v_nova,
-      'tag_added:' || lower(btrim(v_nova)) || ':' || NEW.id::text || ':' || public.contact_conversation_key(NEW.id),
-      NEW.whatsapp_connection_id, NEW.assigned_to
+      'tag_added:' || lower(btrim(v_nova)) || ':' || NEW.id::text || ':' || public.contact_conversation_key(NEW.id, transaction_timestamp()),
+      NEW.whatsapp_connection_id, NEW.assigned_to, transaction_timestamp()
     );
   END LOOP;
 
@@ -300,6 +308,7 @@ AS $function$
 DECLARE
   v_ev record;
   v_chave text;
+  v_de timestamptz;
   v_erro text;
   v_total integer := 0;
   v_rodou integer;
@@ -325,12 +334,15 @@ BEGIN
       CONTINUE;
     END IF;
 
+    -- A conversa que a automacao esta encerrando ja tem o encerramento gravado: conta so o que veio antes.
+    v_de := transaction_timestamp();
     v_chave := 'tag_added:' || lower(btrim(v_ev.tag)) || ':' || v_ev.contact_id::text || ':'
-               || public.contact_conversation_key(v_ev.contact_id);
+               || public.contact_conversation_key(v_ev.contact_id, v_de);
     v_erro := NULL;
     BEGIN
       v_rodou := (public.run_automations('tag_added', v_ev.contact_id, v_ev.tag, v_chave,
-                                         v_ev.whatsapp_connection_id, v_ev.assigned_to)->>'executadas')::integer;
+                                         v_ev.whatsapp_connection_id, v_ev.assigned_to,
+                                         v_de)->>'executadas')::integer;
       IF v_rodou = 0 THEN
         UPDATE public.automation_tag_events
            SET processed_at = now(), error = 'ja executada nesta conversa' WHERE id = v_ev.id;

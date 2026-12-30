@@ -147,9 +147,7 @@ SQL
 confere() {
   # Sem pipe no lado bash: o psql roda com docker exec -i e um pipe roubaria o stdin.
   # Aviso do banco nao e resposta: fica so na linha que comeca por WARNING.
-  local bruto; bruto="$(psql_in -c "$3" 2>&1)"
-  printf '%s\n' "$bruto" | grep -E '^WARNING:|^NOTICE:|^DIAG-' >&2 || true
-  local obtido; obtido="$(printf '%s\n' "$bruto" | grep -Ev '^(WARNING:|NOTICE:|DIAG-)')"
+  local obtido; obtido="$(psql_in -c "$3" 2>&1 | sed -e '/^WARNING:/d' -e '/^NOTICE:/d')"
   [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
   printf '[PASS] %s\n' "$1"
 }
@@ -231,14 +229,6 @@ BEGIN
     RESET ROLE;
     PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
     PERFORM public.run_automation_tag_events();
-    RAISE NOTICE 'DIAG-% chave=% status=% fech=% rel=%',
-      v_p,
-      public.contact_conversation_key(v_c),
-      (SELECT conversation_status FROM public.contacts WHERE id = v_c),
-      (SELECT string_agg(left(x.id::text, 8) || '@' || to_char(x.created_at, 'HH24:MI:SS.US'), ' ; ') FROM public.conversation_closures x WHERE x.contact_id = v_c),
-      (SELECT string_agg(coalesce(x.event_key, '?'), ' || ') || ' ;; agora=' || to_char(now(), 'HH24:MI:SS.US')
-         FROM public.automation_executions x WHERE x.contact_id = v_c);
-    RAISE NOTICE 'DIAG+ fechado_em=% hora_do_banco=%', (SELECT to_char(now(), 'HH24:MI:SS.US')), clock_timestamp();
   END LOOP;
   RESET ROLE;
   DELETE FROM public.automations WHERE name = 'nova';
