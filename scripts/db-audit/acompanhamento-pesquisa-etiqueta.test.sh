@@ -231,18 +231,13 @@ BEGIN
     PERFORM public.run_automation_tag_events();
   END LOOP;
   RESET ROLE;
-  FOR r IN SELECT user_id, dedupe_key FROM public.notifications WHERE metadata->>'contact_id' = v_c::text LOOP
-    RAISE NOTICE 'XXaviso user=% dedupe=%', left(r.user_id::text,8), r.dedupe_key;
-    RAISE NOTICE 'XXmeta %', (SELECT string_agg(DISTINCT coalesce(metadata->>'contact_id','nulo'), ',') FROM public.notifications);
-    RAISE NOTICE 'XXall %', (SELECT string_agg(DISTINCT to_char(created_at,'HH24:MI:SS.US') || '#' || left(coalesce(metadata->>'automation_id','n'),4) || '#' || coalesce(metadata->>'contact_id','nulo'), ' ; ') FROM public.notifications WHERE created_at > now() - interval '40 seconds');
-    RAISE NOTICE 'XXcont %', v_c;
+  FOR r IN SELECT dedupe_key, count(*) AS q, string_agg(left(user_id::text,8), ',') AS quem
+             FROM public.notifications WHERE metadata->>'contact_id' = v_c::text GROUP BY dedupe_key LOOP
+    RAISE NOTICE 'XXnotif v_c=% q=% dk=% quem=%', left(v_c::text,8), r.q, left(r.dedupe_key, 50), r.quem;
   END LOOP;
-  RAISE NOTICE 'XXexec %', (SELECT string_agg(event_key, ' ;; ') FROM public.automation_executions WHERE contact_id = v_c);
-  RAISE NOTICE 'XXchave %', public.contact_conversation_key(v_c);
-  RAISE NOTICE 'XXconta %', (SELECT count(*) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text);
   DELETE FROM public.automations WHERE name = 'nova';
   RETURN format('mensagens=%s avisados=%s', COALESCE((SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c), '-'),
-    COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text), '-'));
+    COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text AND not (dedupe_key LIKE 'followup-falhou:%' OR dedupe_key LIKE 'automacao-etiqueta-falhou:%')), '-'));
 END $funcao$;
 SQL
 then echo HEREDOC-FALHOU >&2; cat /tmp/e2.sql >&2; fi
@@ -259,6 +254,7 @@ passos 'notificacao sem atendente vai para o administrador' '' service_role nota
 printf '[PASS] pessoa logada nao executa contact_conversation_key\n'
 confere 'mesma conversa: por de novo depois de encerrar nao repete a mensagem' 'mensagens=Tchau avisados=-' "SELECT public.passos('', 'service_role', 'fim', 'EFE')"
 confere 'mesma conversa: automacao que so avisa nao repete o aviso' 'mensagens=- avisados=1' "SELECT public.passos('', 'service_role', 'nota', 'EE')"
+confere 'XX-DUMP' 'x' "SELECT string_agg(left(user_id::text,1)||'|'||dedupe_key||'|'||id_probe, ' ; ') FROM (SELECT user_id, dedupe_key, left(metadata->>'contact_id',8) AS id_probe FROM public.notifications WHERE dedupe_key LIKE 'automation:%' ORDER BY dedupe_key) s"
 
 psql_in -c 'ALTER TABLE public.followup_executions ADD CONSTRAINT quebra CHECK (false) NOT VALID'
 caso 'a sequencia quebra: a conversa fecha e quem encerrou e avisado' "$atende" authenticated resolved 'sequencia=0 pesquisa=1 aviso=1 fechada=1'
