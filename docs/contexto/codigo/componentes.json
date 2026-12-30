@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1007,
+ "total": 1008,
  "orfaos": 18,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -5623,7 +5623,7 @@
    "edges": [
     "ai-transcribe-audio"
    ],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -5856,7 +5856,7 @@
     "ChatMessagesAreaRef"
    ],
    "export_default": null,
-   "linhas": 536,
+   "linhas": 547,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useChatKeyboardNavigation",
@@ -6089,7 +6089,21 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/inbox/chat/HistoricoBubble.tsx",
+   "exports": [
+    "HistoricoBubble"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "dominio": "components/inbox",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -6286,7 +6300,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -7603,7 +7617,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -7777,7 +7791,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -7834,7 +7848,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

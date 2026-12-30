@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5157)",
+   "TypeScript (5164)",
    "Markdown (4081)",
-   "SQL (3237)",
+   "SQL (3241)",
    "JSON (1947)",
    "JavaScript (554)",
    "Shell (275)",
-   "Python (125)",
+   "Python (131)",
    "YAML (46)"
   ],
   "linguagem_principal": "TypeScript",
@@ -1815,7 +1815,9 @@
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
    "SUPABASE_PROJECT_REF",
-   "SUPABASE_SNAPSHOT_PUBLICACAO"
+   "SUPABASE_SECRET_KEY",
+   "SUPABASE_SNAPSHOT_PUBLICACAO",
+   "SUPABASE_URL"
   ],
   "usadas_mas_nao_declaradas": [
    "DEV",
@@ -2044,16 +2046,16 @@
     "arquivos": 8
    },
    {
+    "host": "exemplo.supabase.co",
+    "arquivos": 8
+   },
+   {
     "host": "wa.me",
     "arquivos": 8
    },
    {
     "host": "zappweb.app.br",
     "arquivos": 8
-   },
-   {
-    "host": "exemplo.supabase.co",
-    "arquivos": 7
    },
    {
     "host": "pps.whatsapp.net",

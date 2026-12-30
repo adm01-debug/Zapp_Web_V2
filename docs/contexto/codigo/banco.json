@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1326,
+ "migrations": 1327,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -397,6 +397,16 @@
   "handle_new_user_role",
   "heartbeat_ai_job",
   "heartbeat_multiplix_item",
+  "historico_arquivos_do_contato",
+  "historico_buscar",
+  "historico_contar_arquivos",
+  "historico_contato_nao_anonimiza",
+  "historico_da_conversa",
+  "historico_distribui_ao_voltar",
+  "historico_gravar_lote",
+  "historico_ligar_conversas",
+  "historico_nao_se_apaga",
+  "historico_pode_abrir_arquivo",
   "hold_conversation",
   "hold_conversation_from_device",
   "inbox_unread_total",
@@ -1007,6 +1017,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "contacts_historico_nao_anonimiza",
+   "quando": "before",
+   "evento": "update of anonymized_at",
+   "tabela": "contacts",
+   "funcao": "historico_contato_nao_anonimiza"
+  },
+  {
    "nome": "copilot_sessao_segue_atendente_trig",
    "quando": "after",
    "evento": "update of assigned_to",
@@ -1378,6 +1395,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "historico_arquivos_protegida",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "historico_arquivos",
+   "funcao": "historico_nao_se_apaga"
+  },
+  {
+   "nome": "historico_conversas_protegida",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "historico_conversas",
+   "funcao": "historico_nao_se_apaga"
+  },
+  {
    "nome": "update_kb_articles_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1390,6 +1421,13 @@
    "evento": "update",
    "tabela": "link_preview_cache",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "mensagens_historico_sem_truncate",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "mensagens_historico",
+   "funcao": "historico_nao_se_apaga"
   },
   {
    "nome": "message_pins_force_contact_id",
@@ -1411,6 +1449,13 @@
    "evento": "update",
    "tabela": "message_templates",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "historico_distribui_ao_voltar",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "messages",
+   "funcao": "historico_distribui_ao_voltar"
   },
   {
    "nome": "trg_cliente_respondeu_outbox",
@@ -2585,6 +2630,11 @@
   },
   {
    "nome": "voice-changer-tmp",
+   "criado_em_sql": true,
+   "usado_em": 0
+  },
+  {
+   "nome": "whaticket-historico",
    "criado_em_sql": true,
    "usado_em": 0
   },
@@ -10461,6 +10511,7 @@
     "voice-copilot-action"
    ],
    "triggers": [
+    "contacts_historico_nao_anonimiza",
     "copilot_sessao_segue_atendente_trig",
     "on_contact_created_auto_assign",
     "on_contact_queue_auto_assign",
@@ -17925,6 +17976,219 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "historico_arquivos": {
+   "colunas": {
+    "bytes": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "caminho": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "enviado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "mimetype": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sha256": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261230200000_historico_whaticket.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "historico_arquivos_protegida"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "historico_cargas": {
+   "colunas": {
+    "descricao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "iniciada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'whaticket'",
+     "ref": null
+    },
+    "relatorio": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261230200000_historico_whaticket.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "historico_conversas": {
+   "colunas": {
+    "carga_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "historico_cargas"
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "grupo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "primeira_mensagem": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "situacao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "telefone": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "whatsapp_group_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "whatsapp_groups"
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "historico_conversas_carga_idx",
+     "colunas": "carga_id",
+     "unico": false
+    },
+    {
+     "nome": "historico_conversas_contato_idx",
+     "colunas": "contact_id",
+     "unico": false
+    },
+    {
+     "nome": "historico_conversas_grupo_idx",
+     "colunas": "whatsapp_group_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "carga_id->historico_cargas",
+    "contact_id->contacts",
+    "whatsapp_group_id->whatsapp_groups"
+   ],
+   "criada_em": "20261230200000_historico_whaticket.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "historico_conversas_protegida"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "instance_pauses": {
    "colunas": {
     "auto": {
@@ -18810,6 +19074,190 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "mensagens_historico": {
+   "colunas": {
+    "apagada": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "arquivo_sha256": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "historico_arquivos"
+    },
+    "atendente_codigo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "atendente_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "atendimento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "autor": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "aviso": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "carga_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "historico_cargas"
+    },
+    "conteudo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conversa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "historico_conversas"
+    },
+    "criada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "message_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nota_interna": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "ordem": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "possivel_repetida": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo_origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "mensagens_historico_arquivo_idx",
+     "colunas": "arquivo_sha256",
+     "unico": false
+    },
+    {
+     "nome": "mensagens_historico_carga_idx",
+     "colunas": "carga_id",
+     "unico": false
+    },
+    {
+     "nome": "mensagens_historico_data_idx",
+     "colunas": "criada_em DESC, id DESC",
+     "unico": false
+    },
+    {
+     "nome": "mensagens_historico_linha_idx",
+     "colunas": "conversa_id, criada_em DESC, ordem DESC",
+     "unico": false
+    },
+    {
+     "nome": "mensagens_historico_texto_idx",
+     "colunas": "conteudo extensions.gin_trgm_ops",
+     "unico": false
+    },
+    {
+     "nome": "mensagens_historico_tipo_idx",
+     "colunas": "tipo, criada_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "arquivo_sha256->historico_arquivos",
+    "carga_id->historico_cargas",
+    "conversa_id->historico_conversas"
+   ],
+   "criada_em": "20261230200000_historico_whaticket.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "mensagens_historico_sem_truncate"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "message_attempts": {
    "colunas": {
@@ -19981,6 +20429,7 @@
     "whatsapp-webhook"
    ],
    "triggers": [
+    "historico_distribui_ao_voltar",
     "trg_cliente_respondeu_outbox",
     "trg_confere_endereco_de_anexo",
     "trg_conversation_reopen_on_inbound",
@@ -28681,6 +29130,12 @@
     {
      "nome": "avatars owner update",
      "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "historico_whaticket_le_quem_ve_a_conversa",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },

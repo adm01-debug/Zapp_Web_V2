@@ -4160,6 +4160,7 @@
   ],
   "src/components/inbox/chat/ChatMessagesArea.tsx": [
    "src/components/inbox/TypingIndicator.tsx",
+   "src/components/inbox/chat/HistoricoBubble.tsx",
    "src/components/inbox/chat/MessageBubble.tsx",
    "src/components/inbox/chat/groupWindow.ts",
    "src/components/inbox/chat/messageUtils.tsx",
@@ -4278,6 +4279,16 @@
   ],
   "src/components/inbox/chat/EmailUnreadChip.tsx": [
    "src/lib/utils.ts"
+  ],
+  "src/components/inbox/chat/HistoricoBubble.tsx": [
+   "src/components/inbox/AudioMessagePlayer.tsx",
+   "src/components/inbox/ImagePreview.tsx",
+   "src/components/inbox/LocationMessage.tsx",
+   "src/components/inbox/MediaPreview.tsx",
+   "src/components/inbox/chat/HighlightedText.tsx",
+   "src/components/inbox/chat/messageUtils.tsx",
+   "src/lib/utils.ts",
+   "src/types/chat.ts"
   ],
   "src/components/inbox/chat/InputExtraTools.tsx": [
    "src/components/catalog/ExternalProductCatalog.tsx",
@@ -5402,6 +5413,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/crmIntegration.ts",
    "src/lib/emailThreadQuery.ts",
+   "src/lib/historicoArquivos.ts",
    "src/lib/logger.ts",
    "src/lib/postgrestFilters.ts",
    "src/lib/tag-colors.ts"
@@ -9453,11 +9465,19 @@
    "src/components/inbox/media-gallery/mediaUtils.ts",
    "src/config/supabase.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/historicoArquivos.ts",
+   "src/lib/historicoWhaticket.ts",
    "src/lib/storage_object_reference.ts"
   ],
   "src/hooks/chat/useContactMediaCounts.ts": [
    "src/hooks/chat/useContactMedia.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/historicoArquivos.ts"
+  ],
+  "src/hooks/chat/useConversaComHistorico.ts": [
+   "src/hooks/chat/useMessages.ts",
+   "src/lib/historicoArquivos.ts",
+   "src/lib/historicoWhaticket.ts"
   ],
   "src/hooks/chat/useConversationActions.ts": [
    "src/hooks/chat/snoozeDurations.ts",
@@ -9482,7 +9502,8 @@
    "src/hooks/crm/useContactStats.ts"
   ],
   "src/hooks/chat/useConversationTabCounts.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/historicoArquivos.ts"
   ],
   "src/hooks/chat/useFilesActions.ts": [
    "src/hooks/chat/useContactMedia.ts",
@@ -9561,6 +9582,7 @@
    "src/hooks/chat/interactiveResponses.ts",
    "src/hooks/chat/useContactMedia.ts",
    "src/hooks/chat/useContactMediaCounts.ts",
+   "src/hooks/chat/useConversaComHistorico.ts",
    "src/hooks/chat/useConversationPanelInvalidation.ts",
    "src/hooks/chat/useConversationTabCounts.ts",
    "src/hooks/realtime/useSupabaseRealtime.ts",
@@ -11736,6 +11758,14 @@
    "src/lib/journey/periodRange.ts",
    "src/lib/localDay.ts"
   ],
+  "src/lib/historicoArquivos.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/historicoWhaticket.ts"
+  ],
+  "src/lib/historicoWhaticket.ts": [
+   "src/config/supabase.ts",
+   "src/types/chat.ts"
+  ],
   "src/lib/inbox/transferConversation.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -12518,7 +12548,8 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/types/chat.ts": [
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/historicoWhaticket.ts"
   ],
   "src/types/contact.ts": [
    "src/integrations/supabase/types.ts"

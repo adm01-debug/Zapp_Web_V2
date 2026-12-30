@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 252,
+ "total": 259,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 188,
+  "lib": 190,
   "providers": 1,
-  "python": 15,
+  "python": 20,
   "segments": 1,
   "services": 23,
   "utils": 9
@@ -543,6 +543,183 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/whaticket/autoria.py",
+   "camada": "python",
+   "exports": [
+    "_ler",
+    "chave",
+    "main",
+    "montar",
+    "Autoria"
+   ],
+   "linhas": 123,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "bisect",
+    "collections",
+    "json",
+    "mapear",
+    "multiprocessing",
+    "os",
+    "pathlib",
+    "re",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/carregar.py",
+   "camada": "python",
+   "exports": [
+    "lista",
+    "literal",
+    "main",
+    "Banco",
+    "Copia"
+   ],
+   "linhas": 181,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "autoria",
+    "collections",
+    "csv",
+    "fcntl",
+    "gzip",
+    "json",
+    "mapear",
+    "pathlib",
+    "shlex",
+    "shutil",
+    "sqlite3",
+    "subprocess",
+    "sys",
+    "time",
+    "uuid"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/conferir.py",
+   "camada": "python",
+   "exports": [
+    "main"
+   ],
+   "linhas": 58,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "carregar",
+    "collections",
+    "json",
+    "mapear",
+    "pathlib",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/enviar_arquivos.py",
+   "camada": "python",
+   "exports": [
+    "confere_etag",
+    "enviar",
+    "enviar_grande",
+    "main",
+    "pedir"
+   ],
+   "linhas": 187,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "base64",
+    "concurrent",
+    "fcntl",
+    "hashlib",
+    "http",
+    "json",
+    "mapear",
+    "os",
+    "pathlib",
+    "sqlite3",
+    "sys",
+    "threading",
+    "time",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/mapear.py",
+   "camada": "python",
+   "exports": [
+    "caminho_do_arquivo",
+    "canonico",
+    "codigo",
+    "conciliar",
+    "digitos",
+    "mapear",
+    "nome_na_assinatura",
+    "ordenar",
+    "resumo",
+    "segundos",
+    "tipo_zapp"
+   ],
+   "linhas": 141,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "datetime",
+    "hashlib",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/adapters/evolutionAdapter.ts",
    "camada": "adapters",
    "exports": [
@@ -643,7 +820,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/inbox",
     "components/team-chat",
@@ -920,7 +1097,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 491,
+   "usado_por": 492,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -3701,6 +3878,72 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/historicoArquivos.ts",
+   "camada": "lib",
+   "exports": [
+    "ArquivoHistoricoRow",
+    "BuscaHistoricoRow",
+    "ContagemHistorico",
+    "TipoArquivoHistorico",
+    "buscarArquivosHistorico",
+    "buscarNoHistorico",
+    "contarArquivosHistorico",
+    "nomeArquivoHistorico",
+    "rpcHistorico"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/inbox",
+    "hooks/chat"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/historicoWhaticket.ts",
+   "camada": "lib",
+   "exports": [
+    "EQUIPE_SEM_NOME",
+    "HISTORICO_BUCKET",
+    "HISTORICO_PAGINA",
+    "HistoricoInfo",
+    "HistoricoRow",
+    "faltaCobrir",
+    "intercalar",
+    "mapHistoricoRow",
+    "nomeDoDocumento",
+    "urlDoHistorico"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks/chat",
+    "lib",
+    "types"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/inbox/transferConversation.ts",
    "camada": "lib",
    "exports": [
@@ -5981,7 +6224,7 @@
     "toSupabaseStorageObjectLocator"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 109,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6446,7 +6689,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 498,
+   "usado_por": 499,
    "usado_por_modulos": [
     "components",
     "components/a11y",

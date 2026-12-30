@@ -2991,9 +2991,9 @@
   },
   {
    "modulo": "components/inbox",
-   "arquivos": 282,
-   "testes": 381,
-   "linhas": 50224,
+   "arquivos": 283,
+   "testes": 383,
+   "linhas": 50347,
    "itens_menu": [
     "Chat"
    ],
@@ -3001,7 +3001,7 @@
     "inbox"
    ],
    "rotas_http": [],
-   "componentes": 235,
+   "componentes": 236,
    "hooks_locais": [
     "useABTest",
     "useAddressAutocomplete",
@@ -3075,6 +3075,7 @@
     "useContactUnreadEmails",
     "useContactsSearch",
     "useContinuousImprovement",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -4075,6 +4076,7 @@
     "useContactsViewState",
     "useContainerColumns",
     "useContinuousImprovement",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -5918,6 +5920,7 @@
     "useContactStats",
     "useContactsSearch",
     "useContinuousImprovement",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -6648,6 +6651,7 @@
     "useContactsViewState",
     "useContainerColumns",
     "useContinuousImprovement",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -10697,9 +10701,9 @@
   },
   {
    "modulo": "hooks/chat",
-   "arquivos": 54,
+   "arquivos": 55,
    "testes": 59,
-   "linhas": 9669,
+   "linhas": 9768,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10720,6 +10724,7 @@
     "useContactNotes",
     "useContactStats",
     "useContactsSearch",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHistoryTimeline",
@@ -10811,6 +10816,7 @@
     "useChatSearch",
     "useContactMedia",
     "useContactMediaCounts",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHistoryTimeline",
@@ -12456,6 +12462,7 @@
     "useContactSearch",
     "useContactStats",
     "useContactsSearch",
+    "useConversaComHistorico",
     "useConversationHold",
     "useConversationMemory",
     "useConversationPanelInvalidation",
@@ -14303,6 +14310,7 @@
     "useContactsViewState",
     "useContainerColumns",
     "useContinuousImprovement",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -16309,9 +16317,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 144,
+   "arquivos": 146,
    "testes": 0,
-   "linhas": 13514,
+   "linhas": 13701,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16532,6 +16540,7 @@
     "routes",
     "services",
     "services/crm",
+    "types",
     "utils"
    ],
    "depende_de_modulos": [
@@ -16565,6 +16574,34 @@
     "tailwind-merge",
     "zod"
    ]
+  },
+  {
+   "modulo": "lib/__mocks__",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
   },
   {
    "modulo": "lib/__tests__",
@@ -17330,6 +17367,7 @@
     "useContactsViewState",
     "useContainerColumns",
     "useContinuousImprovement",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -19012,6 +19050,7 @@
     "useContactsViewState",
     "useContainerColumns",
     "useContinuousImprovement",
+    "useConversaComHistorico",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -20434,7 +20473,7 @@
    "modulo": "types",
    "arquivos": 12,
    "testes": 0,
-   "linhas": 1431,
+   "linhas": 1434,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -20473,7 +20512,8 @@
     "services/crm"
    ],
    "depende_de_modulos": [
-    "integrations/supabase"
+    "integrations/supabase",
+    "lib"
    ],
    "pacotes_externos": []
   },

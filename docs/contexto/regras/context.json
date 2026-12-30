@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "78038105fd8b2bd936135e57f8071e9d15a5c2fb",
+  "sha": "7419a37db9dc1b5cb690b36f960834726343854d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-29 21:36 UTC",
-  "files_total": 15639,
-  "code_files": 9041,
-  "code_lines": 1361989
+  "generated_at": "2026-12-30 21:04 UTC",
+  "files_total": 15656,
+  "code_files": 9058,
+  "code_lines": 1364337
  },
  "version": "1.3.2",
- "facts_hash": "1643ed149ad615f7",
+ "facts_hash": "078677f6a41be475",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,11 +372,11 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3237,
-   ".tsx": 2778,
-   ".ts": 2374,
+   ".sql": 3241,
+   ".tsx": 2781,
+   ".ts": 2378,
    ".mjs": 526,
-   ".py": 125,
+   ".py": 131,
    ".cjs": 19,
    ".js": 9,
    ".go": 2
@@ -23003,6 +23003,181 @@
     "comment": "",
     "origin": "migration"
    },
+   "historico_cargas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text NOT NULL DEFAULT 'whaticket' CHECK (origem = 'whaticket')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "descricao",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "iniciada_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "encerrada_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "relatorio",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "comment": "Cada execução da carga do histórico; permite conferir e localizar o que entrou em cada uma.",
+    "origin": "migration"
+   },
+   "historico_arquivos": {
+    "columns": [
+     {
+      "name": "sha256",
+      "type": "text PRIMARY KEY CHECK (sha256 ~ '^[0-9a-f]{64}$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "caminho",
+      "type": "text NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "bytes",
+      "type": "bigint NOT NULL CHECK (bytes > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "mimetype",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "enviado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "historico_conversas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "telefone",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "grupo",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "contact_id",
+      "type": "uuid REFERENCES public.contacts(id) ON DELETE RESTRICT",
+      "fk": "contacts.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "whatsapp_group_id",
+      "type": "uuid REFERENCES public.whatsapp_groups(id) ON DELETE RESTRICT",
+      "fk": "whatsapp_groups.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "situacao",
+      "type": "text NOT NULL CHECK (situacao IN ('existente', 'criado', 'grupo', 'pendente'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "primeira_mensagem",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     },
+     {
+      "name": "carga_id",
+      "type": "uuid NOT NULL REFERENCES public.historico_cargas(id)",
+      "fk": "historico_cargas.id",
+      "generated": "",
+      "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+     }
+    ],
+    "constraints": [
+     "CHECK (situacao <> 'pendente' OR motivo IS NOT NULL)",
+     "CHECK (situacao NOT IN ('existente', 'criado') OR contact_id IS NOT NULL)",
+     "CHECK (NOT (contact_id IS NOT NULL AND whatsapp_group_id IS NOT NULL))"
+    ],
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -31893,6 +32068,33 @@
     "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
    },
    {
+    "name": "mensagens_historico_sem_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "mensagens_historico",
+    "function": "historico_nao_se_apaga",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "historico_conversas_protegida",
+    "when": "BEFORE DELETE",
+    "table": "historico_conversas",
+    "function": "historico_nao_se_apaga",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "historico_arquivos_protegida",
+    "when": "BEFORE DELETE",
+    "table": "historico_arquivos",
+    "function": "historico_nao_se_apaga",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -32192,9 +32394,9 @@
    },
    "auto_assign_contact": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251215024517_1c312256-b6e4-4d34-8dc5-3b03301e369e.sql",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE assigned_agent_id UUID; BEGIN SELECT agent_id INTO assigned_agent_id FROM public.client_wallet_rules WHERE is_active = true AND (whatsapp_connection_id IS NULL OR whatsapp_connection_id = NEW.whatsapp_connection_id) ORDER BY priority DESC, created_at ASC LIMIT 1; IF assigned_agent_id IS NOT NULL AND NEW.assigned_to IS NULL THEN NEW.assigned_to := assigned_agent_id; END IF; RETURN NEW; END;",
@@ -32315,7 +32517,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261011193310_queues_distribution_overflow.sql",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_default_queue uuid; BEGIN IF NEW.queue_id IS NULL AND NEW.assigned_to IS NULL THEN SELECT id INTO v_default_queue FROM public.queues WHERE is_active = true AND paused = false ORDER BY priority ASC, created_at ASC LIMIT 1; IF v_default_queue IS NOT NULL THEN NEW.queue_id := v_default_queue; END IF; END IF; IF NEW.queue_id IS NOT NULL AND NEW.assigned_to IS NULL THEN NEW.assigned_to := public.queue_pick_agent(NEW.queue_id, NEW.id); END IF; RETURN NEW; END;",
@@ -41174,7 +41376,7 @@
     "args": "p_limit integer DEFAULT 500",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_now timestamptz := statement_timestamp(); v_days_contacts integer; v_days_messages integer; v_contacts integer := 0; v_messages integer := 0; v_notes integer := 0; v_media integer := 0; BEGIN IF NOT public.is_privileged_contact_caller() THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_limit IS NULL OR p_limit NOT BETWEEN 1 AND 50000 THEN RAISE EXCEPTION 'invalid_lgpd_purge_limit' USING ERRCODE = '22023'; END IF; SELECT (settings.value #>> '{}')::integer INTO v_days_contacts FROM public.talkx_settings AS settings WHERE settings.key = 'retention_days_contacts'; SELECT (settings.value #>> '{}')::integer INTO v_days_messages FROM public.talkx_settings …",
@@ -44627,6 +44829,128 @@
      "media_url_out_of_contact_scope"
     ],
     "tables": []
+   },
+   "historico_contato_nao_anonimiza": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF EXISTS (SELECT 1 FROM public.historico_conversas h WHERE h.contact_id = NEW.id) THEN RAISE EXCEPTION 'contato com histórico do WhaTicket não pode ser anonimizado' USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "contato com histórico do WhaTicket não pode ser anonimizado"
+    ],
+    "tables": [
+     "historico_conversas"
+    ]
+   },
+   "historico_ligar_conversas": {
+    "args": "p_carga uuid, p_conexao uuid, p_conversas jsonb",
+    "returns": "TABLE (id uuid, contact_id uuid, situacao text, motivo text)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "#variable_conflict use_column DECLARE c record; v_fone text; v_achados uuid[]; v_contato uuid; v_grupo uuid; v_situacao text; v_motivo text; v_dono uuid; v_fila uuid; BEGIN FOR c IN SELECT * FROM jsonb_to_recordset(p_conversas) AS x(id uuid, telefone text, nome text, grupo boolean, primeira timestamptz, pendente text, com55 boolean) ORDER BY x.id LOOP CONTINUE WHEN EXISTS (SELECT 1 FROM public.historico_conversas h WHERE h.id = c.id); v_fone := regexp_replace(coalesce(c.telefone, ''), '\\D', '', 'g'); v_contato := NULL; v_grupo := NULL; v_motivo := c.pendente; v_situacao := 'pendente'; IF v_motivo IS NOT NULL THEN NULL; ELSIF c.grupo THEN SELECT g.id INTO v_grupo FROM public.whatsapp_groups g …",
+    "raises": [
+     "contato do histórico foi distribuído; deveria entrar sem dono e sem fila"
+    ],
+    "tables": [
+     "contacts",
+     "historico_conversas",
+     "jsonb_to_recordset",
+     "v_achados",
+     "v_contato",
+     "v_grupo",
+     "whatsapp_groups"
+    ]
+   },
+   "historico_gravar_lote": {
+    "args": "p_carga uuid, p_arquivos jsonb, p_mensagens jsonb",
+    "returns": "TABLE (gravadas integer, ja_existiam integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_total integer := jsonb_array_length(p_mensagens); v_novas integer; BEGIN IF v_total > 5000 THEN RAISE EXCEPTION 'lote maior que 5000 mensagens' USING ERRCODE = '22023'; END IF; INSERT INTO public.historico_arquivos AS f (sha256, caminho, bytes, mimetype, enviado_em) SELECT a.sha256, a.caminho, a.bytes, a.mimetype, CASE WHEN a.enviado THEN now() END FROM jsonb_to_recordset(p_arquivos) AS a(sha256 text, caminho text, bytes bigint, mimetype text, enviado boolean) ORDER BY a.sha256 ON CONFLICT (sha256) DO UPDATE SET enviado_em = excluded.enviado_em WHERE f.enviado_em IS NULL AND excluded.enviado_em IS NOT NULL; INSERT INTO public.mensagens_historico (id, conversa_id, atendimento_id, cr …",
+    "raises": [
+     "lote maior que 5000 mensagens"
+    ],
+    "tables": [
+     "SET",
+     "historico_arquivos",
+     "jsonb_to_recordset",
+     "mensagens_historico"
+    ]
+   },
+   "historico_da_conversa": {
+    "args": "p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50",
+    "returns": "TABLE (id uuid, criada_em timestamptz, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text,\n  conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean,\n  apagada boolean, possivel_repetida boolean, dados jsonb)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida, m.dados FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id LEFT JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM p …",
+    "raises": [
+     "sem acesso a este contato"
+    ],
+    "tables": [
+     "historico_arquivos",
+     "historico_conversas",
+     "mensagens_historico",
+     "messages"
+    ]
+   },
+   "historico_contar_arquivos": {
+    "args": "p_contact_id uuid",
+    "returns": "TABLE (tipo text, total bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.tipo, count(*) FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL GROUP BY m.tipo; END;",
+    "raises": [
+     "sem acesso a este contato"
+    ],
+    "tables": [
+     "historico_arquivos",
+     "historico_conversas",
+     "mensagens_historico",
+     "messages"
+    ]
+   },
+   "historico_buscar": {
+    "args": "p_termo text, p_tipo text DEFAULT NULL, p_so_links boolean DEFAULT false, p_desde timestamptz DEFAULT NULL, p_tags text[] DEFAULT NULL, p_limite integer DEFAULT 20",
+    "returns": "TABLE (id uuid, contact_id uuid, contato_nome text, tipo text, conteudo text, criada_em timestamptz)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column DECLARE v_uid uuid := auth.uid(); v_ve_tudo boolean := public.is_admin_or_supervisor(auth.uid()); v_donos uuid[] := ARRAY(SELECT public.get_visible_agent_ids(auth.uid())); v_filas uuid[] := ARRAY(SELECT q.queue_id FROM public.queue_members q WHERE q.profile_id = public.get_profile_id_for_user(auth.uid()) AND q.is_active); v_termo text := '%' || replace(replace(replace(btrim(p_termo), '\\', '\\\\'), '%', '\\%'), '_', '\\_') || '%'; BEGIN IF v_uid IS NULL OR (length(btrim(coalesce(p_termo, ''))) < 2 AND p_tipo IS NULL AND p_so_links IS NOT TRUE) THEN RETURN; END IF; RETURN QUERY SELECT m.id, c.id, btrim(c.name || ' ' || coalesce(c.surname, '')), m.tipo, m.conteudo, m.c …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "historico_conversas",
+     "mensagens_historico",
+     "messages",
+     "queue_members"
+    ]
+   },
+   "historico_pode_abrir_arquivo": {
+    "args": "p_caminho text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);",
+    "raises": [],
+    "tables": [
+     "historico_arquivos",
+     "historico_conversas",
+     "mensagens_historico"
+    ]
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -55884,6 +56208,78 @@
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
    },
    {
+    "name": "historico_conversas_contato_idx",
+    "table": "historico_conversas",
+    "columns": "contact_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "historico_conversas_grupo_idx",
+    "table": "historico_conversas",
+    "columns": "whatsapp_group_id",
+    "unique": false,
+    "where": "WHERE whatsapp_group_id IS NOT NULL",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "historico_conversas_carga_idx",
+    "table": "historico_conversas",
+    "columns": "carga_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "mensagens_historico_linha_idx",
+    "table": "mensagens_historico",
+    "columns": "conversa_id, criada_em DESC, ordem DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "mensagens_historico_arquivo_idx",
+    "table": "mensagens_historico",
+    "columns": "arquivo_sha256",
+    "unique": false,
+    "where": "WHERE arquivo_sha256 IS NOT NULL",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "mensagens_historico_carga_idx",
+    "table": "mensagens_historico",
+    "columns": "carga_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "mensagens_historico_texto_idx",
+    "table": "mensagens_historico",
+    "columns": "conteudo extensions.gin_trgm_ops",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "mensagens_historico_data_idx",
+    "table": "mensagens_historico",
+    "columns": "criada_em DESC, id DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "mensagens_historico_tipo_idx",
+    "table": "mensagens_historico",
+    "columns": "tipo, criada_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -59159,6 +59555,7 @@
    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
    "supabase/migrations/20261229110000_lote_oito_consertos.sql",
    "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+   "supabase/migrations/20261230200000_historico_whaticket.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -59255,6 +59652,7 @@
    "supabase/tests/whisper_audio_path.sql",
    "supabase/tests/whisper_mark_read_policy_rls.sql",
    "supabase/tests/whisper_mark_read_rls.sql",
+   "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -59536,6 +59934,10 @@
    "pode_fechar_sinais": "enabled",
    "talkx_compra_evento": "enabled",
    "ai_suggestion_outcomes": "enabled",
+   "historico_cargas": "enabled",
+   "historico_arquivos": "enabled",
+   "historico_conversas": "enabled",
+   "mensagens_historico": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "zz_prova_sem_rls": "enabled",
@@ -85858,16 +86260,6 @@
     "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
    },
    {
-    "function": "lgpd_purge_por_prazo",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
-   },
-   {
-    "function": "lgpd_purge_por_prazo",
-    "msg": "invalid_lgpd_purge_limit",
-    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
-   },
-   {
     "function": "transfer_team_conversation_department",
     "msg": "not_authenticated",
     "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
@@ -86171,6 +86563,41 @@
     "function": "confere_endereco_de_anexo",
     "msg": "media_url_out_of_contact_scope",
     "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "historico_nao_se_apaga",
+    "msg": "%: o histórico do WhaTicket não se altera nem se apaga",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_contato_nao_anonimiza",
+    "msg": "contato com histórico do WhaTicket não pode ser anonimizado",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_ligar_conversas",
+    "msg": "contato do histórico foi distribuído; deveria entrar sem dono e sem fila",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_gravar_lote",
+    "msg": "lote maior que 5000 mensagens",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_da_conversa",
+    "msg": "sem acesso a este contato",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_arquivos_do_contato",
+    "msg": "sem acesso a este contato",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_contar_arquivos",
+    "msg": "sem acesso a este contato",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
    },
    {
     "function": "eventos_publicar",
@@ -86516,6 +86943,16 @@
     "function": "ok",
     "msg": "FALHOU: %",
     "src": "supabase/tests/voice_command_logs_lgpd.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "service_role_required",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "invalid_lgpd_purge_limit",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
    }
   ],
   "seed": [
@@ -86860,6 +87297,9 @@
    "table:tarefa_times_dp": "De-para OPCIONAL entre o departamento que vem do Departamento Pessoal (dp_departamento) ",
    "column:copilot_sessions.aberta_por": "auth.users.id de quem abriu a conversa por ultimo: dono das analises pedidas.",
    "column:copilot_sessions.aberta_em": "Ultima abertura da conversa por uma pessoa. Sem abertura no dia, mensagem nova nao gera analise.",
+   "table:historico_cargas": "Cada execução da carga do histórico; permite conferir e localizar o que entrou em cada uma.",
+   "column:historico_arquivos.enviado_em": "Preenchido só depois de o arquivo estar no Storage com tamanho conferido.",
+   "column:mensagens_historico.message_id": "Preenchido quando a mensagem já estava no Zapp: a tela mostra a de public.messages e, se ela for apagada ou expurgada por prazo, volta a mostrar esta.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -86992,7 +87432,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 188
+    "deps_count": 189
    },
    {
     "path": "/2fa",
@@ -87012,7 +87452,7 @@
      "mfa_consumir_codigo_backup",
      "mfa_gerar_codigos_backup"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "/auth",
@@ -87070,7 +87510,7 @@
      "get_last_message_dates",
      "search_contacts"
     ],
-    "deps_count": 50
+    "deps_count": 53
    },
    {
     "path": "/forgot-password",
@@ -87087,7 +87527,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "/install",
@@ -87116,7 +87556,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "/queues/comparison",
@@ -87135,7 +87575,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "/reset-password",
@@ -90747,7 +91187,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2557,
+  "components_count": 2560,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -91504,6 +91944,10 @@
    {
     "name": "useContactMediaCounts",
     "file": "src/hooks/chat/useContactMediaCounts.ts"
+   },
+   {
+    "name": "useConversaComHistorico",
+    "file": "src/hooks/chat/useConversaComHistorico.ts"
    },
    {
     "name": "useConversationActions",
@@ -94320,8 +94764,8 @@
   },
   {
    "module": "scripts",
-   "files": 536,
-   "lines": 113219,
+   "files": 544,
+   "lines": 114095,
    "tables": [
     "a",
     "alem_do_limite",
@@ -94658,8 +95102,8 @@
   },
   {
    "module": "src/components",
-   "files": 2555,
-   "lines": 431560,
+   "files": 2558,
+   "lines": 431951,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -95009,8 +95453,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1239,
-   "lines": 195161,
+   "files": 1240,
+   "lines": 195265,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -95372,8 +95816,8 @@
   },
   {
    "module": "src/lib",
-   "files": 358,
-   "lines": 45377,
+   "files": 361,
+   "lines": 45571,
    "tables": [
     "ai_suggestion_outcomes",
     "audit_logs",
@@ -95535,6 +95979,8 @@
     "src/lib/forward-limits.ts",
     "src/lib/gmailOAuth.ts",
     "src/lib/helloWeb.ts",
+    "src/lib/historicoArquivos.ts",
+    "src/lib/historicoWhaticket.ts",
     "src/lib/inboxDraftSession.ts",
     "src/lib/instancePauseSeries.ts",
     "src/lib/invokeEdge.ts",
@@ -95552,9 +95998,7 @@
     "src/lib/mapboxSession.ts",
     "src/lib/mapboxToken.ts",
     "src/lib/mediaVolumeElement.ts",
-    "src/lib/mediaVolumeStore.ts",
-    "src/lib/mentionText.ts",
-    "src/lib/motion.ts"
+    "src/lib/mediaVolumeStore.ts"
    ]
   },
   {
@@ -96010,7 +96454,7 @@
   {
    "module": "src/types",
    "files": 13,
-   "lines": 1483,
+   "lines": 1486,
    "tables": [],
    "exports": [
     "auth.ts: Profile, UserRole",
@@ -96037,7 +96481,8 @@
     "vitest"
    ],
    "imports_modules": [
-    "src/integrations"
+    "src/integrations",
+    "src/lib"
    ],
    "file_list": [
     "src/types/auth.ts",
@@ -96394,8 +96839,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1326,
-   "lines": 145617,
+   "files": 1327,
+   "lines": 146193,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -96594,6 +97039,19 @@
     "supabase/tests/talkx_segment_lifecycle.sql",
     "supabase/tests/tasks_contact_visibility.sql",
     "supabase/tests/tc002_find_or_create_direct_pair.sql"
+   ]
+  },
+  {
+   "module": "supabase/voltas",
+   "files": 1,
+   "lines": 204,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
    ]
   },
   {
@@ -101926,6 +102384,9 @@
     "supabase/functions/cleanup-rate-limit-logs/index.ts",
     "supabase/functions/send-scheduled-report/index.ts"
    ],
+   "SUPABASE_SECRET_KEY": [
+    "scripts/whaticket/enviar_arquivos.py"
+   ],
    "SUPABASE_SERVICE_KEY": [
     "scripts/db-tests/run-all.mjs"
    ],
@@ -101982,6 +102443,7 @@
    "SUPABASE_URL": [
     "scripts/ai-context/cenarios.mjs",
     "scripts/db-tests/run-all.mjs",
+    "scripts/whaticket/enviar_arquivos.py",
     "supabase/functions/_shared/__tests__/ai-guards-quota-por-acao.test.ts",
     "supabase/functions/_shared/__tests__/ai-quota-acao-calculada.test.ts",
     "supabase/functions/_shared/ai-budget.ts",
@@ -104302,6 +104764,9 @@
    "evento_inbox",
    "evento_publicacao_falha",
    "hermes_change_log",
+   "historico_arquivos",
+   "historico_cargas",
+   "historico_conversas",
    "message_attempts",
    "mfa_backup_codes",
    "mfa_sessions",
@@ -107625,6 +108090,11 @@
     "values": "self | agent | contact | team"
    },
    {
+    "file": "src/lib/historicoArquivos.ts",
+    "name": "TipoArquivoHistorico",
+    "values": "image | video | audio | document | sticker"
+   },
+   {
     "file": "src/lib/instancePauseSeries.ts",
     "name": "PauseWindow",
     "values": "24h | 7d"
@@ -107722,7 +108192,7 @@
    {
     "file": "src/lib/storage_object_reference.ts",
     "name": "PRIVATE_MEDIA_BUCKETS",
-    "values": "'audio-messages', 'avatars', 'team-chat-files', 'whatsapp-media',"
+    "values": "'audio-messages', 'avatars', 'team-chat-files', 'whatsapp-media', 'whaticket-historico',"
    },
    {
     "file": "src/lib/supervisorPriority.ts",
@@ -111576,6 +112046,10 @@
     "msg": "version.json não é JSON válido"
    },
    {
+    "file": "scripts/whaticket/enviar_arquivos.py",
+    "msg": "arquivo local diferente do índice"
+   },
+   {
     "file": "src/main.tsx",
     "msg": "Root element not found"
    },
@@ -112746,6 +113220,10 @@
    {
     "file": "src/components/inbox/useFileUploadLogic.ts",
     "msg": "Selecione uma conversa antes de enviar um arquivo."
+   },
+   {
+    "file": "src/components/inbox/useGlobalSearchData.ts",
+    "msg": "Não foi possível procurar no histórico do WhaTicket. Tente um termo mais completo."
    },
    {
     "file": "src/components/inbox/ai-tools/ImageAnalysisPanel.tsx",
@@ -121622,6 +122100,10 @@
    {
     "file": "src/hooks/chat/useContactMedia.ts",
     "text": "componentes de outros cartoes (FileCard/FilesTab/FileThumb...), que este cartao nao pode"
+   },
+   {
+    "file": "src/hooks/chat/useContactMedia.ts",
+    "text": "* Veio do histórico do WhaTicket: só leitura, não pode ser apagado. */"
    },
    {
     "file": "src/hooks/chat/useContactMedia.ts",
@@ -138682,6 +139164,96 @@
     "rule": "constraint ai_suggestion_outcomes_event_shape_check check ( (event = 'generated' and suggestion_count is not null and discard_reason is null and suggestion_index is null) or (event = 'accepted' and suggestion_index is not null and discard_reason is null) or (event = 'discarded' and discard_reason is …"
    },
    {
+    "table": "historico_cargas",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "historico_cargas",
+    "column": "origem",
+    "rule": "default 'whaticket'; CHECK origem = 'whaticket'"
+   },
+   {
+    "table": "historico_cargas",
+    "column": "descricao",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "historico_cargas",
+    "column": "iniciada_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "historico_arquivos",
+    "column": "sha256",
+    "rule": "PK; CHECK sha256 ~ '^[0-9a-f]{64}$'"
+   },
+   {
+    "table": "historico_arquivos",
+    "column": "caminho",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "historico_arquivos",
+    "column": "bytes",
+    "rule": "obrigatório; CHECK bytes > 0"
+   },
+   {
+    "table": "historico_arquivos",
+    "column": "mimetype",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "telefone",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "grupo",
+    "rule": "default false"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "contact_id",
+    "rule": "FK → contacts.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "whatsapp_group_id",
+    "rule": "FK → whatsapp_groups.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "situacao",
+    "rule": "obrigatório; CHECK situacao IN ('existente', 'criado', 'grupo', 'pendente')"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "carga_id",
+    "rule": "obrigatório; FK → historico_cargas.id"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "(tabela)",
+    "rule": "CHECK (situacao <> 'pendente' OR motivo IS NOT NULL)"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "(tabela)",
+    "rule": "CHECK (situacao NOT IN ('existente', 'criado') OR contact_id IS NOT NULL)"
+   },
+   {
+    "table": "historico_conversas",
+    "column": "(tabela)",
+    "rule": "CHECK (NOT (contact_id IS NOT NULL AND whatsapp_group_id IS NOT NULL))"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -142547,6 +143119,21 @@
     "file": "src/lib/forward-limits.ts",
     "name": "FORWARD_CONFIRM_THRESHOLD",
     "value": "20"
+   },
+   {
+    "file": "src/lib/historicoWhaticket.ts",
+    "name": "HISTORICO_BUCKET",
+    "value": "'whaticket-historico'"
+   },
+   {
+    "file": "src/lib/historicoWhaticket.ts",
+    "name": "HISTORICO_PAGINA",
+    "value": "100"
+   },
+   {
+    "file": "src/lib/historicoWhaticket.ts",
+    "name": "EQUIPE_SEM_NOME",
+    "value": "'Equipe Promo'"
    },
    {
     "file": "src/lib/instancePauseSeries.ts",
@@ -148675,6 +149262,12 @@
    {
     "file": "src/components/inbox/useGlobalSearchData.ts",
     "field": "type",
+    "value": "message",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/inbox/useGlobalSearchData.ts",
+    "field": "type",
     "value": "transcription",
     "kind": "escreve"
    },
@@ -148803,6 +149396,36 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/inbox/chat/HistoricoBubble.tsx",
+    "field": "type",
+    "value": "location",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/chat/HistoricoBubble.tsx",
+    "field": "type",
+    "value": "image",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/chat/HistoricoBubble.tsx",
+    "field": "type",
+    "value": "sticker",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/chat/HistoricoBubble.tsx",
+    "field": "type",
+    "value": "video",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/inbox/chat/HistoricoBubble.tsx",
+    "field": "type",
+    "value": "audio",
+    "kind": "compara"
    },
    {
     "file": "src/components/inbox/chat/MessageBubble.tsx",
@@ -156971,6 +157594,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/historicoArquivos.ts",
+    "field": "tipo",
+    "value": "document",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/historicoWhaticket.ts",
+    "field": "tipo",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/historicoWhaticket.ts",
+    "field": "tipo",
+    "value": "location",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/historicoWhaticket.ts",
+    "field": "tipo",
+    "value": "document",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/invokeEdge.ts",
     "field": "status",
     "value": "number",
@@ -163423,6 +164070,12 @@
     "body": "return Array.from({ length: 12 }, (_, i) => ({ hora: `${8 + i}h`, atendimentos: 0, }));"
    },
    {
+    "file": "src/hooks/chat/useContactMedia.ts",
+    "name": "maisNovoPrimeiro",
+    "params": "a: ContactMediaItem, b: ContactMediaItem",
+    "body": "const d = new Date(b.created_at).getTime() - new Date(a.created_at).getTime(); return d !== 0 ? d : a.id < b.id ? 1 : -1;"
+   },
+   {
     "file": "src/hooks/chat/useScheduledReports.ts",
     "name": "calculateNextSendAt",
     "params": "frequency: string",
@@ -166179,6 +166832,10 @@
     "line": "where checked_at > now() - interval '60 minutes'"
    },
    {
+    "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "line": "AND message.created_at < v_now - interval '90 days'"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -166221,6 +166878,10 @@
    {
     "file": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "line": "v_resta := p_horas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
+    "line": "AND message.created_at < v_now - interval '90 days'"
    },
    {
     "file": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -193673,6 +194334,110 @@
    {
     "file": "src/components/inbox/chat/__tests__/handlers-audio-contrato-retorno-350a.test.tsx",
     "name": "devolve false quando não há onSendAudio configurado"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "galeria de arquivos"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "mistura os arquivos das duas origens por data e assina os do histórico"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "percorre todas as páginas sem pular nem repetir arquivo"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "documento antigo ganha nome pela data e mostra quem enviou na época"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "soma as duas origens nos contadores"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "falha do histórico não passa por lista completa; banco sem a migration, sim"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "arquivo do histórico não pode ser apagado"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "busca geral"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+    "name": "leva termo, tipo, período e etiquetas ao banco"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "intercalar"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "põe cada mensagem na sua data, no meio das do Zapp"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "segura o que é anterior à página do Zapp enquanto houver página mais antiga"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "mantém a ordem de entrega das mensagens do mesmo instante"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "sabe quando o histórico ainda não cobre o trecho visível"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "useConversaComHistorico"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "contato novo, sem nada no Zapp, abre com o histórico"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "carrega sozinho até cobrir o trecho que o Zapp mostra e depois espera o clique"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "usa primeiro as páginas antigas do próprio Zapp"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "sem a migration no banco, a conversa fica como era"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "falha não esconde que há histórico: o botão continua e tenta de novo"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "HistoricoBubble"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "mostra quem atendeu, ou a equipe quando o WhaTicket não informou"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "mensagem apagada e nota interna aparecem com o conteúdo inteiro"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "abre o arquivo da pasta privada do histórico, sem repetir o marcador"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "diz quando o arquivo não existe ou ainda não chegou"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "contato compartilhado mostra nome e telefone"
    },
    {
     "file": "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx",
@@ -280778,6 +281543,33 @@
     "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
    },
    {
+    "name": "mensagens_historico_sem_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "mensagens_historico",
+    "function": "historico_nao_se_apaga",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "historico_conversas_protegida",
+    "when": "BEFORE DELETE",
+    "table": "historico_conversas",
+    "function": "historico_nao_se_apaga",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "name": "historico_arquivos_protegida",
+    "when": "BEFORE DELETE",
+    "table": "historico_arquivos",
+    "function": "historico_nao_se_apaga",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -281077,9 +281869,9 @@
    },
    "auto_assign_contact": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251215024517_1c312256-b6e4-4d34-8dc5-3b03301e369e.sql",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE assigned_agent_id UUID; BEGIN SELECT agent_id INTO assigned_agent_id FROM public.client_wallet_rules WHERE is_active = true AND (whatsapp_connection_id IS NULL OR whatsapp_connection_id = NEW.whatsapp_connection_id) ORDER BY priority DESC, created_at ASC LIMIT 1; IF assigned_agent_id IS NOT NULL AND NEW.assigned_to IS NULL THEN NEW.assigned_to := assigned_agent_id; END IF; RETURN NEW; END;",
@@ -281200,7 +281992,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261011193310_queues_distribution_overflow.sql",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_default_queue uuid; BEGIN IF NEW.queue_id IS NULL AND NEW.assigned_to IS NULL THEN SELECT id INTO v_default_queue FROM public.queues WHERE is_active = true AND paused = false ORDER BY priority ASC, created_at ASC LIMIT 1; IF v_default_queue IS NOT NULL THEN NEW.queue_id := v_default_queue; END IF; END IF; IF NEW.queue_id IS NOT NULL AND NEW.assigned_to IS NULL THEN NEW.assigned_to := public.queue_pick_agent(NEW.queue_id, NEW.id); END IF; RETURN NEW; END;",
@@ -290059,7 +290851,7 @@
     "args": "p_limit integer DEFAULT 500",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_now timestamptz := statement_timestamp(); v_days_contacts integer; v_days_messages integer; v_contacts integer := 0; v_messages integer := 0; v_notes integer := 0; v_media integer := 0; BEGIN IF NOT public.is_privileged_contact_caller() THEN RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501'; END IF; IF p_limit IS NULL OR p_limit NOT BETWEEN 1 AND 50000 THEN RAISE EXCEPTION 'invalid_lgpd_purge_limit' USING ERRCODE = '22023'; END IF; SELECT (settings.value #>> '{}')::integer INTO v_days_contacts FROM public.talkx_settings AS settings WHERE settings.key = 'retention_days_contacts'; SELECT (settings.value #>> '{}')::integer INTO v_days_messages FROM public.talkx_settings …",
@@ -293512,6 +294304,128 @@
      "media_url_out_of_contact_scope"
     ],
     "tables": []
+   },
+   "historico_contato_nao_anonimiza": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF EXISTS (SELECT 1 FROM public.historico_conversas h WHERE h.contact_id = NEW.id) THEN RAISE EXCEPTION 'contato com histórico do WhaTicket não pode ser anonimizado' USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "contato com histórico do WhaTicket não pode ser anonimizado"
+    ],
+    "tables": [
+     "historico_conversas"
+    ]
+   },
+   "historico_ligar_conversas": {
+    "args": "p_carga uuid, p_conexao uuid, p_conversas jsonb",
+    "returns": "TABLE (id uuid, contact_id uuid, situacao text, motivo text)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "#variable_conflict use_column DECLARE c record; v_fone text; v_achados uuid[]; v_contato uuid; v_grupo uuid; v_situacao text; v_motivo text; v_dono uuid; v_fila uuid; BEGIN FOR c IN SELECT * FROM jsonb_to_recordset(p_conversas) AS x(id uuid, telefone text, nome text, grupo boolean, primeira timestamptz, pendente text, com55 boolean) ORDER BY x.id LOOP CONTINUE WHEN EXISTS (SELECT 1 FROM public.historico_conversas h WHERE h.id = c.id); v_fone := regexp_replace(coalesce(c.telefone, ''), '\\D', '', 'g'); v_contato := NULL; v_grupo := NULL; v_motivo := c.pendente; v_situacao := 'pendente'; IF v_motivo IS NOT NULL THEN NULL; ELSIF c.grupo THEN SELECT g.id INTO v_grupo FROM public.whatsapp_groups g …",
+    "raises": [
+     "contato do histórico foi distribuído; deveria entrar sem dono e sem fila"
+    ],
+    "tables": [
+     "contacts",
+     "historico_conversas",
+     "jsonb_to_recordset",
+     "v_achados",
+     "v_contato",
+     "v_grupo",
+     "whatsapp_groups"
+    ]
+   },
+   "historico_gravar_lote": {
+    "args": "p_carga uuid, p_arquivos jsonb, p_mensagens jsonb",
+    "returns": "TABLE (gravadas integer, ja_existiam integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_total integer := jsonb_array_length(p_mensagens); v_novas integer; BEGIN IF v_total > 5000 THEN RAISE EXCEPTION 'lote maior que 5000 mensagens' USING ERRCODE = '22023'; END IF; INSERT INTO public.historico_arquivos AS f (sha256, caminho, bytes, mimetype, enviado_em) SELECT a.sha256, a.caminho, a.bytes, a.mimetype, CASE WHEN a.enviado THEN now() END FROM jsonb_to_recordset(p_arquivos) AS a(sha256 text, caminho text, bytes bigint, mimetype text, enviado boolean) ORDER BY a.sha256 ON CONFLICT (sha256) DO UPDATE SET enviado_em = excluded.enviado_em WHERE f.enviado_em IS NULL AND excluded.enviado_em IS NOT NULL; INSERT INTO public.mensagens_historico (id, conversa_id, atendimento_id, cr …",
+    "raises": [
+     "lote maior que 5000 mensagens"
+    ],
+    "tables": [
+     "SET",
+     "historico_arquivos",
+     "jsonb_to_recordset",
+     "mensagens_historico"
+    ]
+   },
+   "historico_da_conversa": {
+    "args": "p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50",
+    "returns": "TABLE (id uuid, criada_em timestamptz, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text,\n  conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean,\n  apagada boolean, possivel_repetida boolean, dados jsonb)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida, m.dados FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id LEFT JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM p …",
+    "raises": [
+     "sem acesso a este contato"
+    ],
+    "tables": [
+     "historico_arquivos",
+     "historico_conversas",
+     "mensagens_historico",
+     "messages"
+    ]
+   },
+   "historico_contar_arquivos": {
+    "args": "p_contact_id uuid",
+    "returns": "TABLE (tipo text, total bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.tipo, count(*) FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL GROUP BY m.tipo; END;",
+    "raises": [
+     "sem acesso a este contato"
+    ],
+    "tables": [
+     "historico_arquivos",
+     "historico_conversas",
+     "mensagens_historico",
+     "messages"
+    ]
+   },
+   "historico_buscar": {
+    "args": "p_termo text, p_tipo text DEFAULT NULL, p_so_links boolean DEFAULT false, p_desde timestamptz DEFAULT NULL, p_tags text[] DEFAULT NULL, p_limite integer DEFAULT 20",
+    "returns": "TABLE (id uuid, contact_id uuid, contato_nome text, tipo text, conteudo text, criada_em timestamptz)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column DECLARE v_uid uuid := auth.uid(); v_ve_tudo boolean := public.is_admin_or_supervisor(auth.uid()); v_donos uuid[] := ARRAY(SELECT public.get_visible_agent_ids(auth.uid())); v_filas uuid[] := ARRAY(SELECT q.queue_id FROM public.queue_members q WHERE q.profile_id = public.get_profile_id_for_user(auth.uid()) AND q.is_active); v_termo text := '%' || replace(replace(replace(btrim(p_termo), '\\', '\\\\'), '%', '\\%'), '_', '\\_') || '%'; BEGIN IF v_uid IS NULL OR (length(btrim(coalesce(p_termo, ''))) < 2 AND p_tipo IS NULL AND p_so_links IS NOT TRUE) THEN RETURN; END IF; RETURN QUERY SELECT m.id, c.id, btrim(c.name || ' ' || coalesce(c.surname, '')), m.tipo, m.conteudo, m.c …",
+    "raises": [],
+    "tables": [
+     "contacts",
+     "historico_conversas",
+     "mensagens_historico",
+     "messages",
+     "queue_members"
+    ]
+   },
+   "historico_pode_abrir_arquivo": {
+    "args": "p_caminho text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);",
+    "raises": [],
+    "tables": [
+     "historico_arquivos",
+     "historico_conversas",
+     "mensagens_historico"
+    ]
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -299682,16 +300596,6 @@
     "src": "supabase/migrations/20261209043000_x126_restaura_filtro_consent_revogado.sql"
    },
    {
-    "function": "lgpd_purge_por_prazo",
-    "msg": "service_role_required",
-    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
-   },
-   {
-    "function": "lgpd_purge_por_prazo",
-    "msg": "invalid_lgpd_purge_limit",
-    "src": "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql"
-   },
-   {
     "function": "transfer_team_conversation_department",
     "msg": "not_authenticated",
     "src": "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql"
@@ -299995,6 +300899,41 @@
     "function": "confere_endereco_de_anexo",
     "msg": "media_url_out_of_contact_scope",
     "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
+   },
+   {
+    "function": "historico_nao_se_apaga",
+    "msg": "%: o histórico do WhaTicket não se altera nem se apaga",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_contato_nao_anonimiza",
+    "msg": "contato com histórico do WhaTicket não pode ser anonimizado",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_ligar_conversas",
+    "msg": "contato do histórico foi distribuído; deveria entrar sem dono e sem fila",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_gravar_lote",
+    "msg": "lote maior que 5000 mensagens",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_da_conversa",
+    "msg": "sem acesso a este contato",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_arquivos_do_contato",
+    "msg": "sem acesso a este contato",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_contar_arquivos",
+    "msg": "sem acesso a este contato",
+    "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
    },
    {
     "function": "eventos_publicar",
@@ -300340,6 +301279,16 @@
     "function": "ok",
     "msg": "FALHOU: %",
     "src": "supabase/tests/voice_command_logs_lgpd.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "service_role_required",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "lgpd_purge_por_prazo",
+    "msg": "invalid_lgpd_purge_limit",
+    "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
    }
   ],
   "db_generated": [
@@ -302023,6 +302972,19 @@
      "type": "text not null check (status in ('atribuida','sem_contato','sem_valor','acima_do_teto','sem_envio_na_janela','duplicada','falhou'))"
     },
     {
+     "table": "historico_conversas",
+     "column": "situacao",
+     "enum": "",
+     "allowed": [
+      "criado",
+      "existente",
+      "grupo",
+      "pendente"
+     ],
+     "default": "",
+     "type": "text NOT NULL CHECK (situacao IN ('existente', 'criado', 'grupo', 'pendente'))"
+    },
+    {
      "table": "_zapp_mig133_log",
      "column": "status",
      "enum": "",
@@ -302443,6 +303405,7 @@
       "compara:src/components/inbox/InteractiveMessage.tsx",
       "compara:src/components/inbox/LinkPreview.tsx",
       "compara:src/components/inbox/ReplyQuote.tsx",
+      "compara:src/components/inbox/chat/HistoricoBubble.tsx",
       "compara:src/components/inbox/chat/MessageBubble.tsx",
       "compara:src/components/inbox/chat/useChatPanelHandlers.ts",
       "compara:src/components/inbox/media-gallery/MediaPreviewDialog.tsx",
@@ -302503,6 +303466,7 @@
      "audio": [
       "compara:src/components/inbox/ForwardMessageDialog.tsx",
       "compara:src/components/inbox/ReplyQuote.tsx",
+      "compara:src/components/inbox/chat/HistoricoBubble.tsx",
       "compara:src/components/inbox/chat/MessageBubble.tsx",
       "compara:src/components/inbox/chat/useChatPanelHandlers.ts",
       "compara:src/components/inbox/media-gallery/MediaPreviewDialog.tsx",
@@ -302523,6 +303487,7 @@
       "compara:src/components/inbox/LinkPreview.tsx",
       "compara:src/components/inbox/MediaPreview.tsx",
       "compara:src/components/inbox/ReplyQuote.tsx",
+      "compara:src/components/inbox/chat/HistoricoBubble.tsx",
       "compara:src/components/inbox/chat/MessageBubble.tsx",
       "compara:src/components/inbox/chat/useChatPanelHandlers.ts",
       "compara:src/components/inbox/media-gallery/MediaPreviewDialog.tsx",
@@ -302602,6 +303567,7 @@
      "sticker": [
       "compara:src/components/inbox/MediaPreview.tsx",
       "compara:src/components/inbox/ReplyQuote.tsx",
+      "compara:src/components/inbox/chat/HistoricoBubble.tsx",
       "compara:src/components/inbox/chat/MessageBubble.tsx",
       "compara:src/components/inbox/media-gallery/MediaPreviewDialog.tsx",
       "compara:src/components/inbox/tabs/FileDetailPanel.tsx",
@@ -302623,6 +303589,7 @@
      ],
      "location": [
       "compara:src/components/inbox/ReplyQuote.tsx",
+      "compara:src/components/inbox/chat/HistoricoBubble.tsx",
       "compara:src/components/inbox/chat/MessageBubble.tsx"
      ],
      "transcription": [
@@ -304906,6 +305873,8 @@
      ],
      "document": [
       "compara:src/components/inbox/ai-tools/conteudoParaIA.ts",
+      "compara:src/lib/historicoArquivos.ts",
+      "compara:src/lib/historicoWhaticket.ts",
       "compara:supabase/functions/_shared/conteudo-para-ia.ts"
      ],
      "file": [
@@ -304932,6 +305901,12 @@
      ],
      "all": [
       "compara:src/hooks/inbox/chipCounts.ts"
+     ],
+     "text": [
+      "escreve:src/lib/historicoWhaticket.ts"
+     ],
+     "location": [
+      "compara:src/lib/historicoWhaticket.ts"
      ],
      "adotado": [
       "compara:src/services/outbound-message.service.ts",
@@ -306994,6 +307969,27 @@
     "DELETE": [
      "authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid())"
     ]
+   },
+   "historico_arquivos": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "historico_cargas": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "historico_conversas": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "instance_pauses": {
     "rls": "enabled",
@@ -309547,6 +310543,7 @@
    "scripts/tarefas/seed-local-imagens.unit.mjs",
    "scripts/team-chat/team-chat-db-validate.mjs",
    "scripts/team-chat/team-chat-db-validate.unit.mjs",
+   "scripts/whaticket/carregar.py",
    "src/__tests__/rls-boundary.test.ts",
    "src/components/admin/AiAlertThresholdsCard.tsx",
    "src/components/admin/RetencaoLgpdCard.tsx",
@@ -310305,6 +311302,7 @@
    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
    "supabase/migrations/20261229110000_lote_oito_consertos.sql",
    "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+   "supabase/migrations/20261230200000_historico_whaticket.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -310388,6 +311386,7 @@
    "supabase/tests/voip_profile_credentials_vault.sql",
    "supabase/tests/warroom_rpcs.sql",
    "supabase/tests/whisper_audio_path.sql",
+   "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
    "tests/contracts/admin-cron-jobs-rpc.contract.test.ts",
    "tests/contracts/ai-generate.contract.test.ts",
    "tests/contracts/ai-image-input.contract.test.ts",
@@ -310619,6 +311618,11 @@
    "has_role",
    "heartbeat_ai_job",
    "heartbeat_multiplix_item",
+   "historico_buscar",
+   "historico_contar_arquivos",
+   "historico_contato_nao_anonimiza",
+   "historico_da_conversa",
+   "historico_pode_abrir_arquivo",
    "hold_conversation",
    "hold_conversation_from_device",
    "inbox_unread_total",
@@ -333301,6 +334305,9 @@
     "created_at",
     "created_by"
    ],
+   "historico_cargas": [],
+   "historico_arquivos": [],
+   "historico_conversas": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -333426,6 +334433,10 @@
    ],
    [
     "pode_fechar_sinais",
+    "telefone"
+   ],
+   [
+    "historico_conversas",
     "telefone"
    ]
   ],
@@ -335349,7 +336360,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "190/286 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "192/289 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -359294,6 +360305,113 @@
     "execFileSync('git', ['merge-base', '--is-ancestor', ancestral, descendente], { stdio: 'ignore', timeout: 10_000 });"
    ]
   },
+  "scripts/whaticket/autoria.py": {
+   "path": "scripts/whaticket/autoria.py",
+   "lines": 123,
+   "exports": [
+    "def chave",
+    "def _ler",
+    "def montar",
+    "class Autoria",
+    "def main"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "percents": [
+    "# Dia em que ninguém tem ao menos 80% das assinaturas da conta não serve para deduzir."
+   ]
+  },
+  "scripts/whaticket/carregar.py": {
+   "path": "scripts/whaticket/carregar.py",
+   "lines": 181,
+   "exports": [
+    "class Copia",
+    "class Banco",
+    "def literal",
+    "def lista",
+    "def main"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "capture_output=True, text=True, timeout=300)",
+    "self.enviados = {s for (s,) in sqlite3.connect(f\"file:{envio}?mode=ro\", uri=True, timeout=60).execute(\"select sha256 from enviados\")} if envio.exists() else set …",
+    "self.midia = sqlite3.connect(f\"file:{raiz}/estado/midia.sqlite?mode=ro\", uri=True, timeout=30)"
+   ],
+   "uses_service_role": true
+  },
+  "scripts/whaticket/conferir.py": {
+   "path": "scripts/whaticket/conferir.py",
+   "lines": 58,
+   "exports": [
+    "def main"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "scripts/whaticket/enviar_arquivos.py": {
+   "path": "scripts/whaticket/enviar_arquivos.py",
+   "lines": 187,
+   "exports": [
+    "def pedir",
+    "def confere_etag",
+    "def enviar_grande",
+    "def enviar",
+    "def main"
+   ],
+   "env": [
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "arquivo local diferente do índice"
+   ],
+   "rule_comments": [
+    "1e9, iter(fila[:a.limite] if a.limite else fila), {}, False"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "c = local.c = http.client.HTTPSConnection(host, timeout=180)",
+    "ix = sqlite3.connect(f\"file:{a.raiz}/estado/midia.sqlite?mode=ro\", uri=True, timeout=30)"
+   ]
+  },
+  "scripts/whaticket/mapear.py": {
+   "path": "scripts/whaticket/mapear.py",
+   "lines": 141,
+   "exports": [
+    "def digitos",
+    "def canonico",
+    "def tipo_zapp",
+    "def nome_na_assinatura",
+    "def codigo",
+    "def caminho_do_arquivo",
+    "def mapear",
+    "def ordenar",
+    "def segundos",
+    "def resumo",
+    "def conciliar"
+   ],
+   "doc": "Traduz uma conversa da cópia do WhaTicket para o histórico do Zapp. Funções puras: não leem disco nem banco."
+  },
+  "scripts/whaticket/ocultar.sql": {
+   "path": "scripts/whaticket/ocultar.sql",
+   "lines": 10
+  },
+  "scripts/whaticket/reexibir.sql": {
+   "path": "scripts/whaticket/reexibir.sql",
+   "lines": 9
+  },
+  "scripts/whaticket/test_mapear.py": {
+   "path": "scripts/whaticket/test_mapear.py",
+   "lines": 167,
+   "exports": [
+    "def linha",
+    "def msg",
+    "def zapp",
+    "class Mapear",
+    "class DeQuemE",
+    "class Ordem",
+    "class Conciliar"
+   ],
+   "doc": "Rodar: python3 -m unittest scripts/whaticket/test_mapear.py (dados fictícios)."
+  },
   "src/App.tsx": {
    "path": "src/App.tsx",
    "lines": 230,
@@ -377461,7 +378579,7 @@
   },
   "src/components/inbox/useGlobalSearchData.ts": {
    "path": "src/components/inbox/useGlobalSearchData.ts",
-   "lines": 420,
+   "lines": 440,
    "exports": [
     "interface SearchResult",
     "type ResultType",
@@ -377521,6 +378639,9 @@
    "rpc": [
     "log_search_event"
    ],
+   "errors": [
+    "Não foi possível procurar no histórico do WhaTicket. Tente um termo mais completo."
+   ],
    "enums": [
     {
      "name": "ResultType",
@@ -377542,6 +378663,11 @@
     }
    ],
    "status_values": [
+    {
+     "field": "type",
+     "value": "message",
+     "kind": "escreve"
+    },
     {
      "field": "type",
      "value": "message",
@@ -380927,7 +382053,7 @@
   },
   "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx": {
    "path": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
-   "lines": 232,
+   "lines": 233,
    "is_test": true,
    "temporal": [
     "await screen.findByRole('button', { name: /Conversa com Ana Souza/i }, { timeout: 3000 });"
@@ -381537,7 +382663,7 @@
   },
   "src/components/inbox/chat/ChatMessagesArea.tsx": {
    "path": "src/components/inbox/chat/ChatMessagesArea.tsx",
-   "lines": 536,
+   "lines": 547,
    "exports": [
     "interface ChatMessagesAreaRef",
     "const ChatMessagesArea"
@@ -381759,6 +382885,40 @@
    "lines": 124,
    "exports": [
     "const HighlightedText"
+   ]
+  },
+  "src/components/inbox/chat/HistoricoBubble.tsx": {
+   "path": "src/components/inbox/chat/HistoricoBubble.tsx",
+   "lines": 92,
+   "exports": [
+    "function HistoricoBubble"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "location",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "image",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "sticker",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "video",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "audio",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/inbox/chat/InputExtraTools.tsx": {
@@ -383621,6 +384781,46 @@
     "devolve true quando o envio confirma",
     "devolve false quando o onSendAudio recebido rejeita",
     "devolve false quando não há onSendAudio configurado"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "tests": [
+    "galeria de arquivos",
+    "mistura os arquivos das duas origens por data e assina os do histórico",
+    "percorre todas as páginas sem pular nem repetir arquivo",
+    "documento antigo ganha nome pela data e mostra quem enviou na época",
+    "soma as duas origens nos contadores",
+    "falha do histórico não passa por lista completa; banco sem a migration, sim",
+    "arquivo do histórico não pode ser apagado",
+    "busca geral",
+    "leva termo, tipo, período e etiquetas ao banco"
+   ]
+  },
+  "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx": {
+   "path": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+   "lines": 151,
+   "is_test": true,
+   "tests": [
+    "intercalar",
+    "põe cada mensagem na sua data, no meio das do Zapp",
+    "segura o que é anterior à página do Zapp enquanto houver página mais antiga",
+    "mantém a ordem de entrega das mensagens do mesmo instante",
+    "sabe quando o histórico ainda não cobre o trecho visível",
+    "useConversaComHistorico",
+    "contato novo, sem nada no Zapp, abre com o histórico",
+    "carrega sozinho até cobrir o trecho que o Zapp mostra e depois espera o clique",
+    "usa primeiro as páginas antigas do próprio Zapp",
+    "sem a migration no banco, a conversa fica como era",
+    "falha não esconde que há histórico: o botão continua e tenta de novo",
+    "HistoricoBubble",
+    "mostra quem atendeu, ou a equipe quando o WhaTicket não informou",
+    "mensagem apagada e nota interna aparecem com o conteúdo inteiro",
+    "abre o arquivo da pasta privada do histórico, sem repetir o marcador",
+    "diz quando o arquivo não existe ou ainda não chegou",
+    "contato compartilhado mostra nome e telefone"
    ]
   },
   "src/components/inbox/chat/__tests__/menus-r2-inb-021.test.tsx": {
@@ -388344,7 +389544,7 @@
   },
   "src/components/inbox/tabs/__tests__/FilesTab.chips-apos-exclusao.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/FilesTab.chips-apos-exclusao.test.tsx",
-   "lines": 177,
+   "lines": 178,
    "is_test": true,
    "tests": [
     "FilesTab — chips por tipo após excluir mídia (#144 / OTH-002)",
@@ -413549,7 +414749,7 @@
   },
   "src/hooks/__tests__/useMessages.test.tsx": {
    "path": "src/hooks/__tests__/useMessages.test.tsx",
-   "lines": 290,
+   "lines": 291,
    "is_test": true,
    "tests": [
     "useMessages",
@@ -420381,7 +421581,7 @@
   },
   "src/hooks/chat/useContactMedia.ts": {
    "path": "src/hooks/chat/useContactMedia.ts",
-   "lines": 324,
+   "lines": 349,
    "exports": [
     "type ContactMediaKind",
     "const AGENT_SENDER_LABEL",
@@ -420433,11 +421633,19 @@
    ],
    "rule_comments": [
     "componentes de outros cartoes (FileCard/FilesTab/FileThumb...), que este cartao nao pode",
+    "* Veio do histórico do WhaTicket: só leitura, não pode ser apagado. */",
     "* Epoch (ms) em que `signedUrl` expira; ausente quando a URL e publica/legivel. */",
     "Assinatura em lote e otimizacao: falhar aqui nao pode esconder a galeria."
    ],
    "hooks": [
     "useContactMedia"
+   ],
+   "calc_fns": [
+    {
+     "name": "maisNovoPrimeiro",
+     "params": "a: ContactMediaItem, b: ContactMediaItem",
+     "body": "const d = new Date(b.created_at).getTime() - new Date(a.created_at).getTime(); return d !== 0 ? d : a.id < b.id ? 1 : -1;"
+    }
    ],
    "temporal": [
     "staleTime: 5 * 60 * 1000,"
@@ -420445,7 +421653,7 @@
   },
   "src/hooks/chat/useContactMediaCounts.ts": {
    "path": "src/hooks/chat/useContactMediaCounts.ts",
-   "lines": 96,
+   "lines": 98,
    "exports": [
     "interface ContactMediaCounts",
     "const EMPTY_CONTACT_MEDIA_COUNTS",
@@ -420474,6 +421682,16 @@
    ],
    "hooks": [
     "useContactMediaCounts"
+   ]
+  },
+  "src/hooks/chat/useConversaComHistorico.ts": {
+   "path": "src/hooks/chat/useConversaComHistorico.ts",
+   "lines": 57,
+   "exports": [
+    "function useConversaComHistorico"
+   ],
+   "hooks": [
+    "useConversaComHistorico"
    ]
   },
   "src/hooks/chat/useConversationActions.ts": {
@@ -420859,7 +422077,7 @@
   },
   "src/hooks/chat/useConversationTabCounts.ts": {
    "path": "src/hooks/chat/useConversationTabCounts.ts",
-   "lines": 61,
+   "lines": 64,
    "exports": [
     "interface ConversationTabCounts",
     "function useConversationTabCounts",
@@ -420895,7 +422113,7 @@
   },
   "src/hooks/chat/useFilesActions.ts": {
    "path": "src/hooks/chat/useFilesActions.ts",
-   "lines": 74,
+   "lines": 78,
    "exports": [
     "interface FilesActionsParams",
     "interface FilesActionState",
@@ -421459,8 +422677,9 @@
   },
   "src/hooks/chat/useMessages.ts": {
    "path": "src/hooks/chat/useMessages.ts",
-   "lines": 405,
+   "lines": 413,
    "exports": [
+    "type MensagensDoZapp",
     "function useMessages"
    ],
    "params": [
@@ -422481,7 +423700,7 @@
   },
   "src/hooks/chat/__tests__/useContactMedia.sticker.test.tsx": {
    "path": "src/hooks/chat/__tests__/useContactMedia.sticker.test.tsx",
-   "lines": 133,
+   "lines": 134,
    "is_test": true,
    "tests": [
     "M05 — classify de figurinha (message_type = sticker)",
@@ -422492,7 +423711,7 @@
   },
   "src/hooks/chat/__tests__/useContactMedia.stickers.test.tsx": {
    "path": "src/hooks/chat/__tests__/useContactMedia.stickers.test.tsx",
-   "lines": 386,
+   "lines": 387,
    "is_test": true,
    "tests": [
     "M06 — classify: figurinha (message_type = sticker) nunca vira imagem",
@@ -422513,7 +423732,7 @@
   },
   "src/hooks/chat/__tests__/useContactMedia.test.tsx": {
    "path": "src/hooks/chat/__tests__/useContactMedia.test.tsx",
-   "lines": 372,
+   "lines": 373,
    "is_test": true,
    "rule_comments": [
     "Cadeia real: select -> eq -> not -> or -> [or do cursor] -> order -> order -> limit."
@@ -422552,7 +423771,7 @@
   },
   "src/hooks/chat/__tests__/useContactMediaCounts.test.tsx": {
    "path": "src/hooks/chat/__tests__/useContactMediaCounts.test.tsx",
-   "lines": 102,
+   "lines": 103,
    "is_test": true,
    "tests": [
     "useContactMediaCounts — contagem exata por tipo (etapa 42)",
@@ -448574,6 +449793,81 @@
     "const buildHelloChamadaUrl"
    ]
   },
+  "src/lib/historicoArquivos.ts": {
+   "path": "src/lib/historicoArquivos.ts",
+   "lines": 69,
+   "exports": [
+    "function rpcHistorico",
+    "type TipoArquivoHistorico",
+    "interface ArquivoHistoricoRow",
+    "function buscarArquivosHistorico",
+    "const nomeArquivoHistorico",
+    "type ContagemHistorico",
+    "function contarArquivosHistorico",
+    "interface BuscaHistoricoRow",
+    "function buscarNoHistorico"
+   ],
+   "enums": [
+    {
+     "name": "TipoArquivoHistorico",
+     "values": "image | video | audio | document | sticker"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "document",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/lib/historicoWhaticket.ts": {
+   "path": "src/lib/historicoWhaticket.ts",
+   "lines": 117,
+   "exports": [
+    "const HISTORICO_BUCKET",
+    "const HISTORICO_PAGINA",
+    "const urlDoHistorico",
+    "const EQUIPE_SEM_NOME",
+    "interface HistoricoRow",
+    "interface HistoricoInfo",
+    "function nomeDoDocumento",
+    "function mapHistoricoRow",
+    "function intercalar",
+    "function faltaCobrir"
+   ],
+   "params": [
+    {
+     "name": "HISTORICO_BUCKET",
+     "value": "'whaticket-historico'"
+    },
+    {
+     "name": "HISTORICO_PAGINA",
+     "value": "100"
+    },
+    {
+     "name": "EQUIPE_SEM_NOME",
+     "value": "'Equipe Promo'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "location",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "document",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/lib/inboxDraftSession.ts": {
    "path": "src/lib/inboxDraftSession.ts",
    "lines": 76,
@@ -450075,7 +451369,7 @@
   },
   "src/lib/storage_object_reference.ts": {
    "path": "src/lib/storage_object_reference.ts",
-   "lines": 108,
+   "lines": 109,
    "exports": [
     "interface StorageObjectReference",
     "const PRIVATE_MEDIA_BUCKETS",
@@ -450085,7 +451379,7 @@
    "enums": [
     {
      "name": "PRIVATE_MEDIA_BUCKETS",
-     "values": "'audio-messages', 'avatars', 'team-chat-files', 'whatsapp-media',"
+     "values": "'audio-messages', 'avatars', 'team-chat-files', 'whatsapp-media', 'whaticket-historico',"
     }
    ],
    "rule_comments": [
@@ -450553,6 +451847,18 @@
   "src/lib/zodJitless.ts": {
    "path": "src/lib/zodJitless.ts",
    "lines": 26
+  },
+  "src/lib/__mocks__/historicoArquivos.ts": {
+   "path": "src/lib/__mocks__/historicoArquivos.ts",
+   "lines": 7,
+   "exports": [
+    "const rpcHistorico",
+    "const buscarArquivosHistorico",
+    "const buscarNoHistorico",
+    "const contarArquivosHistorico",
+    "const nomeArquivoHistorico"
+   ],
+   "doc": "Contato sem histórico do WhaTicket: para suítes que verificam só as mensagens do Zapp."
   },
   "src/lib/__tests__/accessError.test.ts": {
    "path": "src/lib/__tests__/accessError.test.ts",
@@ -461270,7 +462576,7 @@
   },
   "src/types/chat.ts": {
    "path": "src/types/chat.ts",
-   "lines": 154,
+   "lines": 157,
    "exports": [
     "const CONVERSATION_STATUSES",
     "type ConversationStatus",
@@ -495032,6 +496338,14 @@
    "lines": 128,
    "uses_service_role": true
   },
+  "supabase/migrations/20261230200000_historico_whaticket.sql": {
+   "path": "supabase/migrations/20261230200000_historico_whaticket.sql",
+   "lines": 576,
+   "temporal": [
+    "AND message.created_at < v_now - interval '90 days'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -495930,6 +497244,14 @@
    "path": "supabase/tests/whisper_mark_read_rls.sql",
    "lines": 247,
    "is_test": true
+  },
+  "supabase/voltas/volta-20261230200000_historico_whaticket.sql": {
+   "path": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
+   "lines": 204,
+   "temporal": [
+    "AND message.created_at < v_now - interval '90 days'"
+   ],
+   "uses_service_role": true
   },
   "supabase-export/BLOCO_01_schema_completo.sql": {
    "path": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -499214,10 +500536,53 @@
   }
  },
  "git": {
-  "sha": "78038105fd8b2bd936135e57f8071e9d15a5c2fb",
+  "sha": "7419a37db9dc1b5cb690b36f960834726343854d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "7419a37d",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(whaticket): histórico completo por contato em tabela própria (#4712)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/whaticket/autoria.py",
+     "scripts/whaticket/carregar.py",
+     "scripts/whaticket/conferir.py",
+     "scripts/whaticket/enviar_arquivos.py",
+     "scripts/whaticket/mapear.py",
+     "scripts/whaticket/ocultar.sql",
+     "scripts/whaticket/reexibir.sql",
+     "scripts/whaticket/test_mapear.py",
+     "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
+     "src/components/inbox/chat/ChatMessagesArea.tsx",
+     "src/components/inbox/chat/HistoricoBubble.tsx",
+     "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+     "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+     "src/components/inbox/tabs/__tests__/FilesTab.chips-apos-exclusao.test.tsx",
+     "src/components/inbox/useGlobalSearchData.ts",
+     "src/hooks/__tests__/useMessages.test.tsx",
+     "src/hooks/chat/__tests__/useContactMedia.sticker.test.tsx",
+     "src/hooks/chat/__tests__/useContactMedia.stickers.test.tsx",
+     "src/hooks/chat/__tests__/useContactMedia.test.tsx",
+     "src/hooks/chat/__tests__/useContactMediaCounts.test.tsx",
+     "src/hooks/chat/__tests__/useMessages.paginacao.test.tsx",
+     "src/hooks/chat/useContactMedia.ts",
+     "src/hooks/chat/useContactMediaCounts.ts",
+     "src/hooks/chat/useConversaComHistorico.ts",
+     "src/hooks/chat/useConversationTabCounts.ts",
+     "src/hooks/chat/useFilesActions.ts",
+     "src/hooks/chat/useMessages.ts",
+     "src/lib/__mocks__/historicoArquivos.ts",
+     "src/lib/historicoArquivos.ts",
+     "src/lib/historicoWhaticket.ts",
+     "src/lib/storage_object_reference.ts",
+     "src/types/chat.ts",
+     "supabase/migrations/20261230200000_historico_whaticket.sql",
+     "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
+    ]
+   },
    {
     "sha": "78038105",
     "date": "2026-12-29",
@@ -499705,25 +501070,15 @@
      "src/hooks/groups/__tests__/actions.test.ts",
      "src/hooks/groups/actions.ts"
     ]
-   },
-   {
-    "sha": "a8f0aa8b",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(nav): esc com janela ou menu aberto não troca mais de tela (#4588)",
-    "files": [
-     "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
-     "src/hooks/ui/useKeyboardNavigation.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/deployment-manifest.json",
-    5
+    "scripts/automation.config.json",
+    6
    ],
    [
-    "scripts/automation.config.json",
+    "supabase/deployment-manifest.json",
     5
    ],
    [
@@ -499775,27 +501130,27 @@
     2
    ],
    [
-    "supabase/functions/_shared/endereco-anexo.casos.json",
+    "scripts/whaticket/autoria.py",
     1
    ],
    [
-    "supabase/functions/_shared/endereco-anexo.test.ts",
+    "scripts/whaticket/carregar.py",
     1
    ],
    [
-    "supabase/functions/_shared/endereco-anexo.ts",
+    "scripts/whaticket/conferir.py",
     1
    ],
    [
-    "supabase/functions/message-delivery/index.test.ts",
+    "scripts/whaticket/enviar_arquivos.py",
     1
    ],
    [
-    "supabase/functions/message-delivery/index.ts",
+    "scripts/whaticket/mapear.py",
     1
    ],
    [
-    "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+    "scripts/whaticket/ocultar.sql",
     1
    ]
   ]

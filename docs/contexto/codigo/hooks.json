@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 632,
+ "total": 633,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -993,7 +993,7 @@
    "hooks_exportados": [
     "useGlobalSearchData"
    ],
-   "linhas": 420,
+   "linhas": 440,
    "dominio": "components/inbox",
    "tabelas": [
     "contacts",
@@ -4195,7 +4195,7 @@
    "hooks_exportados": [
     "useContactMedia"
    ],
-   "linhas": 324,
+   "linhas": 349,
    "dominio": "hooks/chat",
    "tabelas": [
     "messages"
@@ -4226,14 +4226,14 @@
     "src/hooks/chat/useMessages.ts",
     "src/hooks/chat/usePdfThumbnail.ts"
    ],
-   "coberto_por_testes": 31
+   "coberto_por_testes": 32
   },
   {
    "arquivo": "src/hooks/chat/useContactMediaCounts.ts",
    "hooks_exportados": [
     "useContactMediaCounts"
    ],
-   "linhas": 96,
+   "linhas": 98,
    "dominio": "hooks/chat",
    "tabelas": [
     "messages"
@@ -4250,7 +4250,30 @@
     "src/hooks/chat/useFilesActions.ts",
     "src/hooks/chat/useMessages.ts"
    ],
-   "coberto_por_testes": 11
+   "coberto_por_testes": 12
+  },
+  {
+   "arquivo": "src/hooks/chat/useConversaComHistorico.ts",
+   "hooks_exportados": [
+    "useConversaComHistorico"
+   ],
+   "linhas": 57,
+   "dominio": "hooks/chat",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useInfiniteQuery",
+    "useMemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/hooks/chat/useMessages.ts"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/chat/useConversationActions.ts",
@@ -4374,7 +4397,7 @@
    "hooks_exportados": [
     "useConversationTabCounts"
    ],
-   "linhas": 61,
+   "linhas": 64,
    "dominio": "hooks/chat",
    "tabelas": [],
    "rpcs": [
@@ -4425,7 +4448,7 @@
    "hooks_exportados": [
     "useFilesActions"
    ],
-   "linhas": 74,
+   "linhas": 78,
    "dominio": "hooks/chat",
    "tabelas": [
     "messages"
@@ -4442,7 +4465,7 @@
    "usado_por_arquivos": [
     "src/components/inbox/tabs/FilesTab.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/chat/useFilesContainerColumns.ts",
@@ -4757,25 +4780,28 @@
    "hooks_exportados": [
     "useMessages"
    ],
-   "linhas": 405,
+   "linhas": 413,
    "dominio": "hooks/chat",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
+    "useConversaComHistorico",
     "useConversationPanelInvalidation",
     "useEffect",
     "useMemo",
+    "useMensagensDoZapp",
     "useQueryClient",
     "useRef",
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/omnichannel/OmnichannelChatPanel.tsx",
     "src/hooks/chat/index.ts",
+    "src/hooks/chat/useConversaComHistorico.ts",
     "src/hooks/inbox/useRealtimeInbox.ts",
     "src/pages/ChatPopup.tsx"
    ],

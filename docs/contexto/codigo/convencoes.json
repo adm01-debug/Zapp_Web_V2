@@ -7,23 +7,23 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (957)",
+   "src/components (958)",
    "src/pages (41)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (544)",
+   "src/hooks (545)",
    "src/components (75)",
    "src/contexts (2)"
   ],
   "servicos_logica": [
-   "src/lib (188)",
+   "src/lib (190)",
    "src/services (23)",
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2421)",
-   "outro (274)",
+   "co-localizado (__tests__) (2423)",
+   "outro (276)",
    "co-localizado (*.test) (240)"
   ],
   "edge_functions": "supabase/functions",
@@ -44,11 +44,11 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (75%)",
   "edge_functions": "kebab-case (96%)",
-  "tabelas": "snake_case (92%)"
+  "tabelas": "snake_case (93%)"
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (1007)"
+  ".tsx (1008)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(whaticket): histórico completo por contato em tabela própria (#4712)",
    "feat(anexos): formato exato do endereco de midia recebida (#4708)",
    "fix(db): lote de oito consertos já conferidos, com as telas e testes deles (#4704)",
    "fix(db): mídia do contato abre pela pasta do contato (#4694)",
-   "fix(telas): exclusão e edição alheias, fila com histórico e Fechar conversa avisam a verdade (#4703)",
-   "feat(team-chat): nada se apaga - grupo arquivado, mensagem soft delete e departamento desativado (#4692)"
+   "fix(telas): exclusão e edição alheias, fila com histórico e Fechar conversa avisam a verdade (#4703)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

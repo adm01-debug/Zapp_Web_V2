@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "78038105fd8b2bd936135e57f8071e9d15a5c2fb",
+  "commit": "7419a37db9dc1b5cb690b36f960834726343854d",
   "branch": "main",
-  "data_commit": "2026-12-29T18:31:24-03:00",
+  "data_commit": "2026-12-30T18:02:36-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "7419a37d",
+    "data": "2026-12-30",
+    "assunto": "feat(whaticket): histórico completo por contato em tabela própria (#4712)"
+   },
    {
     "sha": "78038105",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "0306a25c",
     "data": "2026-12-27",
     "assunto": "fix(ci): verificação de publicação olha o projeto certo e diz quando está pausado (#4650)"
-   },
-   {
-    "sha": "87c6814e",
-    "data": "2026-12-27",
-    "assunto": "fix(front): topo de cinco telas cabe no celular (#4602)"
    }
   ],
-  "arquivos_mudados_7d": 721,
+  "arquivos_mudados_7d": 738,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 770
+    "mudancas": 777
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 158
+    "mudancas": 159
    },
    {
     "pasta": "src/components/contacts",
@@ -192,8 +192,8 @@
     "mudancas": 140
    },
    {
-    "pasta": "src/components/settings",
-    "mudancas": 135
+    "pasta": "src/hooks/chat",
+    "mudancas": 139
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -262,10 +262,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/pendencias/origem-zapp-crm-360-resolvida-no-servidor-x125.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/talkx/ESTADOS.md",
     "mudancas": 5
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
     "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+    "mudancas": 4
    }
   ],
   "autores_30d": [
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15775,
-  "arquivos_codigo": 5832,
-  "linhas_codigo": 1069027,
+  "arquivos_total": 15792,
+  "arquivos_codigo": 5845,
+  "linhas_codigo": 1070576,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
-  "modulos": 157,
-  "componentes": 1007,
-  "hooks": 632,
+  "modulos": 158,
+  "componentes": 1008,
+  "hooks": 633,
   "edge_functions": 102,
-  "tabelas": 279,
-  "migrations": 1326,
+  "tabelas": 283,
+  "migrations": 1327,
   "cron_jobs": 57,
-  "testes": 3215,
+  "testes": 3219,
   "workflows": 26,
-  "scripts": 482,
+  "scripts": 489,
   "docs_md": 4081
  },
  "por_pasta": {
@@ -758,6 +758,10 @@
    "arquivos": 2,
    "linhas": 384
   },
+  "scripts/whaticket": {
+   "arquivos": 6,
+   "linhas": 857
+  },
   "src/App.tsx": {
    "arquivos": 1,
    "linhas": 230
@@ -771,8 +775,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2555,
-   "linhas": 431560
+   "arquivos": 2558,
+   "linhas": 431951
   },
   "src/config": {
    "arquivos": 3,
@@ -791,8 +795,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1239,
-   "linhas": 195161
+   "arquivos": 1240,
+   "linhas": 195265
   },
   "src/i18n": {
    "arquivos": 2,
@@ -803,8 +807,8 @@
    "linhas": 20360
   },
   "src/lib": {
-   "arquivos": 358,
-   "linhas": 45377
+   "arquivos": 361,
+   "linhas": 45571
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -840,7 +844,7 @@
   },
   "src/types": {
    "arquivos": 13,
-   "linhas": 1483
+   "linhas": 1486
   },
   "src/utils": {
    "arquivos": 17,
@@ -1454,7 +1458,9 @@
    "VoiceDictationButton"
   ],
   "scripts_orfaos": [
-   "scripts/db-audit/n118-window-open-proof.test.sql"
+   "scripts/db-audit/n118-window-open-proof.test.sql",
+   "scripts/whaticket/ocultar.sql",
+   "scripts/whaticket/reexibir.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",
@@ -1469,7 +1475,7 @@
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
-  "ciclos_de_import": 13,
+  "ciclos_de_import": 15,
   "possiveis_segredos_no_codigo": [
    "scripts/ai-context/cenarios.mjs:102",
    "scripts/ci/edge-coverage-authz.unit.mjs:398",

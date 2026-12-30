@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2710,
- "arestas": 9586,
+ "nos": 2719,
+ "arestas": 9609,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 537
+   "importado_por": 538
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 500
+   "importado_por": 501
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/types/chat.ts",
-   "importado_por": 135
+   "importado_por": 138
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -121,12 +121,12 @@
    "importado_por": 49
   },
   {
-   "arquivo": "src/lib/supabaseHelpers.ts",
+   "arquivo": "src/hooks/chat/useContactMedia.ts",
    "importado_por": 48
   },
   {
-   "arquivo": "src/hooks/chat/useContactMedia.ts",
-   "importado_por": 47
+   "arquivo": "src/lib/supabaseHelpers.ts",
+   "importado_por": 48
   },
   {
    "arquivo": "src/hooks/integrations/useGmail.ts",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 13,
+  "total": 15,
   "maiores": [
    {
     "tamanho": 8,
@@ -260,6 +260,13 @@
    {
     "tamanho": 2,
     "arquivos": [
+     "src/hooks/chat/useConversaComHistorico.ts",
+     "src/hooks/chat/useMessages.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
      "src/hooks/integrations/useQuarantineMedia.ts",
      "src/lib/quarantineStore.ts"
     ]
@@ -269,6 +276,13 @@
     "arquivos": [
      "src/hooks/shortcuts/defaultShortcuts.ts",
      "src/hooks/ui/useCustomShortcuts.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/lib/historicoWhaticket.ts",
+     "src/types/chat.ts"
     ]
    },
    {
@@ -547,7 +561,7 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 110
+   "importado_por": 111
   },
   {
    "modulo": "components/ui",

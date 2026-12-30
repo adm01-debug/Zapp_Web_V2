@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 482,
+ "total": 489,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -5230,6 +5230,69 @@
     "front-release-targets.yml"
    ],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/autoria.py",
+   "descricao": "Descobre quem assinava em cada conta do WhaTicket, dia a dia, e grava <raiz>/autoria.json.",
+   "linhas": 123,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/carregar.py",
+   "descricao": "Carrega a cópia local do WhaTicket no histórico do Zapp (migration 20261230200000).",
+   "linhas": 181,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/conferir.py",
+   "descricao": "Compara o histórico gravado no Zapp com a cópia do WhaTicket, mensagem por mensagem. Só lê.",
+   "linhas": 58,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/enviar_arquivos.py",
+   "descricao": "Envia os anexos do WhaTicket para o bucket privado `whaticket-historico`, um por conteúdo (SHA-256).",
+   "linhas": 187,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/mapear.py",
+   "descricao": "Traduz uma conversa da cópia do WhaTicket para o histórico do Zapp. Funções puras: não leem disco nem banco.\"\"\"",
+   "linhas": 141,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/ocultar.sql",
+   "descricao": null,
+   "linhas": 10,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/reexibir.sql",
+   "descricao": null,
+   "linhas": 9,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   }
  ]
 }
