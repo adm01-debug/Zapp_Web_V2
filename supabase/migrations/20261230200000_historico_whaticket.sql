@@ -78,7 +78,7 @@ CREATE INDEX mensagens_historico_texto_idx ON public.mensagens_historico USING g
 CREATE INDEX mensagens_historico_data_idx ON public.mensagens_historico (criada_em DESC, id DESC);
 CREATE INDEX mensagens_historico_tipo_idx ON public.mensagens_historico (tipo, criada_em DESC);
 COMMENT ON COLUMN public.mensagens_historico.message_id IS
-  'Preenchido quando a mensagem já estava no Zapp: a tela mostra a de public.messages e, se ela sumir de lá, volta a mostrar esta.';
+  'Preenchido quando a mensagem já estava no Zapp: a tela mostra a de public.messages e, se ela for apagada ou expurgada por prazo, volta a mostrar esta.';
 
 -- Nada some nem muda depois de gravado, seja quem for.
 CREATE FUNCTION public.historico_nao_se_apaga() RETURNS trigger
@@ -304,22 +304,28 @@ DECLARE
   v_fila uuid;
   v_dono uuid;
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = NEW.contact_id AND c.lead_origin = 'whaticket_historico'
-                 AND c.assigned_to IS NULL AND c.queue_id IS NULL) THEN
-    RETURN NULL;
-  END IF;
-  SELECT r.agent_id INTO v_dono FROM public.client_wallet_rules r
-  WHERE r.is_active AND (r.whatsapp_connection_id IS NULL OR r.whatsapp_connection_id = NEW.whatsapp_connection_id)
-  ORDER BY r.priority DESC, r.created_at LIMIT 1;
-  IF v_dono IS NULL THEN
-    SELECT q.id INTO v_fila FROM public.queues q WHERE q.is_active AND NOT q.paused ORDER BY q.priority, q.created_at LIMIT 1;
-    IF v_fila IS NULL THEN
+  -- Roda junto com a gravação da mensagem: um erro aqui não pode recusar a mensagem do cliente.
+  BEGIN
+    IF NOT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = NEW.contact_id AND c.lead_origin = 'whaticket_historico'
+                   AND c.assigned_to IS NULL AND c.queue_id IS NULL) THEN
       RETURN NULL;
     END IF;
-    v_dono := public.queue_pick_agent(v_fila, NEW.contact_id);
-  END IF;
-  UPDATE public.contacts SET queue_id = v_fila, assigned_to = v_dono
-  WHERE id = NEW.contact_id AND assigned_to IS NULL AND queue_id IS NULL;
+    SELECT r.agent_id INTO v_dono FROM public.client_wallet_rules r
+    WHERE r.is_active AND (r.whatsapp_connection_id IS NULL OR r.whatsapp_connection_id = NEW.whatsapp_connection_id)
+    ORDER BY r.priority DESC, r.created_at LIMIT 1;
+    IF v_dono IS NULL THEN
+      SELECT q.id INTO v_fila FROM public.queues q WHERE q.is_active AND NOT q.paused ORDER BY q.priority, q.created_at LIMIT 1;
+      IF v_fila IS NULL THEN
+        RETURN NULL;
+      END IF;
+      v_dono := public.queue_pick_agent(v_fila, NEW.contact_id);
+    END IF;
+    UPDATE public.contacts SET queue_id = v_fila, assigned_to = v_dono
+    WHERE id = NEW.contact_id AND assigned_to IS NULL AND queue_id IS NULL;
+    RETURN NULL;
+  EXCEPTION WHEN OTHERS THEN
+    RAISE WARNING 'historico_distribui_ao_voltar: %', SQLERRM;
+  END;
   RETURN NULL;
 END;
 $function$;
@@ -454,7 +460,7 @@ BEGIN
   FROM public.historico_conversas h
   JOIN public.mensagens_historico m ON m.conversa_id = h.id
   LEFT JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256
-  WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id))
+  WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL))
     AND (p_antes_de IS NULL OR (m.criada_em, m.ordem, m.id) <
       (p_antes_de, coalesce(p_antes_ordem, 0), coalesce(p_antes_id, '00000000-0000-0000-0000-000000000000'::uuid)))
   ORDER BY m.criada_em DESC, m.ordem DESC, m.id DESC
@@ -478,7 +484,7 @@ BEGIN
   FROM public.historico_conversas h
   JOIN public.mensagens_historico m ON m.conversa_id = h.id
   JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256
-  WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id)) AND a.enviado_em IS NOT NULL
+  WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL
     AND (p_antes_de IS NULL OR (m.criada_em, m.id) < (p_antes_de, coalesce(p_antes_id, '00000000-0000-0000-0000-000000000000'::uuid)))
   ORDER BY m.criada_em DESC, m.id DESC
   LIMIT least(greatest(coalesce(p_limite, 60), 1), 200);
@@ -498,7 +504,7 @@ BEGIN
   FROM public.historico_conversas h
   JOIN public.mensagens_historico m ON m.conversa_id = h.id
   JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256
-  WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id)) AND a.enviado_em IS NOT NULL
+  WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL
   GROUP BY m.tipo;
 END;
 $function$;
@@ -526,7 +532,7 @@ BEGIN
   FROM public.mensagens_historico m
   JOIN public.historico_conversas h ON h.id = m.conversa_id
   JOIN public.contacts c ON c.id = h.contact_id
-  WHERE (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id))
+  WHERE (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL))
     AND (v_termo IS NULL OR m.conteudo ILIKE v_termo)
     AND (p_tipo IS NULL OR m.tipo = p_tipo)
     AND (p_so_links IS NOT TRUE OR m.conteudo ILIKE '%http://%' OR m.conteudo ILIKE '%https://%' OR m.conteudo ILIKE '%www.%')
