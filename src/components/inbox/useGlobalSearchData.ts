@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { useCRMIntegrationEnabled } from '@/hooks/system/useCRMIntegrationEnabled';
@@ -259,6 +260,7 @@ export function useGlobalSearchData(open: boolean) {
           });
         } catch (historicoError) {
           log.error('Search history error:', historicoError);
+          toast.warning('Não foi possível procurar no histórico do WhaTicket. Tente um termo mais completo.');
         }
       }
 

@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from autoria import Autoria  # noqa: E402
-from mapear import caminho_do_arquivo, conciliar, digitos, mapear, ordenar  # noqa: E402
+from mapear import caminho_do_arquivo, canonico, conciliar, digitos, mapear, ordenar  # noqa: E402
 
 ZAPP_DESDE = "2026-08-01"  # o Zapp começou a receber em 27/08/2026
 LIVRE_MIN = 30 * 10**9
@@ -144,13 +144,14 @@ def main() -> int:
     except BlockingIOError:
         raise SystemExit("já existe uma carga em andamento")
     db = Banco(a.psql)
+    telefones = {canonico(r["numero"]) for r in copia.indice.values() if r["grupo"] not in ("True", "1")}
     carga = db.consultar(f"INSERT INTO public.historico_cargas (descricao) VALUES ({literal(a.descricao)} #>> '{{}}') RETURNING to_json(id);")
     for k in range(0, len(ids), 200):
         if shutil.disk_usage(a.raiz).free < LIVRE_MIN:
             raise SystemExit("menos de 30 GB livres no disco: parei")
         bloco = [copia.indice[i] for i in ids[k:k + 200]]
         pedido = [{"id": r["contato_id"], "telefone": digitos(r["numero"]), "nome": r["nome"], "grupo": r["grupo"] in ("True", "1"),
-                   "primeira": r["primeira"] or None, "pendente": None} for r in bloco]
+                   "primeira": r["primeira"] or None, "pendente": None, "com55": canonico("55" + digitos(r["numero"])) in telefones} for r in bloco]
         ligadas = {x["id"]: x for x in db.consultar(lista(f"SELECT * FROM public.historico_ligar_conversas('{carga}', '{a.conexao}', {literal(pedido)})"))}
         for r in bloco:
             liga = ligadas[r["contato_id"]]
