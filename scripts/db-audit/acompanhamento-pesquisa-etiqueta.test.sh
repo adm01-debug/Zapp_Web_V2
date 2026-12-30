@@ -201,11 +201,14 @@ CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text
 DECLARE v_c uuid := gen_random_uuid(); v_p text;
 BEGIN
   INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), p_atende);
-  FOR v_p IN SELECT c FROM regexp_split_to_table(p_passos, '\.') AS c WHERE c <> '' LOOP
+  -- Um item por passo: dentro da funcao o regexp_split_to_table nao separa; o split de texto separa.
+  FOR v_p IN SELECT unnest(string_to_array(p_passos, '.')) LOOP
     -- is_local=false: dentro da funcao o valor local nao sobrevive ao bloco seguinte.
     PERFORM set_config('request.jwt.claim.sub', p_uid, false), set_config('request.jwt.claim.role', p_role, false);
     CASE v_p
       WHEN 'E' THEN
+        -- Etiqueta ja posta e tirada de novo antes da rotina: sem tirar, o gatilho nao ve etiqueta nova.
+        UPDATE public.contacts SET tags = '{}'::text[] WHERE id = v_c;
         UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY[p_tag] THEN '{}'::text[] ELSE ARRAY[p_tag] END WHERE id = v_c;
       WHEN 'F' THEN
         INSERT INTO public.conversation_closures (contact_id, close_reason, created_at) VALUES (v_c, 'resolved', clock_timestamp());
@@ -218,11 +221,9 @@ BEGIN
         CONTINUE; -- o split devolve um item a menos (o separador engole o ultimo); so E, F, R e N contam.
     END CASE;
     -- Servidor assume: a etiqueta posta por pessoa roda na rotina depois de sair do JWT dela.
-    PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
-    PERFORM public.run_automation_time_inactive_tick();
     -- A rotina le a fila como servidor, nao na sessao de quem pos a etiqueta (a fila nao tem permissao para pessoa logada).
     RESET ROLE;
-    PERFORM set_config('request.jwt.claim.role', 'service_role', false);
+    PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
     PERFORM public.run_automation_tag_events();
   END LOOP;
   RESET ROLE;
