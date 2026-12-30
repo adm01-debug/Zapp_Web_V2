@@ -122,7 +122,12 @@ export function obterUrlAssinada({ source, bucket, path, ttlSeconds, renovar = f
   return url;
 }
 
-/** Saída ou troca de usuário: a assinatura carrega o acesso de quem a pediu. */
+/**
+ * Saída ou troca de usuário: a assinatura carrega o acesso de quem a pediu. Some também o
+ * que ainda não voltou — senão a próxima rodada herda a promessa velha, ou acha o lote
+ * "no ar" e nunca vê o pedido sair.
+ */
 export function limparUrlsAssinadas(): void {
   guardadas.clear();
+  filas.clear();
 }

@@ -224,7 +224,17 @@ async function tocar(
   const t = Math.round(performance.now());
   fireEvent.click(button);
   await fecharLote();
-  await waitFor(() => expect(FakeAudio.created.some((audio) => audio.play.mock.calls.length > 0)).toBe(true));
+  console.log('[DBG15] tocar ANTES', 'created=', FakeAudio.created.length, 'playing=', getPlayingAudioId());
+  try {
+    await waitFor(() => expect(FakeAudio.created.some((audio) => audio.play.mock.calls.length > 0)).toBe(true));
+  } catch (e) {
+    console.log('[DBG14] FALHOU tocar', 'created=', FakeAudio.created.length,
+      'calls=', JSON.stringify(FakeAudio.created.map((a) => a.play.mock.calls.length)),
+      'src=', JSON.stringify(FakeAudio.created.map((a) => a.src)),
+      'labels=', screen.getAllByRole('button').map((b) => b.getAttribute('aria-label')).join('|'),
+      'playing=', getPlayingAudioId());
+    throw e;
+  }
   await waitFor(() => expect(screen.getByRole('button', { name: pausar })).toBeInTheDocument());
 }
 
@@ -338,16 +348,28 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
 
   it('D03: pausar durante a renovação da URL não reinicia o som depois', async () => {
     render(<AudioPlayButton item={audioItem()} />);
-    await tocar();
+    try {
+      await tocar();
+    } catch (e) {
+      console.log('[DBG34] tocar falhou aqui; refresh=', createSignedUrl.mock.calls.length, 'labels=', screen.getAllByRole('button').map((b) => b.getAttribute('aria-label')).join('|'));
+      throw e;
+    }
     const audio = FakeAudio.created[0];
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
 
     // A URL expirou: o elemento erra e o componente renova (renovação em voo, adiada).
     let liberar: ((value: unknown) => void) | null = null;
     createSignedUrl.mockImplementationOnce(() => new Promise((resolve) => { liberar = resolve; }));
+    // A tela recusa renovar de novo por 5 s: espera a janela passar, senão nada sai e o
+    // componente rearma em vez de renovar (é outro caminho, coberto no caso seguinte).
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5_100));
+    });
+    console.log('[DBG33] antes do fail', 'onerror=', typeof audio.onerror, 'created0=', FakeAudio.created[0] === audio, 'onerror0=', typeof FakeAudio.created[0].onerror);
     act(() => {
       audio.fail();
     });
+    console.log('[DBG33] depois do fail');
     await esperarAssinatura(2);
 
     fireEvent.click(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' }));
@@ -358,6 +380,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     });
 
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
+    console.log('[DBG13] created=', FakeAudio.created.length, 'audioNoCreated=', FakeAudio.created.includes(audio), 'srcIgual=', audio.src, 'todasSrc=', FakeAudio.created.map((a) => a.src).join('|'));
     expect(audio.play).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' })).toBeInTheDocument();
   });
