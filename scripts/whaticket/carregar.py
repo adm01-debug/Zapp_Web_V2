@@ -6,7 +6,7 @@
 
 Sem --gravar só traduz, valida e conta. Só lê a cópia. Cada lote entra inteiro ou não entra, e repetir não
 duplica: a chave é o id da mensagem no WhaTicket. Para na primeira recusa do banco. Os arquivos sobem ao
-Storage em outro passo; aqui entra só a referência.
+Storage por enviar_arquivos.py; repetir a carga marca os que chegaram desde a anterior.
 """
 from __future__ import annotations
 
@@ -38,6 +38,8 @@ class Copia:
         self.raiz = raiz
         self.indice = {r["contato_id"]: r for r in csv.DictReader(open(raiz / "timeline/indice.csv", encoding="utf-8"))}
         self.midia = sqlite3.connect(f"file:{raiz}/estado/midia.sqlite?mode=ro", uri=True, timeout=30)
+        envio = raiz / "estado/envio-zapp.sqlite"  # registro de enviar_arquivos.py: só o que já foi conferido no Storage
+        self.enviados = {s for (s,) in sqlite3.connect(f"file:{envio}?mode=ro", uri=True, timeout=60).execute("select sha256 from enviados")} if envio.exists() else set()
         self.complemento = {}
         for nome in ("contatos", "localizacoes"):
             for l in open(raiz / f"complemento-20261226/{nome}.jsonl", encoding="utf-8"):
@@ -66,7 +68,7 @@ class Copia:
             for i, sha, caminho, n, ct in self.midia.execute(
                     "select msg_id, sha256, caminho, bytes, content_type from anexos where ticket_id=? and status='ok'", (a,)):
                 out[i] = {"sha256": sha, "caminho": caminho_do_arquivo(sha, caminho), "bytes": n,
-                          "mimetype": (ct or "application/octet-stream").split(";")[0].strip().lower()}
+                          "mimetype": (ct or "application/octet-stream").split(";")[0].strip().lower(), "enviado": sha in self.enviados}
         return out
 
     def traduzir(self, r: dict) -> tuple[list[dict], dict[str, dict]]:

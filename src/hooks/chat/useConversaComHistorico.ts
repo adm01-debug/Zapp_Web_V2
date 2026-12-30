@@ -1,32 +1,18 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import type { MensagensDoZapp } from '@/hooks/chat/useMessages';
+import { rpcHistorico } from '@/lib/historicoArquivos';
 import { faltaCobrir, HISTORICO_PAGINA, intercalar, mapHistoricoRow, type HistoricoRow } from '@/lib/historicoWhaticket';
 
 type Cursor = Pick<HistoricoRow, 'criada_em' | 'ordem' | 'id'> | null;
 
-/** Banco ainda sem a migration do histórico: a conversa segue como era. */
-const SEM_HISTORICO = new Set(['PGRST202', '42883']);
-
-async function buscarPagina(contactId: string, antes: Cursor): Promise<HistoricoRow[]> {
-  // `types.ts` é gerado do banco e só conhece a função depois que a migration for aplicada.
-  const banco = supabase as unknown as {
-    rpc: (nome: string, args: Record<string, unknown>) => PromiseLike<{ data: HistoricoRow[] | null; error: { code?: string; message: string } | null }>;
-  };
-  const { data, error } = await banco.rpc('historico_da_conversa', {
-    p_contact_id: contactId,
-    p_antes_de: antes?.criada_em ?? null,
-    p_antes_ordem: antes?.ordem ?? null,
-    p_antes_id: antes?.id ?? null,
-    p_limite: HISTORICO_PAGINA,
-  });
-  if (error) {
-    if (SEM_HISTORICO.has(error.code ?? '')) return [];
-    throw new Error(error.message);
-  }
-  return data ?? [];
-}
+const buscarPagina = (contactId: string, antes: Cursor) => rpcHistorico<HistoricoRow>('historico_da_conversa', {
+  p_contact_id: contactId,
+  p_antes_de: antes?.criada_em ?? null,
+  p_antes_ordem: antes?.ordem ?? null,
+  p_antes_id: antes?.id ?? null,
+  p_limite: HISTORICO_PAGINA,
+});
 
 /** Acrescenta à conversa do Zapp o histórico do WhaTicket, intercalado por data. */
 export function useConversaComHistorico(zapp: MensagensDoZapp, contactId: string | null) {

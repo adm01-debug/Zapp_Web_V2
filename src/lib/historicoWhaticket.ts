@@ -4,6 +4,7 @@ import { SUPABASE_URL } from '@/config/supabase';
 /** Histórico do WhaTicket (migration 20261230200000): só leitura, em tabela própria. */
 export const HISTORICO_BUCKET = 'whaticket-historico';
 export const HISTORICO_PAGINA = 100;
+export const urlDoHistorico = (caminho: string) => `${SUPABASE_URL}/storage/v1/object/public/${HISTORICO_BUCKET}/${caminho}`;
 /** Mensagem da equipe que o WhaTicket entregou sem dizer quem enviou. */
 export const EQUIPE_SEM_NOME = 'Equipe Promo';
 
@@ -44,10 +45,10 @@ const TIPO: Record<HistoricoRow['tipo'], Message['type']> = {
 };
 const MARCADOR = /^\[[^\]\n]+\]$/;
 
-function nomeDoArquivo(row: HistoricoRow): string | null {
-  if (row.tipo !== 'document' || !row.arquivo_caminho) return null;
-  const extensao = /\.[a-z0-9]{1,8}$/.exec(row.arquivo_caminho)?.[0] ?? '';
-  const dia = new Date(row.criada_em).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }).replace(/\//g, '-');
+/** O WhaTicket não informa o nome original do documento; a data é o que o identifica. */
+export function nomeDoDocumento(criadaEm: string, caminho: string): string {
+  const extensao = /\.[a-z0-9]{1,8}$/.exec(caminho)?.[0] ?? '';
+  const dia = new Date(criadaEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }).replace(/\//g, '-');
   return `Documento de ${dia}${extensao}`;
 }
 
@@ -74,7 +75,7 @@ export function mapHistoricoRow(row: HistoricoRow, contactId: string): Message {
     type: TIPO[row.tipo],
     is_read: true,
     ...(local ? { location: local } : {}),
-    ...(row.arquivo_caminho ? { mediaUrl: `${SUPABASE_URL}/storage/v1/object/public/${HISTORICO_BUCKET}/${row.arquivo_caminho}` } : {}),
+    ...(row.arquivo_caminho ? { mediaUrl: urlDoHistorico(row.arquivo_caminho) } : {}),
     historico: {
       atendente: row.autor === 'cliente' ? null : row.atendente_nome ?? EQUIPE_SEM_NOME,
       nota: row.nota_interna,
@@ -82,7 +83,7 @@ export function mapHistoricoRow(row: HistoricoRow, contactId: string): Message {
       possivelRepetida: row.possivel_repetida,
       aviso: row.aviso ?? (faltaEnviar ? 'Arquivo ainda em transferência do WhaTicket' : null),
       texto: contatosCompartilhados(row.dados) ?? (MARCADOR.test(row.conteudo) ? null : row.conteudo),
-      nomeArquivo: nomeDoArquivo(row),
+      nomeArquivo: row.tipo === 'document' && row.arquivo_caminho ? nomeDoDocumento(row.criada_em, row.arquivo_caminho) : null,
       bytes: row.arquivo_bytes,
     },
   };

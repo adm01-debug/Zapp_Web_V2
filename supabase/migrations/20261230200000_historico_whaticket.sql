@@ -73,6 +73,8 @@ CREATE TABLE public.mensagens_historico (
 CREATE INDEX mensagens_historico_linha_idx ON public.mensagens_historico (conversa_id, criada_em DESC, ordem DESC);
 CREATE INDEX mensagens_historico_arquivo_idx ON public.mensagens_historico (arquivo_sha256) WHERE arquivo_sha256 IS NOT NULL;
 CREATE INDEX mensagens_historico_carga_idx ON public.mensagens_historico (carga_id);
+CREATE INDEX mensagens_historico_texto_idx ON public.mensagens_historico USING gin (conteudo extensions.gin_trgm_ops);
+CREATE INDEX mensagens_historico_tipo_idx ON public.mensagens_historico (tipo, criada_em DESC);
 COMMENT ON COLUMN public.mensagens_historico.message_id IS
   'Preenchido quando a mensagem já estava no Zapp: fica guardada aqui, mas a tela mostra só a de public.messages.';
 
@@ -184,11 +186,12 @@ BEGIN
   IF v_total > 5000 THEN
     RAISE EXCEPTION 'lote maior que 5000 mensagens' USING ERRCODE = '22023';
   END IF;
-  INSERT INTO public.historico_arquivos (sha256, caminho, bytes, mimetype)
-  SELECT a.sha256, a.caminho, a.bytes, a.mimetype
-  FROM jsonb_to_recordset(p_arquivos) AS a(sha256 text, caminho text, bytes bigint, mimetype text)
+  -- Repetir a carga marca o que terminou de subir desde a anterior.
+  INSERT INTO public.historico_arquivos AS f (sha256, caminho, bytes, mimetype, enviado_em)
+  SELECT a.sha256, a.caminho, a.bytes, a.mimetype, CASE WHEN a.enviado THEN now() END
+  FROM jsonb_to_recordset(p_arquivos) AS a(sha256 text, caminho text, bytes bigint, mimetype text, enviado boolean)
   ORDER BY a.sha256
-  ON CONFLICT (sha256) DO NOTHING;
+  ON CONFLICT (sha256) DO UPDATE SET enviado_em = excluded.enviado_em WHERE f.enviado_em IS NULL AND excluded.enviado_em IS NOT NULL;
   INSERT INTO public.mensagens_historico (id, conversa_id, atendimento_id, criada_em, ordem, autor, atendente_codigo, atendente_nome,
     tipo, tipo_origem, conteudo, arquivo_sha256, aviso, nota_interna, apagada, possivel_repetida, message_id, dados, carga_id)
   SELECT m.id, m.conversa_id, m.atendimento_id, m.criada_em, m.ordem, m.autor, m.atendente_codigo, m.atendente_nome,
@@ -228,6 +231,79 @@ BEGIN
 END;
 $function$;
 
+-- Galeria: arquivos do contato, do mais novo para o mais antigo. O que já estava em public.messages aparece por lá.
+CREATE FUNCTION public.historico_arquivos_do_contato(p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_id uuid DEFAULT NULL,
+  p_limite integer DEFAULT 60)
+RETURNS TABLE (id uuid, criada_em timestamptz, autor text, atendente_nome text, tipo text, conteudo text, arquivo_caminho text,
+  arquivo_mimetype text, arquivo_bytes bigint)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $function$
+#variable_conflict use_column
+BEGIN
+  IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN
+    RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501';
+  END IF;
+  RETURN QUERY
+  SELECT m.id, m.criada_em, m.autor, m.atendente_nome, m.tipo, m.conteudo, a.caminho, a.mimetype, a.bytes
+  FROM public.historico_conversas h
+  JOIN public.mensagens_historico m ON m.conversa_id = h.id
+  JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256
+  WHERE h.contact_id = p_contact_id AND m.message_id IS NULL AND a.enviado_em IS NOT NULL
+    AND (p_antes_de IS NULL OR (m.criada_em, m.id) < (p_antes_de, coalesce(p_antes_id, '00000000-0000-0000-0000-000000000000'::uuid)))
+  ORDER BY m.criada_em DESC, m.id DESC
+  LIMIT least(greatest(coalesce(p_limite, 60), 1), 200);
+END;
+$function$;
+
+CREATE FUNCTION public.historico_contar_arquivos(p_contact_id uuid)
+RETURNS TABLE (tipo text, total bigint)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $function$
+#variable_conflict use_column
+BEGIN
+  IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN
+    RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501';
+  END IF;
+  RETURN QUERY
+  SELECT m.tipo, count(*)
+  FROM public.historico_conversas h
+  JOIN public.mensagens_historico m ON m.conversa_id = h.id
+  JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256
+  WHERE h.contact_id = p_contact_id AND m.message_id IS NULL AND a.enviado_em IS NOT NULL
+  GROUP BY m.tipo;
+END;
+$function$;
+
+-- Busca geral: as mais novas que casam, só de contatos que a pessoa pode ver.
+CREATE FUNCTION public.historico_buscar(p_termo text, p_tipo text DEFAULT NULL, p_so_links boolean DEFAULT false,
+  p_desde timestamptz DEFAULT NULL, p_tags text[] DEFAULT NULL, p_limite integer DEFAULT 20)
+RETURNS TABLE (id uuid, contact_id uuid, contato_nome text, tipo text, conteudo text, criada_em timestamptz)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'extensions', 'pg_temp' AS $function$
+#variable_conflict use_column
+DECLARE
+  v_uid uuid := auth.uid();
+  v_ve_tudo boolean := public.is_admin_or_supervisor(auth.uid());
+  -- Curingas do LIKE digitados pela pessoa valem como texto.
+  v_termo text := '%' || replace(replace(replace(btrim(p_termo), '\', '\\'), '%', '\%'), '_', '\_') || '%';
+BEGIN
+  IF v_uid IS NULL OR (length(btrim(coalesce(p_termo, ''))) < 2 AND p_tipo IS NULL AND p_so_links IS NOT TRUE) THEN
+    RETURN;
+  END IF;
+  RETURN QUERY
+  SELECT m.id, c.id, btrim(c.name || ' ' || coalesce(c.surname, '')), m.tipo, m.conteudo, m.criada_em
+  FROM public.mensagens_historico m
+  JOIN public.historico_conversas h ON h.id = m.conversa_id
+  JOIN public.contacts c ON c.id = h.contact_id
+  WHERE m.message_id IS NULL
+    AND (v_termo IS NULL OR m.conteudo ILIKE v_termo)
+    AND (p_tipo IS NULL OR m.tipo = p_tipo)
+    AND (p_so_links IS NOT TRUE OR m.conteudo ILIKE '%http://%' OR m.conteudo ILIKE '%https://%' OR m.conteudo ILIKE '%www.%')
+    AND (p_desde IS NULL OR m.criada_em >= p_desde)
+    AND (p_tags IS NULL OR c.tags && p_tags)
+    AND (v_ve_tudo OR public.is_contact_visible_to_user(c.id, v_uid))
+  ORDER BY m.criada_em DESC, m.id DESC
+  LIMIT least(greatest(coalesce(p_limite, 20), 1), 100);
+END;
+$function$;
+
 -- Quem vê a conversa abre o arquivo dela.
 CREATE FUNCTION public.historico_pode_abrir_arquivo(p_caminho text) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $function$
@@ -247,7 +323,11 @@ CREATE POLICY historico_whaticket_le_quem_ve_a_conversa ON storage.objects FOR S
 
 REVOKE ALL ON FUNCTION public.historico_nao_se_apaga(), public.historico_contato_nao_anonimiza(),
   public.historico_ligar_conversas(uuid, uuid, jsonb), public.historico_gravar_lote(uuid, jsonb, jsonb),
-  public.historico_da_conversa(uuid, timestamptz, integer, uuid, integer), public.historico_pode_abrir_arquivo(text)
+  public.historico_da_conversa(uuid, timestamptz, integer, uuid, integer), public.historico_pode_abrir_arquivo(text),
+  public.historico_arquivos_do_contato(uuid, timestamptz, uuid, integer), public.historico_contar_arquivos(uuid),
+  public.historico_buscar(text, text, boolean, timestamptz, text[], integer)
   FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.historico_ligar_conversas(uuid, uuid, jsonb), public.historico_gravar_lote(uuid, jsonb, jsonb) TO service_role;
-GRANT EXECUTE ON FUNCTION public.historico_da_conversa(uuid, timestamptz, integer, uuid, integer), public.historico_pode_abrir_arquivo(text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.historico_da_conversa(uuid, timestamptz, integer, uuid, integer), public.historico_pode_abrir_arquivo(text),
+  public.historico_arquivos_do_contato(uuid, timestamptz, uuid, integer), public.historico_contar_arquivos(uuid),
+  public.historico_buscar(text, text, boolean, timestamptz, text[], integer) TO authenticated;
