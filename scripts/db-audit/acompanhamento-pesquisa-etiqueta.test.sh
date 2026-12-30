@@ -190,7 +190,7 @@ done
 
 
 # --- 20261229130000: uma vez por conversa ---------------------------------------------------------------------------
-psql_in < "$por_conversa"
+psql_in < "$por_conversa" || { echo "FALHOU-APLICAR"; exit 1; }
 psql_in < "$por_conversa" # reaplicavel
 psql_in <<'SQL'
 INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, actions) VALUES
@@ -198,7 +198,7 @@ INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, a
   ('notifica', true, 'tag_added', '{"tag_id":"nota"}', '[{"type":"send_notification","config":{"message":"veja"}}]');
 -- E = poe a etiqueta (tirando antes), F = encerra, N = cria outra automacao para a etiqueta.
 CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text, p_atende uuid DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $funcao$
-DECLARE v_c uuid := gen_random_uuid(); v_p text; i int;
+DECLARE v_c uuid := gen_random_uuid(); v_p text; i int; r record;
 BEGIN
   INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), p_atende);
   -- Um passo por vez, pelo tamanho do texto: dentro da funcao o split e o FOREACH entregam tudo junto.
@@ -231,6 +231,11 @@ BEGIN
     PERFORM public.run_automation_tag_events();
   END LOOP;
   RESET ROLE;
+  FOR r IN SELECT id, user_id, dedupe_key, created_at FROM public.notifications WHERE metadata->>'contact_id' = v_c::text LOOP
+    RAISE NOTICE 'XXaviso % user=% dedupe=% em=%', left(r.id::text,8), left(r.user_id::text,8), r.dedupe_key, r.created_at;
+  END LOOP;
+  RAISE NOTICE 'XXexec %', (SELECT string_agg(event_key, ' ;; ') FROM public.automation_executions WHERE contact_id = v_c);
+  RAISE NOTICE 'XXchave %', public.contact_conversation_key(v_c);
   DELETE FROM public.automations WHERE name = 'nova';
   RETURN format('mensagens=%s avisados=%s', COALESCE((SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c), '-'),
     COALESCE((SELECT string_agg(left(user_id::text, 1), '+' ORDER BY user_id) FROM public.notifications WHERE metadata->>'contact_id' = v_c::text), '-'));
