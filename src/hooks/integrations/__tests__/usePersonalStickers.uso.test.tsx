@@ -25,6 +25,7 @@ type Builder = {
   select: (...args: unknown[]) => Builder;
   update: (payload: Row) => Builder;
   eq: (coluna: string, valor: unknown) => Builder;
+  is: (coluna: string, valor: unknown) => Builder;
   order: (...args: unknown[]) => Builder;
   limit: (...args: unknown[]) => Builder;
   insert: (payload: Row) => Promise<{ error: unknown }>;
