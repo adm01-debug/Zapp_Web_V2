@@ -42,7 +42,7 @@ CREATE TABLE auth.users (id uuid PRIMARY KEY);
 INSERT INTO auth.users VALUES ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
 CREATE TABLE public.profiles (id uuid PRIMARY KEY, user_id uuid UNIQUE, name text);
 CREATE TABLE public.queues (id uuid PRIMARY KEY, name text);
-CREATE TABLE public.contacts (id uuid PRIMARY KEY, name text, assigned_to uuid, queue_id uuid, deleted_at timestamptz, tags text[], whatsapp_connection_id uuid, conversation_status text DEFAULT 'open', updated_at timestamptz);
+CREATE TABLE public.contacts (id uuid PRIMARY KEY, name text, phone text UNIQUE, assigned_to uuid, queue_id uuid, deleted_at timestamptz, tags text[], whatsapp_connection_id uuid, conversation_status text DEFAULT 'open', updated_at timestamptz);
 CREATE TABLE public.user_roles (user_id uuid, role text);
 CREATE TABLE public.conversation_closures (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), contact_id uuid, closed_by uuid, close_reason text, created_at timestamptz DEFAULT now());
 CREATE TABLE public.followup_sequences (id uuid PRIMARY KEY, name text, trigger_event text, is_active boolean);
@@ -90,7 +90,7 @@ CREATE TRIGGER trg_run_automations_on_tag_added AFTER UPDATE OF tags ON public.c
 CREATE FUNCTION public.etiqueta(p_uid text, p_role text, p_tag text, p_tira boolean) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v_c uuid := gen_random_uuid(); v_fila int;
 BEGIN
-  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
+  INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), 'aa000000-0000-0000-0000-000000000001');
   PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
   UPDATE public.contacts SET tags = ARRAY[p_tag] WHERE id = v_c;
   IF p_tira THEN UPDATE public.contacts SET tags = '{}' WHERE id = v_c; END IF;
@@ -108,7 +108,7 @@ END $$;
 CREATE FUNCTION public.repete(p_uid text, p_role text, p_quando text) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v_c uuid := gen_random_uuid();
 BEGIN
-  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
+  INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), 'aa000000-0000-0000-0000-000000000001');
   FOR i IN 1..2 LOOP
     PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
     IF p_quando = 'antes' THEN
@@ -117,14 +117,14 @@ BEGIN
     ELSE
       -- Por, a rotina rodar, e so entao tirar.
       UPDATE public.contacts SET tags = ARRAY['lead'] WHERE id = v_c;
-      PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true);
-      PERFORM public.run_automation_time_inactive_tick();
+      RESET ROLE;
+      PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
+      PERFORM public.run_automation_tag_events();
       RESET ROLE;
       UPDATE public.contacts SET tags = CASE WHEN tags = ARRAY['lead'] THEN '{}'::text[] ELSE ARRAY['lead'] END WHERE id = v_c;
     END IF;
     RESET ROLE;
     PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
-    PERFORM public.run_automation_time_inactive_tick();
     PERFORM public.run_automation_tag_events();
   END LOOP;
   RETURN format('mensagens=%s historico=%s pendente=%s', (SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c),
@@ -134,7 +134,7 @@ END $$;
 CREATE FUNCTION public.encerra(p_uid text, p_role text, p_motivo text) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v_c uuid := gen_random_uuid();
 BEGIN
-  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', 'aa000000-0000-0000-0000-000000000001');
+  INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), 'aa000000-0000-0000-0000-000000000001');
   PERFORM set_config('request.jwt.claim.sub', p_uid, true), set_config('request.jwt.claim.role', p_role, true);
   INSERT INTO public.conversation_closures (contact_id, closed_by, close_reason)
   VALUES (v_c, (SELECT id FROM public.profiles WHERE user_id = auth.uid()), p_motivo);
@@ -200,7 +200,7 @@ INSERT INTO public.automations (name, is_active, trigger_type, trigger_config, a
 CREATE FUNCTION public.passos(p_uid text, p_role text, p_tag text, p_passos text, p_atende uuid DEFAULT NULL) RETURNS text LANGUAGE plpgsql AS $funcao$
 DECLARE v_c uuid := gen_random_uuid(); v_p text;
 BEGIN
-  INSERT INTO public.contacts (id, name, assigned_to) VALUES (v_c, 'Cliente', p_atende);
+  INSERT INTO public.contacts (id, name, phone, assigned_to) VALUES (v_c, 'Cliente', '5511' || left(replace(v_c::text, '-', ''), 7), p_atende);
   FOR v_p IN SELECT c FROM regexp_split_to_table(p_passos, '\.') AS c WHERE c <> '' LOOP
     -- is_local=false: dentro da funcao o valor local nao sobrevive ao bloco seguinte.
     PERFORM set_config('request.jwt.claim.sub', p_uid, false), set_config('request.jwt.claim.role', p_role, false);
