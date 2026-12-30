@@ -210,8 +210,6 @@ beforeEach(() => {
   FakeAudio.playQueue = [];
   assinaturas = 0;
   vi.clearAllMocks();
-  // Um `mockImplementationOnce` que o caso anterior não consumiu vazaria para este caso.
-  createSignedUrl.mockReset();
   // `clearAllMocks` apaga também este espião: sem devolver a implementação REAL, o controle de
   // volume do cartão fica mudo e o "tocou" do caso nunca se confirma.
   attachMediaVolume.mockImplementation(
