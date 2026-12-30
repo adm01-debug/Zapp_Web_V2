@@ -15,6 +15,7 @@ vi.mock('@/integrations/supabase/client', () => ({
     from: (...args: unknown[]) => mockFrom(...args),
     channel: (...args: unknown[]) => mockChannel(...args),
     removeChannel: (...args: unknown[]) => mockRemoveChannel(...args),
+    rpc: () => Promise.resolve({ data: [], error: null }), // histórico do WhaTicket vazio
   },
 }));
 

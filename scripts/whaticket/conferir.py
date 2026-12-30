@@ -30,6 +30,7 @@ def main() -> int:
     for i in a.conversas.read_text().split() if a.conversas else sorted(copia.indice):
         r = copia.indice[i]
         esperadas, _ = copia.traduzir(r)
+        copia.autoria.assinar_com_nome_atual(esperadas)
         conv = db.consultar(lista(f"SELECT * FROM public.historico_conversas WHERE id = '{i}'"))
         if len(conv) != 1:
             erros.append(f"{i}: conversa ausente")

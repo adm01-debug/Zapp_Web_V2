@@ -6,7 +6,7 @@
 
 Sem --gravar só traduz, valida e conta. Só lê a cópia. Cada lote entra inteiro ou não entra, e repetir não
 duplica: a chave é o id da mensagem no WhaTicket. Para na primeira recusa do banco. Os arquivos sobem ao
-Storage em outro passo; aqui entra só a referência.
+Storage por enviar_arquivos.py; repetir a carga marca os que chegaram desde a anterior.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from autoria import Autoria  # noqa: E402
-from mapear import caminho_do_arquivo, conciliar, digitos, mapear, ordenar  # noqa: E402
+from mapear import caminho_do_arquivo, canonico, conciliar, digitos, mapear, ordenar  # noqa: E402
 
 ZAPP_DESDE = "2026-08-01"  # o Zapp começou a receber em 27/08/2026
 LIVRE_MIN = 30 * 10**9
@@ -38,12 +38,15 @@ class Copia:
         self.raiz = raiz
         self.indice = {r["contato_id"]: r for r in csv.DictReader(open(raiz / "timeline/indice.csv", encoding="utf-8"))}
         self.midia = sqlite3.connect(f"file:{raiz}/estado/midia.sqlite?mode=ro", uri=True, timeout=30)
+        envio = raiz / "estado/envio-zapp.sqlite"  # registro de enviar_arquivos.py: só o que já foi conferido no Storage
+        self.enviados = {s for (s,) in sqlite3.connect(f"file:{envio}?mode=ro", uri=True, timeout=60).execute("select sha256 from enviados")} if envio.exists() else set()
         self.complemento = {}
         for nome in ("contatos", "localizacoes"):
             for l in open(raiz / f"complemento-20261226/{nome}.jsonl", encoding="utf-8"):
                 d = json.loads(l)
                 self.complemento[d["id"]] = {k: v for k, v in d["dados"].items() if k != "conversa"}
-        self.autoria = Autoria(json.loads((raiz / "autoria.json").read_text(encoding="utf-8")))  # gerado por autoria.py
+        self.autoria = Autoria(json.loads((raiz / "autoria.json").read_text(encoding="utf-8")),
+                               json.loads(a.read_text(encoding="utf-8")) if (a := raiz / "nomes_atuais.json").exists() else None)  # gerado por autoria.py
 
     def linhas(self, r: dict) -> list[dict]:
         if not r["jsonl"]:
@@ -65,7 +68,7 @@ class Copia:
             for i, sha, caminho, n, ct in self.midia.execute(
                     "select msg_id, sha256, caminho, bytes, content_type from anexos where ticket_id=? and status='ok'", (a,)):
                 out[i] = {"sha256": sha, "caminho": caminho_do_arquivo(sha, caminho), "bytes": n,
-                          "mimetype": (ct or "application/octet-stream").split(";")[0].strip().lower()}
+                          "mimetype": (ct or "application/octet-stream").split(";")[0].strip().lower(), "enviado": sha in self.enviados}
         return out
 
     def traduzir(self, r: dict) -> tuple[list[dict], dict[str, dict]]:
@@ -141,13 +144,14 @@ def main() -> int:
     except BlockingIOError:
         raise SystemExit("já existe uma carga em andamento")
     db = Banco(a.psql)
+    telefones = {canonico(r["numero"]) for r in copia.indice.values() if r["grupo"] not in ("True", "1")}
     carga = db.consultar(f"INSERT INTO public.historico_cargas (descricao) VALUES ({literal(a.descricao)} #>> '{{}}') RETURNING to_json(id);")
     for k in range(0, len(ids), 200):
         if shutil.disk_usage(a.raiz).free < LIVRE_MIN:
             raise SystemExit("menos de 30 GB livres no disco: parei")
         bloco = [copia.indice[i] for i in ids[k:k + 200]]
         pedido = [{"id": r["contato_id"], "telefone": digitos(r["numero"]), "nome": r["nome"], "grupo": r["grupo"] in ("True", "1"),
-                   "primeira": r["primeira"] or None, "pendente": None} for r in bloco]
+                   "primeira": r["primeira"] or None, "pendente": None, "com55": canonico("55" + digitos(r["numero"])) in telefones} for r in bloco]
         ligadas = {x["id"]: x for x in db.consultar(lista(f"SELECT * FROM public.historico_ligar_conversas('{carga}', '{a.conexao}', {literal(pedido)})"))}
         for r in bloco:
             liga = ligadas[r["contato_id"]]
@@ -159,6 +163,7 @@ def main() -> int:
                     "message_type AS tipo, md5(regexp_replace(lower(content), '\\s+', '', 'g')) AS resumo FROM public.messages "
                     f"WHERE contact_id = '{liga['contact_id']}' AND created_at >= '{ZAPP_DESDE}'"))
                 conta.update(conciliar(msgs, zapp))
+            copia.autoria.assinar_com_nome_atual(msgs)
             for j in range(0, len(msgs), a.lote):
                 parte = msgs[j:j + a.lote]
                 shas = {m["arquivo_sha256"] for m in parte if m["arquivo_sha256"]}

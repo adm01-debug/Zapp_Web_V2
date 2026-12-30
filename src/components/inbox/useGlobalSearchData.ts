@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { useCRMIntegrationEnabled } from '@/hooks/system/useCRMIntegrationEnabled';
@@ -7,6 +8,7 @@ import { useSearchHistory } from '@/hooks/system/useSearchHistory';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { escapeOrFilterValue } from '@/lib/postgrestFilters';
 import { escapeLikeWildcards } from '@/lib/emailThreadQuery';
+import { buscarNoHistorico } from '@/lib/historicoArquivos';
 import { getTagColor } from '@/lib/tag-colors';
 import { subDays, subMonths, startOfDay } from 'date-fns';
 
@@ -241,6 +243,24 @@ export function useGlobalSearchData(open: boolean) {
               messageType: msg.message_type,
             });
           });
+        }
+      }
+
+      if (types.has('message') && (cleanQuery.length >= 2 || mediaType !== 'all')) {
+        try {
+          const antigas = await buscarNoHistorico({
+            termo: cleanQuery, tipo: mediaType === 'all' || isLinkSearch ? null : mediaType, soLinks: isLinkSearch, desde: dateStart, tags, limite: 20,
+          });
+          antigas.forEach((msg) => {
+            searchResults.push({
+              id: msg.id, type: 'message', title: `Conversa com ${msg.contato_nome}`,
+              preview: msg.conteudo.length > 100 ? `${msg.conteudo.substring(0, 100)}...` : msg.conteudo,
+              timestamp: new Date(msg.criada_em), contactId: msg.contact_id, contactName: msg.contato_nome, messageType: msg.tipo,
+            });
+          });
+        } catch (historicoError) {
+          log.error('Search history error:', historicoError);
+          toast.warning('Não foi possível procurar no histórico do WhaTicket. Tente de novo.');
         }
       }
 

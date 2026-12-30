@@ -6,11 +6,12 @@
 
 Só lê a cópia. Antes de enviar confere o SHA-256 do arquivo com o índice; depois, compara tamanho e MD5 (ETag)
 devolvidos pelo Storage, sem baixar de volta. Retomável: o que já foi conferido fica em estado/envio-zapp.sqlite.
-Documentos primeiro, dos mais novos para os mais antigos. Acima de 50 MB fica para o envio em partes.
+Documentos primeiro, dos mais novos para os mais antigos; acima de 50 MB por último, em partes e um de cada vez.
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import fcntl
 import hashlib
 import http.client
@@ -29,7 +30,9 @@ from mapear import caminho_do_arquivo  # noqa: E402
 
 BUCKET = "whaticket-historico"
 MAXIMO = 50 * 1024 * 1024
+PARTE = 6 * 1024 * 1024  # tamanho exigido pelo envio retomável do Supabase
 local = threading.local()
+um_grande = threading.Lock()
 
 
 def pedir(metodo: str, caminho: str, corpo=None, cabecalhos=None):
@@ -43,7 +46,7 @@ def pedir(metodo: str, caminho: str, corpo=None, cabecalhos=None):
             c.request(metodo, caminho, corpo, {"apikey": chave, "Authorization": f"Bearer {chave}", **(cabecalhos or {})})
             r = c.getresponse()
             dados = r.read()
-            if r.status not in (408, 429, 500, 502, 503, 504, 544):
+            if r.status < 520 and r.status not in (408, 429, 500, 502, 503, 504):
                 return r.status, {k.lower(): v for k, v in r.getheaders()}, dados
             motivo = f"HTTP {r.status}"
         except (OSError, http.client.HTTPException) as e:
@@ -65,7 +68,46 @@ def confere_etag(etag: str, dados: bytes) -> bool:
     return False
 
 
+def enviar_grande(base: Path, sha: str, relativo: str, bytes_: int, mime: str) -> int:
+    soma, partes = hashlib.sha256(), []
+    with open(base / relativo, "rb") as f:
+        while b := f.read(PARTE):
+            soma.update(b)
+            partes.append(hashlib.md5(b).digest())
+    if soma.hexdigest() != sha:
+        raise ValueError("arquivo local diferente do índice")
+    nome = caminho_do_arquivo(sha, relativo)
+    meta = ",".join(f"{k} {base64.b64encode(v.encode()).decode()}" for k, v in
+                    {"bucketName": BUCKET, "objectName": nome, "contentType": mime, "cacheControl": "31536000"}.items())
+    tus = {"Tus-Resumable": "1.0.0"}
+    st, h, r = pedir("POST", "/storage/v1/upload/resumable", b"", {**tus, "Upload-Length": str(bytes_), "Upload-Metadata": meta, "x-upsert": "false"})
+    if st == 201:
+        destino = urlsplit(h["location"])
+        destino = destino.path + (f"?{destino.query}" if destino.query else "")
+        with open(base / relativo, "rb") as f:
+            pos = 0
+            while pos < bytes_:
+                f.seek(pos)
+                st, h, r = pedir("PATCH", destino, f.read(PARTE), {**tus, "Upload-Offset": str(pos), "Content-Type": "application/offset+octet-stream"})
+                if st == 409:  # a parte chegou, mas a resposta se perdeu: pergunta onde parou
+                    st, h, r = pedir("HEAD", destino, None, tus)
+                if st not in (200, 204):
+                    raise ValueError(f"parte recusada (HTTP {st}): {r[:160].decode(errors='replace')}")
+                pos = int(h["upload-offset"])
+    elif st != 409 and b"exists" not in r:
+        raise ValueError(f"envio em partes recusado (HTTP {st}): {r[:160].decode(errors='replace')}")
+    st, _, r = pedir("GET", f"/storage/v1/object/info/authenticated/{BUCKET}/{quote(nome)}")
+    d = json.loads(r) if st == 200 else {}
+    etag, certo = str(d.get("etag", "")).strip('W/"'), f"{hashlib.md5(b''.join(partes)).hexdigest()}-{len(partes)}"
+    if int(d.get("size") or -1) != bytes_ or etag != certo:
+        raise ValueError(f"Storage devolveu arquivo diferente ({d.get('size')} bytes, etag {etag}, esperado {certo})")
+    return bytes_
+
+
 def enviar(base: Path, sha: str, relativo: str, bytes_: int, mime: str) -> int:
+    if bytes_ > MAXIMO:
+        with um_grande:
+            return enviar_grande(base, sha, relativo, bytes_, mime)
     dados = (base / relativo).read_bytes()
     if len(dados) != bytes_ or hashlib.sha256(dados).hexdigest() != sha:
         raise ValueError("arquivo local diferente do índice")
@@ -88,6 +130,8 @@ def main() -> int:
     ap.add_argument("--teto-gb", type=float, required=True, help="para ao somar isto no bucket, contando rodadas anteriores")
     ap.add_argument("--limite", type=int)
     ap.add_argument("--paralelo", type=int, default=4)
+    ap.add_argument("--so-grandes", action="store_true")
+    ap.add_argument("--primeiro", type=Path, help="arquivo com os sha256 que passam à frente na fila")
     a = ap.parse_args()
     trava = open(a.raiz / "estado/envio-zapp.trava", "w")
     try:
@@ -100,8 +144,13 @@ def main() -> int:
     soma = reg.execute("select coalesce(sum(bytes), 0) from enviados").fetchone()[0]
     ix = sqlite3.connect(f"file:{a.raiz}/estado/midia.sqlite?mode=ro", uri=True, timeout=30)
     fila = [x for x in ix.execute(
-        "select sha256, caminho, bytes, content_type from anexos where status='ok' and bytes <= ? group by sha256 "
-        "order by tipo not in ('document','application'), max(atualizado) desc, sha256", (MAXIMO,)) if x[0] not in feitos]
+        "select sha256, caminho, bytes, content_type from anexos where status='ok' group by sha256 "
+        "order by bytes > ?, tipo not in ('document','application'), max(atualizado) desc, sha256", (MAXIMO,)) if x[0] not in feitos]
+    if a.primeiro:
+        frente = set(a.primeiro.read_text().split())
+        fila.sort(key=lambda x: x[0] not in frente)
+    if a.so_grandes:
+        fila = [x for x in fila if x[2] > MAXIMO]
     base, inicio, n, enviados, falhas = (a.raiz / "midia").resolve(), time.time(), 0, 0, []
     teto, it, aberto, fim = a.teto_gb * 1e9, iter(fila[:a.limite] if a.limite else fila), {}, False
     with ThreadPoolExecutor(a.paralelo) as ex:

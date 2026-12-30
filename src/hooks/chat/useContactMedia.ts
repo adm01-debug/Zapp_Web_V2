@@ -3,6 +3,8 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { SUPABASE_URL } from '@/config/supabase';
 import { getMediaType, getFilename } from '@/components/inbox/media-gallery/mediaUtils';
+import { buscarArquivosHistorico, nomeArquivoHistorico, type ArquivoHistoricoRow } from '@/lib/historicoArquivos';
+import { EQUIPE_SEM_NOME, urlDoHistorico } from '@/lib/historicoWhaticket';
 import { parseSupabaseStorageObjectUrl, PRIVATE_MEDIA_BUCKETS } from '@/lib/storage_object_reference';
 
 export type ContactMediaKind = 'image' | 'video' | 'audio' | 'document' | 'sticker';
@@ -42,6 +44,8 @@ export interface ContactMediaItem {
   size: number | null;
   meta: Record<string, unknown> | null;
   sender: string | null;
+  /** Veio do histórico do WhaTicket: só leitura, não pode ser apagado. */
+  historico?: boolean;
   /** URL assinada em lote (etapa 10) - so para objeto de bucket privado. */
   signedUrl?: string;
   /** Epoch (ms) em que `signedUrl` expira; ausente quando a URL e publica/legivel. */
@@ -247,6 +251,23 @@ function mapRowToItem(m: MediaRow): ContactMediaItem {
   };
 }
 
+function mapHistoricoToItem(row: ArquivoHistoricoRow): ContactMediaItem {
+  const url = urlDoHistorico(row.arquivo_caminho);
+  const nome = nomeArquivoHistorico(row);
+  return {
+    id: row.id, url, type: row.tipo, filename: nome ?? getFilename(url), displayName: nome ?? displayNameOf(null, row.tipo, row.criada_em, url),
+    extension: extensionOf(null, url), senderLabel: row.autor === 'atendente' ? row.atendente_nome ?? EQUIPE_SEM_NOME : null, agentId: null,
+    created_at: row.criada_em, caption: row.conteudo, mimetype: row.arquivo_mimetype, size: row.arquivo_bytes, meta: null,
+    sender: row.autor === 'atendente' ? 'agent' : 'contact', historico: true,
+  };
+}
+
+/** Data decrescente e, no empate, id decrescente — a mesma ordem das duas consultas. */
+function maisNovoPrimeiro(a: ContactMediaItem, b: ContactMediaItem): number {
+  const d = new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+  return d !== 0 ? d : a.id < b.id ? 1 : -1;
+}
+
 /**
  * Etapa 41: paginacao real por keyset `(created_at, id)`, 60 por pagina. O cursor entra como
  * um SEGUNDO `.or()` (o PostgREST ANDa multiplos `or`); o primeiro `.or()` segue sendo o filtro
@@ -270,16 +291,20 @@ export async function fetchMediaPage(
     );
   }
 
-  const { data, error } = await query
-    .order('created_at', { ascending: false })
-    .order('id', { ascending: false })
-    .limit(MEDIA_PAGE_SIZE + 1);
+  const [{ data, error }, historico] = await Promise.all([
+    query
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .limit(MEDIA_PAGE_SIZE + 1),
+    buscarArquivosHistorico(contactId, cursor, MEDIA_PAGE_SIZE + 1),
+  ]);
   if (error) throw error;
 
-  const rows = (data ?? []) as MediaRow[];
+  // Cada fonte traz uma página inteira a partir do mesmo cursor; as 60 mais novas do conjunto são a página.
+  const doZapp = ((data ?? []) as MediaRow[]).filter((m) => m.media_url).map(mapRowToItem);
+  const rows = historico.length > 0 ? [...doZapp, ...historico.map(mapHistoricoToItem)].sort(maisNovoPrimeiro) : doZapp;
   const hasNext = rows.length > MEDIA_PAGE_SIZE;
-  const page = rows.slice(0, MEDIA_PAGE_SIZE);
-  const items = page.filter((m) => m.media_url).map(mapRowToItem);
+  const items = rows.slice(0, MEDIA_PAGE_SIZE);
 
   const signed = await signInBatch(items);
   for (const item of items) {
@@ -290,7 +315,7 @@ export async function fetchMediaPage(
     }
   }
 
-  const last = page[page.length - 1];
+  const last = items[items.length - 1];
   const nextCursor = hasNext && last ? { createdAt: last.created_at, id: last.id } : null;
   return { items, nextCursor };
 }

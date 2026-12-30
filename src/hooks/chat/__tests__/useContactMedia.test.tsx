@@ -12,6 +12,7 @@ const { mockFrom, createSignedUrls, limitSpy, orMock, orderSpy, selectSpy } = vi
   selectSpy: vi.fn(),
 }));
 
+vi.mock('@/lib/historicoArquivos');
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (...args: unknown[]) => mockFrom(...args),

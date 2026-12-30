@@ -5,6 +5,7 @@ O WhaTicket devolve o nome ATUAL da conta. Conta reaproveitada atribui as mensag
 A assinatura no começo da mensagem ("*Fulana - Compras:*") é da época e por isso vale mais.
 
     python3 scripts/whaticket/autoria.py --raiz ~/projetos/_arquivos/whaticket
+Quem mudou de nome aparece sempre com o nome atual: <raiz>/nomes_atuais.json traz {assinatura antiga: nome atual}.
 O resultado tem nome de funcionário: fica na pasta da cópia, nunca no repositório.
 """
 from __future__ import annotations
@@ -66,9 +67,21 @@ def montar(contagem: Counter) -> dict:
 class Autoria:
     """quem(linha) -> (nome, origem). origem: assinatura, periodo, conta ou None."""
 
-    def __init__(self, dados: dict):
-        self.nomes, self.contas = dados["nomes"], dados["contas"]
+    def __init__(self, dados: dict, nomes_atuais: dict | None = None):
+        self.atuais = {chave(k): v for k, v in (nomes_atuais or {}).items()}
+        # Nome antigo por extenso ("Fulana - Compras"), com espaço, hífen e maiúscula livres.
+        self.antigos = [(re.compile(r"(?<!\w)" + r"\s*-\s*".join(re.escape(p).replace(r"\ ", r"\s+") for p in c.split(" - ")) + r"(?!\w)", re.I), v)
+                        for c, v in sorted(self.atuais.items(), key=lambda x: -len(x[0]))]
+        self.nomes, self.contas = {**dados["nomes"], **self.atuais}, dados["contas"]
         self.dias = {c: [d for d, _ in v] for c, v in self.contas.items()}
+
+    def assinar_com_nome_atual(self, msgs: list[dict]) -> list[dict]:
+        """Troca o nome antigo na assinatura e nos avisos do sistema ("Fulana - Compras aceitou a conversa"). Chamar depois de conciliar, que compara o texto original."""
+        for m in msgs if self.antigos else ():
+            if m["autor"] == "atendente":
+                for antigo, atual in self.antigos:
+                    m["conteudo"] = antigo.sub(lambda _: atual, m["conteudo"])
+        return msgs
 
     def quem(self, linha: dict) -> tuple[str | None, str | None]:
         if linha["autor"] != "atendente":

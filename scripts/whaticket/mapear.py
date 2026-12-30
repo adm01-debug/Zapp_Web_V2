@@ -40,7 +40,7 @@ def tipo_zapp(origem: str | None, tem_arquivo: bool) -> str:
 
 
 def nome_na_assinatura(texto: str) -> str | None:
-    """'*Fulana - Compras:*\\n...' -> 'Fulana - Compras'."""
+    """'*Andriele - Gestora de Contas:*\\n...' -> 'Andriele - Gestora de Contas'."""
     m = ASSINATURA.match(texto or "")
     return m.group(1).strip() if m and re.search(r"[^\W\d_]", m.group(1)) else None
 

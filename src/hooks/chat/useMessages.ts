@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { mapMessageRowToMessage } from '@/adapters/inboxAdapter';
 import { resolveInteractiveResponses } from '@/hooks/chat/interactiveResponses';
 import { useSupabaseRealtime } from '@/hooks/realtime/useSupabaseRealtime';
+import { useConversaComHistorico } from '@/hooks/chat/useConversaComHistorico';
 import { useConversationPanelInvalidation } from '@/hooks/chat/useConversationPanelInvalidation';
 import { contactMediaKey } from '@/hooks/chat/useContactMedia';
 import { contactMediaCountsKey } from '@/hooks/chat/useContactMediaCounts';
@@ -40,7 +41,7 @@ interface RealtimeOverlayEntry {
   generation: number;
 }
 
-export function useMessages({ contactId, enabled = true }: UseMessagesOptions) {
+function useMensagensDoZapp({ contactId, enabled = true }: UseMessagesOptions) {
   const queryClient = useQueryClient();
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
@@ -401,4 +402,11 @@ export function useMessages({ contactId, enabled = true }: UseMessagesOptions) {
     updateMessage,
     removeMessage,
   };
+}
+
+export type MensagensDoZapp = ReturnType<typeof useMensagensDoZapp>;
+
+/** Mensagens da conversa: as do Zapp e, intercalado por data, o histórico do WhaTicket. */
+export function useMessages(options: UseMessagesOptions) {
+  return useConversaComHistorico(useMensagensDoZapp(options), options.enabled === false ? null : options.contactId);
 }

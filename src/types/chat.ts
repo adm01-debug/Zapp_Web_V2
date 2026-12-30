@@ -1,3 +1,4 @@
+import type { HistoricoInfo } from '@/lib/historicoWhaticket';
 import type { Database } from '@/integrations/supabase/types';
 
 /**
@@ -59,6 +60,8 @@ export interface Message extends Partial<Omit<MessageRow, 'id' | 'content' | 'se
   transcriptionStatus?: string | null;
   reactions?: MessageReaction[];
   conversationId?: string;
+  /** Presente só nas mensagens do histórico do WhaTicket, que são de leitura. */
+  historico?: HistoricoInfo;
 }
 
 

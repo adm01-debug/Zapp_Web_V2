@@ -25,6 +25,7 @@ const spies = vi.hoisted(() => ({
   createSignedUrls: vi.fn(),
 }));
 
+vi.mock('@/lib/historicoArquivos');
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (...args: unknown[]) => spies.from(...args),

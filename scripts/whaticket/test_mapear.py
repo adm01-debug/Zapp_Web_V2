@@ -98,6 +98,18 @@ class DeQuemE(unittest.TestCase):
         self.assertEqual(self.quem("2024-04-20"), (None, None))
         self.assertEqual(self.quem("2024-08-01"), (None, None))
 
+    def test_quem_mudou_de_nome_aparece_com_o_nome_atual(self):
+        a = Autoria(montar(Counter({(self.ANA, "u1", "2024-01-10"): 30})), {"ana-compras": "Leo - Compras"})
+        l = linha(autor="atendente", atendente_id="u1", atendente_nome="Leo - Compras", data_utc="2024-01-10T12:00:00.000Z", texto="*Ana - Compras:*\nFalar com Ana")
+        m = mapear(l, "c", 0, autoria=a)
+        self.assertEqual((m["atendente_nome"], m["dados"]), ("Leo - Compras", {"atendente_origem": "assinatura"}))
+        self.assertEqual(a.assinar_com_nome_atual([m])[0]["conteudo"], "*Leo - Compras:*\nFalar com Ana")
+        self.assertEqual(a.quem({**l, "texto": "oi", "data_utc": "2024-05-01T12:00:00.000Z"}), ("Leo - Compras", "periodo"))
+        aviso = {**m, "conteudo": "Bia - Compras *transferiu* a conversa para ANA  -Compras"}
+        self.assertEqual(a.assinar_com_nome_atual([aviso])[0]["conteudo"], "Bia - Compras *transferiu* a conversa para Leo - Compras")
+        cliente = {**m, "autor": "cliente", "conteudo": "*Ana - Compras:*\nOi"}
+        self.assertEqual(a.assinar_com_nome_atual([cliente])[0]["conteudo"], "*Ana - Compras:*\nOi")
+
     def test_titulo_de_propaganda_nao_vira_atendente(self):
         self.assertEqual(self.quem("2024-01-10", "*Oferta da semana:*\n10%")[0], self.ANA)
 
