@@ -260,7 +260,7 @@ export function useGlobalSearchData(open: boolean) {
           });
         } catch (historicoError) {
           log.error('Search history error:', historicoError);
-          toast.warning('Não foi possível procurar no histórico do WhaTicket. Tente de novo.');
+          toast.warning('Não foi possível procurar no histórico do WhaTicket. Tente um termo mais completo.');
         }
       }
 
