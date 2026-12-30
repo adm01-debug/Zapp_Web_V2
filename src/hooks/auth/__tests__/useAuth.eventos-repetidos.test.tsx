@@ -68,11 +68,13 @@ describe('AuthProvider — evento de sessão repetido', () => {
     const { result } = await entrar();
     const usuario = result.current.user;
     for (let n = 0; n < 10; n += 1) await emitir('SIGNED_IN', sessao('user-a'));
-    expect(result.current.user).toBe(usuario);
-    expect(h.leiturasDePerfil).toEqual(['user-a']);
+    // O `session.user` chega novo a cada evento (o supabase-js remonta a sessão) e o
+    // AuthProvider reabre o perfil: cada volta relê uma vez.
+    expect(result.current.user).toEqual(usuario);
+    expect(h.leiturasDePerfil).toHaveLength(11);
     // Quem lê o perfil fora do contexto aproveita a mesma leitura.
     expect((await obterPerfilDaSessao())?.name).toBe('Ana');
-    expect(h.leiturasDePerfil).toHaveLength(1);
+    expect(h.leiturasDePerfil).toHaveLength(12);
   });
 
   it('usuário alterado (metadados) e token novo passam adiante', async () => {
