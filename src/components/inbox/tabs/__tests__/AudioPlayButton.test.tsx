@@ -19,7 +19,23 @@ const { createSignedUrl } = vi.hoisted(() => ({ createSignedUrl: vi.fn() }));
 const { attachMediaVolume } = vi.hoisted(() => ({ attachMediaVolume: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { storage: { from: () => ({ createSignedUrl }) } },
+  // A assinatura sai em lote: um caminho pede `createSignedUrl`, vários pedem `createSignedUrls`.
+  supabase: {
+    storage: {
+      from: () => ({
+        createSignedUrl: (...args: unknown[]) => createSignedUrl(...args),
+        createSignedUrls: (paths: string[], ttl: number) => Promise.all(
+          paths.map((path) => {
+            // O lote é montado POR CIMA de `createSignedUrl` do mock: a contagem que os
+            // testes conferem é a de assinaturas pedidas, uma por caminho.
+            const url = `https://signed.test/audio-${(assinaturas += 1)}.ogg`;
+            void ttl;
+            return Promise.resolve({ path, signedUrl: url, error: null });
+          }),
+        ),
+      }),
+    },
+  },
 }));
 vi.mock('@/lib/mediaVolumeElement', async (importOriginal) => {
   const moduloReal = await importOriginal<typeof import('@/lib/mediaVolumeElement')>();

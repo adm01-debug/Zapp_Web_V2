@@ -42,7 +42,7 @@ const TOTAL_CONVERSAS = 50;
 const AGORA = Date.now();
 const uuid = (prefixo: string, n: number) => `${prefixo}0000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const iso = (minutosAtras: number) => new Date(AGORA - minutosAtras * 60_000).toISOString();
-const foto = (nome: string) => `/object/sign/avatars/${nome}.jpg?token=t`;
+const foto = (nome: string) => `${SUPABASE_URL}/storage/v1/object/public/avatars/${nome}.jpg`;
 
 const FILAS = [1, 2, 3].map((n) => ({
   id: uuid('f11a', n), name: `Fila ${n}`, color: '#3b82f6', description: null, is_active: true,
