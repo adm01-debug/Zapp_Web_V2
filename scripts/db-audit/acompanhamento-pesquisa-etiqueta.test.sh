@@ -126,9 +126,6 @@ BEGIN
     RESET ROLE;
     PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true);
     PERFORM public.run_automation_tag_events();
-    RAISE WARNING 'DIAG % chave=% status=% execs=%', v_p, public.contact_conversation_key(v_c),
-      (SELECT conversation_status FROM public.contacts WHERE id = v_c),
-      (SELECT string_agg(x.event_key || '/' || x.actions_applied::text, ' | ') FROM public.automation_executions x WHERE x.contact_id = v_c);
   END LOOP;
   RETURN format('mensagens=%s historico=%s pendente=%s', (SELECT string_agg(content, '+' ORDER BY content DESC) FROM public.messages WHERE contact_id = v_c),
     (SELECT count(*) FROM public.automation_executions WHERE contact_id = v_c), (SELECT count(*) FROM public.automation_tag_events WHERE contact_id = v_c AND processed_at IS NULL));
@@ -150,7 +147,7 @@ SQL
 confere() {
   # Sem pipe no lado bash: o psql roda com docker exec -i e um pipe roubaria o stdin.
   # Aviso do banco nao e resposta: fica so na linha que comeca por WARNING.
-  local obtido; obtido="$(psql_in -c "$3" 2>&1)"; printf '%s\n' "$obtido" >> /tmp/e79.diag
+  local obtido; obtido="$(psql_in -c "$3" 2>&1 | sed -e '/^WARNING:/d' -e '/^NOTICE:/d')"
   [[ "$obtido" == "$2" ]] || fail "$1: esperado '$2', obtido '$obtido'"
   printf '[PASS] %s\n' "$1"
 }
@@ -217,8 +214,8 @@ BEGIN
       WHEN 'F' THEN
         -- Um toque a cada encerramento: a conversa e identificada pelo encerramento, e no mesmo instante o
         -- desempate cai no id (aleatorio), que ora acha conversa nova, ora a antiga.
-        INSERT INTO public.conversation_closures (contact_id, close_reason, created_at)
-        VALUES (v_c, 'resolved', clock_timestamp() + make_interval(secs => i));
+        INSERT INTO public.conversation_closures (id, contact_id, close_reason, created_at)
+        VALUES (gen_random_uuid(), v_c, 'resolved', clock_timestamp() + make_interval(secs => i));
         UPDATE public.contacts SET conversation_status = 'resolved' WHERE id = v_c;
       WHEN 'R' THEN UPDATE public.contacts SET conversation_status = 'open' WHERE id = v_c;
       WHEN 'N' THEN
@@ -232,9 +229,11 @@ BEGIN
     RESET ROLE;
     PERFORM set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claim.role', 'service_role', false);
     PERFORM public.run_automation_tag_events();
-    RAISE WARNING 'DIAG % chave=% status=% execs=%', v_p, public.contact_conversation_key(v_c),
-      (SELECT conversation_status FROM public.contacts WHERE id = v_c),
-      (SELECT string_agg(x.event_key || '/' || x.actions_applied::text, ' | ') FROM public.automation_executions x WHERE x.contact_id = v_c);
+    INSERT INTO public.diag (marca, chave, status, fech, execs)
+    SELECT v_p, public.contact_conversation_key(v_c),
+           (SELECT conversation_status FROM public.contacts WHERE id = v_c),
+           (SELECT string_agg(left(x.id::text, 8) || '@' || to_char(x.created_at, 'HH24:MI:SS.US'), ' ; ') FROM public.conversation_closures x WHERE x.contact_id = v_c),
+           (SELECT string_agg(x.event_key || ' / ' || COALESCE(x.actions_applied::text, '-'), ' || ') FROM public.automation_executions x WHERE x.contact_id = v_c);
   END LOOP;
   RESET ROLE;
   DELETE FROM public.automations WHERE name = 'nova';
@@ -245,7 +244,9 @@ SQL
 passos 'mesma conversa: tirar e por de novo nao repete' "$atende" authenticated lead EE 'mensagens=Ola avisados=-'
 passos 'encerrada e ainda nao reaberta: nao repete' "$atende" authenticated lead EFE 'mensagens=Ola avisados=-'
 passos 'conversa seguinte do mesmo cliente: roda de novo, uma vez' "$atende" authenticated lead EFREE 'mensagens=Ola+Ola avisados=-'
+psql_in -c 'TRUNCATE public.diag'
 passos 'automacao que manda e encerra nao repete' "$atende" authenticated fim EE 'mensagens=Tchau avisados=-'
+psql_in -c "SELECT marca || ' :: ' || chave || ' :: ' || status || ' :: ' || coalesce(fech, '-') || ' :: ' || coalesce(execs, '-') FROM public.diag"
 passos 'servidor repete a etiqueta: nao repete a mensagem' '' service_role lead EE 'mensagens=Ola avisados=-'
 passos 'servidor, conversa seguinte: roda de novo' '' service_role lead EFRE 'mensagens=Ola+Ola avisados=-'
 passos 'automacao criada depois roda, e a antiga nao repete' '' service_role lead ENE 'mensagens=Ola+Nova avisados=-'
