@@ -275,12 +275,18 @@ DROP INDEX IF EXISTS public."automation_tag_events_pendentes_idx";
 DROP INDEX IF EXISTS public."automation_tag_events_pkey";
 DROP INDEX IF EXISTS public."automation_tag_events_requested_by_idx";
 DO $g$ BEGIN IF to_regclass('automation_tag_events') IS NOT NULL THEN IF EXISTS (SELECT 1 FROM automation_tag_events) THEN RAISE EXCEPTION 'desfazer recusado: automation_tag_events tem dado'; END IF; DROP TABLE automation_tag_events; END IF; END $g$;
-ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_contact_id_fkey";
-ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_pkey";
-ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_requested_by_fkey";
-DROP INDEX IF EXISTS public."automation_tag_events_contact_id_idx";
-DROP INDEX IF EXISTS public."automation_tag_events_pendentes_idx";
-DROP INDEX IF EXISTS public."automation_tag_events_pkey";
-DROP INDEX IF EXISTS public."automation_tag_events_requested_by_idx";
+
+-- As funcoes e gatilhos que a 20261229113000 criou (a volta tambem tem de tirar do banco).
+DROP TRIGGER IF EXISTS trg_enroll_followup_on_close ON public.conversation_closures;
+DROP TRIGGER IF EXISTS trg_enqueue_csat_on_closure ON public.conversation_closures;
+DROP TRIGGER IF EXISTS trg_run_automations_on_tag_added ON public.contacts;
+DROP FUNCTION IF EXISTS public.run_automation_time_inactive_tick();
+DROP FUNCTION IF EXISTS public.automation_trigger_matches(text, jsonb, text, uuid, uuid, timestamptz);
+DROP FUNCTION IF EXISTS public.trg_enroll_followup_on_close();
+DROP FUNCTION IF EXISTS public.fn_enqueue_csat_on_closure();
+DROP FUNCTION IF EXISTS public.trg_run_automations_on_tag_added();
+-- A recriacao deixou a 6 args com EXECUTE para PUBLIC de novo: devolve o acesso do original.
+REVOKE ALL ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid) TO service_role;
 
 COMMIT;
