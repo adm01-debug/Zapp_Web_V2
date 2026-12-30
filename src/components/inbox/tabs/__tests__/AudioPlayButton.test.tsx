@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, it, expect, vi, beforeEach } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 
 /**
@@ -18,8 +18,25 @@ import { axe } from 'vitest-axe';
 const { createSignedUrl } = vi.hoisted(() => ({ createSignedUrl: vi.fn() }));
 const { attachMediaVolume } = vi.hoisted(() => ({ attachMediaVolume: vi.fn() }));
 
+// O componente assina pelo LOTE (`storageSignedUrlBatch`): com um caminho só ele chama
+// `createSignedUrl`; com vários, `createSignedUrls`. Os dois têm de existir aqui.
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { storage: { from: () => ({ createSignedUrl }) } },
+  supabase: {
+    storage: {
+      from: () => ({
+        createSignedUrl,
+        createSignedUrls: (caminhos: string[], ttlSeconds: number) =>
+          Promise.all(caminhos.map((path) => createSignedUrl(path, ttlSeconds))).then((respostas) => ({
+            data: respostas.map((r, i) => ({
+              path: caminhos[i],
+              signedUrl: r.data?.signedUrl ?? null,
+              error: r.error ? String(r.error) : null,
+            })),
+            error: null,
+          })),
+      }),
+    },
+  },
 }));
 vi.mock('@/lib/mediaVolumeElement', async (importOriginal) => {
   const moduloReal = await importOriginal<typeof import('@/lib/mediaVolumeElement')>();
@@ -32,7 +49,8 @@ import { AudioPlayButton } from '../AudioPlayButton';
 import { FileCard } from '../FileCard';
 import { FilesListView } from '../FilesListView';
 import { FilesTableView } from '../FilesTableView';
-import { getPlayingAudioId } from '@/hooks/chat/useExclusiveAudio';
+import { getPlayingAudioId, pauseExclusiveAudio } from '@/hooks/chat/useExclusiveAudio';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 import { setMuted, setVolume } from '@/lib/mediaVolumeStore';
 import { SUPABASE_URL } from '@/config/supabase';
 import { toast } from 'sonner';
@@ -153,7 +171,18 @@ const IMAGE: ContactMediaItem = {
   mimetype: 'image/png',
 };
 
+// O setup da suíte não desmonta entre casos: o cartão anterior fica no `body` e o store de
+// "um áudio por vez" continua apontando para ele.
+afterEach(cleanup);
+
 beforeEach(() => {
+  // O lote guarda a URL assinada num mapa do MÓDULO: sem limpar, o caso anterior entrega a
+  // URL dele e o caso seguinte nem chega a assinar.
+  limparUrlsAssinadas();
+  // O store de "um áudio por vez" também é do módulo: a intenção do caso anterior não pode
+  // abrir o caso seguinte com o botão já em "Pausar".
+  const tocandoAntes = getPlayingAudioId();
+  if (tocandoAntes) pauseExclusiveAudio(tocandoAntes);
   FakeAudio.created = [];
   FakeAudio.playQueue = [];
   assinaturas = 0;
@@ -169,8 +198,15 @@ async function tocar(
   button: HTMLElement = screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }),
   pausar = 'Pausar áudio recado.ogg',
 ) {
+  const jaTocaram = FakeAudio.created.map((audio) => audio.play.mock.calls.length);
+  console.log('[DBG70] antesClick rotulos=' + screen.queryAllByRole('button').map((b) => b.getAttribute('aria-label')).join('|') + ' created=' + FakeAudio.created.length + ' playing=' + getPlayingAudioId());
   fireEvent.click(button);
-  await waitFor(() => expect(FakeAudio.created.some((audio) => audio.play.mock.calls.length > 0)).toBe(true));
+  // Espera o toque DESTE clique: com dois cartões, um `play` qualquer (do outro) passaria antes.
+  await waitFor(() =>
+    expect(
+      FakeAudio.created.some((audio, i) => audio.play.mock.calls.length > (jaTocaram[i] ?? 0)),
+    ).toBe(true),
+  );
   await waitFor(() => expect(screen.getByRole('button', { name: pausar })).toBeInTheDocument());
 }
 
@@ -222,7 +258,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     await tocar();
 
     const audio = FakeAudio.created[0];
-    expect(createSignedUrl).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(createSignedUrl).toHaveBeenCalledTimes(2));
     expect(audio.src).toBe('https://signed.test/audio-2.ogg');
     expect(audio.play).toHaveBeenCalledTimes(2);
     expect(toast.error).not.toHaveBeenCalled();
@@ -285,13 +321,31 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     const audio = FakeAudio.created[0];
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
 
+    // A tela recusa renovar de novo nos 5 s seguintes ao primeiro clique: passa a janela,
+    // senão o `refresh` devolve `null` e o caminho da renovação nem é exercitado.
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5_100));
+    });
+    // Contagem própria do caso: em sequência o mock acumula as assinaturas do caso anterior.
+    const antes = createSignedUrl.mock.calls.length;
+
     // A URL expirou: o elemento erra e o componente renova (renovação em voo, adiada).
     let liberar: ((value: unknown) => void) | null = null;
-    createSignedUrl.mockImplementationOnce(() => new Promise((resolve) => { liberar = resolve; }));
+    let chamadas = 0;
+    const assinarDeVerdade = createSignedUrl.getMockImplementation()!;
+    createSignedUrl.mockImplementation((...args: unknown[]) => {
+      chamadas += 1;
+      return chamadas === 1
+        ? new Promise((resolve) => { liberar = resolve; })
+        : assinarDeVerdade(...args);
+    });
     act(() => {
       audio.fail();
     });
-    await waitFor(() => expect(createSignedUrl).toHaveBeenCalledTimes(2));
+    await waitFor(
+      () => expect(createSignedUrl.mock.calls.length - antes).toBe(1),
+      { timeout: 3_000, interval: 50 },
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' }));
     expect(getPlayingAudioId()).toBeNull();
@@ -303,7 +357,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     expect(audio.src).toBe('https://signed.test/audio-1.ogg');
     expect(audio.play).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' })).toBeInTheDocument();
-  });
+  }, 25_000);
 
   it('D05: o clique do play não borbulha para o cartão (modo Selecionar não marca)', async () => {
     const cliqueNoCartao = vi.fn();
