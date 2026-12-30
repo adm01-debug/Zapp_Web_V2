@@ -79,6 +79,11 @@ function makeBuilder(table: string) {
 
   const builder: Record<string, unknown> = {};
   builder.select = vi.fn(() => builder);
+  // ZAPP-14: a listagem filtra os arquivados (`archived_at IS NULL`) antes de ordenar.
+  builder.is = vi.fn((col: string, val: unknown) => {
+    filters.push([col, val]);
+    return builder;
+  });
   builder.eq = vi.fn((col: string, val: unknown) => {
     filters.push([col, val]);
     return builder;

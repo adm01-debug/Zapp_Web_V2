@@ -86,6 +86,8 @@ beforeEach(() => {
     select: () => {
       const builder: Record<string, (...args: unknown[]) => unknown> = {};
       builder.order = () => builder;
+      // ZAPP-14: a listagem filtra os arquivados antes de ordenar.
+      builder.is = () => builder;
       builder.range = () => Promise.resolve({ data: [emoji()], error: null });
       return builder;
     },
