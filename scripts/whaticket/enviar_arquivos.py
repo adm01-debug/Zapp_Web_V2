@@ -46,7 +46,7 @@ def pedir(metodo: str, caminho: str, corpo=None, cabecalhos=None):
             c.request(metodo, caminho, corpo, {"apikey": chave, "Authorization": f"Bearer {chave}", **(cabecalhos or {})})
             r = c.getresponse()
             dados = r.read()
-            if r.status not in (408, 429, 500, 502, 503, 504, 544):
+            if r.status < 520 and r.status not in (408, 429, 500, 502, 503, 504):
                 return r.status, {k.lower(): v for k, v in r.getheaders()}, dados
             motivo = f"HTTP {r.status}"
         except (OSError, http.client.HTTPException) as e:
