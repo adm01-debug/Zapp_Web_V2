@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { LOCAL_SUPABASE, SUPABASE_URL } from '@/config/supabase';
+import { fetchQueAnotaGravacoes } from '@/lib/escritasRecentes';
 
 export { SUPABASE_URL } from '@/config/supabase';
 
@@ -30,6 +31,7 @@ export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, 
     flowType: 'pkce',
   },
   global: {
+    fetch: fetchQueAnotaGravacoes,
     headers: {
       'x-app-name': 'zapp-web',
       'x-app-version': '2.0.1',

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 import { act, renderHook, waitFor } from '@testing-library/react';
 
 /**
@@ -68,6 +69,9 @@ const createObjectURL = vi.fn(() => `blob:miniatura-${(criados += 1)}`);
 const revokeObjectURL = vi.fn();
 
 beforeEach(() => {
+  // A URL assinada fica guardada num cache de modulo: sem limpar, o caso
+  // seguinte reusa a URL do anterior e o `createSignedUrl` do mock nunca roda.
+  limparUrlsAssinadas();
   vi.clearAllMocks();
   criados = 0;
 
@@ -116,16 +120,31 @@ describe('usePdfThumbnail — portões e estados', () => {
   });
 
   it('fica em loading enquanto a assinatura não resolve', async () => {
-    let resolver: (valor: unknown) => void = () => undefined;
-    createSignedUrl.mockImplementation(() => new Promise((resolve) => { resolver = resolve; }));
+    // Pode haver mais de uma assinatura em voo (a primeira e a renovação); a
+    // liberação tem de alcançar todas, senão a que o hook escuta fica pendente.
+    const pendentes: Array<(valor: unknown) => void> = [];
+    createSignedUrl.mockImplementation(() => new Promise((resolve) => { pendentes.push(resolve); }));
 
     const { result } = renderHook(() => usePdfThumbnail(itemPdf(), true));
 
     expect(result.current).toEqual({ url: null, estado: 'loading' });
     expect(renderPdfThumbnail).not.toHaveBeenCalled();
 
+    // A assinatura sai depois da janela do lote, entao a primeira espera e a
+    // propria chegada da chamada ao Storage.
+    for (let espera = 0; espera < 50 && pendentes.length === 0; espera += 1) {
+      await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
+    }
+
+    // Cada liberacao pode disparar uma nova assinatura (renovacao). Libera em
+    // rodadas ate o hook sair de loading, do mesmo jeito que a rede faria.
     await act(async () => {
-      resolver({ data: { signedUrl: urlAssinada() }, error: null });
+      for (let rodada = 0; rodada < 5 && pendentes.length > 0; rodada += 1) {
+        for (const resolver of pendentes.splice(0)) {
+          resolver({ data: { signedUrl: urlAssinada() }, error: null });
+        }
+        await Promise.resolve();
+      }
     });
 
     await waitFor(() => expect(result.current.estado).toBe('ready'));

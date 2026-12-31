@@ -105,8 +105,9 @@ function DeferredProviders() {
   // é side-effect, self-render (toast) e precisa de AuthProvider + QueryClient,
   // que estão acima (AppProviders). `profile.id` é o valor de
   // `contacts.assigned_to` — nunca o auth user id.
-  const { profile } = useAuth();
-  useGlobalIncomingMessageAlerts({ myProfileId: profile?.id ?? null });
+  // Sem login não há o que avisar: a aba parada na tela de entrada não abre tempo real.
+  const { user, profile } = useAuth();
+  useGlobalIncomingMessageAlerts({ enabled: !!user, myProfileId: profile?.id ?? null });
 
   return (
     // ARCH-3 FIX: fallback={null} is intentional for side-effect providers —

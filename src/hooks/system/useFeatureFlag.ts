@@ -15,7 +15,7 @@ export const EVALUATED_FEATURE_FLAGS_QUERY_KEY = ['feature-flags-evaluated'] as 
 
 // Uma unica query compartilhada por todos os consumidores (mesmo padrao de useUserRole):
 // N chamadas a useFeatureFlag() custam 1 fetch, revalidado a cada 5 min.
-export function useFeatureFlags() {
+export function useFeatureFlags(enabled = true) {
   const { user } = useAuth();
   return useQuery({
     queryKey: FEATURE_FLAGS_QUERY_KEY,
@@ -27,7 +27,7 @@ export function useFeatureFlags() {
       if (error) throw error;
       return (data ?? []) as FeatureFlag[];
     },
-    enabled: !!user,
+    enabled: !!user && enabled,
     staleTime: 5 * 60 * 1000,
     // Sessao longa recebe mudanca de flag sem reload.
     refetchInterval: 5 * 60 * 1000,
@@ -77,8 +77,10 @@ export function useEvaluatedFeatureFlags() {
 // fallback vale enquanto a query carrega ou falha: a flag nunca "pisca" para o
 // estado oposto ao que o codigo chamador considera seguro.
 export function useFeatureFlag(key: string, fallback = false): boolean {
-  const { data, isError } = useFeatureFlags();
   const { data: ligadas, isError: erroAvaliacao } = useEvaluatedFeatureFlags();
+  // Com a avaliação respondida e padrão desligado, a tabela não muda o resultado: chave fora
+  // da lista é `false` com ou sem linha visível. Só consulta quando ela pode decidir algo.
+  const { data, isError } = useFeatureFlags(fallback || erroAvaliacao);
   const linha = !isError && data ? data.find((f) => f.key === key) : undefined;
 
   if (ligadas && !erroAvaliacao) {

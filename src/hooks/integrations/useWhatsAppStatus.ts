@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { daFicha } from '@/lib/fichaDaConversa';
 import { log } from '@/lib/logger';
 import { withoutTestFixtureConnections } from '@/lib/whatsapp/sendConnection';
 
@@ -149,7 +150,8 @@ function statusIndisponivelDefinitivo(result: { data?: unknown; error?: unknown 
   return typeof ctx?.status === 'number' && STATUS_HTTP_PERMANENTES.has(ctx.status);
 }
 
-export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData {
+/** `contactId`: com a conversa aberta, nome e conexão do contato vêm da leitura conjunta dela. */
+export function useWhatsAppStatus(phone: string | undefined, contactId?: string): WhatsAppStatusData {
   const [statusMessages, setStatusMessages] = useState<WhatsAppStatusMessage[]>([]);
   const [presence, setPresence] = useState<WhatsAppPresenceInfo>({ isOnline: false, lastSeen: null, loading: true });
   const [loading, setLoading] = useState(false);
@@ -165,6 +167,12 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
   }, []);
 
   const getConnectionInfo = useCallback(async (contactPhone: string): Promise<ContactConnectionInfo> => {
+    const ficha = contactId
+      ? await daFicha(contactId, ['contacts', 'whatsapp_connections'], ['whatsapp-status', contactId], (f) =>
+        (f.phone === contactPhone && f.conexao ? { contactName: f.name, instanceName: f.conexao.instance_id } : undefined))
+      : null;
+    if (ficha) return ficha.valor;
+
     const cleanPhone = normalizeDigits(contactPhone);
 
     const contactQuery = supabase
@@ -217,7 +225,7 @@ export function useWhatsAppStatus(phone: string | undefined): WhatsAppStatusData
       contactName: contact?.name ?? null,
       instanceName: connection?.instance_id ?? null,
     };
-  }, []);
+  }, [contactId]);
 
   const fetchData = useCallback(async () => {
     if (!phone) {

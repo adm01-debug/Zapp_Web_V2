@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { NavigationService } from '@/services/navigation.service';
 import { RoleService, type AppRole } from '@/services/role.service';
-import { useAppBootstrap, userRolesQueryKey } from './useAppBootstrap';
+import { ACESSO_NOVA_TENTATIVA_MS, useAppBootstrap, userRolesQueryKey } from './useAppBootstrap';
 
 export type { AppRole };
 
@@ -40,7 +40,7 @@ export function useUserRole() {
   // único fetch e um único loading state em vez de cada um correr sua
   // própria requisição e seu próprio timer de segurança. A chave e a MESMA
   // que o useAppBootstrap hidrata.
-  const { data: roles = [], isLoading, isError: rolesLoadError, refetch } = useQuery<AppRole[]>({
+  const { data: roles = [], isLoading: rolesFetching, isLoadingError, isPending, isFetched, refetch } = useQuery<AppRole[]>({
     queryKey: userRolesQueryKey(user?.id),
     // Deriva o userId da própria queryKey em vez de "user!.id": refetch()
     // chamado manualmente ignora `enabled`, então um non-null assertion
@@ -55,7 +55,14 @@ export function useUserRole() {
     // no foco por padrão; aqui ele volta (respeitando o staleTime) e o
     // AuthProvider limpa o cache das demais consultas quando o conjunto muda.
     refetchOnWindowFocus: true,
+    // Mesma regra do boot: falha não é refeita por componente montado (ver useAppBootstrap).
+    retryOnMount: false,
+    refetchInterval: (consulta) => (consulta.state.status === 'error' ? ACESSO_NOVA_TENTATIVA_MS : false),
   });
+  // Nova tentativa depois de falha não volta a tela para "carregando", e continua contando
+  // como falha até responder: papel desconhecido nunca vira "sem papel" (fail-closed).
+  const isLoading = rolesFetching && !isFetched;
+  const rolesLoadError = isLoadingError || (isPending && isFetched);
 
   // Permissoes NOMEADAS exigidas pela navegacao (ex.: multiplix.dispatch.create)
   // que o usuario logado possui. Duas fontes, mesma resposta:

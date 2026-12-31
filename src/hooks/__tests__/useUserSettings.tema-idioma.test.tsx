@@ -50,6 +50,7 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useUserSettings } from '@/hooks/system/useUserSettings';
+import { queryClient } from '@/lib/queryClient';
 import { useTheme } from '@/hooks/ui/useTheme';
 import i18n from '@/i18n';
 
@@ -66,6 +67,7 @@ const LINHA = {
 describe('useUserSettings — tema e idioma de verdade', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    queryClient.clear();
     banco.linha = null;
     banco.resolver = null;
     banco.segurar = false;

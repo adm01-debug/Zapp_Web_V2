@@ -30,7 +30,7 @@
  * limpa os filtros quando há algum ativo — sem listener global, tudo no próprio
  * elemento com foco.
  */
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useMemo, useRef, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, ArrowRightLeft, CheckCircle2, Clock, MessageCircle, Timer } from 'lucide-react';
@@ -163,10 +163,34 @@ function detailLine(milestone: SlaMilestone): string {
   return shortDateTime(milestone.at);
 }
 
+interface ConteudoProps {
+  contactId: string;
+  period: SlaTimelinePeriod;
+  setPeriod: (period: SlaTimelinePeriod) => void;
+  kinds: Set<SlaMilestoneKind>;
+  setKinds: Dispatch<SetStateAction<Set<SlaMilestoneKind>>>;
+}
+
+/** Os filtros ficam aqui fora para sobreviver ao recolher; a leitura só roda com a seção aberta. */
 export function SlaTimelineSection({ contactId, index }: SlaTimelineSectionProps) {
-  const reduceMotion = useReducedMotion() ?? false;
   const [period, setPeriod] = useState<SlaTimelinePeriod>('all');
   const [kinds, setKinds] = useState<Set<SlaMilestoneKind>>(() => new Set());
+  return (
+    <SidebarSection
+      index={index}
+      value="sla-timeline"
+      tone="blue"
+      icon={<Timer />}
+      title="Linha do tempo de SLA"
+      subtitle="Prazos e marcos do atendimento"
+    >
+      <ConteudoDaLinhaDoTempo contactId={contactId} period={period} setPeriod={setPeriod} kinds={kinds} setKinds={setKinds} />
+    </SidebarSection>
+  );
+}
+
+function ConteudoDaLinhaDoTempo({ contactId, period, setPeriod, kinds, setKinds }: ConteudoProps) {
+  const reduceMotion = useReducedMotion() ?? false;
   const chipRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [chipIndex, setChipIndex] = useState(0);
 
@@ -250,14 +274,7 @@ export function SlaTimelineSection({ contactId, index }: SlaTimelineSectionProps
     );
 
   return (
-    <SidebarSection
-      index={index}
-      value="sla-timeline"
-      tone="blue"
-      icon={<Timer />}
-      title="Linha do tempo de SLA"
-      subtitle="Prazos e marcos do atendimento"
-    >
+    <>
       {loading ? (
         <div data-testid="sla-timeline-loading" className="space-y-2">
           {[0, 1, 2].map((i) => (
@@ -412,6 +429,6 @@ export function SlaTimelineSection({ contactId, index }: SlaTimelineSectionProps
           )}
         </div>
       )}
-    </SidebarSection>
+    </>
   );
 }

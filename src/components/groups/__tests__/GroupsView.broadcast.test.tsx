@@ -22,6 +22,7 @@ const mockOrder = vi.hoisted(() => vi.fn());
 const mockInvoke = vi.hoisted(() => vi.fn());
 const mockRpc = vi.hoisted(() => vi.fn());
 
+vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => ({ isAdmin: false, isSupervisor: false }) }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn(() => ({

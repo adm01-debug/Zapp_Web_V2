@@ -151,6 +151,7 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useGoalNotifications } from '@/hooks/analytics/useGoalNotifications';
+import { queryClient } from '@/lib/queryClient';
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 
@@ -170,6 +171,7 @@ function goal(overrides: Partial<GoalRow>): GoalRow {
 
 describe('useGoalNotifications — aviso de meta idempotente (PB-15)', () => {
   beforeEach(() => {
+    queryClient.clear();
     h.state.goals = [];
     h.state.contatos = 0;
     h.state.agentStats = null;

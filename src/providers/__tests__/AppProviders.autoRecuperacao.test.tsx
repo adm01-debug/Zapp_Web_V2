@@ -18,7 +18,8 @@
  * tentativa, por isso o teste usa timers reais e um teto generoso.
  */
 
-import { render, screen, waitFor } from '@testing-library/react';
+import { useEffect, useState } from 'react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/logger', () => ({
@@ -129,6 +130,36 @@ describe('AppProviders — o contador de recuperacao zera a cada erro resolvido'
     expect(screen.queryByText(/Falha Crítica/i)).toBeNull();
     expect(screen.getByTestId('app-vivo')).toBeInTheDocument();
   }, 60_000);
+});
+
+/** Quebra SEMPRE meio segundo depois de aparecer (o dado chega e o desenho estoura). */
+const montagens = { total: 0 };
+function QuebraDepoisDeMontar() {
+  const [quebrou, setQuebrou] = useState(false);
+  useEffect(() => {
+    montagens.total += 1;
+    const id = setTimeout(() => setQuebrou(true), 500);
+    return () => clearTimeout(id);
+  }, []);
+  if (quebrou) throw new Error('quebra depois do primeiro desenho');
+  return <div data-testid="app-vivo">app vivo</div>;
+}
+
+describe('AppProviders — erro que volta depois de cada recuperação não vira laço', () => {
+  it('em 5 minutos remonta poucas vezes e entrega a tela de recarregar', async () => {
+    vi.useFakeTimers();
+    const silencio = vi.spyOn(console, 'error').mockImplementation(() => {});
+    montagens.total = 0;
+    try {
+      render(<AppProviders><QuebraDepoisDeMontar /></AppProviders>);
+      for (let s = 0; s < 300; s += 1) await act(async () => { await vi.advanceTimersByTimeAsync(1_000); });
+      expect(montagens.total).toBeLessThanOrEqual(6);
+      expect(screen.getByText(/Falha Crítica/i)).toBeInTheDocument();
+    } finally {
+      silencio.mockRestore();
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('AppErrorBoundary — boundary externo acima do AppProviders', () => {

@@ -28,7 +28,8 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: f.rpc } }));
 
 vi.mock('@/hooks/ui/use-toast', () => ({ toast: f.toast }));
 
-vi.mock('@tanstack/react-query', () => ({
+vi.mock('@tanstack/react-query', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tanstack/react-query')>()),
   useMutation: (config: { mutationFn: unknown }) => {
     f.captured = config as NonNullable<typeof f.captured>;
     return { mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false };

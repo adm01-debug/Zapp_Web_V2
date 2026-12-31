@@ -3,6 +3,7 @@ import React from 'react';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useApplicableSLA } from '@/hooks/sla/useApplicableSLA';
+import { supabase } from '@/integrations/supabase/client';
 
 // Estado "vivo" que o mock lê na hora da query (mesmo padrão de
 // src/hooks/__tests__/useCatalogFavorites.test.ts).
@@ -62,6 +63,26 @@ function render(params: Params) {
   activeUnmount = rendered.unmount;
   return rendered;
 }
+
+describe('useApplicableSLA — uma leitura para a lista inteira', () => {
+  it('20 linhas com contatos diferentes: 1 pedido de regras, 1 de padrão, prazo de cada uma', async () => {
+    h.rules = [rule({ id: 'q1', queue_id: 'fila-1', first_response_minutes: 7 })];
+    h.configs = [{ name: 'Padrão', first_response_minutes: 15, resolution_minutes: 90 }];
+    vi.mocked(supabase.from).mockClear();
+    const queryClient = new QueryClient();
+    const wrapper = ({ children }: { children: React.ReactNode }) =>
+      React.createElement(QueryClientProvider, { client: queryClient }, children);
+    const { result, unmount } = renderHook(
+      () => Array.from({ length: 20 }, (_, i) =>
+        useApplicableSLA({ contactId: `c-${i}`, queueId: i % 2 ? 'fila-1' : 'fila-2' })),
+      { wrapper },
+    );
+    await waitFor(() => expect(result.current.every((q) => q.data)).toBe(true));
+    expect(result.current.map((q) => q.data?.firstResponseMinutes)).toEqual(Array.from({ length: 20 }, (_, i) => (i % 2 ? 7 : 15)));
+    expect(vi.mocked(supabase.from).mock.calls.map(([t]) => t).sort()).toEqual(['sla_configurations', 'sla_rules']);
+    unmount();
+  });
+});
 
 describe('useApplicableSLA — contrato da hierarquia de regras (R2-SLA-003)', () => {
   beforeEach(() => {

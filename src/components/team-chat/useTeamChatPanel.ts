@@ -15,6 +15,8 @@ import {
 // eslint-disable-next-line no-restricted-imports
 import { supabase } from '@/integrations/supabase/client';
 import { uploadTeamMedia, TEAM_CHAT_FILES_BUCKET } from '@/hooks/team-chat/uploadTeamMedia';
+import { esquecerConfiguracoes } from '@/lib/configuracoesDoUsuario';
+import { queryClient } from '@/lib/queryClient';
 import { toast } from 'sonner';
 
 const log = getLogger('TeamChatPanel');
@@ -194,7 +196,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     void supabase.from('user_settings').upsert(
       { user_id: profile.id, tts_voice_id: newVoiceId },
       { onConflict: 'user_id' },
-    );
+    ).then(() => esquecerConfiguracoes(queryClient, profile.user_id));
   }, [tts, profile]);
 
   const handleSpeedChange = useCallback((newSpeed: number) => {
@@ -203,7 +205,7 @@ export function useTeamChatPanel(conversation: TeamConversation) {
     void supabase.from('user_settings').upsert(
       { user_id: profile.id, tts_speed: newSpeed },
       { onConflict: 'user_id' },
-    );
+    ).then(() => esquecerConfiguracoes(queryClient, profile.user_id));
   }, [tts, profile]);
 
   const messages = useMemo(() => {

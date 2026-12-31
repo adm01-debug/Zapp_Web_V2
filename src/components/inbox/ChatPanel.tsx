@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, lazy, Suspense, useReducer, useCallback, useMemo, startTransition } from 'react';
 import { log } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
+import { lerPerfilDaSessao } from '@/lib/sessaoDoUsuario';
 import { createStorageObjectId, removeStoredObjectBestEffort, sanitizeStorageFileName } from '@/lib/storage_object_upload';
 import { scanFileForSecurity } from '@/services/fileSecurityScanner.service';
 import { Conversation, Message } from '@/types/chat';
@@ -149,8 +150,8 @@ function useLoggedAgentIdentity(): { identity: LoggedAgentIdentity | null; resol
         setResolved(true);
       }
       try {
-        const { data } = await supabase.from('profiles').select('name').eq('user_id', userId).maybeSingle();
-        const name = data?.name || fallbackName;
+        const perfil = await lerPerfilDaSessao(userId);
+        const name = perfil?.name || fallbackName;
         if (!cancelled && mine === seq) {
           setIdentity((prev) => (prev?.userId === userId && prev.name === name ? prev : { userId, name }));
         }
@@ -223,6 +224,9 @@ function dialogReducer(state: DialogState, action: DialogAction): DialogState {
 
 type ActiveTool = 'chatSearch' | 'objections' | 'university' | 'aiAssistant' | 'summary' | null;
 
+/** O painel só agenda; a lista de pendentes é da Agenda. */
+const SO_AGENDAR = { enabled: false } as const;
+
 export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, showDetails = false, onToggleDetails, onBack, hideHeader = false, pendingDraft, onDraftConsumed, isFavorite, onToggleFavorite, onArchiveConversation, onReopenConversation, pinnedConversations, onSelectPinned, hasOlderMessages, loadingOlderMessages, onLoadOlderMessages }: ChatPanelProps) {
   const [dialogs, dispatch] = useReducer(dialogReducer, initialDialogState);
   const openDialog = useCallback((key: DialogKey) => dispatch({ type: 'OPEN', key }), []);
@@ -263,7 +267,7 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
   const { quickReplies: dbQuickReplies, incrementUseCount } = useQuickReplies();
   const { settings, updateSettings, saveSettings } = useUserSettings();
   const { editMessage } = useEvolutionApi();
-  const { scheduleMessage } = useScheduledMessages(conversation.contact.id);
+  const { scheduleMessage } = useScheduledMessages(conversation.contact.id, SO_AGENDAR);
   const { signatureEnabled, agentName, toggleSignature, applySignature } = useMessageSignature();
   const { instanceName, initResolve, handleSendSticker, handleSendCustomEmoji, handleSendAudioMeme } = useChatMediaSending(conversation.contact.id, conversation.contact.phone);
 

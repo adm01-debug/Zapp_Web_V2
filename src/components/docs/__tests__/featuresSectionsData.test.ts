@@ -18,6 +18,7 @@ describe('featuresSectionsData — só anuncia o que existe (C-17)', () => {
   // (AIAvatarGenerator) e versionamento de registros (useVersions/VersionHistory).
   it('não lista pagamento PIX, avatar por IA nem versionamento de registros', () => {
     expect(todos).not.toContain('Mensagem de pagamento (PIX, status)');
+    expect(todos).not.toContain('Mensagem de pagamento');
     expect(todos).not.toContain('Gerador de avatar por IA');
     expect(todos).not.toContain('Versionamento de registros');
   });

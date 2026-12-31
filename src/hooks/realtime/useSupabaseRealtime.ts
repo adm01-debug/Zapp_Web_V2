@@ -16,7 +16,7 @@ interface RealtimeConfig<T extends { [key: string]: any }> {
   /**
    * Disparado quando o canal volta a receber eventos: SUBSCRIBED logo apos
    * CHANNEL_ERROR/TIMED_OUT/CLOSED, evento `online` da janela ou retorno de
-   * foco (`visibilitychange` para `visible`). O consumidor revalida o que
+   * foco (`visibilitychange` para `visible`) depois de 60 s escondida. O consumidor revalida o que
    * ficou obsoleto durante a queda (mensagens da conversa ativa, lista de
    * conversas). Rajada de gatilhos fica limitada a uma chamada a cada
    * RECONNECT_THROTTLE_MS por callback.
@@ -48,6 +48,11 @@ const CHANNEL_RELEASE_GRACE_MS = 250;
 // chega dentro da janela (ex.: aba acorda antes do socket ficar SUBSCRIBED), uma
 // chamada final e agendada para o fim da janela — sem acumular timers.
 const RECONNECT_THROTTLE_MS = 5_000;
+// Aba escondida por pouco tempo continua recebendo os eventos (o navegador só atrasa os
+// timers): voltar dela não é reconexão. Sem este piso, alternar entre janelas recarregava
+// contatos, mensagens e contadores a cada volta. Queda de verdade segue coberta pelo
+// SUBSCRIBED que vem depois do erro e pelo evento `online`.
+const HIDDEN_REVALIDATE_AFTER_MS = 60_000;
 
 interface ReconnectThrottleState {
   lastRunAt: number | null;
@@ -272,7 +277,7 @@ export function useSupabaseRealtime<T extends { [key: string]: any }>(config: Re
     }
   }, [enabled, channelName, schema, table, filter, handlePayload, hasReconnect, triggerReconnect]);
 
-  // Rede de volta e aba voltando ao foco sao sinais que os navegadores dao sem
+  // Rede de volta e aba voltando ao foco (depois de um bom tempo escondida) sao sinais que os navegadores dao sem
   // um novo SUBSCRIBED. Ambos revalidam, mas passam pelo mesmo limite para nao
   // somar com o SUBSCRIBED e gerar rajada de buscas.
   useEffect(() => {
@@ -280,8 +285,12 @@ export function useSupabaseRealtime<T extends { [key: string]: any }>(config: Re
     if (typeof window === 'undefined') return;
 
     const handleOnline = () => triggerReconnect();
+    let hiddenAt: number | null = null;
     const handleVisibilityChange = () => {
-      if (typeof document !== 'undefined' && document.visibilityState === 'visible') triggerReconnect();
+      if (document.visibilityState !== 'visible') { hiddenAt = Date.now(); return; }
+      const wasBriefly = hiddenAt !== null && Date.now() - hiddenAt < HIDDEN_REVALIDATE_AFTER_MS;
+      hiddenAt = null;
+      if (!wasBriefly) triggerReconnect();
     };
 
     window.addEventListener('online', handleOnline);
