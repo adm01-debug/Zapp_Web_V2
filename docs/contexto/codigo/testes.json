@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 3230,
+ "total": 3231,
  "por_tipo": {
   "contrato": 125,
   "e2e": 86,
   "pytest": 4,
   "qa": 10,
-  "unit": 2912
+  "unit": 2913
  },
  "onde_ficam": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 276
+   "arquivos": 277
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1194,6 +1194,15 @@
    "linhas": 720,
    "testa": [],
    "casos": 24
+  },
+  {
+   "arquivo": "scripts/ci/db-migrate-alvo-mais-antiga.unit.mjs",
+   "tipo": "unit",
+   "linhas": 361,
+   "testa": [
+    "scripts/db-audit/dry-run-plan.mjs"
+   ],
+   "casos": 16
   },
   {
    "arquivo": "scripts/ci/db-migrate-contratos.unit.mjs",
@@ -29556,7 +29565,7 @@
   "scripts/db-audit/consolidar-veredito.mjs": 1,
   "scripts/db-audit/database-identity.mjs": 4,
   "scripts/db-audit/drift-explicado.mjs": 1,
-  "scripts/db-audit/dry-run-plan.mjs": 1,
+  "scripts/db-audit/dry-run-plan.mjs": 2,
   "scripts/db-audit/export-targeted-ledger-evidence.mjs": 1,
   "scripts/db-audit/extrair-consulta-ledger.mjs": 1,
   "scripts/db-audit/list-destructive.mjs": 1,
