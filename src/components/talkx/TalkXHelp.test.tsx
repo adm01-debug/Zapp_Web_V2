@@ -1,87 +1,63 @@
-import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const h = vi.hoisted(() => ({
-  rpc: vi.fn(),
-  insert: vi.fn(),
-}));
+const h = vi.hoisted(() => ({ insert: vi.fn() }));
 
-vi.mock('@/lib/supabaseHelpers', () => {
-  const supabaseMock = {
-    rpc(this: unknown, ...args: unknown[]) {
-      if (this !== supabaseMock) throw new Error('supabase.rpc perdeu o receptor (this)');
-      return h.rpc(...args);
-    },
-  };
-  return {
-    fromTable: () => ({ insert: h.insert }),
-    supabase: supabaseMock,
-  };
-});
-
-vi.mock('./help/talkxHelpIndex', () => ({
-  loadTalkXHelpDocs: () => Promise.resolve([]),
-  findHelpDoc: () => null,
+vi.mock('@/lib/supabaseHelpers', () => ({
+  fromTable: () => ({ insert: h.insert }),
+  supabase: { rpc: vi.fn() },
 }));
 
 import { TalkXHelp } from './TalkXHelp';
 import { recordTalkXHelpView } from './help/recordTalkXHelpView';
+import type { TalkXHelpDoc } from './help/talkxHelpIndex';
+import type { TalkXHelpTopTopic } from './help/talkxTopTopics';
 
-function renderHelp(props: React.ComponentProps<typeof TalkXHelp> = {}) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
-    <QueryClientProvider client={client}>
-      <TalkXHelp {...props} />
-    </QueryClientProvider>,
-  );
-}
+const doc = (id: string, title: string) => ({ id, title }) as TalkXHelpDoc;
+const lido = (article_id: string, views: number): TalkXHelpTopTopic => ({ article_id, views, unique_viewers: 1 });
 
-describe('TalkXHelp (N-135)', () => {
+describe('TalkXHelp — Mais vistos (N-135)', () => {
   beforeEach(() => {
-    h.rpc.mockReset();
     h.insert.mockReset();
     h.insert.mockResolvedValue({ error: null });
   });
 
-  it('lista os mais vistos sem expor usuário e abre o artigo', async () => {
-    h.rpc.mockResolvedValue({
-      data: [{ article_id: 'campanhas/criar', views: 3, unique_viewers: 2 }],
-      error: null,
-    });
+  it('lista título e contagem, abre o artigo e não grava leitura no clique', () => {
     const onOpen = vi.fn();
-    renderHelp({ days: 7, onOpenArticle: onOpen });
+    const criar = doc('campanhas/criar', 'Criar campanha');
+    render(<TalkXHelp top={[lido('campanhas/criar', 3)]} docs={[criar]} onOpenArticle={onOpen} />);
 
-    const button = await screen.findByRole('button', { name: 'campanhas/criar' });
-    expect(h.rpc).toHaveBeenCalledWith('talkx_help_top_topics', { p_days: 7 });
+    const botao = screen.getByRole('button', { name: /Criar campanha/ });
     expect(screen.getByText('3 visualizações')).toBeTruthy();
-    expect(screen.queryByText(/unique_viewers/)).toBeNull();
-    fireEvent.click(button);
-    expect(onOpen).toHaveBeenCalledWith('campanhas/criar');
-    await waitFor(() => expect(h.insert).toHaveBeenCalledWith({ article_id: 'campanhas/criar' }));
+    fireEvent.click(botao);
+    expect(onOpen).toHaveBeenCalledWith(criar);
+    // Quem grava é a TalkXHelpCenter, no artigo ativo; gravar aqui contaria em dobro.
+    expect(h.insert).not.toHaveBeenCalled();
   });
 
-  it('mostra estado vazio e erro', async () => {
-    h.rpc.mockResolvedValueOnce({ data: [], error: null });
-    const { unmount } = renderHelp();
-    expect(await screen.findByText('Ainda não há visualizações.')).toBeTruthy();
-    unmount();
+  it('mostra no máximo 5 e pula artigo que saiu do índice sem perder lugar', () => {
+    const docs = [1, 2, 3, 4, 5, 6].map((n) => doc(`t/a${n}`, `Artigo ${n}`));
+    const top = [lido('t/removido', 99), ...docs.map((d, i) => lido(d.id, 10 - i))];
+    render(<TalkXHelp top={top} docs={docs} onOpenArticle={vi.fn()} />);
 
-    h.rpc.mockResolvedValueOnce({ data: null, error: { message: 'boom' } });
-    renderHelp();
-    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(screen.getAllByRole('button')).toHaveLength(5);
+    expect(screen.queryByText(/removido/)).toBeNull();
+    expect(screen.getByText('Artigo 5')).toBeTruthy();
+  });
+
+  it('sem leitura registrada a seção não aparece', () => {
+    const { container } = render(<TalkXHelp top={[]} docs={[doc('t/a', 'A')]} onOpenArticle={vi.fn()} />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('recordTalkXHelpView grava só o article_id e não lança em erro', async () => {
-    h.insert.mockResolvedValueOnce({ error: null });
     await recordTalkXHelpView('lgpd/optout');
     expect(h.insert).toHaveBeenCalledWith({ article_id: 'lgpd/optout' });
 
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     h.insert.mockResolvedValueOnce({ error: { message: 'rls' } });
     await expect(recordTalkXHelpView('x')).resolves.toBeUndefined();
-    await waitFor(() => expect(warn).toHaveBeenCalled());
+    expect(warn).toHaveBeenCalled();
     warn.mockRestore();
   });
 });

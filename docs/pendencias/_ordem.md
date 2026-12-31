@@ -452,7 +452,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 430. [EN-025](<lista-sa-por-pa-gina-no-servidor-en025.md>) — Lista só por página no servidor · **P2** · IMPLEMENTADO (card, 10/12/2026)
 431. [OTH-005](<lista-sa-por-pa-gina-no-servidor-oth005.md>) — Lista só por página no servidor · **P2** · IMPLEMENTADO (card, 10/12/2026)
 432. [ES-04](<matriz-de-permissa-es-com-atendente-real-es04.md>) — Matriz de permissões com atendente real · **P2** · PARCIAL
-433. [W4-1](<inlinar-predicado-de-visibilidade-no-search-cont-w41.md>) — Inlinar predicado de visibilidade no search_contacts · **P2** · PARCIAL
+433. [W4-1](<inlinar-predicado-de-visibilidade-no-search-cont-w41.md>) — Inlinar predicado de visibilidade no search_contacts · **P2** · IMPLEMENTADO
 434. [CT-69](<contraste-dos-badges-novo-top-promo-a-4-5-1-ct69.md>) — Contraste dos badges Novo/Top/Promo ≥ 4,5:1 · **P2** · IMPLEMENTADO (01/12/2026)
 435. [CT-73](<payload-de-list-products-30-kb-por-pa-gina-ct73.md>) — Payload de list_products < 30 KB por página · **P2** · IMPLEMENTADO (card, 10/12/2026)
 436. [CT-74](<lighthouse-a-90-e-cls-0-05-ct74.md>) — Lighthouse ≥ 90 e CLS < 0,05 · **P2** · PARCIAL

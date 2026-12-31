@@ -48,7 +48,7 @@ N40 + gravação dos vídeos
   (insert próprio, leitura só do dono) e RPC `talkx_help_top_topics(p_days)`
   (`SECURITY DEFINER`, devolve apenas `article_id`, `views` e `unique_viewers`).
 - `help/talkxTopTopics.ts` (novo): fonte única do ranking ? `fetchTalkXTopTopics`,
-  `talkXTopTopicsQueryKey` e `rankHelpTopicsByViews`, com as constantes da etapa
+  `rankHelpTopicsByViews`, com as constantes da etapa
   (`TALKX_TOP_TOPICS_DAYS = 90`, `TALKX_TOP_TOPICS_MIN_VIEWS = 30`).
 - `help/TalkXHelpCenter.tsx`: todo artigo aberto grava uma linha em
   `talkx_help_views` (vale também para link direto e anterior/próximo), e a grade
@@ -61,8 +61,9 @@ N40 + gravação dos vídeos
   casos novos em `help/__tests__/TalkXHelpCenter.test.tsx` (grava visualização ao
   abrir; "Tópicos" com 29 leituras; "mais buscados" com 30+; RPC fora do ar não
   quebra a tela).
-- `TalkXHelp.tsx` (diálogo antigo, fora do ciclo de vida desde a X189) foi mantido
-  e passou a usar o mesmo fetcher ? a tela roteada é quem entrega o recurso.
+- `TalkXHelp.tsx` mostra a lista **"Mais vistos"** (até 5 artigos com contagem) no
+  topo da Ajuda desde 31/12/2026. Essa ligação era da PR #3897, da qual a #3934
+  dependia, e que nunca entrou na `main`.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: BLOQUEADO

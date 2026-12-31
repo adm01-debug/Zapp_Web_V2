@@ -203,6 +203,27 @@ describe('Ajuda do Talk X - ranking de topicos e registro de leitura (X191/N-135
     expect(screen.queryByText(/fantasma/i)).toBeNull();
   });
 
+  it('"Mais vistos" abre o artigo pela lista e grava uma unica leitura', async () => {
+    supabaseMock.rpc.mockResolvedValue({
+      data: [
+        { article_id: 'segmentacao-crm-360/segmentos', views: 4, unique_viewers: 2 },
+        { article_id: 'topico-inexistente/artigo-fantasma', views: 9, unique_viewers: 1 },
+      ],
+      error: null,
+    });
+
+    await openHelp();
+
+    const lista = await screen.findByRole('region', { name: 'Artigos mais vistos' });
+    expect(within(lista).getAllByRole('button')).toHaveLength(1);
+    expect(within(lista).getByText('4 visualizações')).toBeTruthy();
+    fireEvent.click(within(lista).getByRole('button', { name: /Segmentos de contatos/ }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Segmentos de contatos' })).toBeTruthy();
+    await waitFor(() => expect(supabaseMock.insert).toHaveBeenCalledTimes(1));
+    expect(supabaseMock.insert).toHaveBeenCalledWith({ article_id: 'segmentacao-crm-360/segmentos' });
+  });
+
   it('com a RPC fora do ar a tela continua util e sem ranking', async () => {
     supabaseMock.rpc.mockRejectedValue(new Error('rpc fora do ar'));
 
@@ -210,5 +231,6 @@ describe('Ajuda do Talk X - ranking de topicos e registro de leitura (X191/N-135
     expect(input).toBeTruthy();
     expect(screen.getByText('Guias recomendados')).toBeTruthy();
     expect(screen.queryByText(/mais buscados/i)).toBeNull();
+    expect(screen.queryByText('Mais vistos')).toBeNull();
   });
 });

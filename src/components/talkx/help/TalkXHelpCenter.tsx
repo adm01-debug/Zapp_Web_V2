@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, ChevronRight, HelpCircle, Rocket, Search } from 'l
 import { cn } from '@/lib/utils';
 
 import { IconTile } from '../kit/primitives';
+import { TalkXHelp } from '../TalkXHelp';
 import { TalkXHelpArticle, TalkXHelpRow } from './TalkXHelpArticle';
 import {
   HELP_ALL_TOPICS,
@@ -398,6 +399,8 @@ export function TalkXHelpCenter({ route, onRouteChange, onClose }: TalkXHelpCent
 
           {!search.isSearching && !topicList && (
             <>
+              <TalkXHelp top={topTopics} docs={list} onOpenArticle={openArticle} />
+
               <section className="space-y-3">
                 <div className="flex items-end justify-between gap-3">
                   <div>
