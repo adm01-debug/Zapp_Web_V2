@@ -19,6 +19,8 @@ e-mail ao cliente ou mudança de estágio no CRM por causa deste sinal.
 
 1. `supabase/functions/whatsapp-webhook/index.ts` — no laço de entrada de mensagem, **depois**
    de `ingest_inbound_message` gravar a mensagem com sucesso.
+   Pela Evolution (o caminho de produção), quem chama é `supabase/functions/evolution-webhook/index.ts`,
+   via `sinalizarPodeFechar`, também depois de a mensagem estar gravada.
 2. `supabase/functions/_shared/pode-fechar.ts` (`detectarPodeFechar`) classifica o texto do
    cliente. Sem gatilho, nada acontece.
 3. Havendo gatilho, `publicarSinalPodeFechar` monta e chama **`eventos_publicar`** do kit uma

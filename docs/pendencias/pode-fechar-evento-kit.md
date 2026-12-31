@@ -1,6 +1,7 @@
 # "Pode fechar" do cliente -> evento do kit de eventos
 
-- **Estado**: PARCIAL — código pronto e testado; falta o registro do tipo no kit (outro repo).
+- **Estado**: PARCIAL — detecção ligada à Evolution em 31/12/2026; falta configurar a entrega ao
+  Champions (endereço em `evento_destinos.url` e segredo `PROMO_EVENTOS_CHAMPIONS`), decisão do dono.
 - **Prioridade**: P2
 - **Origem**: TAREFA do coordenador (mural 14/12/2026, linha 110) + K7 do manual; REPROVADO do
   coordenador em 15/12/2026 sobre a primeira versão.
@@ -75,3 +76,18 @@ erro na entrega do destino.
 
 Sem destino ativo o publish grava `sem_destino` em `evento_publicacao_falha` e a falha aparece em
 `evento_fila_saude` — o fato nao se perde.
+
+## 31/12/2026 — por que nenhum sinal tinha saído
+
+Conferido em produção (só leitura): `pode_fechar_sinais`, `outbox` e `evento_publicacao_falha`
+vazias, enquanto 18 mensagens de clientes de novembro e dezembro traziam a expressão.
+
+1. **Webhook errado.** A detecção estava só no `whatsapp-webhook` (Meta). Toda mensagem de produção
+   entra pelo `evolution-webhook`. Corrigido: ele chama `sinalizarPodeFechar`
+   (`_shared/pode-fechar.ts`) depois de gravar a mensagem, só para texto recebido em conversa
+   individual e com até 3 dias. As mensagens antigas não foram reprocessadas.
+2. **Entrega sem configuração.** O destino `champions` está ativo e assina o tipo, mas sem `url`, e o
+   segredo `PROMO_EVENTOS_CHAMPIONS` não existe nas edges. Até configurar, o sinal fica na trilha e
+   na fila, sem virar tarefa do vendedor.
+
+O registro do contrato no kit, que este cartão dava como pendente, já estava feito (0.19.8).

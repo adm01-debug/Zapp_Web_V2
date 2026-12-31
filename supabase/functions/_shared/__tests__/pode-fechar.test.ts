@@ -8,10 +8,12 @@ import {
   type ChamarEventosPublicar,
   chaveDeNegocio,
   detectarPodeFechar,
+  IDADE_MAXIMA_MS,
   montarPublicacao,
   normalizarTexto,
   ORIGEM_EVENTO,
   publicarSinalPodeFechar,
+  sinalizarPodeFechar,
   type SinalPodeFechar,
   TIPO_EVENTO,
   VERSAO_EVENTO,
@@ -189,4 +191,116 @@ Deno.test("excecao no transporte tambem vira falhou", async () => {
   const r = await publicarSinalPodeFechar(sinal(), "pode_fechar", chamar);
   assertEquals(r.status, "falhou");
   assertEquals(r.motivo, "network down");
+});
+
+// ---------------------------------------------------------------------------
+// Entrada pela Evolution: e por ela que chegam as mensagens em producao.
+// ---------------------------------------------------------------------------
+const AGORA = Date.parse("2026-12-31T12:00:00.000Z");
+
+function bancoFalso(opcoes: {
+  mensagem?: Record<string, unknown> | null;
+  publicar?: { data: unknown; error: { message: string } | null };
+} = {}) {
+  const chamadas: { tabela: string; filtros: Record<string, unknown> }[] = [];
+  const publicacoes: Record<string, unknown>[] = [];
+  const trilha: { linha: Record<string, unknown>; opcoes: unknown }[] = [];
+  const mensagem = opcoes.mensagem === undefined
+    ? {
+      id: MENSAGEM_ID,
+      contact_id: CONTATO_ID,
+      whatsapp_connection_id: CONEXAO_ID,
+      created_at: "2026-12-31T11:59:00+00:00",
+    }
+    : opcoes.mensagem;
+  const db = {
+    from: (tabela: string) => {
+      const filtros: Record<string, unknown> = {};
+      const consulta = {
+        select: () => consulta,
+        eq: (coluna: string, valor: unknown) => {
+          filtros[coluna] = valor;
+          return consulta;
+        },
+        maybeSingle: () => {
+          chamadas.push({ tabela, filtros });
+          return Promise.resolve({
+            data: tabela === "messages" ? mensagem : { phone: "5511900000000" },
+            error: null,
+          });
+        },
+        upsert: (linha: Record<string, unknown>, opcoesUpsert: unknown) => {
+          trilha.push({ linha, opcoes: opcoesUpsert });
+          return Promise.resolve({ error: null });
+        },
+      };
+      return consulta;
+    },
+    rpc: (nome: string, args: Record<string, unknown>) => {
+      publicacoes.push({ nome, ...args });
+      return Promise.resolve(
+        opcoes.publicar ?? { data: "eeeeeeee-0000-4000-8000-000000000001", error: null },
+      );
+    },
+  };
+  return { db, chamadas, publicacoes, trilha };
+}
+
+Deno.test("evolution: publica com os ids internos da mensagem gravada e grava a trilha", async () => {
+  const { db, chamadas, publicacoes, trilha } = bancoFalso();
+  const resultado = await sinalizarPodeFechar(db, "3EB0PODE", "Pode fechar!", AGORA);
+  assertEquals(resultado?.status, "publicado");
+  assertEquals(chamadas[0], {
+    tabela: "messages",
+    filtros: { external_id: "3EB0PODE", sender: "contact" },
+  });
+  assertEquals(publicacoes.length, 1);
+  assertEquals(publicacoes[0].p_chave_unica, `sinal:${MENSAGEM_ID}`);
+  assertEquals(publicacoes[0].p_ids, {
+    zapp_mensagem_id: MENSAGEM_ID,
+    zapp_conversa_id: CONTATO_ID,
+    zapp_conexao_id: CONEXAO_ID,
+  });
+  assertEquals(trilha.length, 1);
+  assertEquals(trilha[0].linha.external_id, "3EB0PODE");
+  assertEquals(trilha[0].linha.status, "publicado");
+  assertEquals(trilha[0].opcoes, { onConflict: "external_id", ignoreDuplicates: true });
+});
+
+Deno.test("evolution: mensagem comum nao consulta o banco", async () => {
+  const { db, chamadas, publicacoes } = bancoFalso();
+  assertEquals(await sinalizarPodeFechar(db, "3EB0OI", "Bom dia, tudo bem?", AGORA), null);
+  assertEquals(await sinalizarPodeFechar(db, "3EB0NADA", null, AGORA), null);
+  assertEquals(chamadas.length + publicacoes.length, 0);
+});
+
+Deno.test("evolution: grupo (sem linha gravada) e mensagem antiga nao viram sinal", async () => {
+  const grupo = bancoFalso({ mensagem: null });
+  assertEquals(await sinalizarPodeFechar(grupo.db, "3EB0GRUPO", "pode fechar", AGORA), null);
+  const antiga = bancoFalso({
+    mensagem: {
+      id: MENSAGEM_ID,
+      contact_id: CONTATO_ID,
+      whatsapp_connection_id: CONEXAO_ID,
+      created_at: new Date(AGORA - IDADE_MAXIMA_MS - 1000).toISOString(),
+    },
+  });
+  assertEquals(await sinalizarPodeFechar(antiga.db, "3EB0VELHA", "pode fechar", AGORA), null);
+  assertEquals(grupo.publicacoes.length + antiga.publicacoes.length, 0);
+  assertEquals(grupo.trilha.length + antiga.trilha.length, 0);
+});
+
+Deno.test("evolution: falha do kit fica na trilha e nunca derruba o webhook", async () => {
+  const recusado = bancoFalso({ publicar: { data: null, error: { message: "kit fora" } } });
+  const resultado = await sinalizarPodeFechar(recusado.db, "3EB0FALHA", "pode fechar", AGORA);
+  assertEquals(resultado?.status, "falhou");
+  assertEquals(recusado.trilha[0].linha.motivo, "kit fora");
+  const quebrado = { from: () => { throw new Error("banco fora"); }, rpc: () => Promise.resolve({}) };
+  assertEquals((await sinalizarPodeFechar(quebrado, "3EB0QUEDA", "pode fechar", AGORA))?.status, "falhou");
+});
+
+Deno.test("evolution-webhook: a mensagem recebida passa pelo detector", async () => {
+  const fonte = await Deno.readTextFile(new URL("../../evolution-webhook/index.ts", import.meta.url));
+  const recebimento = fonte.slice(fonte.indexOf("await handleIncomingMessage("), fonte.indexOf("-> handleOutgoingWhatsAppMessage"));
+  assertEquals(recebimento.includes("sinalizarPodeFechar(db, externalId, recebida.content)"), true);
 });
