@@ -251,7 +251,7 @@ jobs:
           fi
           echo "later_versions=${LATER_VERSIONS:-}" >> "$GITHUB_OUTPUT"
           echo "target_name=$TARGET_NAME" >> "$GITHUB_OUTPUT"
-            echo "OK: estado da migration alvo confirmado: version=$TARGET_VERSION needs_apply=$NEEDS_APPLY"
+          echo "OK: estado da migration alvo confirmado: version=$TARGET_VERSION needs_apply=$NEEDS_APPLY"
 
       - name: Isolar o alvo no checkout (tirar as versions posteriores de supabase/migrations)
         if: steps.preflight.outputs.needs_apply == 'true' && steps.preflight.outputs.apply_bundle == 'false'

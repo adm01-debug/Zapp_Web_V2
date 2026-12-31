@@ -210,7 +210,6 @@ exit 0
     };
     const r1 = rodar('preflight.sh');
     const saida = readFileSync(output, 'utf8');
-    if (process.env.DEBUGX) writeFileSync('/tmp/debugx.log', 'OUT=' + saida + String.fromCharCode(10) + 'DIR=' + dir + String.fromCharCode(10));
     const later = (/^later_versions=(.*)$/m.exec(saida) || [])[1] || '';
     if (r1.codigo !== 0) return { codigo: r1.codigo, stdout: r1.stdout, saida, later, visto: null, pushArgs: null, dryViu: null, paridade: null };
     const r2 = rodar('isolar.sh', { ALVO_VERSION: String(target), LATER_VERSIONS: later });
@@ -246,7 +245,7 @@ exit 0
     return { codigo: r2.codigo, stdout: r2.stdout, saida, later, visto, pushArgs, dryViu, paridade };
   } finally {
     for (const f of ['/tmp/versions-posteriores-movidas', '/tmp/missing-apos-isolar']) rmSync(f, { force: true });
-    if (process.env.MANTER) { writeFileSync('/tmp/manter-dir.txt', dir); } else rmSync(dir, { recursive: true, force: true });
+    rmSync(dir, { recursive: true, force: true });
   }
 }
 
@@ -276,14 +275,38 @@ test('paridade: aceita como ausentes so as versions de later_versions', () => {
 });
 
 test('paridade: ausente fora de later_versions continua sendo drift', () => {
-  // 20261230000000 esta no checkout e nao esta no ledger: nao e later_versions,
-  // entao a copia mantem o arquivo e o drift acusa.
-  const local = ['20261229000000', '20261229113000', '20261229130000', '20261230000000'];
-  const r = executarIsolamento({ target: '20261229113000', local, remoto });
-  assert.equal(r.codigo, 0, r.stdout);
-  assert.match(r.paridade?.copiaTem || '', /20261230000000_teste\.sql/);
-  assert.notEqual(r.paridade?.codigo, 0, `drift deveria falhar: ${r.paridade?.stdout}`);
-  assert.match(r.paridade?.stdout || '', /20261230000000 \| /);
+  // O passo de paridade e' a ultima barreira: se um arquivo fora de
+  // later_versions estiver no checkout e nao no ledger, a copia o mantem e o
+  // drift acusa. Exercita o passo isolado com um psql falso que devolve o
+  // ledger remoto (sem 20261230000000).
+  const dir = mkdtempSync(join(tmpdir(), 'paridade-drift-'));
+  try {
+    execFileSync('git', ['init', '-q'], { cwd: dir });
+    mkdirSync(join(dir, 'supabase/migrations'), { recursive: true });
+    for (const v of ['20261229000000', '20261229113000', '20261229130000', '20261230000000']) {
+      writeFileSync(join(dir, `supabase/migrations/${v}_teste.sql`), `-- ${v}\nSELECT 1;\n`);
+    }
+    cpSync(join(repo, 'scripts/db-audit'), join(dir, 'scripts/db-audit'), { recursive: true, filter: (f) => !f.endsWith('node_modules') });
+    writeFileSync(join(dir, 'scripts/db-audit/migration-evidence.json'), JSON.stringify({ schema_version: 2, exceptions: [] }));
+    writeFileSync(join(dir, 'paridade.sh'), stepDoWorkflow('Provar paridade integral apos aplicacao'));
+    const psqlFake = join(dir, 'psql-fake');
+    writeFileSync(psqlFake, `#!/bin/sh\nfor v in 20261229000000 20261229113000 20261229130000; do printf '{"version":"%s","name":"%s_teste","statements":null}\\n' "$v" "$v"; done\nexit 0\n`, { mode: 0o755 });
+    let r;
+    try {
+      const stdout = execFileSync('bash', ['-c', 'set -euo pipefail; bash paridade.sh'], {
+        cwd: dir, encoding: 'utf8',
+        env: { ...process.env, ALVO_VERSION: '20261229113000', LATER_VERSIONS: '20261229130000', DESTINO_URL: 'postgres://fake@fake/fake', PSQL_BIN: psqlFake, LEDGER_RETRY_DELAYS_MS: '' },
+      });
+      r = { codigo: 0, stdout };
+    } catch (e) { r = { codigo: e.status, stdout: String(e.stdout) + String(e.stderr) }; }
+    const copia = execFileSync('bash', ['-c', 'ls /tmp/paridade-migrations/supabase/migrations/*.sql | xargs -n1 basename | sort'], { encoding: 'utf8' });
+    assert.match(copia, /20261230000000_teste\.sql/);
+    assert.doesNotMatch(copia, /20261229130000_teste\.sql/);
+    assert.notEqual(r.codigo, 0, `drift deveria falhar: ${r.stdout}`);
+    assert.match(r.stdout, /20261230000000 \| /);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('1 ausente e o alvo -> nada a mover e push ve so o alvo', () => {
