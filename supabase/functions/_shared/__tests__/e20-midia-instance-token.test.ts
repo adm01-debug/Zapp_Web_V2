@@ -65,6 +65,10 @@ function setupEnv() {
   Deno.env.set("EVOLUTION_API_KEY", "key-global");
   Deno.env.set("EVOLUTION_INSTANCE_NAME", "conexao");
   Deno.env.delete("EVOLUTION_API_FLAVOR"); // sem flavor → modo v2 (sem tradutor)
+  // O fallback de transição (credencial da instância padrão) vem do ambiente do
+  // runner: sem apagar, a conexão do 2º caso "acha" um token e a prova do
+  // fechamento vira falsa quando outro arquivo de teste já exportou a variável.
+  Deno.env.delete("EVOLUTION_INSTANCE_TOKEN");
 }
 setupEnv();
 
@@ -73,6 +77,9 @@ function restore() {
   // O resolvedor cacheia o token por isolate: sem o reset, um teste veria o
   // token do outro e a prova do "sem token" seria falsa.
   resetInstanceTokenCache();
+  // O ambiente também é do isolate inteiro: devolver ao estado do arquivo
+  // impede que este teste vaze variável para os seguintes.
+  setupEnv();
 }
 
 Deno.test("E20: getBase64 de mídia usa o token da conexão, não a key global", async () => {
