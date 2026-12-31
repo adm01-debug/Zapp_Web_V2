@@ -8,7 +8,7 @@
  * tinha chamador.
  */
 import { useMemo, useState } from 'react';
-import { AlertCircle, RefreshCw, ShieldAlert, Trash2 } from 'lucide-react';
+import { AlertCircle, RefreshCw, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   AlertDialog,
@@ -25,7 +25,6 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ExcluirDepartamentoDialog } from './ExcluirDepartamentoDialog';
 import {
   departamentoPrecisaDeAtencao,
   useVisaoGeralDeDepartamentos,
@@ -67,7 +66,6 @@ export function DepartamentosTab() {
   const [aDesativar, setADesativar] = useState<DepartamentoVisaoGeral | null>(null);
   const [termo, setTermo] = useState('');
   const [soPendencias, setSoPendencias] = useState(false);
-  const [paraExcluir, setParaExcluir] = useState<DepartamentoVisaoGeral | null>(null);
 
   const visiveis = useMemo(() => {
     const busca = termo.trim().toLowerCase();
@@ -193,34 +191,12 @@ export function DepartamentosTab() {
                 >
                   {departamento.is_active === true ? 'Desativar' : 'Reativar'}
                 </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="ml-1"
-                  aria-label={`Excluir ${departamento.name ?? 'departamento sem nome'}`}
-                  onClick={() => setParaExcluir(departamento)}
-                >
-                  <Trash2 className="h-4 w-4 text-destructive" />
-                </Button>
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
 
-      <ExcluirDepartamentoDialog
-        departamento={paraExcluir}
-        destinos={departamentos.filter((d) => d.department_id !== paraExcluir?.department_id)}
-        onFechar={() => setParaExcluir(null)}
-        onExcluido={(resumo) => {
-          const movidos = resumo.membrosMovidos > 0 || resumo.conversasMovidas > 0
-            ? ` ${resumo.membrosMovidos} pessoa(s) e ${resumo.conversasMovidas} conversa(s) foram movidas.`
-            : '';
-          toast.success(`Departamento "${resumo.nome ?? 'sem nome'}" excluído.${movidos}`);
-          void recarregar();
-        }}
-        onErro={(mensagem) => toast.error(mensagem)}
-      />
       <AlertDialog open={aDesativar !== null} onOpenChange={(aberto) => { if (!aberto) setADesativar(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>

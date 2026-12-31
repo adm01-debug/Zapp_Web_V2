@@ -22,6 +22,7 @@ import type { KeyboardEvent as TecladoBanner } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { AlertTriangle, Check, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useRelogio } from '@/hooks/ui/useRelogio';
 import { Button } from '@/components/ui/button';
 import { zappMotion } from '@/lib/motion';
 import { toast } from '@/hooks/ui/use-toast';
@@ -68,7 +69,9 @@ const porHorario = (a: Message, b: Message) => (a.created_at ?? '').localeCompar
 
 export function SendErrorBanner({ messages, onSendMessage, myProfileId, className }: SendErrorBannerProps) {
   const reduzido = useReducedMotion();
-  const agora = useMemo(() => Date.now(), [messages]);
+  // A idade da falha depende do relogio: a hora vem do hook (fonte externa),
+  // nao de Date.now() no render, e reagenda sozinha a cada minuto.
+  const agora = useRelogio()();
   // E028: só as falhas do PRÓPRIO atendente. Antes entrava a falha de qualquer
   // um e "Enviar de novo" disparava o texto alheio para o cliente. Sem perfil
   // conhecido a lista fica vazia (não mostra nada) — melhor nada do que errado.

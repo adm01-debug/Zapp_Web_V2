@@ -30,6 +30,7 @@ import { AdminAuditTable } from './AdminAuditTable';
 import { VoipRamalField } from './VoipRamalField';
 import { SectionErrorBoundary } from '@/components/ui/section-error-boundary';
 import { CronJobsTab } from './CronJobsTab';
+import { useRelogio } from '@/hooks/ui/useRelogio';
 import { AiKillSwitchTab } from './AiKillSwitchTab';
 import { IdentidadesTab } from './IdentidadesTab';
 import { DepartamentosTab } from './DepartamentosTab';
@@ -94,8 +95,11 @@ export function AdminView() {
   // E032: a primeira acao administrativa sensivel da janela pede a senha; ate
   // 10 minutos depois (validade da prova no servidor) as proximas passam direto.
   const [identidadeConfirmadaEm, setIdentidadeConfirmadaEm] = useState<number | null>(null);
+  // A validade depende do relogio: a hora vem do hook (fonte externa) e o estado
+  // e derivado dela, sem ler Date.now() no render nem setState dentro de efeito.
+  const agora = useRelogio()();
   const identidadeConfirmada =
-    identidadeConfirmadaEm !== null && Date.now() - identidadeConfirmadaEm < IDENTIDADE_VALIDADE_MS;
+    identidadeConfirmadaEm !== null && agora - identidadeConfirmadaEm < IDENTIDADE_VALIDADE_MS;
 
   const {
     users, auditLogs, auditTotal, loading, error, fetchData,
