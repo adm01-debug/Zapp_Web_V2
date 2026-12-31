@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fc0a5a9833eb3f941e5ecc4e3de9d65427a50171",
+  "sha": "0a75caa78d0994733c5d88c27bce08238ed1045c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-31 14:43 UTC",
-  "files_total": 15662,
-  "code_files": 9062,
-  "code_lines": 1364614
+  "generated_at": "2026-12-31 17:21 UTC",
+  "files_total": 15670,
+  "code_files": 9066,
+  "code_lines": 1366278
  },
  "version": "1.3.2",
- "facts_hash": "89eda2b241bf8515",
+ "facts_hash": "3b119d6929340dac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3241,
+   ".sql": 3245,
    ".tsx": 2783,
    ".ts": 2379,
    ".mjs": 526,
@@ -19151,6 +19151,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
+     },
+     {
+      "name": "idempotentes",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
      }
     ],
     "constraints": [
@@ -23001,6 +23008,63 @@
     ],
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "automation_tag_events": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+     },
+     {
+      "name": "contact_id",
+      "type": "uuid NOT NULL REFERENCES public.contacts(id) ON DELETE CASCADE",
+      "fk": "contacts.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+     },
+     {
+      "name": "tag",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+     },
+     {
+      "name": "requested_by",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+     },
+     {
+      "name": "processed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+     },
+     {
+      "name": "error",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+    "comment": "[RLS-sem-policy: intencional] Etiqueta posta por pessoa a espera da automacao. So o gatilho de contacts e run_automation_tag_events.",
     "origin": "migration"
    },
    "historico_cargas": {
@@ -31933,33 +31997,6 @@
     "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
    },
    {
-    "name": "trg_run_automations_on_tag_added",
-    "when": "AFTER UPDATE OF TAGS",
-    "table": "contacts",
-    "function": "trg_run_automations_on_tag_added",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
-   },
-   {
-    "name": "trg_enroll_followup_on_close",
-    "when": "AFTER INSERT",
-    "table": "conversation_closures",
-    "function": "trg_enroll_followup_on_close",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
-   },
-   {
-    "name": "trg_enqueue_csat_on_closure",
-    "when": "AFTER INSERT",
-    "table": "conversation_closures",
-    "function": "fn_enqueue_csat_on_closure",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
-   },
-   {
     "name": "trg_playbooks_entity_versions",
     "when": "AFTER INSERT OR UPDATE OR DELETE",
     "table": "playbooks",
@@ -32219,6 +32256,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/tests/recuperacao_gatilho_sem_coluna_removida.sql"
+   },
+   {
+    "name": "trg_enroll_followup_on_close",
+    "when": "AFTER INSERT",
+    "table": "conversation_closures",
+    "function": "trg_enroll_followup_on_close",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "name": "trg_enqueue_csat_on_closure",
+    "when": "AFTER INSERT",
+    "table": "conversation_closures",
+    "function": "fn_enqueue_csat_on_closure",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "name": "trg_run_automations_on_tag_added",
+    "when": "AFTER UPDATE OF TAGS",
+    "table": "contacts",
+    "function": "trg_run_automations_on_tag_added",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
    }
   ],
   "functions": {
@@ -42134,10 +42198,10 @@
     ]
    },
    "automation_trigger_matches": {
-    "args": "p_trigger_type text, p_trigger_config jsonb, p_content text, p_contact_id uuid, p_connection_id uuid, p_at timestamptz",
+    "args": "p_trigger_type text, p_trigger_config jsonb, p_content text, p_contact_id uuid, p_connection_id uuid, p_at timestamp with time zone",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_keywords text[]; v_horario record; v_local timestamp; v_aberto boolean; BEGIN CASE p_trigger_type WHEN 'new_message' THEN RETURN true; WHEN 'keyword' THEN IF jsonb_typeof(p_trigger_config->'keywords') = 'array' THEN SELECT array_agg(lower(btrim(value))) INTO v_keywords FROM jsonb_array_elements_text(p_trigger_config->'keywords') AS value WHERE btrim(value) <> ''; ELSIF jsonb_typeof(p_trigger_config->'keywords') = 'string' THEN SELECT array_agg(lower(btrim(part))) INTO v_keywords FROM unnest(string_to_array(p_trigger_config->>'keywords', ',')) AS part WHERE btrim(part) <> ''; END IF; IF v_keywords IS NULL OR array_length(v_keywords, 1) IS NULL THEN RETURN false; END IF; IF p_content …",
@@ -42149,33 +42213,6 @@
      "unnest",
      "v_horario",
      "v_keywords"
-    ]
-   },
-   "run_automations": {
-    "args": "p_event text, p_contact_id uuid, p_content text DEFAULT NULL, p_event_key text DEFAULT NULL, p_connection_id uuid DEFAULT NULL, p_agent_id uuid DEFAULT NULL",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_automation record; v_action jsonb; v_applied text[] := '{}'; v_skipped text[] := '{}'; v_execution_id uuid; v_message_id uuid; v_matched text; v_keywords text[]; v_total integer := 0; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'run_automations: acesso restrito ao service_role' USING ERRCODE = '42501'; END IF; IF p_event IS NULL OR p_contact_id IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'p_event e p_contact_id sao obrigatorios'); END IF; FOR v_automation IN SELECT a.id, a.name, a.trigger_type, a.trigger_config, a.actions FROM public.automations a WHERE a.is_active AND a.trigger_type = p_event ORDER BY a.created_at LOOP CONTINUE WHEN N …",
-    "raises": [
-     "run_automations: acesso restrito ao service_role"
-    ],
-    "tables": [
-     "automation_executions",
-     "automations",
-     "contacts",
-     "conversation_events",
-     "jsonb_array_elements_text",
-     "messages",
-     "notifications",
-     "unnest",
-     "user_roles",
-     "v_execution_id",
-     "v_keywords",
-     "v_matched",
-     "v_message_id"
     ]
    },
    "trg_run_automations_on_inbound": {
@@ -42193,7 +42230,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_nova text; BEGIN IF NEW.tags IS NULL OR NEW.tags IS NOT DISTINCT FROM OLD.tags THEN RETURN NEW; END IF; FOR v_nova IN SELECT DISTINCT t FROM unnest(NEW.tags) AS t WHERE t <> ALL (COALESCE(OLD.tags, '{}'::text[])) LOOP PERFORM public.run_automations( 'tag_added', NEW.id, NULL, 'tag_added:' || v_nova || ':' || NEW.id::text, NEW.whatsapp_connection_id, NEW.assigned_to ); END LOOP; RETURN NEW; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'trg_run_automations_on_tag_added: %', SQLERRM; RETURN NEW; END;",
@@ -42226,7 +42263,7 @@
     "args": "p_contact_id uuid, p_trigger_event text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_seq record; v_primeiro record; v_inscritos integer := 0; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'enroll_followup_sequence: acesso restrito ao service_role' USING ERRCODE = '42501'; END IF; IF p_contact_id IS NULL OR p_trigger_event IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'p_contact_id e p_trigger_event sao obrigatorios'); END IF; FOR v_seq IN SELECT s.id, s.name FROM public.followup_sequences s WHERE s.is_active AND s.trigger_event = p_trigger_event LOOP CONTINUE WHEN EXISTS ( SELECT 1 FROM public.followup_executions fe WHERE fe.sequence_id = v_seq.id AND fe.contact_id = p_contact_id AND fe.status IN ('pending', 'running') ); …",
@@ -42266,7 +42303,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN PERFORM public.enroll_followup_sequence(NEW.contact_id, 'ticket_resolved'); RETURN NEW; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'trg_enroll_followup_on_close: %', SQLERRM; RETURN NEW; END;",
@@ -42952,7 +42989,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_automation_time_inactive(); END;",
@@ -42988,7 +43025,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_cfg public.csat_auto_config%ROWTYPE; v_contact RECORD; v_agent_id uuid; v_agent_name text; v_queue_name text; v_template text; v_delay integer; BEGIN IF NEW.close_reason IN ('spam', 'duplicate', 'transferred', 'no_response', 'inactivity') THEN RETURN NEW; END IF; SELECT * INTO v_cfg FROM public.csat_auto_config ORDER BY updated_at DESC NULLS LAST, created_at DESC NULLS LAST LIMIT 1; IF NOT FOUND OR COALESCE(v_cfg.is_enabled, false) IS NOT TRUE THEN RETURN NEW; END IF; SELECT c.name, c.assigned_to, c.queue_id INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id AND c.deleted_at IS NULL; IF NOT FOUND THEN RETURN NEW; END IF; v_agent_id := COALESCE(v_contact.assigned_to, …",
@@ -45702,6 +45739,17 @@
     "tables": []
    },
    "resume_instance": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "run_automations": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -56225,6 +56273,30 @@
     "src": "supabase/migrations/20261222030000_ia060_utilidade_da_ia.sql"
    },
    {
+    "name": "automation_tag_events_pendentes_idx",
+    "table": "automation_tag_events",
+    "columns": "created_at",
+    "unique": false,
+    "where": "WHERE processed_at IS NULL",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "name": "automation_tag_events_contact_id_idx",
+    "table": "automation_tag_events",
+    "columns": "contact_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "name": "automation_tag_events_requested_by_idx",
+    "table": "automation_tag_events",
+    "columns": "requested_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
     "name": "historico_conversas_contato_idx",
     "table": "historico_conversas",
     "columns": "contact_id",
@@ -59572,6 +59644,8 @@
    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
    "supabase/migrations/20261229110000_lote_oito_consertos.sql",
    "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+   "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+   "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
    "supabase/migrations/20261230200000_historico_whaticket.sql",
    "supabase/migrations/20261231120000_historico_sem_contato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -59670,6 +59744,8 @@
    "supabase/tests/whisper_audio_path.sql",
    "supabase/tests/whisper_mark_read_policy_rls.sql",
    "supabase/tests/whisper_mark_read_rls.sql",
+   "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql",
+   "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
    "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
    "supabase/voltas/volta-20261231120000_historico_sem_contato.sql",
    "src/integrations/supabase/types.ts"
@@ -59953,6 +60029,7 @@
    "pode_fechar_sinais": "enabled",
    "talkx_compra_evento": "enabled",
    "ai_suggestion_outcomes": "enabled",
+   "automation_tag_events": "enabled",
    "historico_cargas": "enabled",
    "historico_arquivos": "enabled",
    "historico_conversas": "enabled",
@@ -79406,6 +79483,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "enroll_followup_sequence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enroll_followup_sequence",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "automation_tag_events",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "automation_tag_events",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automation_tag_events",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automation_tag_events",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contact_conversation_key",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contact_conversation_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -80970,6 +81127,110 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/tests/whisper_mark_read_rls.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_enroll_followup_on_close",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trg_enroll_followup_on_close",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "automation_trigger_matches",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "automation_trigger_matches",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_run_automations_on_tag_added",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trg_run_automations_on_tag_added",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_enqueue_csat_on_closure",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_enqueue_csat_on_closure",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automation_time_inactive_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enroll_followup_sequence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enroll_followup_sequence",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
    }
   ],
   "raises": [
@@ -85799,18 +86060,8 @@
     "src": "supabase/migrations/20261204270000_ai_jobs_tick_timeout.sql"
    },
    {
-    "function": "run_automations",
-    "msg": "run_automations: acesso restrito ao service_role",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
-   },
-   {
     "function": "run_automation_time_inactive",
     "msg": "run_automation_time_inactive: acesso restrito ao service_role",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
-   },
-   {
-    "function": "enroll_followup_sequence",
-    "msg": "enroll_followup_sequence: acesso restrito ao service_role",
     "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
    },
    {
@@ -86584,6 +86835,11 @@
     "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
    },
    {
+    "function": "run_automation_tag_events",
+    "msg": "run_automation_tag_events: acesso restrito ao service_role",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
     "function": "historico_nao_se_apaga",
     "msg": "%: o histórico do WhaTicket não se altera nem se apaga",
     "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
@@ -86974,6 +87230,16 @@
     "src": "supabase/tests/voice_command_logs_lgpd.sql"
    },
    {
+    "function": "enroll_followup_sequence",
+    "msg": "enroll_followup_sequence: acesso restrito ao service_role",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
+   },
+   {
+    "function": "run_automations",
+    "msg": "run_automations: acesso restrito ao service_role",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
+   },
+   {
     "function": "lgpd_purge_por_prazo",
     "msg": "service_role_required",
     "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
@@ -87326,6 +87592,7 @@
    "table:tarefa_times_dp": "De-para OPCIONAL entre o departamento que vem do Departamento Pessoal (dp_departamento) ",
    "column:copilot_sessions.aberta_por": "auth.users.id de quem abriu a conversa por ultimo: dono das analises pedidas.",
    "column:copilot_sessions.aberta_em": "Ultima abertura da conversa por uma pessoa. Sem abertura no dia, mensagem nova nao gera analise.",
+   "table:automation_tag_events": "[RLS-sem-policy: intencional] Etiqueta posta por pessoa a espera da automacao. So o gatilho de contacts e run_automation_tag_events.",
    "table:historico_cargas": "Cada execução da carga do histórico; permite conferir e localizar o que entrou em cada uma.",
    "column:historico_arquivos.enviado_em": "Preenchido só depois de o arquivo estar no Storage com tamanho conferido.",
    "column:mensagens_historico.message_id": "Preenchido quando a mensagem já estava no Zapp: a tela mostra a de public.messages e, se ela for apagada ou expurgada por prazo, volta a mostrar esta.",
@@ -96876,8 +97143,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1328,
-   "lines": 146246,
+   "files": 1330,
+   "lines": 147104,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -97076,6 +97343,20 @@
     "supabase/tests/talkx_segment_lifecycle.sql",
     "supabase/tests/tasks_contact_visibility.sql",
     "supabase/tests/tc002_find_or_create_direct_pair.sql"
+   ]
+  },
+  {
+   "module": "supabase/volta",
+   "files": 2,
+   "lines": 806,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql",
+    "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
    ]
   },
   {
@@ -104509,7 +104790,8 @@
     "conversation_ownership",
     "contact_consent_history",
     "automation_executions",
-    "talkx_crm_link_issues"
+    "talkx_crm_link_issues",
+    "automation_tag_events"
    ],
    "users": [
     "copilot_retention_aggregates",
@@ -104776,6 +105058,7 @@
    "ai_usage_incidents",
    "ai_usage_outbox",
    "audio_meme_favorites",
+   "automation_tag_events",
    "away_message_log",
    "buckets",
    "campaign_ab_variants",
@@ -137288,6 +137571,11 @@
    },
    {
     "table": "automation_executions",
+    "column": "idempotentes",
+    "rule": "default 0"
+   },
+   {
+    "table": "automation_executions",
     "column": "(tabela)",
     "rule": "CONSTRAINT automation_executions_event_key_key UNIQUE (automation_id, event_key)"
    },
@@ -139200,6 +139488,31 @@
     "table": "ai_suggestion_outcomes",
     "column": "(tabela)",
     "rule": "constraint ai_suggestion_outcomes_event_shape_check check ( (event = 'generated' and suggestion_count is not null and discard_reason is null and suggestion_index is null) or (event = 'accepted' and suggestion_index is not null and discard_reason is null) or (event = 'discarded' and discard_reason is …"
+   },
+   {
+    "table": "automation_tag_events",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "automation_tag_events",
+    "column": "contact_id",
+    "rule": "obrigatório; FK → contacts.id ON DELETE CASCADE"
+   },
+   {
+    "table": "automation_tag_events",
+    "column": "tag",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "automation_tag_events",
+    "column": "requested_by",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "automation_tag_events",
+    "column": "created_at",
+    "rule": "default now()"
    },
    {
     "table": "historico_cargas",
@@ -281474,33 +281787,6 @@
     "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
    },
    {
-    "name": "trg_run_automations_on_tag_added",
-    "when": "AFTER UPDATE OF TAGS",
-    "table": "contacts",
-    "function": "trg_run_automations_on_tag_added",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
-   },
-   {
-    "name": "trg_enroll_followup_on_close",
-    "when": "AFTER INSERT",
-    "table": "conversation_closures",
-    "function": "trg_enroll_followup_on_close",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
-   },
-   {
-    "name": "trg_enqueue_csat_on_closure",
-    "when": "AFTER INSERT",
-    "table": "conversation_closures",
-    "function": "fn_enqueue_csat_on_closure",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql"
-   },
-   {
     "name": "trg_playbooks_entity_versions",
     "when": "AFTER INSERT OR UPDATE OR DELETE",
     "table": "playbooks",
@@ -281760,6 +282046,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/tests/recuperacao_gatilho_sem_coluna_removida.sql"
+   },
+   {
+    "name": "trg_enroll_followup_on_close",
+    "when": "AFTER INSERT",
+    "table": "conversation_closures",
+    "function": "trg_enroll_followup_on_close",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "name": "trg_enqueue_csat_on_closure",
+    "when": "AFTER INSERT",
+    "table": "conversation_closures",
+    "function": "fn_enqueue_csat_on_closure",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "name": "trg_run_automations_on_tag_added",
+    "when": "AFTER UPDATE OF TAGS",
+    "table": "contacts",
+    "function": "trg_run_automations_on_tag_added",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
    }
   ],
   "db_functions": {
@@ -291675,10 +291988,10 @@
     ]
    },
    "automation_trigger_matches": {
-    "args": "p_trigger_type text, p_trigger_config jsonb, p_content text, p_contact_id uuid, p_connection_id uuid, p_at timestamptz",
+    "args": "p_trigger_type text, p_trigger_config jsonb, p_content text, p_contact_id uuid, p_connection_id uuid, p_at timestamp with time zone",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_keywords text[]; v_horario record; v_local timestamp; v_aberto boolean; BEGIN CASE p_trigger_type WHEN 'new_message' THEN RETURN true; WHEN 'keyword' THEN IF jsonb_typeof(p_trigger_config->'keywords') = 'array' THEN SELECT array_agg(lower(btrim(value))) INTO v_keywords FROM jsonb_array_elements_text(p_trigger_config->'keywords') AS value WHERE btrim(value) <> ''; ELSIF jsonb_typeof(p_trigger_config->'keywords') = 'string' THEN SELECT array_agg(lower(btrim(part))) INTO v_keywords FROM unnest(string_to_array(p_trigger_config->>'keywords', ',')) AS part WHERE btrim(part) <> ''; END IF; IF v_keywords IS NULL OR array_length(v_keywords, 1) IS NULL THEN RETURN false; END IF; IF p_content …",
@@ -291690,33 +292003,6 @@
      "unnest",
      "v_horario",
      "v_keywords"
-    ]
-   },
-   "run_automations": {
-    "args": "p_event text, p_contact_id uuid, p_content text DEFAULT NULL, p_event_key text DEFAULT NULL, p_connection_id uuid DEFAULT NULL, p_agent_id uuid DEFAULT NULL",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_automation record; v_action jsonb; v_applied text[] := '{}'; v_skipped text[] := '{}'; v_execution_id uuid; v_message_id uuid; v_matched text; v_keywords text[]; v_total integer := 0; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'run_automations: acesso restrito ao service_role' USING ERRCODE = '42501'; END IF; IF p_event IS NULL OR p_contact_id IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'p_event e p_contact_id sao obrigatorios'); END IF; FOR v_automation IN SELECT a.id, a.name, a.trigger_type, a.trigger_config, a.actions FROM public.automations a WHERE a.is_active AND a.trigger_type = p_event ORDER BY a.created_at LOOP CONTINUE WHEN N …",
-    "raises": [
-     "run_automations: acesso restrito ao service_role"
-    ],
-    "tables": [
-     "automation_executions",
-     "automations",
-     "contacts",
-     "conversation_events",
-     "jsonb_array_elements_text",
-     "messages",
-     "notifications",
-     "unnest",
-     "user_roles",
-     "v_execution_id",
-     "v_keywords",
-     "v_matched",
-     "v_message_id"
     ]
    },
    "trg_run_automations_on_inbound": {
@@ -291734,7 +292020,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_nova text; BEGIN IF NEW.tags IS NULL OR NEW.tags IS NOT DISTINCT FROM OLD.tags THEN RETURN NEW; END IF; FOR v_nova IN SELECT DISTINCT t FROM unnest(NEW.tags) AS t WHERE t <> ALL (COALESCE(OLD.tags, '{}'::text[])) LOOP PERFORM public.run_automations( 'tag_added', NEW.id, NULL, 'tag_added:' || v_nova || ':' || NEW.id::text, NEW.whatsapp_connection_id, NEW.assigned_to ); END LOOP; RETURN NEW; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'trg_run_automations_on_tag_added: %', SQLERRM; RETURN NEW; END;",
@@ -291767,7 +292053,7 @@
     "args": "p_contact_id uuid, p_trigger_event text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_seq record; v_primeiro record; v_inscritos integer := 0; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'enroll_followup_sequence: acesso restrito ao service_role' USING ERRCODE = '42501'; END IF; IF p_contact_id IS NULL OR p_trigger_event IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'p_contact_id e p_trigger_event sao obrigatorios'); END IF; FOR v_seq IN SELECT s.id, s.name FROM public.followup_sequences s WHERE s.is_active AND s.trigger_event = p_trigger_event LOOP CONTINUE WHEN EXISTS ( SELECT 1 FROM public.followup_executions fe WHERE fe.sequence_id = v_seq.id AND fe.contact_id = p_contact_id AND fe.status IN ('pending', 'running') ); …",
@@ -291807,7 +292093,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN PERFORM public.enroll_followup_sequence(NEW.contact_id, 'ticket_resolved'); RETURN NEW; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'trg_enroll_followup_on_close: %', SQLERRM; RETURN NEW; END;",
@@ -292493,7 +292779,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN PERFORM set_config('role', 'service_role', true); PERFORM set_config('request.jwt.claim.role', 'service_role', true); RETURN public.run_automation_time_inactive(); END;",
@@ -292529,7 +292815,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_cfg public.csat_auto_config%ROWTYPE; v_contact RECORD; v_agent_id uuid; v_agent_name text; v_queue_name text; v_template text; v_delay integer; BEGIN IF NEW.close_reason IN ('spam', 'duplicate', 'transferred', 'no_response', 'inactivity') THEN RETURN NEW; END IF; SELECT * INTO v_cfg FROM public.csat_auto_config ORDER BY updated_at DESC NULLS LAST, created_at DESC NULLS LAST LIMIT 1; IF NOT FOUND OR COALESCE(v_cfg.is_enabled, false) IS NOT TRUE THEN RETURN NEW; END IF; SELECT c.name, c.assigned_to, c.queue_id INTO v_contact FROM public.contacts c WHERE c.id = NEW.contact_id AND c.deleted_at IS NULL; IF NOT FOUND THEN RETURN NEW; END IF; v_agent_id := COALESCE(v_contact.assigned_to, …",
@@ -295243,6 +295529,17 @@
     "tables": []
    },
    "resume_instance": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "run_automations": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -300199,18 +300496,8 @@
     "src": "supabase/migrations/20261204270000_ai_jobs_tick_timeout.sql"
    },
    {
-    "function": "run_automations",
-    "msg": "run_automations: acesso restrito ao service_role",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
-   },
-   {
     "function": "run_automation_time_inactive",
     "msg": "run_automation_time_inactive: acesso restrito ao service_role",
-    "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
-   },
-   {
-    "function": "enroll_followup_sequence",
-    "msg": "enroll_followup_sequence: acesso restrito ao service_role",
     "src": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql"
    },
    {
@@ -300984,6 +301271,11 @@
     "src": "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql"
    },
    {
+    "function": "run_automation_tag_events",
+    "msg": "run_automation_tag_events: acesso restrito ao service_role",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
     "function": "historico_nao_se_apaga",
     "msg": "%: o histórico do WhaTicket não se altera nem se apaga",
     "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
@@ -301372,6 +301664,16 @@
     "function": "ok",
     "msg": "FALHOU: %",
     "src": "supabase/tests/voice_command_logs_lgpd.sql"
+   },
+   {
+    "function": "enroll_followup_sequence",
+    "msg": "enroll_followup_sequence: acesso restrito ao service_role",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
+   },
+   {
+    "function": "run_automations",
+    "msg": "run_automations: acesso restrito ao service_role",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
    },
    {
     "function": "lgpd_purge_por_prazo",
@@ -306817,6 +307119,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "automation_tag_events": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "automations": {
     "rls": "enabled",
     "SELECT": [
@@ -311393,6 +311702,8 @@
    "supabase/migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql",
    "supabase/migrations/20261229110000_lote_oito_consertos.sql",
    "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
+   "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+   "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
    "supabase/migrations/20261230200000_historico_whaticket.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -311477,6 +311788,8 @@
    "supabase/tests/voip_profile_credentials_vault.sql",
    "supabase/tests/warroom_rpcs.sql",
    "supabase/tests/whisper_audio_path.sql",
+   "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql",
+   "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
    "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
    "tests/contracts/admin-cron-jobs-rpc.contract.test.ts",
    "tests/contracts/ai-generate.contract.test.ts",
@@ -311879,7 +312192,6 @@
    "revoke_auth_sessions",
    "rpc_queue_goal_metrics",
    "run_automation_time_inactive",
-   "run_automations",
    "run_copilot_retention",
    "run_crm_sync_outbox_cleanup",
    "run_followup_sequences",
@@ -331569,6 +331881,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "enroll_followup_sequence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enroll_followup_sequence",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "automation_tag_events",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "automation_tag_events",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automation_tag_events",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automation_tag_events",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contact_conversation_key",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contact_conversation_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -333133,6 +333525,110 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/tests/whisper_mark_read_rls.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_enroll_followup_on_close",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trg_enroll_followup_on_close",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "automation_trigger_matches",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "automation_trigger_matches",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_run_automations_on_tag_added",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "trg_run_automations_on_tag_added",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_enqueue_csat_on_closure",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_enqueue_csat_on_closure",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automation_time_inactive_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enroll_followup_sequence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enroll_followup_sequence",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
    }
   ],
   "guards": [
@@ -334396,6 +334892,9 @@
    "ai_suggestion_outcomes": [
     "created_at",
     "created_by"
+   ],
+   "automation_tag_events": [
+    "created_at"
    ],
    "historico_cargas": [],
    "historico_arquivos": [],
@@ -336452,7 +336951,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "192/289 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "192/290 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -496468,6 +496967,16 @@
    "lines": 128,
    "uses_service_role": true
   },
+  "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql": {
+   "path": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+   "lines": 442,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql": {
+   "path": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
+   "lines": 416,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261230200000_historico_whaticket.sql": {
    "path": "supabase/migrations/20261230200000_historico_whaticket.sql",
    "lines": 576,
@@ -497378,6 +497887,16 @@
    "path": "supabase/tests/whisper_mark_read_rls.sql",
    "lines": 247,
    "is_test": true
+  },
+  "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql": {
+   "path": "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql",
+   "lines": 331,
+   "uses_service_role": true
+  },
+  "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql": {
+   "path": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
+   "lines": 475,
+   "uses_service_role": true
   },
   "supabase/voltas/volta-20261230200000_historico_whaticket.sql": {
    "path": "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
@@ -500674,10 +501193,45 @@
   }
  },
  "git": {
-  "sha": "fc0a5a9833eb3f941e5ecc4e3de9d65427a50171",
+  "sha": "0a75caa78d0994733c5d88c27bce08238ed1045c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0a75caa7",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(audits): adendo da auditoria de branches com a leitura das 101 grandes (#4724)",
+    "files": [
+     "docs/auditoria-branches-261231-adendo.md"
+    ]
+   },
+   {
+    "sha": "fe2c78a1",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(audits): devolve o caminho original da auditoria de módulos órfãos (#4726)",
+    "files": [
+     "docs/audits/RESGATE-DOCS-AUDITORIA-2026-12-22.md",
+     "docs/audits/auditoria-modulos-orfaos-2026-12-14.md"
+    ]
+   },
+   {
+    "sha": "533eba83",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(atendimento): acompanhamento e pesquisa comecam quando a pessoa encerra, e a etiqueta dispara a automacao certa (#4709)",
+    "files": [
+     ".github/workflows/db-guard.yml",
+     "scripts/automation.config.json",
+     "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh",
+     "scripts/db-audit/volta-migrations-113000-130000.test.sh",
+     "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+     "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
+     "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql",
+     "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
+    ]
+   },
    {
     "sha": "fc0a5a98",
     "date": "2026-12-31",
@@ -501234,45 +501788,6 @@
      "tests/contracts/payload-cases.contract.test.ts",
      "tests/contracts/schemas.contract.test.ts"
     ]
-   },
-   {
-    "sha": "d937eb03",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(gmail): tela para criar, renomear e apagar marcadores (#4610)",
-    "files": [
-     "ESTADO.md",
-     "src/components/gmail/GmailLabelSidebar.tsx",
-     "src/components/gmail/GmailLabelsDialog.tsx",
-     "src/components/gmail/__tests__/GmailLabelsDialog.test.tsx",
-     "src/hooks/integrations/useGmailLabels.ts",
-     "src/hooks/integrations/useGmailLabelsList.ts"
-    ]
-   },
-   {
-    "sha": "0306a25c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): verificação de publicação olha o projeto certo e diz quando está pausado (#4650)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/ci/verify-release-targets-pausado.unit.mjs",
-     "scripts/vercel/README.md",
-     "scripts/vercel/verify-release-targets.mjs"
-    ]
-   },
-   {
-    "sha": "87c6814e",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(front): topo de cinco telas cabe no celular (#4602)",
-    "files": [
-     "src/components/admin/AdminView.tsx",
-     "src/components/ai/ChurnPredictionDashboard.tsx",
-     "src/components/automations/AutomationsManager.tsx",
-     "src/components/contacts/ContactsTitleBar.tsx",
-     "src/components/queues/SLADashboard.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -501285,12 +501800,20 @@
     5
    ],
    [
-    "ESTADO.md",
+    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     3
    ],
    [
-    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
-    3
+    "docs/audits/RESGATE-DOCS-AUDITORIA-2026-12-22.md",
+    2
+   ],
+   [
+    ".github/workflows/db-guard.yml",
+    2
+   ],
+   [
+    "ESTADO.md",
+    2
    ],
    [
     "scripts/whaticket/carregar.py",
@@ -501333,27 +501856,19 @@
     2
    ],
    [
-    "scripts/ci/verify-release-targets-pausado.unit.mjs",
-    2
-   ],
-   [
-    "scripts/vercel/README.md",
-    2
-   ],
-   [
-    "scripts/vercel/verify-release-targets.mjs",
-    2
-   ],
-   [
-    "scripts/whaticket/enviar_extensoes.py",
+    "docs/auditoria-branches-261231-adendo.md",
     1
    ],
    [
-    "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
+    "docs/audits/auditoria-modulos-orfaos-2026-12-14.md",
     1
    ],
    [
-    "src/components/groups/GroupsView.tsx",
+    "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh",
+    1
+   ],
+   [
+    "scripts/db-audit/volta-migrations-113000-130000.test.sh",
     1
    ]
   ]

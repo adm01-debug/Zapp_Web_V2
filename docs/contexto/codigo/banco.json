@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1328,
+ "migrations": 1330,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -233,6 +233,7 @@
   "consume_gmail_oauth_state",
   "consume_login_gate",
   "consume_rate_limit",
+  "contact_conversation_key",
   "contact_trash_purge_after",
   "contacts_count_by_type",
   "contacts_stats_series",
@@ -597,6 +598,7 @@
   "return_conversation_to_queue",
   "revoke_auth_sessions",
   "rpc_queue_goal_metrics",
+  "run_automation_tag_events",
   "run_automation_time_inactive",
   "run_automation_time_inactive_tick",
   "run_automations",
@@ -5922,6 +5924,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "idempotentes": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "matched_keyword": {
      "tipo": "text",
      "nn": false,
@@ -5977,7 +5986,9 @@
     "trigger_type": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "idempotentes"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -5985,6 +5996,95 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "automation_tag_events": {
+   "colunas": {
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "processed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "requested_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "tag": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "automation_tag_events_deny_clientes",
+     "comando": "all",
+     "para": "anon, authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "automation_tag_events_contact_id_idx",
+     "colunas": "contact_id",
+     "unico": false
+    },
+    {
+     "nome": "automation_tag_events_pendentes_idx",
+     "colunas": "created_at",
+     "unico": false
+    },
+    {
+     "nome": "automation_tag_events_requested_by_idx",
+     "colunas": "requested_by",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "contact_id->contacts",
+    "requested_by->auth"
+   ],
+   "criada_em": "20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "automations": {
    "colunas": {

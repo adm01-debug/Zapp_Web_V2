@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc0a5a9833eb3f941e5ecc4e3de9d65427a50171",
+  "commit": "0a75caa78d0994733c5d88c27bce08238ed1045c",
   "branch": "main",
-  "data_commit": "2026-12-31T10:32:17-03:00",
+  "data_commit": "2026-12-31T15:07:05Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a75caa7",
+    "data": "2026-12-31",
+    "assunto": "docs(audits): adendo da auditoria de branches com a leitura das 101 grandes (#4724)"
+   },
+   {
+    "sha": "fe2c78a1",
+    "data": "2026-12-31",
+    "assunto": "docs(audits): devolve o caminho original da auditoria de módulos órfãos (#4726)"
+   },
+   {
+    "sha": "533eba83",
+    "data": "2026-12-31",
+    "assunto": "fix(atendimento): acompanhamento e pesquisa comecam quando a pessoa encerra, e a etiqueta dispara a automacao certa (#47"
+   },
    {
     "sha": "fc0a5a98",
     "data": "2026-12-31",
@@ -116,24 +131,9 @@
     "sha": "3d65a2de",
     "data": "2026-12-28",
     "assunto": "test(e2e): sessão falsa não alcança a produção, e a guarda do GitHub confere cada regra (#4676)"
-   },
-   {
-    "sha": "478dcf68",
-    "data": "2026-12-28",
-    "assunto": "fix(whatsapp): mensagem recebida entra sempre na conversa, com ou sem anexo (#4668)"
-   },
-   {
-    "sha": "04fcf643",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): portão obrigatório reprova em rascunho sem testes e build (#4672)"
-   },
-   {
-    "sha": "73f6d3f0",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): endereço da V3 retirado de propósito não é falha (#4670)"
    }
   ],
-  "arquivos_mudados_7d": 794,
+  "arquivos_mudados_7d": 800,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 779
+    "mudancas": 778
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 402
+    "mudancas": 400
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -238,16 +238,16 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/funcoes-orfas-superadas.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/agentes/funcoes-orfas-superadas.md",
+    "mudancas": 5
    },
    {
     "arquivo": "docs/agentes/vercel-deploy.md",
@@ -274,10 +274,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/talkx/useCampaignEditor.ts",
-    "mudancas": 5
-   },
-   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+    "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
     "mudancas": 4
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15798,
+  "arquivos_total": 15806,
   "arquivos_codigo": 5849,
   "linhas_codigo": 1070896,
   "rotas": 21,
@@ -325,13 +325,13 @@
   "componentes": 1009,
   "hooks": 634,
   "edge_functions": 102,
-  "tabelas": 283,
-  "migrations": 1328,
+  "tabelas": 284,
+  "migrations": 1330,
   "cron_jobs": 57,
   "testes": 3220,
   "workflows": 26,
-  "scripts": 490,
-  "docs_md": 4083
+  "scripts": 492,
+  "docs_md": 4085
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -1367,6 +1367,7 @@
   ],
   "tabelas_com_drift_migration_vs_types": [
    "app_settings",
+   "automation_executions",
    "contacts",
    "copilot_sessions",
    "edge_rate_limits",

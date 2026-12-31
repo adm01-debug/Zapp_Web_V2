@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 490,
+ "total": 492,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -618,6 +618,17 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh",
+   "descricao": "Contrato do que acontece depois do encerramento e da etiqueta posta por pessoa (20261229113000):   - a sequencia de acompanhamento comeca quando encerra quem atende, uma rotina ou uma automacao;",
+   "linhas": 259,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
    "orfao": false
   },
   {
@@ -4060,6 +4071,17 @@
    "npm_scripts": [],
    "workflows": [
     "db-migrate.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/volta-migrations-113000-130000.test.sh",
+   "descricao": "Ida e volta das duas migrations com banco (20261229113000 e 20261229130000):   - a ida aplica as duas sobre a estrutura real (sem dado) e muda funcoes, acessos e coluna;",
+   "linhas": 400,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
    ],
    "orfao": false
   },

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc0a5a9833` · branch `main` · 2026-12-31 14:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a75caa78d` · branch `main` · 2026-12-31 17:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1893 linhas — lista completa em `context.json` | | |
+| … +1899 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -899,9 +899,6 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | trg_scheduled_report_configs_owner | BEFORE INSERT OR UPDATE OF CREATED_BY | `scheduled_report_configs` | `scheduled_report_configs_set_owner` |  |
 | goals_configurations_historico | AFTER INSERT OR UPDATE | `goals_configurations` | `goals_configurations_historico` |  |
 | trg_run_automations_on_inbound | AFTER INSERT | `messages` | `trg_run_automations_on_inbound` |  |
-| trg_run_automations_on_tag_added | AFTER UPDATE OF TAGS | `contacts` | `trg_run_automations_on_tag_added` |  |
-| trg_enroll_followup_on_close | AFTER INSERT | `conversation_closures` | `trg_enroll_followup_on_close` |  |
-| trg_enqueue_csat_on_closure | AFTER INSERT | `conversation_closures` | `fn_enqueue_csat_on_closure` |  |
 | trg_playbooks_entity_versions | AFTER INSERT OR UPDATE OR DELETE | `playbooks` | `entity_versions_snapshot` |  |
 | trg_sla_desfecho_resolucao | AFTER UPDATE OF CONVERSATION_STATUS | `contacts` | `trg_sla_desfecho_resolucao` |  |
 | trg_messages_pausa_bot_humano | AFTER INSERT | `messages` | `messages_pausa_bot_quando_humano_responde` | `NEW.sender = 'agent' AND NEW.agent_id IS NOT NULL AND NEW.contact_id IS NOT NULL` |
@@ -931,6 +928,9 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | update_messages_updated_at | BEFORE UPDATE | `messages` | `update_updated_at_column` |  |
 | sanitize_reset_request_trigger | BEFORE INSERT | `password_reset_requests` | `sanitize_reset_request` |  |
 | trg_rate_limit_reset | BEFORE INSERT | `password_reset_requests` | `rate_limit_reset_requests` |  |
+| trg_enroll_followup_on_close | AFTER INSERT | `conversation_closures` | `trg_enroll_followup_on_close` |  |
+| trg_enqueue_csat_on_closure | AFTER INSERT | `conversation_closures` | `fn_enqueue_csat_on_closure` |  |
+| trg_run_automations_on_tag_added | AFTER UPDATE OF TAGS | `contacts` | `trg_run_automations_on_tag_added` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1236,7 +1236,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `revoke_auth_sessions` | scope local exige actor_user_id e target_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `revoke_auth_sessions` | scope others exige actor_user_id e preserve_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `set_team_member_role` | invalid role: % | `supabase/migrations/20261004185228_team_membership_bootstrap_owner_grants.sql` |
-| … +902 linhas — lista completa em `context.json` | | |
+| … +903 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 

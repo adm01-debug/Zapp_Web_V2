@@ -29,12 +29,12 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-audit (327)",
+   "scripts/db-audit (329)",
    "scripts/ci (46)",
    "scripts/e2e-isolated (41)"
   ],
   "docs": [
-   "docs (36)",
+   "docs (37)",
    "(raiz) (16)",
    ".github (1)"
   ]
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(audits): adendo da auditoria de branches com a leitura das 101 grandes (#4724)",
+   "docs(audits): devolve o caminho original da auditoria de módulos órfãos (#4726)",
+   "fix(atendimento): acompanhamento e pesquisa comecam quando a pessoa encerra, e a etiqueta dispara a automacao certa (#4709)",
    "feat(grupos): histórico do WhaTicket sem contato ganha tela (#4721)",
-   "fix(docs): traz o resíduo de oito branches e registra a auditoria de branches de 31/12 (#4722)",
-   "chore(contexto): main recebe o snapshot gerado (automatico) (#4714)",
-   "feat(anexo): confere o formato do endereco antes de guardar (migration 111500) (#4716)",
-   "feat(whaticket): histórico completo por contato em tabela própria (#4712)"
+   "fix(docs): traz o resíduo de oito branches e registra a auditoria de branches de 31/12 (#4722)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

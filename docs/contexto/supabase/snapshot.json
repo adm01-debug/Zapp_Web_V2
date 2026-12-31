@@ -65186,9 +65186,17 @@
             {
               "file": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.run_automations"
@@ -66686,9 +66694,13 @@
             {
               "file": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.run_automations"
@@ -70116,9 +70128,13 @@
             {
               "file": "supabase/migrations/20261205170000_l05_l06_executores_automacao_followup.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trg_enroll_followup_on_close"
@@ -75597,7 +75613,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 486,
+          "code_total_files": 487,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -75946,7 +75962,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 75,
+          "code_total_files": 76,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -83139,9 +83155,13 @@
             {
               "file": "supabase/migrations/20261208141500_crons_service_role_claim.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.automation_trigger_matches",
@@ -83216,9 +83236,17 @@
             {
               "file": "supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.run_automation_time_inactive",
