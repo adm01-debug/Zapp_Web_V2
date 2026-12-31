@@ -102,6 +102,27 @@ export const RecoverMessageMediaSchema = z.object({
   message_id: z.string().uuid('message_id inválido'),
 }).passthrough();
 
+const importArchivedMediaBase = {
+  message_id: z.string().uuid('message_id inválido'),
+  source: z.string().regex(/^[a-z0-9_-]{1,30}$/, 'source inválido'),
+};
+const importArchivedMediaFile = {
+  ...importArchivedMediaBase,
+  source_id: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/, 'source_id inválido'),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/, 'sha256 inválido'),
+  bytes: z.number().int().positive().max(100 * 1024 * 1024),
+  file_name: texto(255),
+  mimetype: z.string().trim().max(150).nullish(),
+};
+
+export const ImportArchivedMediaSchema = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('prepare'), ...importArchivedMediaFile }).strict(),
+  z.object({ action: z.literal('confirm'), ...importArchivedMediaFile }).strict(),
+  z.object({
+    action: z.literal('record'), ...importArchivedMediaBase, result: z.enum(['nao_encontrado', 'em_duvida', 'erro']),
+  }).strict(),
+]);
+
 export const VoiceAgentTranscriptSchema = z.object({
   transcript: texto(2000),
 }).passthrough();

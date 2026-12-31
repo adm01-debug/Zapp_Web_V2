@@ -11592,6 +11592,7 @@
       "reason": "Recorta uma parte de uma migration de lote para os testes de contrato; so le arquivo do repositorio. O dispatcher nao executa esta operacao."
     },
     {
+<<<<<<< ours
       "id": "whaticket-historico-teste",
       "kind": "legacy",
       "files": [
@@ -11602,10 +11603,23 @@
       "manual": [
         "python3",
         "scripts/whaticket/test_mapear.py"
+=======
+      "id": "recuperar-midia-do-arquivo",
+      "kind": "legacy",
+      "files": [
+        "scripts/midia/importar-do-arquivo.mjs",
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+>>>>>>> theirs
       ],
       "triggers": [
         "manual"
       ],
+<<<<<<< ours
       "reason": "tradução e autoria do histórico do WhaTicket, com os testes (dados fictícios); roda sob demanda"
     },
     {
@@ -11652,6 +11666,9 @@
         "manual"
       ],
       "reason": "compara o histórico gravado com a cópia local, mensagem por mensagem; só leitura, sob demanda"
+=======
+      "reason": "Devolve a mensagem o arquivo que nao foi guardado, a partir de uma copia local; sem --enviar so confere o disco. O teste roda no CI/CD Pipeline via node --test scripts/ci/*.unit.mjs. O dispatcher nao executa a gravacao."
+>>>>>>> theirs
     }
   ],
   "ci": [
