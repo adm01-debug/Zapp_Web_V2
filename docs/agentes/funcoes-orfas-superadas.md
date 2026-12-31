@@ -26,7 +26,23 @@ delas chegaria a ter tela:
 | `external-db-bridge` | Ponte de leitura para os outros sistemas da casa, com allowlist explícita de tabela e operação (`evolution_contacts`, `evolution_messages`, `evolution_chats`, `clientes`, `promogifts_catalog`, todas só `select`), porque a service role ignora RLS. O consumidor mora **fora deste repositório**. | **Não** — consumidor externo |
 | `elevenlabs-agent-token` | Única das três que é de front: emite o token do agente de voz com rate limit persistente por usuário, porque a cota é paga. Medido em produção: **8.261 chamadas, 0 sucessos, 8.255 com HTTP 401** — sem credencial válida da ElevenLabs a tela só mostraria erro. | **Sim, quando houver credencial** |
 
-Mudou alguma dessas três condições (acionador criado, consumidor externo trazido para cá,
+| `elevenlabs-agent-token` | Única das três que é de front: emite o token do agente de voz com rate limit persistente por usuário, porque a cota é paga. Medido em produção: **8.261 chamadas, 0 sucessos, 8.255 com HTTP 401** — sem credencial válida da ElevenLabs a tela só mostraria erro. | **Sim, quando houver credencial** |
+
+### `multiplix-voices` (F64 — lista de vozes e assinatura do ativo)
+
+Achada pelo `scripts/ci/edges-sem-caller.unit.mjs` em 29/12/2026. Implementa `voices.list`
+(vozes com grant vivo que alcançam o chamador) e `assets.sign` (URL do bucket privado
+`multiplix-voice`), com a revogação cortando as duas pontas. A regra de negócio está pronta
+(migration `20261003132707`, bucket `public = false`, funções puras testadas em
+`index.test.ts`), mas **falta o consumidor**: nenhum hook de `src/hooks/integrations/` invoca
+`multiplix-voices` — `useMultiplixDispatches` chama `multiplix-dispatch` e `multiplix-send`,
+`useMultiplixAudience` chama `multiplix-audience`.
+
+Falta o **seletor de voz** na tela do Multiplix (escolher voz via `voices.list`, ouvir a
+amostra via `assets.sign`). Até lá a edge fica de pé e registrada aqui; quando o seletor
+entrar, esta linha sai na mesma PR.
+
+Mudou alguma dessas condições (acionador criado, consumidor externo trazido para cá,
 credencial gravada) → edite esta tabela na mesma PR.
 
 ## Multiplix — fila por destinatário (legado F32) (C7)

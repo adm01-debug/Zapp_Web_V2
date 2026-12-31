@@ -79,6 +79,20 @@ Deno.test("rodar de novo não duplica nem troca nada", async () => {
   assertEquals([estado.gravacoes, arquivos.size], [1, 1]);
 });
 
+Deno.test("endereço de outra origem (imagedelivery.net) é a única cópia viva: nada por cima", async () => {
+  const OUTRA = "https://imagedelivery.net/abc123/foto/public";
+  const { estado, arquivos, chama } = mundo({ media_url: OUTRA });
+  for (const acao of ["prepare", "confirm"]) assertEquals((await chama(pedido(acao))).status, "ja_guardado");
+  assertEquals((await chama({ action: "record", message_id: ID, source: "whaticket", result: "erro" })).status, "ja_guardado");
+  assertEquals([estado.gravacoes, arquivos.size, estado.row.media_url], [0, 0, OUTRA]);
+});
+
+Deno.test("link temporário do whatsapp.net continua recuperável", async () => {
+  const { estado, chama } = mundo({ media_url: "https://mmg.whatsapp.net/v/2_n.enc?oe=2" });
+  assertEquals((await chama(pedido("prepare"))).status, "enviar");
+  assertEquals(estado.gravacoes, 0);
+});
+
 Deno.test("arquivo trocado, cortado, cifrado ou com outro tipo não é ligado à mensagem", async () => {
   const outro = PDF.slice(); outro[3000] = 0;
   const cifrado = new Uint8Array(5009).fill(0x9a);

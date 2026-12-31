@@ -77,6 +77,7 @@ const h = vi.hoisted(() => {
   return { state, logger, searchHistory, supabase: { from, rpc } };
 });
 
+vi.mock('@/lib/historicoArquivos');
 vi.mock('@/integrations/supabase/client', () => ({ supabase: h.supabase }));
 vi.mock('@/lib/logger', () => ({ log: h.logger, getLogger: () => h.logger,
   createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),}));

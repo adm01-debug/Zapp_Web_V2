@@ -8,6 +8,7 @@ export const PRIVATE_MEDIA_BUCKETS = [
   'avatars',
   'team-chat-files',
   'whatsapp-media',
+  'whaticket-historico',
 ] as const;
 
 const STORAGE_OBJECT_PATH_PREFIXES = [
