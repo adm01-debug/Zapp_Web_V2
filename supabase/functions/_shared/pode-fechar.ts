@@ -19,6 +19,7 @@
  * Ver docs/integracoes/pode-fechar-formalizacao.md.
  */
 
+import type { EvolutionDbClient } from "./evolution-types.ts";
 import { validarContrato } from "./promo-tarefas/contrato.ts";
 
 export const TIPO_EVENTO = "cliente.sinalizou_fechamento";
@@ -233,5 +234,93 @@ export async function publicarSinalPodeFechar(
       status: "falhou",
       motivo: erro instanceof Error ? erro.message : String(erro),
     };
+  }
+}
+
+/** Aviso antigo reenviado pelo WhatsApp (reconexao, historico) nao vira tarefa hoje. */
+export const IDADE_MAXIMA_MS = 3 * 24 * 60 * 60 * 1000;
+
+/** Subconjunto do cliente do Supabase usado aqui. */
+type BancoPodeFechar = Pick<EvolutionDbClient, "from" | "rpc">;
+
+interface MensagemGravada {
+  id: string;
+  contact_id: string | null;
+  whatsapp_connection_id: string | null;
+  created_at: string;
+}
+
+/**
+ * Mensagem recebida pela Evolution -> sinal "pode fechar". A mensagem ja esta
+ * gravada: os ids do contrato sao lidos dela pelo id do WhatsApp. Grupo e
+ * remetente sem telefone nao tem linha em `messages`, entao nao geram sinal.
+ *
+ * Nunca lanca. O desfecho fica em `pode_fechar_sinais`, a mesma trilha do
+ * webhook da Meta; reentrega do aviso nao duplica (chave de negocio no kit e
+ * `external_id` unico na trilha).
+ */
+export async function sinalizarPodeFechar(
+  db: BancoPodeFechar,
+  externalId: string,
+  texto: string | null | undefined,
+  agoraMs: number = Date.now(),
+): Promise<ResultadoPublicacao | null> {
+  const gatilho = detectarPodeFechar(texto);
+  if (!gatilho) return null;
+  try {
+    const { data: linha, error: mensagemErro } = await db.from("messages")
+      .select("id, contact_id, whatsapp_connection_id, created_at")
+      .eq("external_id", externalId).eq("sender", "contact").maybeSingle();
+    if (mensagemErro) throw new Error(mensagemErro.message);
+    const mensagem = linha as MensagemGravada | null;
+    if (!mensagem?.contact_id || !mensagem.whatsapp_connection_id) return null;
+    if (agoraMs - Date.parse(mensagem.created_at) > IDADE_MAXIMA_MS) return null;
+
+    const { data: contato, error: contatoErro } = await db.from("contacts")
+      .select("phone").eq("id", mensagem.contact_id).maybeSingle();
+    if (contatoErro) throw new Error(contatoErro.message);
+
+    const recebidoEm = new Date(mensagem.created_at).toISOString();
+    const resultado = await publicarSinalPodeFechar(
+      {
+        mensagemId: mensagem.id,
+        conversaId: mensagem.contact_id,
+        conexaoId: mensagem.whatsapp_connection_id,
+        recebidoEm,
+      },
+      gatilho,
+      async (parametros) => {
+        const { data, error } = await db.rpc("eventos_publicar", { ...parametros });
+        return { data, error };
+      },
+    );
+    if (resultado.status !== "publicado") {
+      console.warn("[PODE_FECHAR] sinal nao publicado", {
+        externalId,
+        status: resultado.status,
+        motivo: resultado.motivo ?? null,
+      });
+    }
+    const { error: trilhaErro } = await db.from("pode_fechar_sinais").upsert({
+      external_id: externalId,
+      mensagem_id: mensagem.id,
+      conversa_id: mensagem.contact_id,
+      telefone: contato?.phone ?? "",
+      connection_id: mensagem.whatsapp_connection_id,
+      gatilho,
+      texto: texto ?? "",
+      status: resultado.status,
+      evento_id: resultado.eventoId ?? null,
+      motivo: resultado.motivo ?? null,
+      recebido_em: recebidoEm,
+    }, { onConflict: "external_id", ignoreDuplicates: true });
+    if (trilhaErro) {
+      console.error("[PODE_FECHAR] trilha nao gravada", { externalId, erro: trilhaErro.message });
+    }
+    return resultado;
+  } catch (erro) {
+    const motivo = erro instanceof Error ? erro.message : String(erro);
+    console.error("[PODE_FECHAR] erro inesperado", { externalId, motivo });
+    return { status: "falhou", motivo };
   }
 }

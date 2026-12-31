@@ -24,6 +24,8 @@ import {
 } from "../_shared/evolution-webhook-messages.ts";
 import { WebhookSecurityService, timingSafeEqual } from "../_shared/hmac-validation.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
+import { sinalizarPodeFechar } from "../_shared/pode-fechar.ts";
+import { openEnvelopes } from "../_shared/unread-message-kinds.ts";
 import { recordQrAttempt, type QrAttemptsDb } from "../_shared/qr-attempts.ts";
 
 // ---------------------------------------------------------------------------
@@ -301,6 +303,14 @@ export async function handleEvolutionWebhook(req: Request, _injected?: Evolution
           console.log(`[MSG_UPSERT] -> handleIncomingMessage for ${externalId}`);
           const inbound = await handleIncomingMessage(db, instance, { ...baseData, ...entry }, key, supabaseUrl, supabaseServiceKey);
           if (!inbound.ok && inbound.retryable) inboundRetryable = true;
+          // "Pode fechar" do cliente -> tarefa do vendedor no Champions (K7). Fora do caminho da resposta.
+          const recebida = parseMessageContent(openEnvelopes(msg), { ...baseData, ...entry });
+          if (inbound.ok && recebida.messageType === 'text') {
+            const sinal = sinalizarPodeFechar(db, externalId, recebida.content);
+            const runtime = (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } }).EdgeRuntime;
+            if (runtime?.waitUntil) runtime.waitUntil(sinal);
+            else await sinal;
+          }
         } else {
           console.log(`[MSG_UPSERT] -> handleOutgoingWhatsAppMessage for ${externalId}`);
           await handleOutgoingWhatsAppMessage(db, instance, { ...baseData, ...entry }, key);
