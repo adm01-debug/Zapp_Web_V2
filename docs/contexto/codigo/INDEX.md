@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7419a37db9dc1b5cb690b36f960834726343854d` (2026-12-30T18:02:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `735e44b5ec204154321b50fe7fc0011a6bf2b139` (2026-12-31T03:55:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5164), Markdown (4081), SQL (3241), JSON (1947), JavaScript (554), Shell (275), Python (131), YAML (46)
+- linguagens: TypeScript (5164), Markdown (4081), SQL (3239), JSON (1947), JavaScript (554), Shell (275), Python (131), YAML (46)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15792 |
+| arquivos_total | 15790 |
 | arquivos_codigo | 5845 |
 | linhas_codigo | 1070576 |
 | rotas | 21 |
@@ -443,18 +443,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 107484 nós · 184990 arestas · 9183 comunidades · grafo do commit `7419a37d`
-- comunidades maiores: Communities (9461 total, 3741 thin omitted) (5698), vitest (1355), TalkXSuppression.tsx (1075), lucide-react (958), react (747), validation.ts (742), ref_node_fs (712), client.ts (704), tooltip.tsx (644), ExternalProductManagement.tsx (641), DashboardView.tsx (639), AiTab.tsx (564)
+- 107340 nós · 184828 arestas · 9385 comunidades · grafo do commit `735e44b5`
+- comunidades maiores: Communities (9183 total, 3627 thin omitted) (5539), react (1609), lucide-react (1436), TalkXSuppression.tsx (1272), cn (1251), vitest (917), ref_node_fs (686), validation.ts (659), DashboardView.tsx (657), ai-generate.ts (606), ref_https (568), framer-motion (453)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (35)
 - ESTADO.md (28)
-- scripts/automation.config.json (17)
-- docs/DB-INVENTORY.md (14)
+- scripts/automation.config.json (16)
+- docs/DB-INVENTORY.md (13)
 - supabase/config.toml (9)
-- .github/workflows/db-guard.yml (8)
+- .github/workflows/db-guard.yml (7)
 - docs/pendencias/_ordem.md (7)
 - src/components/inbox/ChatPanel.tsx (7)
 - src/components/inbox/chat/ChatInputArea.tsx (7)
@@ -589,6 +589,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `735e44b5` chore(contexto): main recebe o snapshot gerado (automatico) (#4714)
+- 2026-12-31 `fee322c2` feat(anexo): confere o formato do endereco antes de guardar (migration 111500) (#4716)
 - 2026-12-30 `7419a37d` feat(whaticket): histórico completo por contato em tabela própria (#4712)
 - 2026-12-29 `78038105` feat(anexos): formato exato do endereco de midia recebida (#4708)
 - 2026-12-29 `38e3e5e0` fix(db): lote de oito consertos já conferidos, com as telas e testes deles (#4704)
@@ -602,8 +604,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `d5237f82` chore(ci): vigia aceita o ramo em dia desligado até 15/01/2027 (#4696)
 - 2026-12-29 `4a28e049` fix(db): envio deixa de recusar anexo de nome comum (#4693)
 - 2026-12-29 `d931d237` feat(team-chat,telemetria): menções ao usuário logado e consumo do Search Box na tela (#4686)
-- 2026-12-29 `4b3d9127` feat(copiloto,seguranca): aviso de conversa aberta, protecao de tela e sessao do usuario (#4685)
-- 2026-12-29 `b79f08d3` feat(desempenho): leitura unica de configuracoes, ficha da conversa e URLs assinadas em lote (#4684)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

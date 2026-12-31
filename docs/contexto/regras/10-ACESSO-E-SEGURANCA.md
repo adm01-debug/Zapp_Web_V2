@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7419a37db9` · branch `main` · 2026-12-30 21:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `735e44b5ec` · branch `main` · 2026-12-31 04:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -308,7 +308,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 1366 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 1364 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
@@ -405,8 +405,6 @@
 - `docs/contexto/supabase/functions/public/purge_talkx_expired_data__392a67ea4728569f.sql`
 - `docs/contexto/supabase/functions/public/purge_voice_command_logs__5343138302ea80d1.sql`
 - `docs/contexto/supabase/functions/public/reap_ai_jobs__12ae32cb1ec02d01.sql`
-- `docs/contexto/supabase/functions/public/reassign_absent_agents__7f027ae089526f54.sql`
-- `docs/contexto/supabase/functions/public/reassign_overloaded_agents__12ae32cb1ec02d01.sql`
 - `docs/contexto/supabase/functions/public/record_away_message__d077d0b24f34a751.sql`
 - `docs/contexto/supabase/functions/public/record_multiplix_item_delivered__03ffe31962894a2f.sql`
 - `docs/contexto/supabase/functions/public/record_multiplix_item_sent__c40d460d8fa2e6dc.sql`
@@ -460,7 +458,9 @@
 - `docs/contexto/supabase/migrations/20260319210228_f33bb285-7797-4bfe-93c6-94f4096b83a6.sql`
 - `docs/contexto/supabase/migrations/20260320133103_90061855-3227-445f-a47a-a15c38ac5cf2.sql`
 - `docs/contexto/supabase/migrations/20260401002519_b7df7d1f-2caf-48c2-a23b-62df9f4fc772.sql`
-- … +1216 (lista completa em `context.json`)
+- `docs/contexto/supabase/migrations/20260404172100_80264f31-7ed6-41f1-928d-d21a4bf1769b.sql`
+- `docs/contexto/supabase/migrations/20260404172835_960de24d-84a2-47a1-8230-06b59f089113.sql`
+- … +1214 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

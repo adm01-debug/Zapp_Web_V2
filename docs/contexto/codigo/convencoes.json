@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(contexto): main recebe o snapshot gerado (automatico) (#4714)",
+   "feat(anexo): confere o formato do endereco antes de guardar (migration 111500) (#4716)",
    "feat(whaticket): histórico completo por contato em tabela própria (#4712)",
    "feat(anexos): formato exato do endereco de midia recebida (#4708)",
-   "fix(db): lote de oito consertos já conferidos, com as telas e testes deles (#4704)",
-   "fix(db): mídia do contato abre pela pasta do contato (#4694)",
-   "fix(telas): exclusão e edição alheias, fila com histórico e Fechar conversa avisam a verdade (#4703)"
+   "fix(db): lote de oito consertos já conferidos, com as telas e testes deles (#4704)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

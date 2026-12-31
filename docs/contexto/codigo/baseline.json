@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7419a37db9dc1b5cb690b36f960834726343854d",
+  "commit": "735e44b5ec204154321b50fe7fc0011a6bf2b139",
   "branch": "main",
-  "data_commit": "2026-12-30T18:02:36-03:00",
+  "data_commit": "2026-12-31T03:55:55Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "735e44b5",
+    "data": "2026-12-31",
+    "assunto": "chore(contexto): main recebe o snapshot gerado (automatico) (#4714)"
+   },
+   {
+    "sha": "fee322c2",
+    "data": "2026-12-31",
+    "assunto": "feat(anexo): confere o formato do endereco antes de guardar (migration 111500) (#4716)"
+   },
    {
     "sha": "7419a37d",
     "data": "2026-12-30",
@@ -121,23 +131,13 @@
     "sha": "82dcf284",
     "data": "2026-12-27",
     "assunto": "fix(contratos): erro visível na busca do CRM e validação de payload do dreno da outbox de IA (#4652)"
-   },
-   {
-    "sha": "d937eb03",
-    "data": "2026-12-27",
-    "assunto": "feat(gmail): tela para criar, renomear e apagar marcadores (#4610)"
-   },
-   {
-    "sha": "0306a25c",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): verificação de publicação olha o projeto certo e diz quando está pausado (#4650)"
    }
   ],
-  "arquivos_mudados_7d": 738,
+  "arquivos_mudados_7d": 787,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
-    "mudancas": 2011
+    "mudancas": 2052
    },
    {
     "pasta": "analise-prs/resgate-261115/auditoria",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 402
+    "mudancas": 401
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/config.toml",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -262,10 +262,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/talkx/ESTADOS.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "playwright.config.ts",
     "mudancas": 5
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
     "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
+    "mudancas": 4
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 292
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15792,
+  "arquivos_total": 15790,
   "arquivos_codigo": 5845,
   "linhas_codigo": 1070576,
   "rotas": 21,
