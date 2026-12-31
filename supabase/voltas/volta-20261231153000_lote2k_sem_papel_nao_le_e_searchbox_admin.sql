@@ -47,8 +47,14 @@ DROP POLICY IF EXISTS authenticated_read_ai_model_prices ON public.ai_model_pric
 CREATE POLICY authenticated_read_ai_model_prices ON public.ai_model_prices FOR SELECT TO authenticated USING (true);
 DROP POLICY IF EXISTS departments_select ON public.departments;
 CREATE POLICY departments_select ON public.departments FOR SELECT TO authenticated USING (true);
+-- A 2K trocou dept_invites_select_authenticated por USING (user_has_any_app_role());
+-- o estado anterior desta tabela (20261114121000_department_invites_restringe_select)
+-- e a policy de admin, NAO USING (true) aberto. O desfazer volta para ela.
 DROP POLICY IF EXISTS dept_invites_select_authenticated ON public.department_invites;
-CREATE POLICY dept_invites_select_authenticated ON public.department_invites FOR SELECT TO authenticated USING (true);
+DROP POLICY IF EXISTS "dept_invites_select_admin" ON public.department_invites;
+CREATE POLICY "dept_invites_select_admin" ON public.department_invites
+  FOR SELECT TO authenticated
+  USING (public.is_admin(auth.uid()));
 DROP POLICY IF EXISTS "Authenticated can view reputation" ON public.number_reputation;
 CREATE POLICY "Authenticated can view reputation" ON public.number_reputation FOR SELECT TO authenticated USING (true);
 DROP POLICY IF EXISTS "Authenticated can view playbooks" ON public.playbooks;

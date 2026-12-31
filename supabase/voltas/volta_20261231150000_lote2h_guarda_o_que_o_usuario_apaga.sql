@@ -60,7 +60,7 @@ SET LOCAL lock_timeout = '5s';
 
 -- 5) notificacao: DELETE volta para o dono
 COMMENT ON TABLE public.notifications IS NULL;
-GRANT DELETE ON TABLE public.notifications TO authenticated, anon;
+GRANT DELETE ON TABLE public.notifications TO authenticated;
 DROP POLICY IF EXISTS "Users can delete their own notifications" ON public.notifications;
 CREATE POLICY "Users can delete own notifications" ON public.notifications
   FOR DELETE TO authenticated
@@ -115,9 +115,9 @@ CREATE POLICY "contact_notes_delete_policy"
 
 -- 1) Gmail: DELETE e purga voltam
 COMMENT ON TABLE public.gmail_accounts IS NULL;
-GRANT DELETE ON TABLE public.email_threads     TO authenticated, anon;
-GRANT DELETE ON TABLE public.email_messages    TO authenticated, anon;
-GRANT DELETE ON TABLE public.email_attachments TO authenticated, anon;
+GRANT DELETE ON TABLE public.email_threads     TO authenticated;
+GRANT DELETE ON TABLE public.email_messages    TO authenticated;
+GRANT DELETE ON TABLE public.email_attachments TO authenticated;
 DROP TRIGGER IF EXISTS email_attachments_append_only ON public.email_attachments;
 DROP TRIGGER IF EXISTS email_messages_append_only ON public.email_messages;
 DROP TRIGGER IF EXISTS email_threads_append_only ON public.email_threads;
