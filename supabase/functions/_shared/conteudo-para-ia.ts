@@ -8,7 +8,7 @@
  * servidor (`CONTEXT_LIMITS`). A máscara continua sendo aplicada depois, por
  * `redactDocumentos`.
  *
- * Extração de texto de PDF NÃO entra: não há coluna para isso.
+ * O texto do PDF entra depois, na análise, por `texto-de-pdf.ts`.
  */
 
 /** Teto por mensagem do contrato (`CONTEXT_LIMITS.maxSingleMessageChars`). */
