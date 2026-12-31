@@ -91,6 +91,8 @@ vi.mock('@/hooks/communication/useMediaElementVolume', () => ({
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: vi.fn(), storage: { from: vi.fn() } },
 }));
+// TC-005: o painel consulta admin/supervisor; sem provider de query no teste fica false.
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
 
 const conversation = { id: 'conv-a', type: 'group' } as TeamConversation;
 

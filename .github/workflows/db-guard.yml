@@ -1859,6 +1859,41 @@ jobs:
             scripts/db-audit/talkx-v25-owner.test.sh
             scripts/db-audit/talkx-v26-template-version.test.sh
             scripts/db-audit/whatsapp-media-policies-sem-curinga.test.sh
+            # Promovidos ao lote: escritos e commitados sem registro no CI (inventário reprovava).
+            scripts/db-audit/absent-agents-presence.test.sh
+            scripts/db-audit/ai-budget-reserve-reuso.test.sh
+            scripts/db-audit/authenticated-sem-papel-nao-le.test.sh
+            scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh
+            scripts/db-audit/bot-pausa-humano.test.sh
+            scripts/db-audit/conta-desativada.test.sh
+            scripts/db-audit/contact-merge-preserva-dados.test.sh
+            scripts/db-audit/ct086-lixeira-contatos.test.sh
+            scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh
+            scripts/db-audit/e028-mensagens-status-so-servidor.test.sh
+            scripts/db-audit/e029-csat-treino-nota-servidor.test.sh
+            scripts/db-audit/e030-conta-manda-no-acesso.test.sh
+            scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh
+            scripts/db-audit/e032-identidade-acoes-sensiveis.test.sh
+            scripts/db-audit/e033-regras-de-rede.test.sh
+            scripts/db-audit/excluir-vira-arquivar.test.sh
+            scripts/db-audit/gmail-token-columns.test.sh
+            scripts/db-audit/identity-matrix-email-type.test.sh
+            scripts/db-audit/inbound-effects-replay.test.sh
+            scripts/db-audit/l04-motor-de-fluxos.test.sh
+            scripts/db-audit/playbooks-rls.test.sh
+            scripts/db-audit/promo-kit-0231.test.sh
+            scripts/db-audit/role-oracle.test.sh
+            scripts/db-audit/rpc-departamento-reconstruivel.test.sh
+            scripts/db-audit/sec04-buckets-midia-privados.test.sh
+            scripts/db-audit/sec15-playbooks-reputation-rls.test.sh
+            scripts/db-audit/storage-media-acl.test.sh
+            scripts/db-audit/talkx-template-status-archive.test.sh
+            scripts/db-audit/talkx-template-version-guard.test.sh
+            scripts/db-audit/team-chat-realtime-membership-guards.test.sh
+            scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh
+            scripts/db-audit/webhook-auth-events.test.sh
+            scripts/db-audit/x367-figurinhas-privadas.test.sh
+            scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh
           )
           for teste in "${testes[@]}"; do
             echo "::group::${teste}"

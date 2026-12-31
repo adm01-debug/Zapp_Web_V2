@@ -104,7 +104,6 @@ export function useMediaLibrary(type: MediaType) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const categories = getCategoriesForType(type);
-  const bucket = getBucket(type);
 
   const fetchItems = useCallback(async () => {
     setLoading(true);
@@ -118,6 +117,8 @@ export function useMediaLibrary(type: MediaType) {
         const { data, error: pageError } = await supabase
           .from(type)
           .select('*')
+          // ZAPP-14: arquivado sai do catálogo e continua no bucket e na tabela.
+          .is('archived_at', null)
           .order('created_at', { ascending: false })
           .order('id')
           .range(from, to);
@@ -157,51 +158,33 @@ export function useMediaLibrary(type: MediaType) {
     if (error) { setItems(prev => prev.map(i => i.id === item.id ? { ...i, is_favorite: !newValue } : i)); toast.error('Erro ao atualizar favorito'); }
   };
 
-  // #336-C: devolve o resultado do `storage.remove` para quem chama decidir abortar
-  // (objeto PRIMEIRO: sem objeto removido, a LINHA não é apagada e a exclusão é repetível).
-  const deleteStorageFile = async (url: string | undefined): Promise<{ ok: true } | { ok: false; error: unknown }> => {
-    if (!url) return { ok: true };
-    const info = extractStoragePath(url, bucket);
-    if (!info) return { ok: true };
-    const { error } = await supabase.storage.from(info.bucket).remove([info.path]);
-    if (error) { log.error(`Erro ao remover ${info.path} de ${info.bucket}:`, error); return { ok: false, error }; }
-    return { ok: true };
+  // ZAPP-14: a biblioteca não apaga nada. Arquivar marca `archived_at` pela RPC
+  // `archive_media_item` (único caminho, com auditoria); o objeto continua no bucket e a
+  // linha continua na tabela. Nenhuma escrita direta e nenhum `storage.remove` daqui.
+  const arquivarItens = async (alvos: MediaItem[]): Promise<MediaItem[]> => {
+    const falharam: MediaItem[] = [];
+    for (const item of alvos) {
+      const { error } = await supabase.rpc('archive_media_item', { p_table: type, p_id: item.id });
+      if (error) { log.error(`Erro ao arquivar item ${item.id} de ${type}:`, error); falharam.push(item); }
+    }
+    return falharam;
   };
 
   const handleBulkDelete = async () => {
     const toDelete = items.filter(i => selected.has(i.id));
     if (toDelete.length === 0) return;
-    // Objeto primeiro, com aborto POR ITEM: o que não sai do bucket fica no catálogo.
-    const comObjeto: MediaItem[] = [];
-    const falharam: MediaItem[] = [];
-    for (const item of toDelete) {
-      const res = await deleteStorageFile(type === 'audio_memes' ? item.audio_url : item.image_url);
-      if (res.ok) comObjeto.push(item); else falharam.push(item);
+    const falharam = await arquivarItens(toDelete);
+    const arquivados = toDelete.filter(i => !falharam.some(f => f.id === i.id));
+    if (arquivados.length > 0) {
+      const arquivadosIds = new Set(arquivados.map(i => i.id));
+      setItems(prev => prev.filter(i => !arquivadosIds.has(i.id)));
     }
-    // A LINHA só sai depois do objeto, conferindo `error` E linhas afetadas: o RLS
-    // filtra sem erro, então `data` vazio também é falha.
-    let excluidos: MediaItem[] = [];
-    if (comObjeto.length > 0) {
-      const { data, error } = await supabase.from(type).delete().in('id', comObjeto.map(i => i.id)).select('id');
-      if (error) {
-        log.error(`Erro ao excluir itens de ${type}:`, error);
-        falharam.push(...comObjeto);
-      } else {
-        const saiu = new Set(((data ?? []) as { id: string }[]).map(r => r.id));
-        excluidos = comObjeto.filter(i => saiu.has(i.id));
-        falharam.push(...comObjeto.filter(i => !saiu.has(i.id)));
-      }
-    }
-    if (excluidos.length > 0) {
-      const excluidosIds = new Set(excluidos.map(i => i.id));
-      setItems(prev => prev.filter(i => !excluidosIds.has(i.id)));
-    }
-    // Só o que falhou continua selecionado: a nova tentativa conclui (objeto já removido é idempotente).
+    // Só o que falhou continua selecionado: a nova tentativa conclui (arquivar é idempotente).
     setSelected(new Set(falharam.map(i => i.id)));
-    // O resumo reflete o que realmente saiu — nunca "N itens excluídos" com falha.
-    if (falharam.length === 0) { toast.success(`${excluidos.length} itens excluídos`); return; }
-    if (excluidos.length === 0) { toast.error(`Nenhum item foi excluído (${falharam.length} falharam)`); return; }
-    toast.info(`${excluidos.length} de ${toDelete.length} itens excluídos (${falharam.length} falharam)`);
+    // O resumo reflete o que realmente saiu — nunca "N itens arquivados" com falha.
+    if (falharam.length === 0) { toast.success(`${arquivados.length} itens arquivados`); return; }
+    if (arquivados.length === 0) { toast.error(`Nenhum item foi arquivado (${falharam.length} falharam)`); return; }
+    toast.info(`${arquivados.length} de ${toDelete.length} itens arquivados (${falharam.length} falharam)`);
   };
 
   const handleBulkCategoryChange = async (newCategory: string) => {
@@ -275,19 +258,10 @@ export function useMediaLibrary(type: MediaType) {
   };
 
   const handleDelete = async (item: MediaItem) => {
-    // Objeto PRIMEIRO e com ABORTO: se o Storage recusar, a linha fica no catálogo.
-    const storage = await deleteStorageFile(type === 'audio_memes' ? item.audio_url : item.image_url);
-    if (!storage.ok) { toast.error('Erro ao excluir item: o arquivo não foi removido do storage'); return; }
-    // Depois do objeto, a LINHA: `error` E linhas afetadas (o RLS filtra sem erro).
-    const { data, error } = await supabase.from(type).delete().eq('id', item.id).select('id');
-    if (error || !data || data.length === 0) {
-      const removidas = data?.length ?? 0;
-      log.error(`Erro ao excluir item ${item.id} de ${type} (linhas afetadas: ${removidas}):`, error);
-      toast.error('O arquivo foi removido, mas o item não saiu do catálogo — exclua novamente');
-      return;
-    }
+    const falharam = await arquivarItens([item]);
+    if (falharam.length > 0) { toast.error('Não foi possível arquivar o item'); return; }
     setItems(prev => prev.filter(i => i.id !== item.id));
-    toast.success('Item excluído');
+    toast.success('Item arquivado');
   };
 
   const handlePreview = (item: MediaItem) => {

@@ -65,17 +65,20 @@ describe('Simulação: computeChurnRisk (500 contatos aleatórios)', () => {
       expect(r.reasons.length).toBeGreaterThan(0);
       expect(r.contactId).toBe(c.id);
       expect(r.sentiment).toBe(c.ai_sentiment);
-      expect(Number.isFinite(r.daysSinceLastMessage)).toBe(true);
+      // IA-111: sem mensagem a lacuna e null (nao inventa zero); com mensagem e numero finito.
+      expect(r.daysSinceLastMessage === null || Number.isFinite(r.daysSinceLastMessage)).toBe(true);
     }
   });
 
   it('dias nunca negativos, mesmo com timestamps futuros (clock skew)', () => {
     for (const c of contacts) {
-      expect(computeChurnRisk(c, NOW).daysSinceLastMessage).toBeGreaterThanOrEqual(0);
+      const d = computeChurnRisk(c, NOW).daysSinceLastMessage;
+      if (d !== null) expect(d).toBeGreaterThanOrEqual(0);
     }
     const future = computeChurnRisk(
       { ...contacts[0], updated_at: formatISO(addDays(NOW, 30)), created_at: formatISO(addDays(NOW, 10)) },
-      NOW
+      NOW,
+      { lastMessageAt: formatISO(addDays(NOW, 5)) },
     );
     expect(future.daysSinceLastMessage).toBe(0);
     expect(future.riskScore).toBeGreaterThanOrEqual(0);

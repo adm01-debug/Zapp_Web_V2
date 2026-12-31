@@ -176,6 +176,8 @@ vi.mock('@/hooks/chat/useMessageSignature', () => ({
 }));
 vi.mock('@/hooks/ui/useAmbientColor', () => ({ useAmbientColor: () => ({ className: '', bgTint: undefined }) }));
 vi.mock('@/lib/calls/events', () => ({ dispatchStartCall: vi.fn() }));
+// E028: o aviso de pendencia filtra pelas falhas do proprio atendente.
+vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ profile: { id: 'agente-1', name: 'Ana', avatar_url: null } }) }));
 
 // ---- vizinhos da ChatMessagesArea (ela fica REAL) ----
 vi.mock('@/components/inbox/chat/MessageBubble', () => ({
