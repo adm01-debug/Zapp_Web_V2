@@ -95,6 +95,7 @@ import type { TeamConversation, TeamMessage } from '@/hooks/team-chat/teamChatTy
 describe('Team Chat — autenticação', () => {
   beforeEach(() => {
     f.inserts.length = 0;
+    f.rpcs.length = 0;
   });
 
   it('useSendTeamMessage recusa o envio sem perfil e não chega ao banco', async () => {

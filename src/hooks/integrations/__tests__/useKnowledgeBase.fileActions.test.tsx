@@ -11,10 +11,11 @@ import { renderHook, act } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
-  deleteEq: vi.fn(),
-  deleteTabela: vi.fn(),
+  updateEq: vi.fn(),
+  updateIs: vi.fn(),
+  updateResult: vi.fn(),
   invalidateQueries: vi.fn(),
-  deleteResult: vi.fn(),
+
   invoke: vi.fn(),
   remove: vi.fn(),
   createSignedUrl: vi.fn(),
@@ -33,6 +34,7 @@ vi.mock('@/integrations/supabase/client', () => ({
       })),
     },
     functions: { invoke: mocks.invoke },
+    auth: { getUser: () => Promise.resolve({ data: { user: { id: 'user-1' } } }) },
   },
 }));
 
@@ -43,28 +45,45 @@ import { useKnowledgeBase } from '../useKnowledgeBase';
 
 const OBJETO = 'https://projeto.supabase.co/storage/v1/object/public/whatsapp-media/kb/1_manual.md';
 
-/** Monta as tabelas que o hook usa: artigos vazios + `knowledge_base_files`. */
+/**
+ * Monta as tabelas que o hook usa: artigos vazios + `knowledge_base_files`.
+ * Desde o lote de arquivamento (#4631) excluir é ARQUIVAR: o hook lê a linha
+ * (select ... maybeSingle) e grava `deleted_at`/`deleted_by` por `update`,
+ * conferindo as linhas atingidas com `.select('id')`.
+ */
 function montarTabelas(opts: {
   row?: { id: string; file_url: string; article_id?: string | null } | null;
   readError?: { message: string } | null;
 } = {}) {
-  mocks.from.mockImplementation((table: string) => {
-    const remover = () => ({
+  const update = () => {
+    const filtro = {
       eq: (coluna: string, valor: string) => {
-        mocks.deleteTabela(table);
-        mocks.deleteEq(coluna, valor);
-        return { select: () => mocks.deleteResult() };
+        mocks.updateEq(coluna, valor);
+        return filtro;
       },
-    });
+      is: (coluna: string, valor: unknown) => {
+        mocks.updateIs(coluna, valor);
+        return filtro;
+      },
+      select: () => mocks.updateResult(),
+    };
+    return filtro;
+  };
+  mocks.from.mockImplementation((table: string) => {
     if (table !== 'knowledge_base_files') {
-      return { select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }), delete: remover };
+      return {
+        select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }),
+        update,
+      };
     }
     return {
       select: () => ({
         order: () => Promise.resolve({ data: [], error: null }),
-        eq: () => ({ maybeSingle: () => Promise.resolve({ data: opts.row ?? null, error: opts.readError ?? null }) }),
+        eq: () => ({
+          is: () => ({ maybeSingle: () => Promise.resolve({ data: opts.row ?? null, error: opts.readError ?? null }) }),
+        }),
       }),
-      delete: remover,
+      update,
     };
   });
 }
@@ -72,12 +91,11 @@ function montarTabelas(opts: {
 beforeEach(() => {
   vi.clearAllMocks();
   montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO } });
-  mocks.deleteResult.mockResolvedValue({ data: [{ id: 'arquivo-1' }], error: null });
-  mocks.remove.mockResolvedValue({ error: null });
+  mocks.updateResult.mockResolvedValue({ data: [{ id: 'arquivo-1' }], error: null });
 });
 
-describe('useKnowledgeBase.deleteFile — linha + objeto, só o permitido', () => {
-  it('exclui a linha e o objeto do Storage e anuncia a remoção', async () => {
+describe('useKnowledgeBase.deleteFile — arquiva a linha, o objeto do Storage fica', () => {
+  it('arquiva a linha e anuncia a remoção sem tocar no Storage', async () => {
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -86,13 +104,14 @@ describe('useKnowledgeBase.deleteFile — linha + objeto, só o permitido', () =
     });
 
     expect(aceito).toBe(true);
-    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'arquivo-1');
-    expect(mocks.remove).toHaveBeenCalledWith(['kb/1_manual.md']);
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'arquivo-1');
+    expect(mocks.updateIs).toHaveBeenCalledWith('deleted_at', null);
+    expect(mocks.remove).not.toHaveBeenCalled();
     expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Arquivo removido' }));
   });
 
-  it('DELETE negado (RLS) vira erro visível e NÃO apaga o objeto do Storage', async () => {
-    mocks.deleteResult.mockResolvedValue({ data: null, error: { message: 'rls denied' } });
+  it('UPDATE negado (RLS) vira erro visível e não anuncia remoção', async () => {
+    mocks.updateResult.mockResolvedValue({ data: null, error: { message: 'rls denied' } });
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -107,8 +126,8 @@ describe('useKnowledgeBase.deleteFile — linha + objeto, só o permitido', () =
     );
   });
 
-  it('DELETE barrado pela RLS sem erro (zero linhas) NÃO é sucesso nem apaga o objeto', async () => {
-    mocks.deleteResult.mockResolvedValue({ data: [], error: null });
+  it('UPDATE barrado pela RLS sem erro (zero linhas) NÃO é sucesso', async () => {
+    mocks.updateResult.mockResolvedValue({ data: [], error: null });
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -123,8 +142,8 @@ describe('useKnowledgeBase.deleteFile — linha + objeto, só o permitido', () =
     );
   });
 
-  it('referência de outro projeto não vira remoção de objeto (lista de permitidos)', async () => {
-    montarTabelas({ row: { id: 'arquivo-1', file_url: 'https://outro.supabase.co/storage/v1/object/public/whatsapp-media/kb/1.md' } });
+  it('arquivo que já estava arquivado não é encontrado', async () => {
+    montarTabelas({ row: null });
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -132,33 +151,17 @@ describe('useKnowledgeBase.deleteFile — linha + objeto, só o permitido', () =
       aceito = await result.current.deleteFile('arquivo-1');
     });
 
-    expect(aceito).toBe(true);
-    expect(mocks.remove).not.toHaveBeenCalled();
+    expect(aceito).toBe(false);
+    expect(mocks.updateEq).not.toHaveBeenCalled();
     expect(mocks.toast).toHaveBeenCalledWith(
-      expect.objectContaining({ variant: 'destructive', title: expect.stringContaining('objeto não foi localizado') })
-    );
-  });
-
-  it('falha ao apagar o objeto avisa que a base removeu mas a mídia ficou', async () => {
-    mocks.remove.mockResolvedValue({ error: { message: 'storage off' } });
-    const { result } = renderHook(() => useKnowledgeBase());
-
-    let aceito: boolean | undefined;
-    await act(async () => {
-      aceito = await result.current.deleteFile('arquivo-1');
-    });
-
-    expect(aceito).toBe(true);
-    expect(mocks.toast).toHaveBeenCalledWith(
-      expect.objectContaining({ variant: 'destructive', title: expect.stringContaining('objeto não pôde ser excluído') })
+      expect.objectContaining({ title: 'Erro ao excluir arquivo', variant: 'destructive' })
     );
   });
 });
 
 describe('useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-090)', () => {
-  it('arquivo com artigo: exclui o ARTIGO (o cascade leva a linha do arquivo), remove o objeto e invalida a busca', async () => {
+  it('arquivo com artigo: arquiva o ARTIGO junto e invalida a busca', async () => {
     montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO, article_id: 'artigo-9' } });
-    mocks.deleteResult.mockResolvedValue({ data: [{ id: 'artigo-9' }], error: null });
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -167,16 +170,16 @@ describe('useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-
     });
 
     expect(aceito).toBe(true);
-    expect(mocks.deleteTabela).toHaveBeenCalledTimes(1);
-    expect(mocks.deleteTabela).toHaveBeenCalledWith('knowledge_base_articles');
-    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'artigo-9');
-    expect(mocks.remove).toHaveBeenCalledWith(['kb/1_manual.md']);
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'artigo-9');
+    expect(mocks.remove).not.toHaveBeenCalled();
     expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['knowledge-base-search'] });
   });
 
-  it('artigo recusado (RLS, zero linhas): não remove o objeto, não invalida e devolve false', async () => {
+  it('artigo recusado (RLS, zero linhas): o arquivo fica arquivado e o alerta é emitido', async () => {
     montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO, article_id: 'artigo-9' } });
-    mocks.deleteResult.mockResolvedValue({ data: [], error: null });
+    mocks.updateResult
+      .mockResolvedValueOnce({ data: [{ id: 'arquivo-1' }], error: null })
+      .mockResolvedValueOnce({ data: [], error: null });
     const { result } = renderHook(() => useKnowledgeBase());
 
     let aceito: boolean | undefined;
@@ -184,15 +187,16 @@ describe('useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-
       aceito = await result.current.deleteFile('arquivo-1');
     });
 
-    expect(aceito).toBe(false);
-    expect(mocks.remove).not.toHaveBeenCalled();
-    expect(mocks.invalidateQueries).not.toHaveBeenCalled();
+    expect(aceito).toBe(true);
     expect(mocks.toast).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'Erro ao excluir arquivo', variant: 'destructive' })
+      expect.objectContaining({
+        title: 'Arquivo excluído, mas o artigo vinculado não foi arquivado',
+        variant: 'destructive',
+      })
     );
   });
 
-  it('arquivo sem artigo: mantém o DELETE só da linha do arquivo', async () => {
+  it('arquivo sem artigo: só a linha do arquivo é arquivada', async () => {
     montarTabelas({ row: { id: 'arquivo-1', file_url: OBJETO, article_id: null } });
     const { result } = renderHook(() => useKnowledgeBase());
 
@@ -200,9 +204,8 @@ describe('useKnowledgeBase.deleteFile — revoga o artigo gerado pela fonte (IA-
       await result.current.deleteFile('arquivo-1');
     });
 
-    expect(mocks.deleteTabela).toHaveBeenCalledTimes(1);
-    expect(mocks.deleteTabela).toHaveBeenCalledWith('knowledge_base_files');
-    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'arquivo-1');
+    expect(mocks.updateEq).toHaveBeenCalledTimes(1);
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'arquivo-1');
     expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['knowledge-base-search'] });
   });
 });

@@ -73,12 +73,21 @@ function makeBuilder(table: string) {
 
   const apply = () => {
     let rows = tableRows(table).slice();
-    for (const [col, val] of filters) rows = rows.filter((r) => r[col] === val);
+    for (const [col, val] of filters) {
+      // `.is(col, null)` no PostgREST é `IS NULL`, não `= NULL`.
+      if (val === null) rows = rows.filter((r) => r[col] == null);
+      else rows = rows.filter((r) => r[col] === val);
+    }
     return rows;
   };
 
   const builder: Record<string, unknown> = {};
   builder.select = vi.fn(() => builder);
+  // ZAPP-14: a listagem filtra os arquivados (`archived_at IS NULL`) antes de ordenar.
+  builder.is = vi.fn((col: string, _val: unknown) => {
+    filters.push([col, null]);
+    return builder;
+  });
   builder.eq = vi.fn((col: string, val: unknown) => {
     filters.push([col, val]);
     return builder;
