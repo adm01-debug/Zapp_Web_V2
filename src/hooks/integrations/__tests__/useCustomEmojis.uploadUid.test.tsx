@@ -277,6 +277,8 @@ describe('CustomEmojiPicker — fechar com prévia pendente não deixa órfão (
       select: () => {
         const montador: Record<string, (...args: unknown[]) => unknown> = {};
         montador.order = () => montador;
+        // ZAPP-14: a listagem filtra os arquivados antes de ordenar.
+        montador.is = () => montador;
         montador.range = () => Promise.resolve({ data: [emoji()], error: null });
         return montador;
       },
