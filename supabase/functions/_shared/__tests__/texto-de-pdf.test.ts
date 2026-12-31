@@ -58,8 +58,7 @@ function cliente(linhas: Linha[], arquivos: Record<string, Uint8Array | null>, e
         },
       }),
     },
-    // deno-lint-ignore no-explicit-any
-  } as any;
+  } as unknown as Parameters<typeof anexarTextoDePdf>[1]["client"];
   return { client, filtros, baixados };
 }
 
