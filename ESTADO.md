@@ -21,12 +21,12 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 72 |
+| A | 74 |
 | B | 2 |
 | C | 10 |
-| D | 10 |
-| E | 7 |
-| **total** | **101** |
+| D | 11 |
+| E | 6 |
+| **total** | **103** |
 
 ## Tabela
 
@@ -98,6 +98,7 @@ partir do código e falha quando:
 | `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:135` · `src/hooks/integrations/useGmailLabels.ts:183` · `src/hooks/integrations/useGmailLabels.ts:224` |
 | `gmail-webhook` | A | `src/components/admin/GmailWebhookMonitor.tsx:230` · `supabase/config.toml:14` |
 | `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
+| `import-archived-media` | D | `supabase/config.toml:160` |
 | `integration-messages` | D | `supabase/config.toml:29` |
 | `invite-user` | A | `src/components/agents/InviteAgentDialog.tsx:48` · `supabase/config.toml:101` |
 | `message-delivery` | A | `src/lib/invokeEdge.ts:24` · `src/services/outbound-message.service.ts:479` · `supabase/config.toml:52` |
