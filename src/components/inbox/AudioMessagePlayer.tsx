@@ -15,9 +15,11 @@ interface AudioMessagePlayerProps {
   isSent: boolean;
   existingTranscription?: string | null;
   transcriptionStatus?: string | null;
+  /** Áudio que não é linha de `messages` (histórico): o servidor não tem onde gravar a transcrição. */
+  semTranscricao?: boolean;
 }
 
-export function AudioMessagePlayer({ audioUrl, messageId, isSent, existingTranscription, transcriptionStatus: initialStatus }: AudioMessagePlayerProps) {
+export function AudioMessagePlayer({ audioUrl, messageId, isSent, existingTranscription, transcriptionStatus: initialStatus, semTranscricao }: AudioMessagePlayerProps) {
   const [transcription, setTranscription] = useState<string | null>(existingTranscription || null);
   const [transcriptionStatus, setTranscriptionStatus] = useState<string>(initialStatus || 'pending');
   const [isTranscribing, setIsTranscribing] = useState(false);
@@ -198,13 +200,13 @@ export function AudioMessagePlayer({ audioUrl, messageId, isSent, existingTransc
           />
         </motion.div>
         <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-          <Button variant="ghost" size="icon" className={cn('w-8 h-8 relative', showTranscription && transcription ? 'text-primary' : (isSent ? 'text-primary' : 'text-muted-foreground'))}
+          {!semTranscricao && (<Button variant="ghost" size="icon" className={cn('w-8 h-8 relative', showTranscription && transcription ? 'text-primary' : (isSent ? 'text-primary' : 'text-muted-foreground'))}
             aria-label={transcription ? 'Mostrar/ocultar transcrição' : 'Transcrever áudio'}
             aria-expanded={transcription ? showTranscription : undefined}
             onClick={() => { if (!transcription && !isProcessing) void handleTranscribe(); else setShowTranscription(!showTranscription); }} disabled={isProcessing} title={transcription ? 'Mostrar/ocultar transcrição' : 'Transcrever áudio'}>
             {isProcessing ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
             {transcription && !showTranscription && <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-success" />}
-          </Button>
+          </Button>)}
         </motion.div>
       </div>
 
