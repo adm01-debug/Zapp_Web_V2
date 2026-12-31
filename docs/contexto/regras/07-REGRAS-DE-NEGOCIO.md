@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `856db184b2` · branch `main` · 2026-12-21 01:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7419a37db9` · branch `main` · 2026-12-30 21:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -328,7 +328,6 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `entity_versions` | Block authenticated version inserts | INSERT | authenticated | permissive |  | `false` |
 | `profiles` | Admins can update any profile | UPDATE | authenticated | permissive | `is_admin_or_supervisor(auth.uid())` | `is_admin_or_supervisor(auth.uid())` |
 | `profiles` | Users can update own profile | UPDATE | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
-| `profiles` | Block sensitive field changes by non-admins | UPDATE | authenticated | restrictive |  | `is_admin_or_supervisor(auth.uid()) OR ( role = (SELECT p.role FROM profiles p WHERE p.user_id = auth.uid()) AND access_level = (SELECT p.access_level FROM profiles p WHERE p.user_id = auth.uid()) AND permissions = (SELECT p.permissions FROM profiles p WHERE p.user_id = auth.uid()) AND is_active = (S …` |
 | `user_service_accounts` | Only admins can insert service accounts | INSERT | authenticated | permissive |  | `is_admin_or_supervisor(auth.uid())` |
 | `user_service_accounts` | Only admins can update service accounts | UPDATE | authenticated | permissive | `is_admin_or_supervisor(auth.uid())` |  |
 | `user_service_accounts` | Only admins can delete service accounts | DELETE | authenticated | permissive | `is_admin_or_supervisor(auth.uid())` |  |
@@ -423,7 +422,8 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `connection_health_logs` | Admins can insert health logs | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
 | `connection_health_logs` | Admins can delete health logs | DELETE | authenticated | permissive | `is_admin(auth.uid())` |  |
 | `rate_limit_configs` | Admins can manage rate limit configs | ALL | authenticated | permissive | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
-| … +348 linhas — lista completa em `context.json` | | | | | | |
+| `webhook_rate_limits` | Admins can insert rate limits | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
+| … +354 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1853 linhas — lista completa em `context.json` | | |
+| … +1893 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -904,10 +904,19 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | trg_enqueue_csat_on_closure | AFTER INSERT | `conversation_closures` | `fn_enqueue_csat_on_closure` |  |
 | trg_playbooks_entity_versions | AFTER INSERT OR UPDATE OR DELETE | `playbooks` | `entity_versions_snapshot` |  |
 | trg_sla_desfecho_resolucao | AFTER UPDATE OF CONVERSATION_STATUS | `contacts` | `trg_sla_desfecho_resolucao` |  |
+| trg_messages_pausa_bot_humano | AFTER INSERT | `messages` | `messages_pausa_bot_quando_humano_responde` | `NEW.sender = 'agent' AND NEW.agent_id IS NOT NULL AND NEW.contact_id IS NOT NULL` |
 | trg_cliente_respondeu_outbox | AFTER INSERT | `messages` | `cliente_respondeu_outbox_enfileirar` |  |
 | evento_inbox_colaborador | AFTER INSERT | `evento_inbox` | `evento_inbox_efeito_colaborador` |  |
 | trg_zapp_publica_sinalizou_fechamento | BEFORE UPDATE | `contacts` | `zapp_publicar_sinalizou_fechamento` | `new.conversation_status = 'resolved' and old.conversation_status is distinct from 'resolved'` |
 | trg_zapp_limpa_sinal_ao_reabrir | BEFORE UPDATE | `contacts` | `zapp_limpar_sinal_ao_reabrir` | `old.conversation_status = 'resolved' and new.conversation_status is distinct from 'resolved'` |
+| evento_inbox_pedido_formalizado | AFTER INSERT | `evento_inbox` | `evento_inbox_efeito_pedido_formalizado` |  |
+| trg_perfil_alteracao_pela_tabela | BEFORE UPDATE | `profiles` | `perfil_alteracao_pela_tabela` |  |
+| copilot_sessions_protege_dono_trig | BEFORE INSERT OR UPDATE | `copilot_sessions` | `copilot_sessions_protege_dono` |  |
+| copilot_sessao_segue_atendente_trig | AFTER UPDATE OF ASSIGNED_TO | `contacts` | `copilot_sessao_segue_atendente` | `NEW.assigned_to IS DISTINCT FROM OLD.assigned_to` |
+| trg_confere_endereco_de_anexo | BEFORE INSERT | `messages` | `confere_endereco_de_anexo` | `NEW.sender = 'agent' AND NEW.media_url IS NOT NULL` |
+| mensagens_historico_sem_truncate | BEFORE TRUNCATE | `mensagens_historico` | `historico_nao_se_apaga` |  |
+| historico_conversas_protegida | BEFORE DELETE | `historico_conversas` | `historico_nao_se_apaga` |  |
+| historico_arquivos_protegida | BEFORE DELETE | `historico_arquivos` | `historico_nao_se_apaga` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -932,7 +941,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fn_toggle_user_meme_favorite` | Not authenticated | `supabase/migrations/20260619191426_101f55ed-e160-462e-9c33-a7f8f2dae8cf.sql` |
 | `fn_send_audio_meme` | Not authenticated | `supabase/migrations/20260619191426_101f55ed-e160-462e-9c33-a7f8f2dae8cf.sql` |
 | `fn_send_audio_meme` | Meme not found | `supabase/migrations/20260619191426_101f55ed-e160-462e-9c33-a7f8f2dae8cf.sql` |
-| `reassign_absent_agents` | reassign_absent_agents: requer perfil admin ou supervisor | `supabase/migrations/20260829040000_fix_reassign_absent_agents_last_seen_at.sql` |
 | `decrypt_gmail_token` | gmail_encryption_key ausente no vault; decrypt_gmail_token abortado | `supabase/migrations/20260903180000_fix_gmail_pgcrypto_schema.sql` |
 | `encrypt_gmail_token` | gmail_encryption_key ausente no vault; encrypt_gmail_token abortado | `supabase/migrations/20260903180000_fix_gmail_pgcrypto_schema.sql` |
 | `mark_first_response` | nao autorizado para o contato % | `supabase/migrations/20260903225000_sla_first_response_v2.sql` |
@@ -1207,7 +1215,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `increment_agent_messages` | p_type must be ''sent'' or ''received'', got % | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `prevent_conversation_task_field_forgery` | Sem permissao para atribuir este contato a task | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `prevent_conversation_task_field_forgery` | Sem permissao para alterar responsavel ou criador da task | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `reassign_overloaded_agents` | reassign_overloaded_agents: requer perfil admin ou supervisor | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `record_multiplix_recipient_sent` | service_role_required | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `record_multiplix_recipient_sent` | invalid_multiplix_delivery_receipt | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `record_multiplix_recipient_sent` | multiplix_provider_receipt_already_recorded | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
@@ -1223,11 +1230,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `team_messages_edit_guard` | edit window expired (48h) | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `team_messages_validate_reply_to` | reply_to_id must belong to same conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
 | `team_receipts_no_own_sender` | sender cannot create receipt for own message | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `transfer_team_conversation_department` | not_authenticated | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `transfer_team_conversation_department` | not_authorized | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `transfer_team_conversation_department` | conversation_not_found | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| `transfer_team_conversation_department` | not_a_department_conversation | `supabase/migrations/20261003272707_reconcile_local_replay_with_canonical.sql` |
-| … +875 linhas — lista completa em `context.json` | | |
+| `trg_user_sessions_auth_session_guard` | auth_session_id nao pertence a este usuario | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `revoke_auth_sessions` | scope invalido | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `revoke_auth_sessions` | scope global exige target_user_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `revoke_auth_sessions` | scope local exige actor_user_id e target_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `revoke_auth_sessions` | scope others exige actor_user_id e preserve_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
+| `set_team_member_role` | invalid role: % | `supabase/migrations/20261004185228_team_membership_bootstrap_owner_grants.sql` |
+| … +900 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1327,6 +1336,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefa_robo_passos` | `status` | `desfeito`, `erro`, `ok`, `pulado`, `sem_destino` |  |
 | `outbox_entregas` | `status` | `entregue`, `enviando`, `erro`, `morto`, `pendente` | `pendente` |
 | `pode_fechar_sinais` | `status` | `falhou`, `publicado`, `sem_destino` |  |
+| `talkx_compra_evento` | `status` | `acima_do_teto`, `atribuida`, `duplicada`, `falhou`, `sem_contato`, `sem_envio_na_janela`, `sem_valor` |  |
+| `historico_conversas` | `situacao` | `criado`, `existente`, `grupo`, `pendente` |  |
 | `_zapp_mig133_log` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1381,6 +1392,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `DatePicker` | compara, escreve | `src/components/whatsapp-flows/FlowComponentPreview.tsx`<br>`src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx` |
 | `type` | `Dropdown` | compara, escreve | `src/components/whatsapp-flows/FlowComponentPreview.tsx`<br>`src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx` |
 | `type` | `ESTABLISHED` | compara, escreve | `src/lib/calls/session.ts`<br>`src/providers/CallSessionProvider.tsx` |
+| `type` | `Error` | escreve | `src/lib/sentryTransport.ts`<br>`supabase/functions/_shared/sentry-transport.ts` |
 | `type` | `FAILED` | compara, escreve | `src/lib/calls/session.ts`<br>`src/providers/CallSessionProvider.tsx` |
 | `type` | `FOOTER` | escreve | `src/components/catalog/metaTemplatePayload.ts` |
 | `type` | `Footer` | compara, escreve | `src/components/whatsapp-flows/FlowComponentPreview.tsx`<br>`src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx` |
@@ -1433,7 +1445,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `asset` | escreve | `vite.config.ts` |
 | `type` | `assign_agent` | escreve | `src/components/automations/automationConstants.ts` |
 | `type` | `assigned` | escreve | `src/components/contacts/ContactActivityTimeline.tsx` |
-| `type` | `audio` | compara | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>`src/components/inbox/chat/useChatPanelHandlers.ts`<br>`src/components/inbox/media-gallery/MediaPreviewDialog.tsx`<br>… +11 |
+| `type` | `audio` | compara | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/HistoricoBubble.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>`src/components/inbox/chat/useChatPanelHandlers.ts`<br>… +12 |
 | `type` | `audio_meme` | compara | `src/components/team-chat/teamChatParts.tsx` |
 | `type` | `audio_memes` | compara | `src/components/settings/MediaLibraryAdmin.tsx`<br>`src/components/settings/media-library/useMediaLibrary.ts`<br>`src/components/settings/media-library/useMediaUpload.ts` |
 | `type` | `audio_recorded` | compara | `supabase/functions/_shared/multiplix-content.ts`<br>`supabase/functions/multiplix-dispatch/actions/inspect.ts` |
@@ -1455,7 +1467,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `chat` | compara | `src/components/performance/LazyRoutes.tsx` |
 | `type` | `circle` | compara | `src/components/effects/Confetti.tsx` |
 | `type` | `clear` | compara, escreve | `src/components/catalog/ExternalProductManagement.tsx`<br>`src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
-| `type` | `close_conversation` | escreve | `src/components/automations/automationConstants.ts` |
+| `type` | `close_conversation` | compara, escreve | `src/components/automations/automationConstants.ts` |
 | `type` | `cnpj` | escreve | `src/hooks/copilot/useDataMasking.ts`<br>`src/hooks/copilot/usePIIDetector.ts` |
 | `type` | `code` | compara, escreve | `src/components/inbox/MessagePreview.tsx` |
 | `type` | `company` | compara, escreve | `src/components/contacts/ContactSearchWithSuggestions.tsx` |
@@ -1496,7 +1508,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `equal` | escreve | `src/lib/textDiff.ts` |
 | `type` | `error` | compara, escreve | `src/components/contacts/ContactEmptyState.tsx`<br>`src/hooks/ui/useLoadingState.ts` |
 | `type` | `escalate` | escreve | `src/hooks/chat/useNextBestAction.ts` |
-| `type` | `event` | escreve | `src/lib/web-vitals.ts` |
+| `type` | `event` | escreve | `src/lib/sentryTransport.ts`<br>`src/lib/web-vitals.ts`<br>`supabase/functions/_shared/sentry-transport.ts` |
 | `type` | `explicit` | compara, escreve | `src/components/copilot/RadarPhase10Panel.tsx`<br>`src/hooks/copilot/usePurchaseSignals.ts` |
 | `type` | `featured` | compara, escreve | `src/components/catalog/ExternalProductManagement.tsx` |
 | `type` | `file` | compara | `src/components/inbox/chat/useChatPanelHandlers.ts` |
@@ -1516,7 +1528,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `health_ok` | compara | `src/components/monitoring/MonitoringEventTimeline.tsx` |
 | `type` | `hour` | compara | `src/lib/localDay.ts` |
 | `type` | `idle` | compara, escreve | `src/hooks/ui/useLoadingState.ts` |
-| `type` | `image` | compara, escreve | `src/components/inbox/AIConversationAssistant.tsx`<br>`src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/LinkPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>… +13 |
+| `type` | `image` | compara, escreve | `src/components/inbox/AIConversationAssistant.tsx`<br>`src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/LinkPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>… +14 |
 | `type` | `image_url` | compara, escreve | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/_shared/ai-generate.ts`<br>`supabase/functions/_shared/ai-image-input.ts`<br>`supabase/functions/ai-multimodal-analysis/index.ts`<br>`supabase/functions/classify-emoji/index.ts`<br>… +1 |
 | `type` | `implicit` | escreve | `src/hooks/copilot/usePurchaseSignals.ts` |
 | `type` | `inactive` | escreve | `src/hooks/auth/useAuth.tsx` |
@@ -1533,13 +1545,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `layout-shift` | escreve | `src/hooks/analytics/usePerformanceOptimizations.ts`<br>`src/lib/web-vitals.ts` |
 | `type` | `leaderboard` | compara, escreve | `src/components/dashboard/DashboardWidgetRenderer.tsx`<br>`src/components/dashboard/overview/GamificationSection.tsx`<br>`src/hooks/analytics/useDashboardWidgets.ts` |
 | `type` | `level_up` | escreve | `src/components/gamification/AchievementToast.tsx` |
-| `type` | `link` | compara, escreve | `src/components/inbox/MessagePreview.tsx`<br>`src/components/talkx/TalkXInteractiveEditor.tsx`<br>`src/components/talkx/talkxInteractive.ts`<br>`supabase/functions/_shared/talkx-interactive-send.ts` |
+| `type` | `link` | compara, escreve | `src/components/gmail/EmailRichTextEditor.tsx`<br>`src/components/inbox/MessagePreview.tsx`<br>`src/components/talkx/TalkXInteractiveEditor.tsx`<br>`src/components/talkx/talkxInteractive.ts`<br>`supabase/functions/_shared/talkx-interactive-send.ts` |
 | `type` | `links` | escreve | `src/hooks/integrations/useTalkXInsights.ts` |
 | `type` | `list` | compara | `src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/chat/RichTextToolbar.tsx`<br>`src/components/inbox/chat/useChatPanelHandlers.ts`<br>`src/components/performance/LazyRoutes.tsx` |
 | `type` | `list-item` | compara | `src/components/ui/micro-interactions/skeletons.tsx` |
 | `type` | `load` | compara, escreve | `src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `type` | `loading` | compara, escreve | `src/components/ui/accessible-toast.tsx`<br>`src/components/ui/micro-interactions/feedback.tsx`<br>`src/hooks/ui/useLoadingState.ts` |
-| `type` | `location` | compara | `src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx` |
+| `type` | `location` | compara | `src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/HistoricoBubble.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx` |
 | `type` | `logo_sent` | escreve | `supabase/functions/_shared/copilot-tick.ts` |
 | `type` | `longtask` | escreve | `src/lib/web-vitals.ts` |
 | `type` | `lowStock` | compara, escreve | `src/components/catalog/ExternalProductManagement.tsx` |
@@ -1604,7 +1616,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `start` | compara, escreve | `src/components/chatbot/ChatbotFlowEditor.tsx`<br>`src/hooks/integrations/useChatbotFlows.ts` |
 | `type` | `stat` | compara | `src/components/ui/micro-interactions/skeletons.tsx` |
 | `type` | `stats` | compara, escreve | `src/components/dashboard/DashboardWidgetRenderer.tsx`<br>`src/hooks/analytics/useDashboardWidgets.ts` |
-| `type` | `sticker` | compara | `src/components/inbox/MediaPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>`src/components/inbox/media-gallery/MediaPreviewDialog.tsx`<br>`src/components/inbox/tabs/FileDetailPanel.tsx`<br>… +3 |
+| `type` | `sticker` | compara | `src/components/inbox/MediaPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/HistoricoBubble.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>`src/components/inbox/media-gallery/MediaPreviewDialog.tsx`<br>… +4 |
 | `type` | `stickers` | compara | `src/components/settings/media-library/useMediaLibrary.ts`<br>`src/components/settings/media-library/useMediaUpload.ts` |
 | `type` | `string` | compara, escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js`<br>`supabase/functions/_shared/ai-conversation-pipeline.ts`<br>`supabase/functions/ai-conversation-analysis/index.ts`<br>`supabase/functions/ai-conversation-summary/index.ts`<br>… +4 |
 | `type` | `style` | compara | `src/hooks/performance/useDataOptimization.ts` |
@@ -1621,7 +1633,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `task` | escreve | `src/lib/journey/mappers.ts` |
 | `type` | `team_chat` | compara, escreve | `src/hooks/chat/useTeamChatNotifications.ts` |
 | `type` | `template` | escreve | `src/hooks/integrations/useTalkXInsights.ts` |
-| `type` | `text` | compara, escreve | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts`<br>`src/components/catalog/sendTemplatePayload.ts`<br>`src/components/inbox/AdvancedMessageMenu.tsx`<br>`src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/InteractiveMessage.tsx`<br>… +17 |
+| `type` | `text` | compara, escreve | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts`<br>`src/components/catalog/sendTemplatePayload.ts`<br>`src/components/gmail/EmailRichTextEditor.tsx`<br>`src/components/inbox/AdvancedMessageMenu.tsx`<br>`src/components/inbox/ForwardMessageDialog.tsx`<br>… +18 |
 | `type` | `time_inactive` | escreve | `src/components/automations/automationConstants.ts` |
 | `type` | `timing` | escreve | `src/hooks/integrations/useTalkXInsights.ts` |
 | `type` | `todos` | compara, escreve | `src/hooks/sla/useSlaAlertEvents.ts` |
@@ -1638,7 +1650,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `upsell` | compara, escreve | `src/components/copilot/UpsellCard.tsx`<br>`src/hooks/chat/useNextBestAction.ts`<br>`src/hooks/copilot/useUpsellSuggestion.ts` |
 | `type` | `urgent_conversation` | escreve | `supabase/functions/ai-auto-tag/index.ts` |
 | `type` | `url` | compara, escreve | `src/components/inbox/InteractiveMessage.tsx`<br>`src/components/inbox/InteractiveMessageBuilder.tsx`<br>`src/components/inbox/interactive-builder/ButtonTypeHelpers.tsx`<br>`src/components/inbox/interactive-builder/useInteractiveMessage.ts`<br>`supabase/functions/message-delivery/index.ts` |
-| `type` | `video` | compara, escreve | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/LinkPreview.tsx`<br>`src/components/inbox/MediaPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>… +8 |
+| `type` | `video` | compara, escreve | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/LinkPreview.tsx`<br>`src/components/inbox/MediaPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/HistoricoBubble.tsx`<br>… +9 |
 | `type` | `voice_ai` | compara | `supabase/functions/_shared/multiplix-content.ts`<br>`supabase/functions/multiplix-dispatch/actions/inspect.ts` |
 | `type` | `waiting_contacts` | escreve | `src/hooks/business/useQueueGoals.ts` |
 | `type` | `websearch` | escreve | `supabase/functions/promogifts-catalog/index.ts` |
@@ -1667,8 +1679,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `close` | compara | `supabase/functions/connection-health-check/index.ts`<br>`supabase/functions/evolution-api/index.ts` |
 | `state` | `closed` | compara, escreve | `src/components/monitoring/hooks/useMonitoringNotifications.ts`<br>`src/hooks/chat/useTypingPresence.ts`<br>`supabase/functions/_shared/ai-circuit.ts` |
 | `state` | `confirmed` | compara, escreve | `supabase/functions/_shared/effect-reconcile.ts` |
-| `state` | `connected` | compara | `src/components/omnichannel/OmnichannelInbox.tsx`<br>`supabase/functions/webhook-diagnostic/index.ts` |
-| … +318 linhas — lista completa em `context.json` | | | |
+| … +329 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1685,6 +1696,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | multiplix_eligibility | `eligible`, `no_destination`, `suppressed`, `out_of_scope`, `media_pending`, `connection_unavailable`, `requires_template` | banco |
 | talkx_blacklist_reason | `opt_out`, `bounce`, `spam`, `manual`, `other` | banco |
 | CHAVE_BLOQUEIOS_DE_LOGIN | 'admin-login-attempts' | `src/components/admin/useBloqueiosDeLogin.ts` |
+| CHAVE_LINK_PREVIEW_CACHE_METRICS | 'admin-link-preview-cache-metrics' | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | CHAVE_RETENCAO_LGPD | 'admin-retencao-lgpd' | `src/components/admin/useRetencaoLgpd.ts` |
 | CHAVE_TAREFAS_AGENDADAS | 'admin-cron-jobs' | `src/components/admin/useTarefasAgendadas.ts` |
 | TriggerConfigInput | keywords \| number \| text | `src/components/automations/automationConstants.ts` |
@@ -1809,12 +1821,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | UnidadeDoLimiar | tokens \| fracao \| desconhecida | `src/hooks/admin/useAiAlertThresholds.ts` |
 | CHAVE_KILL_SWITCH_IA | 'admin-ai-kill-switch' | `src/hooks/admin/useAiKillSwitch.ts` |
 | CrmSyncGravidade | parado \| desligado \| atencao \| ok | `src/hooks/admin/useCrmSyncHealth.ts` |
+| PublicoDeRota | collaborator \| group | `src/hooks/admin/useExternalChannelRouting.ts` |
+| ROTAS_QUERY_KEY | 'admin', 'external-channel-routing' | `src/hooks/admin/useExternalChannelRouting.ts` |
 | JanelaFilaIa | 24h \| 7d \| 30d | `src/hooks/admin/useFilaIa.ts` |
 | CHAVE_MATRIZ_DE_IDENTIDADES | 'admin-identity-matrix' | `src/hooks/admin/useMatrizDeIdentidades.ts` |
 | JanelaMetricas | 24h \| 7d \| 30d | `src/hooks/admin/useMetricasOperacao.ts` |
 | EstadoEdge | ok \| fora \| negado \| erro | `src/hooks/admin/useSaudeSistema.ts` |
 | OPEN_CONVERSATION_STATUSES | 'open', 'waiting', 'pending' | `src/hooks/admin/useSupervisorQueue.ts` |
+| DEPARA_QUERY_KEY | 'admin', 'tarefa-times-dp' | `src/hooks/admin/useTarefaTimesDp.ts` |
+| JanelaUtilidadeIa | 24h \| 7d \| 30d | `src/hooks/admin/useUtilidadeIa.ts` |
 | CHAVE_VISAO_GERAL_DE_DEPARTAMENTOS | 'admin-departments-overview' | `src/hooks/admin/useVisaoGeralDeDepartamentos.ts` |
+| AGENT_PENDING_COUNTS_KEY | 'agents-pending-counts' | `src/hooks/agents/useAgentPendingCounts.ts` |
+| AGENT_RECENT_SENDS_KEY | 'agents-recent-sends' | `src/hooks/agents/useAgentRecentSends.ts` |
 | AGENT_WORKLOAD_KEY | 'agents-workload' | `src/hooks/agents/useAgentWorkload.ts` |
 | JANELAS_ORCAMENTO | 7, 30, 90 | `src/hooks/analytics/useAIBudgetSummary.ts` |
 | TimeFilter | 1h \| 6h \| 24h \| 7d \| 30d | `src/hooks/analytics/useAIUsageDashboard.ts` |
@@ -1967,14 +1985,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SuppressionReasonTone | informativo \| alerta \| crítico | `src/hooks/integrations/useTalkXSuppressionReasons.ts` |
 | SUPPRESSION_REASONS_QUERY_KEY | 'talkx-suppression-reasons' | `src/hooks/integrations/useTalkXSuppressionReasons.ts` |
 | TALKX_TEMPLATE_STATS_PERIODS | 7, 30, 90 | `src/hooks/integrations/useTalkXTemplateStats.ts` |
-| AuthEventWindow | 24h \| 7d | `src/hooks/monitoring/useInstanceAuthEvents.ts` |
-| JANELAS | { horas: 24, label: '24 horas' }, { horas: 168, label: '7 dias' }, { horas: 720, label: '30 dias' }, | `src/hooks/operacao/operacaoMetricas.ts` |
-| RealtimeChannelHealth | connecting \| connected \| error | `src/hooks/realtime/realtimeStatusStore.ts` |
-| RealtimeStatus | idle \| connecting \| connected \| disconnected | `src/hooks/realtime/realtimeStatusStore.ts` |
-| ContactAuditKind | deletion \| block | `src/hooks/security/useContactAuditTrail.ts` |
-| ContactAuditOperation | delete \| restore \| purge \| block \| unblock \| update_marker | `src/hooks/security/useContactAuditTrail.ts` |
-| ContactProtectionScope | admin \| supervisor \| agent | `src/hooks/security/useContactProtectionPolicy.ts` |
-| … +238 linhas — lista completa em `context.json` | | |
+| … +261 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2108,6 +2119,132 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { next_action: texto(160).optional(), suggestions: z.array(z.object({ path: z.enum(SUGGESTION_PATHS), text: texto(300), play_name: texto(80).optional(), sources: z.array(z.object({ text: texto(300), letter: z.enum(["B", "R", "I", "N", "D", "E"]).optional(), })).max(6).optional(), split_messages: z.array(texto(300)).max(3).optional(), })).min(1).max(3), }
   ```
+- **AiKbIngestSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { fileId: z.string().uuid('fileId invalido'), }
+  ```
+- **AssistantGatewaySchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { query: z.string({ required_error: "Informe o pedido em 'query'." }).trim().min(1, "Informe o pedido em 'query'."), }
+  ```
+- **AutomationSuggestReplySchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { contact_id: z.string().uuid('contact_id ausente ou inválido.'), }
+  ```
+- **ClienteRespondeuDestinoSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { sistema: z.string().trim().regex( /^[a-z][a-z0-9_-]{1,40}$/, 'sistema deve casar ^[a-z][a-z0-9_-]{1,40}$ (minimo 2 caracteres).', ), url: z.string().trim().regex(/^https:\/\//, 'url deve comecar com https://.'), segredo: z.string().min(32, 'segredo deve ter ao menos 32 caracteres.'), }
+  ```
+- **CopilotLiveTickSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { conversation_id: z.string().min(1, 'conversation_id is required'), }
+  ```
+- **CspReportSchema** (`supabase/functions/_shared/request-contracts.ts`, z.union):
+  ```ts
+  [ z.object({ 'csp-report': z.record(z.unknown()) }).passthrough(), z.array(z.unknown()).min(1), ]
+  ```
+- **FetchLinkPreviewSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { url: z.string().min(1, 'Missing "url" string in body'), }
+  ```
+- **GetCallRecordingSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { callId: z.string({ invalid_type_error: 'callId obrigatorio' }).min(1, 'callId obrigatorio'), }
+  ```
+- **MessageDeliverySchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { messageId: z.string().uuid('messageId must be a UUID'), }
+  ```
+- **MultiplixSendSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { dispatchId: z.string().min(1, 'dispatchId required'), action: z.enum(['start', 'pause', 'cancel']).nullish(), }
+  ```
+- **TalkxReportSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { campaignId: z.string().min(1, 'missing_campaignId'), }
+  ```
+- **VoiceCopilotActionSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { action: z.string().min(1), params: z.record(z.unknown()).nullish(), }
+  ```
+- **RecoverCorruptedAudiosSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { batch_size: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), dry_run: z.boolean().optional(), }
+  ```
+- **RecoverMessageMediaSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { message_id: z.string().uuid('message_id inválido'), }
+  ```
+- **VoiceAgentTranscriptSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { transcript: texto(2000), }
+  ```
+- **WebhookDiagnosticSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object, encadeia superRefine):
+  ```ts
+  { action: z.string().min(1).nullish(), instanceName: z.string().nullish(), }
+  ```
+  - Regras cruzadas (refine): “instanceName é obrigatório para o autoteste.”
+- **WebhookReplaySchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { limit: z.number().nullish(), endpoint: texto(200).nullish(), }
+  ```
+- **ConnectionHealthCheckSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { instanceName: z.string().trim() .refine((nome) => nome === '' || INSTANCE_NAME_RE.test(nome), 'Nome de instância inválido.') .nullish(), }
+  ```
+  - Regras cruzadas (refine): “Nome de instância inválido.”
+- **EvolutionSyncSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object, encadeia superRefine):
+  ```ts
+  { action: z.enum(EVOLUTION_SYNC_ACTIONS).nullish(), instanceName: z.string().nullish(), contactPhone: z.string().optional(), webhookUrl: z.string().optional(), }
+  ```
+  - Regras cruzadas (refine): “contactPhone é obrigatório para sync-messages”
+- **ExternalDbReadSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { action: z.undefined({ invalid_type_error: 'Action is not allowed' }), table: z.enum(['evolution_contacts', 'evolution_messages', 'media_quarantine']), // Z018: `select` com `(` permitiria injeção de função PostgREST. select: z.string().refine((v) => !v.includes('('), 'Invalid select parameter').optional(), countMode: z.enum(['exact', 'planned', 'estimated']).optional(), filters: z.array(z.object({ column: identificador('Invalid filter'), operator: z.enum(['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in']), value: z.unknown(), })).optional(), order: z.object({ column: identificador('Invalid order parameter'), ascending: z.boolean().nullish(), }).optional(), }
+  ```
+  - Regras cruzadas (refine): “Invalid select parameter”
+- **ExternalDbUpdateSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { action: z.literal('update'), table: z.literal('media_quarantine'), data: z.object({ decision: z.enum(['allowed', 'deleted', 'whitelisted']), reviewed_at: z.unknown(), }).strict(), match: z.object({ id: z.string().min(1) }).strict(), }
+  ```
+- **InviteUserSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { email: z.string().email('Email inválido').max(255), role: z.enum(PAPEIS).optional().default('agent'), }
+  ```
+- **CreateUserSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { email: z.string().email('Email inválido').max(255), // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx / // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial. // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge // criava conta com senha fora da política. Mesmas mensagens pt-BR do app, // na mesma ordem das regras. password: z .string() .min(8, 'Mínimo 8 caracteres') .max(128) .regex(/[A-Z]/, 'Deve conter letra maiúscula') .regex(/[a-z]/, 'Deve conter letra minúscula') .regex(/[0-9]/, 'Deve conter número') .regex(/[^A-Za-z0-9]/, 'Deve conter caractere especial'), name: z.string().min(1, 'Nome é obrigatório').max(255), nickname: z.string().max(100).optional(), signature: z.string().max(500).optional(), job_title: z.string().max(255).opti …
+  ```
+- **TalkxSendSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object, encadeia superRefine):
+  ```ts
+  { action: z.enum(['test', 'retry', 'start', 'pause', 'cancel', 'continue'], { errorMap: () => ({ message: 'Invalid campaign action' }), }).nullish(), campaignId: z.string().nullish(), recipientId: z.string().nullish(), templateContent: z.string().nullish(), phone: z.string().nullish(), connectionId: z.string().nullish(), mediaUrl: z.string().nullish(), mediaType: z.string().nullish(), idempotencyKey: z.string().nullish(), reason: z.string().nullish(), }
+  ```
+  - Regras cruzadas (refine): “templateContent obrigatorio”
+- **TalkxConversionV2Schema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { action: z.literal('convert'), recipient_id: z.string().uuid(), external_ref: z.string().trim().min(1), value: z.number().finite().min(0).nullish(), currency: z.string().nullish(), link_id: z.string().uuid().nullish(), occurred_at: z.string().nullish(), }
+  ```
+- **GmailPubSubSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { message: z.object({ data: z.string().min(1), messageId: z.string().optional(), publishTime: z.string().optional(), }), subscription: z.string().optional(), }
+  ```
+- **GmailNotificationSchema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { emailAddress: z.string().min(1), historyId: z.union([z.string().min(1), z.number()]), }
+  ```
+- **destinoWhatsApp** (`supabase/functions/_shared/request-contracts.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “number deve ser telefone (10 a 15 dígitos) ou JID de grupo (@g.us)”
+- **IntegrationSendTextV2Schema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { ...envioIntegracao, text: texto(4096), }
+  ```
+- **IntegrationSendMediaV2Schema** (`supabase/functions/_shared/request-contracts.ts`, z.object):
+  ```ts
+  { ...envioIntegracao, media: z.string().min(1), mimetype: z.string().startsWith('image/', 'mimetype deve começar com image/'), caption: z.string().nullish(), }
+  ```
 - **UUIDSchema** (`supabase/functions/_shared/schemas.ts`, z.string):
   ```ts
   
@@ -2237,14 +2374,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { messages: z.array(z.object({ role: z.string().max(50), // IA-036: partes não-textuais (vision) precisam CHEGAR aqui para serem recusadas // com código (`UNSUPPORTED_MODALITY`) em vez de virarem 400 genérico de schema. content: z.union([z.string().max(50000), z.array(z.any())]), })).min(1).max(100), // SL-014/B5 — o cliente não escolhe destino nem modelo: o campo `model` saiu do schema // (o modelo é o do cadastro do provedor) e `provider_id` só é destino no diagnóstico de // provedor (`test:true`, restrito a admin/supervisor). Fora dele a requisição é recusada // com 400 — nunca atendida por outro provedor em silêncio. use_for: z.enum(['copilot', 'analysis', 'summary', 'tagging', 'auto_reply']).default('copilot'), provider_id: z.string().uuid().optional(), tools: z.any().optional(), tool …
   ```
-- **BitrixBodySchema** (`supabase/functions/bitrix-api/index.ts`, z.object):
-  ```ts
-  { action: z.enum([ 'list', 'get', 'create', 'update', 'delete', 'register_call', 'finish_call', 'attach_record', 'sync_contacts', 'push_contact', 'create_lead_from_conversation', ]), entityType: z.enum(['lead', 'contact', 'deal', 'activity', 'call']).optional(), entityId: z.string().max(100).optional(), data: z.record(z.unknown()).optional(), filters: z.record(z.unknown()).optional(), }
-  ```
-- **bodySchema** (`supabase/functions/create-user/index.ts`, z.object):
-  ```ts
-  { email: z.string().email("Email inválido").max(255), // R2-AUTH-016c: a política de senha do app (ResetPassword.tsx / // useAuthForm.ts) é min 8 + maiúscula + minúscula + número + especial. // Antes o servidor só exigia 8 caracteres, então a tela aprovava e a Edge // criava conta com senha fora da política. Mesmas mensagens pt-BR do app, // na mesma ordem das regras. password: z .string() .min(8, "Mínimo 8 caracteres") .max(128) .regex(/[A-Z]/, "Deve conter letra maiúscula") .regex(/[a-z]/, "Deve conter letra minúscula") .regex(/[0-9]/, "Deve conter número") .regex(/[^A-Za-z0-9]/, "Deve conter caractere especial"), name: z.string().min(1, "Nome é obrigatório").max(255), nickname: z.string().max(100).optional(), signature: z.string().max(500).optional(), job_title: z.string().max(255).opti …
-  ```
 - **GmailLabelColorSchema** (`supabase/functions/gmail-sync/index.ts`, z.object):
   ```ts
   { backgroundColor: z.string().regex(GMAIL_LABEL_HEX_RE, "color.backgroundColor deve ser hex #RRGGBB"), textColor: z.string().regex(GMAIL_LABEL_HEX_RE, "color.textColor deve ser hex #RRGGBB"), }
@@ -2254,14 +2383,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { message_id: z.string().max(200).regex(GMAIL_RESOURCE_ID_RE).optional(), attachment_id: z.string().max(200).regex(GMAIL_RESOURCE_ID_RE).optional(), action: z.enum(['sync-labels', 'sync-inbox', 'sync-incremental', 'get-thread', 'setup-watch', 'get-attachment', 'create-label', 'update-label', 'delete-label']), account_id: z.string().uuid("account_id must be a valid UUID"), query: z.string().max(500).optional(), maxResults: z.number().int().min(1).max(200).optional(), thread_id: z.string().max(200).regex(GMAIL_RESOURCE_ID_RE).optional(), topic_name: z.string().max(500).optional(), // Gerenciamento de marcadores do Gmail (create/update/delete-label). label_id: z.string().max(200).regex(GMAIL_RESOURCE_ID_RE).optional(), name: z.string().max(GMAIL_LABEL_NAME_MAX).optional(), color: GmailLabelCo …
   ```
   - Regras cruzadas (refine): “name é obrigatório para criar um marcador”
-- **PubSubSchema** (`supabase/functions/gmail-webhook/index.ts`, z.object):
-  ```ts
-  { message: z.object({ data: z.string().min(1), messageId: z.string().optional(), publishTime: z.string().optional(), }), subscription: z.string().optional(), }
-  ```
-- **bodySchema** (`supabase/functions/invite-user/index.ts`, z.object):
-  ```ts
-  { email: z.string().email("Email inválido").max(255), role: z.enum(INVITABLE_ROLES).optional().default("agent"), }
-  ```
 - **AudienceRole** (`supabase/functions/multiplix-audience/index.ts`, z.enum):
   ```ts
   ['cliente', 'fornecedor', 'transportadora']
@@ -2447,18 +2568,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { email: z.string().email("Invalid email").max(255), name: z.string().max(200).optional(), role: z.enum(["agent", "supervisor", "admin"]).optional().default("agent"), }
   ```
-- **TranscriptSchema** (`supabase/functions/voice-agent/index.ts`, z.object):
-  ```ts
-  { transcript: z.string().min(1).max(2000).transform(s => s.trim()), }
-  ```
-- **WhatsAppStatusSchema** (`supabase/functions/whatsapp-webhook/index.ts`, z.object):
-  ```ts
-  { id: z.string().max(500), status: z.enum(['sent', 'delivered', 'read', 'failed']), timestamp: z.string(), recipient_id: z.string().optional(), errors: z.array(z.object({ code: z.number(), title: z.string() })).optional(), }
-  ```
-- **WhatsAppWebhookSchema** (`supabase/functions/whatsapp-webhook/index.ts`, z.object):
-  ```ts
-  { object: z.string(), entry: z.array(z.object({ id: z.string(), changes: z.array(z.object({ value: z.object({ messaging_product: z.string().optional(), metadata: z.object({ display_phone_number: z.string(), phone_number_id: z.string(), }).optional(), statuses: z.array(WhatsAppStatusSchema).optional(), // `profile.name` NÃO é obrigatório no payload da Meta: sem ele o // schema derrubava o lote inteiro para "Invalid payload format" // (200 + warning) e a mensagem nunca era persistida. Sem nome, o // push_name vira null e o RPC cai no telefone. contacts: z.array(z.object({ profile: z.object({ name: z.string().optional() }).optional(), })).optional(), messages: z.array(z.object({ id: z.string(), from: z.string(), timestamp: z.string(), type: z.string(), text: z.object({ body: z.string() }).opt …
-  ```
 
 ### F.2 react-hook-form (register/rules)
 
@@ -2504,6 +2613,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `city-name` | max | `src/components/security/CityWhitelistPanel.tsx` |
 | `inactivity-hours` | type=number, min=1, max=168 | `src/components/settings/AutoCloseSettings.tsx` |
 | `email-signature-name` | max | `src/components/settings/EmailSignaturesSettings.tsx` |
+| `idAniversario` | type=date | `src/components/settings/ProfileDataSettings.tsx` |
 | `perfil-aniversario` | type=date | `src/components/settings/ProfileSettings.tsx` |
 | `custom-sound-upload` | accept=audio/mp3,audio/wav,audio/ogg,audio/mpeg | `src/components/settings/SoundCustomizationPanel.tsx` |
 | `sla-name` | max | `src/components/settings/sla/SLARuleFormDialog.tsx` |
@@ -2711,6 +2821,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **RankIndicator({ index }: { index: number })** — `src/components/dashboard/overview/TeamHighlightCard.tsx`
   ```
   if (index < 3) { return <Medal className={cn('w-5 h-5 shrink-0', MEDAL_CLASS[index])} />; } return <span className="w-5 h-5 flex items-center justify-center text-xs font-semibold text-muted-foreground shrink-0">{index + 1}</span>;
+  ```
+- **applyLink()** — `src/components/gmail/EmailRichTextEditor.tsx`
+  ```
+  const href = normalizeLink(linkDraft ?? ''); if (!href) { setLinkInvalid(true); return; } if (editor.state.selection.empty && !editor.isActive('link')) { editor.chain().focus().insertContent({ type: 'text', text: href, marks: [{ type: 'link', attrs: { href } }] }).run(); } else { editor.chain().focus().extendMarkRange('link').setLink({ href }).run(); } setLinkDraft(null); setLinkInvalid(false);
   ```
 - **aplicar()** — `src/components/groups/GroupEvolutionDialogs.tsx`
   ```
@@ -2988,6 +3102,22 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (!name.trim()) { toast.error('Dê um nome para a voz'); return; } setGenerating(true); try { const { data: { session } } = await supabase.auth.getSession(); const response = await fetch( `${SUPABASE_URL}/functions/v1/elevenlabs-voice-design`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || SUPABASE_ANON_KEY}`, }, body: JSON.stringify({ action: 'generate', name, description: `${description}. Gender: ${ …
   ```
+- **publicoValido(valor: unknown)** — `src/hooks/admin/useExternalChannelRouting.ts`
+  ```
+  return valor === 'collaborator' || valor === 'group';
+  ```
+- **invalidar()** — `src/hooks/admin/useExternalChannelRouting.ts`
+  ```
+  clienteDeConsultas.invalidateQueries({ queryKey: ROTAS_QUERY_KEY });
+  ```
+- **invalidar()** — `src/hooks/admin/useTarefaTimesDp.ts`
+  ```
+  clienteDeConsultas.invalidateQueries({ queryKey: DEPARA_QUERY_KEY });
+  ```
+- **taxa(valor: unknown)** — `src/hooks/admin/useUtilidadeIa.ts`
+  ```
+  if (valor === null || valor === undefined) return null; const n = Number(valor); return Number.isFinite(n) ? n : null;
+  ```
 - **taxaDeResolucao(encerramentos: number, atendidos: number)** — `src/hooks/analytics/goalCounts.ts`
   ```
   if (!atendidos) return null; return Math.min(100, Math.round((encerramentos / atendidos) * 100));
@@ -3027,6 +3157,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **generateEmptyHourlyData()** — `src/hooks/business/useQueueAnalytics.ts`
   ```
   return Array.from({ length: 12 }, (_, i) => ({ hora: `${8 + i}h`, atendimentos: 0, }));
+  ```
+- **maisNovoPrimeiro(a: ContactMediaItem, b: ContactMediaItem)** — `src/hooks/chat/useContactMedia.ts`
+  ```
+  const d = new Date(b.created_at).getTime() - new Date(a.created_at).getTime(); return d !== 0 ? d : a.id < b.id ? 1 : -1;
   ```
 - **calculateNextSendAt(frequency: string)** — `src/hooks/chat/useScheduledReports.ts`
   ```
@@ -3380,6 +3514,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const wanted = [...new Set(ids)]; if (wanted.length === 0) return emptyOutcome(); const { data, error } = await supabase .from('contacts') .select('id, tags') .in('id', wanted); if (error) { return { succeeded: [], refused: [], failed: wanted.map((id) => ({ id, error })) }; } const rows = (data ?? []) as { id: string; tags: string[] | null }[]; const readIds = new Set(rows.map((row) => row.id)); // Invisível no SELECT = recusado pelo RLS (nunca inventamos estado para ele). const refused = wanted …
   ```
+- **scanFileForSecurity(file: Blob, contactId?: string)** — `src/services/fileSecurityScanner.service.ts`
+  ```
+  // Um Blob no corpo sai como application/octet-stream. // A conversa vai so para o registro de um eventual bloqueio. O nome da funcao fica // escrito por extenso: a guarda do ESTADO.md procura o chamador por ele. const { data, error } = contactId ? await supabase.functions.invoke(`file-security-scanner?contact_id=${encodeURIComponent(contactId)}`, { body: file }) : await supabase.functions.invoke('file-security-scanner', { body: file }); if (error) { // 422 vem com veredito no corpo; o SDK embru …
+  ```
 - **validateInvestigationNotes(notes: string)** — `src/services/instance-pauses.service.ts`
   ```
   const trimmed = notes.trim(); if (trimmed.length > PAUSE_NOTES_MAX_LENGTH) { return `As notas passam de ${PAUSE_NOTES_MAX_LENGTH} caracteres.`; } if (/[<>]/.test(trimmed)) { return 'As notas não podem conter os caracteres < ou >.'; } return null;
@@ -3572,17 +3710,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const erros: string[] = []; conferir(esquema, payload, 'payload', erros); return { ok: erros.length === 0, erros };
   ```
-- **validarDestino(corpo: unknown,)** — `supabase/functions/cliente-respondeu-despachar/index.ts`
+- **total()** — `supabase/functions/ai-transcribe-audio/retomada.ts`
   ```
-  ok: true; destino: Destino
+  Object.values(dias).reduce((t, d) => ({
   ```
 - **generateLiveSuggestion(opts: { lastClientMessage?: string; draftText?: string; saleStage?: string; userId: string; profile?: { atividade?: stri)** — `supabase/functions/copilot-live/index.ts`
   ```
   content: string; modelVersion: string
-  ```
-- **validExternalId(value: unknown)** — `supabase/functions/crm-integration/index.ts`
-  ```
-  return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= 200;
   ```
 - **canManageEmailContactLink()** — `supabase/functions/crm-integration/index.ts`
   ```
@@ -3600,10 +3734,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return typeof value === 'string' && /^[a-z_][a-z0-9_]{0,62}$/i.test(value) && !POSTGREST_RESERVED.has(value.toLowerCase());
   ```
-- **validIdentifier(value: unknown)** — `supabase/functions/external-db-proxy/index.ts`
-  ```
-  return typeof value === 'string' && /^[a-z_][a-z0-9_]*$/i.test(value)
-  ```
 - **applyExclusions(set: AudienceIdSet, exclude: AudienceIdSet)** — `supabase/functions/multiplix-dispatch/actions/audience.ts`
   ```
   const excludedCompanies = new Set(exclude.company_ids); const excludedContacts = new Set(exclude.contact_ids); return idSet( set.company_ids.filter((id) => !excludedCompanies.has(id)), set.contact_ids.filter((id) => !excludedContacts.has(id)), );
@@ -3614,7 +3744,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **handleEligibilitySummary(ctx: ActionContext)** — `supabase/functions/multiplix-dispatch/actions/inspect.ts`
   ```
-  const parsed = SummarySchema.safeParse(ctx.payload); if (!parsed.success) { return errorResponse('eligibility.summary: dispatch_id obrigatorio (uuid)', 400, ctx.req); } const { dispatch_id, audience } = parsed.data; await loadOwnedDispatch(ctx, dispatch_id); const recipients = await loadRecipientsOrNamedError(ctx, dispatch_id); if (recipients instanceof Response) return recipients; const summary = summarize(recipients, audience); // Invariante do F49: os numeros TEM de somar o total. Se nao soma …
+  const parsed = SummarySchema.safeParse(ctx.payload); if (!parsed.success) return validationErrorResponse(parsed.error, ctx.req); const { dispatch_id, audience } = parsed.data; await loadOwnedDispatch(ctx, dispatch_id); const recipients = await loadRecipientsOrNamedError(ctx, dispatch_id); if (recipients instanceof Response) return recipients; const summary = summarize(recipients, audience); // Invariante do F49: os numeros TEM de somar o total. Se nao somarem, e bug de // classificacao — falha a …
   ```
 - **canManageDispatch(createdBy: string | null)** — `supabase/functions/multiplix-send/index.ts`
   ```
@@ -3710,6 +3840,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transition={{ delay: prefersReducedMotion ? 0 : idx * 0.1 }}` | `src/components/inbox/NextBestActionEngine.tsx` |
 | `delay: i * 0.12,` | `src/components/inbox/TypingIndicator.tsx` |
 | `transition={reduceMotion ? { duration: 0 } : { duration: 0.8, repeat: Infinity, delay: i * 0.2 }}` | `src/components/inbox/TypingIndicator.tsx` |
+| `// travada em 0%, o upload roda como indeterminado: fase propria, sem percentual falso.` | `src/components/inbox/useFileUploadLogic.ts` |
 | `delay: i * 0.05,` | `src/components/inbox/chat/MessageBubbleUnsupported.tsx` |
 | `const isNearLimit = charCount > CHAR_LIMIT * 0.9;` | `src/components/inbox/chat/useChatInputLogic.ts` |
 | `/** Fundo tonal suave — 15% do token, para o realce não virar bloco de cor. */` | `src/components/inbox/chat/motion/tone.ts` |
@@ -3861,6 +3992,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `AVATAR_BUCKET` | `'avatars'` | `src/components/admin/useAdminData.ts` |
 | `AUDIT_PAGE_SIZE` | `50` | `src/components/admin/useAdminData.ts` |
 | `LIMITE_TENTATIVAS` | `50` | `src/components/admin/useBloqueiosDeLogin.ts` |
+| `JANELA_EXECUCOES` | `7` | `src/components/admin/useLinkPreviewCacheMetrics.ts` |
 | `SELETOR_LINHA` | `'[data-testid="` | `src/components/calls/CallRowMobile.tsx` |
 | `ESPERA_BUSCA_MS` | `300` | `src/components/calls/ContactPicker.tsx` |
 | `LIMITE` | `6` | `src/components/calls/ContactPicker.tsx` |
@@ -3923,6 +4055,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SIDEBAR_DEFAULT_WIDTH` | `350` | `src/components/inbox/ConversationListSidebar.tsx` |
 | `SIDEBAR_WIDTH_STEP` | `16` | `src/components/inbox/ConversationListSidebar.tsx` |
 | `SIDEBAR_RESERVED_WIDTH` | `60` | `src/components/inbox/ConversationListSidebar.tsx` |
+| `MAX_VISIBLE_CONTACTS` | `100` | `src/components/inbox/ForwardMessageDialog.tsx` |
 | `LOW_VOLUME_THRESHOLD` | `30` | `src/components/inbox/MediaVolumeControl.tsx` |
 | `HEADER_HEIGHT` | `32` | `src/components/inbox/VirtualizedRealtimeList.tsx` |
 | `FALLBACK_FIRST_RESPONSE_MINUTES` | `5` | `src/components/inbox/VirtualizedRealtimeList.tsx` |
@@ -3985,7 +4118,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `STAGGER_PER_ITEM_MS` | `60` | `src/components/inbox/tabs/journey/motion/presets.ts` |
 | `STAGGER_MAX_ITEMS` | `8` | `src/components/inbox/tabs/journey/motion/presets.ts` |
 | `COUNT_UP_DURATION_MS` | `600` | `src/components/inbox/tabs/journey/motion/useCountUp.ts` |
-| `FALHA_CONEXAO` | `'Falha na conexão com Bitrix24'` | `src/components/integrations/BitrixIntegrationView.tsx` |
 | `MAX_RECENTS` | `5` | `src/components/mobile/MobileDrawerMenu.tsx` |
 | `SWIPE_THRESHOLD` | `60` | `src/components/mobile/SwipeableMessage.tsx` |
 | `DAYS` | `7` | `src/components/monitoring/MonitoringAvailabilityHeatmap.tsx` |
@@ -4137,8 +4269,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `RAIO` | `46` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
 | `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
-| `SEGMENT_PREVIEW_SIZE` | `4` | `src/components/talkx/tracking/talkxSegmentProgress.ts` |
-| … +884 linhas — lista completa em `context.json` | | |
+| … +945 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4228,6 +4359,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const t4 = setTimeout(() => setProgress(90), 1500);` | `src/components/ui/route-loading-bar.tsx` |
 | `indicatorTimerRef.current = window.setTimeout(() => { indicatorTimerRef.current = null; setShowIndicator(false); }, 3000);` | `src/components/ui/skip-link.tsx` |
 | `const timer = setTimeout(() => setRestored(false), 4000);` | `src/components/ui/supabase-connectivity-banner.tsx` |
+| `const DAY_MS = 24 * 60 * 60 * 1000;` | `src/hooks/agents/useAgentRecentSends.ts` |
 | `const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/analytics/useAIStats.ts` |
 | `case '1h': return subHours(agora, 1);` | `src/hooks/analytics/useAIUsageDashboard.ts` |
 | `case '24h': return subDays(agora, 1);` | `src/hooks/analytics/useAIUsageDashboard.ts` |
@@ -4321,6 +4453,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `staleTime: 5 * 60 * 1000, // 5 min — deduplicate across all consumers` | `src/hooks/system/useNotificationSettings.ts` |
 | `cacheDuration = 5 * 60 * 1000, // 5 minutes` | `src/hooks/system/useResourcePrefetch.ts` |
 | `timeoutId = setTimeout(prefetchAll, 1000);` | `src/hooks/system/useResourcePrefetch.ts` |
+| `const brt = new Date(agora.getTime() - 3 * 60 * 60 * 1000);` | `src/hooks/system/useSearchboxUsage.ts` |
+| `const desde = new Date(agora.getTime() - 3 * 60 * 60 * 1000 - 30 * 24 * 60 * 60 * 1000);` | `src/hooks/system/useSearchboxUsage.ts` |
 | `const MARGEM_JANELA_MS = 10 * 60 * 1000;` | `src/hooks/system/useSendMetrics.ts` |
 | `return new Date(agora - horas * 60 * 60 * 1000 + MARGEM_JANELA_MS).toISOString();` | `src/hooks/system/useSendMetrics.ts` |
 | `const FAILURE_WINDOW_MS = 24 * 60 * 60 * 1000;` | `src/hooks/system/useSystemHealthSignals.ts` |
@@ -4329,11 +4463,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const since = new Date(Date.now() - 30 * 60 * 1000).toISOString();` | `src/hooks/team-chat/useTeamPerformance.ts` |
 | `const timeout = setTimeout(() => controller.abort(), 15000);` | `src/hooks/voice/processTranscript.ts` |
 | `export const AUDIO_STATE_TTL_MS = 30 * 60 * 1000;` | `src/lib/audioPlayerState.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/lib/configuracoesDoUsuario.ts` |
 | `const CHECK_INTERVAL_MS = 10 * 60 * 1000;` | `src/lib/deployment-update.ts` |
 | `const DRAFT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;` | `src/lib/emailDraftSession.ts` |
 | `setTimeout(() => resolve(load()), 1000 * attempt)` | `src/lib/lazyWithRetry.ts` |
 | `const POLL_INTERVAL_MS = 5 * 60 * 1000;` | `src/lib/mapboxCostGuard.ts` |
 | `const VALIDADE_MS = 10 * 60 * 1000;` | `src/lib/rascunhoExterno.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/lib/sessaoDoUsuario.ts` |
 | `const STALLED_AFTER_MS = 2 * 60 * 60 * 1000;` | `src/lib/assistant/dailyBrief.ts` |
 | `export const MESSAGE_GROUP_WINDOW_MS = 10 * 60 * 1000;` | `src/lib/journey/mappers.ts` |
 | `const DIA_MS = 24 * 60 * 60 * 1000;` | `src/lib/journey/periodRange.ts` |
@@ -4353,6 +4489,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/_shared/evolution-webhook-messages.ts` |
 | `if (Date.now() < new Date(account.token_expires_at).getTime() - 5 * 60 * 1000) return storedTokens.access_token;` | `supabase/functions/_shared/gmail-helpers.ts` |
 | `const JWKS_CACHE_TTL_MS = 15 * 60 * 1000;` | `supabase/functions/_shared/hmac-validation.ts` |
+| `const day = new Date(now.getTime() - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);` | `supabase/functions/_shared/media-not-stored.ts` |
 | `const DAY_MS = 24 * 60 * 60 * 1000;` | `supabase/functions/ai-churn-analysis/churn-risk.ts` |
 | `const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/batch-fetch-avatars/index.ts` |
 | `if (i + 5 < contacts.length) await new Promise(r => setTimeout(r, 1000));` | `supabase/functions/batch-fetch-avatars/index.ts` |
@@ -4360,7 +4497,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/cleanup-rate-limit-logs/index.ts` |
 | `const STALE_SESSION_MS = 6 * 60 * 60 * 1000;` | `supabase/functions/connection-health-check/index.ts` |
 | `const WEBHOOK_SILENT_MS = 30 * 60 * 1000;` | `supabase/functions/connection-health-check/index.ts` |
-| `const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/connection-health-check/index.ts` |
 | `export const LEVEL1_DEGRADED_MS = 30 * 60 * 1000;` | `supabase/functions/connection-health-check/index.ts` |
 | `export const LEVEL1_DISCONNECTED_MS = 15 * 60 * 1000;` | `supabase/functions/connection-health-check/index.ts` |
 | `export const LEVEL2_MS = 60 * 60 * 1000;` | `supabase/functions/connection-health-check/index.ts` |
@@ -4370,7 +4506,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const CACHE_TTL_MS = 1000 * 60 * 60 * 6; // 6h for hits` | `supabase/functions/fetch-link-preview/index.ts` |
 | `const WINDOW_MS = 24 * 60 * 60 * 1000;` | `supabase/functions/metrics/index.ts` |
 | `export const RECOVERY_COOLDOWN_MS = 10 * 60 * 1000;` | `supabase/functions/recover-message-media/index.ts` |
-| `const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/sync-call-records/index.ts` |
 | `const CACHE_TTL_MS = 24 * 60 * 60 * 1000;` | `supabase/functions/talkx-ai/index.ts` |
 | `const CONVERT_WINDOW_MS = 5 * 60 * 1000; // x-talkx-timestamp tolera ±5 min` | `supabase/functions/talkx-link/index.ts` |
 | `const windowStart = new Date(Date.now() - 10 * 60 * 1000).toISOString();` | `supabase/functions/talkx-send/index.ts` |
@@ -4440,11 +4575,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `AND r.status_changed_at >= now() - interval '24 hours'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
 | `WHERE a.last_activity_at < now() - interval '15 minutes'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
 | `WHERE r.status_changed_at >= now() - interval '15 minutes'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
-| `-- Rollback: UPDATE public.talkx_settings SET description = 'X032: dias de retencao de linhas terminais de IA (ai_jobs).' WHERE key = 'retention_days_ai'; CREAT …` | `supabase/migrations/20261006205053_talkx_expurgo_escopo_ai_jobs.sql` |
-| `WHERE log.created_at < v_now - interval '30 days'` | `supabase/migrations/20261006205053_talkx_expurgo_escopo_ai_jobs.sql` |
-| `-- CREATE OR REPLACE FUNCTION public.talkx_connection_send_budget(p_connection_id uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = …` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
-| `v_minute_start := statement_timestamp() - interval '1 minute';` | `supabase/migrations/20261006211601_mx04_cota_conexao_itens_e_legado.sql` |
-| … +165 linhas — lista completa em `context.json` | |
+| … +176 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4550,6 +4681,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 500 | `src/hooks/team-chat/useParticipantStats.ts` |
 | 200 | `src/hooks/team-chat/useTeamMessages.ts` |
 | 1 | `src/hooks/ui/useOnboardingChecklist.ts` |
+| 1 | `src/lib/fichaDaConversa.ts` |
+| 20 | `src/lib/fichaDaConversa.ts` |
 | 500 | `src/pages/AdminTelemetriaPage.tsx` |
 | 1 | `src/services/contact.service.ts` |
 | 200 | `src/services/contact.service.ts` |
@@ -4562,6 +4695,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1 | `supabase/functions/_shared/evolution-webhook-handlers.ts` |
 | 1 | `supabase/functions/_shared/evolution-webhook-messages.ts` |
 | 1 | `supabase/functions/_shared/evolution-webhook-msg-handlers.ts` |
+| 1 | `supabase/functions/_shared/lid-held-messages.ts` |
+| 50 | `supabase/functions/_shared/lid-held-messages.ts` |
 | 20 | `supabase/functions/ai-auto-tag/index.ts` |
 | 5 | `supabase/functions/ai-auto-tag/index.ts` |
 | 1 | `supabase/functions/ai-churn-analysis/churn-risk.ts` |
@@ -4614,7 +4749,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AI gateway error [${response.status}] | `analise-prs/resgate-regra8-261118/supabase/functions/ai-multimodal-analysis/index.ts` |
 | GitHub API ${metodo} ${path} → ${res.status}: ${(await res.text()).slice(0, 200)} | `analise-prs/variantes-261118/claude__fix-ga-fase78-perimetro-custo-261020-2200/scripts/ci/aplicar-perimetro.mjs` |
 | GitHub API ${method} ${path} → ${res.status}: ${text.slice(0, 300)} | `analise-prs/variantes-261118/claude_pink__cool-dijkstra-xk9ek2/scripts/ci/aplicar-perimetro.mjs` |
-| ,      | `docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql` |
+| ,        | `docs/contexto/supabase/functions/public/admin_cron_jobs_permitidos__12ae32cb1ec02d01.sql` |
 |        AND metadata->> | `docs/contexto/supabase/functions/public/notify_searchbox_budget__12ae32cb1ec02d01.sql` |
 | ,       jsonb_build_object( | `docs/contexto/supabase/functions/public/notify_searchbox_budget__12ae32cb1ec02d01.sql` |
 |          OR v_existing_notification.metadata->> | `docs/contexto/supabase/functions/public/persist_sentiment_alert__edf924afdb1f4626.sql` |
@@ -4828,6 +4963,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | --out  | `scripts/ai-context/gerar.mjs` |
 | Argumento desconhecido: ${arg} | `scripts/ci/a11y-button-name-ratchet.mjs` |
 | Valor ausente para ${arg}. | `scripts/ci/a11y-button-name-ratchet.mjs` |
+| Argumento desconhecido: ${arg} | `scripts/ci/a11y-focus-outline-ratchet.mjs` |
+| Valor ausente para ${arg}. | `scripts/ci/a11y-focus-outline-ratchet.mjs` |
 | ${metodo} ${caminho} -> ${r.status} | `scripts/ci/actions-kpi.mjs` |
 | GitHub API ${metodo} ${path} → ${res.status}: ${(await res.text()).slice(0, 200)} | `scripts/ci/aplicar-perimetro.mjs` |
 | --level invalido: ${args.level} | `scripts/ci/audit-prod.mjs` |
@@ -4902,9 +5039,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | diagnostic-write-failed | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | disk-full | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
-| synthetic transport rejection | `scripts/ci/e2e-isolated-runtime-probe.unit.mjs` |
-| private-sentinel diagnostic write failure | `scripts/ci/e2e-isolated-runtime.unit.mjs` |
-| … +2041 linhas — lista completa em `context.json` | |
+| … +2095 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4943,6 +5078,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `vendor` | `src/hooks/copilot/radarMockData.ts` |
 | `string` | `src/hooks/copilot/useCopilotSession.ts` |
 | `profileId` | `src/hooks/gamification/useAgentCelebrations.ts` |
+| `rp` | `src/hooks/system/useAppBootstrap.ts` |
 | `denied` | `src/hooks/system/usePushNotifications.ts` |
 | `granted` | `src/hooks/system/usePushNotifications.ts` |
 | `granted` | `src/hooks/system/useSecurityPushNotifications.ts` |
@@ -4984,7 +5120,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (25634 testes em 2743 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26207 testes em 2805 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5007,9 +5143,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/journey/__tests__/periodRange.test.ts` | 64 | resolveRange — atalhos (D04) · any devolve intervalo aberto e não marca inválido · today cobre o dia inteiro do relógio do aparelho · ${preset} começa em (hoje − ${dias - 1}) 00:00 e vai até o fim de hoje … |
 | `supabase/functions/_shared/ai-usage.test.ts` | 63 | logAiUsageDetached: com EdgeRuntime.waitUntil, entrega a promessa ao runtime sem bloquear · registrarConsumoDeDiagnostico: export do ai-proxy preserva o consumo provider_test · logAiUsageDetached: sem EdgeRuntime.waitUntil, AGUARDA a promessa até o insert concluir · ai-proxy: os logs de consumo usam  … |
 | `src/components/inbox/location-picker/__tests__/useAddressAutocomplete.test.tsx` | 62 | useAddressAutocomplete · proximidade depende das coordenadas, não da identidade do objeto · %s: centro equivalente conserva destaque e seleção sem repetir a busca · novo objeto com coordenadas zero não aborta nem substitui a consulta em voo … |
+| `supabase/functions/message-delivery/index.test.ts` | 58 | message delivery rejects methods other than POST before reading secrets · message delivery rejects unauthenticated callers before reading the body · message delivery builds an Evolution poll only from a valid persisted payload · message delivery rejects a malformed persisted contact payload … |
 | `src/lib/calls/adapters/__tests__/CallEngine.test.ts` | 55 | SipCallAdapter.setMuted (T18) · muteia a track de áudio e devolve o estado LIDO (não o pedido) · desmuta a track e devolve o estado lido · sem mídia devolve null, para o chamador decidir pela intenção … |
 | `src/components/settings/theme/__tests__/presets.test.ts` | 54 | §1 catálogo · tem 19 presets com ids únicos · corporate é o primeiro · ordem é clássicas (10) seguidas de GX (9) … |
-| `supabase/functions/message-delivery/index.test.ts` | 54 | message delivery rejects methods other than POST before reading secrets · message delivery rejects unauthenticated callers before reading the body · message delivery builds an Evolution poll only from a valid persisted payload · message delivery rejects a malformed persisted contact payload … |
 | `supabase/functions/crm-integration/index.test.ts` | 53 | sidebar lookup resolves the expected RPC and logs only bounded telemetry · sidebar lookup returns 409 when the stable identity differs · intelligence lookup returns 409 when the stable identity differs · intelligence lookup resolves when the external identity matches the stable link … |
 | `src/components/talkx/__tests__/TalkXView.route.test.tsx` | 51 | TalkXView wizard route integration · restores the routed draft and its requested step on first render · autosave do rascunho novo não remonta o wizard quando a lista de campanhas recarrega · voltar entre passos do rascunho novo não expulsa o usuário enquanto a lista não traz o rascunho … |
 | `src/lib/journey/__tests__/stats.test.ts` | 50 | computeJourneyStats — totais por categoria (S074) · conta cada categoria separada e a soma em  · linha com data inválida não entra na conta nem produz NaN · entrada vazia devolve zeros sem estourar … |
@@ -5031,10 +5167,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/catalog/__tests__/SendProductDialog.test.tsx` | 42 | SendProductDialog — Fase 7 (E72-E75 parcial) · mostra o contador de caracteres da mensagem (E73) · acima de 2000 caracteres, desabilita  · dentro do limite,  … |
 | `src/hooks/__tests__/useNotificationSettings.test.tsx` | 42 | useNotificationSettings · loads settings on mount · has default settings when no user · exposes updateSettings function … |
 | `src/providers/__tests__/CallSessionProvider.test.tsx` | 42 | CallSessionProvider (T10) · aceite:  · openDialer emite zapp:navigate e sincroniza useNavigationHistory para voip · mantém os campos que a UI antiga consome (TelefoniaView/DialPad/ActiveCallBar) … |
+| `src/hooks/chat/__tests__/useForwardMessage.test.ts` | 41 | useForwardMessage — carga dos destinos ao abrir · só consulta o banco quando  · com allowGroups=false não busca a tabela de grupos · erro de rede/RLS ao buscar contatos: lista vazia, erro registrado e isLoading de volta a false … |
 | `supabase/functions/connection-health-check/index.test.ts` | 41 | E24: cada conexão consulta o provedor com o token DELA, nunca com a chave global · E24: sem token próprio no Vault a instância não é consultada com a credencial de outra · E24: falha ao LER a credencial do Vault não usa a rede e registra o motivo · E25: GO logada SEM socket (Connected:false, LoggedIn:true) → degraded, nunca healthy … |
 | `tests/contracts/ai-vision-classifiers-mock.contract.test.ts` | 41 | (1) visão: imagem embutida em DATA URL, download autenticado e modelo do servidor · classify-emoji baixa no servidor e envia  · classify-sticker segue a MESMA rota: data URL embutida e endpoint de visão · o endpoint do provedor de TEXTO padrão NUNCA é chamado quando a modalidade é visão … |
 | `src/hooks/analytics/__tests__/useGoalsDashboard.test.tsx` | 40 | useGoalsDashboard — funções de cor (limites) · progresso %i%% usa %s · fundo do progresso %i%% usa %s · oferece exatamente os três períodos do produto … |
-| `src/hooks/chat/__tests__/useForwardMessage.test.ts` | 40 | useForwardMessage — carga dos destinos ao abrir · só consulta o banco quando  · com allowGroups=false não busca a tabela de grupos · erro de rede/RLS ao buscar contatos: lista vazia, erro registrado e isLoading de volta a false … |
 | `src/lib/calls/adapters/__tests__/SipCallAdapter.test.ts` | 40 | SipCallAdapter — host, destino e validação do número (T09) · o host da URI vem do UA, não da sessão · é discável quando a URI resolve, e a URI leva o número com o host do UA · número malformado (a URI não resolve) não é discável … |
 | `tests/contracts/ai-rate-limit-e-orcamento.contract.test.ts` | 40 | (1) sharedRateLimit: contador atômico com decisão inclusiva (IA-043) · dentro do limite → allowed · no limite EXATO → allowed (limite é inclusivo) · acima do limite → bloqueado … |
 | `src/components/catalog/__tests__/ProductDetailDialog.test.tsx` | 39 | ProductDetailDialog — Fase 6 (galeria, SKU, rodapé) · mostra o contador  · com 1 imagem so nao mostra contador · seta → avanca a galeria e atualiza o contador … |
@@ -5044,12 +5180,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/template-utils.test.ts` | 38 | AVAILABLE_VARIABLES · lista as 7 variáveis oferecidas ao usuário, sem chave repetida · não oferece {{protocolo}}: não existe protocolo real e inventado é pior que nenhum · toda variável tem rótulo, exemplo e ícone … |
 | `src/hooks/chat/__tests__/useScheduledReports.test.tsx` | 38 | useScheduledReports — leitura · carrega os relatórios do mais recente para o mais antigo · erro de leitura (RLS/rede) avisa o usuário e encerra o carregamento · useScheduledReports — destinatários … |
 | `supabase/functions/_shared/__tests__/evolution-go-routes.test.ts` | 38 | sendText mapeia para /send/text com auth de instância · sendText traduz mentionsEveryOne e mentioned apenas quando presentes · sendMedia mapeia media→url e mediatype→type · sendWhatsAppAudio força type ptt e aceita audio ou media … |
+| `supabase/functions/ai-transcribe-audio/index.test.ts` | 38 | SL-195a: magic bytes vencem metadado divergente — OGG servido como audio/mpeg vai como audio/ogg · SL-195a: magic bytes vencem metadado divergente — MPEG servido como audio/ogg vai como audio/mpeg · SL-195a: assinatura não reconhecida mantém o fallback do metadado declarado (não regride) · SL-195a: resolveTranscriptionAudioFormat marca a fonte da decisão … |
+| `supabase/functions/talkx-link/index.test.ts` | 38 | mergeUtm adiciona os UTM ao destino sem query · mergeUtm não sobrescreve parâmetro existente do destino · mergeUtm preserva URL sem link e URL inválida · GET registra clique e redireciona com UTM do link … |
 | `src/components/talkx/__tests__/TalkX.test.tsx` | 37 | useTalkX · initializes with empty campaigns · has null selectedCampaignId by default · setSelectedCampaignId updates state … |
 | `src/components/talkx/report/__tests__/TalkXCampaignReport.test.tsx` | 37 | talkxReportData · talkxReportSeriesFromRows · retorna array vazio para entrada vazia · agrupa 2 envios do mesmo dia em um único balde … |
 | `src/lib/__tests__/mediaVolumeStore.test.ts` | 37 | mediaVolumeStore · default e leitura · nasce com 80 e sem mute (E01) · mantém a identidade do snapshot quando nada muda (exigência do useSyncExternalStore) … |
 | `src/services/__tests__/evolution.service.test.ts` | 37 | getEvolutionInstances · traduz a view segura: instance_name vem de  · devolve lista vazia quando a view volta vazia ou null (nunca undefined) · propaga o erro de leitura (RLS 42501) em vez de devolver lista vazia … |
 | `supabase/functions/auth-login/index.test.ts` | 37 | negação por IP (403) responde ANTES de body/credenciais/efeitos · negação por país (403) não chama autenticação nem grava tentativa · erro de decisão responde 503 (indecidível, sem vazar regras) · bloqueio por país registra log_login_block com IP, país, motivo e user-agent … |
-| `supabase/functions/talkx-link/index.test.ts` | 37 | mergeUtm adiciona os UTM ao destino sem query · mergeUtm não sobrescreve parâmetro existente do destino · mergeUtm preserva URL sem link e URL inválida · GET registra clique e redireciona com UTM do link … |
 | `src/components/security/__tests__/RateLimitConfigPanel.test.tsx` | 36 | RateLimitConfigPanel · Rendering · renders title · renders description … |
 | `src/components/talkx/__tests__/talkxRoute.test.ts` | 36 | Talk X route contract (X052) · sem parâmetros abre a Visão geral e não normaliza nada · lê a aba e a sub-visão gravadas · tab=monitor é aba conhecida e não pede normalização … |
 | `src/features/talk-me/__tests__/TalkMeView.test.tsx` | 36 | TalkMeView · mostra os dados reais e mantém o atendimento mais antigo selecionado · navega manualmente sem autoplay e oferece fallback para áudio e cadastro incompleto · aceita uma única identidade e só abre o chat depois da confirmação do servidor … |
@@ -5079,6 +5216,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/__tests__/accessError.test.ts` | 32 | isAccessDeniedError — entradas inválidas · false para null · false para undefined · false para string … |
 | `src/lib/__tests__/pdfThumbnail.test.ts` | 32 | renderPdfThumbnail — pdfjs-dist só sob demanda · não carrega pdfjs-dist no import do módulo e só o carrega na primeira miniatura · não tem import estático de pdfjs-dist no arquivo-fonte (o contrato M03 varre o resto) · aponta o worker para o asset resolvido com ?url e manda os BYTES baixados ao getDocument … |
 | `src/lib/calls/__tests__/callStatus.test.ts` | 32 | normalizeStatus · mantém o status persistido  · traduz o legado completed → ended · traduz o legado ongoing → answered … |
+| `supabase/functions/external-send-message/index.test.ts` | 32 | sem segredo configurado a edge falha fechada (503) · segredo curto nao autoriza nada · segredo correto autoriza e segredo errado nao · service_role e CRON_SECRET nao sao credencial de outro sistema (401) … |
 | `src/components/inbox/__tests__/PlaybackSpeed.test.tsx` | 31 | AudioMessagePlayer - Playback Speed Controls · renders speed button with default 1x · speed button is visible for sent messages · speed button is visible for received messages … |
 | `src/components/inbox/__tests__/useInteractiveMessage.test.ts` | 31 | useInteractiveMessage — limites do WhatsApp · aceita 3 botões e recusa o 4º com aviso · aceita 10 seções e recusa a 11ª com aviso · aceita 10 itens numa seção e recusa o 11º com aviso … |
 | `src/components/inbox/location-picker/__tests__/useLocationPicker.test.tsx` | 31 | useLocationPicker · carrega o mapa e limpa o spinner no evento load · container que só aparece depois da troca de aba ainda cria o mapa e arma o watchdog · timeout do token vira mensagem de timeout e é reportado … |
@@ -5086,23 +5224,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/__tests__/TalkXCampaignScheduled.test.tsx` | 31 | Tela 10 — configurações de agendamento (X137) · separa data e horário na parede local do fuso da campanha · o mínimo da data é hoje NO FUSO DA CAMPANHA, não hoje em UTC · salvar grava o mesmo instante e o mesmo fuso que foram lidos, com o perfil e a supressão … |
 | `src/hooks/analytics/__tests__/useAIStats.test.tsx` | 31 | calculateTrend — variação entre janelas · (%s -> %s) = %s/change %s/%% %s · variação abaixo de 1% é reportada como estável, sem número inventado · DASH-074: anterior zero com atual positivo é alta SEM base — nunca  … |
 | `src/hooks/evolution/__tests__/useEvolutionApiCore.test.ts` | 31 | tempo limite: 45 s com AbortController · aborta a chamada pendurada e sobe erro em pt-BR com  · não aborta antes da hora: em 44,999 s a chamada continua em voo e o signal segue vivo · resposta que chega antes do limite não é abortada depois: o timer não sobra … |
-| `supabase/functions/promogifts-catalog/index.actions.test.ts` | 31 | CT-77 sem Authorization devolve 401 e nem toca no client externo · CT-77 ação desconhecida devolve 400 Invalid request · CT-77 sem secrets do catálogo (e sem client injetado) devolve 503 CATALOG_NOT_CONFIGURED · CT-77 list_products devolve data + meta.total e aplica busca sem acento e OR de cores … |
+| `supabase/functions/promogifts-catalog/index.actions.test.ts` | 31 | CT-77 sem Authorization devolve 401 e nem toca no client externo · CT-77 ação desconhecida devolve 422 no envelope único · CT-77 sem secrets do catálogo (e sem client injetado) devolve 503 CATALOG_NOT_CONFIGURED · CT-77 list_products devolve data + meta.total e aplica busca sem acento e OR de cores … |
 | `src/components/inbox/chat/motion/__tests__/chat-motion.test.tsx` | 30 | AnimatedNumber · (1) com movimento reduzido entrega o valor final na hora, em pt-BR · (2) sem redução conta de 0 até o valor EXATO (não para em  · ShimmerSkeleton … |
 | `src/components/inbox/tabs/__tests__/FileCard.test.tsx` | 30 | FileCard — layout do mockup (R04, S28–S31) · S28: a linha 1 e o nome; o nome completo/tecnico fica na dica · S29: a linha 2 e so tipo · tamanho, com virgula no decimal · S30: a linha 3 e a data curta do cartao … |
 | `src/hooks/business/__tests__/useCrisisRoomAlerts.test.tsx` | 30 | planCrisisAlertSync · abre alerta quando a métrica cruza o limiar e não há ativo · não duplica: já há ativo da mesma métrica e severidade · escalada warning -> critical fecha o ativo e abre outro … |
 | `src/hooks/copilot/__tests__/copilotSupervisorHooks.test.tsx` | 30 | useCopilotSellerSettings (CV-116) · sem linha o copiloto fica ligado · linha com opted_in=false desliga · desligar faz upsert da própria linha por seller_id … |
 | `src/lib/__tests__/supervisorPriority.test.ts` | 30 | computePriority (regras P1-P4) · P1: sem atendente há exatamente 30 min (fronteira) · P1: 29 min sem atendente NÃO é P1 (fronteira abaixo) · P1: com atendente, 30 min de espera não dispara a regra de  … |
 | `supabase/functions/_shared/promo-tarefas/horasUteis.test.ts` | 30 | somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda · somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado · somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça · somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado … |
-| `supabase/functions/ai-transcribe-audio/index.test.ts` | 30 | SL-195a: magic bytes vencem metadado divergente — OGG servido como audio/mpeg vai como audio/ogg · SL-195a: magic bytes vencem metadado divergente — MPEG servido como audio/ogg vai como audio/mpeg · SL-195a: assinatura não reconhecida mantém o fallback do metadado declarado (não regride) · SL-195a: resolveTranscriptionAudioFormat marca a fonte da decisão … |
 | `tests/contracts/ai-resilience-prazos-retry.contract.test.ts` | 30 | (1) classifyFailure: transitório × permanente × estado desconhecido (IA-042) · %s → transient (pode reenviar) · %s → permanent (NUNCA reenviar) · erro de REDE (sem resposta HTTP) → transient … |
 | `src/components/catalog/__tests__/ContactSelectionStep.test.tsx` | 29 | ContactSelectionStep · botão de enviar fica desabilitado sem contato selecionado · com contato selecionado, o botão habilita e mostra o nome · sem busca e sem resultados, mostra o estado vazio de  … |
 | `src/components/inbox/tabs/journey/__tests__/JourneyStatsHero.test.tsx` | 29 | JourneyStatsHero — estrutura e dados · renderiza os dois blocos com os valores do contato e do período · mantém a grade de 2 colunas no celular e 4 no desktop nos dois blocos de cartões · com dados vazios mostra traços e estados vazios, sem quebrar … |
 | `src/components/team-chat/__tests__/team-chat-comprehensive.test.ts` | 29 | Team Chat — autenticação · useSendTeamMessage recusa o envio sem perfil e não chega ao banco · useSendTeamMessage grava a mensagem quando há perfil · Team Chat — regras usadas pela produção … |
 | `src/hooks/__tests__/useChatSearch.test.ts` | 29 | useChatSearch · returns empty results initially · searches text content after debounce · excludes deleted messages … |
 | `src/hooks/chat/__tests__/useConversationActions.test.ts` | 29 | useConversationActions · archiveContact · arquiva pela RPC set_conversations_status (a mesma do /archive e do lote) e NÃO mexe no responsável · anuncia o novo estado no evento que atualiza chip/lista sem esperar refetch … |
+| `src/hooks/system/__tests__/useGeoBlocking.test.ts` | 29 | useGeoBlocking — leitura dos dados · carrega settings e as duas listas, com ordem decrescente por created_at · lista vazia (data null) não quebra e vira lista vazia · exceção de rede na primeira leitura avisa e encerra o carregamento … |
 | `src/lib/journey/__tests__/model.test.ts` | 29 | KIND_TO_CATEGORY · cobre todos os tipos finos e só eles · CATEGORY_META · cobre todas as categorias e só elas … |
 | `src/services/__tests__/contact-bulk.service.test.ts` | 29 | emptyOutcome / pendingIds · emptyOutcome devolve listas NOVAS a cada chamada (mutar uma não afeta a outra) · pendingIds junta recusados e falhos, na ordem (recusados primeiro) · applyContactFieldUpdate … |
-| `supabase/functions/assistant-gateway/index.test.ts` | 29 | 401 quando o JWT não autentica · 400 quando não há pedido · 503 da guarda de IA é repassado sem chamar capacidade · panorama devolve resposta com >=3 fontes e a origem de cada pedaço … |
+| `supabase/functions/assistant-gateway/index.test.ts` | 29 | 401 quando o JWT não autentica · 422 quando não há pedido · 503 da guarda de IA é repassado sem chamar capacidade · panorama devolve resposta com >=3 fontes e a origem de cada pedaço … |
 | `tests/contracts/ia131-audio-meme-conteudo.contract.test.ts` | 29 | (1) ai-audio-input: download AUTENTICADO e limites · baixa o objeto no endpoint autenticado e devolve base64 + formato mp3 · identidade de serviço usa a service role EXPLÍCITA (fluxo interno) · sem storageIdentity falha FECHADO, sem nenhuma rede … |
 | `src/components/contacts/__tests__/ExternalDataIntegration.test.tsx` | 28 | useExternalEmpresas · usa a ação estreita  · não cai mais no RPC admin-only nem no select genérico · sem  … |
 | `src/components/gmail/__tests__/GmailInboxView.test.tsx` | 28 | GmailInboxView · exibe estado  · renderiza a lista de threads do inbox quando há conta ativa · pasta inicial (Inbox) consulta o rótulo INBOX e não filtra em memória … |
@@ -5111,14 +5249,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/ui/__tests__/VolumeDial.test.tsx` | 28 | VolumeDial — papel, nome e valores acessíveis · expõe role=slider focável com min/max/now/valuetext · usa valueLabel no centro e no texto falado quando informado · não tem violação de acessibilidade … |
 | `src/hooks/crm/__tests__/useContactsSearch.test.tsx` | 28 | useContactsSearch — parâmetros enviados ao banco · primeira carga manda os parâmetros default e NÃO manda include_legacy · trocar de aba vira contact_type_filter e volta para a página 0 · useContactsSearch — paginação e contagem … |
 | `src/hooks/system/__tests__/useDeepLinkTelefone.test.ts` | 28 | useDeepLinkTelefone — sem telefone na URL · não busca nada quando a URL não tem ?telefone= · useDeepLinkTelefone — número recusado · avisa e não busca quando o DDD não existe … |
-| `src/hooks/system/__tests__/useGeoBlocking.test.ts` | 28 | useGeoBlocking — leitura dos dados · carrega settings e as duas listas, com ordem decrescente por created_at · lista vazia (data null) não quebra e vira lista vazia · exceção de rede na primeira leitura avisa e encerra o carregamento … |
 | `src/lib/__tests__/telefoneBR.test.ts` | 28 | normalizarTelefoneBR — celular · 11 dígitos sem país ganha o 55 · 13 dígitos com país passa igual · formato +55 (11) 98765-4321 … |
 | `supabase/functions/revoke-auth-sessions/index.test.ts` | 28 | global self: usuário comum pode revogar as próprias sessões sem ser admin · global de terceiro por usuário comum é recusado (403) · global de terceiro por admin é permitido (revoga por user_id) · local exige target_session_id … |
 | `src/components/catalog/__tests__/useSendProduct.test.tsx` | 27 | useSendToContact — CT-04: caption na primeira foto, texto só sem foto · 3 fotos viram 3 mensagens (não 4), só a primeira com o texto como caption · sem foto, o texto vai como mensagem de texto (1 mensagem) · 1 foto usa o mesmo caminho de 1 mensagem (sem texto solto) … |
 | `src/lib/__tests__/scenario-simulation.test.ts` | 27 | Simulação: computeChurnRisk (500 contatos aleatórios) · score sempre dentro de [0, 100] · riskLevel sempre coerente com o score · reasons nunca vazio e payload sempre completo … |
 | `supabase/functions/_shared/__tests__/ai-response-contracts.test.ts` | 27 | análise bem formada passa e preserva os valores · sentiment fora do vocabulário canônico é rejeitado · sentimentScore em string é rejeitado (não vira 80) · sentimentScore fora da faixa 0-100 é rejeitado … |
 | `supabase/functions/evolution-api/connect-go-token.test.ts` | 27 | connect: erro de rede/DNS na GO → 200 + go_unreachable (antes: 500 do catch-all) · connect: QR gerado grava tentativa  · connect: falha da GO grava  · connect: sem conexão cadastrada o histórico é ignorado e o connect segue normal … |
-| `supabase/functions/external-send-message/index.test.ts` | 27 | sem segredo configurado a edge falha fechada (503) · segredo curto nao autoriza nada · segredo correto autoriza e segredo errado nao · service_role e CRON_SECRET nao sao credencial de outro sistema (401) … |
 | `tests/contracts/ai-conversation-summary-contract.test.ts` | 27 | ai-conversation-summary — sem fallback que invente análise (IA-023) · não inventa defaults numéricos para sentimento/satisfação ausentes · não usa o fallback textual que sintetizava um resumo · não aplica o default de churnRisk nem clamp em braço … |
 | `e2e/skins-e2e.spec.ts` | 26 | CP8 — fidelidade das 19 skins · as 19 skins aplicam as vars exatas do catálogo e a cor pintada (sidebar/fundo, ΔE76 ≤ 6) · modo claro mantém a skin: corporate, gx-classic e diversity · raio: GX trava em 10px, clássica em 14px, presets rápidos seguem livres … |
 | `src/components/inbox/__tests__/VirtualizedRealtimeList.test.tsx` | 26 | VirtualizedRealtimeList — badge de canal e mini-avatar do atendente · mostra o badge do canal para Instagram, mas não para WhatsApp · esconde o mini-avatar quando a conversa é do próprio usuário logado (compara com o profile.id, não com o auth id — #349) · sem entrada no agentsMap para o assigned_to, não quebra e não mostra mini-avatar … |
@@ -5132,6 +5268,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useReauthentication.test.tsx` | 25 | useReauthentication · initializes with correct default state · reauthenticate succeeds with correct password · reauthenticate keeps AAL2 untouched when the session is already elevated … |
 | `src/hooks/chat/__tests__/useContactMedia.test.tsx` | 25 | useContactMedia — paginacao por keyset (etapa 41) · pede 60+1 por pagina e para no fim quando a pagina vem incompleta · pagina cheia (61 linhas) tem proxima pagina e o cursor (created_at, id) entra no 2o .or() · aceite etapa 41: 201 itens em 4 paginas de 60 e o 201o aparece no fim … |
 | `src/hooks/chat/__tests__/useFilesViewState.test.tsx` | 25 | useFilesViewState — preferencias (localStorage) · storage ausente: comeca no default decidido em D3 (grid, 4 colunas) · storage invalido: JSON quebrado, versao desconhecida e valores fora do dominio caem no default · sanitiza campo a campo: viewMode valido com columns invalido mantem o viewMode … |
+| `src/hooks/voice/__tests__/consultaDeConversa.test.ts` | 25 | vocabulário · só as duas que exigem a conversa em foco · as que escrevem nunca entram aqui · recusa lixo … |
 | `src/lib/calls/__tests__/persistence.test.ts` | 25 | upsertMyCall — mapa p_* da RPC · grava a chamada tocando com os nomes exatos dos parâmetros · grava o fim com status/motivo/duração e OMITE o que não tem valor · upsertMyCall — retry idempotente … |
 | `supabase/functions/_shared/promo-tarefas/envelope.test.ts` | 25 | lerChaves: vazio nao devolve chave nenhuma (fail-closed) · lerChaves: formato v1 (texto e virgula) continua valendo · lerChaves: JSON com nomes · lerChaves: JSON por sistema vira sistema.nome … |
 | `supabase/functions/chatbot-l1/index.test.ts` | 25 | IA-CHATBOT-001: flow de OUTRA conexão não atende esta conexão (nada é respondido) · IA-CHATBOT-001: histórico do prompt traz só as mensagens da conexão da mensagem · IA-CHATBOT-001: com dois flows ativos, o escolhido é o da conexão da mensagem · IA-CHATBOT-001: requisição SEM connectionId é rejeitada sem tocar flow, histórico nem IA … |
@@ -5139,7 +5276,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `e2e/navegacao-modulos.spec.ts` | 24 | Navegação por todos os módulos (desktop) · abre as 42 entradas mapeadas, o modo Quadro de Tarefas e a busca global sem erro de console nem requisição falha · Navegação por todos os módulos (celular 390x844) · abre as 42 entradas mapeadas pelo menu móvel, o modo Quadro de Tarefas e a busca do cabeçalho sem erro de console nem requisição falha … |
 | `src/components/inbox/__tests__/ConversationTabs.test.tsx` | 24 | etapa 75 — ConversationTabs (8 abas da fusão) · renderiza as 8 abas e nenhuma aba removida · badge de Tarefas mostra tasksOpen · não renderiza badge quando o contador é zero … |
 | `src/components/inbox/chat/__tests__/ChatSearchBar.test.tsx` | 24 | ChatSearchBar · renders nothing when closed · renders input and filters when open · finds messages by text content … |
-| `src/hooks/__tests__/useBitrixApi.test.ts` | 24 | useBitrixApi · initializes with loading false · initializes with error null · exposes listLeads function … |
 | `src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts` | 24 | mapeamento ação -> payload da edge function · $name envia $action com o corpo do roteador · envia a mensagem pelo caminho da edge function, nunca direto para a Evolution · expõe exatamente as funções do contrato (nada a mais, nada a menos) … |
 | `src/hooks/system/__tests__/useSecurityPushNotifications.test.ts` | 24 | useSecurityPushNotifications — envio do alerta · com push disponível envia notificação com IP, urgência e vibração longa · severidade baixa não exige interação e usa vibração curta · descrição ausente cai no texto padrão … |
 | `src/lib/__tests__/e2e-messaging-fixture.test.ts` | 24 | e2e/messaging.spec.ts — o spec real (R2-INF-007) · com conversa alheia em PRIMEIRO lugar envia para a fixture e nunca para ela · com a fixture no topo segue enviando (caminho feliz preservado) · sem a fixture visivel aborta sem clicar, digitar ou enviar … |
@@ -5166,6 +5302,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/__tests__/rls-boundary.test.ts` | 22 | RLS boundary - anon role (SELECT returns empty) · ${table}: anon SELECT returns [] (RLS filters all rows) · RLS boundary - anon role (writes blocked with 42501) · ${table}: anon INSERT -> 42501 … |
 | `src/components/dashboard/__tests__/useSentimentData.test.tsx` | 22 | useSentimentData · monta sem lançar exceção e sai do loading (guarda contra TDZ de fetchData no useEffect) · erro na RPC é capturado — nunca escapa do hook e loading sempre volta a false · falha na leitura secundária de agentes mantém os dados principais e sinaliza leitura incompleta … |
 | `src/components/inbox/__tests__/CloseConversationDialog.test.tsx` | 22 | CloseConversationDialog — ações válidas por estado · estado open: oferece Encerrar e Arquivar, não oferece Reabrir · estado waiting: oferece Encerrar e Reabrir, não oferece Arquivar · estado resolved: oferece Reabrir e Arquivar, não oferece Encerrar … |
+| `src/components/settings/__tests__/SettingsView.test.tsx` | 22 | SettingsView — guard das abas staff-only (RBAC) · agente: nenhum dos 11 paineis staff-only monta no DOM · agente: nenhuma das 11 abas staff-only aparece na barra · não existe mais o salvar global no cabeçalho (a aba Aparência é dona do salvar) … |
 | `src/components/talkx/__tests__/TalkXRecipientRowActions.test.tsx` | 22 | TalkXRecipientRowActions · renderiza  · renderiza  · NÃO renderiza  … |
 | `src/hooks/communication/__tests__/useCallEngineSink.test.ts` | 22 | useCallEngineSink — ponte para estado, timer e toast (T09) · status, mute e erro caem no setter/toast certos · onSession escreve a direção na REF (o sink é memoizado) e no estado · atendida liga o cronômetro e encerrada o para (nunca invertidos) … |
 | `src/hooks/evolution/__tests__/useEvolutionGroups.test.ts` | 22 | mapeamento ação -> payload da edge function · $name envia $action com o corpo do roteador · expõe exatamente as funções do contrato (nada a mais, nada a menos) · leitura devolve o dado da edge function … |
@@ -5175,6 +5312,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/ui/__tests__/useSwipeNavigation.test.tsx` | 22 | zona de borda · arrasto que começa fora da borda não navega · borda esquerda com histórico volta ao arrastar além do limite · borda direita com histórico avança ao arrastar para a esquerda … |
 | `src/hooks/voice/__tests__/voiceActionPlan.test.ts` | 22 | navigate · navega para a seção pedida · sem seção não anuncia navegação · search … |
 | `src/styles/__tests__/cp1FidelidadeCarvao.test.ts` | 22 | SL181 · CP1 ΔE — page/card/sidebar em carvão (dark) · fundo da página é #0e0e10 (ΔE = 0) — o mesmo rgb(14,14,16) do ledger CP1 · card é hsl(240 5% 10%) (ΔE = 0 contra o alvo do plano) · sidebar fica na família carvão, um degrau mais fundo que a página (ΔE ≤ 1,5) … |
+| `supabase/functions/_shared/__tests__/voice-consulta.test.ts` | 22 | só as leituras sem contexto de tela entram no vocabulário · as acoes que dependem da conversa ou escrevem ficam de fora · ehConsultaFonte recusa lixo e aceita fonte válida · só as buscas exigem termo … |
 | `supabase/functions/create-user/index.test.ts` | 22 | R2-AUTH-016 (a): falha no upsert de user_roles -> erro + deleteUser · R2-AUTH-016b (a2): sem role no corpo grava  · R2-AUTH-016b (a3): domínio não confiável recebe o papel pedido · R2-AUTH-016 (b): update de profiles falha -> erro + deleteUser … |
 | `tests/contracts/ai-response-contracts.behavior.contract.test.ts` | 22 | IA-025 · estrutura correta passa · aceita a saída completa · aceita a saída mínima e não inventa os opcionais · IA-025 · JSON válido com valor errado é rejeitado (não corrigido) … |
 | `tests/contracts/contraste-aa-componentes.contract.test.ts` | 22 | contraste AA — o parser de tokens não pode quebrar por causa do arquivo · acha o token no SEGUNDO bloco :root (tokens.css com 2 blocos) · ignora menção ao seletor dentro de comentário · não se perde com chave aninhada dentro do bloco … |
@@ -5190,6 +5328,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/crm/__tests__/useContactsKpi.test.ts` | 21 | aggregateKpi · conta novos30 e novosPrev30 corretamente e calcula o delta · deltaNovosPct = null quando prev < MIN_PREV 50 · deltaNovosPct = null quando não há registros em nenhuma janela e prev < 50 … |
 | `src/hooks/integrations/__tests__/useTalkXCampaignLogs.test.ts` | 21 | logRowFromServer · mapeia a linha da RPC para o contrato da tela · descarta linha sem id ou sem created_at em vez de renderizar lixo · normaliza campos opcionais vazios e negativos … |
 | `src/hooks/system/__tests__/useSupabaseConnectivity.test.ts` | 21 | connectivityProbeUrl — chave pública na query (sem 401 no console) · anexa a anon key como ?apikey= (codificada) e tira barras finais da base · sem chave, cai na URL nua (comportamento antigo) · useSupabaseConnectivity — sonda leve, sem a Edge  … |
+| `src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts` | 21 | vocabulário · só as duas que gravam · não aceita as de leitura (já resolvidas em outro caminho) · montagem da intenção (não grava nada) … |
 | `src/lib/__tests__/rlsConversationAccess.test.ts` | 21 | RLS real: contacts (schema resolvido das migrations) · o conjunto de policies bate com o manifest do schema real · SELECT delega ao predicado canonico can_edit_contact (dono, fila ou admin) · INSERT exige admin/supervisor OU auto-atribuicao (assigned_to = proprio perfil) … |
 | `supabase/functions/_shared/__tests__/webhook-auth-gates.test.ts` | 21 | whatsapp-webhook: POST sem assinatura -> 401 antes de qualquer efeito (sem SUPABASE_URL configurada) · whatsapp-webhook: assinatura HMAC inválida -> 401 · whatsapp-webhook: replay — assinatura válida de OUTRO corpo -> 401 · whatsapp-webhook: sem WHATSAPP_APP_SECRET configurado -> 401 (falha fechada, mesmo com header bem formado) … |
 | `supabase/functions/detect-new-device/index.test.ts` | 21 | extractAuthSessionId extrai session_id do claim JWT · extractAuthSessionId devolve null sem claim ou com token malformado · extractAuthSessionId ignora session_id fora do claim (só o token conta) · decideSessionUpsert atualiza linha existente da mesma sessão Auth … |
@@ -5198,14 +5337,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/gmail/__tests__/EmailThreadView.test.tsx` | 20 | EmailThreadView · chama setSelectedThreadId com thread.id no mount · chama setSelectedThreadId(null) no unmount · exibe o subject da thread no header … |
 | `src/components/inbox/__tests__/AdvancedMessageMenu.menu-avancado.test.tsx` | 20 | AdvancedMessageMenu — Status/Story só para quem pode publicar · o agente (não supervisor) não vê a opção Status/Story · enquanto os papéis carregam a opção fica escondida (não pisca para o agente) · o admin vê a opção e publicar exige confirmação de que todos os contatos verão … |
 | `src/components/inbox/__tests__/SLAIndicator.test.tsx` | 20 | SLAIndicator · renders nothing when first response given and within SLA · shows first response countdown when waiting for response · renders nothing after on-time response even if conversation stays open (sem SLA de resolução) … |
+| `src/components/inbox/__tests__/useFileUploadLogic.test.tsx` | 20 | useFileUploadLogic — storage path · escopa o upload por contato e sanitiza o nome do arquivo · nunca envia sem contactId selecionado (encaminha para seleção externa) · repete a mesma sanitização em envio de fila (múltiplos arquivos) … |
 | `src/components/inbox/collaboration/__tests__/HandoffDialog.test.tsx` | 20 | HandoffDialog — aviso por resultado (sem falso  · sucesso total (noteSaved=true): fecha o diálogo e mostra toast.success · sucesso parcial (noteSaved=false): avisa que a nota não foi salva, sem toast.success · callback rejeita (ID inválido, RLS, nada gravado): toast.error e diálogo ABERTO … |
-| `src/components/settings/__tests__/SettingsView.test.tsx` | 20 | SettingsView — guard das abas staff-only (RBAC) · agente: nenhum dos 11 paineis staff-only monta no DOM · agente: nenhuma das 11 abas staff-only aparece na barra · não existe mais o salvar global no cabeçalho (a aba Aparência é dona do salvar) … |
 | `src/components/talkx/__tests__/useCampaignRowActions.test.tsx` | 20 | campaignRowActions — matriz das ações por status (X080) · rascunho: ver, editar, iniciar (com público), duplicar e excluir · rascunho sem público não oferece  · agendada: ver agendamento, editar, iniciar, duplicar, cancelar e excluir … |
 | `src/hooks/__tests__/useTextToSpeech.test.ts` | 20 | useTextToSpeech · initializes with isLoading false · initializes with isPlaying false · initializes with null currentMessageId … |
+| `src/hooks/__tests__/useWarRoomAlerts.test.tsx` | 20 | useWarRoomAlerts · fetches unread alerts · exposes dismissAlert function · accepts soundEnabled parameter … |
 | `src/hooks/admin/__tests__/useSupervisorQueue.test.tsx` | 20 | useSupervisorQueue — leitura e priorização · lê conversas abertas com os filtros certos, resolve nomes e ordena P1→P4 · conversas resolvidas/fechadas/deletadas não entram na fila · corta em 200 mantendo as MAIS ANTIGAS e sinaliza  … |
 | `src/hooks/chat/__tests__/useConversationHistoryTimeline.test.ts` | 20 | buildTimeline · agrupa mensagens consecutivas do mesmo remetente em <=10min numa unica rajada · nao agrupa mensagens do mesmo remetente além de 10 minutos · agrupa eventos por dia (yyyy-MM-dd) … |
 | `src/hooks/dashboard/__tests__/useScheduledReportConfigs.test.tsx` | 20 | useScheduledReportConfigs.sendNow (DASH-085) · sent → toast de sucesso e chama a edge com o configId · partial (207, success:false) → aviso com entregues/total, sem erro · duplicate (200) → informa que já foi enviado no ciclo, sem anunciar envio … |
 | `src/hooks/realtime/__tests__/messageTypeClassification.test.ts` | 20 | classifyMessageType · enquete vira unsupported/poll · visualização única vira unsupported/view_once · contato compartilhado vira unsupported/contact … |
+| `src/lib/__tests__/deepLinkZapp.test.ts` | 20 | normalizarTelefoneDeepLink · formata para 55 + DDD + número · recusa o que não é telefone brasileiro completo · normalizarGruposDeepLink … |
 | `src/lib/__tests__/offlineQueue.test.ts` | 20 | createOfflineQueue · enfileira e drena na ordem de composição (3 mensagens offline, 3 na mesma ordem) · não duplica o mesmo envio: a mesma chave continua sendo uma mensagem só · para na primeira falha e mantém a ordem para a próxima tentativa … |
 | `src/services/__tests__/outbound-message.service.test.ts` | 20 | sendOutboundMessage · enqueues first and only then asks the authenticated delivery gateway to dispatch · does not dispatch when authorization or validation prevents enqueueing · foto com URL inválida: o enqueue rejeitado impede o dispatch e propaga a falha … |
 | `src/utils/__tests__/notificationSounds.test.ts` | 20 | notificationSounds · playNotificationSound · plays default message sound without error · plays with chime sound type … |
@@ -5243,6 +5384,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/__tests__/filesPeriod.test.ts` | 19 | filesPeriod — buildPeriodRange · all (Qualquer data) e last_interaction não filtram · Hoje vai da meia-noite ao fim do dia LOCAL · Últimos 7 dias começa no início do 7º dia anterior e termina no fim de hoje … |
 | `src/lib/__tests__/postLoginRedirect.test.ts` | 19 | resolverDestinoPosLogin — destino interno preservado · usa ?next= e preserva query e hash · usa state.from como Location inteiro (shape do ProtectedRoute) · aceita state.from como string … |
 | `supabase/functions/_shared/observability.test.ts` | 19 | correlation: ecoa o x-request-id válido do cliente · correlation: gera UUID quando o cabeçalho não veio · correlation: valor fora do formato é descartado (não ecoa espaço/meta-caractere) · correlation: valor curto demais é descartado … |
+| `supabase/functions/file-security-scanner/index.test.ts` | 19 | file-security-scanner: preflight OPTIONS responde CORS sem consultar auth · file-security-scanner: sem Authorization devolve 401 e nao chama o provedor · file-security-scanner: GET devolve 405 · file-security-scanner: rate limit estourado devolve 429 … |
 | `supabase/functions/recover-message-media/index.test.ts` | 19 | ok — baixa da Evolução, grava a URL permanente e atualiza a mensagem · ja_permanente — já no Storage: devolve a URL e NÃO chama a Evolução · indisponivel — a Evolução não devolve bytes: não grava media_url · indisponivel — sem conexão de origem: nem resolve instância nem chama a Evolução … |
 | `tests/contracts/ia047-idempotencia-de-efeitos.contract.test.ts` | 19 | (1) banco: três colunas novas NULLABLE (IA-047) · (2) banco: três índices únicos PARCIAIS com o where correto (IA-047) · a migration NÃO cria índice único TOTAL sobre a coluna nova (risco de colisão com histórico) · (3) banco: aditivo, idempotente, com rollback e sem transação explícita … |
 | `tests/contracts/requireauth-network-policy.contract.test.ts` | 19 | canonicalEndpointFromUrl — endpoint canônico estável a partir da URL · extrai o nome da função do gateway /functions/v1/<nome> · descarta sub-path e devolve só o nome da função · usa o primeiro segmento quando não há a barra functions/v1 … |
@@ -5256,7 +5398,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/talkx/kit/__tests__/talkxStates.matrix.test.tsx` | 18 | TalkXQueryBoundary (matriz de estados — X047) · carregando: mostra o esqueleto e marca aria-busy · erro: mostra o erro e NUNCA o vazio (nem com a lista vazia) · negacao do banco (42501): mostra  … |
 | `src/hooks/__tests__/useChatKeyboardNavigation.test.ts` | 18 | useChatKeyboardNavigation · initializes with no selected message · initializes with isNavigating false · exposes exitNavigationMode function … |
 | `src/hooks/__tests__/useIncomingCallListener.test.tsx` | 18 | useIncomingCallListener · subscribes to notifications scoped to the authenticated user · shows one ringing call from notification metadata and deduplicates replay · propagates the real call id from notification metadata (not the notification row id) … |
-| `src/hooks/__tests__/useWarRoomAlerts.test.tsx` | 18 | useWarRoomAlerts · fetches unread alerts · exposes dismissAlert function · accepts soundEnabled parameter … |
 | `src/hooks/chat/__tests__/useAutomationSuggestions.test.tsx` | 18 | useAutomationSuggestions · não vai à Edge quando a última mensagem é do agente (lastInboundMessageId nulo) · chama a Edge com o contact_id e expõe as sugestões do contrato, com a fonte carimbada · espera o debounce antes de chamar (mensagem que ainda está chegando não gasta IA) … |
 | `src/hooks/chat/journey/__tests__/useJourneyActors.test.tsx` | 18 | useJourneyActors — regras de quem agiu (S063) · usuário com perfil: nome e foto do perfil, em UMA consulta em lote · perfil ausente:  · erro/RLS negado não lança: o ator cai no  … |
 | `src/hooks/communication/__tests__/useTranscriptionNotifications.filtros.test.ts` | 18 | sinalDeConclusao — não depende de payload.old · sem sinal de recência, evento com old só de id não é conclusão · carimbo antigo não passa; carimbo de agora passa · fronteira da janela (~30 s): 45 s já é antigo; 5 s ainda é recente … |
@@ -5281,14 +5422,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/gmail/__tests__/ThreadListItem.test.tsx` | 17 | ThreadListItem · renderiza como button clicável · displayName prioridade 1: contact.name sobrepõe last_from_name · displayName prioridade 2: last_from_name quando sem contact.name … |
 | `src/components/inbox/__tests__/QuickReplyCardList.test.tsx` | 17 | QuickReplyCardList — carregando · mostra três esqueletos de carregamento e nenhum template · QuickReplyCardList — vazio · sem favoritos avisa e não oferece criação … |
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
+| `src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx` | 17 | intercalar · põe cada mensagem na sua data, no meio das do Zapp · segura o que é anterior à página do Zapp enquanto houver página mais antiga · mantém a ordem de entrega das mensagens do mesmo instante … |
 | `src/components/inbox/copilot/__tests__/LiveSuggestions.test.tsx` | 17 | LiveSuggestions CV-041 · renderiza 3 cartões de sugestão · exibe labels de caminho corretos · chama onUse com o texto correto ao clicar em Usar … |
-| `src/components/inbox/tabs/__tests__/FileThumb.test.tsx` | 17 | FileThumb (etapa 26) · loading: mostra skeleton enquanto a URL assinada resolve · ready: imagem do cartão usa object-contain; miniatura usa object-cover · E37: imagem do CF Images recebe srcSet com as variantes; sem srcSet para as demais … |
-| `src/components/monitoring/__tests__/useConnectionIncidents.test.ts` | 17 | derivação — uptime 24 h por conexão · calcula o percentual saudável por conexão e ignora check fora da janela · sem nenhum check na janela, o percentual é null (nunca 100%) · derivação — incidentes … |
-| `src/components/onboarding/__tests__/TourOverlay.a11y.test.tsx` | 17 | SHELL-05 — sem alvo de tour no DOM (casco do celular) o tour não abre · não abre cartão nenhum e não avança sozinho pelos passos vazios · o WelcomeModal esconde  · o WelcomeModal mostra o botão quando os alvos existem e ele dispara o tour … |
-| `src/components/talkx/__tests__/TalkXAudienceFilters.test.tsx` | 17 | X126 · os filtros de audiência (mock 08) · na ordem do mock: Status do contato, Empresa, Estágio no funil, Vendedor, RFM, Localização · não oferece mais filtro de Tag: nenhum controle, nenhum checkbox e nenhum texto de tag · Status do contato usa a entrada do catálogo ( … |
-| `src/components/talkx/__tests__/talkxServerInsights.test.ts` | 17 | mapServerInsights · período sem regra nenhuma vira lista vazia, sem inventar ganho · lê as regras com prioridade, amostra e parâmetros · resposta estranha não derruba a tela: prioridade desconhecida cai em baixa e item sem id sai … |
-| `src/components/talkx/kit/__tests__/ServiceStatusSheet.test.tsx` | 17 | ServiceStatusSheet — X048 · fechado não renderiza nada · aberto lista os três serviços · WhatsApp conectado aparece como Operacional … |
-| … +2443 linhas — lista completa em `context.json` | | |
+| … +2505 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5305,6 +5441,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `INVITE_RECEIVED` | `src/lib/calls/session.ts` |
 | `CLAIM` | `src/lib/calls/tabLeaderStore.ts` |
 | `RELEASE` | `src/lib/calls/tabLeaderStore.ts` |
+| `cancel` | `supabase/functions/_shared/request-contracts.ts` |
+| `pause` | `supabase/functions/_shared/request-contracts.ts` |
+| `retry` | `supabase/functions/_shared/request-contracts.ts` |
+| `selftest` | `supabase/functions/_shared/request-contracts.ts` |
+| `test` | `supabase/functions/_shared/request-contracts.ts` |
 | `music.completed` | `supabase/functions/elevenlabs-webhook/index.ts` |
 | `quota.warning` | `supabase/functions/elevenlabs-webhook/index.ts` |
 | `sfx.completed` | `supabase/functions/elevenlabs-webhook/index.ts` |
@@ -5329,6 +5470,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notifyDownloadBlocked` | `src/components/catalog/sendProductUtils.ts` |
 | `invoke(` | `src/components/connections/ConnectionsView.tsx` |
 | `messages.create` | `src/components/dashboard/ActivityHeatmap.tsx` |
+| `notifyManager` | `src/components/dashboard/ProgressiveDisclosureDashboard.tsx` |
 | `invoke(` | `src/components/diagnostics/ConnectionHealthPanel.tsx` |
 | `.add('disco-mode'` | `src/components/effects/EasterEggs.tsx` |
 | `.add('rainbow-mode'` | `src/components/effects/EasterEggs.tsx` |
@@ -5347,7 +5489,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify` | `src/components/inbox/chat/motion/PopBurst.tsx` |
 | `notifyDownloadBlocked` | `src/components/inbox/media-gallery/mediaUtils.ts` |
 | `notifyFailure` | `src/components/inbox/tabs/AudioPlayButton.tsx` |
-| `invoke(` | `src/components/integrations/BitrixIntegrationView.tsx` |
 | `invoke(` | `src/components/monitoring/MonitoringConnectionsList.tsx` |
 | `invoke(` | `src/components/monitoring/hooks/useMonitoringActions.ts` |
 | `notify_due_tasks` | `src/components/notifications/ReminderNotification.tsx` |
@@ -5389,7 +5530,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notifyAboutIncomingMessage` | `src/hooks/inbox/useRealtimeInbox.ts` |
 | `invoke(` | `src/hooks/inbox/useSentimentAlerts.ts` |
 | `notifyCaller` | `src/hooks/inbox/useSentimentAlerts.ts` |
-| `invoke(` | `src/hooks/integrations/useBitrixApi.ts` |
 | `invoke(` | `src/hooks/integrations/useCatalogQuickSearch.ts` |
 | `invoke(` | `src/hooks/integrations/useCustomEmojis.ts` |
 | `invoke(` | `src/hooks/integrations/useExternalCatalog.ts` |
@@ -5417,15 +5557,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `messages.create` | `src/hooks/system/useCRUD.ts` |
 | `notify` | `src/hooks/system/useSecurityPushNotifications.ts` |
 | `notify_team_mentions` | `src/hooks/team-chat/useTeamChatMutations.ts` |
+| `notify_team_mentions` | `src/hooks/team-chat/useTeamMentions.ts` |
+| `notifyManager` | `src/hooks/team-chat/useTeamUnreadTotal.ts` |
 | `invoke(` | `src/hooks/ui/useDeviceDetection.ts` |
 | `.add('theme-transitioning'` | `src/hooks/ui/useTheme.ts` |
 | `notify` | `src/hooks/ui/useTheme.ts` |
 | `invoke(` | `src/hooks/ui/useUniversityHelp.ts` |
-| `notify_due_reminders` | `src/integrations/supabase/types.ts` |
-| `notify_due_tasks` | `src/integrations/supabase/types.ts` |
-| `notify_searchbox_budget` | `src/integrations/supabase/types.ts` |
-| `notify_sla_violations` | `src/integrations/supabase/types.ts` |
-| `notify_team_mentions` | `src/integrations/supabase/types.ts` |
 | `invoke(` | `src/lib/avisoDispositivo.ts` |
 | `invoke(` | `src/lib/crmIntegration.ts` |
 | `publish(` | `src/lib/crossTabDrainLock.ts` |
@@ -5433,6 +5570,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notifyDownloadBlocked` | `src/lib/downloadFile.ts` |
 | `invoke(` | `src/lib/externalProxy.ts` |
 | `invoke(` | `src/lib/invokeEdge.ts` |
+| `invoke(` | `src/lib/janelaDeManutencao.ts` |
 | `invoke(` | `src/lib/mapboxToken.ts` |
 | `enqueue(` | `src/lib/offlineQueue.ts` |
 | `invoke(` | `src/lib/supabaseHelpers.ts` |
@@ -5444,6 +5582,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invoke(` | `src/pages/ResetPassword.tsx` |
 | `invoke(` | `src/services/deadLetter.service.ts` |
 | `invoke(` | `src/services/evolution.service.ts` |
+| `invoke(` | `src/services/fileSecurityScanner.service.ts` |
 | `enqueue(` | `src/services/outbound-message.service.ts` |
 | `enqueue(` | `supabase/functions/_shared/ai-providers.ts` |
 | `enqueue(` | `supabase/functions/_shared/ai-usage.ts` |
@@ -5463,12 +5602,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sendWhatsAppAudio` | `supabase/functions/_shared/evolution-go-routes.ts` |
 | `sendWhatsAppAudio` | `supabase/functions/_shared/evolution-send.ts` |
 | `notify` | `supabase/functions/_shared/evolution-webhook-handlers.ts` |
+| `notifyAdmins` | `supabase/functions/_shared/media-not-stored.ts` |
 | `sendWhatsAppAudio` | `supabase/functions/_shared/messaging/evolution-go.ts` |
 | `.add("link"` | `supabase/functions/_shared/messaging/personalize.ts` |
 | `notify` | `supabase/functions/ai-auto-tag/index.ts` |
 | `notifyError` | `supabase/functions/ai-auto-tag/index.ts` |
 | `notifyEscalation` | `supabase/functions/connection-health-check/index.ts` |
 | `sendWhatsAppAudio` | `supabase/functions/evolution-api/index.ts` |
+| `enqueue(` | `supabase/functions/file-security-scanner/index.ts` |
 | `sendWhatsAppAudio` | `supabase/functions/message-delivery/index.ts` |
 | `sendWhatsAppAudio` | `supabase/functions/multiplix-send/index.ts` |
 | `notify_searchbox_budget` | `supabase/functions/searchbox-budget-alert/index.ts` |
@@ -5511,10 +5652,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify` | `supabase/migrations/20261204230000_admin_list_cron_jobs_falhas.sql` |
 | `messages.create` | `supabase/migrations/20261206233000_dash035_heatmap_dia_hora.sql` |
 | `notify` | `supabase/migrations/20261207010000_par078_cron_rebalance_observabilidade.sql` |
+| `notify_searchbox_budget` | `supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql` |
 | `notify` | `supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql` |
 | `notify_sla_violations` | `supabase/migrations/20261209110500_slaesc_aviso_ao_escalonar.sql` |
 | `notify_team_mentions` | `supabase/migrations/20261212090000_tc79_notify_team_mentions.sql` |
 | `notify` | `supabase/migrations/20261219150000_promo_tarefas_agendado.sql` |
+| `notify` | `supabase/migrations/20261219326000_rpc_sla_sem_execute_para_authenticated.sql` |
+| `notify_sla_violations` | `supabase/migrations/20261219336000_record_sla_alert_fecha_warning_obsoleto.sql` |
+| `notify_team_mentions` | `supabase/migrations/20261225210000_declara_automation_executions_e_tarefa_times_dp.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_01_schema_completo.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_04_functions.sql` |
 | `notify_sicoob_on_reply` | `supabase-export/BLOCO_05_triggers.sql` |
@@ -5533,6 +5678,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A regra e travada por scripts/ci/playwright-config-e81.unit.mjs. | `playwright.config.ts` |
 | outro SO não pode ser comparada com o render do Linux do `e2e-logado.yml`. | `playwright.config.ts` |
 | a propria porta e' o comportamento util. O que nao pode acontecer e' | `playwright.config.ts` |
+| 297,8 KB gzip. `vendor-icons-lazy` nao pode aparecer entre os iniciais do | `vite.config.ts` |
 | bundle-budget lista os chunks iniciais; vendor-radix nao pode | `vite.config.ts` |
 | sem esta regra cai num chunk "dist-*" importado pelo ChatPanel. | `vite.config.ts` |
 | carga 33 e mais de 5 s com a maquina em carga 46-51 — ou seja, reprovava por PRAZO e nao | `vitest.contracts.config.ts` |
@@ -5562,6 +5708,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Crítico = nenhum canal online: o limite cruzado é 0, não o total de canais. | `src/components/admin/CrisisRoom.tsx` |
 | TODAS as sessões do usuário alvo. NUNCA atualizar apenas | `src/components/admin/ForceLogoutButton.tsx` |
 | qualquer uma delas nao pode sobrescrever o ultimo dado bom com zero. | `src/components/admin/GmailWebhookMonitor.tsx` |
+| * Status somente leitura do job diário que limpa `link_preview_cache` | `src/components/admin/LinkPreviewCacheMetricsCard.tsx` |
 | * Status somente leitura do expurgo LGPD por prazo. Sem botão e sem interruptor: | `src/components/admin/RetencaoLgpdCard.tsx` |
 | e cliques por tipo de resultado. Leitura apenas — esta tela NÃO exporta, não | `src/components/admin/SearchInsightsView.tsx` |
 | * `null` = não medido (erro, sem permissão — a RPC devolve `[]` — ou resposta fora do formato). */ | `src/components/admin/SupervisorCopilot.tsx` |
@@ -5571,6 +5718,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | R2-AUTH-004 (item 6): desativar deve depender da operação server-side | `src/components/admin/useAdminData.ts` |
 | Guarda o caminho do arquivo (não a URL assinada, que expira) | `src/components/admin/useAdminData.ts` |
 | Guarda o caminho do arquivo (não a URL assinada, que expira) | `src/components/admin/useAdminData.ts` |
+| A senha tem várias regras: mostra a que falhou, não só o tamanho mínimo. | `src/components/admin/useAdminData.ts` |
 | não pode mostrá-lo. | `src/components/admin/useTarefasAgendadas.ts` |
 | (regra `react-refresh/only-export-components` do lint do projeto). | `src/components/agents/inviteErrors.ts` |
 | resultado do servidor continua "Calculado por regra", nunca "Gerado por IA". | `src/components/ai/ChurnPredictionDashboard.tsx` |
@@ -5822,7 +5970,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não editável, sem permissão). Sem este mapa o atendente via só "Não foi possível | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | editar" e não sabia se era prazo, permissão ou mensagem apagada. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| payload acima do limite anunciado saía sem resistência. A recusa (com aviso, sem | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| R2-INB-016 (item 312): o limite mede o payload REAL deste envio — o mesmo número do | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| R2-INB-016: os dois valores são os que o limite mediu no topo do comando. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2065 linhas — lista completa em `context.json` | |
+| … +2115 linhas — lista completa em `context.json` | |

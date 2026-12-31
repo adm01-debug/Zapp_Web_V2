@@ -21,11 +21,19 @@ BEGIN
 
   WITH xp_period AS MATERIALIZED (
     SELECT profile_id,
-           coalesce(sum(xp_earned), 0) AS xp,
-           count(*) FILTER (WHERE achievement_type = 'resolution') AS resolved
+           coalesce(sum(xp_earned), 0) AS xp
     FROM public.agent_achievements
     WHERE earned_at >= v_since
     GROUP BY profile_id
+  ),
+  resolved_period AS MATERIALIZED (
+    -- Mesma regra do dashboard_kpi / warroom_agent_today: DISTINCT contact_id
+    -- (reabrir e encerrar de novo nao conta 2x). Encerramento sem autor
+    -- (rotina automatica, closed_by NULL) nao conta para ninguem.
+    SELECT closed_by AS profile_id, count(DISTINCT contact_id) AS resolved
+    FROM public.conversation_closures
+    WHERE closed_by IS NOT NULL AND created_at >= v_since
+    GROUP BY closed_by
   ),
   messages_period AS MATERIALIZED (
     SELECT agent_id AS profile_id, count(*) AS messages_handled
@@ -58,13 +66,14 @@ BEGIN
       ast.current_streak AS streak,
       ast.achievements_count,
       coalesce(x.xp, 0) AS xp,
-      coalesce(x.resolved, 0) AS conversations_resolved,
+      coalesce(rs.resolved, 0) AS conversations_resolved,
       coalesce(m.messages_handled, 0) AS messages_handled,
       coalesce(round(r.median_response_seconds)::int, 0) AS avg_response_time,
       coalesce(round(c.csat_percent)::int, 0) AS satisfaction
     FROM public.agent_stats ast
     JOIN public.profiles p ON p.id = ast.profile_id
     LEFT JOIN xp_period x ON x.profile_id = ast.profile_id
+    LEFT JOIN resolved_period rs ON rs.profile_id = ast.profile_id
     LEFT JOIN messages_period m ON m.profile_id = ast.profile_id
     LEFT JOIN response_period r ON r.profile_id = ast.profile_id
     LEFT JOIN csat_period c ON c.profile_id = ast.profile_id

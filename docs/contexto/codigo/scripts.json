@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 477,
+ "total": 489,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -96,6 +96,15 @@
    "arquivo": "scripts/ci/a11y-button-name-ratchet.mjs",
    "descricao": "Ratchet: fails CI if the count of a11y button-name violations grows above baseline. Covers three defect classes from the Y13 audit:",
    "linhas": 307,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/a11y-focus-outline-ratchet.mjs",
+   "descricao": "L11: guard de outline — elemento interativo com `outline-none` e sem nenhum indicador de foco (`focus-visible:` / `focus:`) na mesma classe remove o foco",
+   "linhas": 147,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -356,13 +365,38 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/ci/e2e-teardown.mjs",
+   "descricao": "E25 (docs/audits/PLANO_GITHUB_ACTIONS_100_ETAPAS_2026-10-01.md, achado G-09): limpeza da fixture do E2E logado SEM a chave mestra do banco.",
+   "linhas": 108,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/ci/fila-merge.mjs",
    "descricao": "Fila de merge serial (substitui a fila nativa, indisponível em conta `User`). Problema medido em 15/10/2026: com `strict=true`, cada merge na `main` deixava",
-   "linhas": 225,
+   "linhas": 264,
    "env": [
     "GITHUB_OUTPUT",
     "GITHUB_REPOSITORY",
     "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "auto-update-pr-branch.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/freio-atualizacoes.mjs",
+   "descricao": "Freio de atualização em massa: adia a bateria pesada de PRs que só receberam a `main`. Medido em 23-24/12/2026 (Zapp, Fast, Gifts e Finance): 716 de 1.276 baterias de PR em 24 h",
+   "linhas": 177,
+   "env": [
+    "GITHUB_API_URL",
+    "SIMULAR",
+    "VAGAS",
+    "WORKFLOWS"
    ],
    "npm_scripts": [],
    "workflows": [
@@ -382,7 +416,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "descricao": "* E13/E14 + E95: confere o perimetro do GitHub contra o baseline versionado",
-   "linhas": 619,
+   "linhas": 652,
    "env": [
     "ADMIN_READ_TOKEN",
     "GITHUB_REPOSITORY",
@@ -902,6 +936,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [
+    "ci.yml",
     "db-guard.yml"
    ],
    "orfao": false
@@ -1308,6 +1343,17 @@
    "arquivo": "scripts/db-audit/copilot-rls-supervisor.test.sh",
    "descricao": "Contrato de RLS das 3 tabelas de SUPERVISOR do Copiloto (Fase 13). Migration do estado de autoria (o que está em produção hoje):",
    "linhas": 234,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "db-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
+   "descricao": "Copiloto so analisa conversa que uma pessoa abriu no dia (lote 20261229110000) e segue o atendente quando a conversa e transferida, em PostgreSQL",
+   "linhas": 142,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2214,6 +2260,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-audit/parte-da-migration.sh",
+   "descricao": "Imprime uma parte de uma migration de lote: o trecho entre \"-- >>> PARTE X\" e \"-- <<< PARTE X\". O lote e um arquivo so porque cada aplicacao no banco pede uma aprovacao; cada teste de contrato",
+   "linhas": 14,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-audit/pg-cron-concorrencia.py",
    "descricao": "Conta quantos jobs do pg_cron disparam em cada slot hora:minuto do dia. Mesmas raizes de `scripts/lib/seguranca-processo.mjs`: o repositorio e o",
    "linhas": 86,
@@ -2263,7 +2318,7 @@
   {
    "arquivo": "scripts/db-audit/profiles-is-active-authorization.test.sh",
    "descricao": "Contrato de autorizacao do ATIVAR/DESATIVAR perfil (profiles.is_active). Causa raiz (A-039): a policy permissiva de UPDATE \"Admins can update any profile\" usa",
-   "linhas": 313,
+   "linhas": 437,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2622,7 +2677,7 @@
   {
    "arquivo": "scripts/db-audit/secdef-guard-check.test.sh",
    "descricao": "Contrato de segurança: update_agent_streak e increment_agent_resolutions devem usar o guard canônico (auth.role() = 'anon' OR (auth.uid() IS NOT NULL AND NOT ...))",
-   "linhas": 164,
+   "linhas": 253,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -2756,6 +2811,7 @@
     "db:guard"
    ],
    "workflows": [
+    "ci.yml",
     "db-guard.yml",
     "types-sync.yml"
    ],
@@ -4063,7 +4119,7 @@
   {
    "arquivo": "scripts/db-audit/whatsapp-media-select-scope.test.sh",
    "descricao": "Contrato de escopo de posse da midia privada do Storage (auditoria docs/audits/SEGURANCA_DEFINER_GRANTS_STORAGE_2026-10-07.md, achado 01 P1).",
-   "linhas": 595,
+   "linhas": 714,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -4303,7 +4359,7 @@
   {
    "arquivo": "scripts/e2e-isolated/migrations.mjs",
    "descricao": "Only the active migration chain was inspected. These hashes bind the review of Vault calls to exact source bytes; future changes must be reviewed again.",
-   "linhas": 105,
+   "linhas": 115,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -5054,7 +5110,7 @@
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "descricao": "Somente leitura no banco (sessão read-only, statement_timeout, lock_timeout). Nunca grava linhas de tabelas, valores de segredos, chaves, senhas ou DSN.",
-   "linhas": 1802,
+   "linhas": 1837,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -5085,7 +5141,7 @@
   {
    "arquivo": "scripts/talkx/v4-status.mjs",
    "descricao": "* v4-status.mjs — placar automático do plano V4 do Talk X (etapa X002).",
-   "linhas": 372,
+   "linhas": 434,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -5157,8 +5213,8 @@
   },
   {
    "arquivo": "scripts/vercel/ignore-build.sh",
-   "descricao": "V076: Ignora build do Vercel quando apenas arquivos não-front mudaram. Contrato: exit 1 = buildar, exit 0 = pular.",
-   "linhas": 48,
+   "descricao": "Decide se a Vercel monta este deploy. Contrato: exit 1 = buildar, exit 0 = pular.",
+   "linhas": 26,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -5167,13 +5223,76 @@
   {
    "arquivo": "scripts/vercel/verify-release-targets.mjs",
    "descricao": null,
-   "linhas": 259,
+   "linhas": 294,
    "env": [],
    "npm_scripts": [],
    "workflows": [
     "front-release-targets.yml"
    ],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/autoria.py",
+   "descricao": "Descobre quem assinava em cada conta do WhaTicket, dia a dia, e grava <raiz>/autoria.json.",
+   "linhas": 123,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/carregar.py",
+   "descricao": "Carrega a cópia local do WhaTicket no histórico do Zapp (migration 20261230200000).",
+   "linhas": 181,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/conferir.py",
+   "descricao": "Compara o histórico gravado no Zapp com a cópia do WhaTicket, mensagem por mensagem. Só lê.",
+   "linhas": 58,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/enviar_arquivos.py",
+   "descricao": "Envia os anexos do WhaTicket para o bucket privado `whaticket-historico`, um por conteúdo (SHA-256).",
+   "linhas": 187,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/mapear.py",
+   "descricao": "Traduz uma conversa da cópia do WhaTicket para o histórico do Zapp. Funções puras: não leem disco nem banco.\"\"\"",
+   "linhas": 141,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/ocultar.sql",
+   "descricao": null,
+   "linhas": 10,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/reexibir.sql",
+   "descricao": null,
+   "linhas": 9,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   }
  ]
 }
