@@ -130,9 +130,9 @@ create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
 create or replace function public.is_admin_or_supervisor(uid uuid) returns boolean language sql stable as $$ select true $$;
 do $$ begin
-  if not exists (select 1 from pg_roles where rolname = 'authenticated')   then if not exists (select 1 from pg_roles where rolname = 'authenticated')   then if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end $guard$; end if; end $guard$; end if;
-  if not exists (select 1 from pg_roles where rolname = 'service_role')   then if not exists (select 1 from pg_roles where rolname = 'service_role')   then if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end $guard$; end if; end $guard$; end if;
-  if not exists (select 1 from pg_roles where rolname = 'anon')   then if not exists (select 1 from pg_roles where rolname = 'anon')   then if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end $guard$; end if; end $guard$; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end if;
+  if not exists (select 1 from pg_roles where rolname = 'anon') then do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end if;
 end $$;
 SQL
 docker exec -i "$container" psql -U postgres -d t3 -q -v ON_ERROR_STOP=1 < "$base" >/dev/null \
