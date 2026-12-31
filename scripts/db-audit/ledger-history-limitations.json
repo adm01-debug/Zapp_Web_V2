@@ -266,19 +266,19 @@
     {
       "version": "20261212000100",
       "filename": "20261212000100_tc005_membros_e_convites_por_rpc.sql",
-      "local_file_sha256": "fa871abf58faa976096cdc2cce4772917436ca8f3c9269950e8a9005d8b67c4a",
+      "local_file_sha256": "7b80a0b44c10e1ae3d9150cc5df72a055daa83a7238676d2233f560a7e6e5bce",
       "evidence_class": "name-and-file-pinned"
     },
     {
       "version": "20261212070000",
       "filename": "20261212070000_filaper_dispensa_alerta_de_fila.sql",
-      "local_file_sha256": "4ca5891c775f6e0d9cb51e23fa876225eb2552c960bfa4f53149edbe38db8dd6",
+      "local_file_sha256": "9d8884947041ae5639c14a90959cacd933aa4d780beb8cccc9cc1f83d234f06a",
       "evidence_class": "name-and-file-pinned"
     },
     {
       "version": "20261212100000",
       "filename": "20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
-      "local_file_sha256": "6370cc72172e4867071e86b89798882fde0021032a059c8bd529471e58c44883",
+      "local_file_sha256": "9c04093afd0b65f20f7093aae502e80b49b531e0c06065c536a2e1ef7021488b",
       "evidence_class": "name-and-file-pinned"
     }
   ]
