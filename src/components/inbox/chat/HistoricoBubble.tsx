@@ -34,7 +34,7 @@ function Midia({ message, isSent }: { message: Message; isSent: boolean }) {
     case 'image': return <MessageImage src={url} />;
     case 'sticker': return <MessageImage src={url} alt="Figurinha" />;
     case 'video': return <VideoPreview url={url} isSent={isSent} />;
-    case 'audio': return <AudioMessagePlayer audioUrl={url} messageId={message.id} isSent={isSent} />;
+    case 'audio': return <AudioMessagePlayer audioUrl={url} messageId={message.id} isSent={isSent} semTranscricao />;
     default: return <DocumentPreview url={url} fileName={historico?.nomeArquivo ?? 'documento'} fileSize={historico?.bytes ?? undefined} isSent={isSent} />;
   }
 }
