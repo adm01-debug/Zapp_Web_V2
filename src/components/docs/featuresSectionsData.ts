@@ -57,7 +57,7 @@ export const sections: FeatureSection[] = [
       "Documento (até 100MB)", "Localização", "Mensagens interativas (botões)",
       "Mensagens interativas (lista)", "Mensagens interativas (CTA URL)",
       "Resposta de botão", "Stickers (até 100KB)", "Mensagem encaminhada",
-      "Mensagem de produto", "Mensagem de pagamento"
+      "Mensagem de produto"
     ]
   },
   {
