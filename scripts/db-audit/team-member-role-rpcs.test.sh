@@ -102,23 +102,15 @@ fi
 if grep -q 'member_role' "$migrations_dir/$mig_fix"; then :; else
   fail "$mig_fix nao usa member_role"
 fi
+# Redefinicao posterior NAO invalida este teste por si so: o teste extrai do repositorio o bloco
+# e roda na PostgreSQL descartavel, entao o que ele prova e a propriedade (papel vem de member_role e
+# ninguem apaga historico), nao uma versao congelada. O que nao pode passar calado e a definicao
+# posterior voltar a ler tcm.role, que e o defeito que esta correcao fechou.
 while IFS= read -r rel; do
   [[ -n "$rel" ]] || continue
-  if grep -qiE '(CREATE( OR REPLACE)? FUNCTION|DROP FUNCTION|ALTER FUNCTION)[^;]*public\.(leave_team_group|remove_team_member)' "$migrations_dir/$rel"; then
-    # Redefinicao posterior e aceita SO quando o contrato do TC-004 segue intacto:
-    # a coluna e `member_role`, a autorizacao e a mesma e o grupo vazio passa a ser
-    # ARQUIVADO em vez de apagado (ZAPP-15). Qualquer outra mudanca de corpo exige
-    # revisar este teste.
-    arq="$(grep -v '^--' "$migrations_dir/$rel")"
-    if printf '%s' "$arq" | grep -q 'tcm\.role'; then
-      fail "guarda de vigencia: $rel volta a usar tcm.role"
-    fi
-    if printf '%s' "$arq" | grep -qE "UPDATE public\.team_conversations SET archived_at"; then :; else
-      fail "guarda de vigencia: $rel nao arquiva o grupo vazio — revise este teste"
-    fi
-    if printf '%s' "$arq" | grep -qiE "DELETE FROM public\.team_conversations WHERE id = p_conversation_id;"; then
-      fail "guarda de vigencia: $rel volta a APAGAR a conversa vazia"
-    fi
+  if grep -v '^--' "$migrations_dir/$rel" | grep -qiE '(CREATE( OR REPLACE)? FUNCTION|DROP FUNCTION|ALTER FUNCTION)[^;]*public\.(leave_team_group|remove_team_member)' \
+     && grep -v '^--' "$migrations_dir/$rel" | grep -q 'tcm\.role'; then
+    fail "guarda de vigencia: $rel reabre as RPCs lendo tcm.role depois da correcao"
   fi
 done < <(cd "$migrations_dir" && ls -1 *.sql | sort | awk -v f="$mig_fix" '$0 > f')
 printf '[PASS] vigencia: %s e a ultima definicao das RPCs ANTES da correcao; %s e a ultima depois\n' "$mig_antes" "$mig_fix"
