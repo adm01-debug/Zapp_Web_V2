@@ -14,7 +14,7 @@
  * Prova aqui: o token resolvido para a conexão chega no header `apikey` da
  * requisição de mídia, e o corpo do request continua íntegro.
  */
-import { assertEquals, assertStringIncludes } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { persistMediaViaApi } from "../evolution-media.ts";
 import { resetInstanceTokenCache } from "../evolution-instance-token.ts";
 import type { EvolutionDbClient } from "../evolution-types.ts";
@@ -64,7 +64,7 @@ function setupEnv() {
   Deno.env.set("EVOLUTION_API_URL", "https://evolution.test");
   Deno.env.set("EVOLUTION_API_KEY", "key-global");
   Deno.env.set("EVOLUTION_INSTANCE_NAME", "conexao");
-  Deno.env.delete("EVOLUTION_API_FLAVOR"); // v2: sem tradutor, header apikey é o cru
+  Deno.env.delete("EVOLUTION_API_FLAVOR"); // sem flavor → modo v2 (sem tradutor)
 }
 setupEnv();
 
@@ -146,6 +146,7 @@ Deno.test("E20: getBase64 aponta para a instância recebida, nunca para a padrã
   // que importa é o token da conexão, não o caminho.
   const midia = captured.find((c) => c.url.includes("/message/downloadmedia") || c.url.includes("/chat/getBase64FromMediaMessage/"));
   if (!midia) throw new Error("nenhuma chamada getBase64FromMediaMessage registrada");
-  assertStringIncludes(midia.url, "/message/downloadmedia");
+  // Só o token é comum aos dois modos: no v2 o nome da conexão fica no path, na GO
+  // o tradutor o apaga. Exigir o path traduzido reprovava fora do tradutor.
   assertEquals(midia.apikey, "token-outra");
 });
