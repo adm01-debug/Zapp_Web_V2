@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc8f11cbf6302fef883c6757e09686b6e20859dc",
+  "commit": "09cc7650aed2d6cf0ef11c527961de4568771e38",
   "branch": "main",
-  "data_commit": "2026-12-31T19:40:45Z",
+  "data_commit": "2026-12-31T20:16:02-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "09cc7650",
+    "data": "2026-12-31",
+    "assunto": "fix(test): FilterPresets simula a sessao local (getSession) usada por filtros salvos (CT-018) (#4748)"
+   },
    {
     "sha": "bc8f11cb",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "d931d237",
     "data": "2026-12-29",
     "assunto": "feat(team-chat,telemetria): menções ao usuário logado e consumo do Search Box na tela (#4686)"
-   },
-   {
-    "sha": "4b3d9127",
-    "data": "2026-12-29",
-    "assunto": "feat(copiloto,seguranca): aviso de conversa aberta, protecao de tela e sessao do usuario (#4685)"
    }
   ],
-  "arquivos_mudados_7d": 879,
+  "arquivos_mudados_7d": 878,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 158
+    "mudancas": 159
    },
    {
     "pasta": "src/components/dashboard",
@@ -266,10 +266,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "playwright.config.ts",
-    "mudancas": 5
-   },
-   {
     "arquivo": "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     "mudancas": 5
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/DEPLOYMENT.md",
     "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
+    "mudancas": 4
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15819,
   "arquivos_codigo": 5861,
-  "linhas_codigo": 1073018,
+  "linhas_codigo": 1073019,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -780,7 +780,7 @@
   },
   "src/components": {
    "arquivos": 2563,
-   "linhas": 432700
+   "linhas": 432701
   },
   "src/config": {
    "arquivos": 3,

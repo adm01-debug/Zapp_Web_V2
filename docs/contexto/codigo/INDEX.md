@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc8f11cbf6302fef883c6757e09686b6e20859dc` (2026-12-31T19:40:45Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `09cc7650aed2d6cf0ef11c527961de4568771e38` (2026-12-31T20:16:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 15819 |
 | arquivos_codigo | 5861 |
-| linhas_codigo | 1073018 |
+| linhas_codigo | 1073019 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
@@ -443,7 +443,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 107570 nós · 185477 arestas · 9228 comunidades · grafo do commit `bc8f11cb`
+- 107570 nós · 185477 arestas · 9228 comunidades · grafo do commit `09cc7650`
 - comunidades maiores: Communities (9183 total, 3627 thin omitted) (5540), TalkXSuppression.tsx (1627), client.ts (1198), react (1191), badge.tsx (1049), vitest (1026), lucide-react (935), validation.ts (695), ref_node_assert (674), ref_https (644), DashboardView.tsx (600), @tanstack/react-query (562)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -591,6 +591,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `09cc7650` fix(test): FilterPresets simula a sessao local (getSession) usada por filtros salvos (CT-018) (#4748)
 - 2026-12-31 `bc8f11cb` feat(talkx): importa a lista de supressão direto do Excel (#4732)
 - 2026-12-31 `0f229f8d` feat(contatos): guarda os filtros salvos na conta da pessoa (#4731)
 - 2026-12-31 `eb18af92` perf: tela abre em lote único, sessão lida uma vez e fallback de rede fechada (resgate) (#4690)
@@ -605,7 +606,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `7419a37d` feat(whaticket): histórico completo por contato em tabela própria (#4712)
 - 2026-12-29 `78038105` feat(anexos): formato exato do endereco de midia recebida (#4708)
 - 2026-12-29 `38e3e5e0` fix(db): lote de oito consertos já conferidos, com as telas e testes deles (#4704)
-- 2026-12-29 `f00aac1a` fix(db): mídia do contato abre pela pasta do contato (#4694)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

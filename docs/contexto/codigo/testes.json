@@ -6325,7 +6325,7 @@
   {
    "arquivo": "src/components/contacts/__tests__/FilterPresets.test.tsx",
    "tipo": "unit",
-   "linhas": 285,
+   "linhas": 286,
    "testa": [
     "src/components/contacts/FilterPresets.tsx"
    ],
