@@ -1318,7 +1318,7 @@ BEGIN
   )
   AND NOT (
        auth.role() = 'authenticated'
-       AND LOWER(auth.jwt()->>'email') = LOWER(p_email)
+       AND LOWER(coalesce(auth.jwt()->>'email','')) = LOWER(p_email)
   )
   THEN
     RAISE EXCEPTION 'clear_login_attempts: operacao nao autorizada para role=% email=%',
