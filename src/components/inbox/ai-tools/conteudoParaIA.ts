@@ -9,7 +9,7 @@ import type { AnalysisMessage } from './analysisConfigs';
  * (legenda de imagem/vídeo e nome do documento). Texto puro passa inalterado.
  *
  * Prefixos sem colchetes: o pipeline converte colchetes em ⟦…⟧ ao neutralizar o
- * turno. Extração de texto de PDF NÃO entra (não há coluna para isso).
+ * turno. O texto do PDF entra no servidor, na análise (`_shared/texto-de-pdf.ts`).
  */
 
 /** Teto por mensagem do contrato (`MessageSchema.content`, schemas.ts). */

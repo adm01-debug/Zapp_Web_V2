@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 102,
-    "source_file_count": 231,
+    "source_file_count": 232,
     "verify_jwt_true": 80,
     "verify_jwt_false": 22
   },
@@ -171,8 +171,8 @@
     },
     {
       "path": "supabase/functions/_shared/conteudo-para-ia.ts",
-      "bytes": 2584,
-      "sha256": "a3dc9af8de7d439fa85dd84adc1be96c9f8ec43de37994242b4d9d270d067273"
+      "bytes": 2583,
+      "sha256": "9e49ded93ceeb264cb6be2fe52e7843bb85068bca73ca1311edf7418249c40ae"
     },
     {
       "path": "supabase/functions/_shared/contract-kit.ts",
@@ -565,6 +565,11 @@
       "sha256": "8087f4ceee8690b4cf95e160d70e4202f61d415d8d261115b2c6712e1cc65bb7"
     },
     {
+      "path": "supabase/functions/_shared/texto-de-pdf.ts",
+      "bytes": 5076,
+      "sha256": "5d721d8a557a514c7a2285087571a75625dd0fc49ea3cbafe366c2e120eb4660"
+    },
+    {
       "path": "supabase/functions/_shared/unread-message-kinds.ts",
       "bytes": 8010,
       "sha256": "96fdd189ffcd826018ab4bd0186bec2e3283781617ff2726e37fa68f2493f562"
@@ -611,8 +616,8 @@
     },
     {
       "path": "supabase/functions/ai-conversation-analysis/index.ts",
-      "bytes": 21778,
-      "sha256": "1b5a838b0255aee44d1141f091e7cd7fd40d6548716f3f434e222a043bc377c6"
+      "bytes": 22136,
+      "sha256": "9fc32ca1b8a846ac170b59539cf3ccf92a8996a7b296cfeaa51e8bf417dd8fcc"
     },
     {
       "path": "supabase/functions/ai-conversation-summary/contact-context.ts",
@@ -1257,7 +1262,7 @@
       "name": "ai-conversation-analysis",
       "entrypoint": "supabase/functions/ai-conversation-analysis/index.ts",
       "verify_jwt": true,
-      "source_sha256": "86ce41b76fc135d7c2f555d19b07ab948faf7c93299fcf0f3751ef2ea935ce56",
+      "source_sha256": "b063b631ffe79e3045f080c56b313e861e2398e398660df37340fab61993da7e",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1285,6 +1290,7 @@
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/secure-random.ts",
         "supabase/functions/_shared/ssrf.ts",
+        "supabase/functions/_shared/texto-de-pdf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/ai-conversation-analysis/index.ts"
       ]
@@ -1293,7 +1299,7 @@
       "name": "ai-conversation-summary",
       "entrypoint": "supabase/functions/ai-conversation-summary/index.ts",
       "verify_jwt": true,
-      "source_sha256": "7b9c49099be935b37c27ca8ba7567be6667944d966d4bd6779cdba8ef8284819",
+      "source_sha256": "b785bc95fba1ba469245a9cc14a46d8c06e68ac2796ffc8b21ba0e5c90c092cf",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -3724,5 +3730,5 @@
       ]
     }
   ],
-  "manifest_sha256": "9222f1cca3827c83f14221464eb4d18160175a5e92b1b1a6506e5df8dbe89459"
+  "manifest_sha256": "931eac75d72dd4f87cfb856ee79e532918122ae819c96e5c1b0a5757c58c3a30"
 }

@@ -7,6 +7,7 @@ import { ConversationAnalysisOutput, buildAiEnvelope, parseModelOutput } from ".
 import { parseJsonObject } from "../_shared/ai-json.ts";
 import { extractUserIdFromRequest } from "../_shared/ai-usage.ts";
 import { enforceAiGuards } from "../_shared/ai-guards.ts";
+import { anexarTextoDePdf } from "../_shared/texto-de-pdf.ts";
 import { computeConversationTiming, CHURN_RISK_TOOL_SCHEMA, CONVERSATION_STATUS_TOOL_SCHEMA, KEY_POINTS_TOOL_SCHEMA, NEXT_STEPS_TOOL_SCHEMA, SENTIMENT_TOOL_SCHEMA, type ConversationToolDefinition, applyVocabularyConversion, buildConversationModelBody, buildConversationText, collectValueIssues, contractRejectionEvidence, conversationAnalysisRecord, conversationPersistFailureResponse, conversationRunResponse, formatOperationalContext, hasOperationalContext, loadContactProjectionVersion, loadContactPromptContext, loadOperationalContext, type OperationalPromptContext, loadPeriodMessages, noModelPayloadResponse, persistConversationAnalysisGuarded, projectionGuardArgs, requestConversationModelJson, resolvePeriodSince, resolveVisibleContactId, summarizeContractIssues } from "../_shared/ai-conversation-pipeline.ts";
 
 Deno.serve(async (req) => {
@@ -55,6 +56,15 @@ Deno.serve(async (req) => {
         error: `O período escolhido tem ${messages.length} mensagem(ns); a análise precisa de pelo menos 5. Escolha um período maior.`,
         context: measureConversationContext(messages, periodDays),
       }), 422, req);
+    }
+
+    // IA-139: texto dos PDFs do recorte, nos dois caminhos (tela e banco).
+    if (visibleContactId) {
+      await anexarTextoDePdf(messages, {
+        client: await createAuthedClient(req),
+        contactId: visibleContactId,
+        supabaseUrl: requireEnv("SUPABASE_URL"),
+      });
     }
 
     // IA-048: versão do contato no INÍCIO da requisição (antes de chamar o modelo).
