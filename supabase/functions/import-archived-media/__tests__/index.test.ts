@@ -82,8 +82,10 @@ Deno.test("rodar de novo não duplica nem troca nada", async () => {
 Deno.test("endereço de outra origem (imagedelivery.net) é a única cópia viva: nada por cima", async () => {
   const OUTRA = "https://imagedelivery.net/abc123/foto/public";
   const { estado, arquivos, chama } = mundo({ media_url: OUTRA });
-  for (const acao of ["prepare", "confirm"]) assertEquals((await chama(pedido(acao))).status, "ja_guardado");
-  assertEquals((await chama({ action: "record", message_id: ID, source: "whaticket", result: "erro" })).status, "ja_guardado");
+  // Diz "não importe": não é "já guardado". `ja_guardado` faria o agente de fora crer que o arquivo
+  // está no nosso Storage e ele pararia de procurar — e a mensagem ficaria esquecida.
+  for (const acao of ["prepare", "confirm"]) assertEquals((await chama(pedido(acao))).status, "importavel_so_se_vazio");
+  assertEquals((await chama({ action: "record", message_id: ID, source: "whaticket", result: "erro" })).status, "importavel_so_se_vazio");
   assertEquals([estado.gravacoes, arquivos.size, estado.row.media_url], [0, 0, OUTRA]);
 });
 

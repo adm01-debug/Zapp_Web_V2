@@ -49,6 +49,16 @@ export function canReplaceMediaUrl(url: unknown): boolean {
   return url === null || url === undefined || isTemporaryWhatsAppUrl(url);
 }
 
+/**
+ * Já existe arquivo em mãos para esta mensagem? Três situações contam: o nosso Storage, o link
+ * temporário do WhatsApp (ainda não venceu) e endereço de outra origem (`imagedelivery.net`).
+ * Pergunta diferente de `isStoredMediaUrl`, que diz só "é do nosso Storage".
+ */
+export function hasUsableMediaUrl(url: unknown): boolean {
+  return isStoredMediaUrl(url) || isTemporaryWhatsAppUrl(url)
+    || (typeof url === "string" && url.trim() !== "");
+}
+
 /** `media_meta` sem a marca de não guardado; o resto fica como está. */
 export function withoutNotStoredMark(meta: unknown): Record<string, unknown> {
   if (!isRecord(meta)) return {};

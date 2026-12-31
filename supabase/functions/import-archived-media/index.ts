@@ -22,7 +22,7 @@ import { parseOrReject } from "../_shared/contract-kit.ts";
 import { ImportArchivedMediaSchema } from "../_shared/request-contracts.ts";
 import { conferirAssinatura, lerSegredos } from "../_shared/promo-tarefas/assinatura.ts";
 import { documentBytesMatch, documentContentType, documentExtension, isValidMediaBytes } from "../_shared/evolution-media.ts";
-import { canReplaceMediaUrl, isStoredMediaUrl, withoutNotStoredMark } from "../_shared/media-not-stored.ts";
+import { canReplaceMediaUrl, hasUsableMediaUrl, withoutNotStoredMark } from "../_shared/media-not-stored.ts";
 
 export const RECOVERY_META_KEY = "recuperacao";
 export const MAX_ARCHIVED_BYTES = 100 * 1024 * 1024;
@@ -122,11 +122,14 @@ function buildPorts(): ImportPorts {
   };
 }
 
-function refusal(row: ArchivedMessage | null): { status: string; code: number } | null {
+function refusal(row: ArchivedMessage | null, action: string): { status: string; code: number } | null {
   if (!row) return { status: "mensagem_inexistente", code: 404 };
-  if (isStoredMediaUrl(row.media_url)) return { status: "ja_guardado", code: 200 };
-  // Outra origem (Cloudflare Images) é a única cópia viva: não se importa por cima.
-  if (!canReplaceMediaUrl(row.media_url)) return { status: "ja_guardado", code: 200 };
+  // Anotar o resultado de uma tentativa não troca arquivo: não passa pelo portão de importação.
+  if (action === "record") return null;
+  // Outra origem (Cloudflare Images) é a única cópia viva: só se importa com o endereço vazio.
+  if (!canReplaceMediaUrl(row.media_url)) {
+    return { status: hasUsableMediaUrl(row.media_url) ? "ja_guardado" : "importavel_so_se_vazio", code: 200 };
+  }
   if (row.is_deleted === true) return { status: "apagada", code: 409 };
   if (!IMPORTABLE_TYPES.includes(row.message_type) || !row.contact_id) return { status: "tipo_recusado", code: 409 };
   return null;
@@ -189,7 +192,8 @@ export async function handleImportArchivedMedia(req: Request, deps: ImportDeps =
     };
 
     const row = await ports.loadMessage(input.message_id);
-    const refused = refusal(row);
+    // Anotar o resultado de uma tentativa nao troca arquivo: nao passa pelo portao de importacao.
+    const refused = refusal(row, input.action);
     if (refused || !row) return finish(refused?.status ?? "mensagem_inexistente", refused?.code ?? 404);
 
     if (input.action === "record") {
