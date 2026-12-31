@@ -8,7 +8,7 @@
  * tinha chamador.
  */
 import { useMemo, useState } from 'react';
-import { AlertCircle, RefreshCw, ShieldAlert, Trash2 } from 'lucide-react';
+import { AlertCircle, RefreshCw, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   AlertDialog,
@@ -25,7 +25,6 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ExcluirDepartamentoDialog } from './ExcluirDepartamentoDialog';
 import {
   departamentoPrecisaDeAtencao,
   useVisaoGeralDeDepartamentos,
@@ -67,7 +66,6 @@ export function DepartamentosTab() {
   const [aDesativar, setADesativar] = useState<DepartamentoVisaoGeral | null>(null);
   const [termo, setTermo] = useState('');
   const [soPendencias, setSoPendencias] = useState(false);
-  const [paraExcluir, setParaExcluir] = useState<DepartamentoVisaoGeral | null>(null);
 
   const visiveis = useMemo(() => {
     const busca = termo.trim().toLowerCase();
