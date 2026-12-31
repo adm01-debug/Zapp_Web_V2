@@ -3,12 +3,13 @@ import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Zap, Bug, ArrowRight } from 'lucide-react';
+import { Zap, Bug, ArrowRight, Phone } from 'lucide-react';
 import { N8nIntegrationView } from './N8nIntegrationView';
 import { GmailIntegrationCard } from './GmailIntegrationCard'; // E45
 import { SentryIntegrationView } from './SentryIntegrationView';
+import { BitrixIntegrationView } from './BitrixIntegrationView';
 
-type IntegrationView = 'hub' | 'n8n' | 'sentry';
+type IntegrationView = 'hub' | 'n8n' | 'sentry' | 'bitrix';
 
 const integrations = [
   {
@@ -19,6 +20,17 @@ const integrations = [
     color: 'bg-warning',
     foreground: 'text-warning-foreground',
     // Tela de demonstração — ainda não há integração real com um servidor n8n.
+    status: 'demo' as const,
+  },
+  {
+    id: 'bitrix' as const,
+    name: 'Bitrix24',
+    description: 'Testa a conexão e importa contatos do portal Bitrix24. Só admin ou supervisor.',
+    icon: Phone,
+    color: 'bg-secondary',
+    foreground: 'text-secondary-foreground',
+    // X176: a tela existe e funciona, mas o Bitrix24 está saindo do ecossistema —
+    // o cartão fica sem o selo "Disponível" para não convidar a criar dependência nova.
     status: 'demo' as const,
   },
   {
@@ -42,6 +54,15 @@ export function IntegrationsHub() {
         <Button variant="ghost" size="sm" onClick={() => setCurrentView('hub')}>← Voltar</Button>
       </div>
       <N8nIntegrationView />
+    </div>
+  );
+
+  if (currentView === 'bitrix') return (
+    <div>
+      <div className="p-4 pb-0">
+        <Button variant="ghost" size="sm" onClick={() => setCurrentView('hub')}>← Voltar</Button>
+      </div>
+      <BitrixIntegrationView />
     </div>
   );
 

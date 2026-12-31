@@ -54,9 +54,9 @@ tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role NOLOGIN; end if; end \$guard\$;
 
 -- storage.objects minimo (so o que as policies leem)
 CREATE SCHEMA storage;

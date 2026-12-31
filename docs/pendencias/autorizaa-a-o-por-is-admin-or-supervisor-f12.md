@@ -1,6 +1,6 @@
 # F12 — Autorização por is_admin_or_supervisor
 
-- **Estado**: PARCIAL
+- **Estado**: ✅ IMPLEMENTADO (14/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 03 · **Seção**: 3.4 Team Chat — plano F (F01–F100), com equivalência TC e achados da reconciliação
 

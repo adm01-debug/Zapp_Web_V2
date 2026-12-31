@@ -758,7 +758,7 @@ async function enqueueBotReconcile(
  * mensagem de ausência (mesmo contrato oficial, mesmo token de instância). NUNCA
  * lança: a resposta automática não pode derrubar o webhook.
  */
-async function enviarRespostaDoBot(
+export async function enviarRespostaDoBot(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; clientMessageId: string; texto: string },
 ): Promise<void> {
@@ -1000,7 +1000,7 @@ export async function triggerChatbotL1IfNeeded(
  *
  * Falha aqui não derruba o webhook: a mensagem recebida já está gravada.
  */
-async function transferirParaHumanoSeObrigatorio(
+export async function transferirParaHumanoSeObrigatorio(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; note: string | null },
 ): Promise<void> {
@@ -1179,10 +1179,30 @@ export async function handleOutgoingWhatsAppMessage(
     await confirmStoredMedia(supabase, { connectionId: connection.id, externalId, sender: 'agent' }, storedUrl);
   }
   await supabase.from('contacts').update({ updated_at: new Date().toISOString() }).eq('id', contact.id);
+
+  // IA-108c: chegar aqui significa mensagem digitada no APARELHO ? o envio do
+  // sistema sempre deixa a linha 'sending' antes do eco, entao esta linha e nova.
+  // E intervencao humana: sem isto a conversa sem atendente continuava com o
+  // robo L1 respondendo por cima. Grava a posse do atendente por 30 min (mesmo
+  // prazo do `hold_conversation` da tela). Nunca lanca: a mensagem ja esta
+  // gravada e o webhook nao pode cair por causa da posse.
+  try {
+    const { error: posseErr } = await supabase.rpc('hold_conversation_from_device', {
+      p_contact_id: contact.id,
+      p_connection_id: connection.id,
+      p_owner_user_id: contact.assigned_to ?? null,
+      p_minutes: 30,
+    });
+    if (posseErr) {
+      console.warn('[FROM_ME] posse da conversa nao registrada:', posseErr.code, posseErr.message);
+    }
+  } catch (posseThrew) {
+    console.warn('[FROM_ME] hold_conversation_from_device threw:', posseThrew instanceof Error ? posseThrew.message : String(posseThrew));
+  }
 }
 
 /** Mensagem de pessoa que não pôde entrar na conversa: fica em `webhook_failures`, nunca só no log. */
-async function recordDroppedMessage(
+export async function recordDroppedMessage(
   supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
   key: { id: string; fromMe: boolean }, messageType: string, reason: string,
 ): Promise<void> {
@@ -1197,7 +1217,7 @@ async function recordDroppedMessage(
 }
 
 /** Guarda o conteúdo bruto ao lado do que a mensagem já tiver. Falha só vai para o log: ela já entrou. */
-async function keepOriginalMessage(
+export async function keepOriginalMessage(
   supabase: EvolutionDbClient, messageId: string, unread: UnreadMessage, message: Record<string, unknown> | undefined,
 ): Promise<void> {
   const { data: row, error } = await supabase.from('messages').select('media_meta').eq('id', messageId).maybeSingle();
@@ -1206,6 +1226,7 @@ async function keepOriginalMessage(
     .update({ media_meta: { ...meta, [ORIGINAL_META_KEY]: originalRecord(unread, message) } }).eq('id', messageId);
   if (saveError) console.error('[INCOMING] conteudo bruto nao gravado:', saveError.code ?? 'erro');
 }
+
 
 // deno-lint-ignore no-explicit-any
 export async function handleIncomingMessage(
@@ -1667,10 +1688,14 @@ export async function handleStickerMedia(
       const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
       const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
       if (evolutionUrl && evolutionKey) {
+        // E20: rota de instância — o token da conexão vai junto, senão a GO
+        // busca a figurinha na instância da credencial global.
+        const stickerInstanceToken = await resolveInstanceToken(supabase, instance);
         const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ''), evolutionKey,
           `/chat/getBase64FromMediaMessage/${instance}`,
           { message: { key: data.key, message: data.message }, convertToMp4: false },
-          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+          (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+          'POST', undefined, stickerInstanceToken ?? undefined);
         if (resp.ok) {
           const result = await resp.json();
           const media = extractBase64Media(result);

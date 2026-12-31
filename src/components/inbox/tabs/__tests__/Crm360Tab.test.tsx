@@ -29,6 +29,7 @@ vi.mock('@/hooks/crm/useContactCrm360', () => ({
   useContactCrm360: (...args: unknown[]) => mockUseContactCrm360(...args),
   useContactLeadScore: (...args: unknown[]) => mockUseContactLeadScore(...args),
   useAdvanceDealStage: () => ({ mutate: mockAdvanceMutate, isPending: false }),
+  contactCrm360Key: (id: string | null | undefined) => ['contact-crm-360', id ?? null],
 }));
 
 // Controle da ação sugerida: o card "Próxima melhor ação" só renderiza o botão

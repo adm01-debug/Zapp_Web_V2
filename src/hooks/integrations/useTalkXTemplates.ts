@@ -124,6 +124,9 @@ function variantSaveErrorMessage(message: string): string {
   if (message.includes('weights_must_sum_to_100')) {
     return 'Os pesos das variantes precisam somar 100%.';
   }
+  if (message.includes('variant_content_required')) {
+    return 'Todas as variantes precisam ter texto.';
+  }
   if (message.includes('exactly_one_variant_must_have_content')) {
     return 'Uma variante do conjunto precisa ter conteúdo.';
   }
@@ -273,7 +276,7 @@ export function useTalkXTemplates() {
       if (error) throw error;
       unwrapTalkXRpc(data);
     },
-    onSuccess: () => { invalidate(); toast.success('Template excluído'); },
+    onSuccess: () => { invalidate(); toast.success('Template movido para Arquivados'); },
     onError: (e: Error) => toast.error(templateDeleteErrorMessage(e)),
   });
 

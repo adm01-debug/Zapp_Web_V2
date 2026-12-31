@@ -11652,6 +11652,741 @@
         "manual"
       ],
       "reason": "compara o histórico gravado com a cópia local, mensagem por mensagem; só leitura, sob demanda"
+    },
+    {
+      "id": "legacy-22c6154b88af8b26",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/bot-pausa-humano.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-97e133045f7b7398",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/db-audit-roles-idempotente.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-57f256db16d98335",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/explicit-any-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-17b2bb6f18ad0b1d",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/explicit-any-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-95474ebf3bfdd551",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/importar-do-arquivo.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-8fad7d8f83d4b324",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/vigia-diario-mensagens.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/vigia-diario-mensagens.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-d4c88924e98c0da7",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/absent-agents-presence.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-7718acee16713f32",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ai-budget-reserve-reuso.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ai-budget-reserve-reuso.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-1521a08ed99f3bde",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/authenticated-sem-papel-nao-le.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/authenticated-sem-papel-nao-le.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-c24d586fcd91922a",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-298ce1e42e170686",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/b15-midia-de-mensagem-apagada.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-15ffbcc0f888f841",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/bot-pausa-humano.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-eaeae5c0a6b0daa3",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/conta-desativada.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/conta-desativada.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-46d5bf67c3530cd6",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/contact-merge-preserva-dados.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/contact-merge-preserva-dados.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-fe01fc6778b9d647",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/ct086-lixeira-contatos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-2be6dd9900010fc8",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/department-whatsapp-mode-is-admin-or-supervisor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-3cd86c833683515e",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e028-mensagens-status-so-servidor.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/e028-mensagens-status-so-servidor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-e7a21377b29d6840",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e029-csat-treino-nota-servidor.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/e029-csat-treino-nota-servidor.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-7807ae9afe2cf1e5",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e030-conta-manda-no-acesso.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/e030-conta-manda-no-acesso.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-4112ed1189f57156",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/e031-trilha-auditoria-confiavel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-20854473b2a433ce",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e032-identidade-acoes-sensiveis.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/e032-identidade-acoes-sensiveis.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-557b9116bf0c9593",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e033-regras-de-rede.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/e033-regras-de-rede.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-76c5125a6b1152bd",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-980e7fe363779385",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/gmail-token-columns.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/gmail-token-columns.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-e576fdc916e504a5",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/identity-matrix-email-type.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/identity-matrix-email-type.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-cdc695564b22f834",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/inbound-effects-replay.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/inbound-effects-replay.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-776df390ff1434ef",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/l04-motor-de-fluxos.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-25577faf27de0d9f",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/painel-eventos-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-412869321cca7597",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/painel-limiares-rpc.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/painel-limiares-rpc.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-5b6f53fa0c9a2c6a",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/playbooks-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-62b319a50620399f",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/promo-kit-0231.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/promo-kit-0231.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-45115f2161125cec",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/role-oracle.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/role-oracle.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-6d0e66b3d6eeeeae",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/rpc-departamento-reconstruivel.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-7d48b04786a66fde",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sec04-buckets-midia-privados.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sec04-buckets-midia-privados.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-7b2bbb5f494485a7",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sec15-playbooks-reputation-rls.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/sec15-playbooks-reputation-rls.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-e0bd2bf2050d2eac",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/storage-media-acl.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/storage-media-acl.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-8c456ce625db38e6",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-audience-consentimento.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/talkx-audience-consentimento.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-f9ff67c3ff57aa73",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/db-audit/talkx-despachante-job-sem-fonte.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-7f65f264601ae2ee",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-template-status-archive.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/talkx-template-status-archive.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-e008fb3536df9f9a",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/talkx-template-version-guard.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/talkx-template-version-guard.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-4f86d0ed44c3c69a",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/team-chat-realtime-membership-guards.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/team-chat-realtime-membership-guards.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-b74f4704db4632a0",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/transfer-dept-and-dept-audit-is-admin.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-2087d8006fcf0e3c",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/webhook-auth-events.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/webhook-auth-events.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-529358f37069535a",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/x367-figurinhas-privadas.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/x367-figurinhas-privadas.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-8bd7a7ca3b1db8ea",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/db-audit/zapp11-trilha-leitura-em-lote.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-1132a1a2ac18af74",
+      "kind": "legacy",
+      "files": [
+        "scripts/midia/importar-do-arquivo.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/midia/importar-do-arquivo.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-91bee1e497612e1e",
+      "kind": "legacy",
+      "files": [
+        "scripts/midia/vigia-diario.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/midia/vigia-diario.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-9e8c45367c80918d",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/qa/reconciliar-ledger.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-e5443fad3707f504",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/qa/reconciliar-ledger.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado vindo do resgate das entregas anteriores; roda sob demanda ate ser encaixado no fluxo. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

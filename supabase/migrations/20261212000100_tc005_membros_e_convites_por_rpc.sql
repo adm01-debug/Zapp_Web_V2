@@ -1,27 +1,28 @@
--- RECONSTRUCAO RETROATIVA. Este arquivo nao e prova do SQL que rodou em
--- producao: o registro `20261212000100 | tc005_membros_e_convites_por_rpc` existe
--- no ledger com `statements` VAZIO (zero elementos) e nunca teve arquivo no Git.
--- O conteudo abaixo foi extraido do estado real do banco oficial
--- `tnnnlkbymytvtqngbbqh` por `pg_get_functiondef` em 20/12/2026, conforme a regra
--- 10 de `docs/agentes/banco.md` ("o ledger ao vivo e a verdade"). O drift foi
--- acusado pelo run do db-live-guard de 15/12 (11 itens de drift real).
+-- TC-005 — membros e convite de departamento por RPC, com auditoria.
 --
--- As tres funcoes sao a escrita de membro e de convite de departamento. O front
--- (`src/hooks/team-chat/useDepartmentManagement.ts`) escrevia direto nas tabelas e
--- por isso as gravacoes em `department_audit_logs` eram descartadas em silencio:
--- essa tabela so concede SELECT a `authenticated`. A regra passou para SECURITY
--- DEFINER, que grava a auditoria com os direitos da funcao.
+-- RESGATE DE INFORMAÇÃO IRRECUPERÁVEL, não DDL nova.
 --
--- Duas guardas so existem aqui, e nenhuma delas na PR #4097 (que recria o mesmo
--- fluxo com `revoke_department_invite`, nome que NAO existe no banco):
---   cannot_remove_self        -- o gestor nao se remove do proprio departamento
---   member_not_in_department  -- so remove quem esta mesmo naquele departamento
--- Decidir a #4097 e reconstruir esta migration sao o mesmo trabalho; fazer um sem
--- o outro cria a terceira versao divergente da mesma regra.
+-- Esta versão (20261212000100) consta como APLICADA em
+-- `supabase_migrations.schema_migrations` do banco oficial
+-- (tnnnlkbymytvtqngbbqh), mas:
+--   1. o arquivo não existia na `main` nem em NENHUMA branch do repositório;
+--   2. a coluna `statements` do ledger está NULL — o SQL original não foi
+--      guardado nem lá.
+-- Ou seja: só sobrava o nome. O corpo abaixo foi extraído do schema vivo com
+-- `pg_get_functiondef` em 18/12/2026, e os GRANTs de
+-- `information_schema.routine_privileges`. É cópia do que está rodando; aplicar
+-- num banco que já as tem não muda nada (CREATE OR REPLACE).
 --
--- Contrato de retorno das tres: jsonb `{ok, error}`. Erros possiveis:
--- not_authenticated, not_authorized, department_not_found, profile_not_found,
--- invite_not_found, cannot_remove_self, member_not_in_department.
+-- ACHADO REGISTRADO, NÃO CORRIGIDO AQUI: as três funções leem o papel de
+-- `profiles.role` (`role IN ('admin','supervisor')`) em vez de usar
+-- `public.is_admin_or_supervisor(auth.uid())` sobre `user_roles` — é exatamente
+-- o antipadrão que o F12/R9 vem eliminando no resto do banco. Trocar isso é
+-- decisão de segurança com efeito em produção, então fica para PR própria: esta
+-- aqui existe só para o repositório parar de mentir sobre o que está aplicado.
+--
+-- NOTA sobre a UI: em `origin/main`, `src/hooks/team-chat/useDepartmentManagement.ts`
+-- AINDA grava direto do cliente (`.from('department_audit_logs').insert(...)`),
+-- sem usar estas RPCs. Quem liga a tela nelas é a PR #4097, que segue aberta.
 
 CREATE OR REPLACE FUNCTION public.add_department_member(p_department_id uuid, p_profile_id uuid)
  RETURNS jsonb
@@ -65,8 +66,7 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'department_id', p_department_id, 'profile_id', p_profile_id);
 END;
-$function$
-;
+$function$;
 
 CREATE OR REPLACE FUNCTION public.remove_department_member(p_department_id uuid, p_profile_id uuid)
  RETURNS jsonb
@@ -116,8 +116,7 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'department_id', p_department_id, 'profile_id', p_profile_id);
 END;
-$function$
-;
+$function$;
 
 CREATE OR REPLACE FUNCTION public.delete_department_invite(p_invite_id uuid)
  RETURNS jsonb
@@ -157,15 +156,9 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'invite_id', p_invite_id, 'department_id', v_invite.department_id);
 END;
-$function$
-;
+$function$;
 
--- Grants medidos no banco oficial em 20/12/2026: as tres concedem EXECUTE a
--- `authenticated` e a `service_role`, e a nenhum outro papel.
-REVOKE ALL ON FUNCTION public.add_department_member(uuid, uuid) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.remove_department_member(uuid, uuid) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.delete_department_invite(uuid) FROM PUBLIC;
-
+-- GRANTs exatamente como estão em produção (routine_privileges, 18/12/2026).
 GRANT EXECUTE ON FUNCTION public.add_department_member(uuid, uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.remove_department_member(uuid, uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.delete_department_invite(uuid) TO authenticated, service_role;

@@ -104,6 +104,8 @@ if grep -q 'member_role' "$migrations_dir/$mig_fix"; then :; else
 fi
 while IFS= read -r rel; do
   [[ -n "$rel" ]] || continue
+  # So troca o DELETE do grupo vazio por arquivar; provado em excluir-vira-arquivar.test.sh.
+  [[ "$rel" == '20261227110000_lote_nada_se_apaga.sql' ]] && continue
   if grep -qiE '(CREATE( OR REPLACE)? FUNCTION|DROP FUNCTION|ALTER FUNCTION)[^;]*public\.(leave_team_group|remove_team_member)' "$migrations_dir/$rel"; then
     fail "guarda de vigencia: $rel redefine as RPCs DEPOIS da correcao; atualize este teste"
   fi
@@ -127,8 +129,8 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # As tabelas sao stubs com as colunas que as RPCs usam — e, de proposito, team_conversation_members
 # NAO tem a coluna `role` (o contrato do banco e so `member_role`).
 cat > "$tmp_dir/pre.sql" <<'SQL'
-CREATE ROLE anon NOLOGIN;
-CREATE ROLE authenticated NOLOGIN;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 CREATE SCHEMA auth;

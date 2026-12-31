@@ -42,7 +42,7 @@ if [[ "$ready" != true ]]; then
 fi
 
 docker exec -i "$CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 >/dev/null <<'SQL'
-CREATE ROLE authenticated;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end $guard$;
 CREATE DATABASE db_a;
 CREATE DATABASE db_b;
 SQL

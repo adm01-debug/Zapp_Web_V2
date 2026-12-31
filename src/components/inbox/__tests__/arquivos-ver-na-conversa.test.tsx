@@ -121,6 +121,8 @@ vi.mock('@/hooks/communication/useTextToSpeech', async (importOriginal) => ({
   LOCAL_VOICE_ID: 'local',
 }));
 vi.mock('@/hooks/system/useUserSettings', () => ({ useUserSettings: () => ({ settings: {}, updateSettings: vi.fn(), saveSettings: vi.fn() }) }));
+// E028: o aviso de pendencia filtra pelas falhas do proprio atendente.
+vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ profile: { id: 'agente-1', name: 'Ana', avatar_url: null } }) }));
 vi.mock('@/hooks/chat/useScheduledMessages', () => ({
   useScheduledMessages: () => ({ messages: [], isLoading: false, scheduleMessage: vi.fn(), cancelMessage: vi.fn(), isScheduling: false }),
 }));

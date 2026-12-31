@@ -1341,7 +1341,7 @@
     {
       "version": "20261212000100",
       "filename": "20261212000100_tc005_membros_e_convites_por_rpc.sql",
-      "file_sha256": "fa871abf58faa976096cdc2cce4772917436ca8f3c9269950e8a9005d8b67c4a",
+      "file_sha256": "7b80a0b44c10e1ae3d9150cc5df72a055daa83a7238676d2233f560a7e6e5bce",
       "kind": "ledger-only/name-and-file-pinned",
       "ledger_name": "tc005_membros_e_convites_por_rpc",
       "justification": "A migration 20261212000100 esta no ledger apenas com versao e nome (tc005_membros_e_convites_por_rpc): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4273 em 20/12/2026 (pg_get_functiondef e information_schema.routine_privileges). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
@@ -1349,7 +1349,7 @@
     {
       "version": "20261212070000",
       "filename": "20261212070000_filaper_dispensa_alerta_de_fila.sql",
-      "file_sha256": "4ca5891c775f6e0d9cb51e23fa876225eb2552c960bfa4f53149edbe38db8dd6",
+      "file_sha256": "9d8884947041ae5639c14a90959cacd933aa4d780beb8cccc9cc1f83d234f06a",
       "kind": "ledger-only/name-and-file-pinned",
       "ledger_name": "filaper_dispensa_alerta_de_fila",
       "justification": "A migration 20261212070000 esta no ledger apenas com versao e nome (filaper_dispensa_alerta_de_fila): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4249 em 18/12/2026 (pg_get_functiondef e catalogo de policies/grants). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."
@@ -1357,7 +1357,7 @@
     {
       "version": "20261212100000",
       "filename": "20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql",
-      "file_sha256": "6370cc72172e4867071e86b89798882fde0021032a059c8bd529471e58c44883",
+      "file_sha256": "9c04093afd0b65f20f7093aae502e80b49b531e0c06065c536a2e1ef7021488b",
       "kind": "ledger-only/name-and-file-pinned",
       "ledger_name": "ia108c_posse_pelo_eco_do_aparelho",
       "justification": "A migration 20261212100000 esta no ledger apenas com versao e nome (ia108c_posse_pelo_eco_do_aparelho): statements NULL, sem SQL ou hash historico. Arquivo reconstruido do schema vivo pelo PR #4242 em 18/12/2026 (pg_get_functiondef). A excecao name-and-file-pinned fixa os bytes do replay sem apresentar o arquivo como prova historica do SQL originalmente executado."

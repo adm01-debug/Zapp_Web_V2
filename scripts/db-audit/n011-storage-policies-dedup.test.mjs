@@ -230,11 +230,13 @@ const grupo = (tab, bucket, cmd) =>
 const AVATAR_SELECT_VIGENTE = 'avatars authenticated read';
 const AVATAR_DELETE_VIGENTE = 'Users can delete their own avatar';
 const SOZINHOS = [
-  ['stickers', 'SELECT', 'Anyone can view stickers'],
+  // X367 (20261226120000): a leitura do bucket passou a comparar a pasta com o dono.
+  // Figurinha/emoji pessoal nao pode ser listado por outra pessoa; a compartilhada continua.
+  ['stickers', 'SELECT', 'stickers read shared folder or own'],
   ['stickers', 'DELETE', 'Users can delete own stickers'],
   ['audio-memes', 'SELECT', 'Public read audio memes'],
   ['audio-memes', 'DELETE', ['Admins can delete any audio meme', 'Users can delete own audio memes']],
-  ['custom-emojis', 'SELECT', 'Public read for custom emojis'],
+  ['custom-emojis', 'SELECT', 'custom-emojis read own'],
   ['custom-emojis', 'DELETE', 'Users can delete own custom emojis'],
 ];
 

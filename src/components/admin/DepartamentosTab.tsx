@@ -158,7 +158,7 @@ export function DepartamentosTab() {
             <TableHead className="text-right">Filas</TableHead>
             <TableHead className="text-right">Conversas</TableHead>
             <TableHead>Situação</TableHead>
-            <TableHead className="text-right">Ação</TableHead>
+            <TableHead className="text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

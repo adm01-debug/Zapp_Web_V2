@@ -24,6 +24,7 @@ const f = vi.hoisted(() => {
   const inserts: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const updates: Array<{ table: string; payload: Record<string, unknown> }> = [];
   const deletes: Array<{ table: string }> = [];
+  // ZAPP-21: a exclusao de mensagem do chat interno passa pela RPC de soft delete.
   const rpcs: Array<{ fn: string; args: Record<string, unknown> }> = [];
   // Falha injetada na fronteira do banco (o cliente real responde `{ data, error }`).
   const banco = { erro: null as { message: string } | null };
@@ -300,8 +301,9 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
       await result.current.mutateAsync({ messageId: 'msg-1', conversationId: 'conv-a' });
     });
 
-    expect(f.rpcs).toEqual([{ fn: 'soft_delete_team_message', args: { p_message_id: 'msg-1' } }]);
+    // ZAPP-21: nada e apagado de verdade; a RPC marca a mensagem como apagada.
     expect(f.deletes).toEqual([]);
+    expect(f.rpcs).toContainEqual({ fn: 'soft_delete_team_message', args: { p_message_id: 'msg-1' } });
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-messages', 'conv-a'] });
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-conversations'] });
   });

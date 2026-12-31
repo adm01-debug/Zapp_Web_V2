@@ -43,7 +43,7 @@ done
 [[ "$pronto" == true ]] || fail "postgres nao subiu"
 
 # Stubs dos objetos que o schema real ja traz (a migration so depende deles).
-psql_sql "create role authenticated; create role anon; create role service_role;
+psql_sql "do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end \$guard\$; do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end \$guard\$; do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end \$guard\$;
           create table public.warroom_alerts (
             id uuid primary key default gen_random_uuid(),
             alert_type text not null default 'warning',

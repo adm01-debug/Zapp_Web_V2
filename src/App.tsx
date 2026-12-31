@@ -77,6 +77,7 @@ const AchievementCelebrationToaster = lazy(() =>
   import("@/components/gamification/AchievementToast")
     .then(m => ({ default: m.AchievementCelebrationToaster }))
 );
+import { OfflineQueueIndicator } from '@/components/ui/offline-queue-indicator';
 // SL-103 restore: MotionConfig carregado em chunk lazy para manter vendor-motion
 // (43 KB gzip) fora do bundle inicial. As rotas também são lazy — quando qualquer
 // motion.* renderizar de fato, o vendor-motion já estará resolvido em paralelo.
@@ -122,6 +123,8 @@ function DeferredProviders() {
       <Sonner />
       <LegacyToaster />
       <AchievementCelebrationToaster />
+      {/* E009: fila de envio do atendente precisa aparecer, não ficar invisível. */}
+      <OfflineQueueIndicator />
     </Suspense>
   );
 }

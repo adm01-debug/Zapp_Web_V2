@@ -32,6 +32,7 @@ import { MultiplixReviewPanel } from './MultiplixReviewPanel';
 import { MultiplixConnectionPicker } from './MultiplixConnectionPicker';
 import { useMultiplixSendConnections } from '@/hooks/integrations/useMultiplixSendConnections';
 import { MultiplixSavedAudiences } from './MultiplixSavedAudiences';
+import { MultiplixVoicesPanel } from './MultiplixVoicesPanel';
 
 const DISPATCH_STATUS: Record<string, { label: string; tone: 'success' | 'danger' | 'warning' | 'info' | 'violet' | 'muted' }> = {
   draft: { label: 'Rascunho', tone: 'muted' },
@@ -565,7 +566,9 @@ export default function MultiplixView() {
   // do Multiplix — a conexão com `max_chars` declarado recusa o item no worker, e
   // o compositor não pode deixar isso passar só no disparo. Sem conexão escolhida
   // (automática) ou sem `max_chars` declarado vale o teto do Multiplix.
-  const maxCharsDaConexao = whatsappConnectionId
+  // O teto so vale com a lista de conexoes ja carregada: antes dela chegar (ou
+  // quando a escolha cai e o seletor volta para "Automatica") nao ha teto a aplicar.
+  const maxCharsDaConexao = whatsappConnectionId && sendConnectionsData !== undefined
     ? sendConnections.find((c) => c.id === whatsappConnectionId)?.capabilities.max_chars
     : undefined;
   const messageMaxChars = typeof maxCharsDaConexao === 'number' && Number.isFinite(maxCharsDaConexao) && maxCharsDaConexao > 0
@@ -848,6 +851,10 @@ export default function MultiplixView() {
         title="Multiplix"
         subtitle="Envio em massa para fornecedores, transportadoras e clientes"
       />
+
+      {/* F64/F65 — a edge `multiplix-voices` existia sem tela: o operador nao
+          tinha como ver para quais vozes tem permissao nem ouvir a previa. */}
+      <MultiplixVoicesPanel />
 
       {historyRows.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-4">

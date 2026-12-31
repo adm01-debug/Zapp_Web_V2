@@ -848,51 +848,6 @@ export type Database = {
           },
         ]
       }
-      ai_suggestion_outcomes: {
-        Row: {
-          capability: string
-          contact_id: string | null
-          created_at: string
-          created_by: string
-          discard_reason: string | null
-          event: string
-          id: string
-          latency_ms: number | null
-          request_id: string
-          suggestion_count: number | null
-          suggestion_index: number | null
-          suggestion_type: string | null
-        }
-        Insert: {
-          capability?: string
-          contact_id?: string | null
-          created_at?: string
-          created_by?: string
-          discard_reason?: string | null
-          event: string
-          id?: string
-          latency_ms?: number | null
-          request_id: string
-          suggestion_count?: number | null
-          suggestion_index?: number | null
-          suggestion_type?: string | null
-        }
-        Update: {
-          capability?: string
-          contact_id?: string | null
-          created_at?: string
-          created_by?: string
-          discard_reason?: string | null
-          event?: string
-          id?: string
-          latency_ms?: number | null
-          request_id?: string
-          suggestion_count?: number | null
-          suggestion_index?: number | null
-          suggestion_type?: string | null
-        }
-        Relationships: []
-      }
       ai_usage_incidents: {
         Row: {
           alvo_id: string
@@ -4949,6 +4904,42 @@ export type Database = {
           },
         ]
       }
+      department_managers: {
+        Row: {
+          created_at: string
+          department_id: string
+          granted_by: string | null
+          profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          department_id: string
+          granted_by?: string | null
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string
+          granted_by?: string | null
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "department_managers_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "department_managers_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       departments: {
         Row: {
           created_at: string
@@ -6539,6 +6530,9 @@ export type Database = {
       login_attempts: {
         Row: {
           attempt_count: number
+          cleared_at: string | null
+          cleared_reason: string | null
+          retention_due_at: string | null
           created_at: string
           email: string
           id: string
@@ -6550,6 +6544,9 @@ export type Database = {
         }
         Insert: {
           attempt_count?: number
+          cleared_at?: string | null
+          cleared_reason?: string | null
+          retention_due_at?: string | null
           created_at?: string
           email: string
           id?: string
@@ -6561,6 +6558,9 @@ export type Database = {
         }
         Update: {
           attempt_count?: number
+          cleared_at?: string | null
+          cleared_reason?: string | null
+          retention_due_at?: string | null
           created_at?: string
           email?: string
           id?: string
@@ -11105,93 +11105,6 @@ export type Database = {
           },
         ]
       }
-      talkx_compra_evento: {
-        Row: {
-          atualizado_em: string
-          campaign_id: string | null
-          champions_pedido_id: string
-          conversion_id: string | null
-          criado_em: string
-          evento_id: string | null
-          formalizado_em: string | null
-          motivo: string | null
-          recipient_id: string | null
-          singu_contato_id: string | null
-          singu_empresa_id: string | null
-          status: string
-          valor: number | null
-          zapp_contact_id: string | null
-        }
-        Insert: {
-          atualizado_em?: string
-          campaign_id?: string | null
-          champions_pedido_id: string
-          conversion_id?: string | null
-          criado_em?: string
-          evento_id?: string | null
-          formalizado_em?: string | null
-          motivo?: string | null
-          recipient_id?: string | null
-          singu_contato_id?: string | null
-          singu_empresa_id?: string | null
-          status: string
-          valor?: number | null
-          zapp_contact_id?: string | null
-        }
-        Update: {
-          atualizado_em?: string
-          campaign_id?: string | null
-          champions_pedido_id?: string
-          conversion_id?: string | null
-          criado_em?: string
-          evento_id?: string | null
-          formalizado_em?: string | null
-          motivo?: string | null
-          recipient_id?: string | null
-          singu_contato_id?: string | null
-          singu_empresa_id?: string | null
-          status?: string
-          valor?: number | null
-          zapp_contact_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "talkx_campaign_metrics"
-            referencedColumns: ["campaign_id"]
-          },
-          {
-            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "talkx_campaign_metrics"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talkx_compra_evento_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "talkx_campaigns"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talkx_compra_evento_recipient_id_fkey"
-            columns: ["recipient_id"]
-            isOneToOne: false
-            referencedRelation: "talkx_recipients"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "talkx_compra_evento_zapp_contact_id_fkey"
-            columns: ["zapp_contact_id"]
-            isOneToOne: false
-            referencedRelation: "contacts"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       talkx_contact_attributes: {
         Row: {
           avg_ticket: number | null
@@ -13817,6 +13730,8 @@ export type Database = {
       }
       team_messages: {
         Row: {
+          deleted_at: string | null
+          deleted_by: string | null
           content: string
           conversation_id: string
           created_at: string
@@ -13851,6 +13766,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          deleted_at?: string | null
+          deleted_by?: string | null
           content?: string
           conversation_id?: string
           created_at?: string
@@ -14547,6 +14464,9 @@ export type Database = {
           name: string
           phone_number: string
           qr_code: string | null
+          removed_at: string | null
+          removed_by: string | null
+          removed_reason: string | null
           reconnect_interval_seconds: number
           reconnect_max_attempts: number
           retry_count: number | null
@@ -14574,6 +14494,9 @@ export type Database = {
           name: string
           phone_number: string
           qr_code?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           reconnect_interval_seconds?: number
           reconnect_max_attempts?: number
           retry_count?: number | null
@@ -14601,6 +14524,9 @@ export type Database = {
           name?: string
           phone_number?: string
           qr_code?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          removed_reason?: string | null
           reconnect_interval_seconds?: number
           reconnect_max_attempts?: number
           retry_count?: number | null
@@ -15557,6 +15483,10 @@ export type Database = {
         Returns: undefined
       }
       admin_cron_jobs_permitidos: { Args: never; Returns: string[] }
+      admin_set_user_active: {
+        Args: { _user_id: string; _active: boolean }
+        Returns: undefined
+      }
       admin_inbox_silence: {
         Args: never
         Returns: {
@@ -15715,6 +15645,7 @@ export type Database = {
         Returns: Json
       }
       ai_utility_health: { Args: { p_window_hours?: number }; Returns: Json }
+      archive_media_item: { Args: { p_id: string; p_table: string }; Returns: undefined }
       app_bootstrap: { Args: never; Returns: Json }
       apply_chatbot_engine_cron: { Args: never; Returns: undefined }
       apply_client_wallet: { Args: { p_contact_id: string }; Returns: string }
@@ -16766,10 +16697,6 @@ export type Database = {
         Args: { p_dados: Json; p_ids: Json; p_tipo: string }
         Returns: undefined
       }
-      eventos_aplicar_efeito_pedido_formalizado: {
-        Args: { p_dados: Json; p_ids: Json; p_tipo: string }
-        Returns: undefined
-      }
       eventos_finalizar: {
         Args: {
           p_destino: string
@@ -16794,7 +16721,6 @@ export type Database = {
         Args: { p_limite?: number }
         Returns: number
       }
-      eventos_reaplicar_pedidos: { Args: { p_limite?: number }; Returns: Json }
       eventos_receber: {
         Args: {
           p_dados: Json
@@ -17176,6 +17102,7 @@ export type Database = {
           sender_id: string
           sender_name: string
           updated_at: string
+          deleted_at: string | null
         }[]
       }
       get_team_profiles: {
@@ -17347,6 +17274,22 @@ export type Database = {
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_or_supervisor: { Args: { _user_id: string }; Returns: boolean }
+      is_department_manager: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      is_department_manager_or_admin: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      grant_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
+      revoke_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       is_contact_visible_to_user: {
         Args: { _contact_id: string; _user_id: string }
         Returns: boolean
@@ -18909,10 +18852,6 @@ export type Database = {
           updated_at: string
         }[]
       }
-      talkx_contato_do_singu: {
-        Args: { p_singu_contato_id: string; p_singu_empresa_id: string }
-        Returns: string
-      }
       talkx_crm360_contact_count: { Args: never; Returns: number }
       talkx_crm360_contact_eligible: {
         Args: { p_contact_id: string }
@@ -19016,18 +18955,6 @@ export type Database = {
       talkx_refresh_segment_library_history: {
         Args: { p_months?: number; p_timezone?: string }
         Returns: number
-      }
-      talkx_registrar_venda_pedido: {
-        Args: {
-          p_contato_singu: string
-          p_dados: Json
-          p_empresa_singu: string
-          p_fonte: string
-          p_ocorrido_em: string
-          p_pedido_id: string
-          p_valor: number
-        }
-        Returns: Json
       }
       talkx_resolve_audience: {
         Args: {

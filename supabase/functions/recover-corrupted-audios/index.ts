@@ -9,6 +9,7 @@ import {
 import { parseOrReject } from "../_shared/contract-kit.ts";
 import { RecoverCorruptedAudiosSchema, readOptionalJsonBody } from "../_shared/request-contracts.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 
 function isValidAudioBytes(bytes: Uint8Array): boolean {
   if (bytes.length < 4) return false;
@@ -25,15 +26,19 @@ function isValidAudioBytes(bytes: Uint8Array): boolean {
 // então na GO este utilitário só recupera o que ainda estiver acessível e
 // reporta o resto como falha, sem quebrar.
 async function getMediaBase64(
+  supabase: { rpc: (fn: string, args?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: { message?: string } | null }> },
   evolutionUrl: string,
   evolutionKey: string,
   instanceName: string,
   messageId: string,
 ): Promise<string | null> {
   try {
+    // E20: rota de instância — sem o token da conexão a GO erra a instância.
+    const instanceToken = await resolveInstanceToken(supabase, instanceName);
     const resp = await evoFetch(evolutionUrl.replace(/\/+$/, ""), evolutionKey,
       `/chat/getBase64FromMediaMessage/${instanceName}`,
-      { message: { key: { id: messageId } }, convertToMp4: false });
+      { message: { key: { id: messageId } }, convertToMp4: false },
+      undefined, "POST", undefined, instanceToken ?? undefined);
     if (!resp.ok) return null;
     const data = await resp.json();
     const media = extractBase64Media(data);
@@ -195,6 +200,7 @@ export async function handleRecoverCorruptedAudios(
         }
 
         const base64 = await getMediaBase64(
+          supabase,
           evolutionUrl,
           evolutionKey,
           await resolveInstance(msg.whatsapp_connection_id, msg.external_id ?? msg.id),

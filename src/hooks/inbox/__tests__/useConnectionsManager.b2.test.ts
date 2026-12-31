@@ -5,7 +5,7 @@ import { renderHook, act, waitFor } from '@testing-library/react';
  * B2 (12/10/2026, recuperado em 25/11/2026), especialista Hugo (area-front-hooks).
  * Prova duas coisas do gerente de conexões:
  *   (a) o code INSTANCE_GONE do delete-instance é estado a reconciliar, não
- *       erro: limpa o vínculo local e anuncia "Conexão removida";
+ *       erro: limpa o vínculo local e anuncia "Conexao desativada com aviso";
  *   (b) desconectar/excluir/definir padrão invalidam os cards que exibem o
  *       status (talkx-connection-status / catalog-send-readiness).
  *
@@ -19,8 +19,9 @@ const mocks = vi.hoisted(() => ({
   select: vi.fn(),
   order: vi.fn(),
   deleteFn: vi.fn(),
-  eq: vi.fn(),
   updateFn: vi.fn(),
+  isFn: vi.fn(),
+  eq: vi.fn(),
   updateEq: vi.fn(),
   rpc: vi.fn(),
   channel: vi.fn(),
@@ -92,13 +93,11 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.select.mockReturnValue({ order: mocks.order });
   mocks.order.mockResolvedValue({ data: [CONNECTION], error: null });
-  mocks.deleteFn.mockReturnValue({ eq: mocks.eq });
-  mocks.eq.mockResolvedValue({ error: null });
   mocks.updateFn.mockReturnValue({ eq: mocks.updateEq });
-  mocks.updateEq.mockResolvedValue({ error: null });
+  mocks.updateEq.mockReturnValue({ is: mocks.isFn });
+  mocks.isFn.mockResolvedValue({ error: null });
   mocks.from.mockImplementation(() => ({
     select: mocks.select,
-    delete: mocks.deleteFn,
     update: mocks.updateFn,
   }));
   mocks.channel.mockImplementation(() => ({ on: () => ({ subscribe: () => ({}) }) }));
@@ -118,9 +117,9 @@ describe('useConnectionsManager.handleDelete — code INSTANCE_GONE', () => {
     await act(async () => { await result.current.handleDelete(CONNECTION); });
 
     // A Edge já apagou a linha; o DELETE local roda como limpeza idempotente.
-    expect(mocks.deleteFn).toHaveBeenCalled();
-    expect(mocks.eq).toHaveBeenCalledWith('id', 'c1');
-    expect(toastTitles()).toContain('Conexão removida');
+    expect(mocks.updateFn).toHaveBeenCalled();
+    expect(mocks.updateEq).toHaveBeenCalledWith('id', 'c1');
+    expect(toastTitles()).toContain('Conexao desativada com aviso');
     expect(toastTitles()).not.toContain('Erro ao excluir');
     // Sem toast duplo: o dono do erro é o gerente — `deleteInstance` (sem
     // withToast) nunca anuncia 'Instância excluída'/'Erro ao excluir instância'.
@@ -136,8 +135,8 @@ describe('useConnectionsManager.handleDelete — code INSTANCE_GONE', () => {
 
     await act(async () => { await result.current.handleDelete(CONNECTION); });
 
-    expect(mocks.deleteFn).toHaveBeenCalled();
-    expect(toastTitles()).toContain('Conexão removida');
+    expect(mocks.updateFn).toHaveBeenCalled();
+    expect(toastTitles()).toContain('Conexao desativada com aviso');
     expect(toastTitles()).not.toContain('Erro ao excluir');
   });
 
@@ -147,7 +146,7 @@ describe('useConnectionsManager.handleDelete — code INSTANCE_GONE', () => {
 
     await act(async () => { await result.current.handleDelete(CONNECTION); });
 
-    expect(mocks.deleteFn).not.toHaveBeenCalled();
+    expect(mocks.updateFn).not.toHaveBeenCalled();
     expect(toastTitles()).toContain('Erro ao excluir');
   });
 });

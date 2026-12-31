@@ -3,6 +3,7 @@ import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.8
 import { Logger, checkRateLimit, getClientIP, getCorsHeaders, handleCors, internalErrorResponse } from "../_shared/validation.ts";
 import { proxyToEvolution, resolvePrivateBucketUrl } from "../_shared/evolution-api-proxy.ts";
 import { resetInstanceTokenCache, resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
+import { redactSecrets } from "../_shared/evolution-secrets.ts";
 import {
   goErrorText,
   goUnreachableMessage,
@@ -417,20 +418,12 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
 
     // Definido aqui (escopo de módulo) para que connect/status/disconnect/delete-instance
     // possam usar sem depender de criar-connection ter rodado antes.
-    const TOKEN_KEYS = ['token', 'Token', 'apikey', 'apiKey', 'hash'];
-    const TOKEN_CONTAINER_KEYS = ['data', 'hash', 'instance'];
-    const stripInstanceToken = (value: unknown): unknown => {
-      // Listas de instância (ex.: GET /instance/fetchInstances devolve array de
-      // objetos) precisam ser percorridas — sem isso o token do item escaparia.
-      if (Array.isArray(value)) return value.map(stripInstanceToken);
-      if (!value || typeof value !== 'object') return value;
-      const clone: Record<string, unknown> = { ...(value as Record<string, unknown>) };
-      for (const key of TOKEN_KEYS) delete clone[key];
-      for (const key of TOKEN_CONTAINER_KEYS) {
-        if (clone[key] !== undefined) clone[key] = stripInstanceToken(clone[key]);
-      }
-      return clone;
-    };
+    // E005: a limpeza antiga so removia token/apikey/hash em primeiro nivel.
+    // Senha de proxy, secret de webhook e chaves aninhadas voltavam inteiras em
+    // instance-info/list-instances para qualquer autenticado. Agora e recursiva
+    // e decidida pelo nome da chave, em qualquer nivel e dentro de array
+    // (_shared/evolution-secrets.ts).
+    const stripInstanceToken = (value: unknown): unknown => redactSecrets(value);
 
     // R2EXT-AGENDA: higieniza o corpo de leitura de instância (instance-info /
     // list-instances) em QUALQUER variante (GO e v2). O proxy só limpa a rota
@@ -1568,6 +1561,15 @@ export async function handleEvolutionApi(req: Request, _injected?: EvolutionApiD
       return await proxy(`/chat/markChatUnread/${instance}`, 'POST', { chat: key.remoteJid, lastMessage: { key } });
     }
     if (action === 'archive-chat') return await proxy(`/message/archiveChat/${instance}`, 'POST', { lastMessage: body.lastMessage, chat: body.chat, archive: body.archive ?? true });
+    // GO-10: menu do cabe?al do chat (ChatWhatsAppChatMenu). O roteador GO j?
+    // traduz `/chat/pinChat/`, `/chat/unpinChat/`, `/chat/muteChat/` e
+    // `/chat/unmuteChat/`; sem estes ramos a matriz de authz autorizava a a??o
+    // e a edge respondia "Unknown action". Na v2 o provedor n?o tem o endpoint
+    // e o roteador devolve `notSupported` (o menu mostra o motivo).
+    if (action === 'pin-chat') return await proxy(`/chat/pinChat/${instance}`, 'POST', { chat: body.chat, number: body.number });
+    if (action === 'unpin-chat') return await proxy(`/chat/unpinChat/${instance}`, 'POST', { chat: body.chat, number: body.number });
+    if (action === 'mute-chat') return await proxy(`/chat/muteChat/${instance}`, 'POST', { chat: body.chat, number: body.number, duration: body.duration });
+    if (action === 'unmute-chat') return await proxy(`/chat/unmuteChat/${instance}`, 'POST', { chat: body.chat, number: body.number });
     if (action === 'delete-message') return await proxy(`/message/delete/${instance}`, 'DELETE', { id: body.id, remoteJid: body.remoteJid, fromMe: body.fromMe });
     if (action === 'update-message') return await proxy(`/message/update/${instance}`, 'PUT', { number: body.number, key: body.key, text: body.text });
 

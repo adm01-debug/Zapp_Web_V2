@@ -12,8 +12,10 @@ import { AlertCircle, Clock, History, RefreshCw } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSLAMetrics, PeriodFilter } from '@/hooks/sla/useSLAMetrics';
 import { useSLAHistory } from '@/hooks/sla/useSLAHistory';
+import { useSLAByQueue } from '@/hooks/sla/useSLAByQueue';
 import { SLAMetricCards } from './SLAMetricCards';
 import { SLAAgentTable } from './SLAAgentTable';
+import { SLAQueueTable } from './SLAQueueTable';
 
 /**
  * O denominador da sparkline de 1ª resposta é a conversa com desfecho de 1ª resposta (avaliada),
@@ -25,6 +27,7 @@ export const SLADashboard = () => {
   const [period, setPeriod] = useState<PeriodFilter>('today');
   const { data, loading } = useSLAMetrics(period);
   const { data: historyData } = useSLAHistory('7d');
+  const porFila = useSLAByQueue(period);
 
   // Extract sparkline data from 7-day history
   // R2-SLA-001: o denominador é a conversa com desfecho de 1ª resposta (avaliada), nunca o total
@@ -155,6 +158,13 @@ export const SLADashboard = () => {
       />
 
       <SLAAgentTable agents={data.byAgent} />
+
+      <SLAQueueTable
+        queues={porFila.data}
+        loading={porFila.loading}
+        isError={porFila.isError}
+        onRetry={() => { void porFila.refetch(); }}
+      />
 
       {/* Base do cálculo de 1ª resposta — só o dado que os cards de métrica
           acima ainda NÃO mostram. Antes havia dois cards ("Visão Geral do SLA" e

@@ -1,6 +1,7 @@
 // Shared media persistence helpers for Evolution API functions
 import { isRecord } from "./evolution-helpers.ts";
 import { evoFetch, extractBase64Media } from "./evolution-send.ts";
+import { resolveInstanceToken } from "./evolution-instance-token.ts";
 import { downloadMediaWithEgressPolicy } from "./media-egress.ts";
 import type { EvolutionDbClient } from "./evolution-types.ts";
 
@@ -324,10 +325,17 @@ export async function persistMediaViaApi(
     if (!evolutionUrl || !evolutionKey) return fail('servidor_whatsapp_sem_configuracao');
 
     const baseUrl = evolutionUrl.replace(/\/+$/, '');
+    // E20: rota de instância — o token da conexão vai junto, senão a GO
+    // busca a mídia na instância da credencial global.
+    const instanceToken = await resolveInstanceToken(supabase, instance);
+    // Sem token da conexao a falha e fechada: a key global nao baixa midia em
+    // nome de uma instancia que nao provou a credencial dela.
+    if (!instanceToken) return fail('servidor_whatsapp_sem_token_da_conexao');
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: data.key, message: data.message }, convertToMp4: false },
-      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+      "POST", undefined, instanceToken);
 
     if (!resp.ok) { console.error(`[MEDIA] getBase64 API error (${resp.status})`); return fail(`servidor_whatsapp_${resp.status}`); }
 
@@ -427,6 +435,7 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
     const img = message.imageMessage as Record<string, unknown>;
     content = (img.caption as string) || '[Imagem]';
     caption = (img.caption as string) || null;
+    mediaFilename = (img.fileName as string) || null;
     mediaUrl = nodeUrl(img);
   } else if (message.videoMessage) {
     messageType = 'video';
@@ -441,7 +450,7 @@ export function parseMessageContent(message: Record<string, unknown> | undefined
   } else if (message.documentMessage) {
     messageType = 'document';
     const doc = message.documentMessage as Record<string, unknown>;
-    content = (doc.fileName as string) || '[Documento]';
+    content = (doc.fileName as string) || (doc.caption as string) || '[Documento]';
     caption = (doc.caption as string) || null;
     mediaFilename = (doc.fileName as string) || null;
     mediaUrl = nodeUrl(doc);

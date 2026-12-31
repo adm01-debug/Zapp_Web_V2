@@ -2,7 +2,7 @@
   "_comment": "Falhas ESPERADAS do replay local (scripts/db-audit/replay-local.sh). Cada entrada e uma migration que nao aplica em banco vazio por motivo JA investigado e medido no banco canonico. O replay fica VERDE quando nao ha falha fora desta lista - e isso o transforma em gate contra drift novo. NUNCA adicione entrada sem medir o objeto no canonico e/ou apontar a versao substituta: o valor deste arquivo e ser a fronteira entre 'esperado' e 'regressao'.",
   "_metodo": "Medir o objeto real no canonico antes de aceitar: pg_proc (funcao ou coluna), pg_policies, information_schema. Receita em docs/MIGRATIONS.md secao 7.",
   "_contexto": "docs/audits/REPLAY_LOCAL_MIGRATIONS_2026-10-03.md",
-  "_atualizado_em": "2026-12-06",
+  "_atualizado_em": "2026-12-31",
   "esperadas": {
     "20260906000001_e31_contacts_is_lid_legacy.sql": {
       "categoria": "ambiente",
@@ -103,6 +103,18 @@
     "20261031100000_copilot_fases13_15_tabelas.sql": {
       "categoria": "nao-idempotente-inerte",
       "motivo": "policy 'copilot_outcomes_insert' (e demais) for table 'copilot_outcomes' already exists. A migration 20261030145126 (remote_only reconciliada) cria as mesmas 7 tabelas e todas as politicas antes desta no replay. CREATE TABLE IF NOT EXISTS e inerte; CREATE POLICY sem IF NOT EXISTS falha com duplicate_object. Canonico: todas as tabelas e politicas existem. Efeito real: nenhum - o objeto esta correto no canonico. Medido em 02/11/2026."
+    },
+    "20261219230000_e53_searchbox_usage_admin_only.sql": {
+      "categoria": "cascata-objeto-existe-no-canonico",
+      "motivo": "ALTER VIEW ... ENABLE ROW LEVEL SECURITY falha porque public.searchbox_usage_daily nao existe no replay: a view e criada por 20260930760000_searchbox_usage_daily.sql sobre public.audit_logs, tabela que a imagem efemera nao cria. Canonico: a view existe, com security_invoker e a politica searchbox_usage_daily_admin_only. Medido no codigo em 31/12/2026."
+    },
+    "20261223120000_x357_painel_fecha_e_retry_confirma.sql": {
+      "categoria": "cascata-objeto-existe-no-canonico",
+      "motivo": "talkx_n357_autorizacao_sem_coalesce reprova porque public.talkx_monitor_panel(uuid,integer,text,date,uuid) nao existe no replay: as versoes anteriores (20261010060000_talkx_monitor_panel.sql e 20261011003003_talkx_monitor_panel_engine_health.sql) dependem de objetos que o banco vazio nao cria. Canonico: a funcao existe com a assinatura cobrada. Medido no codigo em 31/12/2026."
+    },
+    "20261223170000_x362_csat_treino_nota_servidor.sql": {
+      "categoria": "cascata-objeto-existe-no-canonico",
+      "motivo": "relation public.conversations does not exist no replay: nenhuma migration da arvore cria essa tabela (conferido com grep em supabase/migrations); ela vem do canonico. A migration toca conversations so para a assercao de CSAT. Canonico: conversas existem. Medido no codigo em 31/12/2026."
     }
   }
 }

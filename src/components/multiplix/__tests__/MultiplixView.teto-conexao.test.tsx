@@ -67,6 +67,12 @@ vi.mock('@/hooks/integrations/useMultiplixPressao', () => ({
 }));
 
 import MultiplixView from '@/components/multiplix/MultiplixView';
+// O painel de vozes consulta a edge `multiplix-voices` (React Query): aqui ele
+// nao e o objeto do teste e sem provider quebraria a arvore.
+vi.mock('@/components/multiplix/MultiplixVoicesPanel', () => ({
+  MultiplixVoicesPanel: () => null,
+}));
+
 
 async function selecionarEmpresaA() {
   fireEvent.change(screen.getByLabelText('Buscar por nome'), { target: { value: 'a' } });
@@ -100,6 +106,19 @@ describe('MultiplixView — teto da conexão escolhida trava o disparo', () => {
     escrever('x'.repeat(1025));
     expect(salvar()).toBeDisabled();
     expect(screen.getByText(/1025\/1024/)).toBeInTheDocument();
+  });
+
+  it('espaços no fim entram no teto da conexão, igual ao botão', async () => {
+    render(<MultiplixView />);
+    await selecionarEmpresaA();
+    await escolherPrincipal();
+
+    // 1024 caracteres + 10 espaços: o contador do editor mostra os mesmos 1034 que
+    // travam o botão (antes o seletor contava "1024" e dizia que cabia).
+    escrever(`${'x'.repeat(1024)}${' '.repeat(10)}`);
+    expect(salvar()).toBeDisabled();
+    const contador = screen.getByText(/acima do limite/);
+    expect(contador.textContent?.replace(/\s/g, '')).toContain('1034/1024');
   });
 
   it('sem conexão escolhida vale o limite global de 65536', async () => {

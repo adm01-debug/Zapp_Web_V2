@@ -20,6 +20,7 @@ import {
   type ModoEnvelope,
 } from './envelope.ts';
 import type { ModoAssinatura } from './assinatura.ts';
+import { timingSafeStringEqual } from '../cron-secret-auth.ts';
 import { json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe, UUID } from './http.ts';
 
 export interface Envelope {
@@ -108,6 +109,9 @@ export interface FilaDeSaida {
   finalizar(evento_id: string, destino: string, ok: boolean, erro: string | null): Promise<string | null>;
 }
 
+/** Segredo de destino pelo NOME (evento_destinos.segredo_env): env var ou Vault. */
+export type SegredoDe = (nomeEnv: string) => string | undefined | Promise<string | undefined>;
+
 export interface ResumoDespacho {
   entregues: number;
   falhas: number;
@@ -121,7 +125,7 @@ export interface ResumoDespacho {
  */
 export async function despacharLote(opts: {
   fila: FilaDeSaida;
-  segredoDe: (nomeEnv: string) => string | undefined;
+  segredoDe: SegredoDe;
   fetch?: typeof fetch;
   limite?: number;
   timeoutMs?: number;
@@ -130,10 +134,21 @@ export async function despacharLote(opts: {
   const enviar = opts.fetch ?? fetch;
   const lote = await opts.fila.reservarLote(opts.limite ?? 25);
   const resumo: ResumoDespacho = { entregues: 0, falhas: 0, mortos: 0, detalhes: [] };
+  // Uma consulta por segredo por lote (o do Vault é uma ida ao banco). Falha na
+  // leitura = sem segredo: a entrega volta para a fila com `sem_segredo`.
+  const cache = new Map<string, Promise<string | undefined>>();
+  const segredo$ = (nome: string) => {
+    let p = cache.get(nome);
+    if (!p) {
+      p = Promise.resolve().then(() => opts.segredoDe(nome)).catch(() => undefined);
+      cache.set(nome, p);
+    }
+    return p;
+  };
   for (const e of lote) {
     let ok = false;
     let erro: string | null = null;
-    const chaves = lerChaves(opts.segredoDe(e.segredo_env));
+    const chaves = lerChaves(await segredo$(e.segredo_env));
     const segredo = chaveNomeada(chaves, e.nome_chave);
     if (Object.keys(chaves).length === 0) {
       erro = `sem_segredo:${e.segredo_env}`;
@@ -175,25 +190,34 @@ export async function despacharLote(opts: {
   return resumo;
 }
 
-function iguais(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
-}
-
-/** Handler do despachante (chamado pelo cron com `x-cron-secret`). */
+/**
+ * Handler do despachante (chamado pelo cron com `x-cron-secret`). O segredo vale se
+ * bater com `segredoCron` OU se `validarCron` disser que vale (o banco confere no
+ * Vault, mesma fonte do job do pg_cron). Sem nenhum dos dois: 500 `sem_segredo`.
+ */
 export function criarHandlerDespachante(opts: {
-  segredoCron: string | undefined;
+  /**
+   * Aceita `Promise` porque a resolução pode ser assíncrona (segredo vindo do banco).
+   * O kit já entrega o valor resolvido; o `await` abaixo é inócuo para ele.
+   */
+  segredoCron: string | undefined | Promise<string | undefined>;
+  validarCron?: (token: string) => Promise<boolean>;
   fila: FilaDeSaida;
-  segredoDe: (nomeEnv: string) => string | undefined;
+  segredoDe: SegredoDe;
   fetch?: typeof fetch;
   logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
     if (req.method !== 'POST') return json({ erro: 'metodo_nao_permitido' }, 405);
-    if (!opts.segredoCron) return json({ erro: 'sem_segredo' }, 500);
-    if (!iguais(req.headers.get('x-cron-secret') ?? '', opts.segredoCron)) return json({ erro: 'nao_autorizado' }, 401);
+    const segredoCron = await opts.segredoCron;
+    if (!segredoCron && !opts.validarCron) return json({ erro: 'sem_segredo' }, 500);
+    const token = req.headers.get('x-cron-secret') ?? '';
+    const valeNaEnv = !!segredoCron && timingSafeStringEqual(token, segredoCron);
+    // O x-cron-secret é o valor do cabeçalho: vazio não chega nem ao banco. A guarda
+    // usa length para não confundir checagem de vazio com comparação de segredo.
+    const valeNoBanco = !valeNaEnv && token.length > 0 && !!opts.validarCron &&
+      (await opts.validarCron(token).catch(() => false));
+    if (!valeNaEnv && !valeNoBanco) return json({ erro: 'nao_autorizado' }, 401);
     try {
       return json({ ok: true, ...(await despacharLote({ fila: opts.fila, segredoDe: opts.segredoDe, fetch: opts.fetch })) });
     } catch (erro) {
@@ -281,7 +305,7 @@ export function criarHandlerRecebedor(opts: {
 // -----------------------------------------------------------------------------
 export interface ClienteRpcEventos {
   // deno-lint-ignore no-explicit-any
-  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: any; error: any }>;
+  rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: unknown }>;
 }
 
 export function criarFilaSupabase(cliente: ClienteRpcEventos): FilaDeSaida {

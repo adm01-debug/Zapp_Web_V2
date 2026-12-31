@@ -90,10 +90,10 @@ docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=acl_test_only "
 wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pronto"
 
 psql_sql '
-  CREATE ROLE anon NOLOGIN;
-  CREATE ROLE authenticated NOLOGIN;
+  do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$;
+  do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$;
   CREATE ROLE service_role NOLOGIN BYPASSRLS;
-  CREATE ROLE zapp_agente_leitura NOLOGIN;
+  do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'zapp_agente_leitura') then create role zapp_agente_leitura NOLOGIN; end if; end \$guard\$;
   ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
 ' >/dev/null
 
