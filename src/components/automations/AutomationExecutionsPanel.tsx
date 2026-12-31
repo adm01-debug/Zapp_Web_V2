@@ -22,8 +22,11 @@ interface AutomationExecutionsPanelProps {
  * carregando, erro, vazio e lista — nenhum mock e nenhum dado inventado.
  */
 export function AutomationExecutionsPanel({ automationId, automationName }: AutomationExecutionsPanelProps) {
-  const { execucoes, isLoading, isError, error, refetch, isFetching, comErro } =
+  const { execucoes: execucoesBrutas, isLoading, isError, error, refetch, isFetching, comErro } =
     useAutomationExecutions(automationId);
+  // O hook devolve `undefined` enquanto a consulta nao resolve: a lista vazia evita
+  // o painel estourar antes do estado de carregamento.
+  const execucoes = execucoesBrutas ?? [];
 
   if (isLoading) {
     return (
