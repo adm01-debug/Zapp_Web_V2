@@ -8501,6 +8501,21 @@
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-volta-migrations-113000-130000",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/volta-migrations-113000-130000.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/volta-migrations-113000-130000.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ensaio de ida e volta das migrations 20261229113000 e 20261229130000 em banco descartavel proprio: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-73aa3757da0c4355",
       "kind": "legacy",
       "files": [

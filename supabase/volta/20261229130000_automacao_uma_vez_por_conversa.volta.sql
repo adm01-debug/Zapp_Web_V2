@@ -219,6 +219,8 @@ BEGIN
   RETURN public.run_automation_time_inactive();
 END;
 $function$;
+-- Trocar 7 args por 6 e trocar assinatura: o CREATE OR REPLACE sozinho deixaria as duas no ar.
+DROP FUNCTION IF EXISTS public.run_automations(text, uuid, text, text, uuid, uuid, timestamptz);
 CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql

@@ -1,12 +1,53 @@
--- RASCUNHO gerado por conferir-entrega.py a partir da estrutura real. Leia, complete o que estiver em FALTA e rode a conferencia de novo.
+-- Desfazer de 20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql
+-- Conferido contra a producao: aplica, repete e volta devolvendo a estrutura do original
+-- (evidencia em scripts/db-audit/volta-migrations-113000-130000.test.sh).
 \set ON_ERROR_STOP on
 BEGIN;
+
+
+-- Tabela e politica: a fila da etiqueta nasce aqui.
 DROP POLICY IF EXISTS "automation_tag_events_deny_clientes" ON public.automation_tag_events;
-CREATE OR REPLACE FUNCTION public.automation_trigger_matches(p_trigger_type text, p_trigger_config jsonb, p_content text, p_contact_id uuid, p_connection_id uuid, p_at timestamp with time zone)
- RETURNS boolean
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
+DO $g$ BEGIN
+  IF to_regclass('automation_tag_events') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM automation_tag_events) THEN
+      RAISE EXCEPTION 'desfazer recusado: automation_tag_events tem dado';
+    END IF;
+    DROP TABLE automation_tag_events;
+  END IF;
+END $g$;
+
+-- Funcoes que a migration criou: somem, nao voltam.
+DROP FUNCTION IF EXISTS public.run_automation_tag_events(integer);
+
+-- Funcoes que a migration substituiu: devolve a versao anterior, com o acesso que ela tinha.
+CREATE OR REPLACE FUNCTION public.trg_enroll_followup_on_close()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $function$
+BEGIN
+  PERFORM public.enroll_followup_sequence(NEW.contact_id, 'ticket_resolved');
+  RETURN NEW;
+EXCEPTION
+  WHEN OTHERS THEN
+    RAISE WARNING 'trg_enroll_followup_on_close: %', SQLERRM;
+    RETURN NEW;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.automation_trigger_matches(
+  p_trigger_type text,
+  p_trigger_config jsonb,
+  p_content text,
+  p_contact_id uuid,
+  p_connection_id uuid,
+  p_at timestamptz
+) RETURNS boolean
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $function$
 DECLARE
   v_keywords text[];
@@ -81,67 +122,45 @@ EXCEPTION
     RETURN false;
 END;
 $function$;
-CREATE OR REPLACE FUNCTION public.enroll_followup_sequence(p_contact_id uuid, p_trigger_event text)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
+
+CREATE OR REPLACE FUNCTION public.trg_run_automations_on_tag_added()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $function$
 DECLARE
-  v_seq record;
-  v_primeiro record;
-  v_inscritos integer := 0;
+  v_nova text;
 BEGIN
-  IF COALESCE(auth.role(), '') <> 'service_role' THEN
-    RAISE EXCEPTION 'enroll_followup_sequence: acesso restrito ao service_role' USING ERRCODE = '42501';
+  IF NEW.tags IS NULL OR NEW.tags IS NOT DISTINCT FROM OLD.tags THEN
+    RETURN NEW;
   END IF;
 
-  IF p_contact_id IS NULL OR p_trigger_event IS NULL THEN
-    RETURN jsonb_build_object('ok', false, 'error', 'p_contact_id e p_trigger_event sao obrigatorios');
-  END IF;
-
-  FOR v_seq IN
-    SELECT s.id, s.name
-      FROM public.followup_sequences s
-     WHERE s.is_active AND s.trigger_event = p_trigger_event
+  FOR v_nova IN
+    SELECT DISTINCT t FROM unnest(NEW.tags) AS t
+     WHERE t <> ALL (COALESCE(OLD.tags, '{}'::text[]))
   LOOP
-    -- Uma inscrição ativa por contato e sequência: reentrar não reinicia o envio
-    -- nem duplica os passos já entregues.
-    CONTINUE WHEN EXISTS (
-      SELECT 1 FROM public.followup_executions fe
-       WHERE fe.sequence_id = v_seq.id
-         AND fe.contact_id = p_contact_id
-         AND fe.status IN ('pending', 'running')
+    PERFORM public.run_automations(
+      'tag_added', NEW.id, NULL,
+      'tag_added:' || v_nova || ':' || NEW.id::text,
+      NEW.whatsapp_connection_id, NEW.assigned_to
     );
-
-    SELECT st.step_order, st.delay_hours
-      INTO v_primeiro
-      FROM public.followup_steps st
-     WHERE st.sequence_id = v_seq.id AND st.is_active
-     ORDER BY st.step_order
-     LIMIT 1;
-
-    CONTINUE WHEN NOT FOUND;
-
-    INSERT INTO public.followup_executions (
-      sequence_id, contact_id, current_step, status, started_at, next_step_at
-    ) VALUES (
-      v_seq.id, p_contact_id, 0, 'pending', now(),
-      now() + make_interval(hours => v_primeiro.delay_hours)
-    );
-
-    v_inscritos := v_inscritos + 1;
   END LOOP;
 
-  RETURN jsonb_build_object('ok', true, 'inscritos', v_inscritos);
+  RETURN NEW;
+EXCEPTION
+  WHEN OTHERS THEN
+    RAISE WARNING 'trg_run_automations_on_tag_added: %', SQLERRM;
+    RETURN NEW;
 END;
 $function$;
+
 CREATE OR REPLACE FUNCTION public.fn_enqueue_csat_on_closure()
- RETURNS trigger
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
-AS $function$
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
 DECLARE
   v_cfg        public.csat_auto_config%ROWTYPE;
   v_contact    RECORD;
@@ -207,86 +226,105 @@ EXCEPTION WHEN OTHERS THEN
   RAISE WARNING 'fn_enqueue_csat_on_closure: convite nao gravado (%): %', SQLSTATE, SQLERRM;
   RETURN NEW;
 END;
-$function$;
+$$;
+REVOKE ALL ON FUNCTION public.trg_enroll_followup_on_close() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.trg_enroll_followup_on_close() TO authenticated;
+REVOKE ALL ON FUNCTION public.automation_trigger_matches(text, jsonb, text, uuid, uuid, timestamptz) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.automation_trigger_matches(text, jsonb, text, uuid, uuid, timestamptz) TO service_role;
+REVOKE ALL ON FUNCTION public.trg_run_automations_on_tag_added() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.trg_run_automations_on_tag_added() TO authenticated;
+REVOKE ALL ON FUNCTION public.fn_enqueue_csat_on_closure() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.fn_enqueue_csat_on_closure() TO service_role;
+
+-- Gatilhos: os originais, com o conteudo de antes da migration.
+DROP TRIGGER IF EXISTS trg_enroll_followup_on_close ON public.conversation_closures;
+CREATE TRIGGER trg_enroll_followup_on_close
+  AFTER INSERT ON public.conversation_closures
+  FOR EACH ROW EXECUTE FUNCTION public.trg_enroll_followup_on_close();
+DROP TRIGGER IF EXISTS trg_enqueue_csat_on_closure ON public.conversation_closures;
+CREATE TRIGGER trg_enqueue_csat_on_closure
+  AFTER INSERT ON public.conversation_closures
+  FOR EACH ROW EXECUTE FUNCTION public.fn_enqueue_csat_on_closure();
+DROP TRIGGER IF EXISTS trg_run_automations_on_tag_added ON public.contacts;
+CREATE TRIGGER trg_run_automations_on_tag_added
+  AFTER UPDATE OF tags ON public.contacts
+  FOR EACH ROW EXECUTE FUNCTION public.trg_run_automations_on_tag_added();
+
 CREATE OR REPLACE FUNCTION public.run_automation_time_inactive_tick()
- RETURNS jsonb
- LANGUAGE plpgsql
- SET search_path TO 'public', 'pg_temp'
-AS $function$
+RETURNS jsonb
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $fn$
 BEGIN
   PERFORM set_config('role', 'service_role', true);
   PERFORM set_config('request.jwt.claim.role', 'service_role', true);
   RETURN public.run_automation_time_inactive();
 END;
-$function$;
-CREATE OR REPLACE FUNCTION public.trg_enroll_followup_on_close()
- RETURNS trigger
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
-AS $function$
-BEGIN
-  PERFORM public.enroll_followup_sequence(NEW.contact_id, 'ticket_resolved');
-  RETURN NEW;
-EXCEPTION
-  WHEN OTHERS THEN
-    RAISE WARNING 'trg_enroll_followup_on_close: %', SQLERRM;
-    RETURN NEW;
-END;
-$function$;
-CREATE OR REPLACE FUNCTION public.trg_run_automations_on_tag_added()
- RETURNS trigger
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
+$fn$;
+REVOKE ALL ON FUNCTION public.run_automation_time_inactive_tick() FROM PUBLIC, anon, authenticated;
+
+-- A migration trocou o argumento: o gatilho antigo so aponta para ela, entao some antes de voltar.
+DROP FUNCTION IF EXISTS public.run_automations(text, uuid, text, text, uuid, uuid, uuid, timestamptz);
+DROP FUNCTION IF EXISTS public.run_automations(text, uuid, text, text, uuid, uuid, timestamptz);
+
+CREATE OR REPLACE FUNCTION public.enroll_followup_sequence(
+  p_contact_id uuid,
+  p_trigger_event text
+) RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $function$
 DECLARE
-  v_nova text;
+  v_seq record;
+  v_primeiro record;
+  v_inscritos integer := 0;
 BEGIN
-  IF NEW.tags IS NULL OR NEW.tags IS NOT DISTINCT FROM OLD.tags THEN
-    RETURN NEW;
+  IF COALESCE(auth.role(), '') <> 'service_role' THEN
+    RAISE EXCEPTION 'enroll_followup_sequence: acesso restrito ao service_role' USING ERRCODE = '42501';
   END IF;
 
-  FOR v_nova IN
-    SELECT DISTINCT t FROM unnest(NEW.tags) AS t
-     WHERE t <> ALL (COALESCE(OLD.tags, '{}'::text[]))
+  IF p_contact_id IS NULL OR p_trigger_event IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'p_contact_id e p_trigger_event sao obrigatorios');
+  END IF;
+
+  FOR v_seq IN
+    SELECT s.id, s.name
+      FROM public.followup_sequences s
+     WHERE s.is_active AND s.trigger_event = p_trigger_event
   LOOP
-    PERFORM public.run_automations(
-      'tag_added', NEW.id, NULL,
-      'tag_added:' || v_nova || ':' || NEW.id::text,
-      NEW.whatsapp_connection_id, NEW.assigned_to
+    -- Uma inscrição ativa por contato e sequência: reentrar não reinicia o envio
+    -- nem duplica os passos já entregues.
+    CONTINUE WHEN EXISTS (
+      SELECT 1 FROM public.followup_executions fe
+       WHERE fe.sequence_id = v_seq.id
+         AND fe.contact_id = p_contact_id
+         AND fe.status IN ('pending', 'running')
     );
+
+    SELECT st.step_order, st.delay_hours
+      INTO v_primeiro
+      FROM public.followup_steps st
+     WHERE st.sequence_id = v_seq.id AND st.is_active
+     ORDER BY st.step_order
+     LIMIT 1;
+
+    CONTINUE WHEN NOT FOUND;
+
+    INSERT INTO public.followup_executions (
+      sequence_id, contact_id, current_step, status, started_at, next_step_at
+    ) VALUES (
+      v_seq.id, p_contact_id, 0, 'pending', now(),
+      now() + make_interval(hours => v_primeiro.delay_hours)
+    );
+
+    v_inscritos := v_inscritos + 1;
   END LOOP;
 
-  RETURN NEW;
-EXCEPTION
-  WHEN OTHERS THEN
-    RAISE WARNING 'trg_run_automations_on_tag_added: %', SQLERRM;
-    RETURN NEW;
+  RETURN jsonb_build_object('ok', true, 'inscritos', v_inscritos);
 END;
 $function$;
-DROP FUNCTION IF EXISTS run_automation_tag_events(integer);
-DO $g$ BEGIN IF to_regclass('automation_tag_events') IS NOT NULL THEN IF EXISTS (SELECT 1 FROM automation_tag_events) THEN RAISE EXCEPTION 'desfazer recusado: automation_tag_events tem dado'; END IF; DROP TABLE automation_tag_events; END IF; END $g$;
-ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_contact_id_fkey";
-ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_pkey";
-ALTER TABLE IF EXISTS automation_tag_events DROP CONSTRAINT IF EXISTS "automation_tag_events_requested_by_fkey";
-DROP INDEX IF EXISTS public."automation_tag_events_contact_id_idx";
-DROP INDEX IF EXISTS public."automation_tag_events_pendentes_idx";
-DROP INDEX IF EXISTS public."automation_tag_events_pkey";
-DROP INDEX IF EXISTS public."automation_tag_events_requested_by_idx";
-DO $g$ BEGIN IF to_regclass('automation_tag_events') IS NOT NULL THEN IF EXISTS (SELECT 1 FROM automation_tag_events) THEN RAISE EXCEPTION 'desfazer recusado: automation_tag_events tem dado'; END IF; DROP TABLE automation_tag_events; END IF; END $g$;
-
--- As funcoes e gatilhos que a 20261229113000 criou (a volta tambem tem de tirar do banco).
-DROP TRIGGER IF EXISTS trg_enroll_followup_on_close ON public.conversation_closures;
-DROP TRIGGER IF EXISTS trg_enqueue_csat_on_closure ON public.conversation_closures;
-DROP TRIGGER IF EXISTS trg_run_automations_on_tag_added ON public.contacts;
-DROP FUNCTION IF EXISTS public.run_automation_time_inactive_tick();
-DROP FUNCTION IF EXISTS public.automation_trigger_matches(text, jsonb, text, uuid, uuid, timestamptz);
-DROP FUNCTION IF EXISTS public.trg_enroll_followup_on_close();
-DROP FUNCTION IF EXISTS public.fn_enqueue_csat_on_closure();
-DROP FUNCTION IF EXISTS public.trg_run_automations_on_tag_added();
--- A recriacao deixou a 6 args com EXECUTE para PUBLIC de novo: devolve o acesso do original.
-REVOKE ALL ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid) TO service_role;
+REVOKE ALL ON FUNCTION public.enroll_followup_sequence(uuid, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.enroll_followup_sequence(uuid, text) TO service_role;
 
 COMMIT;
