@@ -446,84 +446,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/branch-hygiene-audit.yml, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-a11y-focus-outline-ratchet",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/a11y-focus-outline-ratchet.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/ci/a11y-focus-outline-ratchet.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "L11: guard de outline de foco (baseline + ratchet), rodado a mao como o a11y-button-name. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-a11y-focus-outline-ratchet-unit",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/a11y-focus-outline-ratchet.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste do guard de outline de foco; roda junto do ratchet. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-edges-sem-caller",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/edges-sem-caller.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/edges-sem-caller.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Contrato: edge function sem chamador precisa de linha em docs/agentes/funcoes-orfas-superadas.md. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-e2e-teardown",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/e2e-teardown.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/ci/e2e-teardown.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "E25: limpa a fixture do E2E logado pelo JWT do usuario de teste, sem a service role. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-e2e-teardown-unit",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/e2e-teardown.unit.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/ci/e2e-teardown.unit.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste da limpeza do E2E logado sem service role. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-c29f252692806070",
       "kind": "legacy",
       "files": [
@@ -4761,22 +4683,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-dashboard-leaderboard-resolvidas",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
-    },
-    {
       "id": "legacy-5345da912ab1d62b",
       "kind": "legacy",
       "files": [
@@ -8486,6 +8392,51 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-parte-da-migration",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/parte-da-migration.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/parte-da-migration.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Recorta uma parte de uma migration de lote para os testes de contrato; so le arquivo do repositorio. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "aviso-sistema-chat-interno",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-excluir-vira-arquivar",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-73aa3757da0c4355",
       "kind": "legacy",
       "files": [
@@ -11299,22 +11250,6 @@
       "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente e no fluxo existente, como os demais scripts/db-audit com container proprio. O dispatcher nao executa esta operacao."
     },
     {
-      "id": "legacy-ce35-backup-reincidencia",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs"
-      ],
-      "manual": [
-        "node",
-        "--test",
-        "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
-    },
-    {
       "id": "legacy-fb7205862f847820",
       "kind": "legacy",
       "files": [
@@ -11575,83 +11510,6 @@
         "manual"
       ],
       "reason": "Contrato de banco do copiloto so conversa aberta; roda sob demanda, fora da CI."
-    },
-    {
-      "id": "legacy-parte-da-migration",
-      "kind": "legacy",
-      "files": [
-        "scripts/db-audit/parte-da-migration.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/db-audit/parte-da-migration.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Recorta uma parte de uma migration de lote para os testes de contrato; so le arquivo do repositorio. O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "whaticket-historico-teste",
-      "kind": "legacy",
-      "files": [
-        "scripts/whaticket/mapear.py",
-        "scripts/whaticket/autoria.py",
-        "scripts/whaticket/test_mapear.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/whaticket/test_mapear.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "tradução e autoria do histórico do WhaTicket, com os testes (dados fictícios); roda sob demanda"
-    },
-    {
-      "id": "whaticket-historico-envio",
-      "kind": "legacy",
-      "files": [
-        "scripts/whaticket/enviar_arquivos.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/whaticket/enviar_arquivos.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "envia os anexos do WhaTicket ao Storage a partir da cópia local; roda sob demanda, só na máquina que tem a cópia"
-    },
-    {
-      "id": "whaticket-historico-carga",
-      "kind": "legacy",
-      "files": [
-        "scripts/whaticket/carregar.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/whaticket/carregar.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "carrega o histórico do WhaTicket nas tabelas próprias; roda sob demanda, sem --gravar só simula"
-    },
-    {
-      "id": "whaticket-historico-conferencia",
-      "kind": "legacy",
-      "files": [
-        "scripts/whaticket/conferir.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/whaticket/conferir.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "compara o histórico gravado com a cópia local, mensagem por mensagem; só leitura, sob demanda"
     }
   ],
   "ci": [

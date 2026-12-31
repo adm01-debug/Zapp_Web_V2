@@ -104,6 +104,8 @@ if grep -q 'member_role' "$migrations_dir/$mig_fix"; then :; else
 fi
 while IFS= read -r rel; do
   [[ -n "$rel" ]] || continue
+  # So troca o DELETE do grupo vazio por arquivar; provado em excluir-vira-arquivar.test.sh.
+  [[ "$rel" == '20261229120000_lote_arquivar_e_aviso_dos_sistemas.sql' ]] && continue
   if grep -qiE '(CREATE( OR REPLACE)? FUNCTION|DROP FUNCTION|ALTER FUNCTION)[^;]*public\.(leave_team_group|remove_team_member)' "$migrations_dir/$rel"; then
     fail "guarda de vigencia: $rel redefine as RPCs DEPOIS da correcao; atualize este teste"
   fi
