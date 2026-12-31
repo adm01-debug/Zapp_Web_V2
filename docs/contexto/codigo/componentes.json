@@ -194,7 +194,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 230,
+   "linhas": 231,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -3079,12 +3079,14 @@
     "FilterPresets"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 241,
    "dominio": "components/contacts",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useContactFilterPresets"
+   ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -5668,7 +5670,7 @@
     "BulkActionsToolbar"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 163,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useReducedMotion"
@@ -6186,7 +6188,7 @@
     "MentionAutocomplete"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 151,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [
@@ -6550,7 +6552,7 @@
     "ChatPanel"
    ],
    "export_default": null,
-   "linhas": 606,
+   "linhas": 610,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAmbientColor",
@@ -6567,9 +6569,7 @@
     "useTypingPresence",
     "useUserSettings"
    ],
-   "tabelas": [
-    "profiles"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 4,
    "orfao": false
@@ -7097,7 +7097,7 @@
     "SlaTimelineSection"
    ],
    "export_default": null,
-   "linhas": 418,
+   "linhas": 435,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactSlaTimeline",
@@ -7150,7 +7150,7 @@
     "WhatsAppStatusSection"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 148,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useWhatsAppStatus"
@@ -7663,7 +7663,7 @@
     "InboxSavedFiltersIntegration"
    ],
    "export_default": null,
-   "linhas": 323,
+   "linhas": 330,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAgents",
@@ -8442,7 +8442,7 @@
     "AudioPlayButton"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 265,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useExclusiveAudio",
@@ -16160,7 +16160,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 314,
+   "linhas": 316,
    "dominio": "hooks/auth",
    "hooks_locais": [
     "useAuth"
@@ -16854,7 +16854,7 @@
     "AppProviders"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 154,
    "dominio": "providers",
    "hooks_locais": [],
    "tabelas": [],

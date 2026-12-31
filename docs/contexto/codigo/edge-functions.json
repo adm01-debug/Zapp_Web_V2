@@ -61,6 +61,7 @@
   "supabase/functions/_shared/__tests__/crm-integration-contract.test.ts",
   "supabase/functions/_shared/__tests__/cron-secret-authz-l5.test.ts",
   "supabase/functions/_shared/__tests__/dlq-backoff-compartilhado.test.ts",
+  "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts",
   "supabase/functions/_shared/__tests__/edge-boot.test.ts",
   "supabase/functions/_shared/__tests__/effect-reconcile.test.ts",
   "supabase/functions/_shared/__tests__/evolution-api-media-hosts.test.ts",
@@ -1107,7 +1108,7 @@
    "nome": "batch-fetch-avatars",
    "entrada": "supabase/functions/batch-fetch-avatars/index.ts",
    "arquivos": 1,
-   "linhas": 150,
+   "linhas": 152,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -1132,6 +1133,7 @@
     "cron-secret-auth.ts",
     "edge-boot.ts",
     "evolution-helpers.ts",
+    "evolution-instance-token.ts",
     "evolution-send.ts",
     "validation.ts"
    ],
@@ -2019,7 +2021,7 @@
    "nome": "evolution-sync",
    "entrada": "supabase/functions/evolution-sync/index.ts",
    "arquivos": 1,
-   "linhas": 150,
+   "linhas": 153,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -2035,6 +2037,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract-kit.ts",
+    "evolution-instance-token.ts",
     "evolution-sync-actions.ts",
     "evolution-types.ts",
     "request-contracts.ts",
@@ -2704,7 +2707,7 @@
    "nome": "migrate-media-storage",
    "entrada": "supabase/functions/migrate-media-storage/index.ts",
    "arquivos": 1,
-   "linhas": 392,
+   "linhas": 396,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2726,6 +2729,7 @@
     "pps.whatsapp.net"
    ],
    "usa_shared": [
+    "evolution-instance-token.ts",
     "evolution-media.ts",
     "evolution-send.ts",
     "media-egress.ts",
@@ -2998,7 +3002,7 @@
    "nome": "recover-corrupted-audios",
    "entrada": "supabase/functions/recover-corrupted-audios/index.ts",
    "arquivos": 1,
-   "linhas": 248,
+   "linhas": 254,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3021,6 +3025,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract-kit.ts",
+    "evolution-instance-token.ts",
     "evolution-send.ts",
     "request-contracts.ts",
     "validation.ts"
@@ -3037,7 +3042,7 @@
    "nome": "recover-message-media",
    "entrada": "supabase/functions/recover-message-media/index.ts",
    "arquivos": 1,
-   "linhas": 314,
+   "linhas": 320,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3054,6 +3059,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract-kit.ts",
+    "evolution-instance-token.ts",
     "evolution-media.ts",
     "evolution-send.ts",
     "evolution-types.ts",
@@ -3488,7 +3494,7 @@
    "nome": "talkx-send",
    "entrada": "supabase/functions/talkx-send/index.ts",
    "arquivos": 3,
-   "linhas": 2802,
+   "linhas": 2810,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -3554,6 +3560,7 @@
     "contract-kit.ts",
     "effect-reconcile.ts",
     "evolution-api-proxy.ts",
+    "evolution-instance-token.ts",
     "evolution-send.ts",
     "hmac-validation.ts",
     "index.ts",
@@ -3794,7 +3801,7 @@
    "nome": "webhook-diagnostic",
    "entrada": "supabase/functions/webhook-diagnostic/index.ts",
    "arquivos": 1,
-   "linhas": 366,
+   "linhas": 371,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [

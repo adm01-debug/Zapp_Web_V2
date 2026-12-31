@@ -3473,7 +3473,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "on_agent_stats_update_level",
@@ -24820,7 +24820,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 72,
+   "usada_no_front": 67,
    "usada_em_edges": [
     "_shared",
     "actions",
@@ -27028,7 +27028,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "enforce_saved_filters_inbox_limite_trigger",
@@ -38026,7 +38026,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "_shared",
     "ai-auto-tag",

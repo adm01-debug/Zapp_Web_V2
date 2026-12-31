@@ -12,7 +12,7 @@
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (546)",
+   "src/hooks (547)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2424)",
+   "co-localizado (__tests__) (2429)",
    "outro (276)",
    "co-localizado (*.test) (240)"
   ],
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(contatos): guarda os filtros salvos na conta da pessoa (#4731)",
+   "perf: tela abre em lote único, sessão lida uma vez e fallback de rede fechada (resgate) (#4690)",
+   "fix(whatsapp): envia o token da conexão em toda rota de instância (#4725)",
    "docs(audits): adendo da auditoria de branches com a leitura das 101 grandes (#4724)",
-   "docs(audits): devolve o caminho original da auditoria de módulos órfãos (#4726)",
-   "fix(atendimento): acompanhamento e pesquisa comecam quando a pessoa encerra, e a etiqueta dispara a automacao certa (#4709)",
-   "feat(grupos): histórico do WhaTicket sem contato ganha tela (#4721)",
-   "fix(docs): traz o resíduo de oito branches e registra a auditoria de branches de 31/12 (#4722)"
+   "docs(audits): devolve o caminho original da auditoria de módulos órfãos (#4726)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

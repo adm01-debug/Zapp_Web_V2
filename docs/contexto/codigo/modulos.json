@@ -787,7 +787,7 @@
   {
    "modulo": "components/auth",
    "arquivos": 6,
-   "testes": 11,
+   "testes": 12,
    "linhas": 1044,
    "itens_menu": [],
    "telas": [],
@@ -1574,7 +1574,7 @@
    "modulo": "components/contacts",
    "arquivos": 61,
    "testes": 72,
-   "linhas": 11523,
+   "linhas": 11463,
    "itens_menu": [
     "Contatos"
    ],
@@ -1603,6 +1603,7 @@
     "useCatalogStats",
     "useContactConsentHistory",
     "useContactCrmAttributes",
+    "useContactFilterPresets",
     "useContactFormValidation",
     "useContactNotes",
     "useContactSearch",
@@ -1648,6 +1649,7 @@
     "useReducedMotion",
     "useResolvedMergeContacts",
     "useResolvedStorageUrl",
+    "useSavedFilters",
     "useSegmentLibraryStats",
     "useSegmentOverlap",
     "useSendToContact",
@@ -1692,6 +1694,7 @@
     "profiles",
     "queue_members",
     "queues",
+    "saved_filters",
     "talkx_blacklist",
     "user_roles",
     "user_settings",
@@ -1779,6 +1782,7 @@
     "components/email",
     "components/inbox",
     "components/performance",
+    "hooks/contacts",
     "pages"
    ],
    "depende_de_modulos": [
@@ -3040,7 +3044,7 @@
    "modulo": "components/inbox",
    "arquivos": 283,
    "testes": 383,
-   "linhas": 50349,
+   "linhas": 50397,
    "itens_menu": [
     "Chat"
    ],
@@ -4095,6 +4099,7 @@
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
+    "useContactFilterPresets",
     "useContactFirstResponseSLA",
     "useContactFormValidation",
     "useContactIntelligence",
@@ -4456,6 +4461,7 @@
     "useSatisfactionBreakdown",
     "useSaudeSistema",
     "useSaveDepartmentWhatsApp",
+    "useSavedFilters",
     "useScheduledMessages",
     "useScheduledReportConfigs",
     "useScheduledReportConfigsAdmin",
@@ -5028,7 +5034,6 @@
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "notifications-changes",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
@@ -5389,9 +5394,7 @@
     "user_has_permission"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "notifications-changes"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -5805,9 +5808,7 @@
     "search_contacts"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "notifications-changes"
-   ],
+   "canais_realtime": [],
    "env": [
     "DEV"
    ],
@@ -6672,6 +6673,7 @@
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
+    "useContactFilterPresets",
     "useContactFirstResponseSLA",
     "useContactFormValidation",
     "useContactIntelligence",
@@ -6961,6 +6963,7 @@
     "useSalvarConversationMemory",
     "useSatisfactionBreakdown",
     "useSaveDepartmentWhatsApp",
+    "useSavedFilters",
     "useScheduledMessages",
     "useScheduledReportConfigs",
     "useScheduledReportConfigsAdmin",
@@ -8712,7 +8715,7 @@
    "modulo": "components/team-chat",
    "arquivos": 31,
    "testes": 41,
-   "linhas": 5163,
+   "linhas": 5165,
    "itens_menu": [
     "Teams"
    ],
@@ -9990,7 +9993,7 @@
    "modulo": "hooks/analytics",
    "arquivos": 21,
    "testes": 24,
-   "linhas": 3511,
+   "linhas": 3510,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10136,7 +10139,6 @@
    "diretos": {
     "edges": [],
     "tabelas": [
-     "agent_stats",
      "ai_providers",
      "ai_usage_logs",
      "contacts",
@@ -10169,6 +10171,7 @@
     "hooks/business",
     "hooks/crm",
     "hooks/dashboard",
+    "hooks/gamification",
     "hooks/performance",
     "hooks/realtime",
     "hooks/system",
@@ -10285,8 +10288,8 @@
   {
    "modulo": "hooks/auth",
    "arquivos": 8,
-   "testes": 11,
-   "linhas": 1496,
+   "testes": 12,
+   "linhas": 1498,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10644,6 +10647,7 @@
    "componentes": 0,
    "hooks_locais": [
     "useAcoesDoAlerta",
+    "useAppBootstrap",
     "useAuth",
     "useCallChannels",
     "useCallEngineSink",
@@ -10702,11 +10706,13 @@
     "whatsapp_connections"
    ],
    "rpcs": [
+    "app_bootstrap",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
     "my_calls_kpi",
-    "search_my_calls"
+    "search_my_calls",
+    "user_has_permission"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -10724,7 +10730,6 @@
     ],
     "tabelas": [
      "contacts",
-     "user_roles",
      "whatsapp_connections"
     ],
     "rpcs": [
@@ -10741,6 +10746,7 @@
     "hooks/auth",
     "hooks/communication",
     "hooks/sip",
+    "hooks/system",
     "integrations/supabase",
     "lib",
     "lib/calls",
@@ -10754,8 +10760,8 @@
   {
    "modulo": "hooks/chat",
    "arquivos": 55,
-   "testes": 59,
-   "linhas": 9768,
+   "testes": 60,
+   "linhas": 9827,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11079,6 +11085,7 @@
     "components/schedule",
     "components/team-chat",
     "hooks/communication",
+    "hooks/contacts",
     "hooks/copilot",
     "hooks/crm",
     "hooks/inbox",
@@ -11339,9 +11346,9 @@
   },
   {
    "modulo": "hooks/contacts",
-   "arquivos": 7,
+   "arquivos": 8,
    "testes": 5,
-   "linhas": 666,
+   "linhas": 781,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11349,6 +11356,7 @@
    "hooks_locais": [
     "useAuth",
     "useCRMIntegrationEnabled",
+    "useContactFilterPresets",
     "useContactSearchV2",
     "useContactSource",
     "useContactTags",
@@ -11368,10 +11376,12 @@
     "useRealtimeNotifications",
     "useRealtimeReconnectingNotice",
     "useRealtimeStatus",
+    "useSavedFilters",
     "useTeamAlertsPreference",
     "useToast"
    ],
    "hooks_definidos": [
+    "useContactFilterPresets",
     "useContactSearchV2",
     "useContactSource",
     "useContactsStatsSeries",
@@ -11395,6 +11405,7 @@
     "feature_flags",
     "messages",
     "profiles",
+    "saved_filters",
     "user_settings"
    ],
    "rpcs": [
@@ -11421,10 +11432,14 @@
     "FEATURE_FLAGS_QUERY_KEY",
     "crm.integration"
    ],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "saved_filters"
+    ],
     "rpcs": [
      "contacts_stats_series"
     ]
@@ -11433,13 +11448,16 @@
     "components/contacts"
    ],
    "depende_de_modulos": [
+    "components/contacts",
+    "hooks/chat",
     "hooks/system",
     "integrations/supabase",
     "lib",
     "services"
    ],
    "pacotes_externos": [
-    "@tanstack/react-query"
+    "@tanstack/react-query",
+    "sonner"
    ]
   },
   {
@@ -11770,7 +11788,7 @@
    "modulo": "hooks/crm",
    "arquivos": 32,
    "testes": 28,
-   "linhas": 3036,
+   "linhas": 3059,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12287,7 +12305,7 @@
    "modulo": "hooks/gamification",
    "arquivos": 7,
    "testes": 3,
-   "linhas": 750,
+   "linhas": 747,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12356,7 +12374,8 @@
    "importado_por_outros_modulos": [
     "components/dashboard",
     "components/gamification",
-    "components/leaderboard"
+    "components/leaderboard",
+    "hooks/analytics"
    ],
    "depende_de_modulos": [
     "hooks/auth",
@@ -12372,7 +12391,7 @@
    "modulo": "hooks/gmail",
    "arquivos": 5,
    "testes": 4,
-   "linhas": 412,
+   "linhas": 429,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12416,7 +12435,9 @@
     "integrations/supabase",
     "lib"
    ],
-   "pacotes_externos": []
+   "pacotes_externos": [
+    "@tanstack/react-query"
+   ]
   },
   {
    "modulo": "hooks/groups",
@@ -12489,7 +12510,7 @@
    "modulo": "hooks/inbox",
    "arquivos": 28,
    "testes": 45,
-   "linhas": 4647,
+   "linhas": 4659,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12741,6 +12762,7 @@
     "hooks/copilot",
     "hooks/integrations",
     "hooks/realtime",
+    "hooks/sla",
     "hooks/system",
     "hooks/team-chat",
     "hooks/ui",
@@ -12765,7 +12787,7 @@
    "modulo": "hooks/integrations",
    "arquivos": 91,
    "testes": 83,
-   "linhas": 16045,
+   "linhas": 16046,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13620,7 +13642,7 @@
    "modulo": "hooks/realtime",
    "arquivos": 12,
    "testes": 8,
-   "linhas": 1389,
+   "linhas": 1413,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13966,7 +13988,7 @@
    "modulo": "hooks/sla",
    "arquivos": 19,
    "testes": 13,
-   "linhas": 2548,
+   "linhas": 2559,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14091,7 +14113,8 @@
     "components/notifications",
     "components/queues",
     "components/settings",
-    "components/sla"
+    "components/sla",
+    "hooks/inbox"
    ],
    "depende_de_modulos": [
     "components/catalog",
@@ -14166,7 +14189,7 @@
    "modulo": "hooks/storage",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 162,
+   "linhas": 165,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14203,7 +14226,6 @@
    ],
    "depende_de_modulos": [
     "config",
-    "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": []
@@ -14212,7 +14234,7 @@
    "modulo": "hooks/system",
    "arquivos": 47,
    "testes": 24,
-   "linhas": 6810,
+   "linhas": 6826,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14338,6 +14360,7 @@
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
+    "useContactFilterPresets",
     "useContactFirstResponseSLA",
     "useContactFormValidation",
     "useContactIntelligence",
@@ -14725,6 +14748,7 @@
     "useSaudeSistema",
     "useSaveContactProtectionPolicy",
     "useSaveDepartmentWhatsApp",
+    "useSavedFilters",
     "useScheduledMessages",
     "useScheduledReportConfigs",
     "useScheduledReportConfigsAdmin",
@@ -15381,7 +15405,6 @@
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "notifications-changes",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
@@ -15534,6 +15557,7 @@
     "hooks/analytics",
     "hooks/auth",
     "hooks/business",
+    "hooks/calls",
     "hooks/chat",
     "hooks/communication",
     "hooks/contacts",
@@ -15547,7 +15571,8 @@
     "lib",
     "pages",
     "pages/admin",
-    "pages/admin-telemetria"
+    "pages/admin-telemetria",
+    "providers"
    ],
    "depende_de_modulos": [
     "components/layout",
@@ -15884,7 +15909,7 @@
    "modulo": "hooks/ui",
    "arquivos": 35,
    "testes": 16,
-   "linhas": 3653,
+   "linhas": 3649,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16272,7 +16297,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 19920,
+   "linhas": 19922,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16352,7 +16377,6 @@
     "hooks/settings",
     "hooks/sla",
     "hooks/sticker-picker",
-    "hooks/storage",
     "hooks/system",
     "hooks/team-chat",
     "hooks/ui",
@@ -16370,7 +16394,8 @@
     "types"
    ],
    "depende_de_modulos": [
-    "config"
+    "config",
+    "lib"
    ],
    "pacotes_externos": [
     "@supabase/supabase-js"
@@ -16380,7 +16405,7 @@
    "modulo": "lib",
    "arquivos": 146,
    "testes": 0,
-   "linhas": 13701,
+   "linhas": 13759,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16588,6 +16613,7 @@
     "hooks/ui",
     "hooks/voice",
     "integrations/promo-tarefas",
+    "integrations/supabase",
     "lib/assistant",
     "lib/calls",
     "lib/journey",
@@ -17399,6 +17425,7 @@
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
+    "useContactFilterPresets",
     "useContactFirstResponseSLA",
     "useContactFormValidation",
     "useContactIntelligence",
@@ -17775,6 +17802,7 @@
     "useSatisfactionBreakdown",
     "useSaudeSistema",
     "useSaveDepartmentWhatsApp",
+    "useSavedFilters",
     "useScheduledMessages",
     "useScheduledReportConfigs",
     "useScheduledReportConfigsAdmin",
@@ -18364,7 +18392,6 @@
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "notifications-changes",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
@@ -18829,13 +18856,14 @@
    "modulo": "providers",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 939,
+   "linhas": 949,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
     "useAccessibleToast",
+    "useAppBootstrap",
     "useAuth",
     "useCallEngineSink",
     "useCallSession",
@@ -18876,6 +18904,7 @@
     "user_settings"
    ],
    "rpcs": [
+    "app_bootstrap",
     "enqueue_outbound_message",
     "enqueue_rich_outbound_message",
     "get_inbox_contact_summaries",
@@ -18914,10 +18943,10 @@
     "hooks/auth",
     "hooks/communication",
     "hooks/integrations",
+    "hooks/system",
     "hooks/ui",
     "lib",
-    "lib/calls",
-    "services"
+    "lib/calls"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -19083,6 +19112,7 @@
     "useContactDeliveryStats",
     "useContactEnrichedData",
     "useContactEnrichedQuery",
+    "useContactFilterPresets",
     "useContactFirstResponseSLA",
     "useContactFormValidation",
     "useContactIntelligence",
@@ -19467,6 +19497,7 @@
     "useSaudeSistema",
     "useSaveContactProtectionPolicy",
     "useSaveDepartmentWhatsApp",
+    "useSavedFilters",
     "useScheduledMessages",
     "useScheduledReportConfigs",
     "useScheduledReportConfigsAdmin",
@@ -20063,7 +20094,6 @@
     "conversation:${contactId}",
     "diagnostics-realtime-probe",
     "monitoring-status-${Math.random().toString(36).slice(2)}",
-    "notifications-changes",
     "team-messages-${conversationId}",
     "team-reactions-${conversationId}",
     "team-read-state-${conversationId}",
@@ -20254,7 +20284,7 @@
    "modulo": "services",
    "arquivos": 20,
    "testes": 0,
-   "linhas": 2960,
+   "linhas": 2993,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -20392,8 +20422,7 @@
     "hooks/system",
     "integrations/promo-tarefas",
     "lib",
-    "pages",
-    "providers"
+    "pages"
    ],
    "depende_de_modulos": [
     "hooks/chat",
@@ -20413,7 +20442,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 18,
+   "testes": 19,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

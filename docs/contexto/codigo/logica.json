@@ -1107,7 +1107,7 @@
     "supabase"
    ],
    "export_default": null,
-   "linhas": 46,
+   "linhas": 48,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1118,7 +1118,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 492,
+   "usado_por": 490,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -1177,7 +1177,6 @@
     "hooks/settings",
     "hooks/sla",
     "hooks/sticker-picker",
-    "hooks/storage",
     "hooks/system",
     "hooks/team-chat",
     "hooks/ui",
@@ -1192,7 +1191,7 @@
     "pages/admin",
     "services"
    ],
-   "coberto_por_testes": 46,
+   "coberto_por_testes": 47,
    "orfao": false
   },
   {
@@ -1244,7 +1243,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_modulos": [
     "components/admin",
     "components/automations",
@@ -1260,6 +1259,7 @@
     "hooks/calls",
     "hooks/chat",
     "hooks/connections",
+    "hooks/contacts",
     "hooks/integrations",
     "hooks/settings",
     "hooks/sla",
@@ -2743,7 +2743,7 @@
     "esquecerConfiguracoes"
    ],
    "export_default": null,
-   "linhas": 47,
+   "linhas": 57,
    "tabelas": [
     "user_settings"
    ],
@@ -2756,9 +2756,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 5,
    "usado_por_modulos": [
-    "hooks/system"
+    "components/team-chat",
+    "hooks/system",
+    "hooks/ui"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -3550,8 +3552,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "integrations/supabase",
     "lib"
    ],
    "coberto_por_testes": 1,
@@ -3677,10 +3680,16 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 10,
+   "usado_por_modulos": [
+    "components/inbox",
+    "hooks/chat",
+    "hooks/crm",
+    "hooks/inbox",
+    "hooks/integrations"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/fileSenderIdentity.ts",
@@ -4148,10 +4157,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks/inbox",
+    "hooks/integrations"
+   ],
    "coberto_por_testes": 0,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/journey/health.ts",
@@ -4535,7 +4547,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 240,
+   "usado_por": 241,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -5377,17 +5389,20 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 15,
    "usado_por_modulos": [
+    "components/team-chat",
     "hooks/auth",
+    "hooks/chat",
     "hooks/gamification",
+    "hooks/gmail",
     "hooks/inbox",
     "hooks/integrations",
     "hooks/system",
     "lib",
     "providers"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 20,
    "orfao": false
   },
   {
@@ -5484,7 +5499,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_modulos": [
     "components/inbox",
     "components/multiplix",
@@ -5501,6 +5516,7 @@
     "hooks/inbox",
     "hooks/integrations",
     "hooks/sla",
+    "hooks/system",
     "hooks/team-chat",
     "services"
    ],
@@ -6036,22 +6052,33 @@
    "arquivo": "src/lib/sessaoDoUsuario.ts",
    "camada": "lib",
    "exports": [
+    "lerPerfilDaSessao",
+    "obterPerfilDaSessao",
+    "obterUsuarioDaSessao",
     "perfilDaSessaoQuery"
    ],
    "export_default": null,
-   "linhas": 17,
+   "linhas": 53,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
-   "externos": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/inbox",
+    "hooks/analytics",
+    "hooks/chat",
+    "hooks/gamification",
+    "hooks/inbox"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/lib/singuLabels.ts",
@@ -6308,7 +6335,7 @@
     "obterUrlAssinada"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 141,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6317,10 +6344,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks/auth",
+    "hooks/storage"
+   ],
+   "coberto_por_testes": 7,
+   "orfao": false
   },
   {
    "arquivo": "src/lib/supabaseHelpers.ts",
@@ -7233,7 +7263,7 @@
     "SearchContactsParams"
    ],
    "export_default": null,
-   "linhas": 394,
+   "linhas": 427,
    "tabelas": [
     "ai_conversation_tags",
     "contact_custom_fields",
@@ -7270,7 +7300,7 @@
     "lib",
     "services"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -7779,13 +7809,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/auth",
     "components/layout",
     "hooks/system",
     "lib",
-    "providers",
     "services"
    ],
    "coberto_por_testes": 1,

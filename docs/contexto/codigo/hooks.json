@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 634,
+ "total": 635,
  "hooks": [
   {
    "arquivo": "analise-prs/resgate-261118-lote2/src/hooks/useMotionSeguro.ts",
@@ -941,7 +941,7 @@
    "hooks_exportados": [
     "useChatMediaSending"
    ],
-   "linhas": 215,
+   "linhas": 224,
    "dominio": "components/inbox",
    "tabelas": [
     "contacts",
@@ -1645,7 +1645,7 @@
    "hooks_exportados": [
     "useTeamChatPanel"
    ],
-   "linhas": 567,
+   "linhas": 569,
    "dominio": "components/team-chat",
    "tabelas": [
     "team_messages",
@@ -2683,15 +2683,13 @@
    "hooks_exportados": [
     "useGoalNotifications"
    ],
-   "linhas": 374,
+   "linhas": 372,
    "dominio": "hooks/analytics",
    "tabelas": [
-    "agent_stats",
     "conversation_sla",
     "goals_configurations",
     "messages",
-    "notifications",
-    "profiles"
+    "notifications"
    ],
    "rpcs": [],
    "edges": [],
@@ -2699,7 +2697,8 @@
     "useAuth",
     "useCallback",
     "useEffect",
-    "useNotificationSettings"
+    "useNotificationSettings",
+    "useRef"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -2857,7 +2856,7 @@
    "hooks_exportados": [
     "useQueueGoalAlerts"
    ],
-   "linhas": 162,
+   "linhas": 163,
    "dominio": "hooks/analytics",
    "tabelas": [],
    "rpcs": [],
@@ -3116,7 +3115,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 314,
+   "linhas": 316,
    "dominio": "hooks/auth",
    "tabelas": [],
    "rpcs": [],
@@ -3163,7 +3162,7 @@
     "src/components/security/IPWhitelistPanel.tsx",
     "src/components/security/MfaAdminNudge.tsx"
    ],
-   "coberto_por_testes": 9
+   "coberto_por_testes": 10
   },
   {
    "arquivo": "src/hooks/auth/useAuthForm.ts",
@@ -3854,7 +3853,6 @@
    "linhas": 326,
    "dominio": "hooks/calls",
    "tabelas": [
-    "user_roles",
     "whatsapp_connections"
    ],
    "rpcs": [],
@@ -4280,13 +4278,12 @@
    "hooks_exportados": [
     "useConversationActions"
    ],
-   "linhas": 440,
+   "linhas": 477,
    "dominio": "hooks/chat",
    "tabelas": [
     "conversation_snoozes",
     "favorite_contacts",
-    "pinned_conversations",
-    "profiles"
+    "pinned_conversations"
    ],
    "rpcs": [
     "assume_conversation",
@@ -4312,7 +4309,7 @@
     "src/components/inbox/contact-details/ContactHeaderSection.tsx",
     "src/hooks/chat/index.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/chat/useConversationAnalyses.ts",
@@ -4645,7 +4642,7 @@
    "hooks_exportados": [
     "useLatestAnalysis"
    ],
-   "linhas": 48,
+   "linhas": 51,
    "dominio": "hooks/chat",
    "tabelas": [
     "conversation_analyses"
@@ -4748,7 +4745,7 @@
     "useMessageReactions",
     "useMessagesReactions"
    ],
-   "linhas": 140,
+   "linhas": 134,
    "dominio": "hooks/chat",
    "tabelas": [
     "message_reactions",
@@ -4780,7 +4777,7 @@
    "hooks_exportados": [
     "useMessages"
    ],
-   "linhas": 413,
+   "linhas": 429,
    "dominio": "hooks/chat",
    "tabelas": [],
    "rpcs": [],
@@ -4812,11 +4809,9 @@
    "hooks_exportados": [
     "useMessageSignature"
    ],
-   "linhas": 74,
+   "linhas": 70,
    "dominio": "hooks/chat",
-   "tabelas": [
-    "profiles"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
@@ -4918,7 +4913,7 @@
    "hooks_exportados": [
     "useNextBestAction"
    ],
-   "linhas": 236,
+   "linhas": 245,
    "dominio": "hooks/chat",
    "tabelas": [
     "conversation_memory",
@@ -5119,7 +5114,7 @@
    "hooks_exportados": [
     "useSavedFilters"
    ],
-   "linhas": 238,
+   "linhas": 239,
    "dominio": "hooks/chat",
    "tabelas": [
     "saved_filters"
@@ -5133,9 +5128,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/hooks/chat/index.ts"
+    "src/hooks/chat/index.ts",
+    "src/hooks/contacts/useContactFilterPresets.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -5144,7 +5140,7 @@
    "hooks_exportados": [
     "useScheduledMessages"
    ],
-   "linhas": 165,
+   "linhas": 168,
    "dominio": "hooks/chat",
    "tabelas": [
     "profiles",
@@ -5869,6 +5865,33 @@
     "src/components/diagnostics/ReconnectionLogPanel.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/contacts/useContactFilterPresets.ts",
+   "hooks_exportados": [
+    "useContactFilterPresets"
+   ],
+   "linhas": 115,
+   "dominio": "hooks/contacts",
+   "tabelas": [
+    "saved_filters"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useMemo",
+    "useQueryClient",
+    "useRef",
+    "useSavedFilters",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contacts/FilterPresets.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/contacts/useContactSearchV2.ts",
@@ -7962,7 +7985,7 @@
     "useContactCrm360",
     "useContactLeadScore"
    ],
-   "linhas": 220,
+   "linhas": 227,
    "dominio": "hooks/crm",
    "tabelas": [
     "contacts",
@@ -8043,7 +8066,7 @@
     "useContactEnrichedData",
     "useContactEnrichedQuery"
    ],
-   "linhas": 82,
+   "linhas": 90,
    "dominio": "hooks/crm",
    "tabelas": [],
    "rpcs": [],
@@ -8219,7 +8242,7 @@
    "hooks_exportados": [
     "useContactStats"
    ],
-   "linhas": 24,
+   "linhas": 32,
    "dominio": "hooks/crm",
    "tabelas": [],
    "rpcs": [],
@@ -8993,12 +9016,11 @@
    "hooks_exportados": [
     "useAgentCelebrations"
    ],
-   "linhas": 297,
+   "linhas": 294,
    "dominio": "hooks/gamification",
    "tabelas": [
     "agent_achievements",
-    "agent_stats",
-    "profiles"
+    "agent_stats"
    ],
    "rpcs": [],
    "edges": [],
@@ -9007,6 +9029,7 @@
     "useCallback",
     "useEffect",
     "useQuery",
+    "useQueryClient",
     "useRef"
    ],
    "canais_realtime": [],
@@ -9093,7 +9116,7 @@
    "hooks_exportados": [
     "useContactUnreadEmails"
    ],
-   "linhas": 159,
+   "linhas": 176,
    "dominio": "hooks/gmail",
    "tabelas": [
     "email_messages"
@@ -9350,7 +9373,7 @@
    "hooks_exportados": [
     "useContactBlock"
    ],
-   "linhas": 66,
+   "linhas": 69,
    "dominio": "hooks/inbox",
    "tabelas": [
     "contacts"
@@ -9421,7 +9444,7 @@
    "hooks_exportados": [
     "useConversationHold"
    ],
-   "linhas": 100,
+   "linhas": 104,
    "dominio": "hooks/inbox",
    "tabelas": [
     "contacts"
@@ -9479,7 +9502,7 @@
    "hooks_exportados": [
     "useInboxFilterPresets"
    ],
-   "linhas": 351,
+   "linhas": 352,
    "dominio": "hooks/inbox",
    "tabelas": [
     "saved_filters"
@@ -9531,7 +9554,7 @@
    "hooks_exportados": [
     "useInboxScopePermissions"
    ],
-   "linhas": 77,
+   "linhas": 78,
    "dominio": "hooks/inbox",
    "tabelas": [],
    "rpcs": [
@@ -9557,7 +9580,7 @@
    "hooks_exportados": [
     "useInboxUIState"
    ],
-   "linhas": 73,
+   "linhas": 79,
    "dominio": "hooks/inbox",
    "tabelas": [],
    "rpcs": [],
@@ -9606,7 +9629,7 @@
    "hooks_exportados": [
     "useMensagemBloqueadaPorManutencao"
    ],
-   "linhas": 93,
+   "linhas": 90,
    "dominio": "hooks/inbox",
    "tabelas": [],
    "rpcs": [],
@@ -11956,7 +11979,7 @@
    "hooks_exportados": [
     "useWhatsAppMaintenanceWindow"
    ],
-   "linhas": 59,
+   "linhas": 52,
    "dominio": "hooks/integrations",
    "tabelas": [],
    "rpcs": [],
@@ -11977,7 +12000,7 @@
    "hooks_exportados": [
     "useWhatsAppStatus"
    ],
-   "linhas": 332,
+   "linhas": 340,
    "dominio": "hooks/integrations",
    "tabelas": [
     "contacts",
@@ -12438,7 +12461,7 @@
    "hooks_exportados": [
     "useSupabaseRealtime"
    ],
-   "linhas": 295,
+   "linhas": 304,
    "dominio": "hooks/realtime",
    "tabelas": [],
    "rpcs": [],
@@ -12468,7 +12491,7 @@
    "hooks_exportados": [
     "useVisiblePolling"
    ],
-   "linhas": 51,
+   "linhas": 66,
    "dominio": "hooks/realtime",
    "tabelas": [],
    "rpcs": [],
@@ -12745,7 +12768,7 @@
    "hooks_exportados": [
     "useApplicableSLA"
    ],
-   "linhas": 146,
+   "linhas": 157,
    "dominio": "hooks/sla",
    "tabelas": [
     "sla_configurations",
@@ -13164,7 +13187,7 @@
    "hooks_exportados": [
     "useResolvedStorageUrl"
    ],
-   "linhas": 162,
+   "linhas": 165,
    "dominio": "hooks/storage",
    "tabelas": [],
    "rpcs": [],
@@ -13235,9 +13258,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "usado_por_arquivos": [
-    "src/hooks/system/useUserRole.ts"
+    "src/hooks/calls/useCallChannels.ts",
+    "src/hooks/inbox/useInboxScopePermissions.ts",
+    "src/hooks/system/useUserRole.ts",
+    "src/providers/QuarantineMonitorProvider.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -13523,7 +13549,7 @@
     "useFeatureFlag",
     "useFeatureFlags"
    ],
-   "linhas": 99,
+   "linhas": 101,
    "dominio": "hooks/system",
    "tabelas": [
     "feature_flags"
@@ -13815,7 +13841,7 @@
    "hooks_exportados": [
     "useNotifications"
    ],
-   "linhas": 288,
+   "linhas": 289,
    "dominio": "hooks/system",
    "tabelas": [
     "notifications"
@@ -13829,9 +13855,7 @@
     "useMemo",
     "useRef"
    ],
-   "canais_realtime": [
-    "notifications-changes"
-   ],
+   "canais_realtime": [],
    "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/mobile/MobileShell.tsx",
@@ -13848,7 +13872,7 @@
    "hooks_exportados": [
     "useNotificationSettings"
    ],
-   "linhas": 304,
+   "linhas": 300,
    "dominio": "hooks/system",
    "tabelas": [
     "user_settings"
@@ -14233,7 +14257,7 @@
    "hooks_exportados": [
     "useSupabaseConnectivity"
    ],
-   "linhas": 303,
+   "linhas": 311,
    "dominio": "hooks/system",
    "tabelas": [],
    "rpcs": [],
@@ -14347,7 +14371,7 @@
    "hooks_exportados": [
     "useUserRole"
    ],
-   "linhas": 144,
+   "linhas": 151,
    "dominio": "hooks/system",
    "tabelas": [],
    "rpcs": [
@@ -14394,14 +14418,14 @@
     "src/components/inbox/copilot/RadarLive.tsx",
     "src/components/inbox/copilot/SupervisorReviewCard.tsx"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/hooks/system/useUserSettings.ts",
    "hooks_exportados": [
     "useUserSettings"
    ],
-   "linhas": 355,
+   "linhas": 357,
    "dominio": "hooks/system",
    "tabelas": [
     "user_settings"
@@ -15421,7 +15445,7 @@
    "hooks_exportados": [
     "useOnboarding"
    ],
-   "linhas": 110,
+   "linhas": 106,
    "dominio": "hooks/ui",
    "tabelas": [
     "user_settings"

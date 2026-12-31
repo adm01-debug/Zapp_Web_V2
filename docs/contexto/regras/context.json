@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0a75caa78d0994733c5d88c27bce08238ed1045c",
+  "sha": "0f229f8d02eedc0daff5f7279a151108feb06973",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-31 17:21 UTC",
-  "files_total": 15670,
-  "code_files": 9066,
-  "code_lines": 1366278
+  "generated_at": "2026-12-31 20:51 UTC",
+  "files_total": 15680,
+  "code_files": 9076,
+  "code_lines": 1368161
  },
  "version": "1.3.2",
- "facts_hash": "3b119d6929340dac",
+ "facts_hash": "7f382f1a7864ec18",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -373,8 +373,8 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 3245,
-   ".tsx": 2783,
-   ".ts": 2379,
+   ".tsx": 2785,
+   ".ts": 2387,
    ".mjs": 526,
    ".py": 132,
    ".cjs": 19,
@@ -87637,7 +87637,7 @@
      "instance_auth_event_series",
      "ops_metrics"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -87669,7 +87669,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 74
+    "deps_count": 76
    },
    {
     "path": "*",
@@ -87728,7 +87728,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 189
+    "deps_count": 195
    },
    {
     "path": "/2fa",
@@ -87748,7 +87748,7 @@
      "mfa_consumir_codigo_backup",
      "mfa_gerar_codigos_backup"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "/auth",
@@ -87765,7 +87765,7 @@
     "rpc_transitive": [
      "clear_login_attempts"
     ],
-    "deps_count": 43
+    "deps_count": 45
    },
    {
     "path": "/auth/callback",
@@ -87774,7 +87774,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 6
+    "deps_count": 7
    },
    {
     "path": "/chat-popup/:contactId",
@@ -87806,7 +87806,7 @@
      "get_last_message_dates",
      "search_contacts"
     ],
-    "deps_count": 53
+    "deps_count": 55
    },
    {
     "path": "/forgot-password",
@@ -87823,7 +87823,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "/install",
@@ -87852,7 +87852,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 69
+    "deps_count": 71
    },
    {
     "path": "/queues/comparison",
@@ -87871,7 +87871,7 @@
     "rpc_transitive": [
      "get_inbox_contact_summaries"
     ],
-    "deps_count": 47
+    "deps_count": 49
    },
    {
     "path": "/reset-password",
@@ -87884,7 +87884,7 @@
      "mfa_consumir_codigo_backup",
      "mfa_gerar_codigos_backup"
     ],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "/sla",
@@ -87919,7 +87919,7 @@
      "sla_first_response_metrics",
      "user_has_permission"
     ],
-    "deps_count": 109
+    "deps_count": 111
    },
    {
     "path": "/sla/history",
@@ -87956,7 +87956,7 @@
      "search_contacts",
      "user_has_permission"
     ],
-    "deps_count": 101
+    "deps_count": 103
    },
    {
     "path": "/verify-email",
@@ -87965,7 +87965,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 7
+    "deps_count": 8
    }
   ],
   "edge_functions": [
@@ -91483,7 +91483,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2562,
+  "components_count": 2563,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92488,6 +92488,10 @@
    {
     "name": "useReconnectionLogs",
     "file": "src/hooks/connections/useReconnectionLogs.ts"
+   },
+   {
+    "name": "useContactFilterPresets",
+    "file": "src/hooks/contacts/useContactFilterPresets.ts"
    },
    {
     "name": "useContactSearchV2",
@@ -94526,6 +94530,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/components/auth/__tests__/ProtectedRoute.boot-falho.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx"
    },
    {
@@ -94910,8 +94918,8 @@
   },
   {
    "module": "e2e",
-   "files": 86,
-   "lines": 19976,
+   "files": 89,
+   "lines": 20477,
    "tables": [],
    "exports": [
     "auth-diagnostics.ts: AuthTargetError, AuthTarget, classifyAuthTarget, usesExternalHttpsServer, assertAuthenticatedTarget, AuthObservation",
@@ -94930,9 +94938,11 @@
     "mapa-mocks.ts: SUPABASE_HOST, Registro, fixtureMapbox, json, querObjetoUnico, mockAppShell",
     "onboarding-isolated.ts: withFreshOnboardingUser, test, gotoOnboardingContacts",
     "onboarding.ts: OVERLAY_ONBOARDING, TITULO_ONBOARDING, dispensarOnboarding",
+    "pedidos-inbox.ts: Pedido, Medicao, CONTATOS, mensagemNova, enderecoDe, Falha",
     "rede-fechada.ts: REDE_FECHADA, fecharRedeReal",
     "supabase-env.ts: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_STORAGE_KEY",
     "talkx-demo.ts: ESCRITA_NAO_PREVISTA, TalkXDemoData, RPCS_LEITURA_FIXTURE, FixtureVaziaError, loadDemoData, fixturesComDados",
+    "tempo-real-simulado.ts: EscutaTempoReal, simularTempoReal",
     "dados.ts: E2E_ARQUIVOS, caminhoObjeto, locatorObjeto",
     "tema.ts: TemaE2E, CONTRASTE_MINIMO, aplicarTema, contrasteNumerico, duracaoMaximaDeTransicao",
     "a11y-impactos.ts: ViolacaoA11y, filtrarViolacoesBloqueantes"
@@ -94943,7 +94953,7 @@
     "a11y-tarefas-dashboard.spec.ts: N-079 — E2E a11y: button-name e aria-progressbar-name em ?view=tasks e ?view=dashboard em 390 e 1280. Spec mockada (sessão falsa, app shell mockado, rede real bloqueada). O teste falha sem a correção (Y16: aria-label em botões e progressbar) e passa com ela (zero violações).",
     "a11y-telefonia.spec.ts: T84 — a11y: contraste e nome acessível na tela OCIOSA de Telefonia. Mesmo padrão deslogado/mockado de `e2e/a11y-contraste.spec.ts` e `e2e/telefonia.spec.ts` (sessão FALSA, backend mockado, SIP sem provedor via 503). Mede só a tela OCIOSA (KPIs, toolbar, teclado do painel de nova ligação e histórico …",
     "inbox-contraste.spec.ts: E100-2 · contraste do inbox, medido no NAVEGADOR REAL. O teste de a11y do banner (`EvolutionDisconnectBanner.a11y.test.tsx`) roda em jsdom, que nao tem layout e portanto nao calcula contraste — a regra `color-contrast` fica de fora por limitacao tecnica. Resultado: o banner era testado em tudo, meno …",
-    "rede-fechada.spec.ts: A sessão falsa nunca alcança a Supabase de produção (ver fixtures/rede-fechada.ts). Se alguém tirar a trava de `installFakeSession`, estes casos caem."
+    "pedidos-ao-abrir.spec.ts: Teto de pedidos ao abrir a caixa de entrada (1 login, 50 conversas, 1 aberta, 1º minuto). Em 22/12/2026 um único login levou o banco de 316 para 1.564 pedidos por minuto e ele caiu por 55 minutos. Este teste conta, com a rede simulada, o que a tela pede no primeiro minuto e falha acima do teto — que …"
    ],
    "deps": [
     "@playwright/test",
@@ -95013,6 +95023,7 @@
     "e2e/navegacao-modulos.spec.ts",
     "e2e/onboarding-dispensar.spec.ts",
     "e2e/onboarding-tour.spec.ts",
+    "e2e/pedidos-ao-abrir.spec.ts",
     "e2e/quarantine.d.ts",
     "e2e/quarantine.js",
     "e2e/quarantine.unit.mjs",
@@ -95044,10 +95055,9 @@
     "e2e/fixtures/mapa-mocks.ts",
     "e2e/fixtures/onboarding-isolated.ts",
     "e2e/fixtures/onboarding.ts",
+    "e2e/fixtures/pedidos-inbox.ts",
     "e2e/fixtures/rede-fechada.ts",
-    "e2e/fixtures/seed-files-tab.mjs",
-    "e2e/fixtures/seed-talk-me.sql",
-    "e2e/fixtures/seed-talkx-segment.sql"
+    "e2e/fixtures/seed-files-tab.mjs"
    ]
   },
   {
@@ -95295,7 +95305,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 368,
+   "lines": 369,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -95406,8 +95416,8 @@
   },
   {
    "module": "src/components",
-   "files": 2560,
-   "lines": 432173,
+   "files": 2561,
+   "lines": 432461,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -95757,8 +95767,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1241,
-   "lines": 195305,
+   "files": 1244,
+   "lines": 195938,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -96084,7 +96094,7 @@
   {
    "module": "src/integrations",
    "files": 6,
-   "lines": 501,
+   "lines": 503,
    "tables": [],
    "exports": [
     "client.ts: SUPABASE_ANON_KEY, GOOGLE_OAUTH_ENABLED, supabase, SupabaseClient",
@@ -96121,7 +96131,7 @@
   {
    "module": "src/lib",
    "files": 361,
-   "lines": 45571,
+   "lines": 45629,
    "tables": [
     "ai_suggestion_outcomes",
     "audit_logs",
@@ -96477,7 +96487,7 @@
   {
    "module": "src/providers",
    "files": 10,
-   "lines": 2841,
+   "lines": 2882,
    "tables": [],
    "exports": [
     "AppProviders.tsx: AppErrorBoundary, AppProviders",
@@ -96503,8 +96513,7 @@
     "src/App",
     "src/components",
     "src/hooks",
-    "src/lib",
-    "src/services"
+    "src/lib"
    ],
    "file_list": [
     "src/providers/AppProviders.tsx",
@@ -96567,8 +96576,8 @@
   },
   {
    "module": "src/services",
-   "files": 43,
-   "lines": 6395,
+   "files": 44,
+   "lines": 6493,
    "tables": [
     "ai_conversation_tags",
     "audit_logs",
@@ -96663,6 +96672,7 @@
     "src/services/__tests__/contact.service.enriched.test.ts",
     "src/services/__tests__/contact.service.legacy.test.ts",
     "src/services/__tests__/contact.service.notes-tolerante.test.ts",
+    "src/services/__tests__/contact.service.stats.test.ts",
     "src/services/__tests__/contactTrash.service.test.ts",
     "src/services/__tests__/evolution.service.test.ts",
     "src/services/__tests__/external-crm.service.test.ts",
@@ -96888,8 +96898,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 533,
-   "lines": 157520,
+   "files": 534,
+   "lines": 157713,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -97375,8 +97385,8 @@
   },
   {
    "module": "tests",
-   "files": 104,
-   "lines": 22681,
+   "files": 105,
+   "lines": 22749,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -97474,6 +97484,7 @@
     "tests/contracts/crm-sentiment-boundary.contract.test.ts",
     "tests/contracts/crm360-secao-ligada.contract.test.ts",
     "tests/contracts/departments-admin-management.contract.test.ts",
+    "tests/contracts/e20-token-instancia.contract.test.ts",
     "tests/contracts/e2e-reactions-cleanup-escopo.contract.test.ts",
     "tests/contracts/e65-prints.contract.test.ts",
     "tests/contracts/edge-validation-coverage.contract.test.ts",
@@ -97506,8 +97517,7 @@
     "tests/contracts/multiplix-dispatch-write-path.contract.test.ts",
     "tests/contracts/multiplix-dispatch.contract.test.ts",
     "tests/contracts/multiplix-docs.contract.test.ts",
-    "tests/contracts/multiplix-handoff-f100.contract.test.ts",
-    "tests/contracts/multiplix-permissoes-matrix.contract.test.ts"
+    "tests/contracts/multiplix-handoff-f100.contract.test.ts"
    ]
   }
  ],
@@ -97543,7 +97553,6 @@
    },
    "agent_stats": {
     "select": [
-     "src/hooks/analytics/useGoalNotifications.ts",
      "src/hooks/gamification/lerAgentStats.ts",
      "src/hooks/gamification/useAgentCelebrations.ts",
      "src/hooks/gamification/useAgentGamification.ts"
@@ -99300,7 +99309,6 @@
      "src/components/contacts/ContactNotes.tsx",
      "src/components/dashboard/GoalsConfigDialog.tsx",
      "src/components/dashboard/useSentimentData.ts",
-     "src/components/inbox/ChatPanel.tsx",
      "src/components/inbox/RealtimeCollaboration.tsx",
      "src/components/inbox/WhisperMode.tsx",
      "src/components/inbox/chat/MentionAutocomplete.tsx",
@@ -99316,7 +99324,6 @@
      "src/hooks/admin/useEntityVersions.ts",
      "src/hooks/admin/useSupervisorQueue.ts",
      "src/hooks/analytics/useAIUsageDashboard.ts",
-     "src/hooks/analytics/useGoalNotifications.ts",
      "src/hooks/analytics/useGoalsDashboard.ts",
      "src/hooks/auth/useSecureProfile.ts",
      "src/hooks/business/useClientWallet.ts",
@@ -99325,12 +99332,10 @@
      "src/hooks/business/useOnlineCapacity.ts",
      "src/hooks/business/useQueueAnalytics.ts",
      "src/hooks/business/useWarRoomData.ts",
-     "src/hooks/chat/useConversationActions.ts",
      "src/hooks/chat/useConversationAnalyses.ts",
      "src/hooks/chat/useConversationHistoryTimeline.ts",
      "src/hooks/chat/useMediaSenderProfiles.ts",
      "src/hooks/chat/useMessageReactions.ts",
-     "src/hooks/chat/useMessageSignature.ts",
      "src/hooks/chat/useScheduledMessages.ts",
      "src/hooks/chat/useWhisperMessagesMutation.ts",
      "src/hooks/copilot/useCopilotHelpRequests.ts",
@@ -99341,7 +99346,6 @@
      "src/hooks/crm/useContactConsentHistory.ts",
      "src/hooks/dashboard/useDashboardStats.ts",
      "src/hooks/dashboard/useRecentConversationEvents.ts",
-     "src/hooks/gamification/useAgentCelebrations.ts",
      "src/hooks/gamification/useAgentGamification.ts",
      "src/hooks/inbox/useConnectionAuditLogs.ts",
      "src/hooks/inbox/useMentionableProfiles.ts",
@@ -99574,6 +99578,9 @@
     "delete": [
      "src/hooks/chat/useSavedFilters.ts",
      "src/hooks/inbox/useInboxFilterPresets.ts"
+    ],
+    "ref": [
+     "src/hooks/contacts/useContactFilterPresets.ts"
     ]
    },
    "scheduled_messages": {
@@ -100059,7 +100066,6 @@
      "src/components/admin/VisibilityGrantsManager.tsx",
      "src/components/admin/useAdminData.ts",
      "src/components/agents/ConfigurePermissionsDialog.tsx",
-     "src/hooks/calls/useCallChannels.ts",
      "src/hooks/system/usePermissions.ts",
      "src/pages/admin/loadRolesWithProfiles.ts",
      "src/services/role.service.ts",
@@ -100103,9 +100109,6 @@
    "user_settings": {
     "select": [
      "src/components/onboarding/checklistSteps.ts",
-     "src/hooks/system/useNotificationSettings.ts",
-     "src/hooks/system/useUserSettings.ts",
-     "src/hooks/ui/useOnboarding.ts",
      "src/hooks/ui/useOnboardingChecklist.ts",
      "src/lib/configuracoesDoUsuario.ts",
      "supabase/functions/sentiment-alert/index.ts"
@@ -101588,25 +101591,11 @@
    "user_settings": [
     "browser_notifications_enabled",
     "business_hours_enabled",
-    "goal_sound_type",
-    "mention_sound_enabled",
-    "mention_sound_type",
-    "message_sound_type",
-    "new_message_sound_enabled",
-    "onboarding_completed",
-    "quiet_hours_enabled",
-    "quiet_hours_end",
-    "quiet_hours_start",
     "sentiment_alert_enabled",
     "sentiment_alert_threshold",
     "sentiment_consecutive_count",
-    "sla_breach_sound_enabled",
-    "sla_sound_type",
     "sound_enabled",
-    "sound_volume",
     "theme",
-    "transcription_notification_enabled",
-    "transcription_sound_type",
     "user_id"
    ],
    "warroom_alerts": [
@@ -102275,6 +102264,12 @@
    ],
    "MEDIA_EGRESS_ALLOWED_ORIGINS": [
     "supabase/functions/_shared/__tests__/media-egress.test.ts"
+   ],
+   "MEDICAO_SAIDA": [
+    "e2e/pedidos-ao-abrir.spec.ts"
+   ],
+   "MEDICAO_SEM_TETO": [
+    "e2e/pedidos-ao-abrir.spec.ts"
    ],
    "MESSAGING_MEDIA_MAX_BYTES": [
     "supabase/functions/_shared/messaging/media.ts"
@@ -104435,9 +104430,6 @@
    "monitoring-status-${Math.random().toString(36).slice(2)}": [
     "src/components/monitoring/hooks/useEvolutionMonitoring.ts"
    ],
-   "notifications-changes": [
-    "src/hooks/system/useNotifications.ts"
-   ],
    "smoke-messages": [
     "src/__tests__/smoke.test.ts"
    ],
@@ -104632,10 +104624,6 @@
    },
    {
     "file": "src/hooks/sticker-picker/__tests__/useStickerPicker.recentes.test.tsx",
-    "count": 1
-   },
-   {
-    "file": "src/hooks/storage/useResolvedStorageUrl.ts",
     "count": 1
    },
    {
@@ -112951,6 +112939,10 @@
     "msg": " className="
    },
    {
+    "file": "src/components/contacts/FilterPresets.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/contacts/TrocarResponsavelDialog.tsx",
     "msg": ">\n        <p className="
    },
@@ -115513,6 +115505,14 @@
    {
     "file": "src/hooks/communication/useVoiceAgent.ts",
     "msg": "Não foi possível obter token de transcrição. Verifique a configuração da ElevenLabs."
+   },
+   {
+    "file": "src/hooks/contacts/useContactFilterPresets.ts",
+    "msg": "Não foi possível guardar seus filtros na conta. Eles continuam neste navegador."
+   },
+   {
+    "file": "src/hooks/contacts/useContactFilterPresets.ts",
+    "msg": "Usuário não autenticado"
    },
    {
     "file": "src/hooks/copilot/useABTest.ts",
@@ -124324,6 +124324,10 @@
    },
    {
     "file": "src/hooks/system/useUserRole.ts",
+    "text": "Mesma regra do boot: falha não é refeita por componente montado (ver useAppBootstrap)."
+   },
+   {
+    "file": "src/hooks/system/useUserRole.ts",
     "text": "liberou (admin/supervisor). A concessao e a MESMA regra do"
    },
    {
@@ -125049,6 +125053,10 @@
    {
     "file": "src/lib/storageSignedUrlBatch.ts",
     "text": "Caminho que o servidor não devolveu não pode deixar quem pediu esperando para sempre."
+   },
+   {
+    "file": "src/lib/storageSignedUrlBatch.ts",
+    "text": "Não pode ser o endereço inteiro: a renovação chega por `/object/sign/...` e precisa alcançar"
    },
    {
     "file": "src/lib/storage_object_reference.ts",
@@ -141857,6 +141865,11 @@
     "value": "'is_deleted.is.null,is_deleted.eq.false'"
    },
    {
+    "file": "src/hooks/chat/useConversationActions.ts",
+    "name": "VALIDADE_MS",
+    "value": "5"
+   },
+   {
     "file": "src/hooks/chat/useConversationHistoryTimeline.ts",
     "name": "NOTA_MAX",
     "value": "120"
@@ -142005,6 +142018,11 @@
     "file": "src/hooks/connections/useReconnectionLogs.ts",
     "name": "LIMITE_DE_RELIGAMENTOS",
     "value": "50"
+   },
+   {
+    "file": "src/hooks/contacts/useContactFilterPresets.ts",
+    "name": "CONTACT_FILTERS_ENTITY",
+    "value": "'contact_filters'"
    },
    {
     "file": "src/hooks/contacts/useContactSearchV2.ts",
@@ -142760,6 +142778,11 @@
     "file": "src/hooks/realtime/useSupabaseRealtime.ts",
     "name": "RECONNECT_THROTTLE_MS",
     "value": "5"
+   },
+   {
+    "file": "src/hooks/realtime/useSupabaseRealtime.ts",
+    "name": "HIDDEN_REVALIDATE_AFTER_MS",
+    "value": "60"
    },
    {
     "file": "src/hooks/security/useAuditLogDashboard.ts",
@@ -144104,7 +144127,12 @@
    {
     "file": "src/providers/AppProviders.tsx",
     "name": "MAX_RETRIES",
-    "value": "3"
+    "value": "5"
+   },
+   {
+    "file": "src/providers/AppProviders.tsx",
+    "name": "RECUPERADO_APOS_MS",
+    "value": "60"
    },
    {
     "file": "src/providers/CallSessionProvider.tsx",
@@ -157477,6 +157505,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/system/useUserRole.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/talkx/useTalkxAi.ts",
     "field": "status",
     "value": "number",
@@ -163827,12 +163861,6 @@
     "body": "const primaryIdx = contacts.findIndex((c) => c.id === primaryId); const init = {} as Record<FieldKey, number>; FIELDS.forEach((f) => { if (primaryIdx >= 0 && valueOf(contacts[primaryIdx], f.key) !== '') { init[f.key] = primaryIdx; return; } const idx = contacts.findIndex((c) => valueOf(c, f.key) !== ''); init[f.key] = idx >= 0 ? idx : Math.max(primaryIdx, 0); }); return init;"
    },
    {
-    "file": "src/components/contacts/FilterPresets.tsx",
-    "name": "hasValidType",
-    "params": "p: FilterPreset",
-    "body": "p.filters.type === undefined || VALID_TAB_TYPES.has(p.filters.type);"
-   },
-   {
     "file": "src/components/contacts/contactPermissions.ts",
     "name": "canDeleteContact",
     "params": "contact: Pick<Contact, 'can_delete'>",
@@ -165799,6 +165827,10 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/hooks/chat/useConversationActions.ts",
+    "line": "const VALIDADE_MS = 5 * 60 * 1000;"
+   },
+   {
     "file": "src/hooks/chat/useMediaSenderProfiles.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
@@ -165997,6 +166029,10 @@
    {
     "file": "src/hooks/settings/useAIProviderCredentialAlert.ts",
     "line": "refetchInterval: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/sla/useApplicableSLA.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/hooks/sla/useSLANotifications.ts",
@@ -168893,6 +168929,14 @@
    {
     "file": "e2e/onboarding-tour.spec.ts",
     "name": "é um diálogo, fecha no Escape, não volta em navegador novo e libera o clique"
+   },
+   {
+    "file": "e2e/pedidos-ao-abrir.spec.ts",
+    "name": "Pedidos ao abrir a caixa de entrada"
+   },
+   {
+    "file": "e2e/pedidos-ao-abrir.spec.ts",
+    "name": "1 login, 50 conversas, 1 aberta, 1 minuto (${cenario})"
    },
    {
     "file": "e2e/quick-controls-volume.spec.ts",
@@ -174769,6 +174813,14 @@
    {
     "file": "src/components/auth/__tests__/ProtectedRoute.acesso-negado.test.tsx",
     "name": "falha ao carregar papeis não vira acesso negado nem auditoria falsa"
+   },
+   {
+    "file": "src/components/auth/__tests__/ProtectedRoute.boot-falho.test.tsx",
+    "name": "ProtectedRoute com o boot falhando"
+   },
+   {
+    "file": "src/components/auth/__tests__/ProtectedRoute.boot-falho.test.tsx",
+    "name": "%s: monta a tela uma vez em 1 minuto"
    },
    {
     "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
@@ -181796,23 +181848,31 @@
    },
    {
     "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
-    "name": "FilterPresets — presets inválidos saem no load (etapas 33 e 83)"
+    "name": "FilterPresets — guardados na conta (CT-018)"
    },
    {
     "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
-    "name": "remove preset com tipo extinto ou malformado, regrava e avisa"
+    "name": "lista os filtros da conta e aplica ao clicar"
    },
    {
     "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
-    "name": "não regrava nem avisa quando todos os presets são válidos"
+    "name": "não mostra filtro com tipo de contato extinto nem malformado, e não o apaga"
    },
    {
     "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
-    "name": "JSON corrompido não quebra a barra"
+    "name": "salva o filtro atual na conta"
    },
    {
     "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
-    "name": "aplica o preset salvo ao clicar nele"
+    "name": "se gravar falhar, avisa e mantém o nome digitado"
+   },
+   {
+    "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
+    "name": "mostra o erro quando a conta não responde, em vez de "
+   },
+   {
+    "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
+    "name": "exclui da conta"
    },
    {
     "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
@@ -181836,11 +181896,35 @@
    },
    {
     "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
-    "name": "define um único padrão e o aplica ao abrir a lista"
+    "name": "troca o padrão, remove o padrão e não aplica nada por conta própria no meio do uso"
    },
    {
     "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
-    "name": "preset já marcado como padrão é aplicado sem clique"
+    "name": "o padrão é aplicado sozinho ao abrir, menos quando já há filtro escolhido"
+   },
+   {
+    "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
+    "name": "FilterPresets — filtros que ainda estavam no navegador"
+   },
+   {
+    "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
+    "name": "sobem para a conta com o mesmo id, saem do navegador, e o padrão vale já na primeira abertura"
+   },
+   {
+    "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
+    "name": "não tiram o padrão que a conta já tem"
+   },
+   {
+    "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
+    "name": "se o envio falhar, continuam no navegador"
+   },
+   {
+    "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
+    "name": "se a conta não responder, nada sai do navegador"
+   },
+   {
+    "file": "src/components/contacts/__tests__/FilterPresets.test.tsx",
+    "name": "descarta e avisa só o que é inválido; JSON corrompido não quebra a barra"
    },
    {
     "file": "src/components/contacts/__tests__/contactDisplay.test.ts",
@@ -222620,7 +222704,7 @@
    },
    {
     "file": "src/hooks/__tests__/useNotificationSettings.test.tsx",
-    "name": "pede a coluna sound_volume no select"
+    "name": "lê a linha inteira, com sound_volume"
    },
    {
     "file": "src/hooks/__tests__/useNotificationSettings.test.tsx",
@@ -222672,7 +222756,7 @@
    },
    {
     "file": "src/hooks/__tests__/useNotificationSettings.test.tsx",
-    "name": "pede as tres colunas no select"
+    "name": "lê a linha inteira, com as três colunas"
    },
    {
     "file": "src/hooks/__tests__/useNotificationSettings.test.tsx",
@@ -225472,6 +225556,10 @@
    },
    {
     "file": "src/hooks/__tests__/useVisiblePolling.test.tsx",
+    "name": "voltar para a aba antes do intervalo só retoma o que falta dele"
+   },
+   {
+    "file": "src/hooks/__tests__/useVisiblePolling.test.tsx",
     "name": "does not start offline and recovers on the online event"
    },
    {
@@ -227097,6 +227185,26 @@
    {
     "file": "src/hooks/auth/__tests__/useAuth.aviso-dispositivo.test.tsx",
     "name": "extrai o session_id do JWT e ignora token malformado"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.eventos-repetidos.test.tsx",
+    "name": "AuthProvider — evento de sessão repetido"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.eventos-repetidos.test.tsx",
+    "name": "10 voltas de aba: mesmo objeto de usuário e uma leitura de perfil"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.eventos-repetidos.test.tsx",
+    "name": "usuário alterado (metadados) e token novo passam adiante"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.eventos-repetidos.test.tsx",
+    "name": "refreshProfile lê de novo: quem acabou de gravar não recebe o valor antigo"
+   },
+   {
+    "file": "src/hooks/auth/__tests__/useAuth.eventos-repetidos.test.tsx",
+    "name": "sair e entrar com outra pessoa não reaproveita o perfil"
    },
    {
     "file": "src/hooks/auth/__tests__/useAuth.fila-offline-logout.test.tsx",
@@ -228747,6 +228855,22 @@
     "name": "a chave de invalidacao e a mesma usada pela etapa 45"
    },
    {
+    "file": "src/hooks/chat/__tests__/useConversationActions.leitura-unica.test.ts",
+    "name": "useConversationActions — uma leitura para todas as instâncias"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useConversationActions.leitura-unica.test.ts",
+    "name": "5 instâncias consultam cada tabela uma vez e não vão ao servidor pelo usuário"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useConversationActions.leitura-unica.test.ts",
+    "name": "favoritar aparece nas outras instâncias e em quem monta depois, sem leitura velha"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useConversationActions.leitura-unica.test.ts",
+    "name": "outro usuário na mesma máquina não recebe os favoritos guardados do anterior"
+   },
+   {
     "file": "src/hooks/chat/__tests__/useConversationActions.reopen.test.ts",
     "name": "useConversationActions — reopenConversation"
    },
@@ -229093,6 +229217,10 @@
    {
     "file": "src/hooks/chat/__tests__/useConversationPanelInvalidation.test.tsx",
     "name": "mensagem ao vivo em useMessages invalida o painel uma vez por janela"
+   },
+   {
+    "file": "src/hooks/chat/__tests__/useConversationPanelInvalidation.test.tsx",
+    "name": "recibo (status/is_read) de mensagem já carregada não refaz o painel; edição refaz"
    },
    {
     "file": "src/hooks/chat/__tests__/useConversationPanelInvalidation.test.tsx",
@@ -235140,6 +235268,10 @@
    },
    {
     "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+    "name": "com a matriz na carga inicial decide sem consultar permissão por permissão"
+   },
+   {
+    "file": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
     "name": "só inbox.view_department: departamento sim, todos não"
    },
    {
@@ -239600,6 +239732,10 @@
    },
    {
     "file": "src/hooks/realtime/__tests__/useSupabaseRealtime.reconexao.test.tsx",
+    "name": "alternar de aba por segundos nao revalida; voltar depois de 60 s sim"
+   },
+   {
+    "file": "src/hooks/realtime/__tests__/useSupabaseRealtime.reconexao.test.tsx",
     "name": "colapsa dois canais com o mesmo callback no mesmo gatilho"
    },
    {
@@ -239913,6 +240049,14 @@
    {
     "file": "src/hooks/sla/__tests__/slaFirstResponse.paridade-rpc.test.ts",
     "name": "a migration mais recente da RPC inclui a violacao no denominador"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/useApplicableSLA.test.tsx",
+    "name": "useApplicableSLA — uma leitura para a lista inteira"
+   },
+   {
+    "file": "src/hooks/sla/__tests__/useApplicableSLA.test.tsx",
+    "name": "20 linhas com contatos diferentes: 1 pedido de regras, 1 de padrão, prazo de cada uma"
    },
    {
     "file": "src/hooks/sla/__tests__/useApplicableSLA.test.tsx",
@@ -241409,6 +241553,10 @@
    {
     "file": "src/hooks/system/__tests__/useSupabaseConnectivity.test.ts",
     "name": "pausa o ciclo com a aba oculta e sonda de novo ao voltar"
+   },
+   {
+    "file": "src/hooks/system/__tests__/useSupabaseConnectivity.test.ts",
+    "name": "voltar para a aba antes do heartbeat não sonda; o heartbeat segue no horário"
    },
    {
     "file": "src/hooks/system/__tests__/useSupabaseConnectivity.test.ts",
@@ -253472,6 +253620,14 @@
    },
    {
     "file": "src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx",
+    "name": "AppProviders — erro que volta depois de cada recuperação não vira laço"
+   },
+   {
+    "file": "src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx",
+    "name": "em 5 minutos remonta poucas vezes e entrega a tela de recarregar"
+   },
+   {
+    "file": "src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx",
     "name": "AppErrorBoundary — boundary externo acima do AppProviders"
    },
    {
@@ -254141,6 +254297,18 @@
    {
     "file": "src/services/__tests__/contact.service.notes-tolerante.test.ts",
     "name": "addNote com isPinned:true envia is_pinned: true (depois da migration)"
+   },
+   {
+    "file": "src/services/__tests__/contact.service.stats.test.ts",
+    "name": "ContactService.fetchStats — contagens em 4 pedidos"
+   },
+   {
+    "file": "src/services/__tests__/contact.service.stats.test.ts",
+    "name": "totais, variação de 30 dias e tempo de resposta iguais aos das contagens separadas"
+   },
+   {
+    "file": "src/services/__tests__/contact.service.stats.test.ts",
+    "name": "resposta cortada pelo teto do banco volta às contagens exatas"
    },
    {
     "file": "src/services/__tests__/contactTrash.service.test.ts",
@@ -257065,6 +257233,26 @@
    {
     "file": "supabase/functions/_shared/__tests__/dlq-backoff-compartilhado.test.ts",
     "name": "SL-054: os dois motores usam a MESMA conta de backoff do kernel"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts",
+    "name": "E20: foto de perfil da segunda conexão usa o token dela"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts",
+    "name": "E20: avatares em lote da segunda conexão usam o token dela"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts",
+    "name": "E20: avatares em lote sem token no Vault não vão à rede com a key global"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts",
+    "name": "E20: mídia recebida na segunda conexão é baixada com o token dela"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts",
+    "name": "E20: mídia sem token no Vault não vai à rede com a key global"
    },
    {
     "file": "supabase/functions/_shared/__tests__/edge-boot.test.ts",
@@ -271027,6 +271215,14 @@
     "name": "mantem o teste executavel registrado no db-guard"
    },
    {
+    "file": "tests/contracts/e20-token-instancia.contract.test.ts",
+    "name": "E20: token da instância em toda rota de instância da Evolution"
+   },
+   {
+    "file": "tests/contracts/e20-token-instancia.contract.test.ts",
+    "name": "${arquivo} — nenhuma rota de instância sem token"
+   },
+   {
     "file": "tests/contracts/e2e-reactions-cleanup-escopo.contract.test.ts",
     "name": "cleanupE2EReactions — escopo do DELETE (R2-INF-006)"
    },
@@ -273207,10 +273403,6 @@
     "call": "invoke("
    },
    {
-    "file": "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts",
-    "call": "invoke("
-   },
-   {
     "file": "src/hooks/inbox/useObjectionDetector.ts",
     "call": "invoke("
    },
@@ -273272,10 +273464,6 @@
    },
    {
     "file": "src/hooks/integrations/useTalkXReportEmail.ts",
-    "call": "invoke("
-   },
-   {
-    "file": "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
     "call": "invoke("
    },
    {
@@ -305236,6 +305424,7 @@
       "compara:src/features/talk-me/TalkMeView.tsx",
       "compara:src/hooks/delivery/useUnconfirmedMessages.ts",
       "compara:src/hooks/system/useAppBootstrap.ts",
+      "compara:src/hooks/system/useUserRole.ts",
       "compara:src/pages/SSOCallback.tsx",
       "compara:src/pages/TwoFactorAuth.tsx",
       "compara:src/pages/VerifyEmail.tsx",
@@ -333682,6 +333871,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/components/auth/__tests__/ProtectedRoute.boot-falho.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx"
    },
    {
@@ -336657,13 +336850,6 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/sticker-picker/__tests__/useStickerPicker.recentes.test.tsx"
-    ]
-   },
-   {
-    "kind": "dinâmico",
-    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
-     "src/hooks/storage/useResolvedStorageUrl.ts"
     ]
    },
    {
@@ -348664,6 +348850,42 @@
     "é um diálogo, fecha no Escape, não volta em navegador novo e libera o clique"
    ]
   },
+  "e2e/pedidos-ao-abrir.spec.ts": {
+   "path": "e2e/pedidos-ao-abrir.spec.ts",
+   "lines": 136,
+   "is_test": true,
+   "env": [
+    "MEDICAO_SAIDA",
+    "MEDICAO_SEM_TETO"
+   ],
+   "params": [
+    {
+     "name": "TETO_AO_ABRIR",
+     "value": "60"
+    },
+    {
+     "name": "TETO_DE_ENDERECOS",
+     "value": "64"
+    },
+    {
+     "name": "JANELA_MS",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "10 idas e vindas em ~40 s (WhatsApp, planilha, Zapp): cada volta não pode refazer a abertura."
+   ],
+   "doc": "Teto de pedidos ao abrir a caixa de entrada (1 login, 50 conversas, 1 aberta, 1º minuto). Em 22/12/2026 um único login levou o banco de 316 para 1.564 pedidos por minuto e ele caiu por 55 minutos. Este teste conta, com a rede simulada, o que a tela pede no primeiro minuto e falha acima do teto — que …",
+   "temporal": [
+    "await expect(lista.first()).toBeVisible({ timeout: 90_000 });",
+    "await expect(page.getByTestId('contact-panel')).toBeVisible({ timeout: 60_000 });",
+    "else await expect.poll(() => medicao.cargasDaPagina, { timeout: 90_000 }).toBeGreaterThan(0);"
+   ],
+   "tests": [
+    "Pedidos ao abrir a caixa de entrada",
+    "1 login, 50 conversas, 1 aberta, 1 minuto (${cenario})"
+   ]
+  },
   "e2e/quarantine.d.ts": {
    "path": "e2e/quarantine.d.ts",
    "lines": 2,
@@ -349519,6 +349741,38 @@
     "{ timeout = 12_000 }: { timeout?: number } = {},"
    ]
   },
+  "e2e/fixtures/pedidos-inbox.ts": {
+   "path": "e2e/fixtures/pedidos-inbox.ts",
+   "lines": 311,
+   "exports": [
+    "interface Pedido",
+    "interface Medicao",
+    "const CONTATOS",
+    "function mensagemNova",
+    "function enderecoDe",
+    "type Falha",
+    "function prepararMedicao",
+    "function picoEm10s",
+    "function porEndereco"
+   ],
+   "enums": [
+    {
+     "name": "Falha",
+     "values": "boot | banco | token-recusado | sem-sessao"
+    }
+   ],
+   "params": [
+    {
+     "name": "TOTAL_CONVERSAS",
+     "value": "50"
+    },
+    {
+     "name": "FALHA_APOS_MS",
+     "value": "1"
+    }
+   ],
+   "doc": "Backend simulado da caixa de entrada para MEDIR quantos pedidos a tela faz ao abrir. Um login, 50 conversas com foto em bucket privado, atendentes, reações e tempo real respondendo como o servidor (Phoenix). Nada sai da máquina: todo pedido ao host da Supabase é atendido aqui e registrado, um a um, …"
+  },
   "e2e/fixtures/rede-fechada.ts": {
    "path": "e2e/fixtures/rede-fechada.ts",
    "lines": 42,
@@ -349662,6 +349916,14 @@
    ],
    "temporal": [
     "expires_in: 3600,"
+   ]
+  },
+  "e2e/fixtures/tempo-real-simulado.ts": {
+   "path": "e2e/fixtures/tempo-real-simulado.ts",
+   "lines": 54,
+   "exports": [
+    "interface EscutaTempoReal",
+    "function simularTempoReal"
    ]
   },
   "e2e/fixtures/arquivos-local/dados.ts": {
@@ -361006,7 +361268,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 230,
+   "lines": 231,
    "exports": [
     "default App"
    ],
@@ -364676,7 +364938,7 @@
   },
   "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx": {
    "path": "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
-   "lines": 111,
+   "lines": 113,
    "is_test": true,
    "errors": [
     "rede caiu"
@@ -364980,6 +365242,25 @@
     "sem a permissão exigida também explica e registra",
     "o fallback do chamador continua mandando: nada de redirecionar nem registrar",
     "falha ao carregar papeis não vira acesso negado nem auditoria falsa"
+   ]
+  },
+  "src/components/auth/__tests__/ProtectedRoute.boot-falho.test.tsx": {
+   "path": "src/components/auth/__tests__/ProtectedRoute.boot-falho.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "errors": [
+    "banco fora"
+   ],
+   "guards": [
+    "ProtectedRoute"
+   ],
+   "rule_comments": [
+    "* Boot que falha não pode virar laço: `useUserRole` é usado pela rota E por dezenas de"
+   ],
+   "doc": "Boot que falha não pode virar laço: `useUserRole` é usado pela rota E por dezenas de componentes dentro dela. Se a montagem de um filho refaz a consulta que falhou, a rota volta para \"Verificando acesso\", desmonta a tela, monta de novo e pede tudo outra vez.",
+   "tests": [
+    "ProtectedRoute com o boot falhando",
+    "%s: monta a tela uma vez em 1 minuto"
    ]
   },
   "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx": {
@@ -370790,17 +371071,13 @@
   },
   "src/components/contacts/FilterPresets.tsx": {
    "path": "src/components/contacts/FilterPresets.tsx",
-   "lines": 301,
+   "lines": 241,
    "exports": [
     "interface FilterPreset",
     "function FilterPresets"
    ],
-   "calc_fns": [
-    {
-     "name": "hasValidType",
-     "params": "p: FilterPreset",
-     "body": "p.filters.type === undefined || VALID_TAB_TYPES.has(p.filters.type);"
-    }
+   "errors": [
+    " className="
    ]
   },
   "src/components/contacts/HighlightText.tsx": {
@@ -371712,7 +371989,7 @@
   },
   "src/components/contacts/__tests__/ContactMergePermission.test.tsx": {
    "path": "src/components/contacts/__tests__/ContactMergePermission.test.tsx",
-   "lines": 124,
+   "lines": 127,
    "is_test": true,
    "rule_comments": [
     "o mesmo predicado que o banco usa — nenhuma regra nova é calculada no cliente.",
@@ -372128,21 +372405,43 @@
   },
   "src/components/contacts/__tests__/FilterPresets.test.tsx": {
    "path": "src/components/contacts/__tests__/FilterPresets.test.tsx",
-   "lines": 157,
+   "lines": 285,
    "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(",
+    ");\n    expect(localStorage.getItem(LOCAL_KEY)).not.toBeNull();\n    expect(db.rows).toHaveLength(0);\n  });\n\n  it("
+   ],
+   "params": [
+    {
+     "name": "ID_A",
+     "value": "'aaaaaaaa-0000-4000-8000-000000000001'"
+    },
+    {
+     "name": "ID_B",
+     "value": "'bbbbbbbb-0000-4000-8000-000000000002'"
+    }
+   ],
    "tests": [
-    "FilterPresets — presets inválidos saem no load (etapas 33 e 83)",
-    "remove preset com tipo extinto ou malformado, regrava e avisa",
-    "não regrava nem avisa quando todos os presets são válidos",
-    "JSON corrompido não quebra a barra",
-    "aplica o preset salvo ao clicar nele",
+    "FilterPresets — guardados na conta (CT-018)",
+    "lista os filtros da conta e aplica ao clicar",
+    "não mostra filtro com tipo de contato extinto nem malformado, e não o apaga",
+    "salva o filtro atual na conta",
+    "se gravar falhar, avisa e mantém o nome digitado",
+    "mostra o erro quando a conta não responde, em vez de ",
+    "exclui da conta",
     "FilterPresets — renomear, atualizar e padrão (CT-018)",
     "renomeia sem mexer nos filtros",
     "renomear para vazio não apaga o nome antigo",
     "atualiza os filtros do preset com os que estão aplicados agora",
     "sem filtro ativo a opção de atualizar fica desabilitada",
-    "define um único padrão e o aplica ao abrir a lista",
-    "preset já marcado como padrão é aplicado sem clique"
+    "troca o padrão, remove o padrão e não aplica nada por conta própria no meio do uso",
+    "o padrão é aplicado sozinho ao abrir, menos quando já há filtro escolhido",
+    "FilterPresets — filtros que ainda estavam no navegador",
+    "sobem para a conta com o mesmo id, saem do navegador, e o padrão vale já na primeira abertura",
+    "não tiram o padrão que a conta já tem",
+    "se o envio falhar, continuam no navegador",
+    "se a conta não responder, nada sai do navegador",
+    "descarta e avisa só o que é inválido; JSON corrompido não quebra a barra"
    ]
   },
   "src/components/contacts/__tests__/contactDeleteFixtures.tsx": {
@@ -376545,7 +376844,7 @@
   },
   "src/components/gamification/__tests__/AchievementToast.test.tsx": {
    "path": "src/components/gamification/__tests__/AchievementToast.test.tsx",
-   "lines": 248,
+   "lines": 253,
    "is_test": true,
    "temporal": [
     "{ timeout: 1500 },"
@@ -377368,7 +377667,7 @@
   },
   "src/components/inbox/BulkActionsToolbar.tsx": {
    "path": "src/components/inbox/BulkActionsToolbar.tsx",
-   "lines": 160,
+   "lines": 163,
    "exports": [
     "function BulkActionsToolbar"
    ],
@@ -377401,22 +377700,10 @@
   },
   "src/components/inbox/ChatPanel.tsx": {
    "path": "src/components/inbox/ChatPanel.tsx",
-   "lines": 606,
+   "lines": 610,
    "exports": [
     "function ChatPanel"
    ],
-   "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "profiles": [
-     "name",
-     "user_id"
-    ]
-   },
    "storage": [
     "whatsapp-media"
    ],
@@ -377846,7 +378133,7 @@
   },
   "src/components/inbox/InboxFilters.tsx": {
    "path": "src/components/inbox/InboxFilters.tsx",
-   "lines": 323,
+   "lines": 330,
    "exports": [
     "interface InboxSavedFiltersIntegration",
     "interface InboxFiltersState",
@@ -379023,7 +379310,7 @@
   },
   "src/components/inbox/useChatMediaSending.ts": {
    "path": "src/components/inbox/useChatMediaSending.ts",
-   "lines": 215,
+   "lines": 224,
    "exports": [
     "function useChatMediaSending"
    ],
@@ -383568,7 +383855,7 @@
   },
   "src/components/inbox/chat/MentionAutocomplete.tsx": {
    "path": "src/components/inbox/chat/MentionAutocomplete.tsx",
-   "lines": 147,
+   "lines": 151,
    "exports": [
     "function MentionAutocomplete"
    ],
@@ -384448,7 +384735,7 @@
   },
   "src/components/inbox/chat/__tests__/ChatInputArea.trava-manutencao-e02.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/ChatInputArea.trava-manutencao-e02.test.tsx",
-   "lines": 168,
+   "lines": 172,
    "is_test": true,
    "doc": "E02 — trava honesta do compositor durante a janela de manutenção do WhatsApp. Antes: o agente digitava, apertava Enter e a mensagem não saía sem explicação (só a edge sabia da janela). Aqui o `ChatInputArea` é o REAL: a edge `evolution-api/maintenance-status` é a única fronteira mockada.",
    "tests": [
@@ -386489,7 +386776,7 @@
   },
   "src/components/inbox/contact-details/SlaTimelineSection.tsx": {
    "path": "src/components/inbox/contact-details/SlaTimelineSection.tsx",
-   "lines": 418,
+   "lines": 435,
    "exports": [
     "function SlaTimelineSection"
    ],
@@ -386582,7 +386869,7 @@
   },
   "src/components/inbox/contact-details/WhatsAppStatusSection.tsx": {
    "path": "src/components/inbox/contact-details/WhatsAppStatusSection.tsx",
-   "lines": 147,
+   "lines": 148,
    "exports": [
     "function WhatsAppStatusSection"
    ]
@@ -389044,7 +389331,7 @@
   },
   "src/components/inbox/stickers/__tests__/StickerGrid.resolucao.test.tsx": {
    "path": "src/components/inbox/stickers/__tests__/StickerGrid.resolucao.test.tsx",
-   "lines": 179,
+   "lines": 183,
    "is_test": true,
    "errors": [
     "confirmacao de exclusao sem miniatura"
@@ -389172,7 +389459,7 @@
   },
   "src/components/inbox/tabs/AudioPlayButton.tsx": {
    "path": "src/components/inbox/tabs/AudioPlayButton.tsx",
-   "lines": 262,
+   "lines": 265,
    "exports": [
     "function AudioPlayButton"
    ],
@@ -389792,10 +390079,15 @@
   },
   "src/components/inbox/tabs/__tests__/AudioPlayButton.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/AudioPlayButton.test.tsx",
-   "lines": 559,
+   "lines": 631,
    "is_test": true,
    "rule_comments": [
-    "ciclo de vida (metadados, fim, erro) e respeita a regra do navegador de não reemitir"
+    "ciclo de vida (metadados, fim, erro) e respeita a regra do navegador de não reemitir",
+    "O store de \"um áudio por vez\" também é do módulo: a intenção do caso anterior não pode",
+    "Espera o toque DESTE clique: o de um cartão vizinho já tocando não pode servir."
+   ],
+   "temporal": [
+    "{ timeout: 3000 },"
    ],
    "tests": [
     "AudioPlayButton (A02/D03/D04)",
@@ -389952,7 +390244,7 @@
   },
   "src/components/inbox/tabs/__tests__/FileThumb.pdf.integration.test.tsx": {
    "path": "src/components/inbox/tabs/__tests__/FileThumb.pdf.integration.test.tsx",
-   "lines": 312,
+   "lines": 316,
    "is_test": true,
    "params": [
     {
@@ -409939,7 +410231,7 @@
   },
   "src/components/team-chat/useTeamChatPanel.ts": {
    "path": "src/components/team-chat/useTeamChatPanel.ts",
-   "lines": 567,
+   "lines": 569,
    "exports": [
     "function resolveAudioUploadFormat",
     "function useTeamChatPanel"
@@ -415190,7 +415482,7 @@
   },
   "src/hooks/__tests__/useGoalNotifications.test.ts": {
    "path": "src/hooks/__tests__/useGoalNotifications.test.ts",
-   "lines": 117,
+   "lines": 120,
    "is_test": true,
    "tests": [
     "useGoalNotifications",
@@ -415395,7 +415687,7 @@
   },
   "src/hooks/__tests__/useNotificationSettings.test.tsx": {
    "path": "src/hooks/__tests__/useNotificationSettings.test.tsx",
-   "lines": 542,
+   "lines": 541,
    "is_test": true,
    "errors": [
     " e o default da coluna\n  // (",
@@ -415416,7 +415708,7 @@
     "handles fetch error gracefully",
     "soundVolume persistido",
     "le o volume salvo no banco",
-    "pede a coluna sound_volume no select",
+    "lê a linha inteira, com sound_volume",
     "usa o default quando a coluna vem nula ou ausente",
     "clampa valor fora da faixa do controle",
     "grava o volume no banco ao atualizar",
@@ -415429,7 +415721,7 @@
     "tipo válido continua sendo respeitado",
     "avisa UMA vez por rajada de falhas, e volta a avisar numa rajada nova",
     "controles de evento persistidos",
-    "pede as tres colunas no select",
+    "lê a linha inteira, com as três colunas",
     "le ${campo} desligado no banco",
     "grava ${campo} no banco mesmo quando e o unico campo do update",
     "reset volta ${campo} para o default (true)",
@@ -415900,7 +416192,7 @@
   },
   "src/hooks/__tests__/useResolvedStorageUrl.test.tsx": {
    "path": "src/hooks/__tests__/useResolvedStorageUrl.test.tsx",
-   "lines": 220,
+   "lines": 223,
    "is_test": true,
    "params": [
     {
@@ -416156,7 +416448,7 @@
   },
   "src/hooks/__tests__/useSavedFilters.test.tsx": {
    "path": "src/hooks/__tests__/useSavedFilters.test.tsx",
-   "lines": 211,
+   "lines": 212,
    "is_test": true,
    "rule_comments": [
     "Consultas de leitura montadas (para inspecionar `.eq/.or/.order/.limit`).",
@@ -416751,7 +417043,7 @@
   },
   "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx": {
    "path": "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
-   "lines": 239,
+   "lines": 241,
    "is_test": true,
    "rule_comments": [
     "Um campo só: o upsert não pode zerar tema/tamanho de fonte da mesma linha.",
@@ -416771,7 +417063,7 @@
   },
   "src/hooks/__tests__/useUserSettings.test.tsx": {
    "path": "src/hooks/__tests__/useUserSettings.test.tsx",
-   "lines": 244,
+   "lines": 246,
    "is_test": true,
    "temporal": [
     "inactivity_timeout: 30,"
@@ -416792,12 +417084,13 @@
   },
   "src/hooks/__tests__/useVisiblePolling.test.tsx": {
    "path": "src/hooks/__tests__/useVisiblePolling.test.tsx",
-   "lines": 137,
+   "lines": 154,
    "is_test": true,
    "tests": [
     "useVisiblePolling",
     "reads immediately and schedules again only after completion",
     "pauses while hidden and refreshes immediately when visible",
+    "voltar para a aba antes do intervalo só retoma o que falta dele",
     "does not start offline and recovers on the online event",
     "coalesces overlapping manual refreshes into one fresh follow-up",
     "recovers after a rejection without an unhandled promise",
@@ -418647,7 +418940,7 @@
   },
   "src/hooks/analytics/useGoalNotifications.ts": {
    "path": "src/hooks/analytics/useGoalNotifications.ts",
-   "lines": 374,
+   "lines": 372,
    "exports": [
     "const GOAL_CHECK_INTERVAL_MS",
     "function useGoalNotifications"
@@ -418662,15 +418955,7 @@
      "op": "insert"
     },
     {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
      "table": "goals_configurations",
-     "op": "select"
-    },
-    {
-     "table": "agent_stats",
      "op": "select"
     },
     {
@@ -418688,15 +418973,8 @@
      "id",
      "user_id"
     ],
-    "profiles": [
-     "id",
-     "user_id"
-    ],
     "goals_configurations": [
      "is_active"
-    ],
-    "agent_stats": [
-     "profile_id"
     ],
     "messages": [
      "agent_id",
@@ -418915,7 +419193,7 @@
   },
   "src/hooks/analytics/useQueueGoalAlerts.ts": {
    "path": "src/hooks/analytics/useQueueGoalAlerts.ts",
-   "lines": 162,
+   "lines": 163,
    "exports": [
     "const QUEUE_GOAL_ALERTS_INTERVAL_MS",
     "const QUEUE_GOAL_ALERTS_STORAGE_KEY",
@@ -419409,7 +419687,7 @@
   },
   "src/hooks/analytics/__tests__/useGoalNotifications.idempotencia.test.tsx": {
    "path": "src/hooks/analytics/__tests__/useGoalNotifications.idempotencia.test.tsx",
-   "lines": 246,
+   "lines": 248,
    "is_test": true,
    "tests": [
     "useGoalNotifications — aviso de meta idempotente (PB-15)",
@@ -419868,7 +420146,7 @@
   },
   "src/hooks/auth/useAuth.tsx": {
    "path": "src/hooks/auth/useAuth.tsx",
-   "lines": 314,
+   "lines": 316,
    "exports": [
     "function useAuth"
    ],
@@ -420200,6 +420478,19 @@
     "não avisa quando o token não tem claim de sessão (contrato com a Edge)",
     "devolve o device_id do aviso para reuso por quem também precisa dele",
     "extrai o session_id do JWT e ignora token malformado"
+   ]
+  },
+  "src/hooks/auth/__tests__/useAuth.eventos-repetidos.test.tsx": {
+   "path": "src/hooks/auth/__tests__/useAuth.eventos-repetidos.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "doc": "O supabase-js emite SIGNED_IN a cada volta da aba, sempre com um objeto novo. Trocar a referência de `user` fazia a tela inteira consultar de novo a cada alternância de janela.",
+   "tests": [
+    "AuthProvider — evento de sessão repetido",
+    "10 voltas de aba: mesmo objeto de usuário e uma leitura de perfil",
+    "usuário alterado (metadados) e token novo passam adiante",
+    "refreshProfile lê de novo: quem acabou de gravar não recebe o valor antigo",
+    "sair e entrar com outra pessoa não reaproveita o perfil"
    ]
   },
   "src/hooks/auth/__tests__/useAuth.fila-offline-logout.test.tsx": {
@@ -421653,19 +421944,11 @@
    ],
    "tables": [
     {
-     "table": "user_roles",
-     "op": "select"
-    },
-    {
      "table": "whatsapp_connections",
      "op": "select"
     }
    ],
    "table_cols": {
-    "user_roles": [
-     "role",
-     "user_id"
-    ],
     "whatsapp_connections": [
      "id",
      "is_default",
@@ -422312,15 +422595,11 @@
   },
   "src/hooks/chat/useConversationActions.ts": {
    "path": "src/hooks/chat/useConversationActions.ts",
-   "lines": 440,
+   "lines": 477,
    "exports": [
     "function useConversationActions"
    ],
    "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    },
     {
      "table": "pinned_conversations",
      "op": "select"
@@ -422367,10 +422646,6 @@
     }
    ],
    "table_cols": {
-    "profiles": [
-     "id",
-     "user_id"
-    ],
     "pinned_conversations": [
      "contact_id",
      "pinned_by"
@@ -422404,6 +422679,12 @@
     "Não foi possível fixar a conversa: perfil não carregado",
     "Não foi possível remover o favorito: sessão não carregada",
     "Transferência por conexão ainda não é suportada"
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_MS",
+     "value": "5"
+    }
    ],
    "status_values": [
     {
@@ -422447,6 +422728,9 @@
    ],
    "hooks": [
     "useConversationActions"
+   ],
+   "temporal": [
+    "const VALIDADE_MS = 5 * 60 * 1000;"
    ]
   },
   "src/hooks/chat/useConversationAnalyses.ts": {
@@ -423001,7 +423285,7 @@
   },
   "src/hooks/chat/useLatestAnalysis.ts": {
    "path": "src/hooks/chat/useLatestAnalysis.ts",
-   "lines": 48,
+   "lines": 51,
    "exports": [
     "interface LatestAnalysis",
     "function useLatestAnalysis"
@@ -423149,15 +423433,11 @@
   },
   "src/hooks/chat/useMessageReactions.ts": {
    "path": "src/hooks/chat/useMessageReactions.ts",
-   "lines": 140,
+   "lines": 134,
    "exports": [
     "function useMessageReactions"
    ],
    "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    },
     {
      "table": "message_reactions",
      "op": "select"
@@ -423168,13 +423448,12 @@
     }
    ],
    "table_cols": {
-    "profiles": [
-     "id",
-     "name",
-     "user_id"
-    ],
     "message_reactions": [
      "message_id"
+    ],
+    "profiles": [
+     "id",
+     "name"
     ]
    },
    "hooks": [
@@ -423188,23 +423467,10 @@
   },
   "src/hooks/chat/useMessageSignature.ts": {
    "path": "src/hooks/chat/useMessageSignature.ts",
-   "lines": 74,
+   "lines": 70,
    "exports": [
     "function useMessageSignature"
    ],
-   "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "profiles": [
-     "job_title",
-     "name",
-     "user_id"
-    ]
-   },
    "hooks": [
     "useMessageSignature"
    ]
@@ -423293,7 +423559,7 @@
   },
   "src/hooks/chat/useMessages.ts": {
    "path": "src/hooks/chat/useMessages.ts",
-   "lines": 413,
+   "lines": 429,
    "exports": [
     "type MensagensDoZapp",
     "function useMessages"
@@ -423388,7 +423654,7 @@
   },
   "src/hooks/chat/useNextBestAction.ts": {
    "path": "src/hooks/chat/useNextBestAction.ts",
-   "lines": 236,
+   "lines": 245,
    "exports": [
     "interface NextAction",
     "const OPEN_TASK_STATUSES",
@@ -423702,7 +423968,7 @@
   },
   "src/hooks/chat/useSavedFilters.ts": {
    "path": "src/hooks/chat/useSavedFilters.ts",
-   "lines": 238,
+   "lines": 239,
    "exports": [
     "const SAVED_FILTERS_FETCH_LIMIT",
     "interface SavedFilter",
@@ -423779,7 +424045,7 @@
   },
   "src/hooks/chat/useScheduledMessages.ts": {
    "path": "src/hooks/chat/useScheduledMessages.ts",
-   "lines": 165,
+   "lines": 168,
    "exports": [
     "type ScheduledMessageStatus",
     "interface ScheduledMessage",
@@ -424399,9 +424665,20 @@
     "a chave de invalidacao e a mesma usada pela etapa 45"
    ]
   },
+  "src/hooks/chat/__tests__/useConversationActions.leitura-unica.test.ts": {
+   "path": "src/hooks/chat/__tests__/useConversationActions.leitura-unica.test.ts",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "useConversationActions — uma leitura para todas as instâncias",
+    "5 instâncias consultam cada tabela uma vez e não vão ao servidor pelo usuário",
+    "favoritar aparece nas outras instâncias e em quem monta depois, sem leitura velha",
+    "outro usuário na mesma máquina não recebe os favoritos guardados do anterior"
+   ]
+  },
   "src/hooks/chat/__tests__/useConversationActions.reopen.test.ts": {
    "path": "src/hooks/chat/__tests__/useConversationActions.reopen.test.ts",
-   "lines": 105,
+   "lines": 108,
    "is_test": true,
    "doc": "Cartão: reabrir/desarquivar conversa — a RPC no hook (camada de dados). Prova que `reopenConversation` chama a RPC `reopen_conversation` (a MESMA que o gatilho do contato usa) com o parâmetro certo, devolve o status novo (para quem chamou levar a lista ao chip correto) e trata os dois casos de retor …",
    "tests": [
@@ -424414,7 +424691,7 @@
   },
   "src/hooks/chat/__tests__/useConversationActions.snooze.test.ts": {
    "path": "src/hooks/chat/__tests__/useConversationActions.snooze.test.ts",
-   "lines": 200,
+   "lines": 203,
    "is_test": true,
    "tests": [
     "useConversationActions — gravação do adiamento",
@@ -424427,7 +424704,7 @@
   },
   "src/hooks/chat/__tests__/useConversationActions.test.ts": {
    "path": "src/hooks/chat/__tests__/useConversationActions.test.ts",
-   "lines": 631,
+   "lines": 634,
    "is_test": true,
    "temporal": [
     "expect(deltaMs).toBe(3 * 60 * 60 * 1000);",
@@ -424555,7 +424832,7 @@
   },
   "src/hooks/chat/__tests__/useConversationPanelInvalidation.test.tsx": {
    "path": "src/hooks/chat/__tests__/useConversationPanelInvalidation.test.tsx",
-   "lines": 199,
+   "lines": 221,
    "is_test": true,
    "params": [
     {
@@ -424578,6 +424855,7 @@
     "sem contato não agenda nada",
     "desmontar limpa o timer: nada é invalidado depois que o painel saiu da tela",
     "mensagem ao vivo em useMessages invalida o painel uma vez por janela",
+    "recibo (status/is_read) de mensagem já carregada não refaz o painel; edição refaz",
     "UPDATE e DELETE também invalidam (DELETE sem colunas além da PK usa o contato aberto)"
    ]
   },
@@ -424864,7 +425142,7 @@
   },
   "src/hooks/chat/__tests__/useMessageSignature.test.ts": {
    "path": "src/hooks/chat/__tests__/useMessageSignature.test.ts",
-   "lines": 165,
+   "lines": 167,
    "is_test": true,
    "rule_comments": [
     "Espaços são conteúdo do usuário (o limite do envio também os conta): recebem prefixo."
@@ -425040,7 +425318,7 @@
   },
   "src/hooks/chat/__tests__/usePdfThumbnail.test.tsx": {
    "path": "src/hooks/chat/__tests__/usePdfThumbnail.test.tsx",
-   "lines": 237,
+   "lines": 256,
    "is_test": true,
    "params": [
     {
@@ -426634,6 +426912,37 @@
     "clique duplo na reconexão da mesma conexão ignora a segunda chamada",
     "descarta a resposta atrasada de um refresh antigo (não sobrescreve nem prende o loading)",
     "propaga erro de carga sem mentir sobre o estado"
+   ]
+  },
+  "src/hooks/contacts/useContactFilterPresets.ts": {
+   "path": "src/hooks/contacts/useContactFilterPresets.ts",
+   "lines": 115,
+   "exports": [
+    "const CONTACT_FILTERS_ENTITY",
+    "const LOCAL_PRESETS_KEY",
+    "function readPresetFilters",
+    "function readLocalPresets",
+    "function useContactFilterPresets"
+   ],
+   "tables": [
+    {
+     "table": "saved_filters",
+     "op": "ref"
+    }
+   ],
+   "errors": [
+    "Não foi possível guardar seus filtros na conta. Eles continuam neste navegador.",
+    "Usuário não autenticado"
+   ],
+   "params": [
+    {
+     "name": "CONTACT_FILTERS_ENTITY",
+     "value": "'contact_filters'"
+    }
+   ],
+   "doc": "CT-018 — filtros salvos da lista de contatos, guardados na conta da pessoa. A fonte é `saved_filters` (entity_type `contact_filters`), com RLS por `user_id`. Antes ficavam no navegador e sumiam ao trocar de computador; o que ainda estiver lá sobe uma vez e só sai do navegador depois de gravado.",
+   "hooks": [
+    "useContactFilterPresets"
    ]
   },
   "src/hooks/contacts/useContactSearchV2.ts": {
@@ -429515,7 +429824,7 @@
   },
   "src/hooks/crm/useContactCrm360.ts": {
    "path": "src/hooks/crm/useContactCrm360.ts",
-   "lines": 220,
+   "lines": 227,
    "exports": [
     "interface Crm360Deal",
     "interface Crm360Stage",
@@ -429657,7 +429966,7 @@
   },
   "src/hooks/crm/useContactEnrichedData.ts": {
    "path": "src/hooks/crm/useContactEnrichedData.ts",
-   "lines": 82,
+   "lines": 90,
    "exports": [
     "interface EnrichedContactData",
     "function useContactEnrichedQuery",
@@ -429857,7 +430166,7 @@
   },
   "src/hooks/crm/useContactStats.ts": {
    "path": "src/hooks/crm/useContactStats.ts",
-   "lines": 24,
+   "lines": 32,
    "exports": [
     "interface ContactStats",
     "const contactStatsKey",
@@ -431728,7 +432037,7 @@
   },
   "src/hooks/gamification/useAgentCelebrations.ts": {
    "path": "src/hooks/gamification/useAgentCelebrations.ts",
-   "lines": 297,
+   "lines": 294,
    "exports": [
     "interface AchievementCelebration",
     "interface LevelCelebration",
@@ -431739,15 +432048,7 @@
    ],
    "tables": [
     {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
      "table": "agent_achievements",
-     "op": "select"
-    },
-    {
-     "table": "agent_stats",
      "op": "select"
     },
     {
@@ -431764,10 +432065,6 @@
     }
    ],
    "table_cols": {
-    "profiles": [
-     "id",
-     "user_id"
-    ],
     "agent_achievements": [
      "profile_id"
     ],
@@ -431907,7 +432204,7 @@
   },
   "src/hooks/gamification/__tests__/useAgentCelebrations.test.tsx": {
    "path": "src/hooks/gamification/__tests__/useAgentCelebrations.test.tsx",
-   "lines": 333,
+   "lines": 335,
    "is_test": true,
    "tests": [
     "useAgentCelebrations",
@@ -432024,7 +432321,7 @@
   },
   "src/hooks/gmail/useContactUnreadEmails.ts": {
    "path": "src/hooks/gmail/useContactUnreadEmails.ts",
-   "lines": 159,
+   "lines": 176,
    "exports": [
     "type ContactUnreadEmailsStatus",
     "interface ContactUnreadEmailsResult",
@@ -432974,7 +433271,7 @@
   },
   "src/hooks/inbox/useContactBlock.ts": {
    "path": "src/hooks/inbox/useContactBlock.ts",
-   "lines": 66,
+   "lines": 69,
    "exports": [
     "const contactBlockKey",
     "function useContactBlock"
@@ -433043,7 +433340,7 @@
   },
   "src/hooks/inbox/useConversationHold.ts": {
    "path": "src/hooks/inbox/useConversationHold.ts",
-   "lines": 100,
+   "lines": 104,
    "exports": [
     "const conversationHoldKey",
     "function useConversationHold"
@@ -433148,7 +433445,7 @@
   },
   "src/hooks/inbox/useInboxFilterPresets.ts": {
    "path": "src/hooks/inbox/useInboxFilterPresets.ts",
-   "lines": 351,
+   "lines": 352,
    "exports": [
     "const INBOX_FILTER_PRESET_ENTITY",
     "const MAX_INBOX_FILTER_PRESETS",
@@ -433260,7 +433557,7 @@
   },
   "src/hooks/inbox/useInboxScopePermissions.ts": {
    "path": "src/hooks/inbox/useInboxScopePermissions.ts",
-   "lines": 77,
+   "lines": 78,
    "exports": [
     "type InboxScope",
     "const inboxScopePermissionsKey",
@@ -433309,7 +433606,7 @@
   },
   "src/hooks/inbox/useInboxUIState.ts": {
    "path": "src/hooks/inbox/useInboxUIState.ts",
-   "lines": 73,
+   "lines": 79,
    "exports": [
     "const CONVERSATION_TAB_STORAGE_KEY",
     "function normalizeConversationTab",
@@ -433343,7 +433640,7 @@
   },
   "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts": {
    "path": "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts",
-   "lines": 93,
+   "lines": 90,
    "exports": [
     "interface MensagemBloqueada",
     "const MENSAGEM_BLOQUEADA_POLL_MS",
@@ -433362,9 +433659,6 @@
    ],
    "hooks": [
     "useMensagemBloqueadaPorManutencao"
-   ],
-   "side_effects": [
-    "invoke("
    ]
   },
   "src/hooks/inbox/useMentionableProfiles.ts": {
@@ -434128,7 +434422,7 @@
   },
   "src/hooks/inbox/__tests__/useInboxFilterPresets.test.tsx": {
    "path": "src/hooks/inbox/__tests__/useInboxFilterPresets.test.tsx",
-   "lines": 312,
+   "lines": 313,
    "is_test": true,
    "doc": "Presets de filtro do Inbox (cartão t_c836534e). Cobre o que o critério de pronto pede: sincroniza por `saved_filters` (entity_type='inbox_filters', dono), respeita o teto de 20, recusa nome duplicado (case-insensitive) SEM tratar `%`/`_` como curinga, não ressuscita preset apagado, reverte a lista q …",
    "tests": [
@@ -434260,7 +434554,7 @@
   },
   "src/hooks/inbox/__tests__/useInboxFilters.snooze-consumo.test.tsx": {
    "path": "src/hooks/inbox/__tests__/useInboxFilters.snooze-consumo.test.tsx",
-   "lines": 152,
+   "lines": 155,
    "is_test": true,
    "rule_comments": [
     "continuava na listagem, sem retomada quando o prazo expirava.",
@@ -434305,7 +434599,7 @@
   },
   "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx": {
    "path": "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
-   "lines": 114,
+   "lines": 129,
    "is_test": true,
    "rule_comments": [
     "* Escopo da inbox por permissão: 'Todos' exige inbox.view_all, 'Departamento' exige"
@@ -434315,6 +434609,7 @@
     "useInboxScopePermissions",
     "agente sem permissão: nada concedido e a tentativa vai para a RPC com o escopo ",
     "supervisor com as duas permissões: concedido e sem chamada de auditoria",
+    "com a matriz na carga inicial decide sem consultar permissão por permissão",
     "só inbox.view_department: departamento sim, todos não",
     "enquanto carrega nada é concedido nem tratado como tentativa indevida",
     "erro ao ler a permissão: acesso negado (fail-closed) e sinaliza erro, sem ",
@@ -438671,7 +438966,7 @@
   },
   "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts": {
    "path": "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
-   "lines": 59,
+   "lines": 52,
    "exports": [
     "interface WhatsAppMaintenanceWindow",
     "function useWhatsAppMaintenanceWindow"
@@ -438681,14 +438976,11 @@
    ],
    "hooks": [
     "useWhatsAppMaintenanceWindow"
-   ],
-   "side_effects": [
-    "invoke("
    ]
   },
   "src/hooks/integrations/useWhatsAppStatus.ts": {
    "path": "src/hooks/integrations/useWhatsAppStatus.ts",
-   "lines": 332,
+   "lines": 340,
    "exports": [
     "interface WhatsAppStatusMessage",
     "interface WhatsAppPresenceInfo",
@@ -441400,7 +441692,7 @@
   },
   "src/hooks/realtime/useSupabaseRealtime.ts": {
    "path": "src/hooks/realtime/useSupabaseRealtime.ts",
-   "lines": 295,
+   "lines": 304,
    "exports": [
     "function useSupabaseRealtime"
    ],
@@ -441412,6 +441704,10 @@
     {
      "name": "RECONNECT_THROTTLE_MS",
      "value": "5"
+    },
+    {
+     "name": "HIDDEN_REVALIDATE_AFTER_MS",
+     "value": "60"
     }
    ],
    "status_values": [
@@ -441449,7 +441745,7 @@
   },
   "src/hooks/realtime/useVisiblePolling.ts": {
    "path": "src/hooks/realtime/useVisiblePolling.ts",
-   "lines": 51,
+   "lines": 66,
    "exports": [
     "function useVisiblePolling"
    ],
@@ -441591,7 +441887,7 @@
   },
   "src/hooks/realtime/__tests__/useSupabaseRealtime.reconexao.test.tsx": {
    "path": "src/hooks/realtime/__tests__/useSupabaseRealtime.reconexao.test.tsx",
-   "lines": 187,
+   "lines": 210,
    "is_test": true,
    "rule_comments": [
     "depois o canal reporta queda + SUBSCRIBED; esse sinal nao pode ser perdido",
@@ -441603,6 +441899,7 @@
     "nao revalida no SUBSCRIBED inicial (nao houve queda)",
     "revalida quando o SUBSCRIBED segue CHANNEL_ERROR, com limite de 5 s",
     "agenda uma revalidacao final quando o canal so volta depois do foco visivel",
+    "alternar de aba por segundos nao revalida; voltar depois de 60 s sim",
     "colapsa dois canais com o mesmo callback no mesmo gatilho",
     "nao dispara timer final pendente depois do unmount",
     "nao revalida quando a aba volta para o fundo (hidden)",
@@ -442403,7 +442700,7 @@
   },
   "src/hooks/sla/useApplicableSLA.ts": {
    "path": "src/hooks/sla/useApplicableSLA.ts",
-   "lines": 146,
+   "lines": 157,
    "exports": [
     "interface ApplicableSLA",
     "function useApplicableSLA"
@@ -442450,6 +442747,9 @@
    ],
    "hooks": [
     "useApplicableSLA"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ],
    "pagination": [
     "1"
@@ -443242,9 +443542,11 @@
   },
   "src/hooks/sla/__tests__/useApplicableSLA.test.tsx": {
    "path": "src/hooks/sla/__tests__/useApplicableSLA.test.tsx",
-   "lines": 153,
+   "lines": 174,
    "is_test": true,
    "tests": [
+    "useApplicableSLA — uma leitura para a lista inteira",
+    "20 linhas com contatos diferentes: 1 pedido de regras, 1 de padrão, prazo de cada uma",
     "useApplicableSLA — contrato da hierarquia de regras (R2-SLA-003)",
     "regra de 2 min no nível job_title prevalece sobre contact_type de 30 min, mesmo sem contact_id/company/queue/agent",
     "contact (2 min) prevalece sobre company (30 min) ainda que a regra de company tenha prioridade maior",
@@ -443576,12 +443878,11 @@
   },
   "src/hooks/storage/useResolvedStorageUrl.ts": {
    "path": "src/hooks/storage/useResolvedStorageUrl.ts",
-   "lines": 162,
+   "lines": 165,
    "exports": [
     "interface ResolvedStorageUrlSeed",
     "function useResolvedStorageUrl"
    ],
-   "dyn_from": 1,
    "params": [
     {
      "name": "DEFAULT_TTL_SECONDS",
@@ -443598,7 +443899,7 @@
   },
   "src/hooks/storage/__tests__/useResolvedStorageUrl.test.tsx": {
    "path": "src/hooks/storage/__tests__/useResolvedStorageUrl.test.tsx",
-   "lines": 189,
+   "lines": 193,
    "is_test": true,
    "rule_comments": [
     "A resposta do item antigo chega DEPOIS da nova: não pode voltar a valer."
@@ -444176,7 +444477,7 @@
   },
   "src/hooks/system/useFeatureFlag.ts": {
    "path": "src/hooks/system/useFeatureFlag.ts",
-   "lines": 99,
+   "lines": 101,
    "exports": [
     "interface FeatureFlag",
     "const FEATURE_FLAGS_QUERY_KEY",
@@ -444618,17 +444919,13 @@
   },
   "src/hooks/system/useNotificationSettings.ts": {
    "path": "src/hooks/system/useNotificationSettings.ts",
-   "lines": 304,
+   "lines": 300,
    "exports": [
     "type SoundTypeOption",
     "interface NotificationSettings",
     "const useNotificationSettings"
    ],
    "tables": [
-    {
-     "table": "user_settings",
-     "op": "select"
-    },
     {
      "table": "user_settings",
      "op": "upsert"
@@ -444638,29 +444935,6 @@
      "op": "upsert"
     }
    ],
-   "table_cols": {
-    "user_settings": [
-     "browser_notifications_enabled",
-     "goal_sound_type",
-     "mention_sound_enabled",
-     "mention_sound_type",
-     "message_sound_type",
-     "new_message_sound_enabled",
-     "quiet_hours_enabled",
-     "quiet_hours_end",
-     "quiet_hours_start",
-     "sentiment_alert_enabled",
-     "sentiment_alert_threshold",
-     "sentiment_consecutive_count",
-     "sla_breach_sound_enabled",
-     "sla_sound_type",
-     "sound_enabled",
-     "sound_volume",
-     "transcription_notification_enabled",
-     "transcription_sound_type",
-     "user_id"
-    ]
-   },
    "errors": [
     ",\n  goalSoundType: ",
     "Não foi possível carregar os alertas",
@@ -444700,7 +444974,7 @@
   },
   "src/hooks/system/useNotifications.ts": {
    "path": "src/hooks/system/useNotifications.ts",
-   "lines": 288,
+   "lines": 289,
    "exports": [
     "interface Notification",
     "function useNotifications"
@@ -444738,9 +445012,6 @@
      "user_id"
     ]
    },
-   "channels": [
-    "notifications-changes"
-   ],
    "status_values": [
     {
      "field": "type",
@@ -445186,7 +445457,7 @@
   },
   "src/hooks/system/useSupabaseConnectivity.ts": {
    "path": "src/hooks/system/useSupabaseConnectivity.ts",
-   "lines": 303,
+   "lines": 311,
    "exports": [
     "type SupabaseConnectivityStatus",
     "interface UseSupabaseConnectivityResult",
@@ -445397,12 +445668,19 @@
   },
   "src/hooks/system/useUserRole.ts": {
    "path": "src/hooks/system/useUserRole.ts",
-   "lines": 144,
+   "lines": 151,
    "exports": [
     "function useUserRole"
    ],
    "rpc": [
     "user_has_permission"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    }
    ],
    "role_checks": [
     "admin",
@@ -445412,6 +445690,7 @@
    ],
    "rule_comments": [
     "`false`: \"nao deu para ler\" nao e a mesma coisa que \"nao tem permissao\"",
+    "Mesma regra do boot: falha não é refeita por componente montado (ver useAppBootstrap).",
     "liberou (admin/supervisor). A concessao e a MESMA regra do",
     "entao item novo com `permission` continua resolvido sem mexer aqui.",
     "Com a matriz do boot ja em maos nao ha espera de permissao; durante o boot",
@@ -445424,16 +445703,12 @@
   },
   "src/hooks/system/useUserSettings.ts": {
    "path": "src/hooks/system/useUserSettings.ts",
-   "lines": 355,
+   "lines": 357,
    "exports": [
     "interface UserSettings",
     "function useUserSettings"
    ],
    "tables": [
-    {
-     "table": "user_settings",
-     "op": "select"
-    },
     {
      "table": "user_settings",
      "op": "upsert"
@@ -445447,11 +445722,6 @@
      "op": "upsert"
     }
    ],
-   "table_cols": {
-    "user_settings": [
-     "user_id"
-    ]
-   },
    "errors": [
     "Aguarde as configurações carregarem antes de salvar.",
     "Erro ao salvar",
@@ -445892,7 +446162,7 @@
   },
   "src/hooks/system/__tests__/useSupabaseConnectivity.test.ts": {
    "path": "src/hooks/system/__tests__/useSupabaseConnectivity.test.ts",
-   "lines": 351,
+   "lines": 369,
    "is_test": true,
    "rule_comments": [
     "* Regra que estes testes protegem: a sonda é LEVE e nunca usa a Edge Function",
@@ -445913,6 +446183,7 @@
     "resposta lenta (acima do limite) marca degraded mesmo com sucesso",
     "useSupabaseConnectivity — aba oculta e navegador",
     "pausa o ciclo com a aba oculta e sonda de novo ao voltar",
+    "voltar para a aba antes do heartbeat não sonda; o heartbeat segue no horário",
     "navegador offline fica offline sem sondar e volta a sondar ao reconectar",
     "useSupabaseConnectivity — retomada explícita e limpeza",
     "retryNow força uma sonda imediata e zera as falhas",
@@ -447638,7 +447909,7 @@
   },
   "src/hooks/team-chat/__tests__/useTransferConversationDepartment.test.tsx": {
    "path": "src/hooks/team-chat/__tests__/useTransferConversationDepartment.test.tsx",
-   "lines": 116,
+   "lines": 117,
    "is_test": true,
    "tests": [
     "useTransferConversationDepartment",
@@ -448030,16 +448301,12 @@
   },
   "src/hooks/ui/useOnboarding.ts": {
    "path": "src/hooks/ui/useOnboarding.ts",
-   "lines": 110,
+   "lines": 106,
    "exports": [
     "const onboardingStatusQueryKey",
     "function useOnboarding"
    ],
    "tables": [
-    {
-     "table": "user_settings",
-     "op": "select"
-    },
     {
      "table": "user_settings",
      "op": "upsert"
@@ -448051,7 +448318,6 @@
    ],
    "table_cols": {
     "user_settings": [
-     "onboarding_completed",
      "user_id"
     ]
    },
@@ -449009,7 +449275,7 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 46,
+   "lines": 48,
    "exports": [
     "const SUPABASE_ANON_KEY",
     "const GOOGLE_OAUTH_ENABLED",
@@ -449465,7 +449731,7 @@
   },
   "src/lib/configuracoesDoUsuario.ts": {
    "path": "src/lib/configuracoesDoUsuario.ts",
-   "lines": 47,
+   "lines": 57,
    "exports": [
     "type LinhaDeConfiguracoes",
     "function configuracoesQuery",
@@ -451758,9 +452024,12 @@
   },
   "src/lib/sessaoDoUsuario.ts": {
    "path": "src/lib/sessaoDoUsuario.ts",
-   "lines": 17,
+   "lines": 53,
    "exports": [
-    "function perfilDaSessaoQuery"
+    "function obterUsuarioDaSessao",
+    "function perfilDaSessaoQuery",
+    "function lerPerfilDaSessao",
+    "function obterPerfilDaSessao"
    ],
    "errors": [
     "perfil da sessão indisponível"
@@ -451964,7 +452233,7 @@
   },
   "src/lib/storageSignedUrlBatch.ts": {
    "path": "src/lib/storageSignedUrlBatch.ts",
-   "lines": 129,
+   "lines": 141,
    "exports": [
     "function obterUrlAssinada",
     "function limparUrlsAssinadas"
@@ -451993,7 +452262,8 @@
    ],
    "rule_comments": [
     "* Folga antes do vencimento: quem recebe a URL ainda tem tempo de carregar a mídia. */",
-    "Caminho que o servidor não devolveu não pode deixar quem pediu esperando para sempre."
+    "Caminho que o servidor não devolveu não pode deixar quem pediu esperando para sempre.",
+    "Não pode ser o endereço inteiro: a renovação chega por `/object/sign/...` e precisa alcançar"
    ]
   },
   "src/lib/storage_object_reference.ts": {
@@ -460693,7 +460963,7 @@
   },
   "src/providers/AppProviders.tsx": {
    "path": "src/providers/AppProviders.tsx",
-   "lines": 144,
+   "lines": 154,
    "exports": [
     "function AppErrorBoundary",
     "function AppProviders"
@@ -460704,7 +460974,11 @@
    "params": [
     {
      "name": "MAX_RETRIES",
-     "value": "3"
+     "value": "5"
+    },
+    {
+     "name": "RECUPERADO_APOS_MS",
+     "value": "60"
     }
    ],
    "temporal": [
@@ -460973,12 +461247,13 @@
   },
   "src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx": {
    "path": "src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx",
-   "lines": 183,
+   "lines": 214,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent(/Não foi possível carregar o Zapp/i);\n    expect(screen.getByRole(",
     "AuthProvider quebrou no primeiro render",
-    "falha controlada do teste"
+    "falha controlada do teste",
+    "quebra depois do primeiro desenho"
    ],
    "rule_comments": [
     "Sem o reset, o 4o erro teria somado o limite e derrubado o app aqui."
@@ -460989,6 +461264,8 @@
    "tests": [
     "AppProviders — o contador de recuperacao zera a cada erro resolvido",
     "4 erros espacados, cada um recuperado, nao derrubam o app",
+    "AppProviders — erro que volta depois de cada recuperação não vira laço",
+    "em 5 minutos remonta poucas vezes e entrega a tela de recarregar",
     "AppErrorBoundary — boundary externo acima do AppProviders",
     "erro no provider mostra a tela minima com "
    ]
@@ -461504,7 +461781,7 @@
   },
   "src/services/contact.service.ts": {
    "path": "src/services/contact.service.ts",
-   "lines": 394,
+   "lines": 427,
    "exports": [
     "type Contact",
     "const CONTACT_NOTES_PAGE_SIZE",
@@ -461569,11 +461846,19 @@
      "op": "select"
     },
     {
-     "table": "csat_surveys",
+     "table": "messages",
      "op": "select"
     },
     {
      "table": "messages",
+     "op": "select"
+    },
+    {
+     "table": "conversation_sla",
+     "op": "select"
+    },
+    {
+     "table": "csat_surveys",
      "op": "select"
     },
     {
@@ -461608,19 +461893,20 @@
     ],
     "conversation_sla": [
      "contact_id",
+     "first_message_at",
      "first_response_at",
      "first_response_breached",
      "resolution_breached",
      "resolved_at"
     ],
-    "csat_surveys": [
-     "contact_id",
-     "rating"
-    ],
     "messages": [
      "contact_id",
      "created_at",
      "sender"
+    ],
+    "csat_surveys": [
+     "contact_id",
+     "rating"
     ]
    },
    "dyn_from": 1,
@@ -462475,6 +462761,19 @@
     "addNote sem isPinned NÃO envia is_pinned no insert",
     "addNote com isPinned:false também NÃO envia is_pinned (só true entra no payload)",
     "addNote com isPinned:true envia is_pinned: true (depois da migration)"
+   ]
+  },
+  "src/services/__tests__/contact.service.stats.test.ts": {
+   "path": "src/services/__tests__/contact.service.stats.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "rule_comments": [
+    "PostgREST mínimo: gte/lt/order/limit, contagem exata e teto de linhas por resposta."
+   ],
+   "tests": [
+    "ContactService.fetchStats — contagens em 4 pedidos",
+    "totais, variação de 30 dias e tempo de resposta iguais aos das contagens separadas",
+    "resposta cortada pelo teto do banco volta às contagens exatas"
    ]
   },
   "src/services/__tests__/contactTrash.service.test.ts": {
@@ -467256,7 +467555,7 @@
   },
   "supabase/functions/_shared/evolution-helpers.ts": {
    "path": "supabase/functions/_shared/evolution-helpers.ts",
-   "lines": 480,
+   "lines": 483,
    "exports": [
     "interface WebhookPayload",
     "function isRecord",
@@ -467411,7 +467710,7 @@
   },
   "supabase/functions/_shared/evolution-media.ts": {
    "path": "supabase/functions/_shared/evolution-media.ts",
-   "lines": 483,
+   "lines": 488,
    "exports": [
     "function isValidMediaBytes",
     "interface MediaHint",
@@ -467518,7 +467817,7 @@
   },
   "supabase/functions/_shared/evolution-sync-actions.ts": {
    "path": "supabase/functions/_shared/evolution-sync-actions.ts",
-   "lines": 350,
+   "lines": 362,
    "exports": [
     "function syncContacts",
     "function goHistoryNotSupported",
@@ -468022,7 +468321,7 @@
   },
   "supabase/functions/_shared/evolution-webhook-messages.ts": {
    "path": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "lines": 1778,
+   "lines": 1782,
    "exports": [
     "interface InboundResult",
     "interface OptOutKeyword",
@@ -471845,6 +472144,36 @@
     "SL-054: a sequencia de retries do DLQ vem da tabela compartilhada (planRetry REAL)",
     "SL-054: nenhum motor declara a propria tabela de backoff (fonte unica)",
     "SL-054: os dois motores usam a MESMA conta de backoff do kernel"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts",
+   "lines": 135,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EVOLUTION",
+     "value": "\"https://evolution.stub.test\""
+    },
+    {
+     "name": "FOTO",
+     "value": "\"https://pps.whatsapp.net/v/foto-sintetica.jpg\""
+    }
+   ],
+   "doc": "E20 — foto de perfil e mídia fora da conexão padrão. `fetchProfilePictureUrl` e `getBase64FromMediaMessage` são rotas de instância: sem o token da conexão o `evoFetch` responde 400 antes da rede. Prova aqui, com o tradutor GO ligado, que a segunda conexão sai com a credencial dela e que, sem token n …",
+   "calc_fns": [
+    {
+     "name": "aplicar",
+     "params": "pares: ReadonlyArray<readonly [string, string | undefined]>",
+     "body": "for (const [k, v] of pares) { if (v === undefined) Deno.env.delete(k); else Deno.env.set(k, v); }"
+    }
+   ],
+   "tests": [
+    "E20: foto de perfil da segunda conexão usa o token dela",
+    "E20: avatares em lote da segunda conexão usam o token dela",
+    "E20: avatares em lote sem token no Vault não vão à rede com a key global",
+    "E20: mídia recebida na segunda conexão é baixada com o token dela",
+    "E20: mídia sem token no Vault não vai à rede com a key global"
    ]
   },
   "supabase/functions/_shared/__tests__/edge-boot.test.ts": {
@@ -477526,7 +477855,7 @@
   },
   "supabase/functions/batch-fetch-avatars/index.ts": {
    "path": "supabase/functions/batch-fetch-avatars/index.ts",
-   "lines": 150,
+   "lines": 152,
    "exports": [
     "function handleBatchFetchAvatars"
    ],
@@ -481109,7 +481438,7 @@
   },
   "supabase/functions/evolution-sync/index.ts": {
    "path": "supabase/functions/evolution-sync/index.ts",
-   "lines": 150,
+   "lines": 153,
    "exports": [
     "const MAX_PAGE",
     "const MAX_OFFSET",
@@ -483749,7 +484078,7 @@
   },
   "supabase/functions/migrate-media-storage/index.ts": {
    "path": "supabase/functions/migrate-media-storage/index.ts",
-   "lines": 392,
+   "lines": 396,
    "exports": [
     "const MIGRATION_MEDIA_HOSTS",
     "const MIGRATION_MEDIA_MAX_BYTES",
@@ -486317,7 +486646,7 @@
   },
   "supabase/functions/recover-corrupted-audios/index.ts": {
    "path": "supabase/functions/recover-corrupted-audios/index.ts",
-   "lines": 248,
+   "lines": 254,
    "exports": [
     "function handleRecoverCorruptedAudios"
    ],
@@ -486403,7 +486732,7 @@
   },
   "supabase/functions/recover-message-media/index.ts": {
    "path": "supabase/functions/recover-message-media/index.ts",
-   "lines": 314,
+   "lines": 320,
    "exports": [
     "const RECOVERY_COOLDOWN_MS",
     "const RECOVERABLE_MEDIA_TYPES",
@@ -488430,7 +488759,7 @@
   },
   "supabase/functions/talkx-send/index.ts": {
    "path": "supabase/functions/talkx-send/index.ts",
-   "lines": 1477,
+   "lines": 1485,
    "exports": [
     "function hmacTokenForRecipient",
     "function buildTalkxTrackingLinkHelpers",
@@ -490068,7 +490397,7 @@
   },
   "supabase/functions/webhook-diagnostic/index.ts": {
    "path": "supabase/functions/webhook-diagnostic/index.ts",
-   "lines": 366,
+   "lines": 371,
    "exports": [
     "interface WebhookRecord",
     "function normalizeWebhookEvents",
@@ -499692,6 +500021,15 @@
     "mantem o teste executavel registrado no db-guard"
    ]
   },
+  "tests/contracts/e20-token-instancia.contract.test.ts": {
+   "path": "tests/contracts/e20-token-instancia.contract.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "E20: token da instância em toda rota de instância da Evolution",
+    "${arquivo} — nenhuma rota de instância sem token"
+   ]
+  },
   "tests/contracts/e2e-reactions-cleanup-escopo.contract.test.ts": {
    "path": "tests/contracts/e2e-reactions-cleanup-escopo.contract.test.ts",
    "lines": 142,
@@ -501193,10 +501531,148 @@
   }
  },
  "git": {
-  "sha": "0a75caa78d0994733c5d88c27bce08238ed1045c",
+  "sha": "0f229f8d02eedc0daff5f7279a151108feb06973",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "0f229f8d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(contatos): guarda os filtros salvos na conta da pessoa (#4731)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/filtros-salvos-renomear-atualizar-padra-o-ct018.md",
+     "src/components/contacts/FilterPresets.tsx",
+     "src/components/contacts/__tests__/ContactMergePermission.test.tsx",
+     "src/components/contacts/__tests__/FilterPresets.test.tsx",
+     "src/hooks/contacts/useContactFilterPresets.ts"
+    ]
+   },
+   {
+    "sha": "eb18af92",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "perf: tela abre em lote único, sessão lida uma vez e fallback de rede fechada (resgate) (#4690)",
+    "files": [
+     "e2e/fixtures/pedidos-inbox.ts",
+     "e2e/fixtures/tempo-real-simulado.ts",
+     "e2e/pedidos-ao-abrir.spec.ts",
+     "playwright.config.ts",
+     "src/App.tsx",
+     "src/components/alerts/__tests__/EvolutionDisconnectBanner.janela-ativa.test.tsx",
+     "src/components/auth/__tests__/ProtectedRoute.boot-falho.test.tsx",
+     "src/components/gamification/__tests__/AchievementToast.test.tsx",
+     "src/components/inbox/BulkActionsToolbar.tsx",
+     "src/components/inbox/ChatPanel.tsx",
+     "src/components/inbox/InboxFilters.tsx",
+     "src/components/inbox/chat/MentionAutocomplete.tsx",
+     "src/components/inbox/chat/__tests__/ChatInputArea.trava-manutencao-e02.test.tsx",
+     "src/components/inbox/contact-details/SlaTimelineSection.tsx",
+     "src/components/inbox/contact-details/WhatsAppStatusSection.tsx",
+     "src/components/inbox/contact-details/sidebar/ContactSidebarSections.tsx",
+     "src/components/inbox/stickers/__tests__/StickerGrid.resolucao.test.tsx",
+     "src/components/inbox/tabs/AudioPlayButton.tsx",
+     "src/components/inbox/tabs/__tests__/AudioPlayButton.test.tsx",
+     "src/components/inbox/tabs/__tests__/FileThumb.pdf.integration.test.tsx",
+     "src/components/inbox/useChatMediaSending.ts",
+     "src/components/team-chat/useTeamChatPanel.ts",
+     "src/hooks/__tests__/useGoalNotifications.test.ts",
+     "src/hooks/__tests__/useNotificationSettings.test.tsx",
+     "src/hooks/__tests__/useOnboarding.test.tsx",
+     "src/hooks/__tests__/useResolvedStorageUrl.test.tsx",
+     "src/hooks/__tests__/useSavedFilters.test.tsx",
+     "src/hooks/__tests__/useUserSettings.tema-idioma.test.tsx",
+     "src/hooks/__tests__/useUserSettings.test.tsx",
+     "src/hooks/__tests__/useVisiblePolling.test.tsx",
+     "src/hooks/analytics/__tests__/useGoalNotifications.idempotencia.test.tsx",
+     "src/hooks/analytics/useGoalNotifications.ts",
+     "src/hooks/analytics/useQueueGoalAlerts.ts",
+     "src/hooks/auth/__tests__/useAuth.eventos-repetidos.test.tsx",
+     "src/hooks/auth/useAuth.tsx",
+     "src/hooks/calls/useCallChannels.ts",
+     "src/hooks/chat/__tests__/useConversationActions.leitura-unica.test.ts",
+     "src/hooks/chat/__tests__/useConversationActions.reopen.test.ts",
+     "src/hooks/chat/__tests__/useConversationActions.snooze.test.ts",
+     "src/hooks/chat/__tests__/useConversationActions.test.ts",
+     "src/hooks/chat/__tests__/useConversationPanelInvalidation.test.tsx",
+     "src/hooks/chat/__tests__/useMessageSignature.test.ts",
+     "src/hooks/chat/__tests__/usePdfThumbnail.test.tsx",
+     "src/hooks/chat/useConversationActions.ts",
+     "src/hooks/chat/useLatestAnalysis.ts",
+     "src/hooks/chat/useMessageReactions.ts",
+     "src/hooks/chat/useMessageSignature.ts",
+     "src/hooks/chat/useMessages.ts",
+     "src/hooks/chat/useNextBestAction.ts",
+     "src/hooks/chat/useSavedFilters.ts",
+     "src/hooks/chat/useScheduledMessages.ts",
+     "src/hooks/crm/useContactCrm360.ts",
+     "src/hooks/crm/useContactEnrichedData.ts",
+     "src/hooks/crm/useContactStats.ts",
+     "src/hooks/gamification/__tests__/useAgentCelebrations.test.tsx",
+     "src/hooks/gamification/useAgentCelebrations.ts",
+     "src/hooks/gmail/useContactUnreadEmails.ts",
+     "src/hooks/inbox/__tests__/useInboxFilterPresets.test.tsx",
+     "src/hooks/inbox/__tests__/useInboxFilters.snooze-consumo.test.tsx",
+     "src/hooks/inbox/__tests__/useInboxScopePermissions.test.tsx",
+     "src/hooks/inbox/useContactBlock.ts",
+     "src/hooks/inbox/useConversationHold.ts",
+     "src/hooks/inbox/useInboxFilterPresets.ts",
+     "src/hooks/inbox/useInboxScopePermissions.ts",
+     "src/hooks/inbox/useInboxUIState.ts",
+     "src/hooks/inbox/useMensagemBloqueadaPorManutencao.ts",
+     "src/hooks/integrations/useWhatsAppMaintenanceWindow.ts",
+     "src/hooks/integrations/useWhatsAppStatus.ts",
+     "src/hooks/realtime/__tests__/useSupabaseRealtime.reconexao.test.tsx",
+     "src/hooks/realtime/useSupabaseRealtime.ts",
+     "src/hooks/realtime/useVisiblePolling.ts",
+     "src/hooks/sla/__tests__/useApplicableSLA.test.tsx",
+     "src/hooks/sla/useApplicableSLA.ts",
+     "src/hooks/storage/__tests__/useResolvedStorageUrl.test.tsx",
+     "src/hooks/storage/useResolvedStorageUrl.ts",
+     "src/hooks/system/__tests__/useSupabaseConnectivity.test.ts",
+     "src/hooks/system/useFeatureFlag.ts",
+     "src/hooks/system/useNotificationSettings.ts",
+     "src/hooks/system/useNotifications.ts",
+     "src/hooks/system/useSupabaseConnectivity.ts",
+     "src/hooks/system/useUserRole.ts",
+     "src/hooks/system/useUserSettings.ts",
+     "src/hooks/team-chat/__tests__/useTransferConversationDepartment.test.tsx",
+     "src/hooks/ui/useOnboarding.ts",
+     "src/integrations/supabase/client.ts",
+     "src/lib/configuracoesDoUsuario.ts",
+     "src/lib/sessaoDoUsuario.ts",
+     "src/lib/storageSignedUrlBatch.ts",
+     "src/providers/AppProviders.tsx",
+     "src/providers/QuarantineMonitorProvider.tsx",
+     "src/providers/__tests__/AppProviders.autoRecuperacao.test.tsx",
+     "src/services/__tests__/contact.service.stats.test.ts",
+     "src/services/contact.service.ts"
+    ]
+   },
+   {
+    "sha": "af7edd9b",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(whatsapp): envia o token da conexão em toda rota de instância (#4725)",
+    "files": [
+     "ESTADO.md",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/__tests__/e20-segunda-conexao-token.test.ts",
+     "supabase/functions/_shared/evolution-helpers.ts",
+     "supabase/functions/_shared/evolution-media.ts",
+     "supabase/functions/_shared/evolution-sync-actions.ts",
+     "supabase/functions/_shared/evolution-webhook-messages.ts",
+     "supabase/functions/batch-fetch-avatars/index.ts",
+     "supabase/functions/evolution-sync/index.ts",
+     "supabase/functions/migrate-media-storage/index.ts",
+     "supabase/functions/recover-corrupted-audios/index.ts",
+     "supabase/functions/recover-message-media/index.ts",
+     "supabase/functions/talkx-send/index.ts",
+     "supabase/functions/webhook-diagnostic/index.ts",
+     "tests/contracts/e20-token-instancia.contract.test.ts"
+    ]
+   },
    {
     "sha": "0a75caa7",
     "date": "2026-12-31",
@@ -501735,59 +502211,6 @@
      "scripts/ci/README.md",
      "scripts/ci/ci-gate.unit.mjs"
     ]
-   },
-   {
-    "sha": "73f6d3f0",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): endereço da V3 retirado de propósito não é falha (#4670)",
-    "files": [
-     ".github/workflows/front-release-targets.yml",
-     "docs/agentes/vercel-deploy.md",
-     "docs/ci/README.md",
-     "scripts/ci/verify-release-targets-pausado.unit.mjs",
-     "scripts/vercel/README.md",
-     "scripts/vercel/verify-release-targets.mjs"
-    ]
-   },
-   {
-    "sha": "3b2f5510",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(db): arquivos das 9 versões que já estão no banco e regra única de aplicação (#4653)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "docs/agentes/banco.md",
-     "scripts/db-audit/ledger-history-limitations.json",
-     "scripts/db-audit/migration-evidence.json",
-     "supabase/migrations/20261209053000_058_lgpd_purge_cron_service_role_claim.sql",
-     "supabase/migrations/20261209073000_f12_r9_transfer_dept_dept_audit_is_admin.sql",
-     "supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql",
-     "supabase/migrations/20261209181000_bot_pausa_quando_humano_responde.sql",
-     "supabase/migrations/20261210090000_r9_f12_get_department_whatsapp_mode_is_admin_or_supervisor.sql",
-     "supabase/migrations/20261210120000_w41_inline_visibility_predicate_search_contacts.sql",
-     "supabase/migrations/20261212000100_tc005_membros_e_convites_por_rpc.sql",
-     "supabase/migrations/20261212070000_filaper_dispensa_alerta_de_fila.sql",
-     "supabase/migrations/20261212100000_ia108c_posse_pelo_eco_do_aparelho.sql"
-    ]
-   },
-   {
-    "sha": "82dcf284",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(contratos): erro visível na busca do CRM e validação de payload do dreno da outbox de IA (#4652)",
-    "files": [
-     "src/components/contacts/AdvancedCRMSearch.tsx",
-     "src/hooks/crm/__tests__/useAdvancedContactSearch.error.test.tsx",
-     "src/hooks/crm/useAdvancedContactSearch.ts",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/ai-usage-outbox-drain/index.test.ts",
-     "supabase/functions/ai-usage-outbox-drain/index.ts",
-     "tests/contracts/edge-validation-coverage.contract.test.ts",
-     "tests/contracts/payload-cases.contract.test.ts",
-     "tests/contracts/schemas.contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -501800,8 +502223,52 @@
     5
    ],
    [
+    "ESTADO.md",
+    3
+   ],
+   [
     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     3
+   ],
+   [
+    "playwright.config.ts",
+    2
+   ],
+   [
+    "src/components/inbox/ChatPanel.tsx",
+    2
+   ],
+   [
+    "src/hooks/chat/useMessages.ts",
+    2
+   ],
+   [
+    "src/lib/configuracoesDoUsuario.ts",
+    2
+   ],
+   [
+    "src/lib/sessaoDoUsuario.ts",
+    2
+   ],
+   [
+    "src/lib/storageSignedUrlBatch.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/evolution-media.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/evolution-webhook-messages.ts",
+    2
+   ],
+   [
+    "supabase/functions/migrate-media-storage/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/recover-message-media/index.ts",
+    2
    ],
    [
     "docs/audits/RESGATE-DOCS-AUDITORIA-2026-12-22.md",
@@ -501809,10 +502276,6 @@
    ],
    [
     ".github/workflows/db-guard.yml",
-    2
-   ],
-   [
-    "ESTADO.md",
     2
    ],
    [
@@ -501830,46 +502293,6 @@
    [
     "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
     2
-   ],
-   [
-    "src/hooks/team-chat/README.md",
-    2
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    2
-   ],
-   [
-    "scripts/ci/github-settings-baseline.json",
-    2
-   ],
-   [
-    "scripts/ci/github-settings-guard.mjs",
-    2
-   ],
-   [
-    "scripts/ci/github-settings-guard.unit.mjs",
-    2
-   ],
-   [
-    "docs/DB-INVENTORY.md",
-    2
-   ],
-   [
-    "docs/auditoria-branches-261231-adendo.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-modulos-orfaos-2026-12-14.md",
-    1
-   ],
-   [
-    "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh",
-    1
-   ],
-   [
-    "scripts/db-audit/volta-migrations-113000-130000.test.sh",
-    1
    ]
   ]
  }

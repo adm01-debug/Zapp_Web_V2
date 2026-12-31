@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a75caa78d0994733c5d88c27bce08238ed1045c",
+  "commit": "0f229f8d02eedc0daff5f7279a151108feb06973",
   "branch": "main",
-  "data_commit": "2026-12-31T15:07:05Z",
+  "data_commit": "2026-12-31T19:38:07Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "0f229f8d",
+    "data": "2026-12-31",
+    "assunto": "feat(contatos): guarda os filtros salvos na conta da pessoa (#4731)"
+   },
+   {
+    "sha": "eb18af92",
+    "data": "2026-12-31",
+    "assunto": "perf: tela abre em lote único, sessão lida uma vez e fallback de rede fechada (resgate) (#4690)"
+   },
+   {
+    "sha": "af7edd9b",
+    "data": "2026-12-31",
+    "assunto": "fix(whatsapp): envia o token da conexão em toda rota de instância (#4725)"
+   },
    {
     "sha": "0a75caa7",
     "data": "2026-12-31",
@@ -116,24 +131,9 @@
     "sha": "b79f08d3",
     "data": "2026-12-29",
     "assunto": "feat(desempenho): leitura unica de configuracoes, ficha da conversa e URLs assinadas em lote (#4684)"
-   },
-   {
-    "sha": "be399679",
-    "data": "2026-12-29",
-    "assunto": "feat(pagamentos,agentes,talkx): resgata links de pagamento, envios dos agentes e rascunho de campanha (#4683)"
-   },
-   {
-    "sha": "4b1f0551",
-    "data": "2026-12-28",
-    "assunto": "docs: fichas F12 e R9 neutras e documentos sem caminho de computador (#4681)"
-   },
-   {
-    "sha": "3d65a2de",
-    "data": "2026-12-28",
-    "assunto": "test(e2e): sessão falsa não alcança a produção, e a guarda do GitHub confere cada regra (#4676)"
    }
   ],
-  "arquivos_mudados_7d": 800,
+  "arquivos_mudados_7d": 887,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 778
+    "mudancas": 791
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 300
+    "mudancas": 305
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -173,37 +173,37 @@
    },
    {
     "pasta": "src/hooks/integrations",
-    "mudancas": 197
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 161
+    "mudancas": 199
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 159
+    "mudancas": 167
    },
    {
     "pasta": "src/components/contacts",
-    "mudancas": 155
+    "mudancas": 158
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 157
+   },
+   {
+    "pasta": "src/hooks/chat",
+    "mudancas": 154
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 140
-   },
-   {
-    "pasta": "src/hooks/chat",
-    "mudancas": 139
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -223,11 +223,11 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/inbox/ChatPanel.tsx",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/inbox/chat/ChatInputArea.tsx",
@@ -270,6 +270,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "src/components/contacts/FilterPresets.tsx",
+    "mudancas": 5
+   },
+   {
     "arquivo": "src/components/copilot/RadarPhase8to15Panel.tsx",
     "mudancas": 5
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
     "mudancas": 4
-   },
-   {
-    "arquivo": "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
-    "mudancas": 4
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15806,
-  "arquivos_codigo": 5849,
-  "linhas_codigo": 1070896,
+  "arquivos_total": 15816,
+  "arquivos_codigo": 5859,
+  "linhas_codigo": 1072779,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 158,
   "componentes": 1009,
-  "hooks": 634,
+  "hooks": 635,
   "edge_functions": 102,
   "tabelas": 284,
   "migrations": 1330,
   "cron_jobs": 57,
-  "testes": 3220,
+  "testes": 3229,
   "workflows": 26,
   "scripts": 492,
   "docs_md": 4085
@@ -495,8 +495,8 @@
    "linhas": 609
   },
   "e2e/fixtures": {
-   "arquivos": 20,
-   "linhas": 3355
+   "arquivos": 22,
+   "linhas": 3720
   },
   "e2e/ia-percurso.spec.ts": {
    "arquivos": 1,
@@ -549,6 +549,10 @@
   "e2e/onboarding-tour.spec.ts": {
    "arquivos": 1,
    "linhas": 127
+  },
+  "e2e/pedidos-ao-abrir.spec.ts": {
+   "arquivos": 1,
+   "linhas": 136
   },
   "e2e/quarantine.js": {
    "arquivos": 1,
@@ -764,7 +768,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 230
+   "linhas": 231
   },
   "src/__tests__": {
    "arquivos": 13,
@@ -775,8 +779,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2560,
-   "linhas": 432173
+   "arquivos": 2561,
+   "linhas": 432461
   },
   "src/config": {
    "arquivos": 3,
@@ -795,8 +799,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1241,
-   "linhas": 195305
+   "arquivos": 1244,
+   "linhas": 195938
   },
   "src/i18n": {
    "arquivos": 2,
@@ -804,11 +808,11 @@
   },
   "src/integrations": {
    "arquivos": 7,
-   "linhas": 20360
+   "linhas": 20362
   },
   "src/lib": {
    "arquivos": 361,
-   "linhas": 45571
+   "linhas": 45629
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -820,7 +824,7 @@
   },
   "src/providers": {
    "arquivos": 10,
-   "linhas": 2841
+   "linhas": 2882
   },
   "src/routes": {
    "arquivos": 3,
@@ -831,8 +835,8 @@
    "linhas": 393
   },
   "src/services": {
-   "arquivos": 43,
-   "linhas": 6395
+   "arquivos": 44,
+   "linhas": 6493
   },
   "src/styles": {
    "arquivos": 10,
@@ -851,16 +855,16 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 533,
-   "linhas": 157520
+   "arquivos": 534,
+   "linhas": 157713
   },
   "tailwind.config.ts": {
    "arquivos": 1,
    "linhas": 441
   },
   "tests/contracts": {
-   "arquivos": 104,
-   "linhas": 22681
+   "arquivos": 105,
+   "linhas": 22749
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -894,7 +898,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/evolution-webhook-messages.ts",
-   "linhas": 1778
+   "linhas": 1782
   },
   {
    "arquivo": "src/components/multiplix/MultiplixView.tsx",
@@ -906,7 +910,7 @@
   },
   {
    "arquivo": "supabase/functions/talkx-send/index.ts",
-   "linhas": 1477
+   "linhas": 1485
   },
   {
    "arquivo": "supabase/functions/_shared/ai-usage.ts",
@@ -1476,12 +1480,12 @@
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
    "ZAPP_CSS_UNDER_TEST"
   ],
-  "ciclos_de_import": 15,
+  "ciclos_de_import": 16,
   "possiveis_segredos_no_codigo": [
    "scripts/ai-context/cenarios.mjs:102",
    "scripts/ci/edge-coverage-authz.unit.mjs:398",
    "scripts/ci/inventario-banco.unit.mjs:147",
-   "src/integrations/supabase/client.ts:17"
+   "src/integrations/supabase/client.ts:18"
   ]
  },
  "erros_do_gerador": []

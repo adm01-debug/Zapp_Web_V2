@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2722,
- "arestas": 9620,
+ "nos": 2723,
+ "arestas": 9669,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 538
+   "importado_por": 537
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 255
+   "importado_por": 256
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
-   "importado_por": 139
+   "importado_por": 140
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
-   "importado_por": 66
+   "importado_por": 67
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -138,11 +138,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/evolution-types.ts",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 15,
+  "total": 16,
   "maiores": [
    {
     "tamanho": 8,
@@ -239,6 +239,13 @@
    {
     "tamanho": 2,
     "arquivos": [
+     "src/components/contacts/FilterPresets.tsx",
+     "src/hooks/contacts/useContactFilterPresets.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
      "src/components/crm360/crm360TabsConfig.ts",
      "src/components/crm360/crm360TabsData.ts"
     ]
@@ -283,13 +290,6 @@
     "arquivos": [
      "src/lib/historicoWhaticket.ts",
      "src/types/chat.ts"
-    ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "supabase/functions/_shared/request-policy.ts",
-     "supabase/functions/_shared/validation.ts"
     ]
    }
   ]
@@ -519,7 +519,6 @@
   "src/hooks/dashboard/index.ts",
   "src/hooks/evolution/index.ts",
   "src/hooks/gamification/index.ts",
-  "src/hooks/gamification/lerAgentStats.ts",
   "src/hooks/gmail/index.ts",
   "src/hooks/groups/index.ts",
   "src/hooks/inbox/index.ts",
@@ -544,13 +543,9 @@
   "src/lib/calls/MediaTransport.ts",
   "src/lib/calls/WhatsAppCallEngine.ts",
   "src/lib/chartColors.ts",
-  "src/lib/fichaDaConversa.ts",
-  "src/lib/janelaDeManutencao.ts",
   "src/lib/mentionText.ts",
   "src/lib/runGuard.ts",
   "src/lib/security/screenProtection.ts",
-  "src/lib/sessaoDoUsuario.ts",
-  "src/lib/storageSignedUrlBatch.ts",
   "src/lib/zappSchemas.ts",
   "src/segments/segmentRules.ts",
   "src/services/crm/singu-adapter.ts",
@@ -561,7 +556,7 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 111
+   "importado_por": 112
   },
   {
    "modulo": "components/ui",
@@ -570,8 +565,8 @@
   },
   {
    "modulo": "integrations/supabase",
-   "depende_de": 1,
-   "importado_por": 73
+   "depende_de": 2,
+   "importado_por": 72
   },
   {
    "modulo": "pages",
@@ -586,7 +581,7 @@
   {
    "modulo": "hooks/system",
    "depende_de": 13,
-   "importado_por": 48
+   "importado_por": 50
   },
   {
    "modulo": "hooks/integrations",
@@ -599,14 +594,14 @@
    "importado_por": 34
   },
   {
+   "modulo": "hooks/chat",
+   "depende_de": 23,
+   "importado_por": 19
+  },
+  {
    "modulo": "hooks/auth",
    "depende_de": 6,
    "importado_por": 35
-  },
-  {
-   "modulo": "hooks/chat",
-   "depende_de": 23,
-   "importado_por": 18
   },
   {
    "modulo": "components/layout",
@@ -621,7 +616,7 @@
   {
    "modulo": "services",
    "depende_de": 8,
-   "importado_por": 28
+   "importado_por": 27
   },
   {
    "modulo": "hooks/crm",
@@ -635,7 +630,7 @@
   },
   {
    "modulo": "hooks/inbox",
-   "depende_de": 20,
+   "depende_de": 21,
    "importado_por": 7
   },
   {
@@ -654,9 +649,9 @@
    "importado_por": 10
   },
   {
-   "modulo": "components/admin",
+   "modulo": "components/contacts",
    "depende_de": 18,
-   "importado_por": 4
+   "importado_por": 5
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
