@@ -50,7 +50,7 @@ partir do código e falha quando:
 | `ai-product-recommendation` | A | `src/hooks/copilot/useProductRecommendation.ts:57` |
 | `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:211` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:103` · `src/hooks/inbox/useObjectionDetector.ts:178` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:597` |
 | `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:174` · `supabase/functions/assistant-gateway/index.ts:42` |
-| `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:71` · `supabase/functions/_shared/evolution-webhook-messages.ts:1752` |
+| `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:73` · `supabase/functions/_shared/evolution-webhook-messages.ts:1752` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:108` |
 | `aviso-sistema` | D | `supabase/config.toml:159` |
 | `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:130` |

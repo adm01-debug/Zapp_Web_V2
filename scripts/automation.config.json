@@ -8486,6 +8486,36 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-guard.yml, .github/workflows/types-sync.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-acompanhamento-pesquisa-etiqueta",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-volta-migrations-113000-130000",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/volta-migrations-113000-130000.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/volta-migrations-113000-130000.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ensaio de ida e volta das migrations 20261229113000 e 20261229130000 em banco descartavel proprio: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-73aa3757da0c4355",
       "kind": "legacy",
       "files": [
@@ -11612,7 +11642,8 @@
       "id": "whaticket-historico-envio",
       "kind": "legacy",
       "files": [
-        "scripts/whaticket/enviar_arquivos.py"
+        "scripts/whaticket/enviar_arquivos.py",
+        "scripts/whaticket/enviar_extensoes.py"
       ],
       "manual": [
         "python3",
