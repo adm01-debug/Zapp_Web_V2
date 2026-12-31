@@ -200,6 +200,7 @@ jobs:
           MISSING_VERSION=$(sed -n '1p' /tmp/missing-versions)
           ATOMIC_DELIVERY_BUNDLE=$'20260909250000\n20260909260000\n20260909270000'
           TALKX_RECOVERY_BUNDLE=$'20260911130000\n20260911140000\n20260911150000\n20260911160000\n20260911170000\n20260911180000\n20260911190000\n20260911200000\n20260912110000\n20260912120000\n20260912130000'
+          ATENDIMENTO_BUNDLE=$'20261229113000\n20261229130000\n20261231120000'
           if [ "$MISSING_COUNT" = "1" ] && [ "$MISSING_VERSION" = "$TARGET_VERSION" ]; then
             NEEDS_APPLY=true
             APPLY_BUNDLE=false
@@ -211,6 +212,11 @@ jobs:
           elif [ "$TARGET_VERSION" = "20260912130000" ] \
             && [ "$MISSING_COUNT" = "11" ] \
             && diff -u <(printf '%s\n' "$TALKX_RECOVERY_BUNDLE") /tmp/missing-versions; then
+            NEEDS_APPLY=true
+            APPLY_BUNDLE=true
+          elif [ "$TARGET_VERSION" = "20261231120000" ] \
+            && [ "$MISSING_COUNT" = "3" ] \
+            && diff -u <(printf '%s\n' "$ATENDIMENTO_BUNDLE") /tmp/missing-versions; then
             NEEDS_APPLY=true
             APPLY_BUNDLE=true
           elif [ "$MISSING_COUNT" = "0" ] && grep -Fxq "$TARGET_VERSION" /tmp/remote-versions; then
@@ -982,6 +988,25 @@ jobs:
           )
           test "$BUNDLE_COUNT" = "11"
           echo "OK: ledger possui as 11 migrations ordenadas da recuperacao Talk X."
+
+      - name: Validar ledger completo do bundle de atendimento e historico
+        if: >-
+          (inputs.apply == true || steps.preflight.outputs.needs_apply == 'false')
+          && inputs.migration_version == '20261231120000'
+        run: |
+          BUNDLE_COUNT=$(node scripts/db-audit/psql-safe.mjs -X -v ON_ERROR_STOP=1 -At <<'SQL'
+            SELECT count(*)
+            FROM supabase_migrations.schema_migrations
+            WHERE version IN ('20261229113000', '20261229130000', '20261231120000')
+              AND statements IS NOT NULL
+              AND array_length(statements, 1) > 0;
+          SQL
+          )
+          test "$BUNDLE_COUNT" = "3"
+          for v in 20261229113000 20261229130000; do
+            node scripts/db-audit/verify-ledger-statements.mjs "$(ls supabase/migrations/"${v}"_*.sql)"
+          done
+          echo "OK: ledger possui as tres migrations de atendimento e historico."
 
       - name: Validar runtime atomico de chamadas e sentimento
         if: >-
