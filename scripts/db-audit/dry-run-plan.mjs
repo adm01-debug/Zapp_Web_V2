@@ -74,14 +74,36 @@ export function parseDryRunPlan(texto) {
  * - Com bundle autorizado: qualquer quantidade, desde que em ordem estrita de
  *   version e que o alvo esteja entre elas. "Autorizado" continua sendo decisao
  *   do preflight (apply_bundle), nao deste parser.
+ * - Com permitirAteMaisAntiga: as migrations do plano sao as ausentes em
+ *   ordem estrita; a primeira tem de ser o alvo (a ausente MAIS ANTIGA) e as
+ *   seguintes ficam para depois. Alvo que nao seja a mais antiga e' recusado.
  */
-export function avaliarPlanoDoDryRun({ texto, esperado, permitirBundle = false }) {
+export function avaliarPlanoDoDryRun({ texto, esperado, permitirBundle = false, permitirAteMaisAntiga = false }) {
   const { cabecalhoReconhecido, migracoes } = parseDryRunPlan(texto);
   if (!cabecalhoReconhecido) {
     return { ok: false, motivo: 'saida do dry-run nao reconhecida (falta o cabecalho "DRY RUN: migrations will *not* be pushed to the database.")' };
   }
   if (migracoes.length === 0) {
     return { ok: false, motivo: 'o dry-run nao anunciou nenhuma migration' };
+  }
+  if (!permitirBundle && permitirAteMaisAntiga) {
+    const versions = migracoes.map((m) => m.version);
+    for (let i = 1; i < versions.length; i += 1) {
+      if (versions[i] <= versions[i - 1]) {
+        return { ok: false, motivo: `alvo mais antiga com plano fora de ordem estrita: ${versions[i - 1]} antes de ${versions[i]}` };
+      }
+    }
+    if (versions[0] !== esperado) {
+      const depois = versions.slice(versions.indexOf(esperado) + 1);
+      return {
+        ok: false,
+        motivo: versions.includes(esperado)
+          ? `o alvo ${esperado} nao e' a ausente mais antiga: ${versions[0]} vem antes`
+          : `o dry-run anunciou ${versions[0]}, mas o alvo autorizado e' ${esperado}`,
+        ...(depois.length > 0 ? { depois } : {}),
+      };
+    }
+    return { ok: true, migracoes };
   }
   if (!permitirBundle) {
     if (migracoes.length !== 1) {
@@ -157,11 +179,12 @@ if (process.argv[1]?.endsWith('dry-run-plan.mjs')) {
   const arquivo = valor('--arquivo');
   const esperado = valor('--esperado');
   const permitirBundle = args.includes('--bundle');
+  const permitirAteMaisAntiga = args.includes('--mais-antiga');
   if (!arquivo || !/^\d{14}$/.test(String(esperado ?? ''))) {
-    console.error('uso: node scripts/db-audit/dry-run-plan.mjs --arquivo <saida-do-dry-run> --esperado <version> [--bundle]');
+    console.error('uso: node scripts/db-audit/dry-run-plan.mjs --arquivo <saida-do-dry-run> --esperado <version> [--bundle] [--mais-antiga]');
     process.exit(2);
   }
-  const resultado = avaliarPlanoDoDryRun({ texto: readFileSync(arquivo, 'utf8'), esperado, permitirBundle });
+  const resultado = avaliarPlanoDoDryRun({ texto: readFileSync(arquivo, 'utf8'), esperado, permitirBundle, permitirAteMaisAntiga });
   if (!resultado.ok) {
     console.error(`::error::Dry-run recusado: ${resultado.motivo}`);
     process.exit(1);

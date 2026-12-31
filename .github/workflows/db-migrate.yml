@@ -200,10 +200,7 @@ jobs:
           MISSING_VERSION=$(sed -n '1p' /tmp/missing-versions)
           ATOMIC_DELIVERY_BUNDLE=$'20260909250000\n20260909260000\n20260909270000'
           TALKX_RECOVERY_BUNDLE=$'20260911130000\n20260911140000\n20260911150000\n20260911160000\n20260911170000\n20260911180000\n20260911190000\n20260911200000\n20260912110000\n20260912120000\n20260912130000'
-          if [ "$MISSING_COUNT" = "1" ] && [ "$MISSING_VERSION" = "$TARGET_VERSION" ]; then
-            NEEDS_APPLY=true
-            APPLY_BUNDLE=false
-          elif [ "$TARGET_VERSION" = "20260909270000" ] \
+          if [ "$TARGET_VERSION" = "20260909270000" ] \
             && [ "$MISSING_COUNT" = "3" ] \
             && diff -u <(printf '%s\n' "$ATOMIC_DELIVERY_BUNDLE") /tmp/missing-versions; then
             NEEDS_APPLY=true
@@ -216,6 +213,18 @@ jobs:
           elif [ "$MISSING_COUNT" = "0" ] && grep -Fxq "$TARGET_VERSION" /tmp/remote-versions; then
             NEEDS_APPLY=false
             APPLY_BUNDLE=false
+          elif [ "$MISSING_COUNT" -ge 1 ] && [ "$MISSING_VERSION" = "$TARGET_VERSION" ]; then
+            # O alvo pode ser aplicado quando e a AUSENTE MAIS ANTIGA (a lista
+            # missing-versions sai ordenada por version). As mais novas ficam
+            # para depois e sao anunciadas para nao passarem em silencio.
+            NEEDS_APPLY=true
+            APPLY_BUNDLE=false
+            LATER_COUNT=$((MISSING_COUNT - 1))
+            LATER_VERSIONS=$(tail -n +2 /tmp/missing-versions | paste -sd, -)
+            if [ "$LATER_COUNT" -gt 0 ]; then
+              echo "aviso: alvo $TARGET_VERSION e a ausente mais antiga; ficam para depois ($LATER_COUNT): $LATER_VERSIONS"
+              tail -n +2 /tmp/missing-versions | sed 's/^/  - /'
+            fi
           else
             echo "::error::O conjunto de versions ausentes nao corresponde exatamente ao alvo informado."
             echo "missing_count=$MISSING_COUNT"
@@ -237,6 +246,10 @@ jobs:
           fi
           echo "needs_apply=$NEEDS_APPLY" >> "$GITHUB_OUTPUT"
           echo "apply_bundle=$APPLY_BUNDLE" >> "$GITHUB_OUTPUT"
+          if [ "$NEEDS_APPLY" != "true" ] || [ "$APPLY_BUNDLE" != "false" ]; then
+            LATER_VERSIONS=""
+          fi
+          echo "later_versions=${LATER_VERSIONS:-}" >> "$GITHUB_OUTPUT"
           echo "target_name=$TARGET_NAME" >> "$GITHUB_OUTPUT"
           echo "OK: estado da migration alvo confirmado: version=$TARGET_VERSION needs_apply=$NEEDS_APPLY"
 
@@ -915,7 +928,7 @@ jobs:
           if [ "$APPLY_BUNDLE" = "true" ]; then
             node scripts/db-audit/dry-run-plan.mjs --arquivo dry-run.out --esperado "$TARGET_VERSION" --bundle
           else
-            node scripts/db-audit/dry-run-plan.mjs --arquivo dry-run.out --esperado "$TARGET_VERSION"
+            node scripts/db-audit/dry-run-plan.mjs --arquivo dry-run.out --esperado "$TARGET_VERSION" --mais-antiga
           fi
 
       - name: Aplicar alvo unico ou bundle ordenado autorizado
