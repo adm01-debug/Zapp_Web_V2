@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "735e44b5ec204154321b50fe7fc0011a6bf2b139",
+  "sha": "466b2f035ff48c3c4e07d9f4cc0340af721af45e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-31 04:14 UTC",
-  "files_total": 15654,
+  "generated_at": "2026-12-31 13:14 UTC",
+  "files_total": 15656,
   "code_files": 9056,
-  "code_lines": 1364236
+  "code_lines": 1364296
  },
  "version": "1.3.2",
- "facts_hash": "0f200282819a2954",
+ "facts_hash": "4e7d898ef8b3ca95",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -95103,7 +95103,7 @@
   {
    "module": "src/components",
    "files": 2558,
-   "lines": 431951,
+   "lines": 432011,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -211622,6 +211622,18 @@
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
     "name": "não hã botão de exportar a lista, mesmo com can_download liberado"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "E53 — importar lista de supressão"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "recusa arquivo que não é CSV nem TXT antes de qualquer gravação"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx",
@@ -374944,7 +374956,7 @@
   },
   "src/components/docs/__tests__/featuresSectionsData.test.ts": {
    "path": "src/components/docs/__tests__/featuresSectionsData.test.ts",
-   "lines": 44,
+   "lines": 45,
    "is_test": true,
    "tests": [
     "featuresSectionsData — só anuncia o que existe (C-17)",
@@ -404421,12 +404433,18 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-   "lines": 155,
+   "lines": 214,
    "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
    "doc": "E53 — importar e exportar a lista de supressão em CSV. O inventário do Talk X marcava a importação como parcial: a tela 06 só tinha \"Adicionar contato\" um por vez e nenhuma saída para a lista. O teste passa pelo caminho do usuário: escolhe o arquivo, confere o resumo (entram / já na lista / inválida …",
    "tests": [
     "ZAPP-07 — a lista de supressão nao sai do sistema",
-    "não hã botão de exportar a lista, mesmo com can_download liberado"
+    "não hã botão de exportar a lista, mesmo com can_download liberado",
+    "E53 — importar lista de supressão",
+    "mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo",
+    "recusa arquivo que não é CSV nem TXT antes de qualquer gravação"
    ]
   },
   "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx": {
@@ -500530,10 +500548,25 @@
   }
  },
  "git": {
-  "sha": "735e44b5ec204154321b50fe7fc0011a6bf2b139",
+  "sha": "466b2f035ff48c3c4e07d9f4cc0340af721af45e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "466b2f03",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(docs): traz o resíduo de oito branches e registra a auditoria de branches de 31/12 (#4722)",
+    "files": [
+     "docs/DEPLOYMENT.md",
+     "docs/auditoria-branches-261231.md",
+     "docs/audits/RESGATE-DOCS-AUDITORIA-2026-12-22.md",
+     "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
+     "src/components/docs/__tests__/featuresSectionsData.test.ts",
+     "src/components/docs/featuresSectionsData.ts",
+     "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx"
+    ]
+   },
    {
     "sha": "735e44b5",
     "date": "2026-12-31",
@@ -501109,16 +501142,6 @@
      "src/components/schedule/ScheduleCalendarView.tsx",
      "src/components/transcriptions/TranscriptionsHistoryView.tsx"
     ]
-   },
-   {
-    "sha": "f8188b4c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(queues): popover de periodo personalizado nao fecha no proprio clique (#4373)",
-    "files": [
-     "src/components/queues/PeriodSelector.tsx",
-     "src/components/queues/__tests__/PeriodSelector.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -501179,27 +501202,27 @@
     2
    ],
    [
-    "docs/contexto/00-INDEX.md",
+    "docs/DEPLOYMENT.md",
     1
    ],
    [
-    "docs/contexto/codigo/GRAPH_REPORT.md",
+    "docs/auditoria-branches-261231.md",
     1
    ],
    [
-    "docs/contexto/codigo/INDEX.md",
+    "docs/audits/RESGATE-DOCS-AUDITORIA-2026-12-22.md",
     1
    ],
    [
-    "docs/contexto/codigo/banco.json",
+    "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
     1
    ],
    [
-    "docs/contexto/codigo/baseline.json",
+    "src/components/docs/__tests__/featuresSectionsData.test.ts",
     1
    ],
    [
-    "docs/contexto/codigo/componentes.json",
+    "src/components/docs/featuresSectionsData.ts",
     1
    ]
   ]

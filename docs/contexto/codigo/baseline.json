@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "735e44b5ec204154321b50fe7fc0011a6bf2b139",
+  "commit": "466b2f035ff48c3c4e07d9f4cc0340af721af45e",
   "branch": "main",
-  "data_commit": "2026-12-31T03:55:55Z",
+  "data_commit": "2026-12-31T12:57:14Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "466b2f03",
+    "data": "2026-12-31",
+    "assunto": "fix(docs): traz o resíduo de oito branches e registra a auditoria de branches de 31/12 (#4722)"
+   },
    {
     "sha": "735e44b5",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "3b2f5510",
     "data": "2026-12-27",
     "assunto": "chore(db): arquivos das 9 versões que já estão no banco e regra única de aplicação (#4653)"
-   },
-   {
-    "sha": "82dcf284",
-    "data": "2026-12-27",
-    "assunto": "fix(contratos): erro visível na busca do CRM e validação de payload do dreno da outbox de IA (#4652)"
    }
   ],
-  "arquivos_mudados_7d": 787,
+  "arquivos_mudados_7d": 785,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 401
+    "mudancas": 402
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/config.toml",
@@ -286,15 +286,15 @@
     "mudancas": 4
    },
    {
+    "arquivo": "docs/DEPLOYMENT.md",
+    "mudancas": 4
+   },
+   {
     "arquivo": "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
     "mudancas": 4
    },
    {
     "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
-    "mudancas": 4
-   },
-   {
-    "arquivo": "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
     "mudancas": 4
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15790,
+  "arquivos_total": 15792,
   "arquivos_codigo": 5845,
-  "linhas_codigo": 1070576,
+  "linhas_codigo": 1070636,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -331,7 +331,7 @@
   "testes": 3219,
   "workflows": 26,
   "scripts": 489,
-  "docs_md": 4081
+  "docs_md": 4083
  },
  "por_pasta": {
   "analise-prs/resgate-261115": {
@@ -776,7 +776,7 @@
   },
   "src/components": {
    "arquivos": 2558,
-   "linhas": 431951
+   "linhas": 432011
   },
   "src/config": {
    "arquivos": 3,

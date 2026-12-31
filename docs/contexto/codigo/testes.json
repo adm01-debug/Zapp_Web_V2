@@ -7199,7 +7199,7 @@
   {
    "arquivo": "src/components/docs/__tests__/featuresSectionsData.test.ts",
    "tipo": "unit",
-   "linhas": 44,
+   "linhas": 45,
    "testa": [
     "src/components/docs/featuresSectionsData.ts"
    ],
@@ -15323,11 +15323,11 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 214,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
-   "casos": 1
+   "casos": 3
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx",

@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (5164)",
-   "Markdown (4081)",
+   "Markdown (4083)",
    "SQL (3239)",
    "JSON (1947)",
    "JavaScript (554)",
@@ -1399,7 +1399,7 @@
   {
    "arquivo": "docs/DEPLOYMENT.md",
    "titulo": "🚀 Guia de Deploy - ZAPP-WEB",
-   "linhas": 369
+   "linhas": 370
   },
   {
    "arquivo": "docs/DISTRIBUTION-FALLBACKS.md",
@@ -1507,6 +1507,11 @@
    "linhas": 108
   },
   {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches — 31/12/2026",
+   "linhas": 438
+  },
+  {
    "arquivo": "docs/auditoria-liquidação-branches.md",
    "titulo": "Auditoria de Liquidação de Branches — Zapp_Web_V2",
    "linhas": 41
@@ -1547,7 +1552,7 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 210
+   "arquivos_md": 211
   },
   {
    "pasta": "docs/reconciliation",
