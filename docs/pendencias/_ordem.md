@@ -380,10 +380,10 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 361. [IA-111](<inatividade-real-ia111.md>) — Inatividade real · **P2** · ✅ JÁ PRONTO (decisão de projeto: cliente é estimativa local)
 362. [IA-118](<pera-odos-gerenciais-uniformes-ia118.md>) — Períodos gerenciais uniformes · **P2** · ENTREGUE (06/12/2026) — hoje/24h/expediente no mesmo contrato
 363. [IA-122](<limites-de-a-udio-ia122.md>) — Limites de áudio · **P2** · ✅ IMPLEMENTADO 04/12/2026 (#3628)
-364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · IMPLEMENTADO (Dedupe) · BLOQUEADO (credencial dos provedores)
+364. [IA-124](<transcria-a-o-automa-tica-controlada-ia124.md>) — Transcrição automática controlada · **P2** · IMPLEMENTADO
 365. [IA-126](<confirmaa-a-o-de-a-udio-enviado-ia126.md>) — Confirmação de áudio enviado · **P2** · IMPLEMENTADO (01/12/2026)
 366. [IA-133](<ingesta-o-segura-de-anexos-ia133.md>) — Ingestão segura de anexos · **P2** · IMPLEMENTADO (01/12/2026)
-367. [IA-139](<anexos-no-contexto-da-ana-lise-ia139.md>) — Anexos no contexto da análise · **P2** · PARCIAL (PR #3501: só quando a tela manda as mensagens; falta recorte no servidor, webhook gravar nome/legenda e transcrição funcionar)
+367. [IA-139](<anexos-no-contexto-da-ana-lise-ia139.md>) — Anexos no contexto da análise · **P2** · PARCIAL (falta só o texto de PDF, que exige coluna nova)
 368. [IA-142](<origem-de-cada-informaa-a-o-ia142.md>) — Origem de cada informação · **P2** · IMPLEMENTADO (01/12/2026)
 369. [IA-144](<painel-a-modal-teclado-estados-visuais-legibilid-ia144.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · IMPLEMENTADO (01/12/2026)
 370. [145](<painel-a-modal-teclado-estados-visuais-legibilid-145.md>) — Painel × modal, teclado, estados visuais, legibilidade · **P2** · IMPLEMENTADO (card, 10/12/2026)

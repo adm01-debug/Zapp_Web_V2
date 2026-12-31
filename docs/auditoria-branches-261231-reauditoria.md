@@ -32,9 +32,11 @@ Os PRs e os cartões ligados às branches com código foram lidos à procura do 
 |-|-|
 |Ajuda do Talk X (X191)|Terminada aqui: checklist, guia rápido e contatos. Faltam o cadastro no banco (migration em PR própria) e a gravação dos vídeos|
 |SLA de resolução, busca por código de produto (IA-084), "Conversar" em um toque (CT-061), animação reduzida nas chamadas (T75), paleta de comandos (E12)|Já estavam prontos; os cartões diziam o contrário e foram corrigidos|
-|Conferir promessas da IA (IA-074)|A IA avisa toda promessa de estoque, prazo ou desconto. Confirmar sozinha depende de escolher a fonte oficial desses dados|
+|Conferir promessas da IA (IA-074)|Terminada na #4735. O cartão dizia que não havia fonte de estoque; o Catálogo já tinha estoque, prazo e preço por código, e o aviso passa a mostrar esses dados|
 |Filtros salvos de contatos (CT-018)|Terminados na #4731. O cartão pedia tabela nova, mas `saved_filters` já existia|
-|Transcrição automática de áudio (IA-124) e texto de anexos (IA-139)|Dependem de credencial válida do provedor de IA. O texto de PDF exige também coluna nova no banco|
+|Transcrição automática de áudio (IA-124)|Funciona desde 22/12/2026: 233 de 233 áudios novos de clientes transcritos até 30/12. Cerca de 5.840 áudios antigos aguardam ligar a retomada já pronta, que tem custo|
+|Texto de anexos na análise (IA-139)|O áudio já entra na análise. O texto de PDF exige coluna nova no banco|
+|Busca de produto no Ctrl+K e no copiloto de voz|Estava na `main`, mas nunca achava o produto pedido; corrigida na #4734|
 |Sinal "pode fechar" no kit de eventos|O registro no kit já existia. A detecção estava no webhook errado e nunca gerou sinal; corrigida na #4730. Falta configurar endereço e segredo do Champions|
 |Importação de supressão em Excel (X183)|Terminada na #4732, sem biblioteca nova|
 |Tradução das telas (L16)|Dicionários prontos; traduzir cada tela é decisão de produto|
