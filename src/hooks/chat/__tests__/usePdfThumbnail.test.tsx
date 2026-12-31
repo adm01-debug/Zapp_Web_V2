@@ -141,6 +141,8 @@ describe('usePdfThumbnail — portões e estados', () => {
       }
     });
 
+    console.log('DBG from chamado', mockStorageFrom.mock.calls.length, 'impl', String(mockStorageFrom.getMockImplementation()).slice(0,120));
+    console.log('DBG pendentes restantes', pendentes.length, 'chamadas', createSignedUrl.mock.calls.length, 'state', JSON.stringify(result.current));
     await waitFor(() => expect(result.current.estado).toBe('ready'));
   });
 });

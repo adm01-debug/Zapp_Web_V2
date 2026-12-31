@@ -8,8 +8,9 @@ import { supabase } from '@/integrations/supabase/client';
  * banco em 22/12/2026. Aqui os pedidos feitos na mesma janela curta viram UMA chamada
  * por bucket (`createSignedUrls`) e a URL assinada é reaproveitada enquanto vale.
  *
- * A chave do reaproveitamento é o LOCATOR inteiro (com `?t=`), não o caminho: a foto
- * trocada mantém o caminho e muda só o `t`, e precisa de assinatura nova para aparecer.
+ * A chave do reaproveitamento é o objeto de assinatura (`bucket` + caminho) somado ao que o
+ * locator tem além dele (`?t=`, hash): a foto trocada assina de novo, e a renovação — que chega
+ * pelo locator `/object/sign/...` do mesmo arquivo — alcança a URL guardada.
  */
 interface PedidoDeAssinatura {
   /** Locator durável gravado no dado (identidade do reaproveitamento). */
@@ -100,13 +101,25 @@ function enfileirar(bucket: string, path: string, ttlSeconds: number): Promise<s
   });
 }
 
+/** O que o locator carrega além do objeto: `?t=`, hash de versão. Vazio no locator canônico. */
+function origemDoObjeto(source: string, path: string): string {
+  const posicao = source.indexOf(path);
+  if (posicao < 0) return source;
+  return source.slice(posicao + path.length).replace(/^\/?(public|sign|authenticated)?\/?/i, '');
+}
+
 /** URL assinada do objeto; junta com os pedidos vizinhos e reaproveita a que ainda vale. */
 export function obterUrlAssinada({ source, bucket, path, ttlSeconds, renovar = false }: PedidoDeAssinatura): Promise<string> {
-  const chave = `${ttlSeconds}|${source}`;
+  // A chave é o objeto de assinatura (`bucket` + caminho) + o que sobra do endereço de origem.
+  // Não pode ser o endereço inteiro: a renovação chega por `/object/sign/...` e precisa alcançar
+  // a URL guardada do `/object/public/...` do mesmo arquivo. Trocar a foto (`?t=2`, hash novo)
+  // muda o sufixo e assina de novo, como antes.
+  const chave = `${ttlSeconds}|${bucket}/${path}|${origemDoObjeto(source, path)}`;
   const atual = guardadas.get(chave);
   if (atual && !renovar && atual.valeAte > Date.now()) return atual.url;
 
   const url = enfileirar(bucket, path, ttlSeconds);
+  if (process.env.DBG_LOTE) console.log('DBG lote', chave, 'renovar', renovar, 'tinha', Boolean(atual));
   const nova: Guardada = { url, valeAte: Date.now() + ESPERA_COMPARTILHADA_MS };
   guardadas.delete(chave);
   if (guardadas.size >= MAXIMO_GUARDADO) {
