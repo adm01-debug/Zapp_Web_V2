@@ -130,6 +130,12 @@ describe('usePdfThumbnail — portões e estados', () => {
     expect(result.current).toEqual({ url: null, estado: 'loading' });
     expect(renderPdfThumbnail).not.toHaveBeenCalled();
 
+    // A assinatura sai depois da janela do lote, entao a primeira espera e a
+    // propria chegada da chamada ao Storage.
+    for (let espera = 0; espera < 50 && pendentes.length === 0; espera += 1) {
+      await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
+    }
+
     // Cada liberacao pode disparar uma nova assinatura (renovacao). Libera em
     // rodadas ate o hook sair de loading, do mesmo jeito que a rede faria.
     await act(async () => {
@@ -141,8 +147,6 @@ describe('usePdfThumbnail — portões e estados', () => {
       }
     });
 
-    console.log('DBG from chamado', mockStorageFrom.mock.calls.length, 'impl', String(mockStorageFrom.getMockImplementation()).slice(0,120));
-    console.log('DBG pendentes restantes', pendentes.length, 'chamadas', createSignedUrl.mock.calls.length, 'state', JSON.stringify(result.current));
     await waitFor(() => expect(result.current.estado).toBe('ready'));
   });
 });

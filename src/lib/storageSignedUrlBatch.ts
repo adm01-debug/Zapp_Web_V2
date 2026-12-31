@@ -119,7 +119,6 @@ export function obterUrlAssinada({ source, bucket, path, ttlSeconds, renovar = f
   if (atual && !renovar && atual.valeAte > Date.now()) return atual.url;
 
   const url = enfileirar(bucket, path, ttlSeconds);
-  if (process.env.DBG_LOTE) console.log('DBG lote', chave, 'renovar', renovar, 'tinha', Boolean(atual));
   const nova: Guardada = { url, valeAte: Date.now() + ESPERA_COMPARTILHADA_MS };
   guardadas.delete(chave);
   if (guardadas.size >= MAXIMO_GUARDADO) {
