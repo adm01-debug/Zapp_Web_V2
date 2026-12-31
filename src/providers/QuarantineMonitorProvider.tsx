@@ -3,7 +3,7 @@ import { queryExternalProxy } from '@/lib/externalProxy';
 import { quarantineStore } from '@/lib/quarantineStore';
 import type { QuarantineRecord } from '@/hooks/integrations/useQuarantineMedia';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { RoleService } from '@/services/role.service';
+import { lerPapeisDaSessao } from '@/hooks/system/useAppBootstrap';
 import { useToast } from '@/hooks/ui/use-toast';
 import { getLogger } from '@/lib/logger';
 
@@ -120,7 +120,7 @@ export function QuarantineMonitorProvider({ children }: { children: React.ReactN
 
     const detectAdmin = async () => {
       try {
-        const roles = await RoleService.fetchUserRoles(user.id);
+        const roles = await lerPapeisDaSessao(user.id);
         isAdminRef.current = roles.includes('admin') || roles.includes('supervisor');
       } catch (err) {
         log.warn('Falha ao detectar role admin', err);

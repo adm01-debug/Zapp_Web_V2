@@ -35,6 +35,23 @@ describe('useVisiblePolling', () => {
     expect(task).toHaveBeenCalledTimes(2);
   });
 
+  it('voltar para a aba antes do intervalo só retoma o que falta dele', async () => {
+    const task = vi.fn(async (_signal: AbortSignal) => {});
+    renderHook(() => useVisiblePolling(task, 30_000));
+    await flush();
+    for (let n = 0; n < 3; n += 1) {
+      visible(false);
+      document.dispatchEvent(new Event('visibilitychange'));
+      await flush(3_000);
+      visible(true);
+      document.dispatchEvent(new Event('visibilitychange'));
+      await flush(3_000);
+    }
+    expect(task).toHaveBeenCalledTimes(1);
+    await flush(12_000);
+    expect(task).toHaveBeenCalledTimes(2);
+  });
+
   it('does not start offline and recovers on the online event', async () => {
     online(false);
     const task = vi.fn(async (_signal: AbortSignal) => {});

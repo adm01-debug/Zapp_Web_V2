@@ -8,6 +8,8 @@ import { log } from '@/lib/logger';
 import { goalPeriodRange, localDayKey } from '@/lib/localDay';
 import { contarAtendidosNoPeriodo, contarEncerramentosNoPeriodo, taxaDeResolucao } from './goalCounts';
 import type { Json } from '@/integrations/supabase/types';
+import { lerAgentStats } from '@/hooks/gamification/lerAgentStats';
+import { lerPerfilDaSessao } from '@/lib/sessaoDoUsuario';
 
 interface GoalConfiguration {
   id: string;
@@ -42,6 +44,10 @@ export function useGoalNotifications() {
   const { settings, isQuietHours } = useNotificationSettings();
   const achievedGoals = useRef<Set<string>>(new Set());
   const checkIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  // Preferências por ref: elas chegam depois do 1º render e, na dependência da verificação,
+  // refaziam a rodada inteira de contagens logo após abrir o app.
+  const preferenciasRef = useRef({ settings, isQuietHours });
+  useEffect(() => { preferenciasRef.current = { settings, isQuietHours }; }, [settings, isQuietHours]);
 
   const createNotification = useCallback(async (
     title: string,
@@ -106,12 +112,7 @@ export function useGoalNotifications() {
     if (!user) return;
 
     try {
-      // Get user's profile
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('id')
-        .eq('user_id', user.id)
-        .maybeSingle();
+      const profile = await lerPerfilDaSessao(user.id);
 
       if (!profile) return;
 
@@ -122,11 +123,7 @@ export function useGoalNotifications() {
           .select('*')
           .eq('is_active', true)
           .or(`profile_id.eq.${profile.id},profile_id.is.null`),
-        supabase
-          .from('agent_stats')
-          .select('*')
-          .eq('profile_id', profile.id)
-          .maybeSingle(),
+        lerAgentStats(profile.id),
       ]);
       const { data: goals, error: goalsError } = goalsResult;
       const agentStats = statsResult.data;
@@ -306,7 +303,8 @@ export function useGoalNotifications() {
           toast.success(title, { description: message });
 
           // Play sound if enabled
-          if (settings.soundEnabled && !isQuietHours()) {
+          const { isQuietHours: emSilencio } = preferenciasRef.current;
+          if (settings.soundEnabled && !emSilencio()) {
             playNotificationSound('goal_achieved', settings.goalSoundType, settings.soundVolume);
           }
 
@@ -319,7 +317,7 @@ export function useGoalNotifications() {
     } catch (error) {
       log.error('Error checking goal progress:', error);
     }
-  }, [user, settings, isQuietHours, createNotification]);
+  }, [user, createNotification, settings]);
 
   // Check goals periodically
   useEffect(() => {

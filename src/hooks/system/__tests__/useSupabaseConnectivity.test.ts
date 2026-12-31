@@ -258,6 +258,24 @@ describe('useSupabaseConnectivity — aba oculta e navegador', () => {
     expect(result.current.status).toBe('online');
   });
 
+  it('voltar para a aba antes do heartbeat não sonda; o heartbeat segue no horário', async () => {
+    renderHook(() => useSupabaseConnectivity());
+    await flush();
+    const mudar = (oculta: boolean) => act(async () => {
+      setHidden(oculta);
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    for (let n = 0; n < 4; n += 1) {
+      await mudar(true);
+      await avancar(5_000);
+      await mudar(false);
+      await avancar(5_000);
+    }
+    expect(mocks.fetch).toHaveBeenCalledTimes(1);
+    await avancar(20_000);
+    expect(mocks.fetch).toHaveBeenCalledTimes(2);
+  });
+
   it('navegador offline fica offline sem sondar e volta a sondar ao reconectar', async () => {
     onlineFlag = false;
     const { result } = renderHook(() => useSupabaseConnectivity());

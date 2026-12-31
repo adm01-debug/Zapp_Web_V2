@@ -8,14 +8,20 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeInitializer } from "@/components/ThemeInitializer";
 import { ErrorBoundary } from "@/components/errors/ErrorBoundary";
 import { getLogger } from "@/lib/logger";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import { QuarantineMonitorProvider } from "@/providers/QuarantineMonitorProvider";
 import { CallSessionProvider } from "@/providers/CallSessionProvider";
 
 const log = getLogger('AppProviders');
 
-const MAX_RETRIES = 3;
+const MAX_RETRIES = 5;
+/**
+ * Tempo sem erro para considerar o app recuperado. Zerar o contador já no primeiro desenho
+ * (que quase sempre funciona) fazia um erro que volta em seguida remontar o app inteiro a
+ * cada ~3 s, sem fim, refazendo todas as consultas da abertura.
+ */
+const RECUPERADO_APOS_MS = 60_000;
 
 
 /**
@@ -67,8 +73,11 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const [errorKey, setErrorKey] = useState(0);
   const [failed, setFailed] = useState(false);
   const retryCountRef = useRef(0);
+  const estabilidadeRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(estabilidadeRef.current), []);
 
   const handleError = (error: Error) => {
+    clearTimeout(estabilidadeRef.current);
     log.error('ErrorBoundary caught:', error.message, error.stack);
     if (retryCountRef.current < MAX_RETRIES) {
       retryCountRef.current += 1;
@@ -80,12 +89,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Toda recuperacao (o boundary voltou ao normal) zera o contador: o orcamento
-  // de 3 tentativas e por falha CONSECUTIVA, nao por sessao. Sem isto, tres
-  // erros recuperados em qualquer momento do dia somavam ate o 4o derrubar o
-  // app em "Falha Critica na Inicializacao".
+  // Recuperacao que se sustenta (RECUPERADO_APOS_MS sem erro) zera o contador: o
+  // orcamento de tentativas e por falha CONSECUTIVA, nao por sessao. Sem isto, erros
+  // recuperados em qualquer momento do dia somavam ate derrubar o app em "Falha
+  // Critica na Inicializacao".
   const handleReset = () => {
-    retryCountRef.current = 0;
+    clearTimeout(estabilidadeRef.current);
+    estabilidadeRef.current = setTimeout(() => { retryCountRef.current = 0; }, RECUPERADO_APOS_MS);
   };
 
   if (failed) {

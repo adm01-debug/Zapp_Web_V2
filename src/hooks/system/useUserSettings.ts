@@ -4,7 +4,9 @@ import { useAuth } from '@/hooks/auth/useAuth';
 import { useTheme, type Theme } from '@/hooks/ui/useTheme';
 import { changeAppLanguage } from '@/i18n';
 import { toast } from '@/hooks/ui/use-toast';
+import { configuracoesQuery, esquecerConfiguracoes } from '@/lib/configuracoesDoUsuario';
 import { log } from '@/lib/logger';
+import { queryClient } from '@/lib/queryClient';
 
 const DEFAULT_TTS_VOICE_ID = 'TY3h8ANhQUsJaa0Bga5F';
 const DEFAULT_TTS_SPEED = 1.0;
@@ -107,11 +109,8 @@ export function useUserSettings() {
       setIsLoading(true);
       setIsError(false);
       try {
-        const { data, error } = await supabase
-          .from('user_settings')
-          .select('*')
-          .eq('user_id', user.id)
-          .maybeSingle();
+        const { data, error } = await queryClient.fetchQuery(configuracoesQuery(user.id))
+          .then((linha) => ({ data: linha, error: null }), (falha: { code?: string }) => ({ data: null, error: falha }));
 
         if (!ativo) return;
 
@@ -201,6 +200,7 @@ export function useUserSettings() {
       const { error } = await supabase
         .from('user_settings')
         .upsert({ user_id: userId, language }, { onConflict: 'user_id' });
+      await esquecerConfiguracoes(queryClient, userId);
 
       if (error) throw error;
       return true;
@@ -236,6 +236,7 @@ export function useUserSettings() {
       const { error } = await supabase
         .from('user_settings')
         .upsert(settingsData, { onConflict: 'user_id' });
+      await esquecerConfiguracoes(queryClient, userId);
 
       if (error) {
         log.error('Error saving settings:', error);
@@ -297,6 +298,7 @@ export function useUserSettings() {
           },
           { onConflict: 'user_id' },
         );
+      await esquecerConfiguracoes(queryClient, userId);
 
       if (error) {
         log.error('Error saving appearance settings:', error);

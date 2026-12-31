@@ -6,6 +6,7 @@
  */
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { daFicha } from '@/lib/fichaDaConversa';
 
 export interface LatestAnalysis {
   id: string;
@@ -26,6 +27,8 @@ export function useLatestAnalysis(contactId: string | null | undefined) {
     queryKey: ['latest-analysis', contactId],
     queryFn: async () => {
       if (!contactId) return null;
+      const ficha = await daFicha(contactId, ['conversation_analyses'], ['latest-analysis', contactId], (f) => f.conversation_analyses);
+      if (ficha) return (ficha.valor[0] ?? null) as unknown as LatestAnalysis | null;
       const { data, error } = await supabase
         .from('conversation_analyses')
         .select('id, summary, status, sentiment, sentiment_score, urgency, department, customer_satisfaction, key_points, topics, created_at')

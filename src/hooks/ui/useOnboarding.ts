@@ -1,7 +1,8 @@
 import { useCallback, useMemo } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '../auth/useAuth';
+import { configuracoesQuery, esquecerConfiguracoes } from '@/lib/configuracoesDoUsuario';
 import { log } from '@/lib/logger';
 
 /**
@@ -17,14 +18,8 @@ export const onboardingStatusQueryKey = (userId: string | undefined) =>
   ['user-settings', 'onboarding-completed', userId] as const;
 
 /** Lê a coluna do usuário. Sem linha = nunca concluiu (default da coluna é false). */
-async function fetchOnboardingCompleted(userId: string): Promise<boolean> {
-  const { data, error } = await supabase
-    .from('user_settings')
-    .select('onboarding_completed')
-    .eq('user_id', userId)
-    .maybeSingle();
-
-  if (error) throw error;
+async function fetchOnboardingCompleted(queryClient: QueryClient, userId: string): Promise<boolean> {
+  const data = await queryClient.fetchQuery(configuracoesQuery(userId));
   return data?.onboarding_completed === true;
 }
 
@@ -35,7 +30,7 @@ async function fetchOnboardingCompleted(userId: string): Promise<boolean> {
  * gravar). Só a coluna `onboarding_completed` é tocada — nenhuma preferência do
  * usuário é sobrescrita.
  */
-async function persistOnboardingCompletion(userId: string, completed: boolean) {
+async function persistOnboardingCompletion(queryClient: QueryClient, userId: string, completed: boolean) {
   try {
     const { error } = completed
       ? await supabase
@@ -47,6 +42,7 @@ async function persistOnboardingCompletion(userId: string, completed: boolean) {
           .eq('user_id', userId);
 
     if (error) log.error('Error persisting onboarding status:', error);
+    await esquecerConfiguracoes(queryClient, userId);
   } catch (error) {
     log.error('Error persisting onboarding status:', error);
   }
@@ -63,7 +59,7 @@ export function useOnboarding() {
   const query = useQuery({
     queryKey,
     enabled: !!userId,
-    queryFn: () => fetchOnboardingCompleted(userId as string),
+    queryFn: () => fetchOnboardingCompleted(queryClient, userId as string),
   });
 
   const loading = !!userId && query.isPending;
@@ -91,14 +87,14 @@ export function useOnboarding() {
   const completeOnboarding = useCallback(() => {
     if (!userId) return;
     setCompleted(true);
-    void persistOnboardingCompletion(userId, true);
-  }, [userId, setCompleted]);
+    void persistOnboardingCompletion(queryClient, userId, true);
+  }, [queryClient, userId, setCompleted]);
 
   const resetOnboarding = useCallback(() => {
     if (!userId) return;
     setCompleted(false);
-    void persistOnboardingCompletion(userId, false);
-  }, [userId, setCompleted]);
+    void persistOnboardingCompletion(queryClient, userId, false);
+  }, [queryClient, userId, setCompleted]);
 
   return {
     hasCompletedOnboarding,

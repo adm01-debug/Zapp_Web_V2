@@ -83,7 +83,8 @@ export function useQueueGoalAlerts() {
   }, [settings, isQuietHours]);
 
   const checkQueueGoalAlerts = useCallback(async (signal?: AbortSignal) => {
-    if (!user) return;
+    // Sem meta com aviso ligado não há o que comparar: a medição das filas nem sai.
+    if (!user || !Object.values(goalsRef.current).some((goal) => goal.alerts_enabled)) return;
 
     let rows: QueueGoalMetricsRow[];
     try {

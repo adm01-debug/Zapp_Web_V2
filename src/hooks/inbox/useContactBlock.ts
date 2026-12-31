@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { daFicha } from '@/lib/fichaDaConversa';
 
 /**
  * Estado REAL de bloqueio do contato — o que está no banco, não a etiqueta.
@@ -26,6 +27,8 @@ export function useContactBlock(contactId: string | undefined) {
     queryFn: async (): Promise<string | null> => {
       // Contato fora do escopo do usuário (ou inexistente) volta sem linha: o
       // chamador trata como "não bloqueado", sem distinguir os dois casos.
+      const ficha = await daFicha(contactId as string, ['contacts'], chave, (f) => f.blocked_at);
+      if (ficha) return ficha.valor ?? null;
       const { data, error } = await supabase
         .from('contacts')
         .select('blocked_at')

@@ -10,6 +10,8 @@ import {
   WAITING_CANNOT_ARCHIVE_MESSAGE,
 } from '@/hooks/inbox/conversationArchive';
 import { transferConversation, transferErrorMessage } from '@/lib/inbox/transferConversation';
+import { queryClient } from '@/lib/queryClient';
+import { obterPerfilDaSessao, obterUsuarioDaSessao } from '@/lib/sessaoDoUsuario';
 
 // Bus de sincronização de favoritos — múltiplas instâncias do hook ficam em sync
 const _favBus = new EventTarget();
@@ -26,6 +28,38 @@ interface SnoozeChange {
 
 interface FavoriteContact {
   contact_id: string;
+}
+
+/**
+ * Uma leitura para todas as instâncias do hook (lista, painel, cabeçalho e detalhes): cada
+ * uma consultava por conta própria e abrir UMA conversa custava ~40 pedidos. Quem grava
+ * atualiza o valor guardado, então a releitura do `_favBus` já encontra a resposta nova.
+ */
+const VALIDADE_MS = 5 * 60 * 1000;
+const chaveFixadas = (perfilId: string) => ['conversation-actions', 'pinned', perfilId] as const;
+const chaveFavoritos = (userId: string) => ['conversation-actions', 'favorites', userId] as const;
+const chaveAdiadas = (perfilId: string) => ['conversation-actions', 'snoozes', perfilId] as const;
+
+async function lerGuardado<T>(queryKey: readonly unknown[], ler: () => PromiseLike<{ data: T | null; error?: unknown }>): Promise<T | null> {
+  return queryClient.fetchQuery({
+    queryKey,
+    queryFn: async () => {
+      const { data, error } = await ler();
+      if (error || !data) throw error ?? new Error('leitura sem dados');
+      return data;
+    },
+    staleTime: VALIDADE_MS,
+    retry: false,
+  }).catch(() => null);
+}
+
+/**
+ * Depois de gravar: descarta a leitura em voo (anterior à gravação) e ajusta o valor guardado.
+ * Sem valor guardado não há o que ajustar: quem reler em seguida vai ao banco.
+ */
+async function ajustarGuardado<T>(queryKey: readonly unknown[], mudar: (atual: T[]) => T[]): Promise<void> {
+  await queryClient.cancelQueries({ queryKey });
+  queryClient.setQueryData<T[]>(queryKey, (atual) => (atual ? mudar(atual) : undefined));
 }
 
 /**
@@ -67,40 +101,34 @@ export function useConversationActions() {
   }, []);
 
   const loadProfile = useCallback(async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user || !mountedRef.current) return;
-    const { data } = await supabase
-      .from('profiles')
-      .select('id')
-      .eq('user_id', user.id)
-      .single();
-    if (data && mountedRef.current) setProfileId(data.id);
+    const perfil = await obterPerfilDaSessao();
+    if (perfil && mountedRef.current) setProfileId(perfil.id);
   }, []);
 
   const loadPinned = useCallback(async (pid: string) => {
-    const { data } = await supabase
+    const data = await lerGuardado(chaveFixadas(pid), () => supabase
       .from('pinned_conversations')
       .select('contact_id')
-      .eq('pinned_by', pid);
+      .eq('pinned_by', pid));
     if (data && mountedRef.current) setPinnedIds(new Set(data.map((p) => p.contact_id)));
   }, []);
 
   const loadFavorites = useCallback(async () => {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await obterUsuarioDaSessao();
     if (!user || !mountedRef.current) return;
-    const { data } = await supabase
+    const data = await lerGuardado(chaveFavoritos(user.id), () => supabase
       .from('favorite_contacts')
       .select('contact_id')
-      .eq('user_id', user.id);
+      .eq('user_id', user.id));
     if (data && mountedRef.current) setFavoriteIds(new Set(data.map((f: FavoriteContact) => f.contact_id)));
   }, []);
 
   const loadSnoozed = useCallback(async (pid: string) => {
-    const { data } = await supabase
+    const data = await lerGuardado(chaveAdiadas(pid), () => supabase
       .from('conversation_snoozes')
       .select('contact_id, snooze_until')
       .eq('snoozed_by', pid)
-      .gt('snooze_until', new Date().toISOString());
+      .gt('snooze_until', new Date().toISOString()));
     if (data && mountedRef.current) {
       setSnoozes(new Map(data.map((s) => [s.contact_id, new Date(s.snooze_until).getTime()])));
       setAgora(Date.now());
@@ -119,10 +147,9 @@ export function useConversationActions() {
   useEffect(() => {
     if (profileId) {
       loadPinned(profileId);
-      loadFavorites();
       loadSnoozed(profileId);
     }
-  }, [profileId, loadPinned, loadFavorites, loadSnoozed]);
+  }, [profileId, loadPinned, loadSnoozed]);
 
   // Sincroniza adiamentos entre instâncias (lista ↔ painel do chat): o evento já
   // traz o vencimento, então aplicamos localmente sem refazer o SELECT.
@@ -163,9 +190,11 @@ export function useConversationActions() {
       toast.error('Erro ao fixar conversa');
       return;
     }
+    await ajustarGuardado<FavoriteContact>(chaveFixadas(profileId), (atual) => [...atual, { contact_id: contactId }]);
     setPinnedIds(prev => new Set([...prev, contactId]));
+    void loadPinned(profileId);
     toast.success('Conversa fixada');
-  }, [profileId]);
+  }, [profileId, loadPinned]);
 
   const unpinConversation = useCallback(async (contactId: string) => {
     if (!profileId) {
@@ -181,12 +210,14 @@ export function useConversationActions() {
       toast.error('Erro ao desafixar conversa');
       return;
     }
+    await ajustarGuardado<FavoriteContact>(chaveFixadas(profileId), (atual) => atual.filter((p) => p.contact_id !== contactId));
     setPinnedIds(prev => { const n = new Set(prev); n.delete(contactId); return n; });
+    void loadPinned(profileId);
     toast.success('Conversa desafixada');
-  }, [profileId]);
+  }, [profileId, loadPinned]);
 
   const favoriteContact = useCallback(async (contactId: string) => {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await obterUsuarioDaSessao();
     if (!user) {
       toast.error('Não foi possível favoritar: sessão não carregada');
       return;
@@ -198,13 +229,14 @@ export function useConversationActions() {
       toast.error('Erro ao favoritar contato');
       return;
     }
+    await ajustarGuardado<FavoriteContact>(chaveFavoritos(user.id), (atual) => [...atual, { contact_id: contactId }]);
     setFavoriteIds(prev => new Set([...prev, contactId]));
     _favBus.dispatchEvent(new CustomEvent('change'));
     toast.success('Contato favoritado');
   }, []);
 
   const unfavoriteContact = useCallback(async (contactId: string) => {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await obterUsuarioDaSessao();
     if (!user) {
       toast.error('Não foi possível remover o favorito: sessão não carregada');
       return;
@@ -218,6 +250,7 @@ export function useConversationActions() {
       toast.error('Erro ao remover favorito');
       return;
     }
+    await ajustarGuardado<FavoriteContact>(chaveFavoritos(user.id), (atual) => atual.filter((f) => f.contact_id !== contactId));
     setFavoriteIds(prev => { const n = new Set(prev); n.delete(contactId); return n; });
     _favBus.dispatchEvent(new CustomEvent('change'));
     toast.success('Favorito removido');
@@ -281,6 +314,10 @@ export function useConversationActions() {
       }
     }
 
+    await ajustarGuardado<{ contact_id: string; snooze_until: string }>(chaveAdiadas(profileId), (atual) => [
+      ...atual.filter((s) => s.contact_id !== contactId),
+      { contact_id: contactId, snooze_until: snoozeUntil.toISOString() },
+    ]);
     const until = snoozeUntil.getTime();
     setSnoozes((prev) => {
       const next = new Map(prev);

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { daFicha } from '@/lib/fichaDaConversa';
 
 /**
  * Posse da conversa (IA-108) — quem responde: o atendente ou o robô.
@@ -40,11 +41,14 @@ export function useConversationHold(contactId: string | undefined) {
     queryFn: async (): Promise<EstadoDaPosse> => {
       // A posse é por (contato, conexão): a conexão vem do próprio contato, o
       // mesmo caminho que o envio de mídia usa para resolver a instância.
-      const { data: contato, error: erroContato } = await supabase
-        .from('contacts')
-        .select('whatsapp_connection_id')
-        .eq('id', contactId as string)
-        .maybeSingle();
+      const ficha = await daFicha(contactId as string, ['contacts'], chave, (f) => f.whatsapp_connection_id);
+      const { data: contato, error: erroContato } = ficha
+        ? { data: { whatsapp_connection_id: ficha.valor }, error: null }
+        : await supabase
+          .from('contacts')
+          .select('whatsapp_connection_id')
+          .eq('id', contactId as string)
+          .maybeSingle();
       if (erroContato) throw erroContato;
       const connectionId = contato?.whatsapp_connection_id ?? null;
       if (!connectionId) return { connectionId: null, owner: null };

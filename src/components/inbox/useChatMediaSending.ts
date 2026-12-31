@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback } from 'react';
 import { log } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
+import { daFicha } from '@/lib/fichaDaConversa';
 import { normalizeMediaUrl } from '@/utils/normalizeMediaUrl';
 import { toast } from '@/hooks/ui/use-toast';
 import { sendOutboundMessage } from '@/services/outbound-message.service';
@@ -25,26 +26,34 @@ export function useChatMediaSending(contactId: string, contactPhone: string | un
   // P0-1: a conexão do contato existe mas caiu — o envio NÃO troca de número.
   const contactConnectionDownRef = useRef(false);
 
-  const resolveInstance = useCallback(async (): Promise<string> => {
+  const resolveInstance = useCallback(async (aoAbrir = false): Promise<string> => {
     if (instanceName) return instanceName;
 
     try {
-      const { data: contact, error: contactError } = await supabase
-        .from('contacts')
-        .select('whatsapp_connection_id')
-        .eq('id', contactId)
-        .maybeSingle();
+      // Ao abrir a conversa a ficha basta; quem vai ENVIAR sempre confere no banco.
+      const ficha = aoAbrir
+        ? await daFicha(contactId, ['contacts', 'whatsapp_connections'], ['resolve-instance', contactId], (f) => (f.conexao === undefined ? undefined : f))
+        : null;
+      const { data: contact, error: contactError } = ficha
+        ? { data: { whatsapp_connection_id: ficha.valor.whatsapp_connection_id }, error: null }
+        : await supabase
+          .from('contacts')
+          .select('whatsapp_connection_id')
+          .eq('id', contactId)
+          .maybeSingle();
 
       if (contactError) throw contactError;
 
       contactConnectionDownRef.current = false;
       if (contact?.whatsapp_connection_id) {
         setWhatsappConnectionId(contact.whatsapp_connection_id);
-        const { data: conn, error: connError } = await supabase
-          .from('whatsapp_connections')
-          .select('instance_id, status, name')
-          .eq('id', contact.whatsapp_connection_id)
-          .maybeSingle();
+        const { data: conn, error: connError } = ficha
+          ? { data: ficha.valor.conexao ?? null, error: null }
+          : await supabase
+            .from('whatsapp_connections')
+            .select('instance_id, status, name')
+            .eq('id', contact.whatsapp_connection_id)
+            .maybeSingle();
         // Falha de leitura não é "sem conexão": seguir adiante mandaria por outro número.
         if (connError) throw connError;
         if (conn) {
@@ -87,7 +96,7 @@ export function useChatMediaSending(contactId: string, contactPhone: string | un
     if (resolvedRef.current) return;
     resolvedRef.current = true;
     try {
-      await resolveInstance();
+      await resolveInstance(true);
     } catch (err) {
       // initResolve roda de efeito, sem quem trate a rejeicao: o erro ja esta
       // logado e o caminho interativo (ensureInstance) tenta de novo.

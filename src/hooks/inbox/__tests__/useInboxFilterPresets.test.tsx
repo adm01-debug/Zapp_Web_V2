@@ -110,8 +110,9 @@ vi.mock('@/integrations/supabase/client', () => {
     supabase: {
       from: vi.fn(() => buildQuery()),
       auth: {
-        getUser: vi.fn(async () => ({
-          data: { user: harness.userId ? { id: harness.userId } : null },
+        getSession: vi.fn(async () => ({
+          data: { session: harness.userId ? { user: { id: harness.userId } } : null },
+          error: null,
         })),
         onAuthStateChange: vi.fn((cb: (event: string) => void) => {
           harness.authCallbacks.push(cb);
