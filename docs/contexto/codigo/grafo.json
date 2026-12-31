@@ -1,88 +1,92 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2655,
- "arestas": 9289,
+ "nos": 2719,
+ "arestas": 9609,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 519
+   "importado_por": 538
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 497
+   "importado_por": 501
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 470
+   "importado_por": 480
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 261
+   "importado_por": 266
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 251
+   "importado_por": 255
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 235
+   "importado_por": 240
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 194
+   "importado_por": 195
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 189
+   "importado_por": 194
+  },
+  {
+   "arquivo": "src/hooks/auth/useAuth.tsx",
+   "importado_por": 139
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
    "importado_por": 139
   },
   {
-   "arquivo": "src/hooks/auth/useAuth.tsx",
-   "importado_por": 136
-  },
-  {
    "arquivo": "src/types/chat.ts",
-   "importado_por": 134
+   "importado_por": 138
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 126
+   "importado_por": 127
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 122
+   "importado_por": 125
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 109
+   "importado_por": 114
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 99
+   "importado_por": 103
   },
   {
    "arquivo": "src/components/talkx/talkxShared.ts",
    "importado_por": 81
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 77
+   "arquivo": "src/hooks/ui/use-toast.ts",
+   "importado_por": 79
   },
   {
-   "arquivo": "src/hooks/ui/use-toast.ts",
-   "importado_por": 77
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 78
+  },
+  {
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 72
+  },
+  {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 69
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
    "importado_por": 65
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 63
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -93,20 +97,16 @@
    "importado_por": 60
   },
   {
-   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "arquivo": "src/hooks/integrations/useTalkX.ts",
+   "importado_por": 58
+  },
+  {
+   "arquivo": "src/lib/localDay.ts",
    "importado_por": 58
   },
   {
    "arquivo": "src/components/dashboard/overview/DashboardCard.tsx",
    "importado_por": 57
-  },
-  {
-   "arquivo": "src/lib/localDay.ts",
-   "importado_por": 57
-  },
-  {
-   "arquivo": "src/hooks/integrations/useTalkX.ts",
-   "importado_por": 56
   },
   {
    "arquivo": "src/hooks/integrations/useTalkXSegments.ts",
@@ -118,26 +118,38 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 48
+   "importado_por": 49
   },
   {
    "arquivo": "src/hooks/chat/useContactMedia.ts",
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "arquivo": "src/lib/supabaseHelpers.ts",
+   "importado_por": 48
+  },
+  {
+   "arquivo": "src/hooks/integrations/useGmail.ts",
    "importado_por": 47
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
-   "arquivo": "src/hooks/integrations/useGmail.ts",
-   "importado_por": 45
+   "arquivo": "supabase/functions/_shared/evolution-types.ts",
+   "importado_por": 44
+  },
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 43
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
+   "importado_por": 42
+  },
+  {
+   "arquivo": "supabase/functions/_shared/request-contracts.ts",
    "importado_por": 42
   },
   {
@@ -149,24 +161,12 @@
    "importado_por": 40
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 39
-  },
-  {
    "arquivo": "scripts/e2e-isolated/runtime-contract.mjs",
-   "importado_por": 38
-  },
-  {
-   "arquivo": "supabase/functions/_shared/ai-generate.ts",
-   "importado_por": 38
-  },
-  {
-   "arquivo": "supabase/functions/_shared/evolution-types.ts",
    "importado_por": 38
   }
  ],
  "ciclos": {
-  "total": 13,
+  "total": 15,
   "maiores": [
    {
     "tamanho": 8,
@@ -260,6 +260,13 @@
    {
     "tamanho": 2,
     "arquivos": [
+     "src/hooks/chat/useConversaComHistorico.ts",
+     "src/hooks/chat/useMessages.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
      "src/hooks/integrations/useQuarantineMedia.ts",
      "src/lib/quarantineStore.ts"
     ]
@@ -269,6 +276,13 @@
     "arquivos": [
      "src/hooks/shortcuts/defaultShortcuts.ts",
      "src/hooks/ui/useCustomShortcuts.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/lib/historicoWhaticket.ts",
+     "src/types/chat.ts"
     ]
    },
    {
@@ -480,14 +494,18 @@
   "src/components/inbox/chat/index.ts",
   "src/components/inbox/copilot/InsightCard.tsx",
   "src/components/inbox/tabs/ContactStatsStrip.tsx",
+  "src/components/payments/PaymentLinksView.tsx",
   "src/components/performance/index.ts",
   "src/components/performance/metricThresholds.ts",
   "src/components/settings/ConnectionAlertPreferences.tsx",
   "src/components/talkx/TalkXHelp.tsx",
+  "src/components/talkx/talkxCampaignDraft.ts",
   "src/components/ui/SkeletonList.tsx",
   "src/components/ui/empty-states.tsx",
   "src/components/ui/form.tsx",
   "src/components/ui/use-toast.ts",
+  "src/hooks/agents/useAgentPendingCounts.ts",
+  "src/hooks/agents/useAgentRecentSends.ts",
   "src/hooks/analytics/index.ts",
   "src/hooks/analytics/usePerformanceOptimizations.ts",
   "src/hooks/analytics/useSentimentTrend.ts",
@@ -501,11 +519,11 @@
   "src/hooks/dashboard/index.ts",
   "src/hooks/evolution/index.ts",
   "src/hooks/gamification/index.ts",
+  "src/hooks/gamification/lerAgentStats.ts",
   "src/hooks/gmail/index.ts",
   "src/hooks/groups/index.ts",
   "src/hooks/inbox/index.ts",
   "src/hooks/integrations/index.ts",
-  "src/hooks/integrations/useMultiplixDraftAutosave.ts",
   "src/hooks/performance/index.ts",
   "src/hooks/reactions/index.ts",
   "src/hooks/realtime/index.ts",
@@ -518,6 +536,7 @@
   "src/hooks/team-chat/useTeamPresence.ts",
   "src/hooks/ui/index.ts",
   "src/hooks/ui/usePrefetchOnHover.ts",
+  "src/hooks/voice/consultaDeConversa.ts",
   "src/hooks/voice/index.ts",
   "src/i18n/team-chat.ts",
   "src/lib/a11y.ts",
@@ -525,8 +544,13 @@
   "src/lib/calls/MediaTransport.ts",
   "src/lib/calls/WhatsAppCallEngine.ts",
   "src/lib/chartColors.ts",
+  "src/lib/fichaDaConversa.ts",
+  "src/lib/janelaDeManutencao.ts",
   "src/lib/mentionText.ts",
   "src/lib/runGuard.ts",
+  "src/lib/security/screenProtection.ts",
+  "src/lib/sessaoDoUsuario.ts",
+  "src/lib/storageSignedUrlBatch.ts",
   "src/lib/zappSchemas.ts",
   "src/segments/segmentRules.ts",
   "src/services/crm/singu-adapter.ts",
@@ -537,17 +561,17 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 108
+   "importado_por": 111
   },
   {
    "modulo": "components/ui",
    "depende_de": 8,
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 72
+   "importado_por": 73
   },
   {
    "modulo": "pages",
@@ -572,22 +596,27 @@
   {
    "modulo": "hooks/ui",
    "depende_de": 10,
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "modulo": "hooks/auth",
    "depende_de": 6,
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "modulo": "hooks/chat",
    "depende_de": 23,
-   "importado_por": 17
+   "importado_por": 18
   },
   {
    "modulo": "components/layout",
    "depende_de": 19,
-   "importado_por": 18
+   "importado_por": 19
+  },
+  {
+   "modulo": "components/settings",
+   "depende_de": 29,
+   "importado_por": 7
   },
   {
    "modulo": "services",
@@ -595,19 +624,14 @@
    "importado_por": 28
   },
   {
-   "modulo": "components/settings",
-   "depende_de": 27,
-   "importado_por": 7
+   "modulo": "hooks/crm",
+   "depende_de": 10,
+   "importado_por": 23
   },
   {
    "modulo": "components/dashboard",
    "depende_de": 20,
    "importado_por": 12
-  },
-  {
-   "modulo": "hooks/crm",
-   "depende_de": 10,
-   "importado_por": 22
   },
   {
    "modulo": "hooks/inbox",
