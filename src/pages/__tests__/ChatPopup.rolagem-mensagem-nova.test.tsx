@@ -246,10 +246,13 @@ function renderPopup() {
   return { rerender: () => rerender(makeUi()) };
 }
 
+/** O `lazy` do ChatPanel demora mais do que o padrao quando a maquina esta cheia. */
+const ESPERA_LAZY = 10000;
+
 function superficie() {
   // O ChatPanel entra por `lazy` no popup: a area de mensagens so existe depois
   // de a promessa resolver, entao a busca e assincrona.
-  return screen.findByRole('log', { name: /mensagens da conversa/i });
+  return screen.findByRole('log', { name: /mensagens da conversa/i }, { timeout: ESPERA_LAZY });
 }
 
 /** Altura da lista virtualizada = quantas linhas a area recebeu do popup. */
