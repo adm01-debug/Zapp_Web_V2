@@ -26,6 +26,7 @@ const ConnectionToast = lazy(() => import('@/components/ui/offline-indicator').t
 const SupabaseConnectivityBanner = lazy(() => import('@/components/ui/supabase-connectivity-banner').then(m => ({ default: m.SupabaseConnectivityBanner })));
 const EvolutionFlavorSync = lazy(() => import('@/components/evolution/EvolutionFlavorSync').then(m => ({ default: m.EvolutionFlavorSync })));
 const EvolutionDisconnectBanner = lazy(() => import('@/components/alerts/EvolutionDisconnectBanner').then(m => ({ default: m.EvolutionDisconnectBanner })));
+const UnstableConnectionsBanner = lazy(() => import('@/components/alerts/UnstableConnectionsBanner').then(m => ({ default: m.UnstableConnectionsBanner })));
 const MfaAdminNudge = lazy(() => import('@/components/security/MfaAdminNudge').then(m => ({ default: m.MfaAdminNudge })));
 // E35 — pré-carrega em tempo ocioso os chunks das views quentes (Chat/Teams/Email/Dashboard).
 // Não entra no bundle inicial: todos continuam lazy, apenas saem antes do clique.
@@ -138,6 +139,7 @@ const IndexContent = forwardRef<HTMLDivElement>(function IndexContent(_props, _r
           <SupabaseConnectivityBanner />
           <ConnectionToast />
           <EvolutionDisconnectBanner />
+          <UnstableConnectionsBanner />
           <EvolutionFlavorSync />
           <MfaAdminNudge onNavigate={setCurrentView} />
           <HotRoutePrefetcher />

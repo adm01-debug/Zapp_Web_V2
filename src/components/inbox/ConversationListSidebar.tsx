@@ -6,6 +6,8 @@ import { VirtualizedRealtimeList } from './VirtualizedRealtimeList';
 import { ErrorBoundary } from '@/components/errors/ErrorBoundary';
 import { BulkActionsToolbar } from './BulkActionsToolbar';
 import { InboxFilters, type InboxSavedFiltersIntegration } from './InboxFilters';
+import { InboxSavedFilterChips } from './InboxSavedFilterChips';
+import { useInboxFilterPresets } from '@/hooks/inbox/useInboxFilterPresets';
 import { FILTER_OPTIONS } from './ContactTypeFilter';
 import { StatusChips } from './conversation-list/StatusChips';
 import { RealtimeStatusBadge } from './RealtimeStatusBadge';
@@ -316,6 +318,8 @@ export function ConversationListSidebar({
     ]
   );
 
+  const inboxFilterPresets = useInboxFilterPresets();
+
   return (
     <div
       ref={sidebarRef}
@@ -385,6 +389,13 @@ export function ConversationListSidebar({
           </div>
         )}
 
+        {savedFilters && (
+          <InboxSavedFilterChips
+            savedFilters={savedFilters}
+            presets={inboxFilterPresets.presets}
+            isLoading={inboxFilterPresets.isLoading}
+          />
+        )}
         <StatusChips
           // Os números vêm de useInboxFilters.chipCounts: já recortados pela
           // busca, pelos filtros, pelo "Mostrar todos" e pela fila — as mesmas
