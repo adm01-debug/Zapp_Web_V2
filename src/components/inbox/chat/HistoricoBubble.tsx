@@ -39,7 +39,7 @@ function Midia({ message, isSent }: { message: Message; isSent: boolean }) {
   }
 }
 
-/** Mensagem do histórico do WhaTicket: só leitura, sem responder, reagir ou encaminhar. */
+/** Mensagem do histórico (WhaTicket, Poli, ZappWeb ou Evolution): só leitura, sem responder, reagir ou encaminhar. */
 export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery, destacada, registerRef }: HistoricoBubbleProps) {
   const h = message.historico;
   if (!h) return null;
@@ -64,7 +64,14 @@ export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery
               <StickyNote className="h-3 w-3" aria-hidden="true" /> Nota interna
             </span>
           )}
+          {h.citada && (
+            <div data-testid="historico-citada" className="mb-1 border-l-2 border-primary/50 bg-background/50 px-2 py-1 text-xs text-muted-foreground">
+              <span className="block font-semibold">{h.citada.daEquipe ? 'Equipe' : contactName || 'Contato'}</span>
+              <span className="line-clamp-3 whitespace-pre-wrap break-words">{h.citada.texto}</span>
+            </div>
+          )}
           <Midia message={message} isSent={isSent} />
+          {message.type !== 'document' && h.nomeArquivo && <span className="block break-all text-2xs text-muted-foreground">{h.nomeArquivo}</span>}
           {h.aviso && (
             <span className="flex items-center gap-1.5 text-xs italic text-muted-foreground">
               <FileX2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {h.aviso}
@@ -78,13 +85,22 @@ export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery
           <div className="mt-0.5 flex items-center justify-end gap-1.5 text-2xs text-muted-foreground">
             {h.apagada && <span className="italic">apagada no WhatsApp</span>}
             {h.possivelRepetida && <span className="italic">possível repetida</span>}
-            <span title="Histórico WhaTicket" className="inline-flex">
+            <span title={`Histórico ${h.origem}`} className="inline-flex">
               <Archive className="h-3 w-3" aria-hidden="true" />
-              <span className="sr-only">Histórico WhaTicket</span>
+              <span className="sr-only">Histórico {h.origem}</span>
             </span>
             <span className="font-medium">{formatMessageTime(message.timestamp)}</span>
           </div>
         </div>
+        {h.reacoes.length > 0 && (
+          <div data-testid="historico-reacoes" className={cn('flex gap-1 px-2', isSent && 'justify-end')}>
+            {h.reacoes.map((r) => (
+              <span key={String(r.daEquipe)} title={r.daEquipe ? 'Reação da equipe' : 'Reação do contato'} className="rounded-full border border-border/60 bg-background px-1.5 text-sm">
+                {r.emoji}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

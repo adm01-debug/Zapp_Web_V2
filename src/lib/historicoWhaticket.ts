@@ -37,7 +37,24 @@ export interface HistoricoInfo {
   texto: string | null;
   nomeArquivo: string | null;
   bytes: number | null;
+  /** Mensagem que esta respondia, recuperada de outra fonte. */
+  citada: { id: string | null; texto: string; daEquipe: boolean } | null;
+  reacoes: Array<{ emoji: string; daEquipe: boolean }>;
+  /** Sistema de onde a mensagem veio, para o rótulo. */
+  origem: string;
 }
+
+/** O que outras fontes acrescentaram à mensagem (migration 20261231233000). */
+interface Complemento {
+  citada_id?: string;
+  citada_texto?: string;
+  citada_autor?: HistoricoRow['autor'];
+  nome_arquivo?: string;
+  texto?: string;
+  reacoes?: Array<{ emoji: string; equipe: boolean }>;
+}
+
+const ORIGEM: Record<string, string> = { poli: 'Poli', zappweb: 'ZappWeb', evolution: 'Evolution' };
 
 const TIPO: Record<HistoricoRow['tipo'], Message['type']> = {
   text: 'text', image: 'image', audio: 'audio', video: 'video', document: 'document', sticker: 'sticker',
@@ -61,9 +78,17 @@ function contatosCompartilhados(dados: HistoricoRow['dados']): string | null {
   return linhas.length > 0 ? linhas.join('\n') : null;
 }
 
+function tipoDoArquivo(mime: string | null): Message['type'] {
+  const familia = mime?.split('/')[0];
+  return familia === 'image' || familia === 'audio' || familia === 'video' ? familia : 'document';
+}
+
 export function mapHistoricoRow(row: HistoricoRow, contactId: string): Message {
   const { latitude, longitude } = (row.dados ?? {}) as { latitude?: unknown; longitude?: unknown };
   const local = row.tipo === 'location' && typeof latitude === 'number' && typeof longitude === 'number' ? { latitude, longitude } : null;
+  const extra = (row.dados?.complemento ?? {}) as Complemento;
+  const digitado = contatosCompartilhados(row.dados) ?? (MARCADOR.test(row.conteudo) ? null : row.conteudo);
+  const recuperada = !!extra.texto || (row.tipo === 'indisponivel' && !!row.arquivo_caminho);
   const faltaEnviar = !!row.arquivo_mimetype && !row.arquivo_caminho;
   return {
     id: row.id,
@@ -72,7 +97,7 @@ export function mapHistoricoRow(row: HistoricoRow, contactId: string): Message {
     created_at: row.criada_em,
     timestamp: new Date(row.criada_em),
     sender: row.autor === 'cliente' ? 'contact' : 'agent',
-    type: TIPO[row.tipo],
+    type: row.tipo === 'indisponivel' && row.arquivo_caminho ? tipoDoArquivo(row.arquivo_mimetype) : TIPO[row.tipo],
     is_read: true,
     ...(local ? { location: local } : {}),
     ...(row.arquivo_caminho ? { mediaUrl: urlDoHistorico(row.arquivo_caminho) } : {}),
@@ -81,10 +106,13 @@ export function mapHistoricoRow(row: HistoricoRow, contactId: string): Message {
       nota: row.nota_interna,
       apagada: row.apagada,
       possivelRepetida: row.possivel_repetida,
-      aviso: row.aviso ?? (faltaEnviar ? 'Arquivo ainda em transferência do WhaTicket' : null),
-      texto: contatosCompartilhados(row.dados) ?? (MARCADOR.test(row.conteudo) ? null : row.conteudo),
-      nomeArquivo: row.tipo === 'document' && row.arquivo_caminho ? nomeDoDocumento(row.criada_em, row.arquivo_caminho) : null,
+      aviso: recuperada && !/visualização única/i.test(row.aviso ?? '') ? null : row.aviso ?? (faltaEnviar ? 'Arquivo ainda em transferência do WhaTicket' : null),
+      texto: extra.texto ?? digitado,
+      nomeArquivo: extra.nome_arquivo ?? (row.tipo === 'document' && row.arquivo_caminho ? nomeDoDocumento(row.criada_em, row.arquivo_caminho) : null),
       bytes: row.arquivo_bytes,
+      citada: extra.citada_texto ? { id: extra.citada_id ?? null, texto: extra.citada_texto, daEquipe: extra.citada_autor === 'atendente' } : null,
+      reacoes: (extra.reacoes ?? []).map((r) => ({ emoji: r.emoji, daEquipe: r.equipe })),
+      origem: ORIGEM[String(row.dados?.fonte)] ?? 'WhaTicket',
     },
   };
 }
