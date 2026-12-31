@@ -11,6 +11,8 @@ import { TalkXDataJobsCard } from './tracking/TalkXDataJobsCard';
 import { TalkXCrmLinkBatchCard } from './tracking/TalkXCrmLinkBatchCard';
 import { TalkXEngineCronCard } from './tracking/TalkXEngineCronCard';
 import { TalkXOptoutKeywordsCard } from './tracking/TalkXOptoutKeywordsCard';
+import { TalkXHelpContactsCard } from './tracking/TalkXHelpContactsCard';
+import { isHelpContactKey } from './help/talkxHelpContacts';
 
 function displayValue(v: unknown): string {
   if (typeof v === 'object' && v !== null) return JSON.stringify(v);
@@ -66,7 +68,7 @@ export function TalkXSettings() {
       />
 
       <div className="divide-y rounded-lg border">
-        {settings.map((row) => {
+        {settings.filter((row) => !isHelpContactKey(row.key)).map((row) => {
           const currentRaw = edits[row.key] ?? displayValue(row.value);
           const isBool = BOOL_KEYS.has(row.key);
           const boolVal = row.value === true || row.value === 'true';
@@ -141,6 +143,7 @@ export function TalkXSettings() {
       <TalkXCrmLinkBatchCard />
       <TalkXEngineCronCard />
       <TalkXOptoutKeywordsCard />
+      <TalkXHelpContactsCard settings={settings} />
     </div>
   );
 }

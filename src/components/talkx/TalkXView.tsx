@@ -43,6 +43,7 @@ import { lazyWithRetry } from '@/lib/lazyWithRetry';
 // lazyWithRetry é o mesmo carregador da entrada do módulo (src/pages/lazyViews.ts):
 // repete a busca do chunk 3x com espera antes de desistir.
 const TalkXHelpCenter = lazyWithRetry(() => import('./help/TalkXHelpCenter').then((m) => ({ default: m.TalkXHelpCenter })));
+const TalkXHelpActions = lazyWithRetry(() => import('./help/TalkXHelpActions').then((m) => ({ default: m.TalkXHelpActions })));
 const TalkXCampaignWizard = lazyWithRetry(() => import('./TalkXCampaignWizard').then((m) => ({ default: m.TalkXCampaignWizard })));
 const TalkXLiveMonitor = lazyWithRetry(() => import('./TalkXLiveMonitor').then((m) => ({ default: m.TalkXLiveMonitor })));
 import { TalkXMonitorHeader } from './tracking/TalkXMonitorHeader';
@@ -298,11 +299,11 @@ export default function TalkXView() {
     writeWizardRoute({ campaignId: 'new', step: 1 });
     replaceTalkXRoute(null);
   }, [writeWizardRoute]);
-  const openEdit = useCallback((c: TalkXCampaign) => {
+  const openEdit = useCallback((c: TalkXCampaign, targetStep?: WizardStep) => {
     setLocalDraftRouteId(null);
     setEditingCampaign(c); setWizardInitial(undefined); setTopView('wizard');
     // V23: reabre no passo em que o rascunho foi deixado (antes sempre voltava ao 1).
-    const savedStep = Number(c.draft_step);
+    const savedStep = Number(targetStep ?? c.draft_step);
     const step: WizardStep = savedStep >= 1 && savedStep <= 4 && Number.isInteger(savedStep)
       ? (savedStep as WizardStep)
       : 1;
@@ -364,6 +365,17 @@ export default function TalkXView() {
   const closeHelp = useCallback(() => {
     pushTalkXHelpRoute(null);
     setHelpRoute(null);
+  }, []);
+
+  // X191: "Corrigir" no checklist sai da Ajuda direto para o passo do assistente.
+  const openCampaignFromHelp = useCallback((c: TalkXCampaign, step: WizardStep) => {
+    setHelpRoute(null);
+    openEdit(c, step);
+  }, [openEdit]);
+  const openSettingsFromHelp = useCallback(() => {
+    pushTalkXHelpRoute(null);
+    replaceTalkXTabRoute({ tab: 'analytics', sub: 'configuracoes' });
+    window.dispatchEvent(new PopStateEvent('popstate'));
   }, []);
 
   const { openCommandPalette } = useGlobalKeyboard();
@@ -650,7 +662,21 @@ export default function TalkXView() {
     return (
       <div className="min-h-full w-full min-w-0 bg-background">
         <Suspense fallback={null}>
-          <TalkXHelpCenter route={helpRoute} onRouteChange={changeHelpRoute} onClose={closeHelp} />
+          <TalkXHelpCenter
+            route={helpRoute}
+            onRouteChange={changeHelpRoute}
+            onClose={closeHelp}
+            actions={
+              <Suspense fallback={null}>
+                <TalkXHelpActions
+                  campaigns={campaigns}
+                  onOpenArticle={(article) => changeHelpRoute({ article })}
+                  onOpenCampaign={openCampaignFromHelp}
+                  onOpenSettings={openSettingsFromHelp}
+                />
+              </Suspense>
+            }
+          />
         </Suspense>
       </div>
     );
@@ -756,7 +782,7 @@ export default function TalkXView() {
             // `campaigns` segue servindo KPIs, rail e rascunhos.
             paginateOnServer
             isError={isError} error={campaignsError} onRetry={() => refetchCampaigns()}
-            onNew={() => openNew()} onEdit={openEdit} onView={onView} onViewScheduled={openScheduled} onViewRunning={onViewRunning} onDuplicate={duplicateCampaign}
+            onNew={() => openNew()} onEdit={(c) => openEdit(c)} onView={onView} onViewScheduled={openScheduled} onViewRunning={onViewRunning} onDuplicate={duplicateCampaign}
             onStart={(id) => { void startCampaign(id); }}
             // O `throw` depois do toast e' o que deixa a acao em massa saber QUAL
             // campanha falhou: sem ele a selecao era limpa inteira, inclusive a que

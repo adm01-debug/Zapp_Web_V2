@@ -217,7 +217,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 198. [EVO-2](<pressa-o-de-contato-evo2.md>) — Pressão de contato · **P2** · ✅ ENTREGUE · depende: F85
 199. [IA-060](<medir-utilidade-da-ia-ia060.md>) — Medir utilidade da IA · **P2** · NAO_INICIADO
 200. [IA-082](<documentos-com-versa-o-e-validade-ia082.md>) — Documentos com versão e validade · **P2** · NAO_INICIADO
-201. [IA-084](<melhorar-busca-textual-ia084.md>) — Melhorar busca textual · **P2** · NAO_INICIADO
+201. [IA-084](<melhorar-busca-textual-ia084.md>) — Melhorar busca textual · **P2** · IMPLEMENTADO
 202. [IA-087](<validar-citaa-a-es-ia087.md>) — Validar citações · **P2** · IMPLEMENTADO (01/12/2026) — PR 3504 · depende: IA-082
 203. [IA-092](<extrair-fatos-como-propostas-ia092.md>) — Extrair fatos como propostas · **P2** · NAO_INICIADO
 204. [IA-094](<compromisso-aprovado-a-tarefa-ia094.md>) — Compromisso aprovado → tarefa · **P2** · ✅ IMPLEMENTADO · depende: IA-093
@@ -457,7 +457,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 435. [CT-73](<payload-de-list-products-30-kb-por-pa-gina-ct73.md>) — Payload de list_products < 30 KB por página · **P2** · IMPLEMENTADO (card, 10/12/2026)
 436. [CT-74](<lighthouse-a-90-e-cls-0-05-ct74.md>) — Lighthouse ≥ 90 e CLS < 0,05 · **P2** · PARCIAL
 437. [PAR-077](<roteador-sticky-round-robin-skills-par077.md>) — Roteador sticky + round-robin + skills · **P2** · ENTREGUE (06/12/2026)
-438. [SLA-RES](<sla-de-resolua-a-o-slares.md>) — SLA de resolução · **P2** · PARCIAL
+438. [SLA-RES](<sla-de-resolua-a-o-slares.md>) — SLA de resolução · **P2** · IMPLEMENTADO
 439. [FILA-AL](<alertas-de-fila-tempo-de-espera-e-mensagens-pend-filaal.md>) — Alertas de fila "tempo de espera" e "mensagens pendentes" · **P2** · ENTREGUE (02/12/2026)
 440. [E98-B](<contraste-no-inbox-7-achados-serious-e98b.md>) — Contraste no inbox (7 achados SERIOUS) · **P2** · IMPLEMENTADO (card, 10/12/2026)
 441. [E20](<remover-principal-fixo-dos-fluxos-e20.md>) — Remover 'PRINCIPAL' fixo dos fluxos · **P2** · PARCIAL · depende: E16
@@ -666,7 +666,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 644. [082](<outlook-graph-tracking-pixel-resend-imap-templat-082.md>) — Outlook/Graph; tracking pixel; Resend+IMAP, templates e assinaturas de e-mail · **P3** · NAO_INICIADO
 645. [083](<outlook-graph-tracking-pixel-resend-imap-templat-083.md>) — Outlook/Graph; tracking pixel; Resend+IMAP, templates e assinaturas de e-mail · **P3** · NAO_INICIADO
 646. [RES-2](<recorra-ncia-subtarefas-colunas-personaliza-veis-res2.md>) — Recorrência, subtarefas, colunas personalizáveis, anexos, comentários, arrastar na Agenda, parser de linguagem natural, virtualização, push do navegador · **P3** · NAO_INICIADO
-647. [E12](<preset-a-rfa-o-pipeline-vazio-criar-deal-e-place-e12.md>) — Preset órfão "Pipeline vazio/Criar Deal" e placeholder da paleta · **P3** · NAO_INICIADO
+647. [E12](<preset-a-rfa-o-pipeline-vazio-criar-deal-e-place-e12.md>) — Preset órfão "Pipeline vazio/Criar Deal" e placeholder da paleta · **P3** · IMPLEMENTADO
 648. [E45](<evida-ncias-em-docs-evidencias-plano-quadro-tare-e45.md>) — Evidências em docs/evidencias/plano-quadro-tarefas/ · **P3** · NAO_INICIADO
 649. [E46](<a-7-estado-de-execua-a-o-do-plano-e46.md>) — §7 "Estado de execução" do plano · **P3** · NAO_INICIADO
 650. [E53](<card-sessa-es-search-box-500-no-dashboard-admin-e53.md>) — Card "Sessões Search Box / 500" no dashboard admin · **P3** · NAO_INICIADO
@@ -865,7 +865,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 843. [E47](<web-vitals-reais-e47.md>) — Web Vitals reais · **P3** · ✅ ENTREGUE
 844. [PLANO](<total-plano-03.md>) — Total · **P3** · PARCIAL
 845. [T06](<screenshot-antes-erros-de-console-t06.md>) — Screenshot "antes" + erros de console · **P3** · OBSOLETO
-846. [T75](<motion-sob-reduced-motion-t75.md>) — Motion sob reduced-motion · **P3** · PARCIAL
+846. [T75](<motion-sob-reduced-motion-t75.md>) — Motion sob reduced-motion · **P3** · IMPLEMENTADO
 847. [T85](<cobertura-do-motor-sip-t85.md>) — Cobertura do motor SIP · **P3** · PARCIAL
 848. [T92](<capacidades-contrato-revisados-t92.md>) — CAPACIDADES/CONTRATO revisados · **P3** · PARCIAL
 849. [IA-130](<comandos-realmente-executados-ia130.md>) — Comandos realmente executados · **P3** · IMPLEMENTADO (card, 10/12/2026)
@@ -900,7 +900,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 878. [CT-040](<contato-sem-va-nculo-singu-ct040.md>) — Contato sem vínculo Singu · **P3** · ✅ ENTREGUE
 879. [CT-052](<avatar-foto-iniciais-esta-veis-ct052.md>) — Avatar foto/iniciais estáveis · **P3** · ✅ ENTREGUE
 880. [CT-057](<mapa-analytics-sob-controle-ct057.md>) — Mapa/analytics sob controle · **P3** · PARCIAL
-881. [CT-061](<conversar-com-um-toque-ct061.md>) — Conversar com um toque · **P3** · PARCIAL
+881. [CT-061](<conversar-com-um-toque-ct061.md>) — Conversar com um toque · **P3** · IMPLEMENTADO
 882. [CT-081](<tags-filtro-e-ou-sem-ct081.md>) — Tags + filtro e/ou/sem · **P3** · PARCIAL
 883. [CT-083](<detectar-duplicados-ct083.md>) — Detectar duplicados · **P3** · PARCIAL
 884. [CT-084](<comparar-mesclar-2a-3-com-pra-via-ct084.md>) — Comparar/mesclar 2–3 com prévia · **P3** · ENTREGUE (card, 10/12/2026)
@@ -1038,7 +1038,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 1016. [I-1267](<guards-multiplix-fail-open-i1267.md>) — Guards Multiplix fail-open · **P3** · ✅ ENTREGUE
 1017. [I-382](<status-por-fase-do-plano-talk-x-100-i382.md>) — Status por fase do plano Talk X 100 · **P3** · OBSOLETO
 1018. [I-378](<auto-delete-de-branch-pa-s-merge-i378.md>) — Auto-delete de branch pós-merge · **P3** · ✅ ENTREGUE
-1019. [X191](<checklist-suporte-especialista-va-deos-x191.md>) — Checklist, suporte, especialista, vídeos · **P3** · BLOQUEADO
+1019. [X191](<checklist-suporte-especialista-va-deos-x191.md>) — Checklist, suporte, especialista, vídeos · **P3** · PARCIAL
 1020. [X200](<release-e-encerramento-x200.md>) — Release e encerramento · **P3** · BLOQUEADO · depende: X198, X199
 1021. [F100](<handoff-aceite-f100.md>) — Handoff + aceite · **P3** · BLOQUEADO
 1022. [TL-096](<n04-n36-n40-tl096.md>) — N04, N36, N40 · **P3** · BLOQUEADO

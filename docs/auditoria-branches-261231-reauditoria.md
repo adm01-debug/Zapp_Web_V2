@@ -24,6 +24,21 @@ Talk X (PR #3897) nunca entrou na `main`, embora a #3934 tenha entrado contando 
 |Só documento em versão anterior|27|
 |Código ou teste em versão diferente, lido e julgado|65|
 
+## Trabalho começado e não terminado
+
+Os PRs e os cartões ligados às branches com código foram lidos à procura do que ficou pela metade.
+
+|Item|Situação|
+|-|-|
+|Ajuda do Talk X (X191)|Terminada aqui: checklist, guia rápido e contatos. Faltam o cadastro no banco (migration em PR própria) e a gravação dos vídeos|
+|SLA de resolução, busca por código de produto (IA-084), "Conversar" em um toque (CT-061), animação reduzida nas chamadas (T75), paleta de comandos (E12)|Já estavam prontos; os cartões diziam o contrário e foram corrigidos|
+|Conferir promessas da IA (IA-074)|A IA avisa toda promessa de estoque, prazo ou desconto. Confirmar sozinha depende de escolher a fonte oficial desses dados|
+|Filtros salvos de contatos (CT-018)|Prontos no navegador de cada pessoa. Guardar no servidor exige tabela nova|
+|Transcrição automática de áudio (IA-124) e texto de anexos (IA-139)|Dependem de credencial válida do provedor de IA|
+|Sinal "pode fechar" no kit de eventos|Pronto deste lado; falta o registro no repositório do kit|
+|Importação de supressão em Excel (X183)|CSV e TXT funcionam; Excel exige biblioteca nova|
+|Tradução das telas (L16)|Dicionários prontos; traduzir cada tela é decisão de produto|
+
 ## Resultado por branch
 
 |Branch|SHA|Resultado|

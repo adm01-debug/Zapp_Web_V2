@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, BookOpen, ChevronRight, HelpCircle, Rocket, Search } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -32,6 +32,8 @@ export interface TalkXHelpCenterProps {
   route: TalkXHelpRoute;
   onRouteChange: (next: TalkXHelpRoute) => void;
   onClose: () => void;
+  /** X191 — checklist, guia rápido e contatos; aparece só na página inicial da Ajuda. */
+  actions?: ReactNode;
 }
 
 function Highlighted({ text, query }: { text: string; query: string }) {
@@ -103,7 +105,7 @@ function useTalkXHelpDocs() {
  * X189 — tela da Ajuda do Talk X: índice com busca, grade de tópicos, guias
  * recomendados e o leitor de artigo, tudo com endereço próprio (`screen=help`).
  */
-export function TalkXHelpCenter({ route, onRouteChange, onClose }: TalkXHelpCenterProps) {
+export function TalkXHelpCenter({ route, onRouteChange, onClose, actions }: TalkXHelpCenterProps) {
   const { docs, error } = useTalkXHelpDocs();
   const list = useMemo(() => docs ?? [], [docs]);
   const search = useTalkXHelpSearch(list);
@@ -398,71 +400,74 @@ export function TalkXHelpCenter({ route, onRouteChange, onClose }: TalkXHelpCent
           )}
 
           {!search.isSearching && !topicList && (
-            <>
-              <TalkXHelp top={topTopics} docs={list} onOpenArticle={openArticle} />
+            <div className={cn('grid items-start gap-5', actions && 'lg:grid-cols-[minmax(0,1fr)_20rem]')}>
+              <div className="min-w-0 space-y-5">
+                <TalkXHelp top={topTopics} docs={list} onOpenArticle={openArticle} />
 
-              <section className="space-y-3">
-                <div className="flex items-end justify-between gap-3">
-                  <div>
-                    <h2 className="text-sm font-semibold text-foreground">
-                      {ranked.ranked ? 'Tópicos mais buscados' : 'Tópicos'}
-                    </h2>
-                    <p className="text-2xs text-muted-foreground">Encontre rapidamente o que você precisa.</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onRouteChange({ topic: HELP_ALL_TOPICS })}
-                    className="text-xs font-medium text-primary hover:underline"
-                  >
-                    Ver todos os artigos →
-                  </button>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {ranked.topics.map((topic) => (
+                <section className="space-y-3">
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <h2 className="text-sm font-semibold text-foreground">
+                        {ranked.ranked ? 'Tópicos mais buscados' : 'Tópicos'}
+                      </h2>
+                      <p className="text-2xs text-muted-foreground">Encontre rapidamente o que você precisa.</p>
+                    </div>
                     <button
-                      key={topic.slug}
                       type="button"
-                      onClick={() => onRouteChange({ topic: topic.slug })}
-                      className="group flex items-center gap-3 rounded-lg border border-border/60 bg-input/40 px-3 py-3 text-left transition-colors hover:border-border hover:bg-muted/40"
+                      onClick={() => onRouteChange({ topic: HELP_ALL_TOPICS })}
+                      className="text-xs font-medium text-primary hover:underline"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/12">
-                        <BookOpen className="h-4 w-4 text-primary" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-foreground">{topic.label}</span>
-                        <span className="text-2xs text-muted-foreground">
-                          {topic.articles.length} {topic.articles.length === 1 ? 'artigo' : 'artigos'}
-                        </span>
-                      </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      Ver todos os artigos →
                     </button>
-                  ))}
-                </div>
-              </section>
-
-              <section className="space-y-3">
-                <div className="flex items-end justify-between gap-3">
-                  <div>
-                    <h2 className="text-sm font-semibold text-foreground">Guias recomendados</h2>
-                    <p className="text-2xs text-muted-foreground">Passo a passo para você evoluir com o Talk X.</p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onRouteChange({ topic: HELP_GUIDES_SLUG })}
-                    className="text-xs font-medium text-primary hover:underline"
-                  >
-                    Ver todos os guias →
-                  </button>
-                </div>
-                <ul className="space-y-2">
-                  {guides.slice(0, 3).map((guide, index) => (
-                    <li key={guide.id} className="list-none">
-                      <TalkXHelpRow doc={guide} index={index + 1} onOpen={openArticle} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {ranked.topics.map((topic) => (
+                      <button
+                        key={topic.slug}
+                        type="button"
+                        onClick={() => onRouteChange({ topic: topic.slug })}
+                        className="group flex items-center gap-3 rounded-lg border border-border/60 bg-input/40 px-3 py-3 text-left transition-colors hover:border-border hover:bg-muted/40"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/12">
+                          <BookOpen className="h-4 w-4 text-primary" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-medium text-foreground">{topic.label}</span>
+                          <span className="text-2xs text-muted-foreground">
+                            {topic.articles.length} {topic.articles.length === 1 ? 'artigo' : 'artigos'}
+                          </span>
+                        </span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="space-y-3">
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <h2 className="text-sm font-semibold text-foreground">Guias recomendados</h2>
+                      <p className="text-2xs text-muted-foreground">Passo a passo para você evoluir com o Talk X.</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onRouteChange({ topic: HELP_GUIDES_SLUG })}
+                      className="text-xs font-medium text-primary hover:underline"
+                    >
+                      Ver todos os guias →
+                    </button>
+                  </div>
+                  <ul className="space-y-2">
+                    {guides.slice(0, 3).map((guide, index) => (
+                      <li key={guide.id} className="list-none">
+                        <TalkXHelpRow doc={guide} index={index + 1} onOpen={openArticle} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+              {actions}
+            </div>
           )}
         </div>
       )}

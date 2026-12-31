@@ -15,9 +15,9 @@ Checklist, suporte, especialista, vídeos.
 - **Estado reportado pela auditoria** (12/10/2026): BLOQUEADO.
 - **Planejado**: Botões e vídeos
 - **Existe hoje** (evidência da auditoria): Nada em TalkXHelpCenter.tsx; support_contact/talkx_help_views = 0
-- **Falta** (conferido em 13/12/2026): botões "Checklist antes de enviar",
-  "Abrir guia rápido", "Falar com suporte", "Falar com especialista" e "Vídeos e
-  tutoriais". O registro de leitura e o ranking saíram (ver **Entrega**).
+- **Falta**: (1) aplicar a migration `20261231150000_x191_contatos_da_ajuda_talkx.sql`, que cria
+  as linhas dos contatos; (2) o dono informar número ou pessoa e horário (N40), pela própria tela;
+  (3) gravar os vídeos. Sem vídeo gravado não há seção de vídeos.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
 
 ## Camadas afetadas
@@ -64,6 +64,18 @@ N40 + gravação dos vídeos
 - `TalkXHelp.tsx` mostra a lista **"Mais vistos"** (até 5 artigos com contagem) no
   topo da Ajuda desde 31/12/2026. Essa ligação era da PR #3897, da qual a #3934
   dependia, e que nunca entrou na `main`.
+
+## Entrega (31/12/2026) — checklist, guia rápido e contatos
+
+- `help/TalkXHelpActions.tsx`: coluna de ações da página inicial da Ajuda.
+  - **Checklist antes de enviar**: confere o rascunho mais recente de quem está na tela pela RPC
+    `talkx_campaign_launch_checks`, a mesma do lançamento. "Corrigir" abre o assistente no passo que
+    falta. Sem rascunho, ou com o servidor fora do ar, a lista é só orientação e nada fica verde.
+  - **Abrir guia rápido**: `docs/talkx/help/guias/guia-rapido.md`.
+  - **Falar com suporte / especialista**: WhatsApp, e-mail ou chat interno, com o horário. Sem
+    cadastro, o botão fica desabilitado com o motivo, e o gestor vê o atalho para Configurações.
+- `tracking/TalkXHelpContactsCard.tsx`: formulário dos dois contatos nas Configurações do Talk X.
+- Não foi criada a RPC `talkx_campaign_preflight` do plano: os 5 itens já existem na RPC de lançamento.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: BLOQUEADO

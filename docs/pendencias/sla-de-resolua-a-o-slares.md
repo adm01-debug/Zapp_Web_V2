@@ -1,6 +1,6 @@
 # SLA-RES — SLA de resolução
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (conferido em 31/12/2026)
 - **Prioridade**: P2
 - **Anexo**: 05 · **Seção**: 3.4 Filas, SLA, War Room e Distribuição
 
@@ -17,6 +17,9 @@ SLA de resolução.
 - **Existe hoje** (evidência da auditoria): resolution_minutes é configurável (useSLAConfigurations.ts:10; SLARuleFormDialog.tsx:132), mas nenhum código escreve resolution_breached e o dashboard só mede 1ª resposta (useSLAMetrics.ts:114-121)
 - **Falta**: Medição + painel
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+- **Conferido em 31/12/2026**: o painel existe. `src/hooks/sla/useSLAHistory.ts:171-176` soma `resolution_breached` por dia e
+  `src/components/sla/SLAHistoryDashboard.tsx:78` mostra "Violações Resolução", com a série no gráfico de `SLACharts.tsx:70`.
 
 ## Camadas afetadas
 

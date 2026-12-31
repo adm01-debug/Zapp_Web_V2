@@ -1,6 +1,6 @@
 # E12 — Preset órfão "Pipeline vazio/Criar Deal" e placeholder da paleta
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (conferido em 31/12/2026)
 - **Em andamento**: PR #3937 (trata deste item; conferir o estado antes de refazer)
 - **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
@@ -32,6 +32,8 @@ Preset órfão "Pipeline vazio/Criar Deal" e placeholder da paleta.
   o histórico dos órfãos fica em docs/pendencias/_orfaos-veredictos.md.
 - Guardado de propósito: o prefixo Buscar ou digitar comando e o que paleta-unica, command-palette* e
   MobileShellSearch usam para localizar o campo nos testes.
+
+- **Conferido em 31/12/2026**: o preset saiu de `EmptyState.tsx` e o texto novo está em `CommandPaletteHost.tsx:39`.
 
 ## Camadas afetadas
 
