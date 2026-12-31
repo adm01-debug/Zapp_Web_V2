@@ -97,7 +97,7 @@ export function AdminView() {
   const [identidadeConfirmadaEm, setIdentidadeConfirmadaEm] = useState<number | null>(null);
   // A validade depende do relogio: a hora vem do hook (fonte externa) e o estado
   // e derivado dela, sem ler Date.now() no render nem setState dentro de efeito.
-  const agora = useRelogio();
+  const agora = useRelogio()();
   const identidadeConfirmada =
     identidadeConfirmadaEm !== null && agora - identidadeConfirmadaEm < IDENTIDADE_VALIDADE_MS;
 

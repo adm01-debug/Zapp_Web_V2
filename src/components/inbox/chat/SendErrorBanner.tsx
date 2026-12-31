@@ -71,7 +71,7 @@ export function SendErrorBanner({ messages, onSendMessage, myProfileId, classNam
   const reduzido = useReducedMotion();
   // A idade da falha depende do relogio: a hora vem do hook (fonte externa),
   // nao de Date.now() no render, e reagenda sozinha a cada minuto.
-  const agora = useRelogio();
+  const agora = useRelogio()();
   // E028: só as falhas do PRÓPRIO atendente. Antes entrava a falha de qualquer
   // um e "Enviar de novo" disparava o texto alheio para o cliente. Sem perfil
   // conhecido a lista fica vazia (não mostra nada) — melhor nada do que errado.
