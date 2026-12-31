@@ -50,13 +50,32 @@ export function canReplaceMediaUrl(url: unknown): boolean {
 }
 
 /**
- * Já existe arquivo em mãos para esta mensagem? Três situações contam: o nosso Storage, o link
- * temporário do WhatsApp (ainda não venceu) e endereço de outra origem (`imagedelivery.net`).
- * Pergunta diferente de `isStoredMediaUrl`, que diz só "é do nosso Storage".
+ * O que fazer com `media_url` antes de importar um arquivo:
+ *   * `recusar` — endereco ja vencido (`.whatsapp.net`); importar nao devolveria o arquivo a origem;
+ *   * `so_se_vazio` — endereco de outra origem (Cloudflare Images): e a unica copia viva, importar so
+ *     com o endereco vazio e nunca por cima. Responde `so_se_vazio`, nao `ja_guardado`: dizer
+ *     "ja guardado" faria o agente de fora crer que o arquivo esta no nosso Storage e ele pararia.
+ *   * `livre` — vazio ou link temporario ainda valido.
  */
-export function hasUsableMediaUrl(url: unknown): boolean {
-  return isStoredMediaUrl(url) || isTemporaryWhatsAppUrl(url)
-    || (typeof url === "string" && url.trim() !== "");
+export type MediaImportoGate = "recusar" | "so_se_vazio" | "livre";
+
+export function gateForMediaUrl(url: unknown, now: Date = new Date()): MediaImportoGate {
+  if (url === null || url === undefined || (typeof url === "string" && url.trim() === "")) return "livre";
+  if (isTemporaryWhatsAppUrl(url)) return whatsappLinkExpired(url, now) ? "recusar" : "livre";
+  if (isStoredMediaUrl(url)) return "recusar";
+  return "so_se_vazio";
+}
+
+/**
+ * O `oe` do link do WhatsApp e a data de vencimento em hexadecimal, em segundos desde 1970
+ * (`?oe=65a1b2c3`). Link sem essa data fica como valido: o arquivo pode ser buscado e o erro volta
+ * na resposta do servidor, sem chute.
+ */
+function whatsappLinkExpired(url: string, now: Date): boolean {
+  const match = /[?&]oe=([0-9a-fA-F]+)/.exec(url);
+  if (!match) return false;
+  const validade = Number.parseInt(match[1], 16) * 1000;
+  return Number.isFinite(validade) && validade <= now.getTime();
 }
 
 /** `media_meta` sem a marca de não guardado; o resto fica como está. */
