@@ -758,7 +758,7 @@ async function enqueueBotReconcile(
  * mensagem de ausência (mesmo contrato oficial, mesmo token de instância). NUNCA
  * lança: a resposta automática não pode derrubar o webhook.
  */
-async function enviarRespostaDoBot(
+export async function enviarRespostaDoBot(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; clientMessageId: string; texto: string },
 ): Promise<void> {
@@ -1000,7 +1000,7 @@ export async function triggerChatbotL1IfNeeded(
  *
  * Falha aqui não derruba o webhook: a mensagem recebida já está gravada.
  */
-async function transferirParaHumanoSeObrigatorio(
+export async function transferirParaHumanoSeObrigatorio(
   supabase: EvolutionDbClient,
   params: { contactId: string; connectionId: string; note: string | null },
 ): Promise<void> {
@@ -1202,7 +1202,7 @@ export async function handleOutgoingWhatsAppMessage(
 }
 
 /** Mensagem de pessoa que não pôde entrar na conversa: fica em `webhook_failures`, nunca só no log. */
-async function recordDroppedMessage(
+export async function recordDroppedMessage(
   supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
   key: { id: string; fromMe: boolean }, messageType: string, reason: string,
 ): Promise<void> {
@@ -1217,7 +1217,7 @@ async function recordDroppedMessage(
 }
 
 /** Guarda o conteúdo bruto ao lado do que a mensagem já tiver. Falha só vai para o log: ela já entrou. */
-async function keepOriginalMessage(
+export async function keepOriginalMessage(
   supabase: EvolutionDbClient, messageId: string, unread: UnreadMessage, message: Record<string, unknown> | undefined,
 ): Promise<void> {
   const { data: row, error } = await supabase.from('messages').select('media_meta').eq('id', messageId).maybeSingle();
@@ -1227,31 +1227,6 @@ async function keepOriginalMessage(
   if (saveError) console.error('[INCOMING] conteudo bruto nao gravado:', saveError.code ?? 'erro');
 }
 
-/** Mensagem de pessoa que não pôde entrar na conversa: fica em `webhook_failures`, nunca só no log. */
-async function recordDroppedMessage(
-  supabase: EvolutionDbClient, instance: string, data: Record<string, unknown>,
-  key: { id: string; fromMe: boolean }, messageType: string, reason: string,
-): Promise<void> {
-  await recordWebhookFailure(supabase, {
-    externalId: key.id, eventType: 'messages.upsert', instance, errorMessage: reason,
-    snapshot: buildDeadLetterSnapshot({
-      event: 'messages.upsert', instance, messageId: key.id, fromMe: key.fromMe, messageType,
-      messageTimestamp: data.messageTimestamp,
-    }),
-    replayArgs: null,
-  });
-}
-
-/** Guarda o conteúdo bruto ao lado do que a mensagem já tiver. Falha só vai para o log: ela já entrou. */
-async function keepOriginalMessage(
-  supabase: EvolutionDbClient, messageId: string, unread: UnreadMessage, message: Record<string, unknown> | undefined,
-): Promise<void> {
-  const { data: row, error } = await supabase.from('messages').select('media_meta').eq('id', messageId).maybeSingle();
-  const meta = !error && isRecord(row?.media_meta) ? row.media_meta : {};
-  const { error: saveError } = error ? { error } : await supabase.from('messages')
-    .update({ media_meta: { ...meta, [ORIGINAL_META_KEY]: originalRecord(unread, message) } }).eq('id', messageId);
-  if (saveError) console.error('[INCOMING] conteudo bruto nao gravado:', saveError.code ?? 'erro');
-}
 
 // deno-lint-ignore no-explicit-any
 export async function handleIncomingMessage(
