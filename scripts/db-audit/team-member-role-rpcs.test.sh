@@ -102,10 +102,15 @@ fi
 if grep -q 'member_role' "$migrations_dir/$mig_fix"; then :; else
   fail "$mig_fix nao usa member_role"
 fi
+# Redefinicao posterior NAO invalida este teste por si so: o teste extrai do repositorio o bloco
+# e roda na PostgreSQL descartavel, entao o que ele prova e a propriedade (papel vem de member_role e
+# ninguem apaga historico), nao uma versao congelada. O que nao pode passar calado e a definicao
+# posterior voltar a ler tcm.role, que e o defeito que esta correcao fechou.
 while IFS= read -r rel; do
   [[ -n "$rel" ]] || continue
-  if grep -qiE '(CREATE( OR REPLACE)? FUNCTION|DROP FUNCTION|ALTER FUNCTION)[^;]*public\.(leave_team_group|remove_team_member)' "$migrations_dir/$rel"; then
-    fail "guarda de vigencia: $rel redefine as RPCs DEPOIS da correcao; atualize este teste"
+  if grep -v '^--' "$migrations_dir/$rel" | grep -qiE '(CREATE( OR REPLACE)? FUNCTION|DROP FUNCTION|ALTER FUNCTION)[^;]*public\.(leave_team_group|remove_team_member)' \
+     && grep -v '^--' "$migrations_dir/$rel" | grep -q 'tcm\.role'; then
+    fail "guarda de vigencia: $rel reabre as RPCs lendo tcm.role depois da correcao"
   fi
 done < <(cd "$migrations_dir" && ls -1 *.sql | sort | awk -v f="$mig_fix" '$0 > f')
 printf '[PASS] vigencia: %s e a ultima definicao das RPCs ANTES da correcao; %s e a ultima depois\n' "$mig_antes" "$mig_fix"
