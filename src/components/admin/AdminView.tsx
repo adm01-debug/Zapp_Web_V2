@@ -94,8 +94,21 @@ export function AdminView() {
   // E032: a primeira acao administrativa sensivel da janela pede a senha; ate
   // 10 minutos depois (validade da prova no servidor) as proximas passam direto.
   const [identidadeConfirmadaEm, setIdentidadeConfirmadaEm] = useState<number | null>(null);
-  const identidadeConfirmada =
-    identidadeConfirmadaEm !== null && Date.now() - identidadeConfirmadaEm < IDENTIDADE_VALIDADE_MS;
+  // A decisao depende do relogio, entao fica num efeito: ler Date.now() no render
+  // quebra a pureza do componente e o resultado muda sem re-render.
+  const [identidadeConfirmada, setIdentidadeConfirmada] = useState(false);
+  useEffect(() => {
+    if (identidadeConfirmadaEm === null) {
+      setIdentidadeConfirmada(false);
+      return undefined;
+    }
+    setIdentidadeConfirmada(Date.now() - identidadeConfirmadaEm < IDENTIDADE_VALIDADE_MS);
+    const expira = setTimeout(
+      () => setIdentidadeConfirmada(false),
+      Math.max(0, identidadeConfirmadaEm + IDENTIDADE_VALIDADE_MS - Date.now()),
+    );
+    return () => clearTimeout(expira);
+  }, [identidadeConfirmadaEm]);
 
   const {
     users, auditLogs, auditTotal, loading, error, fetchData,

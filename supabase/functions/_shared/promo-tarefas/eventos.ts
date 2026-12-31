@@ -20,6 +20,7 @@ import {
   type ModoEnvelope,
 } from './envelope.ts';
 import type { ModoAssinatura } from './assinatura.ts';
+import { timingSafeStringEqual } from '../cron-secret-auth.ts';
 import { json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe, UUID } from './http.ts';
 
 export interface Envelope {
@@ -189,13 +190,6 @@ export async function despacharLote(opts: {
   return resumo;
 }
 
-function iguais(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
-}
-
 /**
  * Handler do despachante (chamado pelo cron com `x-cron-secret`).
  * O segredo do cron vale se bater com `segredoCron` (env var da edge) OU se
@@ -215,7 +209,7 @@ export function criarHandlerDespachante(opts: {
     if (req.method !== 'POST') return json({ erro: 'metodo_nao_permitido' }, 405);
     if (!opts.segredoCron && !opts.validarCron) return json({ erro: 'sem_segredo' }, 500);
     const token = req.headers.get('x-cron-secret') ?? '';
-    const valeNaEnv = !!opts.segredoCron && iguais(token, opts.segredoCron);
+    const valeNaEnv = !!opts.segredoCron && timingSafeStringEqual(token, opts.segredoCron);
     const valeNoBanco = !valeNaEnv && token !== '' && !!opts.validarCron &&
       (await opts.validarCron(token).catch(() => false));
     if (!valeNaEnv && !valeNoBanco) return json({ erro: 'nao_autorizado' }, 401);

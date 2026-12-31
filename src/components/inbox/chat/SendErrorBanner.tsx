@@ -68,7 +68,15 @@ const porHorario = (a: Message, b: Message) => (a.created_at ?? '').localeCompar
 
 export function SendErrorBanner({ messages, onSendMessage, myProfileId, className }: SendErrorBannerProps) {
   const reduzido = useReducedMotion();
-  const agora = useMemo(() => Date.now(), [messages]);
+  // O relogio e lido no efeito, nao no render: o React exige render puro e a
+  // idade da falha so precisa ser recalculada quando a lista muda.
+  const [agora, setAgora] = useState(() => Date.now());
+  useEffect(() => {
+    setAgora(Date.now());
+    // Reavalia a cada minuto enquanto houver falha, para a idade envelhecer na tela.
+    const tique = setInterval(() => setAgora(Date.now()), 60_000);
+    return () => clearInterval(tique);
+  }, [messages]);
   // E028: só as falhas do PRÓPRIO atendente. Antes entrava a falha de qualquer
   // um e "Enviar de novo" disparava o texto alheio para o cliente. Sem perfil
   // conhecido a lista fica vazia (não mostra nada) — melhor nada do que errado.

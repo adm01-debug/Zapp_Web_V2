@@ -11,15 +11,17 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { Message } from '@/types/chat';
 
+type PropsDoMock = Record<string, unknown> & { children?: React.ReactNode };
+
 vi.mock('framer-motion', async () => {
   const React = await import('react');
   const motion = new Proxy({}, {
-    get: () => ({ children, ...rest }: any) =>
+    get: () => ({ children, ...rest }: PropsDoMock) =>
       React.createElement('div', rest, children),
   });
   return {
     motion,
-    AnimatePresence: ({ children }: any) => React.createElement(React.Fragment, null, children),
+    AnimatePresence: ({ children }: PropsDoMock) => React.createElement(React.Fragment, null, children),
     useReducedMotion: () => true,
   };
 });

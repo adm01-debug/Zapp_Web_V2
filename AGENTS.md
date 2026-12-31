@@ -83,6 +83,8 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
 - Diagnóstico = produção só leitura; teste = Postgres descartável; dev server sem `VITE_ZAPP_LOCAL_SUPABASE_*`
   aponta para produção. DDL só pelo fluxo de `banco.md` (arquivo → PR → merge → deploy do código → apply;
   nunca de branch aberta; ledger ao vivo é a verdade). Destrutivo, segredos e rotação: só com o dono.
+- Drift entre repo e produção — `docs/agentes/drift-migrations-producao.md` registra o que saiu do fluxo;
+  leia antes de assumir que uma migration do repo já está aplicada.
 
 ## Serviços
 - **Evolution GO** — ler `docs/agentes/evolution-go.md` ao mexer em conexão/QR. VPS Hostinger (hostname/URL:
