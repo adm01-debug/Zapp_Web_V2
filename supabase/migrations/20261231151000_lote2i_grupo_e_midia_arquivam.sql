@@ -83,6 +83,36 @@ CREATE POLICY team_conversations_delete_service_only ON public.team_conversation
 
 -- get_team_inbox() passa a esconder grupos arquivados (antes era implicito: o
 -- grupo era apagado). Mantem a assinatura e as permissoes originais.
+CREATE OR REPLACE FUNCTION public.get_team_inbox()
+ RETURNS TABLE(conversation_id uuid, conversation_type text, conversation_name text, department_id uuid, last_message_at timestamp with time zone, last_message_text text, last_sender_id uuid, unread_count bigint, is_muted boolean, member_count bigint)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_profile_id uuid := public.current_profile_id();
+BEGIN
+  IF v_profile_id IS NULL THEN
+    RAISE EXCEPTION 'not_authenticated';
+  END IF;
+
+  RETURN QUERY
+  SELECT
+    c.id,
+    c.type,
+    c.name,
+    c.department_id,
+    c.updated_at,
+    lm.content,
+    lm.sender_id,
+    COALESCE(unread.cnt, 0)::bigint,
+    COALESCE(m.is_muted, false),
+    COALESCE(mc.cnt, 0)::bigint
+  FROM public.team_conversations c
+  JOIN public.team_conversation_members m
+    ON m.conversation_id = c.id AND m.profile_id = v_profile_id
+  LEFT JOIN LATERAL (
+    SELECT msg.content, msg.sender_id
       FROM public.team_messages msg
      WHERE msg.conversation_id = c.id
      ORDER BY msg.created_at DESC
