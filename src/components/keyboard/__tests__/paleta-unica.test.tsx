@@ -276,7 +276,7 @@ describe('Ctrl+K — contatos pelo serviço e navegação compartilhados', () =>
 
   it('erro de contatos é visível e mantém o produto encontrado', async () => {
     fontes.rpc.mockResolvedValue({ data: null, error: { message: 'erro privado de contatos' } });
-    fontes.invoke.mockResolvedValue({ data: { products: [{ id: 71, name: 'Caneca Térmica', sku: 'E2E-71' }] }, error: null });
+    fontes.invoke.mockResolvedValue({ data: { data: [{ id: 71, name: 'Caneca Térmica', sku: 'E2E-71' }], meta: { total: 1 } }, error: null });
     montar();
     const input = await abrirPorEvento();
     fireEvent.change(input, { target: { value: '[E2E]' } });
