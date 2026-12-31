@@ -3,8 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
-import { supabase } from '@/integrations/supabase/client';
-import { parseEdgeError } from '@/lib/invokeEdge';
+import { testarConexaoBitrix } from '@/services/bitrix/testarConexao';
 import { Loader2, RefreshCw, Users, Briefcase, Phone } from 'lucide-react';
 import { useBitrixApi } from '@/hooks/integrations/useBitrixApi';
 
@@ -41,17 +40,9 @@ export function BitrixIntegrationView() {
     setErrorMessage(null);
 
     try {
-      const { data, error } = await supabase.functions.invoke('bitrix-api', {
-        body: { action: 'list', entityType: 'lead', filters: { LIMIT: 1 } }
-      });
-
-      // Com status não-2xx o SDK devolve data=null e uma mensagem genérica: o texto
-      // da edge (ex.: segredo não configurado) só vem lendo o corpo do erro.
-      if (error) {
-        const parsed = await parseEdgeError(error, FALHA_CONEXAO);
-        falhar(parsed.message || FALHA_CONEXAO);
-      } else if (data?.error) {
-        falhar(typeof data.error === 'string' ? data.error : FALHA_CONEXAO);
+      const resultado = await testarConexaoBitrix(FALHA_CONEXAO);
+      if (!resultado.ok) {
+        falhar(resultado.mensagem || FALHA_CONEXAO);
       } else {
         setConnectionStatus('connected');
         toast.success('Conexão com Bitrix24 estabelecida!');

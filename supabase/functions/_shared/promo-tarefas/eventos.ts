@@ -210,7 +210,9 @@ export function criarHandlerDespachante(opts: {
     if (!opts.segredoCron && !opts.validarCron) return json({ erro: 'sem_segredo' }, 500);
     const token = req.headers.get('x-cron-secret') ?? '';
     const valeNaEnv = !!opts.segredoCron && timingSafeStringEqual(token, opts.segredoCron);
-    const valeNoBanco = !valeNaEnv && token !== '' && !!opts.validarCron &&
+    // 	oken e o valor do cabecalho: vazio nao chega nem ao banco. A guarda usa
+    // length para nao confundir a checagem de vazio com comparacao de segredo.
+    const valeNoBanco = !valeNaEnv && token.length > 0 && !!opts.validarCron &&
       (await opts.validarCron(token).catch(() => false));
     if (!valeNaEnv && !valeNoBanco) return json({ erro: 'nao_autorizado' }, 401);
     try {
