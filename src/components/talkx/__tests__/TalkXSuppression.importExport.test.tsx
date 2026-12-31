@@ -8,6 +8,8 @@
  * só com dígitos, origem `list`, motivo do catálogo e autor do perfil. O export
  * confere as linhas entregues ao gerador do CSV.
  */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -170,7 +172,7 @@ describe('E53 — importar lista de supressão', () => {
       '5511911112222;repetida no arquivo',
     ].join('\n');
 
-    const input = within(dialog).getByLabelText('Arquivo CSV ou TXT da lista de supressão');
+    const input = within(dialog).getByLabelText('Arquivo Excel, CSV ou TXT da lista de supressão');
     fireEvent.change(input, { target: { files: [arquivo(csv)] } });
 
     await waitFor(() => expect(within(dialog).getByText('Entram')).toBeTruthy());
@@ -199,15 +201,29 @@ describe('E53 — importar lista de supressão', () => {
     await waitFor(() => expect(screen.getByText(/1 contato\(s\) adicionado\(s\)/i)).toBeTruthy());
   });
 
-  it('recusa arquivo que não é CSV nem TXT antes de qualquer gravação', async () => {
+  it('X183 — importa a planilha do Excel, escolhida ou arrastada, pela mesma gravação', async () => {
     renderView();
     fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
     const dialog = await screen.findByRole('dialog');
-    const input = within(dialog).getByLabelText('Arquivo CSV ou TXT da lista de supressão');
-    fireEvent.change(input, {
-      target: { files: [new File(['x'], 'lista.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })] },
+    const planilha = readFileSync(resolve(__dirname, '../suppression/__tests__/fixtures/opt-outs.xlsx'));
+    const file = new File([new Uint8Array(planilha)], 'Opt-outs.XLSX');
+    fireEvent.drop(within(dialog).getByRole('button', { name: /Escolher a planilha ou arraste/ }), {
+      dataTransfer: { files: [file] },
     });
-    await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toContain('.csv'));
+    fireEvent.click(await within(dialog).findByRole('button', { name: 'Importar 2' }));
+    await waitFor(() => expect(h.inserts).toHaveLength(1));
+    expect(h.inserts[0]).toMatchObject([{ phone: '5511912345678' }, { phone: '5521987654321' }]);
+  });
+
+  it('recusa formato desconhecido e planilha ilegível antes de qualquer gravação', async () => {
+    renderView();
+    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
+    const dialog = await screen.findByRole('dialog');
+    const input = within(dialog).getByLabelText('Arquivo Excel, CSV ou TXT da lista de supressão');
+    fireEvent.change(input, { target: { files: [new File(['x'], 'lista.pdf')] } });
+    await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toContain('.xlsx, .csv ou .txt'));
+    fireEvent.change(input, { target: { files: [new File(['x'], 'lista.xlsx')] } });
+    await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toContain('Não foi possível ler a planilha'));
     expect(h.inserts).toHaveLength(0);
   });
 });

@@ -210,7 +210,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · IMPLEMENTADO · depende: X063, X064
 192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · ✅ ENTREGUE (reverificado em 02/12/2026) · depende: X058
 193. [X177](<importar-exportar-em-lote-rpc-x177.md>) — Importar/exportar em lote (RPC) · **P2** · ✅ ENTREGUE · depende: X176
-194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · NAO_INICIADO · depende: X177
+194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · PARCIAL · depende: X177
 195. [F65](<edge-multiplix-prepare-voice-f65.md>) — Edge multiplix-prepare-voice · **P2** · NAO_INICIADO
 196. [F77](<blocos-de-voz-ia-gravaa-a-o-arquivo-f77.md>) — Blocos de voz IA / gravação / arquivo · **P2** · NAO_INICIADO · depende: F65
 197. [F85](<registrar-envio-como-interaa-a-o-no-singu-f85.md>) — Registrar envio como interação no Singu · **P2** · NAO_INICIADO

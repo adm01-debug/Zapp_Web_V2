@@ -19,11 +19,13 @@ import {
   chaveDoTelefone,
   baixarModeloDeSupressao,
   parseSuppressionFile,
+  parseSuppressionRecords,
   parseSuppressionTxt,
   SUPPRESSION_FILE_MAX_BYTES,
   SUPPRESSION_FILE_MAX_ROWS,
   type SuppressionImportRow,
 } from './talkxSuppressionFile';
+import { readXlsxRows } from './xlsxRows';
 
 export interface SuppressionImportPayload {
   telefone: string;
@@ -89,15 +91,20 @@ export function SuppressionImportDialog({ open, onClose, reasons, jaSuprimidos, 
       setFileError(`Arquivo muito grande (${(file.size / 1024 / 1024).toFixed(1)} MB). Máximo: 2 MB.`);
       return;
     }
-    // X183 — CSV e também TXT (um telefone por linha); .xlsx segue fora porque
-    // planilha exige biblioteca nova e o Excel exporta CSV.
-    const ehTxt = /\.txt$/i.test(file.name);
-    if (!ehTxt && !/\.csv$/i.test(file.name)) {
-      setFileError('Formato não suportado. Use um arquivo .csv ou .txt.');
+    const extensao = /\.(csv|txt|xlsx)$/i.exec(file.name)?.[1].toLowerCase();
+    if (!extensao) {
+      setFileError('Formato não suportado. Use um arquivo .xlsx, .csv ou .txt.');
       return;
     }
-    const texto = await file.text();
-    const lidas = ehTxt ? parseSuppressionTxt(texto) : parseSuppressionFile(texto);
+    let lidas: SuppressionImportRow[];
+    try {
+      if (extensao === 'xlsx') lidas = parseSuppressionRecords(await readXlsxRows(await file.arrayBuffer()));
+      else if (extensao === 'txt') lidas = parseSuppressionTxt(await file.text());
+      else lidas = parseSuppressionFile(await file.text());
+    } catch (e) {
+      setFileError(e instanceof Error ? e.message : 'Não foi possível ler o arquivo.');
+      return;
+    }
     if (lidas.length > SUPPRESSION_FILE_MAX_ROWS) {
       setFileError(`A planilha tem ${lidas.length} linhas. Máximo: ${SUPPRESSION_FILE_MAX_ROWS} por arquivo.`);
       return;
@@ -135,7 +142,7 @@ export function SuppressionImportDialog({ open, onClose, reasons, jaSuprimidos, 
       open={open}
       onClose={fechar}
       title="Importar lista de supressão"
-      description="Planilha CSV com uma linha por telefone. Quem entra aqui deixa de receber campanhas, segmentos e automações."
+      description="Planilha Excel ou CSV com uma linha por telefone. Quem entra aqui deixa de receber campanhas, segmentos e automações."
       className="max-w-2xl"
       footer={
         resultado ? (
@@ -162,9 +169,9 @@ export function SuppressionImportDialog({ open, onClose, reasons, jaSuprimidos, 
         <input
           ref={fileRef}
           type="file"
-          accept=".csv,text/csv,.txt,text/plain"
+          accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.csv,text/csv,.txt,text/plain"
           className="sr-only"
-          aria-label="Arquivo CSV ou TXT da lista de supressão"
+          aria-label="Arquivo Excel, CSV ou TXT da lista de supressão"
           onChange={(e) => {
             const f = e.target.files?.[0];
             e.target.value = '';
@@ -176,13 +183,19 @@ export function SuppressionImportDialog({ open, onClose, reasons, jaSuprimidos, 
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              const f = e.dataTransfer.files[0];
+              if (f) void lerArquivo(f);
+            }}
             className={cn(
               'flex w-full flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-muted/30 px-4 py-8',
               'text-xs text-foreground-secondary transition-colors hover:border-primary/50 hover:bg-muted/50',
             )}
           >
             <Upload className="h-6 w-6 text-foreground-tertiary" />
-            <span className="font-medium text-foreground">Escolher o CSV ou arraste para aqui</span>
+            <span className="font-medium text-foreground">Escolher a planilha ou arraste para aqui</span>
             <span>Colunas aceitas: <b className="text-foreground">telefone</b> (obrigatória), motivo, observacao · até 500 linhas / 2 MB</span>
           </button>
         )}
