@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "f844158c18a350bf5d2be492d0eafd561d13ad709b29d8dbfc7247d16e84739b"
+    "sha256": "695d860bfff12d80d8732f36a79f184ba77e9a73a0386201db935a52e51f2579"
   },
   "summary": {
-    "function_count": 102,
+    "function_count": 103,
     "source_file_count": 231,
     "verify_jwt_true": 80,
-    "verify_jwt_false": 22
+    "verify_jwt_false": 23
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
   "source_files": [
@@ -186,8 +186,8 @@
     },
     {
       "path": "supabase/functions/_shared/copilot-tick.ts",
-      "bytes": 31193,
-      "sha256": "e522f90225fb764da3077ed3cd67fabec5584ef4e0655ab1b4b3ff303dd67742"
+      "bytes": 30993,
+      "sha256": "61159df975c32b12f5c36142cfba92fe4dfc484b9e2920f1ca09f0c59dd1e54a"
     },
     {
       "path": "supabase/functions/_shared/cors-origins.ts",
@@ -218,11 +218,6 @@
       "path": "supabase/functions/_shared/email-font-stack.ts",
       "bytes": 912,
       "sha256": "6dd04ff0ef9d49596e77a761d8a6ee05f5360dec1551ba5443ef9d6cae5a0990"
-    },
-    {
-      "path": "supabase/functions/_shared/endereco-anexo.ts",
-      "bytes": 2332,
-      "sha256": "a74fc12a90fd07349af322ff32be37bab91429248d8520f79c135579f3b30dd5"
     },
     {
       "path": "supabase/functions/_shared/evolution-api-proxy.ts",
@@ -735,6 +730,11 @@
       "sha256": "895d15e24400be4b3e360265dd5673e59153a3eed0b9ee75cd9ece0bf65a61a0"
     },
     {
+      "path": "supabase/functions/aviso-sistema/index.ts",
+      "bytes": 5221,
+      "sha256": "e90793b378d11b5fcd2e70dfa2cb695e1138c4526fd143839c971e924c567417"
+    },
+    {
       "path": "supabase/functions/batch-fetch-avatars/index.ts",
       "bytes": 7445,
       "sha256": "c07d11114864452cea5e9ee7cdad2dcb7ae8028ba8278f04b65e2763f5d7f65c"
@@ -961,8 +961,8 @@
     },
     {
       "path": "supabase/functions/message-delivery/index.ts",
-      "bytes": 42658,
-      "sha256": "6ff598818ca20707ce4377a10240751edd28d6257fbd8c6ef5b2dccba92a7f6f"
+      "bytes": 41993,
+      "sha256": "afb052dfca9eb2b43a2f63f7bff582eb03a54dd864ad8815ff64cdfbec3fe885"
     },
     {
       "path": "supabase/functions/metrics/index.ts",
@@ -1394,7 +1394,7 @@
       "name": "ai-jobs-worker",
       "entrypoint": "supabase/functions/ai-jobs-worker/index.ts",
       "verify_jwt": true,
-      "source_sha256": "0cb3eb9bf282c2fd2aee6d50c95f6033b9b654ef2d0c9d7b13e138def026d59a",
+      "source_sha256": "966282fd9608934a6f6465860ecd125954690cd26f73dd7cfddcdd26eb750b99",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
@@ -1880,6 +1880,16 @@
         "supabase/functions/_shared/ssrf.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/automation-suggest-reply/index.ts"
+      ]
+    },
+    {
+      "name": "aviso-sistema",
+      "entrypoint": "supabase/functions/aviso-sistema/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "648794fdb4f53419469548154160647d226a411f85740c26a7557691c46e69f9",
+      "source_files": [
+        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+        "supabase/functions/aviso-sistema/index.ts"
       ]
     },
     {
@@ -2919,7 +2929,7 @@
       "name": "message-delivery",
       "entrypoint": "supabase/functions/message-delivery/index.ts",
       "verify_jwt": true,
-      "source_sha256": "859004b8141a8e0adf86c5916cc61fc303961d894d116218547d4ffc17181473",
+      "source_sha256": "eda70c530a67bd3925e425af55ed11e0675b044d642d8b6228980978fc4adbd4",
       "source_files": [
         "supabase/functions/_shared/ai-jobs.ts",
         "supabase/functions/_shared/client-ip.ts",
@@ -2927,7 +2937,6 @@
         "supabase/functions/_shared/contracts.ts",
         "supabase/functions/_shared/cors-origins.ts",
         "supabase/functions/_shared/effect-reconcile.ts",
-        "supabase/functions/_shared/endereco-anexo.ts",
         "supabase/functions/_shared/evolution-api-proxy.ts",
         "supabase/functions/_shared/evolution-control-authz.ts",
         "supabase/functions/_shared/evolution-go-routes.ts",
@@ -3724,5 +3733,5 @@
       ]
     }
   ],
-  "manifest_sha256": "9222f1cca3827c83f14221464eb4d18160175a5e92b1b1a6506e5df8dbe89459"
+  "manifest_sha256": "11a53baabf594aea6132c987683a1f1b6fc0cf711d0d9c4cd0fe712543adb27e"
 }
