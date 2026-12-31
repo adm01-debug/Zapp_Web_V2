@@ -35,11 +35,31 @@ Os PRs e os cartões ligados às branches com código foram lidos à procura do 
 |Conferir promessas da IA (IA-074)|Terminada na #4735. O cartão dizia que não havia fonte de estoque; o Catálogo já tinha estoque, prazo e preço por código, e o aviso passa a mostrar esses dados|
 |Filtros salvos de contatos (CT-018)|Terminados na #4731. O cartão pedia tabela nova, mas `saved_filters` já existia|
 |Transcrição automática de áudio (IA-124)|Funciona desde 22/12/2026: 233 de 233 áudios novos de clientes transcritos até 30/12. Cerca de 5.840 áudios antigos aguardam ligar a retomada já pronta, que tem custo|
-|Texto de anexos na análise (IA-139)|O áudio já entra na análise. O texto de PDF exige coluna nova no banco|
+|Texto de anexos na análise (IA-139)|O áudio já entra na análise. O PDF passa a ser lido na hora da análise, em PR própria, sem coluna nova|
 |Busca de produto no Ctrl+K e no copiloto de voz|Estava na `main`, mas nunca achava o produto pedido; corrigida na #4734|
 |Sinal "pode fechar" no kit de eventos|O registro no kit já existia. A detecção estava no webhook errado e nunca gerou sinal; corrigida na #4730. Falta configurar endereço e segredo do Champions|
 |Importação de supressão em Excel (X183)|Terminada na #4732, sem biblioteca nova|
 |Tradução das telas (L16)|Dicionários prontos; traduzir cada tela é decisão de produto|
+
+## Segunda varredura, por nome e por arquivo
+
+Depois da leitura, as 150 branches foram comparadas de novo por programa com a `main` (`0a75caa78`):
+todo arquivo adicionado e toda função, tabela, política, gatilho, componente, tipo e texto de tela
+novos foram procurados. Sem contar documentos e sobras de merge, faltavam:
+
+|O que faltava com aquele nome|Onde está|
+|-|-|
+|11 migrations|Renumeradas (`20261219160000` a `160300`) ou reunidas na `20261229110000`. Os comandos de 5 delas são idênticos; perfil e eventos entraram em versão posterior. As funções estão em produção|
+|`tagColor.ts`, `corDaEtiqueta`|`src/lib/tag-colors.ts`, com a mesma ideia de 10 tons|
+|`talkxSuppressionExport.ts` e teste|Exportação retirada de propósito (#4146)|
+|`ct086-lixeira-contatos.test.sh`|`ct086-contact-trash.test.sh`|
+|Consulta leve da fila de merge|`scripts/ci/fila-merge.mjs`|
+|`jidsFromPayload`|`external-send-message` passou a recusar endereço de grupo avulso de propósito (`group_jid_nao_aceito`) e usa o grupo cadastrado|
+|`BOARD_ORDER`|`boardInteracao.ts`, com colunas por time no lugar da lista fixa|
+|3 marcadores (`stub-…`, `profile-data-settings`)|Só apareciam em testes; os componentes existem|
+
+Nenhuma função ficou sem equivalente. O motor de robôs (L-04) não está entre as excluídas: segue
+nas branches mantidas e na #4651.
 
 ## Resultado por branch
 
@@ -83,13 +103,13 @@ Os PRs e os cartões ligados às branches com código foram lidos à procura do 
 |claude/feat-tag-color-hash-261212-0515|9d8d71d25|Cor da etiqueta em `src/lib/tag-colors.ts`, usada no filtro e na busca|
 |claude/feat-x183-export-lista-completa-261212-1830|2ca4e275f|Exportação da lista de supressão retirada de propósito (#4146, regra ZAPP-07)|
 |claude/fix-alerta-backup-261227-1820|4ea36c044|Migration idêntica dentro da `20261229110000`, aplicada|
-|claude/fix-alteracao-de-perfil-261229-0815|44eda48d3|Parte PERFIL_E_CONVITE da migration `20261229110000`, aplicada|
+|claude/fix-alteracao-de-perfil-261229-0815|44eda48d3|Parte PERFIL_E_CONVITE da migration `20261229110000`, aplicada em versão mais rígida (`perfil_alteracao_pela_tabela`)|
 |claude/fix-aviso-repetido-261227-1405|6d59f6188|`media-not-stored.ts` e `evolution-webhook-messages.ts` (#4668)|
 |claude/fix-business-hours-nome-do-argumento-261221-1430|190a4b504|Só arquivo gerado por automação|
 |claude/fix-catalogo-funcionalidades-anunciadas-261213-0645|1407ef266|Só diferença de redação ou comentário; versão mais nova na `main`|
 |claude/fix-conquistas-encerramento-261227-1840|573d20a08|Migration idêntica dentro da `20261229110000`, aplicada|
 |claude/fix-contacttrash-p-search-undefined-261215-1415|609647199|Tudo presente|
-|claude/fix-copiloto-conversa-aberta-261229-0804|debdd69d4|Só arquivo gerado por automação|
+|claude/fix-copiloto-conversa-aberta-261229-0804|debdd69d4|As duas migrations estão dentro da `20261229110000`, aplicadas; o resto é arquivo gerado|
 |claude/fix-copiloto-transferencia-261227-1633|5c87fd57c|Migration idêntica dentro da `20261229110000`, aplicada|
 |claude/fix-e2e-vault-cliente-respondeu-261221-0147|db0f71299|Tudo presente|
 |claude/fix-estado-orfas-motor-cron-261218-2010|e076b12e3|Só arquivo gerado por automação|
