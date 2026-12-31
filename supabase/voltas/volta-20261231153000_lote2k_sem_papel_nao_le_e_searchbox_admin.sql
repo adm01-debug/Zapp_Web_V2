@@ -55,9 +55,13 @@ DROP POLICY IF EXISTS "Authenticated can view playbooks" ON public.playbooks;
 CREATE POLICY "Authenticated can view playbooks" ON public.playbooks FOR SELECT TO authenticated USING (true);
 DROP POLICY IF EXISTS authenticated_read_talkx_settings ON public.talkx_settings;
 CREATE POLICY authenticated_read_talkx_settings ON public.talkx_settings FOR SELECT TO authenticated USING (true);
-DROP POLICY IF EXISTS searchbox_usage_daily_admin_only ON public.searchbox_usage_daily;
-CREATE POLICY searchbox_usage_daily_authenticated ON public.searchbox_usage_daily
-  FOR SELECT TO authenticated USING (true);
+-- searchbox_usage_daily e uma VIEW (relkind='v', medido em producao em 31/12):
+-- DROP POLICY/CREATE POLICY em view nao existe no Postgres, e a view nunca teve
+-- RLS (o 2K tambem nao conseguiu liga-la). O desfazer devolve o GRANT e o
+-- security_barrier ao estado anterior.
+ALTER VIEW public.searchbox_usage_daily RESET (security_barrier);
+REVOKE SELECT ON public.searchbox_usage_daily FROM service_role;
+GRANT SELECT ON public.searchbox_usage_daily TO authenticated;
 
 DROP FUNCTION IF EXISTS public.user_has_any_app_role();
 COMMIT;

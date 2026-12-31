@@ -396,4 +396,13 @@ REVOKE DELETE ON TABLE public.notifications FROM authenticated, anon;
 COMMENT ON TABLE public.notifications IS
   'ZAPP-22: notificacao e dispensada (is_read/read_at), nunca apagada pelo usuario. DELETE revogado.';
 
+-- Funcoes de GATILHO: o Postgres da EXECUTE a PUBLIC por padrao em toda funcao
+-- criada, e gatilho nao precisa de EXECUTE do cliente — quem dispara e o trigger,
+-- na sessao do dono da tabela. Sem este REVOKE o anonimo podia chamar direto uma
+-- funcao SECURITY DEFINER de escrita (o EXECUTE vinha herdado de PUBLIC).
+REVOKE ALL ON FUNCTION public.contact_notes_marca_arquivamento() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.email_content_append_only() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.queue_alert_dismissals_normaliza_profile() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.whatsapp_connections_marca_remocao() FROM PUBLIC, anon, authenticated;
+
 COMMIT;

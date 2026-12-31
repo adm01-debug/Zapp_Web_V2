@@ -4,6 +4,57 @@
 -- Observacao: useCRUD/useNotifications seguem arquivando no front (nao
 -- regridem); este desfazer so reabre a porta do banco.
 -- =====================================================================
+-- GUARDA: todas as colunas que o desfazer remove sao criadas pelo 2H em branco
+-- (ADD COLUMN sem default). Se alguma tiver valor, ha conteudo SO nelas (nota
+-- apagada, e-mail arquivado, conexao removida) e o desfazer aborta inteiro em
+-- vez de apagar o historico em silencio.
+DO $volta2h$
+DECLARE
+  v_com_valor text[] := '{}';
+  v_qtd bigint;
+BEGIN
+  IF to_regclass('public.contact_notes') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_schema='public' AND table_name='contact_notes' AND column_name='deleted_at') THEN
+    EXECUTE 'SELECT count(*) FROM public.contact_notes WHERE deleted_at IS NOT NULL' INTO v_qtd;
+    IF v_qtd > 0 THEN v_com_valor := v_com_valor || format('contact_notes.deleted_at=%s', v_qtd); END IF;
+  END IF;
+
+  IF to_regclass('public.email_threads') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_schema='public' AND table_name='email_threads' AND column_name='archived_at') THEN
+    EXECUTE 'SELECT count(*) FROM public.email_threads WHERE archived_at IS NOT NULL' INTO v_qtd;
+    IF v_qtd > 0 THEN v_com_valor := v_com_valor || format('email_threads.archived_at=%s', v_qtd); END IF;
+  END IF;
+
+  IF to_regclass('public.email_messages') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_schema='public' AND table_name='email_messages' AND column_name='archived_at') THEN
+    EXECUTE 'SELECT count(*) FROM public.email_messages WHERE archived_at IS NOT NULL' INTO v_qtd;
+    IF v_qtd > 0 THEN v_com_valor := v_com_valor || format('email_messages.archived_at=%s', v_qtd); END IF;
+  END IF;
+
+  IF to_regclass('public.email_attachments') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_schema='public' AND table_name='email_attachments' AND column_name='archived_at') THEN
+    EXECUTE 'SELECT count(*) FROM public.email_attachments WHERE archived_at IS NOT NULL' INTO v_qtd;
+    IF v_qtd > 0 THEN v_com_valor := v_com_valor || format('email_attachments.archived_at=%s', v_qtd); END IF;
+  END IF;
+
+  IF to_regclass('public.whatsapp_connections') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_schema='public' AND table_name='whatsapp_connections' AND column_name='removed_at') THEN
+    EXECUTE 'SELECT count(*) FROM public.whatsapp_connections WHERE removed_at IS NOT NULL' INTO v_qtd;
+    IF v_qtd > 0 THEN v_com_valor := v_com_valor || format('whatsapp_connections.removed_at=%s', v_qtd); END IF;
+  END IF;
+
+  IF array_length(v_com_valor, 1) > 0 THEN
+    RAISE EXCEPTION 'volta 2h abortada: colunas do lote 2h com dado real (%). Migre ou descarte o conteudo antes de desfazer.',
+      array_to_string(v_com_valor, ', ');
+  END IF;
+END
+$volta2h$;
+
 BEGIN;
 SET LOCAL lock_timeout = '5s';
 
