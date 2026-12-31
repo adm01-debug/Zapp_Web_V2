@@ -85,7 +85,6 @@ export function useResolvedStorageUrl(
     // Pelo lote compartilhado: o mesmo avatar aparecia na lista, no cabeçalho e no painel e
     // cada um assinava por conta própria — 16 `POST /object/sign` da mesma foto numa rajada
     // (medido por `e2e/pedidos-ao-abrir.spec.ts`: 76 assinaturas no 1º minuto com 50 conversas).
-    // `refresh` renova de propósito: a imagem quebrou com a URL guardada.
     return obterUrlAssinada({
       source,
       bucket: reference.bucket,
