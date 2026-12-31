@@ -151,3 +151,25 @@ Deno.test("nome com caminho ou página ativa não vira caminho nem tipo", async 
   assertMatch(preparo.upload_url!, /^whatsapp-media\/c1\/document\/3EB0A1-[0-9a-f]{16}\.html$/);
   assertEquals(preparo.content_type, "application/octet-stream");
 });
+
+Deno.test("link do Cloudflare Images (imagedelivery.net) é tratado como já guardado e não é importado por cima", async () => {
+  const CF = "https://imagedelivery.net/acc/foto1/public";
+  const { estado, chama } = mundo({ media_url: CF });
+  const preparo = await chama(pedido("prepare"));
+  assertEquals([preparo.codigo, preparo.status], [200, "importavel_so_se_vazio"]);
+  assertEquals(estado.gravacoes, 0);
+  assertEquals(estado.row.media_url, CF);
+});
+
+Deno.test("link vencido do WhatsApp continua recuperável; endereço do Storage nunca é trocado", async () => {
+  const VENCIDO = "https://mmg.whatsapp.net/v/1_n.enc?oe=1";
+  const a = mundo({ media_url: VENCIDO });
+  const r1 = await a.chama(pedido("prepare"));
+  assertEquals([r1.codigo, r1.status], [200, "enviar"]);
+
+  const MEU = "https://x.supabase.co/storage/v1/object/public/whatsapp-media/c1/document/a.pdf";
+  const b = mundo({ media_url: MEU });
+  const r2 = await b.chama(pedido("prepare"));
+  assertEquals([r2.codigo, r2.status], [200, "ja_guardado"]);
+  assertEquals(b.estado.gravacoes, 0);
+});
