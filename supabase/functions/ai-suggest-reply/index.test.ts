@@ -138,6 +138,42 @@ Deno.test("IA-074: promessa sem fonte autorizada volta marcada como não confirm
   assertEquals(body.promises[2].unverified, ["desconto"]);
 });
 
+Deno.test("IA-074: promessa sobre produto citado traz o dado do Catálogo e continua marcada", async () => {
+  const { generate } = fakeProvider(JSON.stringify({
+    suggestions: [
+      { type: "direct", text: "João, tenho em estoque a 18737F.", emoji: "✓", source: null },
+      { type: "empathetic", text: "João, entendo.", emoji: "💬", source: null },
+      { type: "followup", text: "João, quantas peças?", emoji: "❓", source: null },
+    ],
+  }));
+  const pedidos: string[][] = [];
+  const garrafa = { sku: "18737F", name: "Garrafa", stock: 1200, out_of_stock: false, lead_time_days: 5, price: 12.5 };
+  const catalogo = (codigos: string[]) => {
+    pedidos.push(codigos);
+    return Promise.resolve([garrafa]);
+  };
+  const res = await handleAiSuggestReply(pedido(corpo({ requestId: REQUEST_ID })), { ...SEM_DONO, generate, catalogo });
+  const body = await res.json();
+  assertEquals(pedidos[0][0], "18737F");
+  assertEquals(body.catalog, [garrafa]);
+  assertEquals(body.promises[0].unverified, ["estoque"]);
+});
+
+Deno.test("IA-074: sem promessa, o Catálogo não é consultado", async () => {
+  const { generate } = fakeProvider(JSON.stringify({
+    suggestions: [
+      { type: "direct", text: "João, a 18737F é essa da foto.", emoji: "✓", source: null },
+      { type: "empathetic", text: "João, entendo.", emoji: "💬", source: null },
+      { type: "followup", text: "João, quantas peças?", emoji: "❓", source: null },
+    ],
+  }));
+  let consultas = 0;
+  const catalogo = () => { consultas += 1; return Promise.resolve([]); };
+  const res = await handleAiSuggestReply(pedido(corpo({ requestId: REQUEST_ID })), { ...SEM_DONO, generate, catalogo });
+  assertEquals((await res.json()).catalog, []);
+  assertEquals(consultas, 0);
+});
+
 const FORMAS_INVALIDAS: Array<[string, string]> = [
   ["`suggestions` em string", JSON.stringify({ suggestions: "João, seu pedido saiu." })],
   ["`suggestions` em objeto", JSON.stringify({ suggestions: { direct: "João, seu pedido saiu." } })],

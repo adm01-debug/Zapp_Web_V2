@@ -7,6 +7,7 @@ import { enforceAiGuards } from "../_shared/ai-guards.ts";
 import { SuggestedRepliesEnvelope, buildAiEnvelope, parseModelOutput } from "../_shared/ai-response-contracts.ts";
 import { podeEnviar, blocoContextoContato } from "../_shared/ai-contexto-contato.ts";
 import { conferirSugestoes, temPromessaNaoConfirmada } from "../_shared/ai-verificador-promessas.ts";
+import { consultarCatalogo, extrairCodigos, type DadoDoCatalogo } from "../_shared/ai-fonte-catalogo.ts";
 import { buildKbSearchQuery } from "../_shared/kb-search.ts";
 
 /**
@@ -30,6 +31,8 @@ export interface AiSuggestReplyDeps {
   generate?: (params: GenerateParams) => Promise<GenerateResult>;
   /** Busca artigos na KB para a última mensagem do cliente (default: RPC `search_knowledge_base` real). */
   searchKnowledgeBase?: (query: string, maxResults: number) => Promise<{ data: Array<{ category?: string; title: string; content: string; rank: number }> | null } | null>;
+  /** Dado do Catálogo para os códigos citados (default: `promogifts-catalog` com o JWT do chamador). */
+  catalogo?: (codigos: string[]) => Promise<DadoDoCatalogo[]>;
 }
 
 export async function handleAiSuggestReply(
@@ -278,16 +281,32 @@ Responda APENAS em formato JSON com a seguinte estrutura:
     // interface avisa antes do envio. Sem fonte autorizada para a finalidade, toda
     // promessa sai como não confirmada (fail-closed).
     const promises = conferirSugestoes(suggestions, SUGGEST_FINALIDADE);
+    let catalog: DadoDoCatalogo[] = [];
     if (temPromessaNaoConfirmada(promises)) {
       log.info("Suggestions contain unverified promises", {
         tipos: Array.from(new Set(promises.flatMap((p) => p.unverified))),
       });
+      // A promessa segue não confirmada; o dado real do produto citado vai junto
+      // para o atendente comparar. Sugestão e última mensagem têm prioridade.
+      const codigos = extrairCodigos([
+        ...promises.filter((p) => p.unverified.length > 0).map((p) => p.trecho),
+        ...[...(messages ?? [])].reverse().map((m) => m.content),
+      ]);
+      if (codigos.length > 0) {
+        const catalogo = deps.catalogo ?? ((lista: string[]) =>
+          consultarCatalogo(lista, {
+            supabaseUrl: requireEnv("SUPABASE_URL"),
+            apikey: requireEnv("SUPABASE_ANON_KEY"),
+            authHeader: req.headers.get("Authorization") ?? "",
+          }));
+        catalog = await catalogo(codigos);
+      }
     }
 
     // IA-048: ecoa o identificador da requisição no corpo para o cliente descartar
     // com segurança uma resposta que já não pertence ao contexto atual. Não há
     // revalidação aqui: esta capacidade não tem efeito de servidor a proteger.
-    const body: { suggestions: typeof suggestions; promises: typeof promises; requestId?: string } = { suggestions, promises };
+    const body: { suggestions: typeof suggestions; promises: typeof promises; catalog: DadoDoCatalogo[]; requestId?: string } = { suggestions, promises, catalog };
     if (requestId) body.requestId = requestId;
 
     log.done(200);

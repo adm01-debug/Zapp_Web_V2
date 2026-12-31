@@ -59,6 +59,32 @@ interface Suggestion {
  */
 type SuggestionPromise = 'estoque' | 'entrega' | 'desconto';
 
+/** IA-074 — dado do Catálogo para o produto citado na conversa. */
+interface CatalogFact {
+  sku: string;
+  name: string;
+  stock: number | null;
+  out_of_stock: boolean;
+  lead_time_days: number | null;
+  price: number | null;
+}
+
+/** Só o que interessa às promessas feitas: estoque, prazo de produção e preço de tabela. */
+function descreverProduto(p: CatalogFact, promessas: SuggestionPromise[]): string {
+  const partes: string[] = [];
+  if (promessas.includes('estoque')) {
+    if (p.out_of_stock || p.stock === 0) partes.push('sem estoque');
+    else partes.push(p.stock === null ? 'estoque não informado' : `${p.stock.toLocaleString('pt-BR')} em estoque`);
+  }
+  if (promessas.includes('entrega')) {
+    partes.push(p.lead_time_days === null ? 'prazo de produção não informado' : `produção em ${p.lead_time_days} ${p.lead_time_days === 1 ? 'dia' : 'dias'}, sem o frete`);
+  }
+  if (promessas.includes('desconto')) {
+    partes.push(p.price === null ? 'preço não informado' : `preço de tabela ${p.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`);
+  }
+  return `${p.sku} ${p.name}: ${partes.join(' · ')}`;
+}
+
 interface AISuggestionsProps {
   messages: Message[];
   contactName: string;
@@ -72,6 +98,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   // IA-074 — conferência de promessas vinda do servidor, na ordem das sugestões.
   const [promises, setPromises] = useState<Array<{ unverified: SuggestionPromise[] }>>([]);
+  const [catalog, setCatalog] = useState<CatalogFact[]>([]);
   const [activeTone, setActiveTone] = useState<ToneChipKey | null>(null);
   const { toast } = useToast();
 
@@ -219,6 +246,7 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
           ? data.promises.map((p: { unverified?: SuggestionPromise[] }) => ({ unverified: p?.unverified ?? [] }))
           : data.suggestions.map(() => ({ unverified: [] as SuggestionPromise[] })),
       );
+      setCatalog(Array.isArray(data?.catalog) ? data.catalog : []);
     } catch (err) {
       if (!isRequestCurrent(request)) return;
       const error = err instanceof Error ? err : new Error('Unknown error');
@@ -358,6 +386,11 @@ export function AISuggestions({ messages, contactName, contactId, onSelectSugges
                           <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5 text-warning" aria-hidden="true" />
                           <span className="text-3xs leading-relaxed text-foreground">
                             {promises[index].unverified.map((t) => AVISO_PROMESSA[t]).join(' ')}
+                            {catalog.map((produto) => (
+                              <span key={produto.sku} data-testid="ia074-dado-catalogo" className="mt-1 block font-medium">
+                                No catálogo: {descreverProduto(produto, promises[index].unverified)}
+                              </span>
+                            ))}
                           </span>
                         </div>
                       )}
