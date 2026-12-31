@@ -76,9 +76,9 @@ CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   )::uuid
 $$;
 
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end $guard$;
 -- No Supabase o service_role tem BYPASSRLS: e assim que a edge (service key)
 -- escreve direto nas tabelas do modulo sem policy para ele.
 ALTER ROLE service_role BYPASSRLS;

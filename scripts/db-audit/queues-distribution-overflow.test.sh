@@ -85,8 +85,8 @@ done
 
 # ---------- schema minimo + estado "antes" reproduzido ----------
 cat > "$tmp_dir/pre.sql" <<'SQL'
-DO $$ BEGIN do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-DO $$ BEGIN do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 CREATE SCHEMA auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$

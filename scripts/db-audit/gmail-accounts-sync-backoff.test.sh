@@ -65,8 +65,8 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # Tabela no estado ANTES da migration, com o ACL real do espelho de producao
 # (authenticated: SELECT/UPDATE; service_role: CRUD; anon: nada) e RLS ligado.
 cat > "$tmp_dir/pre.sql" <<'SQL'
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 CREATE TABLE public.gmail_accounts (

@@ -24,9 +24,9 @@ bash scripts/db-audit/wait-postgres-final-start.sh "$CNAME" 60
 
 # fixtures: papeis, stub de pg_cron e user_sessions minima (mesmas colunas da tabela real)
 "${PSQL[@]}" <<'SQL'
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; end $guard$;
+do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end $guard$;
 create schema cron;
 create table cron.job (jobid serial primary key, jobname text unique, schedule text, command text);
 create function cron.schedule(p_name text, p_schedule text, p_command text) returns bigint

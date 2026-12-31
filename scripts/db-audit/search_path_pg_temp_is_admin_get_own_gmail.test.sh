@@ -83,8 +83,8 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # Stubs MINIMOS dos pre-requisitos que as migrations reais exigem. Nada de corpo,
 # assinatura ou ACL de funcao aqui: as funcoes vem dos arquivos reais abaixo.
 cat > "$tmp_dir/pre.sql" <<'SQL'
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 CREATE SCHEMA auth;

@@ -90,7 +90,7 @@ wait_for_postgres || fail "PostgreSQL descartavel ($postgres_image) nao ficou pr
 
 stub=""
 stub+=$'\nCREATE ROLE anon NOLOGIN;\n'
-stub+='do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+stub+='do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 CREATE SCHEMA auth;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql AS $$ SELECT current_setting('"'"'e010.role'"'"', true) $$;
