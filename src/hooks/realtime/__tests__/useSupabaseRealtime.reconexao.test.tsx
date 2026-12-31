@@ -129,6 +129,29 @@ describe('useSupabaseRealtime — revalidacao apos queda', () => {
     view.unmount();
   });
 
+  it('alternar de aba por segundos nao revalida; voltar depois de 60 s sim', () => {
+    const { onReconnect, view } = mount('rec-alternar');
+    const mudar = (estado: string) => act(() => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => estado });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    status('SUBSCRIBED');
+
+    for (let n = 0; n < 5; n += 1) {
+      mudar('hidden');
+      act(() => vi.advanceTimersByTime(8_000));
+      mudar('visible');
+      act(() => vi.advanceTimersByTime(8_000));
+    }
+    expect(onReconnect).not.toHaveBeenCalled();
+
+    mudar('hidden');
+    act(() => vi.advanceTimersByTime(60_000));
+    mudar('visible');
+    expect(onReconnect).toHaveBeenCalledTimes(1);
+    view.unmount();
+  });
+
   it('colapsa dois canais com o mesmo callback no mesmo gatilho', () => {
     vi.setSystemTime(new Date('2026-01-01T00:01:00Z'));
     const onReconnect = vi.fn();

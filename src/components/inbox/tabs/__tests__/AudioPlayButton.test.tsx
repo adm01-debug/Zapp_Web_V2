@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, it, expect, vi, beforeEach } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 
 /**
@@ -17,12 +17,33 @@ import { axe } from 'vitest-axe';
  */
 const { createSignedUrl } = vi.hoisted(() => ({ createSignedUrl: vi.fn() }));
 const { attachMediaVolume } = vi.hoisted(() => ({ attachMediaVolume: vi.fn() }));
+const { attachMediaVolumeReal } = vi.hoisted(() => ({
+  attachMediaVolumeReal: { atual: undefined as unknown },
+}));
 
+// O componente assina pelo LOTE: com um caminho só chama `createSignedUrl`; com vários,
+// `createSignedUrls`. Os dois têm de existir, senão o componente cai no cliente real.
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { storage: { from: () => ({ createSignedUrl }) } },
+  supabase: {
+    storage: {
+      from: () => ({
+        createSignedUrl,
+        createSignedUrls: (caminhos: string[], ttlSeconds: number) =>
+          Promise.all(caminhos.map((path) => createSignedUrl(path, ttlSeconds))).then((respostas) => ({
+            data: respostas.map((r, i) => ({
+              path: caminhos[i],
+              signedUrl: r.data?.signedUrl ?? null,
+              error: r.error ? String(r.error) : null,
+            })),
+            error: null,
+          })),
+      }),
+    },
+  },
 }));
 vi.mock('@/lib/mediaVolumeElement', async (importOriginal) => {
   const moduloReal = await importOriginal<typeof import('@/lib/mediaVolumeElement')>();
+  attachMediaVolumeReal.atual = moduloReal.attachMediaVolume;
   attachMediaVolume.mockImplementation(moduloReal.attachMediaVolume);
   return { ...moduloReal, attachMediaVolume };
 });
@@ -32,7 +53,8 @@ import { AudioPlayButton } from '../AudioPlayButton';
 import { FileCard } from '../FileCard';
 import { FilesListView } from '../FilesListView';
 import { FilesTableView } from '../FilesTableView';
-import { getPlayingAudioId } from '@/hooks/chat/useExclusiveAudio';
+import { getPlayingAudioId, pauseExclusiveAudio } from '@/hooks/chat/useExclusiveAudio';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 import { setMuted, setVolume } from '@/lib/mediaVolumeStore';
 import { SUPABASE_URL } from '@/config/supabase';
 import { toast } from 'sonner';
@@ -69,14 +91,26 @@ class FakeAudio {
     FakeAudio.created.push(this);
   }
 
-  play = vi.fn(() => {
+  play = vi.fn(() => this.playDeVerdade());
+
+  /**
+   * Implementação real do `play()`. É um método separado porque o `vi.clearAllMocks()` do caso
+   * seguinte apaga a implementação dos duplos que continuam vivos, e o `cleanup()` então
+   * chamaria um `play()` vazio.
+   */
+  playDeVerdade() {
     if (FakeAudio.playQueue.shift() === 'reject') return Promise.reject(new Error('expirada'));
     this.paused = false;
     this.onplay?.();
     // Evento de DOM de verdade: é nele que o controle de volume reaquece e reaplica.
     this.emit('play');
     return Promise.resolve();
-  });
+  }
+
+  /** Devolve ao `play` a implementação real (o `clearAllMocks` do caso seguinte a apaga). */
+  restaurarPlay() {
+    this.play.mockImplementation(() => this.playDeVerdade());
+  }
 
   pause = vi.fn(() => {
     if (this.paused) return;
@@ -153,12 +187,40 @@ const IMAGE: ContactMediaItem = {
   mimetype: 'image/png',
 };
 
+afterEach(() => {
+  // Sem desmontar, a árvore do caso anterior continua na tela e `getByRole` acha o botão errado.
+  cleanup();
+});
+
+/** Respostas que o teste prepara para a próxima assinatura (em vez de `mockImplementationOnce`,
+ *  que vazaria para o caso seguinte quando o caso não consome). */
+let respostasManuais: Array<() => Promise<unknown>> = [];
+
 beforeEach(() => {
+  // O lote guarda a URL assinada num mapa do MÓDULO: sem limpar, o caso anterior entrega a
+  // URL dele e o caso seguinte nem chega a assinar.
+  limparUrlsAssinadas();
+  // `clearAllMocks` apaga também a implementação dos duplos vivos: devolve a real ANTES de
+  // mexer no store, senão ele chamaria um `play` vazio no `cleanup`.
+  for (const audio of FakeAudio.created) audio.restaurarPlay();
+  // O store de "um áudio por vez" também é do módulo: a intenção do caso anterior não pode
+  // abrir o caso seguinte com o botão já em "Pausar".
+  const tocandoAntes = getPlayingAudioId();
+  if (tocandoAntes) pauseExclusiveAudio(tocandoAntes);
   FakeAudio.created = [];
   FakeAudio.playQueue = [];
   assinaturas = 0;
+  respostasManuais = [];
   vi.clearAllMocks();
+  // `clearAllMocks` apaga também este espião: sem a implementação REAL, o controle de volume
+  // do cartão fica mudo.
+  attachMediaVolume.mockImplementation(
+    attachMediaVolumeReal.atual as typeof attachMediaVolume,
+  );
+  respostasManuais = [];
   createSignedUrl.mockImplementation(() => {
+    const manual = respostasManuais.shift();
+    if (manual) return manual();
     assinaturas += 1;
     return Promise.resolve({ data: { signedUrl: `https://signed.test/audio-${assinaturas}.ogg` }, error: null });
   });
@@ -169,8 +231,16 @@ async function tocar(
   button: HTMLElement = screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }),
   pausar = 'Pausar áudio recado.ogg',
 ) {
+  const toques = FakeAudio.created.map((audio) => audio.play.mock.calls.length);
   fireEvent.click(button);
-  await waitFor(() => expect(FakeAudio.created.some((audio) => audio.play.mock.calls.length > 0)).toBe(true));
+  // Espera o toque DESTE clique: o de um cartão vizinho já tocando não pode servir.
+  await waitFor(
+    () =>
+      expect(
+        FakeAudio.created.some((audio, i) => audio.play.mock.calls.length > (toques[i] ?? 0)),
+      ).toBe(true),
+    { timeout: 3000 },
+  );
   await waitFor(() => expect(screen.getByRole('button', { name: pausar })).toBeInTheDocument());
 }
 
@@ -219,7 +289,11 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
     FakeAudio.playQueue = ['reject'];
     render(<AudioPlayButton item={audioItem()} />);
 
-    await tocar();
+    fireEvent.click(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }));
+
+    // A renovação devolve outra URL e o som volta a tocar sozinho.
+    await waitFor(() => expect(createSignedUrl).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pausar áudio recado.ogg' })).toBeInTheDocument());
 
     const audio = FakeAudio.created[0];
     expect(createSignedUrl).toHaveBeenCalledTimes(2);
@@ -262,9 +336,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
 
   it('D03/D02: pausar antes de a URL chegar não deixa o som começar sozinho depois', async () => {
     let liberar: ((value: unknown) => void) | null = null;
-    createSignedUrl.mockImplementationOnce(
-      () => new Promise((resolve) => { liberar = resolve; }),
-    );
+    respostasManuais.push(() => new Promise((resolve) => { liberar = resolve; }));
     render(<AudioPlayButton item={audioItem()} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Tocar áudio recado.ogg' }));
@@ -287,7 +359,7 @@ describe('AudioPlayButton (A02/D03/D04)', () => {
 
     // A URL expirou: o elemento erra e o componente renova (renovação em voo, adiada).
     let liberar: ((value: unknown) => void) | null = null;
-    createSignedUrl.mockImplementationOnce(() => new Promise((resolve) => { liberar = resolve; }));
+    respostasManuais.push(() => new Promise((resolve) => { liberar = resolve; }));
     act(() => {
       audio.fail();
     });

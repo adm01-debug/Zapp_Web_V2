@@ -42,10 +42,12 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useGoalNotifications } from '@/hooks/analytics/useGoalNotifications';
+import { queryClient } from '@/lib/queryClient';
 
 describe('useGoalNotifications', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    queryClient.clear();
     vi.useFakeTimers();
     mockUseAuth.mockReturnValue({ user: { id: 'u1' } });
     const baseResolver = (table: string): { data: unknown; count?: number; error: unknown } => {
@@ -79,8 +81,9 @@ describe('useGoalNotifications', () => {
     expect(mockFrom).not.toHaveBeenCalled();
   });
 
-  it('checks goals on mount when user present', () => {
+  it('checks goals on mount when user present', async () => {
     renderHook(() => useGoalNotifications());
+    await vi.advanceTimersByTimeAsync(0);
     expect(mockFrom).toHaveBeenCalledWith('profiles');
   });
 

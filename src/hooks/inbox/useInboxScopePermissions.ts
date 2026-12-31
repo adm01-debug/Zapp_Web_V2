@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { lerBootDaSessao, permissaoNoBoot } from '@/hooks/system/useAppBootstrap';
 import { log } from '@/lib/logger';
 
 /**
@@ -39,10 +40,10 @@ export function useInboxScopePermissions() {
     queryKey: inboxScopePermissionsKey(userId),
     queryFn: async () => {
       if (!userId) return { viewAll: false, viewDepartment: false };
-      const [viewAll, viewDepartment] = await Promise.all([
-        checkPermission(userId, PERM_VIEW_ALL),
-        checkPermission(userId, PERM_VIEW_DEPARTMENT),
-      ]);
+      const boot = await lerBootDaSessao(userId);
+      const [viewAll, viewDepartment] = await Promise.all([PERM_VIEW_ALL, PERM_VIEW_DEPARTMENT].map(
+        (permissao) => permissaoNoBoot(boot, permissao) ?? checkPermission(userId, permissao),
+      ));
       return { viewAll, viewDepartment };
     },
     enabled: !!userId,

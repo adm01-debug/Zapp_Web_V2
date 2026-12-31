@@ -27,6 +27,7 @@ function resultChain(result: Record<string, unknown>) {
   obj.order = vi.fn(() => obj);
   obj.select = vi.fn(() => obj);
   obj.single = vi.fn(() => obj);
+  obj.maybeSingle = vi.fn(() => obj);
   obj.then = (resolve: (v: unknown) => void, reject?: (e: unknown) => void) =>
     Promise.resolve(result).then(resolve, reject);
   return obj;
@@ -37,7 +38,7 @@ let snoozeRows: Array<{ contact_id: string; snooze_until: string }> = [];
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    auth: { getUser: vi.fn(async () => ({ data: { user: { id: 'user-1' } } })) },
+    auth: { getSession: vi.fn(async () => ({ data: { session: { user: { id: 'user-1' } } }, error: null })) },
     from: vi.fn((table: string) => {
       if (table === 'profiles') {
         return { select: vi.fn(() => resultChain({ data: { id: 'profile-1' }, error: null })) };
@@ -69,6 +70,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
+import { queryClient } from '@/lib/queryClient';
 import { useInboxFilters } from '@/hooks/inbox/useInboxFilters';
 
 const conversa = (id: string) => ({
@@ -115,6 +117,7 @@ const idsNaLista = (r: { current: { filters: { filteredConversations: Array<{ co
 
 describe('useInboxFilters — consumo do adiamento (R2-INB-029)', () => {
   beforeEach(() => {
+    queryClient.clear();
     vi.clearAllMocks();
     snoozeRows = [];
   });

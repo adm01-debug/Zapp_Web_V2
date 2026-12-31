@@ -81,7 +81,7 @@ describe('useOnboarding', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.hasCompletedOnboarding).toBe(true);
     expect(mockFrom).toHaveBeenCalledWith('user_settings');
-    expect(select).toHaveBeenCalledWith('onboarding_completed');
+    expect(select).toHaveBeenCalledWith('*');
   });
 
   it('sem linha em user_settings o tour não foi concluído (false)', async () => {

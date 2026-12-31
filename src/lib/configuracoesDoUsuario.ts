@@ -18,10 +18,20 @@ export function configuracoesQuery(userId: string) {
     queryKey: ['user-settings-row', userId] as const,
     queryFn: async (): Promise<LinhaDeConfiguracoes | null> => {
       // Quem monta antes da tela (avisos sonoros) chega com o boot em voo: espera por ele.
-      const boot = queryClient.getQueryState(['app-bootstrap', userId]);
+      // O boot é lido DE FORA da fila dele (`state.data`, não `fetchQuery`): entrar na fila
+      // de uma consulta que falha fazia todo consumidor desta — um por montagem da tela —
+      // esperar a nova tentativa e empilhar pedido: 76 assinaturas de foto no 1º minuto
+      // quando o boot estava fora (medido por `e2e/pedidos-ao-abrir.spec.ts`).
+      const boot = queryClient.getQueryState<{ user_settings?: LinhaDeConfiguracoes | null }>(['app-bootstrap', userId]);
       if (boot?.fetchStatus === 'fetching' && boot.dataUpdateCount === 0) {
-        const dados = await queryClient.fetchQuery<{ user_settings?: LinhaDeConfiguracoes | null }>({ queryKey: ['app-bootstrap', userId] })
-          .catch(() => null);
+        const dados = await new Promise<{ user_settings?: LinhaDeConfiguracoes | null } | null>((resolver) => {
+          const cancelar = queryClient.getQueryCache().subscribe((evento) => {
+            const estado = evento.query.state;
+            if (evento.query.queryKey[0] !== 'app-bootstrap' || estado.fetchStatus === 'fetching') return;
+            cancelar();
+            resolver((estado.data as { user_settings?: LinhaDeConfiguracoes | null } | undefined) ?? null);
+          });
+        });
         if (dados?.user_settings !== undefined) return dados.user_settings;
       }
       const { data, error } = await supabase

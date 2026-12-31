@@ -17,12 +17,14 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useResolvedStorageUrl } from '@/hooks/storage/useResolvedStorageUrl';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 
 const ORIGIN = 'https://tnnnlkbymytvtqngbbqh.supabase.co';
 
 describe('useResolvedStorageUrl', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    limparUrlsAssinadas();
     storageMocks.from.mockReturnValue({ createSignedUrl: storageMocks.createSignedUrl });
     storageMocks.createSignedUrl.mockResolvedValue({
       data: { signedUrl: `${ORIGIN}/storage/v1/object/sign/audio-messages/fresh.webm?token=fresh` },
@@ -106,6 +108,7 @@ describe('useResolvedStorageUrl', () => {
       { initialProps: { src: primeira } }
     );
 
+    await waitFor(() => expect(pendentes).toHaveLength(1));
     await act(async () => {
       pendentes[0].resolver({
         data: { signedUrl: `${ORIGIN}/storage/v1/object/sign/audio-messages/primeira.webm?token=primeira` },
@@ -118,7 +121,7 @@ describe('useResolvedStorageUrl', () => {
     await act(async () => {
       refreshAntigo = result.current.refresh();
     });
-    expect(pendentes).toHaveLength(2);
+    await waitFor(() => expect(pendentes).toHaveLength(2));
 
     rerender({ src: segunda });
     await waitFor(() => expect(pendentes).toHaveLength(3));

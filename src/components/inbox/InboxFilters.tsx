@@ -81,6 +81,56 @@ const DATE_PRESETS = [
   { label: 'Mês', getValue: () => ({ from: appMonthStart(), to: appDayEnd(0) }) },
 ];
 
+/** Lê as filas só com o painel de filtros aberto: a lista não aparece antes disso. */
+function SeletorDeFila({ value, onChange }: { value: string | null; onChange: (v: string | null) => void }) {
+  const { queues } = useQueues();
+  if (queues.length === 0) return null;
+  return (
+    <>
+      <div className="space-y-2">
+        <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1">
+          <Headphones className="h-3 w-3" /> Fila
+        </Label>
+        <Select value={value ?? 'all'} onValueChange={v => onChange(v === 'all' ? null : v)}>
+          <SelectTrigger className="h-8 text-xs" aria-label="Fila">
+            <SelectValue placeholder="Todas as filas" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Todas as filas</SelectItem>
+            {queues.map(q => (
+              <SelectItem key={q.id} value={q.id}>{q.name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <Separator />
+    </>
+  );
+}
+
+/** Idem para os atendentes: `useAgents` lê perfis, filas, membros e todos os contatos em atendimento. */
+function SeletorDeAgente({ value, onChange }: { value: string | null; onChange: (v: string | null) => void }) {
+  const { agents } = useAgents();
+  return (
+    <div className="space-y-2">
+      <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1">
+        <User className="h-3 w-3" /> Agente
+      </Label>
+      <Select value={value ?? 'all'} onValueChange={v => onChange(v === 'all' ? null : v)}>
+        <SelectTrigger className="h-8 text-xs" aria-label="Agente">
+          <SelectValue placeholder="Todos os agentes" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="all">Todos os agentes</SelectItem>
+          {agents.map(a => (
+            <SelectItem key={a.id} value={a.id}>{a.name}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
 export function InboxFilters({
   filters, onFiltersChange,
   showAll = false, canViewAll = false, onShowAllChange,
@@ -90,8 +140,6 @@ export function InboxFilters({
   savedFilters,
 }: InboxFiltersProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const { agents } = useAgents();
-  const { queues } = useQueues();
   const canShowAll = canViewAll;
 
   const activeFiltersCount =
@@ -226,53 +274,12 @@ export function InboxFilters({
             )}
 
             {/* Fila */}
-            {onQueueChange && queues.length > 0 && (
-              <>
-                <div className="space-y-2">
-                  <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1">
-                    <Headphones className="h-3 w-3" /> Fila
-                  </Label>
-                  <Select
-                    value={selectedQueueId ?? 'all'}
-                    onValueChange={v => onQueueChange(v === 'all' ? null : v)}
-                  >
-                    <SelectTrigger className="h-8 text-xs" aria-label="Fila">
-                      <SelectValue placeholder="Todas as filas" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Todas as filas</SelectItem>
-                      {queues.map(q => (
-                        <SelectItem key={q.id} value={q.id}>{q.name}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <Separator />
-              </>
-            )}
+            {onQueueChange && <SeletorDeFila value={selectedQueueId} onChange={onQueueChange} />}
 
             {/* Agente */}
             {canShowAll && (
               <>
-                <div className="space-y-2">
-                  <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1">
-                    <User className="h-3 w-3" /> Agente
-                  </Label>
-                  <Select
-                    value={filters.agentId ?? 'all'}
-                    onValueChange={v => onFiltersChange({ ...filters, agentId: v === 'all' ? null : v })}
-                  >
-                    <SelectTrigger className="h-8 text-xs" aria-label="Agente">
-                      <SelectValue placeholder="Todos os agentes" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Todos os agentes</SelectItem>
-                      {agents.map(a => (
-                        <SelectItem key={a.id} value={a.id}>{a.name}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+                <SeletorDeAgente value={filters.agentId} onChange={(agentId) => onFiltersChange({ ...filters, agentId })} />
                 <div className="flex items-center justify-between">
                   <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1">
                     <Inbox className="h-3 w-3" /> Mostrar todos

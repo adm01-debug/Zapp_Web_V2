@@ -1,5 +1,7 @@
 import { useState, useCallback } from 'react';
 import { MOBILE_BREAKPOINT } from '@/hooks/ui/use-mobile';
+import { isValidUUID } from '@/hooks/sla/isValidUUID';
+import { abrirFicha } from '@/lib/fichaDaConversa';
 import type { ConversationTab } from '@/components/inbox/chat/ConversationTabs';
 
 /**
@@ -40,7 +42,11 @@ function defaultShowDetails() {
 }
 
 export function useInboxUIState() {
-  const [selectedContactId, setSelectedContactId] = useState<string | null>(null);
+  const [selectedContactId, definirContato] = useState<string | null>(null);
+  const setSelectedContactId = useCallback((id: string | null) => {
+    if (id && isValidUUID(id)) abrirFicha(id);
+    definirContato(id);
+  }, []);
   const [showDetails, setShowDetails] = useState(defaultShowDetails);
   const [pipContact, setPipContact] = useState<{ name: string; avatar?: string; lastMessage?: string; contactId: string } | null>(null);
   const [pendingContactId, setPendingContactId] = useState<string | null>(null);

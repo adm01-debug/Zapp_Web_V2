@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { configuracoesQuery, esquecerConfiguracoes } from '@/lib/configuracoesDoUsuario';
 import { log } from '@/lib/logger';
 import { toast } from '@/hooks/ui/use-toast';
 
@@ -118,21 +119,14 @@ export const useNotificationSettings = () => {
     queryFn: async () => {
       if (!user) return DEFAULT_SETTINGS;
 
-      const { data, error } = await supabase
-        .from('user_settings')
-        .select('sound_enabled, sound_volume, quiet_hours_enabled, quiet_hours_start, quiet_hours_end, browser_notifications_enabled, new_message_sound_enabled, mention_sound_enabled, sla_breach_sound_enabled, sentiment_alert_enabled, sentiment_alert_threshold, sentiment_consecutive_count, transcription_notification_enabled, message_sound_type, mention_sound_type, sla_sound_type, goal_sound_type, transcription_sound_type')
-        .eq('user_id', user.id)
-        .maybeSingle();
-
-      if (error) {
-        // Propaga para o react-query marcar isError: engolir o erro aqui deixava
-        // o painel mostrando os padrões como se fossem a configuração gravada,
-        // sem nenhum sinal de que a leitura falhou.
+      // Falha sobe para o react-query marcar isError: engolir o erro aqui deixava o painel
+      // mostrando os padrões como se fossem a configuração gravada, sem nenhum sinal.
+      const data = await queryClient.fetchQuery(configuracoesQuery(user.id)).catch((error: unknown) => {
         log.warn('Failed to load notification settings:', error);
         throw error;
-      }
+      });
 
-      return data ? mapDbToSettings(data as Record<string, unknown>) : DEFAULT_SETTINGS;
+      return data ? mapDbToSettings(data as unknown as Record<string, unknown>) : DEFAULT_SETTINGS;
     },
     enabled: !!user,
     staleTime: 5 * 60 * 1000, // 5 min — deduplicate across all consumers
@@ -201,6 +195,7 @@ export const useNotificationSettings = () => {
             updated_at: new Date().toISOString(),
           }, { onConflict: 'user_id' });
 
+        await esquecerConfiguracoes(queryClient, user.id);
         if (error) throw error;
       }
     } catch (error) {
@@ -252,6 +247,7 @@ export const useNotificationSettings = () => {
           updated_at: new Date().toISOString(),
         }, { onConflict: 'user_id' });
 
+      await esquecerConfiguracoes(queryClient, user.id);
       // O upsert do supabase-js devolve `{ error }` em vez de lançar: sem conferir aqui, o catch
       // nunca disparava e o painel anunciava "restauradas ao padrão" com o banco intacto.
       if (error) throw error;

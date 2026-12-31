@@ -14,7 +14,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (...args: unknown[]) => mockFrom(...args),
     auth: {
-      getUser: () => mockGetUser(),
+      // A sessão guardada responde quem é o usuário (sem ida ao servidor).
+      getSession: async () => ({ data: { session: (await mockGetUser()).data }, error: null }),
       onAuthStateChange: vi.fn((cb: (event: string) => void) => {
         authCbs.push(cb);
         return { data: { subscription: { unsubscribe: vi.fn() } } };
