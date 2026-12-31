@@ -64,12 +64,32 @@ DROP POLICY IF EXISTS "Users can delete own notifications" ON public.notificatio
 CREATE POLICY "Users can delete own notifications" ON public.notifications
   FOR DELETE TO authenticated
   USING (user_id = (SELECT auth.uid()));
--- O comentario de producao e do catalogo semantico do projeto (CATALOGUE): o
--- desfazer devolve o texto lido da producao, nao NULL.
-COMMENT ON TABLE public.notifications IS
-  'Descricao funcional nao estava registrada no catalogo; o conteudo abaixo documenta a estrutura observavel, sem inferir regras de negocio nao declaradas.'
-  || chr(10) || chr(10) ||
-  '[CATALOGUE SEMANTICO DO PROJETO] Objeto: public.notifications (tabela). RLS habilitada: t; RLS forcada: f.';
+-- O comentario volta ao texto EXATO da producao (lido de obj_description em 31/12).
+COMMENT ON TABLE public.notifications IS $t$
+Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.
+
+[CATALOGUE SEMÂNTICO DO PROJETO]
+Objeto: public.notifications (tabela). RLS habilitada: t; RLS forçada: f.
+Colunas (ordem, tipo e nulabilidade):
+1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]
+2 user_id uuid NOT NULL
+3 title text NOT NULL
+4 message text NOT NULL
+5 type text NOT NULL [DEFAULT/EXPRESSION DEFINED]
+6 is_read boolean NULLABLE [DEFAULT/EXPRESSION DEFINED]
+7 metadata jsonb NULLABLE [DEFAULT/EXPRESSION DEFINED]
+8 created_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]
+9 read_at timestamp with time zone NULLABLE
+10 dedupe_key text NULLABLE — IA-047: chave idempotente do aviso (ux_notifications_user_dedupe_key: user_id+dedupe_key único, parcial).
+Constraints:
+notifications_user_id_fkey: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+notifications_pkey: PRIMARY KEY (id)
+Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):
+"Users can delete own notifications" [command=DELETE; roles=authenticated; PERMISSIVE]
+"Users can insert own goal notifications" [command=INSERT; roles=authenticated; PERMISSIVE]
+"Users can mark own notifications as read" [command=UPDATE; roles=authenticated; PERMISSIVE]
+"Users can view own notifications" [command=SELECT; roles=authenticated; PERMISSIVE]
+$t$;
 
 -- 4) aviso de fila: table, indice, trigger, policies ACRESCENTADOS pelo lote 2h
 -- saem de novo. A tabela JA EXISTIA na producao (nasceu fora das migrations e foi
@@ -128,10 +148,53 @@ CREATE POLICY "Admins can delete connections"
   ON public.whatsapp_connections FOR DELETE TO authenticated
   USING (public.is_admin(auth.uid()));
 -- Comentario de tabela: volta o texto de producao (nao NULL).
-COMMENT ON TABLE public.whatsapp_connections IS
-  'Instancias da Evolution GO conectadas (instance_id unico), status da sessao e configuracao de webhook.'
-  || chr(10) || chr(10) ||
-  '[CATALOGUE SEMANTICO DO PROJETO] Objeto: public.whatsapp_connections (tabela). RLS habilitada: t; RLS forcada: f.';
+COMMENT ON TABLE public.whatsapp_connections IS $t$
+Instancias da Evolution GO conectadas (instance_id unico), status da sessao e configuracao de webhook.
+
+[CATALOGUE SEMÂNTICO DO PROJETO]
+Objeto: public.whatsapp_connections (tabela). RLS habilitada: t; RLS forçada: f.
+Colunas (ordem, tipo e nulabilidade):
+1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]
+2 name text NOT NULL
+3 phone_number text NOT NULL
+4 instance_id text NULLABLE
+5 status text NULLABLE [DEFAULT/EXPRESSION DEFINED]
+6 qr_code text NULLABLE
+7 is_default boolean NULLABLE [DEFAULT/EXPRESSION DEFINED]
+8 created_by uuid NULLABLE
+9 created_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]
+10 updated_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]
+11 farewell_message text NULLABLE
+12 farewell_enabled boolean NULLABLE [DEFAULT/EXPRESSION DEFINED]
+13 battery_level integer NULLABLE
+14 is_plugged boolean NULLABLE
+15 retry_count integer NULLABLE [DEFAULT/EXPRESSION DEFINED]
+16 max_retries integer NULLABLE [DEFAULT/EXPRESSION DEFINED]
+17 last_health_check timestamp with time zone NULLABLE
+18 health_status text NULLABLE [DEFAULT/EXPRESSION DEFINED]
+19 health_response_ms integer NULLABLE
+20 instance_token_secret_id uuid NULLABLE
+21 capabilities jsonb NOT NULL [DEFAULT/EXPRESSION DEFINED] — F60: o que esta instancia entrega — {"ptt": true, "document": true, "video": false, "max_chars": 4096, "hourly_limit": 200}. Vazio = nao declarado (trata como desconhecido, nao como "tudo pode").
+22 auto_reconnect_enabled boolean NOT NULL [DEFAULT/EXPRESSION DEFINED] — Se true, a conexao pode ser reconectada automaticamente apos cair.
+23 reconnect_interval_seconds integer NOT NULL [DEFAULT/EXPRESSION DEFINED] — Intervalo minimo entre tentativas de reconexao, em segundos (60..3600).
+24 reconnect_max_attempts integer NOT NULL [DEFAULT/EXPRESSION DEFINED] — Numero maximo de tentativas de reconexao por queda antes de desistir (1..20).
+25 health_reason text NULLABLE — Motivo curto do estado de saude (texto, ate 200 caracteres). Nulo quando nao ha motivo a informar.
+Constraints:
+whatsapp_connections_health_reason_check: CHECK (health_reason IS NULL OR char_length(btrim(health_reason)) >= 1 AND char_length(btrim(health_reason)) <= 200)
+whatsapp_connections_reconnect_interval_seconds_check: CHECK (reconnect_interval_seconds >= 60 AND reconnect_interval_seconds <= 3600)
+whatsapp_connections_reconnect_max_attempts_check: CHECK (reconnect_max_attempts >= 1 AND reconnect_max_attempts <= 20)
+whatsapp_connections_status_check: CHECK (status = ANY (ARRAY['connected'::text, 'disconnected'::text, 'connecting'::text, 'qr_pending'::text]))
+whatsapp_connections_created_by_fkey: FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE SET NULL
+whatsapp_connections_instance_token_secret_id_fkey: FOREIGN KEY (instance_token_secret_id) REFERENCES vault.secrets(id) ON DELETE SET NULL
+whatsapp_connections_pkey: PRIMARY KEY (id)
+whatsapp_connections_instance_id_key: UNIQUE (instance_id)
+Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):
+"Admin supervisor view connections" [command=SELECT; roles=authenticated; PERMISSIVE]
+"Admins can delete connections" [command=DELETE; roles=authenticated; PERMISSIVE]
+"Admins can insert connections" [command=INSERT; roles=authenticated; PERMISSIVE]
+"Admins can update connections" [command=UPDATE; roles=authenticated; PERMISSIVE]
+$t$;
+
 -- Privilegios: DELETE so para authenticated (nunca anon).
 REVOKE DELETE ON TABLE public.whatsapp_connections FROM anon;
 
@@ -154,31 +217,60 @@ CREATE POLICY "contact_notes_delete_policy"
   );
 
 -- 1) Gmail: DELETE e purga voltam
+-- A 2h derrubou a regra de DELETE de email_threads; volta com o texto medido em
+-- producao (pg_policies, 31/12): so o dono da conta Gmail apaga a conversa dele.
+DROP POLICY IF EXISTS "Users can delete threads of own accounts" ON public.email_threads;
+CREATE POLICY "Users can delete threads of own accounts"
+  ON public.email_threads FOR DELETE TO authenticated
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.gmail_accounts ga
+      WHERE ga.id = email_threads.gmail_account_id
+        AND ga.user_id = (SELECT auth.uid())
+    )
+  );
+
 -- Comentario da tabela volta ao texto medido em producao (obj_description), nao NULL.
-COMMENT ON TABLE public.gmail_accounts IS
-  'Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.';
-GRANT DELETE ON TABLE public.email_threads     TO authenticated;
-GRANT DELETE ON TABLE public.email_messages    TO authenticated;
-GRANT DELETE ON TABLE public.email_attachments TO authenticated;
-DROP TRIGGER IF EXISTS email_attachments_append_only ON public.email_attachments;
-DROP TRIGGER IF EXISTS email_messages_append_only ON public.email_messages;
-DROP TRIGGER IF EXISTS email_threads_append_only ON public.email_threads;
-DROP FUNCTION IF EXISTS public.email_content_append_only();
-COMMENT ON COLUMN public.email_attachments.archived_at IS NULL;
-COMMENT ON COLUMN public.email_messages.archived_at IS NULL;
-COMMENT ON COLUMN public.email_threads.archived_at IS NULL;
-ALTER TABLE public.email_attachments
-  DROP COLUMN IF EXISTS archived_reason,
-  DROP COLUMN IF EXISTS archived_by,
-  DROP COLUMN IF EXISTS archived_at;
-ALTER TABLE public.email_messages
-  DROP COLUMN IF EXISTS archived_reason,
-  DROP COLUMN IF EXISTS archived_by,
-  DROP COLUMN IF EXISTS archived_at;
-ALTER TABLE public.email_threads
-  DROP COLUMN IF EXISTS archived_reason,
-  DROP COLUMN IF EXISTS archived_by,
-  DROP COLUMN IF EXISTS archived_at;
+-- Medido em producao (information_schema.role_table_grants): authenticated tem
+-- DELETE em email_threads, email_messages, email_attachments, notifications e
+-- whatsapp_connections; anon NAO tem DELETE em nenhuma delas.
+GRANT DELETE ON TABLE public.email_threads          TO authenticated;
+GRANT DELETE ON TABLE public.email_messages         TO authenticated;
+GRANT DELETE ON TABLE public.email_attachments      TO authenticated;
+GRANT DELETE ON TABLE public.notifications          TO authenticated;
+GRANT DELETE ON TABLE public.whatsapp_connections   TO authenticated;
+COMMENT ON TABLE public.gmail_accounts IS $t$
+Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.
+
+[CATALOGUE SEMÂNTICO DO PROJETO]
+Objeto: public.gmail_accounts (tabela). RLS habilitada: t; RLS forçada: f.
+Colunas (ordem, tipo e nulabilidade):
+1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]
+2 user_id uuid NOT NULL
+3 email_address text NOT NULL
+4 is_active boolean NOT NULL [DEFAULT/EXPRESSION DEFINED]
+5 sync_status text NOT NULL [DEFAULT/EXPRESSION DEFINED]
+6 last_sync_at timestamp with time zone NULLABLE
+7 last_error text NULLABLE
+10 token_expires_at timestamp with time zone NULLABLE
+11 created_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]
+12 updated_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]
+13 access_token_encrypted bytea NULLABLE
+14 refresh_token_encrypted bytea NULLABLE
+15 history_id text NULLABLE
+16 watch_expiration timestamp with time zone NULLABLE
+17 error_count integer NOT NULL [DEFAULT/EXPRESSION DEFINED] — Falhas seguidas de sincronizacao (espera crescente no gmail-cron-sync)
+18 next_attempt_at timestamp with time zone NULLABLE — Quando a conta pode ser tentada de novo pelo cron (NULL = ja pode)
+Constraints:
+gmail_accounts_user_id_fkey: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE RESTRICT
+gmail_accounts_pkey: PRIMARY KEY (id)
+gmail_accounts_email_address_key: UNIQUE (email_address)
+Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):
+"Block authenticated gmail deletes" [command=DELETE; roles=authenticated; RESTRICTIVE]
+"Block authenticated gmail inserts" [command=INSERT; roles=authenticated; RESTRICTIVE]
+"Block authenticated gmail updates" [command=UPDATE; roles=authenticated; RESTRICTIVE]
+"Users can view their own gmail accounts" [command=SELECT; roles=authenticated; PERMISSIVE]
+$t$;
 
 -- A RPC de purga e o wrapper legado voltam com a definicao lida da PRODUCAO
 -- (pg_get_functiondef em 31/12). ACL de producao = postgres, authenticated.
