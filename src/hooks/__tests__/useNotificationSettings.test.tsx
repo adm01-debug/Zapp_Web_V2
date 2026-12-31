@@ -164,10 +164,10 @@ describe('useNotificationSettings', () => {
       expect(result.current.settings.soundVolume).toBe(45);
     });
 
-    it('pede a coluna sound_volume no select', async () => {
+    it('lê a linha inteira, com sound_volume', async () => {
       const { select } = comLinha(null);
       await carregar();
-      expect(select).toHaveBeenCalledWith(expect.stringContaining('sound_volume'));
+      expect(select).toHaveBeenCalledWith('*');
     });
 
     it('usa o default quando a coluna vem nula ou ausente', async () => {
@@ -301,13 +301,12 @@ describe('useNotificationSettings', () => {
       return result;
     };
 
-    it('pede as tres colunas no select', async () => {
+    it('lê a linha inteira, com as três colunas', async () => {
       const { select } = comLinha(null);
       await carregar();
 
-      for (const { coluna } of CONTROLES) {
-        expect(select).toHaveBeenCalledWith(expect.stringContaining(coluna));
-      }
+      // A linha vem inteira: é a mesma leitura do tour e da aparência.
+      expect(select).toHaveBeenCalledWith('*');
     });
 
     for (const { campo, coluna, desligado } of CONTROLES) {

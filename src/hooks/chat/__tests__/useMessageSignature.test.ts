@@ -47,11 +47,13 @@ vi.mock('@/integrations/supabase/client', () => {
 });
 
 import { useMessageSignature } from '@/hooks/chat/useMessageSignature';
+import { queryClient } from '@/lib/queryClient';
 
 const PREFIXO_ANA = '*Ana:*\n';
 
 beforeEach(() => {
   vi.clearAllMocks();
+  queryClient.clear();
   localStorage.clear();
   mocks.user = { id: 'agente-1' };
   mocks.perfil = { name: 'Ana Souza', job_title: null };

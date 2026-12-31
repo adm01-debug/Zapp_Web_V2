@@ -41,6 +41,17 @@ interface RealtimeOverlayEntry {
   generation: number;
 }
 
+/** O que o painel do contato lê das mensagens; recibo e leitura (`status`, `is_read`) ficam de fora. */
+const CAMPOS_DO_PAINEL = ['content', 'caption', 'created_at', 'sender', 'agent_id', 'message_type', 'media_url', 'is_deleted', 'is_edited'] as const;
+
+/** UPDATE que só trouxe recibo: não muda total, tempo de resposta, histórico nem próxima ação. */
+function soMudouRecibo(anterior: Message | undefined, nova: Message): boolean {
+  if (!anterior) return false;
+  const antes = anterior as unknown as Record<string, unknown>;
+  const depois = nova as unknown as Record<string, unknown>;
+  return CAMPOS_DO_PAINEL.every((campo) => (antes[campo] ?? null) === (depois[campo] ?? null));
+}
+
 function useMensagensDoZapp({ contactId, enabled = true }: UseMessagesOptions) {
   const queryClient = useQueryClient();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -48,6 +59,8 @@ function useMensagensDoZapp({ contactId, enabled = true }: UseMessagesOptions) {
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [hasOlder, setHasOlder] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const messagesRef = useRef<Message[]>([]);
+  useEffect(() => { messagesRef.current = messages; }, [messages]);
   const previousContactIdRef = useRef<string | null>(null);
   const mountedRef = useRef(true);
   const activeContactIdRef = useRef<string | null>(contactId);
@@ -244,7 +257,10 @@ function useMensagensDoZapp({ contactId, enabled = true }: UseMessagesOptions) {
 
       if (updatedMessage.contact_id === contactId) {
         writeOverlay(updatedMessage.id, updatedMessage);
-        schedulePanelInvalidation(updatedMessage.contact_id);
+        // Cada envio gera 2 ou 3 recibos: sem este filtro cada um refazia ~20 consultas do painel.
+        if (!soMudouRecibo(messagesRef.current.find((m) => m.id === updatedMessage.id), updatedMessage)) {
+          schedulePanelInvalidation(updatedMessage.contact_id);
+        }
         setMessages((prev) =>
           prev.map((m) => (m.id === updatedMessage.id ? updatedMessage : m))
         );

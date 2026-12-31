@@ -15,6 +15,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('@/config/supabase', () => ({ SUPABASE_URL: 'https://test.supabase.co' }));
 
 import { useResolvedStorageUrl } from '@/hooks/storage/useResolvedStorageUrl';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 
 const STORAGE = 'https://test.supabase.co';
 
@@ -29,6 +30,7 @@ function signed(bucket: string, path: string): string {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  limparUrlsAssinadas();
   mockStorageFrom.mockImplementation((bucket: string) => ({
     createSignedUrl: (path: string, ttl: number) => createSignedUrl(bucket, path, ttl),
   }));
@@ -175,6 +177,8 @@ describe('useResolvedStorageUrl — mídia privada por URL assinada (whatsapp-me
     const { result, rerender } = renderHook(({ src }: { src: string }) => useResolvedStorageUrl(src), {
       initialProps: { src: antigo },
     });
+    // O pedido do antigo já saiu (cada um no seu lote) quando o usuário troca de item.
+    await waitFor(() => expect(createSignedUrl).toHaveBeenCalledTimes(1));
     rerender({ src: novo });
     await waitFor(() => expect(result.current.url).toBe(signed('whatsapp-media', 'c1/novo.jpg')));
 

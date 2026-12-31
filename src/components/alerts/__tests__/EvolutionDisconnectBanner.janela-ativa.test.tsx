@@ -49,11 +49,13 @@ vi.mock('@/hooks/auth/useAuth', () => ({
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { EvolutionDisconnectBanner } from '../EvolutionDisconnectBanner';
+import { queryClient } from '@/lib/queryClient';
 
 const desconectada = { id: 'c1', instance_id: 'PRINCIPAL', phone_number: null, status: 'disconnected' };
 
 describe('SL-017 — faixa avisa a janela de bloqueio da Meta antes do clique', () => {
   beforeEach(() => {
+    queryClient.clear();
     h.rows = [desconectada];
     h.janela = null;
     h.janelaFalha = null;

@@ -18,6 +18,7 @@ import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { obterUsuarioDaSessao } from '@/lib/sessaoDoUsuario';
 import type { ChipTab } from '@/components/inbox/TicketTabs';
 
 export const INBOX_FILTER_PRESET_ENTITY = 'inbox_filters';
@@ -185,7 +186,7 @@ export function useInboxFilterPresets() {
   const { data: presets = [], isLoading, isError } = useQuery({
     queryKey,
     queryFn: async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user } } = await obterUsuarioDaSessao();
       if (!user) return [];
 
       const { data, error } = await supabase
@@ -222,7 +223,7 @@ export function useInboxFilterPresets() {
   // divergente do servidor.
   const saveMutation = useMutation({
     mutationFn: async (input: SaveInboxPresetInput) => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user } } = await obterUsuarioDaSessao();
       if (!user) throw new Error('Usuário não autenticado');
 
       const current = (queryClient.getQueryData<InboxFilterPreset[]>(queryKey) ?? []).filter(
@@ -303,7 +304,7 @@ export function useInboxFilterPresets() {
   // do servidor (invalidate → refetch), o preset apagado não ressuscita.
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user } } = await obterUsuarioDaSessao();
       if (!user) throw new Error('Usuário não autenticado');
 
       const { error } = await supabase

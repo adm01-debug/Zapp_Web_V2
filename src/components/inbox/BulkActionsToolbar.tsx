@@ -149,11 +149,14 @@ export function BulkActionsToolbar({
         tratamento. O resumo do lote (quantos transferiram / quantos falharam)
         sai no toast do hook.
       */}
-      <TransferDialog
-        open={showTransferDialog}
-        onOpenChange={setShowTransferDialog}
-        onTransfer={onTransfer}
-      />
+      {/* Montado só aberto: fechado ele já lia filas, atendentes e contagens. */}
+      {showTransferDialog && (
+        <TransferDialog
+          open
+          onOpenChange={setShowTransferDialog}
+          onTransfer={onTransfer}
+        />
+      )}
     </>
   );
 }

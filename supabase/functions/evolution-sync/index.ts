@@ -7,6 +7,7 @@ import {
 import { parseOrReject } from "../_shared/contract-kit.ts";
 import { EvolutionSyncSchema, readOptionalJsonBody } from "../_shared/request-contracts.ts";
 import type { EvolutionDbClient } from "../_shared/evolution-types.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 
 // Tetos de entrada. `page`/`offset` viram page/offset da consulta à Evolution;
 // `messagesPerContact` vira o offset do histórico por contato — sem teto, um
@@ -122,7 +123,9 @@ export async function handleEvolutionSync(
     }
 
     if (action === 'setup-webhook') {
-      return await setupWebhook(evolutionApiUrl, evolutionApiKey, instanceName, requireEnv('SUPABASE_URL'), body.webhookUrl, corsHeaders);
+      // E20: `/webhook/set` é rota de instância — token da conexão junto.
+      return await setupWebhook(evolutionApiUrl, evolutionApiKey, instanceName, requireEnv('SUPABASE_URL'), body.webhookUrl, corsHeaders,
+        await resolveInstanceToken(supabase, instanceName));
     }
 
     if (action === 'full-sync') {

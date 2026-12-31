@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { daFicha, listaInteira } from '@/lib/fichaDaConversa';
 import type { WorkItemStatus } from '@/integrations/promo-tarefas';
 import { memoryItemText } from '@/hooks/crm/useConversationMemory';
 import {
@@ -55,6 +56,14 @@ export interface NextBestActionSources {
  */
 export async function fetchNextBestActionSources(contactId: string): Promise<NextBestActionSources> {
   const readFailures: string[] = [];
+  const ficha = await daFicha(contactId, ['conversation_sla', 'conversation_memory', 'conversation_tasks'], nextBestActionKey(contactId), (f) => {
+    const tarefas = listaInteira(f.conversation_tasks);
+    const ciclos = listaInteira(f.conversation_sla);
+    if (!tarefas || !ciclos || f.conversation_memory === undefined) return undefined;
+    // O ciclo que importa é o mais recente por `created_at` (ver a consulta própria abaixo).
+    const ultimo = [...ciclos].sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? ''))[0] ?? null;
+    return { tarefas: tarefas.length, ultimo, memoria: f.conversation_memory };
+  });
 
   const [lastMsgResult, tasksResult, slaResult, memoryResult] = await Promise.all([
     supabase
@@ -64,7 +73,7 @@ export async function fetchNextBestActionSources(contactId: string): Promise<Nex
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle(),
-    supabase
+    ficha ? { count: ficha.valor.tarefas, error: null } : supabase
       .from('conversation_tasks')
       .select('id', { count: 'exact', head: true })
       .eq('contact_id', contactId)
@@ -74,14 +83,14 @@ export async function fetchNextBestActionSources(contactId: string): Promise<Nex
     // resposta), então um contato atendido várias vezes tem várias linhas. Sem
     // ordem/limite, o `.maybeSingle()` devolve erro de "múltiplas linhas" e o alerta
     // de SLA desaparece; a linha que importa é a mais recente (`created_at desc`).
-    supabase
+    ficha ? { data: ficha.valor.ultimo, error: null } : supabase
       .from('conversation_sla')
       .select('first_response_breached')
       .eq('contact_id', contactId)
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle(),
-    supabase
+    ficha ? { data: ficha.valor.memoria, error: null } : supabase
       .from('conversation_memory')
       .select('pending_items, promises_made')
       .eq('contact_id', contactId)

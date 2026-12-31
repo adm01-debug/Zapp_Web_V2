@@ -32,6 +32,7 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useUserSettings } from '@/hooks/system/useUserSettings';
+import { queryClient } from '@/lib/queryClient';
 
 const mockSettings = {
   id: 's1',
@@ -76,6 +77,7 @@ const operationalKeys = [
 describe('useUserSettings', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    queryClient.clear();
     mockUseAuth.mockReturnValue({ user: { id: 'u1' } });
     mockUpsert.mockResolvedValue({ error: null });
     mockFrom.mockReturnValue({

@@ -8,6 +8,7 @@
 import { useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { obterUsuarioDaSessao } from '@/lib/sessaoDoUsuario';
 import { toast } from 'sonner';
 
 /** Teto de linhas por leitura (A10): a lista não pode crescer sem limite. */
@@ -60,7 +61,7 @@ export function useSavedFilters(entityType: string) {
   const { data: filters = [], isLoading, isError } = useQuery({
     queryKey,
     queryFn: async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user } } = await obterUsuarioDaSessao();
       if (!user) return [];
 
       // Fetch own filters + shared filters from others
@@ -93,7 +94,7 @@ export function useSavedFilters(entityType: string) {
   // Salvar novo filtro
   const saveMutation = useMutation({
     mutationFn: async (input: SaveFilterInput) => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user } } = await obterUsuarioDaSessao();
       if (!user) throw new Error('Usuário não autenticado');
 
       // Se marcado como padrão, remove padrão dos outros
@@ -173,7 +174,7 @@ export function useSavedFilters(entityType: string) {
   // Definir como padrão
   const setDefaultMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user } } = await obterUsuarioDaSessao();
       if (!user) throw new Error('Usuário não autenticado');
 
       // Remove padrão de todos

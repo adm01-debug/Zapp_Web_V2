@@ -7,6 +7,7 @@ import { reactionMutationKey, useReactionMutations } from '../reactions/useReact
 import { messageReactionsQueryKey, useReactionsBatch } from '../reactions/useBatchReactions';
 import { MessageReaction, UseMessageReactionsOptions } from '../reactions/types';
 import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
+import { perfilDaSessaoQuery } from '@/lib/sessaoDoUsuario';
 
 // Re-export types and batch hook for consumers
 export type { MessageReaction, UseMessageReactionsOptions };
@@ -50,14 +51,7 @@ export function useMessageReactions(messageId: string, options?: UseMessageReact
   const { data: profile } = useQuery({
     queryKey: ['my-profile-reactions', user?.id],
     queryFn: async () => {
-      if (!user?.id) return null;
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, name')
-        .eq('user_id', user.id)
-        .maybeSingle();
-      if (error) throw error;
-      return data;
+      return user?.id ? queryClient.fetchQuery(perfilDaSessaoQuery(user.id)) : null;
     },
     enabled: !!user?.id,
     staleTime: 5 * 60 * 1000,

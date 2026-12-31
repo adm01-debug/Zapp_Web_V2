@@ -22,6 +22,7 @@ const reduzido = vi.hoisted(() => ({ value: false }));
  * Mesmo padrão do E63/LocationPicker: mantém o framer-motion REAL e substitui só o
  * `useReducedMotion` (o singleton interno da lib não reage a um matchMedia tardio).
  */
+vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => ({ isAdmin: false, isSupervisor: false }) }));
 vi.mock('framer-motion', async (importOriginal) => {
   const actual = await importOriginal<typeof import('framer-motion')>();
   return { ...actual, useReducedMotion: () => reduzido.value };

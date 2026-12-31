@@ -210,7 +210,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 191. [X130](<bota-es-na-campanha-x130.md>) — Botões na campanha · **P2** · IMPLEMENTADO · depende: X063, X064
 192. [X149](<card-fila-por-segmento-x149.md>) — Card "Fila por segmento" · **P2** · ✅ ENTREGUE (reverificado em 02/12/2026) · depende: X058
 193. [X177](<importar-exportar-em-lote-rpc-x177.md>) — Importar/exportar em lote (RPC) · **P2** · ✅ ENTREGUE · depende: X176
-194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · NAO_INICIADO · depende: X177
+194. [X183](<importar-csv-xlsx-txt-e-exportar-x183.md>) — Importar CSV/XLSX/TXT e exportar · **P2** · PARCIAL · depende: X177
 195. [F65](<edge-multiplix-prepare-voice-f65.md>) — Edge multiplix-prepare-voice · **P2** · NAO_INICIADO
 196. [F77](<blocos-de-voz-ia-gravaa-a-o-arquivo-f77.md>) — Blocos de voz IA / gravação / arquivo · **P2** · NAO_INICIADO · depende: F65
 197. [F85](<registrar-envio-como-interaa-a-o-no-singu-f85.md>) — Registrar envio como interação no Singu · **P2** · NAO_INICIADO
@@ -891,7 +891,7 @@ Ordem: **prioridade (P0→P3)** e depois **estado** (não iniciado → bloqueado
 869. [C100-94](<sea-a-o-contatos-no-claude-md-c10094.md>) — Seção "Contatos" no CLAUDE.md · **P3** · ✅ ENTREGUE
 870. [CT-004](<fixtures-singu-cana-nicas-ct004.md>) — Fixtures Singu canônicas · **P3** · PARCIAL
 871. [CT-011](<busca-na-1a-letra-com-destaque-ct011.md>) — Busca na 1ª letra com destaque · **P3** · PARCIAL
-872. [CT-018](<filtros-salvos-renomear-atualizar-padra-o-ct018.md>) — Filtros salvos (renomear/atualizar/padrão) · **P3** · PARCIAL
+872. [CT-018](<filtros-salvos-renomear-atualizar-padra-o-ct018.md>) — Filtros salvos (renomear/atualizar/padrão) · **P3** · IMPLEMENTADO
 873. [CT-020](<abas-por-tipo-lega-veis-no-celular-ct020.md>) — Abas por tipo legíveis no celular · **P3** · ENTREGUE
 874. [CT-025](<contagem-exata-ana-ncio-por-leitor-de-tela-ct025.md>) — Contagem exata + anúncio por leitor de tela · **P3** · ENTREGUE (card, 10/12/2026)
 875. [CT-034](<perfil-singu-na-ficha-ct034.md>) — Perfil Singu na ficha · **P3** · PARCIAL

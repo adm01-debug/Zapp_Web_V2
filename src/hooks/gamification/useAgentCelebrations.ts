@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { uniqueRealtimeTopic } from '@/lib/realtimeTopic';
 import { getLogger } from '@/lib/logger';
+import { perfilDaSessaoQuery } from '@/lib/sessaoDoUsuario';
+import { lerAgentStats } from './lerAgentStats';
 import type { Achievement, AgentStats } from './types';
 
 /**
@@ -64,6 +66,7 @@ export function useAgentCelebrations(
   options: UseAgentCelebrationsOptions = {},
 ): UseAgentCelebrationsResult {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const enabled = options.enabled ?? true;
   const profileIdExplicito = options.profileId ?? null;
 
@@ -72,13 +75,7 @@ export function useAgentCelebrations(
     queryKey: ['user-profile', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id')
-        .eq('user_id', user.id)
-        .maybeSingle();
-      if (error) throw error;
-      return data as { id: string } | null;
+      return queryClient.fetchQuery(perfilDaSessaoQuery(user.id));
     },
     enabled: enabled && !!user?.id && !profileIdExplicito,
   });
@@ -180,7 +177,7 @@ export function useAgentCelebrations(
           .eq('profile_id', profileId)
           .order('earned_at', { ascending: false })
           .limit(JANELA_CONQUISTAS),
-        supabase.from('agent_stats').select('*').eq('profile_id', profileId).maybeSingle(),
+        lerAgentStats(profileId),
       ]);
       if (!vivo) return;
       if (conquistas.error) log.warn('Falha ao carregar conquistas do perfil', conquistas.error);

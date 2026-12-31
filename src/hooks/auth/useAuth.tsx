@@ -10,6 +10,7 @@ import { clearEmailDraftSessions } from '@/lib/emailDraftSession';
 import { clearInboxDraftSessions } from '@/lib/inboxDraftSession';
 import { clearTeamChatDraftSessions } from '@/lib/teamChatDraftSession';
 import { offlineSendQueue } from '@/lib/offlineQueue';
+import { limparUrlsAssinadas } from '@/lib/storageSignedUrlBatch';
 
 interface AuthContextType {
   user: User | null;
@@ -37,6 +38,7 @@ async function esvaziarFilaDeEnvioOffline(): Promise<void> {
  */
 function limparDadosLocaisDoUsuario(): void {
   clearOfflineCache();
+  limparUrlsAssinadas();
   clearEmailDraftSessions();
   // SEC-FRONTEND-03: o rascunho de conversa do Inbox também é do usuário que
   // saiu — nenhum texto dele pode esperar o próximo login na mesma máquina.

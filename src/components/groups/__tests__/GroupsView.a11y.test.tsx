@@ -39,6 +39,7 @@ const mockData = vi.hoisted(() => ({
 
 // Mock por TABELA (não por ordem de chamada): refetch/realtime repetem a mesma
 // resposta, então a grade nunca some no meio do teste.
+vi.mock('@/hooks/system/useUserRole', () => ({ useUserRole: () => ({ isAdmin: false, isSupervisor: false }) }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => ({

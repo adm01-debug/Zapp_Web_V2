@@ -67,7 +67,11 @@ export function parseSuppressionFile(texto: string): SuppressionImportRow[] {
   // O Excel pt-BR exporta `;`. Um arquivo com vírgula e sem `;` é o formato
   // americano — usar o separador errado deixaria a planilha inteira numa coluna só.
   const sep = limpo.includes(';') || !limpo.includes(',') ? ';' : ',';
-  const { records } = parseCsvRecords(limpo, sep);
+  return parseSuppressionRecords(parseCsvRecords(limpo, sep).records);
+}
+
+/** As mesmas regras para linhas já separadas em células (CSV ou primeira aba do .xlsx). */
+export function parseSuppressionRecords(records: readonly string[][]): SuppressionImportRow[] {
   if (records.length === 0) return [];
 
   const cabecalho = records[0].map((c) => c.toLowerCase().trim());

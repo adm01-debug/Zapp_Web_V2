@@ -8,6 +8,8 @@
  * só com dígitos, origem `list`, motivo do catálogo e autor do perfil. O export
  * confere as linhas entregues ao gerador do CSV.
  */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -150,5 +152,78 @@ describe('ZAPP-07 — a lista de supressão nao sai do sistema', () => {
     // A importaão continua disponível; a exportaão da lista foi removida.
     expect(await screen.findByRole('button', { name: /Importar lista/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Exportar lista/i })).toBeNull();
+  });
+});
+
+describe('E53 — importar lista de supressão', () => {
+  it('mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo', async () => {
+    // "Já na lista" precisa conhecer a lista carregada: o número já está suprimido.
+    h.rows = [linhaRpc({ id: 'bl-1', phone: '5511987654321' })];
+    renderView();
+    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
+
+    const dialog = await screen.findByRole('dialog');
+
+    const csv = [
+      'telefone;observacao',
+      '5511911112222;pediu na conversa',
+      '11987654321;já suprimida',
+      '123;inválido',
+      '5511911112222;repetida no arquivo',
+    ].join('\n');
+
+    const input = within(dialog).getByLabelText('Arquivo Excel, CSV ou TXT da lista de supressão');
+    fireEvent.change(input, { target: { files: [arquivo(csv)] } });
+
+    await waitFor(() => expect(within(dialog).getByText('Entram')).toBeTruthy());
+    const cartoes = ['Entram', 'Já na lista', 'Inválidas'].map((rotulo) =>
+      within(dialog).getByText(rotulo).parentElement?.textContent ?? '',
+    );
+    // 1 entra; 2 ficam de fora por já estarem na lista (uma delas repetida no
+    // próprio arquivo); 1 é inválida.
+    expect(cartoes[0]).toContain('1');
+    expect(cartoes[1]).toContain('2');
+    expect(cartoes[2]).toContain('1');
+
+    fireEvent.click(within(dialog).getByRole('button', { name: /^Importar/ }));
+
+    await waitFor(() => expect(h.inserts).toHaveLength(1));
+    expect(h.inserts[0]).toEqual([
+      {
+        phone: '5511911112222',
+        contact_id: null,
+        reason: 'Opt-out solicitado',
+        blocked_by: 'profile-1',
+        origin: 'list',
+        reason_code: 'opt_out',
+      },
+    ]);
+    await waitFor(() => expect(screen.getByText(/1 contato\(s\) adicionado\(s\)/i)).toBeTruthy());
+  });
+
+  it('X183 — importa a planilha do Excel, escolhida ou arrastada, pela mesma gravação', async () => {
+    renderView();
+    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
+    const dialog = await screen.findByRole('dialog');
+    const planilha = readFileSync(resolve(__dirname, '../suppression/__tests__/fixtures/opt-outs.xlsx'));
+    const file = new File([new Uint8Array(planilha)], 'Opt-outs.XLSX');
+    fireEvent.drop(within(dialog).getByRole('button', { name: /Escolher a planilha ou arraste/ }), {
+      dataTransfer: { files: [file] },
+    });
+    fireEvent.click(await within(dialog).findByRole('button', { name: 'Importar 2' }));
+    await waitFor(() => expect(h.inserts).toHaveLength(1));
+    expect(h.inserts[0]).toMatchObject([{ phone: '5511912345678' }, { phone: '5521987654321' }]);
+  });
+
+  it('recusa formato desconhecido e planilha ilegível antes de qualquer gravação', async () => {
+    renderView();
+    fireEvent.click(screen.getByRole('button', { name: /Importar lista/i }));
+    const dialog = await screen.findByRole('dialog');
+    const input = within(dialog).getByLabelText('Arquivo Excel, CSV ou TXT da lista de supressão');
+    fireEvent.change(input, { target: { files: [new File(['x'], 'lista.pdf')] } });
+    await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toContain('.xlsx, .csv ou .txt'));
+    fireEvent.change(input, { target: { files: [new File(['x'], 'lista.xlsx')] } });
+    await waitFor(() => expect(within(dialog).getByRole('alert').textContent).toContain('Não foi possível ler a planilha'));
+    expect(h.inserts).toHaveLength(0);
   });
 });

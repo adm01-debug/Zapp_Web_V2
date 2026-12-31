@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { lerPerfilDaSessao } from '@/lib/sessaoDoUsuario';
 
 const SIGNATURE_ENABLED_KEY = 'chat_signature_enabled';
 
@@ -37,11 +37,7 @@ export function useMessageSignature() {
   useEffect(() => {
     if (!user || !mountedRef.current) return;
     const fetchName = async () => {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('name, job_title')
-        .eq('user_id', user.id)
-        .maybeSingle();
+      const profile = await lerPerfilDaSessao(user.id);
       if (!mountedRef.current) return;
       if (profile?.name) {
         const firstName = profile.name.split(' ')[0];

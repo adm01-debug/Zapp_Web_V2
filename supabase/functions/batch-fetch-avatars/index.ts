@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import { evoFetch, extractAvatarUrl } from '../_shared/evolution-send.ts';
 import { avatarObjectPath } from '../_shared/evolution-helpers.ts';
+import { resolveInstanceToken } from '../_shared/evolution-instance-token.ts';
 import { errorResponse, jsonResponse, requireEnv, checkRateLimit, getClientIP } from "../_shared/validation.ts";
 import { authorizeCronOrUser, forbiddenResponse, unauthorizedResponse } from '../_shared/cron-secret-auth.ts';
 import { bootEdge, type EdgeInjected } from '../_shared/edge-boot.ts';
@@ -102,7 +103,8 @@ export async function handleBatchFetchAvatars(
           const baseUrl = evolutionUrl.replace(/\/+$/, '');
           const resp = await evoFetch(baseUrl, evolutionKey,
             `/chat/fetchProfilePictureUrl/${instanceId}`, { number: contact.phone },
-            (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(5000) }));
+            (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(5000) }),
+            'POST', undefined, (await resolveInstanceToken(supabase, instanceId)) ?? undefined);
           if (!resp.ok) { failed++; await markAttempted(); return; }
           const result = await resp.json();
           const picUrl = extractAvatarUrl(result);
