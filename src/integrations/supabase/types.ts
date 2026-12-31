@@ -17239,6 +17239,14 @@ export type Database = {
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_or_supervisor: { Args: { _user_id: string }; Returns: boolean }
+      is_department_manager: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      is_department_manager_or_admin: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
       is_contact_visible_to_user: {
         Args: { _contact_id: string; _user_id: string }
         Returns: boolean
