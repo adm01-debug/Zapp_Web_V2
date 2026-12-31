@@ -35,6 +35,7 @@ const ISENTAS: Record<string, string> = {
   'talkx-scheduler': SEM_CORPO,
   'talkx-storage-purge': SEM_CORPO,
   'tarefas-api': KIT_TAREFAS,
+  'aviso-sistema': KIT_TAREFAS,
   'tarefas-inbox': KIT_TAREFAS,
 };
 
