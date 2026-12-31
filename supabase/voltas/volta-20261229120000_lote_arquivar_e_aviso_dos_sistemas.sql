@@ -23,7 +23,7 @@ DROP FUNCTION IF EXISTS public.set_department_active(uuid, boolean);
 -- ---------------------------------------------------------------------------
 DROP TRIGGER IF EXISTS contact_notes_marca_arquivamento ON public.contact_notes;
 DROP FUNCTION IF EXISTS public.contact_notes_marca_arquivamento();
-GRANT DELETE ON public.contact_notes TO authenticated;
+-- GRANT DELETE de contact_notes NAO volta: ninguem apaga tabela nenhuma, regra do dono (31/12).
 
 -- ---------------------------------------------------------------------------
 -- 3. Base de conhecimento volta a poder ser apagada
@@ -37,7 +37,7 @@ DROP FUNCTION IF EXISTS public.knowledge_base_marca_arquivamento();
 -- ---------------------------------------------------------------------------
 DROP TRIGGER IF EXISTS whatsapp_connections_marca_remocao ON public.whatsapp_connections;
 DROP FUNCTION IF EXISTS public.whatsapp_connections_marca_remocao();
-GRANT DELETE ON public.whatsapp_connections TO authenticated;
+-- GRANT DELETE de whatsapp_connections NAO volta: ninguem apaga tabela nenhuma, regra do dono (31/12).
 DROP POLICY IF EXISTS "Admins can delete connections" ON public.whatsapp_connections;
 CREATE POLICY "Admins can delete connections" ON public.whatsapp_connections
   FOR DELETE TO authenticated USING (public.is_admin(auth.uid()));
