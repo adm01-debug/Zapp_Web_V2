@@ -231,6 +231,7 @@ messages_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| historico_distribui_ao_voltar | AFTER | INSERT | ROW | enabled | public.historico_distribui_ao_voltar |
 | trg_cliente_respondeu_outbox | AFTER | INSERT | ROW | enabled | public.cliente_respondeu_outbox_enfileirar |
 | trg_confere_endereco_de_anexo | BEFORE | INSERT | ROW | enabled | public.confere_endereco_de_anexo |
 | trg_conversation_reopen_on_inbound | AFTER | INSERT | ROW | enabled | public.handle_inbound_message_reopen |

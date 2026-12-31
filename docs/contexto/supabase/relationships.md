@@ -148,6 +148,9 @@
 | public.goals_configuration_history | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.goals_configurations | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.goals_configurations | queue_id | public.queues | id | CASCADE | NO ACTION |
+| public.historico_conversas | carga_id | public.historico_cargas | id | NO ACTION | NO ACTION |
+| public.historico_conversas | contact_id | public.contacts | id | RESTRICT | NO ACTION |
+| public.historico_conversas | whatsapp_group_id | public.whatsapp_groups | id | RESTRICT | NO ACTION |
 | public.instance_pauses | investigated_by | public.profiles | id | SET NULL | NO ACTION |
 | public.instance_pauses | paused_by | public.profiles | id | SET NULL | NO ACTION |
 | public.instance_pauses | resumed_by | public.profiles | id | SET NULL | NO ACTION |
@@ -155,6 +158,9 @@
 | public.knowledge_base_articles | created_by | public.profiles | id | SET NULL | NO ACTION |
 | public.knowledge_base_chunks | article_id | public.knowledge_base_articles | id | CASCADE | NO ACTION |
 | public.knowledge_base_files | article_id | public.knowledge_base_articles | id | CASCADE | NO ACTION |
+| public.mensagens_historico | arquivo_sha256 | public.historico_arquivos | sha256 | RESTRICT | NO ACTION |
+| public.mensagens_historico | carga_id | public.historico_cargas | id | NO ACTION | NO ACTION |
+| public.mensagens_historico | conversa_id | public.historico_conversas | id | RESTRICT | NO ACTION |
 | public.message_attempts | message_id | public.messages | id | CASCADE | NO ACTION |
 | public.message_favorites | message_id | public.messages | id | CASCADE | NO ACTION |
 | public.message_favorites | user_id | auth.users | id | CASCADE | NO ACTION |

@@ -66,6 +66,7 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.historico_conversas | historico_conversas_whatsapp_group_id_fkey | whatsapp_group_id | RESTRICT |
 | public.messages | messages_whatsapp_group_id_fkey | whatsapp_group_id | SET NULL |
 
 

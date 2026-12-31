@@ -415,6 +415,13 @@ Uso e tamanho em `stats.md`.
 | public.goals_configurations | goals_configurations_queue_id_goal_type_key | btree | queue_id, goal_type | sim | sim |  |
 | public.goals_configurations | idx_goals_configurations_profile_id | btree | profile_id | não | sim |  |
 | public.goals_configurations | idx_goals_configurations_queue_id | btree | queue_id | não | sim |  |
+| public.historico_arquivos | historico_arquivos_caminho_key | btree | caminho | sim | sim |  |
+| public.historico_arquivos | historico_arquivos_pkey | btree | sha256 | sim | sim |  |
+| public.historico_cargas | historico_cargas_pkey | btree | id | sim | sim |  |
+| public.historico_conversas | historico_conversas_carga_idx | btree | carga_id | não | sim |  |
+| public.historico_conversas | historico_conversas_contato_idx | btree | contact_id | não | sim |  |
+| public.historico_conversas | historico_conversas_grupo_idx | btree | whatsapp_group_id | não | sim | `(whatsapp_group_id IS NOT NULL)` |
+| public.historico_conversas | historico_conversas_pkey | btree | id | sim | sim |  |
 | public.instance_pauses | idx_instance_pauses_investigated_by | btree | investigated_by | não | sim |  |
 | public.instance_pauses | idx_instance_pauses_paused_by | btree | paused_by | não | sim |  |
 | public.instance_pauses | idx_instance_pauses_resumed_by | btree | resumed_by | não | sim |  |
@@ -438,6 +445,13 @@ Uso e tamanho em `stats.md`.
 | public.login_attempts | idx_login_attempts_locked | btree | locked_until | não | sim | `(locked_until IS NOT NULL)` |
 | public.login_attempts | login_attempts_email_key | btree | email | sim | sim |  |
 | public.login_attempts | login_attempts_pkey | btree | id | sim | sim |  |
+| public.mensagens_historico | mensagens_historico_arquivo_idx | btree | arquivo_sha256 | não | sim | `(arquivo_sha256 IS NOT NULL)` |
+| public.mensagens_historico | mensagens_historico_carga_idx | btree | carga_id | não | sim |  |
+| public.mensagens_historico | mensagens_historico_data_idx | btree | criada_em, id | não | sim |  |
+| public.mensagens_historico | mensagens_historico_linha_idx | btree | conversa_id, criada_em, ordem | não | sim |  |
+| public.mensagens_historico | mensagens_historico_pkey | btree | id | sim | sim |  |
+| public.mensagens_historico | mensagens_historico_texto_idx | gin | conteudo | não | sim |  |
+| public.mensagens_historico | mensagens_historico_tipo_idx | btree | tipo, criada_em | não | sim |  |
 | public.message_attempts | message_attempts_message_created_idx | btree | message_id, created_at | não | sim |  |
 | public.message_attempts | message_attempts_pkey | btree | id | sim | sim |  |
 | public.message_attempts | message_attempts_unique | btree | message_id, attempt_no, outcome | sim | sim |  |

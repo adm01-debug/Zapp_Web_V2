@@ -7,6 +7,10 @@ AS $function$
 DECLARE
   assigned_agent_id UUID;
 BEGIN
+  -- Contato criado pela carga do histórico entra sem dono (decisão do dono, 30/12/2026).
+  IF NEW.lead_origin = 'whaticket_historico' AND public.is_privileged_contact_caller() THEN
+    RETURN NEW;
+  END IF;
   -- Find the first matching active rule for the connection
   SELECT agent_id INTO assigned_agent_id
   FROM public.client_wallet_rules

@@ -189,6 +189,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 | public.email_threads | email_threads_contact_id_fkey | contact_id | SET NULL |
 | public.favorite_contacts | favorite_contacts_contact_id_fkey | contact_id | CASCADE |
 | public.followup_executions | followup_executions_contact_id_fkey | contact_id | NO ACTION |
+| public.historico_conversas | historico_conversas_contact_id_fkey | contact_id | RESTRICT |
 | public.message_pins | message_pins_contact_id_fkey | contact_id | CASCADE |
 | public.message_reactions | message_reactions_contact_id_fkey | contact_id | CASCADE |
 | public.messages | messages_contact_id_fkey | contact_id | CASCADE |
@@ -278,6 +279,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| contacts_historico_nao_anonimiza | BEFORE | UPDATE | ROW | enabled | public.historico_contato_nao_anonimiza |
 | copilot_sessao_segue_atendente_trig | AFTER | UPDATE | ROW | enabled | public.copilot_sessao_segue_atendente |
 | on_contact_created_auto_assign | BEFORE | INSERT | ROW | enabled | public.auto_assign_contact |
 | on_contact_queue_auto_assign | BEFORE | INSERT | ROW | enabled | public.auto_assign_to_queue_agent |

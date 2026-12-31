@@ -7,6 +7,10 @@ AS $function$
 DECLARE
   v_default_queue uuid;
 BEGIN
+  -- Contato criado pela carga do histórico entra sem dono (decisão do dono, 30/12/2026).
+  IF NEW.lead_origin = 'whaticket_historico' AND public.is_privileged_contact_caller() THEN
+    RETURN NEW;
+  END IF;
   IF NEW.queue_id IS NULL AND NEW.assigned_to IS NULL THEN
     SELECT id INTO v_default_queue
     FROM public.queues

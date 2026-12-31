@@ -626,6 +626,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | avatars authenticated read | SELECT | PERMISSIVE | authenticated | `(bucket_id = 'avatars'::text)` |  |
 | storage.objects | avatars owner insert | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'avatars'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin(auth.uid())))` |
 | storage.objects | avatars owner update | UPDATE | PERMISSIVE | authenticated | `((bucket_id = 'avatars'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin(auth.uid())))` | `((bucket_id = 'avatars'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin(auth.uid())))` |
+| storage.objects | historico_whaticket_le_quem_ve_a_conversa | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'whaticket-historico'::text) AND historico_pode_abrir_arquivo(name))` |  |
 | storage.objects | talkx_media_delete | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))` |  |
 | storage.objects | talkx_media_delete_proprio_ou_admin | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'talkx-media'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin_or_supervisor(auth.uid())))` |  |
 | storage.objects | talkx_media_insert | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'talkx-media'::text) AND ((storage.foldername(name))[1] = (talkx_current_profile_id())::text))` |

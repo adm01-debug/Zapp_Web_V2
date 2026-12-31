@@ -18857,6 +18857,279 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sha256",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "caminho",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bytes",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mimetype",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "text"
+      },
+      {
+        "comment": "Preenchido só depois de o arquivo estar no Storage com tamanho conferido.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "enviado_em",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "historico_cargas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'whaticket'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "historico_cargas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "descricao",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "historico_cargas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "iniciada_em",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "historico_cargas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_em",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "historico_cargas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "relatorio",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "historico_cargas",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "telefone",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "grupo",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "whatsapp_group_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "situacao",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "primeira_mensagem",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "carga_id",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -19738,6 +20011,253 @@
         "schema": "public",
         "table": "login_attempts",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conversa_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atendimento_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criada_em",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ordem",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "autor",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atendente_codigo",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atendente_nome",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_origem",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conteudo",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_sha256",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aviso",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nota_interna",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "apagada",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "possivel_repetida",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "boolean"
+      },
+      {
+        "comment": "Preenchido quando a mensagem já estava no Zapp: a tela mostra a de public.messages e, se ela for apagada ou expurgada por prazo, volta a mostrar esta.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "message_id",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "carga_id",
+        "nullable": false,
+        "position": 19,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -50427,6 +50947,253 @@
       },
       {
         "columns": [
+          "bytes"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (bytes > 0)",
+        "name": "historico_arquivos_bytes_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "caminho"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (caminho)",
+        "name": "historico_arquivos_caminho_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "sha256"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (sha256)",
+        "name": "historico_arquivos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "sha256"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (sha256 ~ '^[0-9a-f]{64}$'::text)",
+        "name": "historico_arquivos_sha256_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_arquivos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem = 'whaticket'::text)",
+        "name": "historico_cargas_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_cargas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "historico_cargas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_cargas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "carga_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (carga_id) REFERENCES historico_cargas(id)",
+        "name": "historico_conversas_carga_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "historico_cargas",
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "situacao",
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (situacao <> 'pendente'::text OR motivo IS NOT NULL)",
+        "name": "historico_conversas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "situacao",
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((situacao <> ALL (ARRAY['existente'::text, 'criado'::text])) OR contact_id IS NOT NULL)",
+        "name": "historico_conversas_check1",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id",
+          "whatsapp_group_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (NOT (contact_id IS NOT NULL AND whatsapp_group_id IS NOT NULL))",
+        "name": "historico_conversas_check2",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE RESTRICT",
+        "name": "historico_conversas_contact_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "historico_conversas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "situacao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (situacao = ANY (ARRAY['existente'::text, 'criado'::text, 'grupo'::text, 'pendente'::text]))",
+        "name": "historico_conversas_situacao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "whatsapp_group_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (whatsapp_group_id) REFERENCES whatsapp_groups(id) ON DELETE RESTRICT",
+        "name": "historico_conversas_whatsapp_group_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "whatsapp_groups",
+        "schema": "public",
+        "table": "historico_conversas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "auto",
           "paused_by"
         ],
@@ -50884,6 +51651,149 @@
         "schema": "public",
         "table": "login_attempts",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "arquivo_sha256"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (arquivo_sha256) REFERENCES historico_arquivos(sha256) ON DELETE RESTRICT",
+        "name": "mensagens_historico_arquivo_sha256_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "sha256"
+        ],
+        "ref_schema": "public",
+        "ref_table": "historico_arquivos",
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "autor"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (autor = ANY (ARRAY['cliente'::text, 'atendente'::text]))",
+        "name": "mensagens_historico_autor_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "carga_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (carga_id) REFERENCES historico_cargas(id)",
+        "name": "mensagens_historico_carga_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "historico_cargas",
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "message_id",
+          "possivel_repetida"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (NOT (message_id IS NOT NULL AND possivel_repetida))",
+        "name": "mensagens_historico_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "conversa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (conversa_id) REFERENCES historico_conversas(id) ON DELETE RESTRICT",
+        "name": "mensagens_historico_conversa_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "historico_conversas",
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "ordem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (ordem >= 0)",
+        "name": "mensagens_historico_ordem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "mensagens_historico_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'contact'::text, 'indisponivel'::text]))",
+        "name": "mensagens_historico_tipo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "mensagens_historico",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -64150,7 +65060,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f395db32ba812f7f",
+        "definition_sha": "269b8322a733e324",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -64203,7 +65113,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "f724778ccdd13348",
+        "definition_sha": "dfc1126d76dc0fc4",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -71701,6 +72611,7 @@
             "public.get_connection_instance",
             "public.get_connection_qr_code",
             "public.guard_talkx_template_update",
+            "public.historico_buscar",
             "public.hold_conversation",
             "public.inbox_unread_total",
             "public.is_contact_visible_to_user",
@@ -72371,6 +73282,7 @@
             "public.contacts_trash",
             "public.delete_contact",
             "public.delete_contacts",
+            "public.historico_buscar",
             "public.inbox_unread_total",
             "public.is_contact_visible_to_user",
             "public.mark_first_response",
@@ -73609,6 +74521,346 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_contact_id uuid, p_antes_de timestamp with time zone, p_antes_id uuid, p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "aab38b3a5486beab",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_arquivos_do_contato",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, criada_em timestamp with time zone, autor text, atendente_nome text, tipo text, conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_termo text, p_tipo text, p_so_links boolean, p_desde timestamp with time zone, p_tags text[], p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions, pg_temp",
+          "plan_cache_mode=force_custom_plan"
+        ],
+        "definition": null,
+        "definition_sha": "b7a585697eb263af",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_buscar",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, contact_id uuid, contato_nome text, tipo text, conteudo text, criada_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_contact_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "3601bffc9c8f9772",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_contar_arquivos",
+        "owner": "postgres",
+        "returns": "TABLE(tipo text, total bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contacts.contacts_historico_nao_anonimiza"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "54a89681d4d227ca",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_contato_nao_anonimiza",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid, p_antes_de timestamp with time zone, p_antes_ordem integer, p_antes_id uuid, p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "335d5cd61ba9b9e0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_da_conversa",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, criada_em timestamp with time zone, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text, conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean, apagada boolean, possivel_repetida boolean, dados jsonb)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.messages.historico_distribui_ao_voltar"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "c05a71a805bf6706",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_distribui_ao_voltar",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_carga uuid, p_arquivos jsonb, p_mensagens jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/whaticket/carregar.py",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "99bcba65ce864e5d",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_gravar_lote",
+        "owner": "postgres",
+        "returns": "TABLE(gravadas integer, ja_existiam integer)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_carga uuid, p_conexao uuid, p_conversas jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/whaticket/carregar.py",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "590ce0db545acaf5",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_ligar_conversas",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, contact_id uuid, situacao text, motivo text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.historico_arquivos.historico_arquivos_protegida",
+            "public.historico_conversas.historico_conversas_protegida",
+            "public.mensagens_historico.mensagens_historico_protegida",
+            "public.mensagens_historico.mensagens_historico_sem_truncate"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5d9da1853d3fa95e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_nao_se_apaga",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_caminho text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "3c1208553ade468e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "historico_pode_abrir_arquivo",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_contact_id uuid, p_minutes integer",
         "callers": {
           "code": [
@@ -74404,6 +75656,8 @@
             "public.get_profile_role_for_check",
             "public.get_send_metrics",
             "public.grant_agent_achievement",
+            "public.historico_buscar",
+            "public.historico_pode_abrir_arquivo",
             "public.inbox_unread_total",
             "public.increment_agent_messages",
             "public.increment_agent_resolutions",
@@ -74708,6 +75962,10 @@
             "public.get_conversation_tab_counts",
             "public.get_inbox_contact_summaries",
             "public.get_last_message_dates",
+            "public.historico_arquivos_do_contato",
+            "public.historico_contar_arquivos",
+            "public.historico_da_conversa",
+            "public.historico_pode_abrir_arquivo",
             "public.hold_conversation",
             "public.inbox_wait_summary",
             "public.list_message_attempts",
@@ -74992,6 +76250,8 @@
           "code_total_files": 8,
           "cron": [],
           "db": [
+            "public.auto_assign_contact",
+            "public.auto_assign_to_queue_agent",
             "public.lgpd_purge_por_prazo",
             "public.notify_due_tasks",
             "public.require_contact_edit_permission",
@@ -75439,7 +76699,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "2f05bf0b897b5180",
+        "definition_sha": "0423e781ac4e0db0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -78139,6 +79399,7 @@
           "code_total_files": 4,
           "cron": [],
           "db": [
+            "public.historico_ligar_conversas",
             "public.ingest_inbound_message"
           ],
           "triggers": [],
@@ -78909,6 +80170,7 @@
           "cron": [],
           "db": [
             "public.auto_assign_to_queue_agent",
+            "public.historico_distribui_ao_voltar",
             "public.queue_overflow_rewrite"
           ],
           "triggers": [],
@@ -99259,6 +100521,104 @@
       },
       {
         "columns": [
+          "caminho"
+        ],
+        "definition": "CREATE UNIQUE INDEX historico_arquivos_caminho_key ON public.historico_arquivos USING btree (caminho)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_arquivos_caminho_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_arquivos"
+      },
+      {
+        "columns": [
+          "sha256"
+        ],
+        "definition": "CREATE UNIQUE INDEX historico_arquivos_pkey ON public.historico_arquivos USING btree (sha256)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_arquivos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_arquivos"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX historico_cargas_pkey ON public.historico_cargas USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_cargas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_cargas"
+      },
+      {
+        "columns": [
+          "carga_id"
+        ],
+        "definition": "CREATE INDEX historico_conversas_carga_idx ON public.historico_conversas USING btree (carga_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_conversas_carga_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_conversas"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE INDEX historico_conversas_contato_idx ON public.historico_conversas USING btree (contact_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_conversas_contato_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_conversas"
+      },
+      {
+        "columns": [
+          "whatsapp_group_id"
+        ],
+        "definition": "CREATE INDEX historico_conversas_grupo_idx ON public.historico_conversas USING btree (whatsapp_group_id) WHERE (whatsapp_group_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_conversas_grupo_idx",
+        "predicate": "(whatsapp_group_id IS NOT NULL)",
+        "schema": "public",
+        "table": "historico_conversas"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX historico_conversas_pkey ON public.historico_conversas USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_conversas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_conversas"
+      },
+      {
+        "columns": [
           "investigated_by"
         ],
         "definition": "CREATE INDEX idx_instance_pauses_investigated_by ON public.instance_pauses USING btree (investigated_by)",
@@ -99579,6 +100939,108 @@
         "predicate": null,
         "schema": "public",
         "table": "login_attempts"
+      },
+      {
+        "columns": [
+          "arquivo_sha256"
+        ],
+        "definition": "CREATE INDEX mensagens_historico_arquivo_idx ON public.mensagens_historico USING btree (arquivo_sha256) WHERE (arquivo_sha256 IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "mensagens_historico_arquivo_idx",
+        "predicate": "(arquivo_sha256 IS NOT NULL)",
+        "schema": "public",
+        "table": "mensagens_historico"
+      },
+      {
+        "columns": [
+          "carga_id"
+        ],
+        "definition": "CREATE INDEX mensagens_historico_carga_idx ON public.mensagens_historico USING btree (carga_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "mensagens_historico_carga_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "mensagens_historico"
+      },
+      {
+        "columns": [
+          "criada_em",
+          "id"
+        ],
+        "definition": "CREATE INDEX mensagens_historico_data_idx ON public.mensagens_historico USING btree (criada_em DESC, id DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "mensagens_historico_data_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "mensagens_historico"
+      },
+      {
+        "columns": [
+          "conversa_id",
+          "criada_em",
+          "ordem"
+        ],
+        "definition": "CREATE INDEX mensagens_historico_linha_idx ON public.mensagens_historico USING btree (conversa_id, criada_em DESC, ordem DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "mensagens_historico_linha_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "mensagens_historico"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX mensagens_historico_pkey ON public.mensagens_historico USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "mensagens_historico_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "mensagens_historico"
+      },
+      {
+        "columns": [
+          "conteudo"
+        ],
+        "definition": "CREATE INDEX mensagens_historico_texto_idx ON public.mensagens_historico USING gin (conteudo extensions.gin_trgm_ops)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "gin",
+        "name": "mensagens_historico_texto_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "mensagens_historico"
+      },
+      {
+        "columns": [
+          "tipo",
+          "criada_em"
+        ],
+        "definition": "CREATE INDEX mensagens_historico_tipo_idx ON public.mensagens_historico USING btree (tipo, criada_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "mensagens_historico_tipo_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "mensagens_historico"
       },
       {
         "columns": [
@@ -107072,7 +108534,31 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.historico_arquivos",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.historico_cargas",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.historico_conversas",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.link_preview_cache",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.mensagens_historico",
         "severity": "MÉDIA"
       },
       {
@@ -115667,6 +117153,12 @@
         "statements": 11,
         "statements_sha": "0887097ac6f38c4e",
         "version": "20261229111500"
+      },
+      {
+        "name": "historico_whaticket",
+        "statements": 50,
+        "statements_sha": "e80a25708a655a3d",
+        "version": "20261230200000"
       }
     ],
     "policies": [
@@ -123124,6 +124616,18 @@
         "with_check": "((bucket_id = 'avatars'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin(auth.uid())))"
       },
       {
+        "cmd": "SELECT",
+        "name": "historico_whaticket_le_quem_ve_a_conversa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'whaticket-historico'::text) AND historico_pode_abrir_arquivo(name))",
+        "with_check": null
+      },
+      {
         "cmd": "DELETE",
         "name": "talkx_media_delete",
         "permissive": "PERMISSIVE",
@@ -125843,6 +127347,51 @@
         "schema": "public"
       },
       {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "historico_arquivos",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Cada execução da carga do histórico; permite conferir e localizar o que entrou em cada uma.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "historico_cargas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "historico_conversas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.instance_pauses (tabela). RLS habilitada: t; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]\n2 instance text NOT NULL — Identificador da conexao de WhatsApp (public.whatsapp_connections.instance_id).\n3 paused_until timestamp with time zone NOT NULL\n4 reason text NOT NULL\n5 paused_by uuid NULLABLE\n6 auto boolean NOT NULL [DEFAULT/EXPRESSION DEFINED]\n7 resumed_at timestamp with time zone NULLABLE\n8 resumed_by uuid NULLABLE\n9 created_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\n10 investigated_at timestamp with time zone NULLABLE\n11 investigated_by uuid NULLABLE\n12 investigation_notes text NULLABLE\nConstraints:\ninstance_pauses_autor_obrigatorio: CHECK (auto OR paused_by IS NOT NULL)\ninstance_pauses_investigacao_completa: CHECK (investigated_by IS NULL OR investigated_at IS NOT NULL)\ninstance_pauses_notas_sem_html: CHECK (investigation_notes IS NULL OR investigation_notes !~ '[<>]'::text)\ninstance_pauses_notas_tamanho: CHECK (investigation_notes IS NULL OR char_length(investigation_notes) <= 1000)\ninstance_pauses_reason_nao_vazio: CHECK (btrim(reason) <> ''::text)\ninstance_pauses_resume_consistente: CHECK (resumed_at IS NOT NULL OR resumed_by IS NULL)\ninstance_pauses_investigated_by_fkey: FOREIGN KEY (investigated_by) REFERENCES profiles(id) ON DELETE SET NULL\ninstance_pauses_paused_by_fkey: FOREIGN KEY (paused_by) REFERENCES profiles(id) ON DELETE SET NULL\ninstance_pauses_resumed_by_fkey: FOREIGN KEY (resumed_by) REFERENCES profiles(id) ON DELETE SET NULL\ninstance_pauses_pkey: PRIMARY KEY (id)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\ninstance_pauses_select_staff [command=SELECT; roles=authenticated; PERMISSIVE]",
         "from_extension": false,
         "is_partition": false,
@@ -125953,6 +127502,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "login_attempts",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "mensagens_historico",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -128319,6 +129883,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER contacts_historico_nao_anonimiza BEFORE UPDATE OF anonymized_at ON contacts FOR EACH ROW WHEN (new.anonymized_at IS NOT NULL AND old.anonymized_at IS NULL) EXECUTE FUNCTION historico_contato_nao_anonimiza()",
+        "events": "UPDATE",
+        "function": "public.historico_contato_nao_anonimiza",
+        "level": "ROW",
+        "name": "contacts_historico_nao_anonimiza",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contacts",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER copilot_sessao_segue_atendente_trig AFTER UPDATE OF assigned_to ON contacts FOR EACH ROW WHEN (new.assigned_to IS DISTINCT FROM old.assigned_to) EXECUTE FUNCTION copilot_sessao_segue_atendente()",
         "events": "UPDATE",
         "function": "public.copilot_sessao_segue_atendente",
@@ -128935,6 +130510,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER historico_arquivos_protegida BEFORE DELETE ON historico_arquivos FOR EACH ROW EXECUTE FUNCTION historico_nao_se_apaga()",
+        "events": "DELETE",
+        "function": "public.historico_nao_se_apaga",
+        "level": "ROW",
+        "name": "historico_arquivos_protegida",
+        "schema": "public",
+        "status": "enabled",
+        "table": "historico_arquivos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER historico_conversas_protegida BEFORE DELETE ON historico_conversas FOR EACH ROW EXECUTE FUNCTION historico_nao_se_apaga()",
+        "events": "DELETE",
+        "function": "public.historico_nao_se_apaga",
+        "level": "ROW",
+        "name": "historico_conversas_protegida",
+        "schema": "public",
+        "status": "enabled",
+        "table": "historico_conversas",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_kb_articles_updated_at BEFORE UPDATE ON knowledge_base_articles FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -128954,6 +130551,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "link_preview_cache",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER mensagens_historico_protegida BEFORE DELETE OR UPDATE OF id, conversa_id, atendimento_id, criada_em, ordem, autor, tipo, tipo_origem, conteudo, arquivo_sha256, aviso, nota_interna, apagada, dados, carga_id ON mensagens_historico FOR EACH ROW EXECUTE FUNCTION historico_nao_se_apaga()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.historico_nao_se_apaga",
+        "level": "ROW",
+        "name": "mensagens_historico_protegida",
+        "schema": "public",
+        "status": "enabled",
+        "table": "mensagens_historico",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER mensagens_historico_sem_truncate BEFORE TRUNCATE ON mensagens_historico FOR EACH STATEMENT EXECUTE FUNCTION historico_nao_se_apaga()",
+        "events": "TRUNCATE",
+        "function": "public.historico_nao_se_apaga",
+        "level": "STATEMENT",
+        "name": "mensagens_historico_sem_truncate",
+        "schema": "public",
+        "status": "enabled",
+        "table": "mensagens_historico",
         "timing": "BEFORE"
       },
       {
@@ -128988,6 +130607,17 @@
         "status": "enabled",
         "table": "message_templates",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER historico_distribui_ao_voltar AFTER INSERT ON messages FOR EACH ROW WHEN (new.sender = 'contact'::text AND new.contact_id IS NOT NULL) EXECUTE FUNCTION historico_distribui_ao_voltar()",
+        "events": "INSERT",
+        "function": "public.historico_distribui_ao_voltar",
+        "level": "ROW",
+        "name": "historico_distribui_ao_voltar",
+        "schema": "public",
+        "status": "enabled",
+        "table": "messages",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_cliente_respondeu_outbox AFTER INSERT ON messages FOR EACH ROW EXECUTE FUNCTION cliente_respondeu_outbox_enfileirar()",

@@ -72,6 +72,7 @@ BEGIN
       FROM public.contacts AS contact
      WHERE contact.anonymized_at IS NULL
        AND contact.created_at < v_now - make_interval(days => v_days_contacts)
+       AND NOT EXISTS (SELECT 1 FROM public.historico_conversas AS historico WHERE historico.contact_id = contact.id)
        AND NOT EXISTS (
          SELECT 1
            FROM public.messages AS message
