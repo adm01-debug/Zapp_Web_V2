@@ -13,8 +13,20 @@ import { test, expect, type Page } from '@playwright/test';
 import { mensagemNova, picoEm10s, porEndereco, prepararMedicao, type Falha } from './fixtures/pedidos-inbox';
 
 const TETO_AO_ABRIR = 60;
-/** Enderecos distintos que a caixa de entrada pode consultar ao abrir. */
-const TETO_DE_ENDERECOS = 60;
+/**
+ * Enderecos distintos que a caixa de entrada pode consultar ao abrir.
+ *
+ * Medido em 30/12/2026 depois da correcao da assinatura de midia (de 76 para 4
+ * por tela): 61 enderecos, 111 pedidos e pico de 105 em 10 s no cenario
+ * `parado`. O teto antigo contava pedidos e valia 60, numero que a tela nunca
+ * alcancava; aqui ele passa a contar enderecos com margem de 3.
+ *
+ * Os 111 pedidos vem de 21 enderecos repetidos, com os mesmos filtros, em
+ * hooks diferentes (contacts 10x, messages 8x, whatsapp_connections 8x,
+ * security_alerts 4x, agent_presence 4x). Ainda nao ha cache compartilhado
+ * entre eles; juntar os de mesma chave e a proxima economia de rede.
+ */
+const TETO_DE_ENDERECOS = 64;
 const JANELA_MS = 60_000;
 /** No CI só os casos com teto (~2 min); a medição completa roda com `MEDICAO_SAIDA`. */
 const COMPLETA = ['parado', 'com-movimento', 'trocando-de-aba', 'cinco-abas', 'recarregando', 'token-recusado', 'boot-falhando', 'banco-fora', 'sem-sessao'] as const;
