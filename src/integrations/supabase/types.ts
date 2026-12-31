@@ -4904,6 +4904,42 @@ export type Database = {
           },
         ]
       }
+      department_managers: {
+        Row: {
+          created_at: string
+          department_id: string
+          granted_by: string | null
+          profile_id: string
+        }
+        Insert: {
+          created_at?: string
+          department_id: string
+          granted_by?: string | null
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string
+          granted_by?: string | null
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "department_managers_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "department_managers_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       departments: {
         Row: {
           created_at: string
@@ -15609,7 +15645,6 @@ export type Database = {
         Returns: Json
       }
       ai_utility_health: { Args: { p_window_hours?: number }; Returns: Json }
-      soft_delete_team_message: { Args: { p_message_id: string }; Returns: Json }
       archive_media_item: { Args: { p_id: string; p_table: string }; Returns: undefined }
       app_bootstrap: { Args: never; Returns: Json }
       apply_chatbot_engine_cron: { Args: never; Returns: undefined }
@@ -15619,7 +15654,6 @@ export type Database = {
         Returns: number
       }
       apply_zapp_cron_secrets_l5: { Args: never; Returns: undefined }
-      archive_team_conversation: { Args: { p_conversation_id: string }; Returns: undefined }
       archive_talkx_segment: { Args: { p_segment_id: string }; Returns: Json }
       archive_team_conversation: {
         Args: { p_archived?: boolean; p_conversation_id: string }
@@ -17068,6 +17102,7 @@ export type Database = {
           sender_id: string
           sender_name: string
           updated_at: string
+          deleted_at: string | null
         }[]
       }
       get_team_profiles: {
@@ -17239,6 +17274,22 @@ export type Database = {
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       is_admin_or_supervisor: { Args: { _user_id: string }; Returns: boolean }
+      is_department_manager: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      is_department_manager_or_admin: {
+        Args: { _user_id: string; _department_id: string }
+        Returns: boolean
+      }
+      grant_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
+      revoke_department_manager: {
+        Args: { p_department_id: string; p_profile_id: string }
+        Returns: Json
+      }
       is_contact_visible_to_user: {
         Args: { _contact_id: string; _user_id: string }
         Returns: boolean

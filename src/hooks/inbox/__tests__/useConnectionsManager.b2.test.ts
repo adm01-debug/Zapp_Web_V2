@@ -22,7 +22,6 @@ const mocks = vi.hoisted(() => ({
   updateFn: vi.fn(),
   isFn: vi.fn(),
   eq: vi.fn(),
-  updateFn: vi.fn(),
   updateEq: vi.fn(),
   rpc: vi.fn(),
   channel: vi.fn(),

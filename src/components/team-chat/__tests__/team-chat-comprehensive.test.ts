@@ -63,10 +63,6 @@ vi.mock('@/integrations/supabase/client', () => ({
       no.then = (resolve: (v: unknown) => unknown) => resolve({ error: f.banco.erro });
       return no;
     },
-    rpc: (fn: string, args: Record<string, unknown>) => {
-      f.rpcs.push({ fn, args });
-      return Promise.resolve({ data: null, error: f.banco.erro });
-    },
   },
 }));
 

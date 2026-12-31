@@ -9,7 +9,6 @@
  */
 import { useMemo, useState } from 'react';
 import { AlertCircle, RefreshCw, ShieldAlert, Trash2 } from 'lucide-react';
-import { AlertCircle, RefreshCw, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   AlertDialog,
@@ -26,7 +25,6 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { toast } from 'sonner';
 import { ExcluirDepartamentoDialog } from './ExcluirDepartamentoDialog';
 import {
   departamentoPrecisaDeAtencao,
@@ -194,6 +192,15 @@ export function DepartamentosTab() {
                   }}
                 >
                   {departamento.is_active === true ? 'Desativar' : 'Reativar'}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="ml-1"
+                  aria-label={`Excluir ${departamento.name ?? 'departamento sem nome'}`}
+                  onClick={() => setParaExcluir(departamento)}
+                >
+                  <Trash2 className="h-4 w-4 text-destructive" />
                 </Button>
               </TableCell>
             </TableRow>
