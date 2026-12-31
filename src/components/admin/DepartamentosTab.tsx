@@ -193,6 +193,15 @@ export function DepartamentosTab() {
                 >
                   {departamento.is_active === true ? 'Desativar' : 'Reativar'}
                 </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="ml-1"
+                  aria-label={`Excluir ${departamento.name ?? 'departamento sem nome'}`}
+                  onClick={() => setParaExcluir(departamento)}
+                >
+                  <Trash2 className="h-4 w-4 text-destructive" />
+                </Button>
               </TableCell>
             </TableRow>
           ))}
