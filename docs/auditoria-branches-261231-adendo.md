@@ -35,9 +35,11 @@ Restaurar: `git push origin <SHA>:refs/heads/<nome>`.
 |---|---|
 | EXCLUÍDA (inventário) | 149 |
 | MANTIDA | 218 |
-| ATIVA | 12 |
+| ATIVA | 11 |
 
-As 12 ativas são as 10 do relatório e duas criadas por outros agentes durante a auditoria: `claude/feat-historico-sem-contato-261231` (#4721) e `copilot/chore-migrations-restantes-261231-0950` (#4723).
+As 11 ativas são as 10 do relatório e `claude/feat-historico-sem-contato-261231` (#4721), criada por outro agente durante a auditoria.
+
+A `copilot/chore-migrations-restantes-261231-0950` (#4723, ponta `dfb531c33af08ecfd481acea5f499dd2936e9147`) também surgiu nesse intervalo. Outro agente a fechou e apagou às 13:18 UTC, com a nota de que duplicava as #4709 e #4719. A auditoria não tocou nela.
 
 ## PRs das excluídas
 
