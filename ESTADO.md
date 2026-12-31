@@ -4,7 +4,7 @@ Mapa das Edge Functions do Zapp Web V2: **quem chama cada edge** e o que está l
 de verdade no código da ponta do dia. Complementa `docs/architecture/edge-functions.md`
 (que descreve *o que* cada edge faz); aqui a pergunta é *quem a dispara*.
 
-Base: `dia/2026-12-21`. 101 edges com `index.ts` em `supabase/functions/`.
+Base: `dia/2026-12-21`. 114 edges com `index.ts` em `supabase/functions/`.
 
 ## Como manter
 
@@ -21,19 +21,19 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 72 |
+| A | 74 |
 | B | 2 |
-| C | 10 |
-| D | 10 |
+| C | 11 |
+| D | 20 |
 | E | 7 |
-| **total** | **101** |
+| **total** | **114** |
 
 ## Tabela
 
 | Edge | Grupo | Âncora do chamador (arquivo:linha) |
 |---|---|---|
 | `ai-auto-tag` | B | `supabase/functions/assistant-gateway/index.ts:50` |
-| `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:35` |
+| `ai-briefing-comercial` | D | `supabase/config.toml:198` |
 | `ai-churn-analysis` | A | `src/components/ai/ChurnPredictionDashboard.tsx:131` |
 | `ai-classify-tickets` | A | `src/components/ai/AutoTicketClassifier.tsx:146` |
 | `ai-conversation-analysis` | A | `src/components/inbox/AIConversationAssistant.tsx:120` · `supabase/functions/assistant-gateway/index.ts:51` |
@@ -50,19 +50,23 @@ partir do código e falha quando:
 | `ai-product-recommendation` | A | `src/hooks/copilot/useProductRecommendation.ts:57` |
 | `ai-proxy` | A | `src/components/admin/SupervisorCopilot.tsx:211` · `src/components/settings/ai-providers/useAIProviders.ts:121` · `src/hooks/inbox/useObjectionDetector.ts:103` · `src/hooks/inbox/useObjectionDetector.ts:178` · `src/hooks/ui/useUniversityHelp.ts:130` · `supabase/functions/talkx-ai/index.ts:597` |
 | `ai-suggest-reply` | A | `src/components/inbox/AISuggestions.tsx:174` · `supabase/functions/assistant-gateway/index.ts:42` |
-| `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:73` · `supabase/functions/_shared/evolution-webhook-messages.ts:1752` |
+| `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:73` · `supabase/functions/_shared/evolution-webhook-messages.ts:1772` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:108` |
-| `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:130` |
 | `approve-password-reset` | A | `src/components/security/PasswordResetRequestsPanel.tsx:32` · `src/components/security/PasswordResetRequestsPanel.tsx:51` · `src/hooks/security/usePasswordResetRequests.ts:51` · `src/hooks/security/usePasswordResetRequests.ts:72` |
+| `assistant-gateway` | A | `src/lib/assistant/askGateway.ts:35` |
 | `auth-login` | A | `src/lib/serverLogin.ts:129` · `supabase/config.toml:42` |
 | `auto-close-conversations` | C | `supabase/migrations/20261130150000_auto_close_conversations_cron.sql:74` |
 | `automation-suggest-reply` | A | `src/hooks/chat/useAutomationSuggestions.ts:192` |
+| `aviso-sistema` | D | `supabase/config.toml:204` |
 | `batch-fetch-avatars` | A | `src/hooks/chat/useNewConversation.ts:159` · `src/hooks/chat/useNewConversation.ts:167` · `src/hooks/inbox/useInboxBulkActions.ts:323` · `supabase/migrations/20260828200100_cron_avatars_refresh_hourly.sql:11` · `supabase/migrations/20260902000200_fix_cron_avatars_refresh_key.sql:10` · `supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:74` · `supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:130` · `supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:161` · `supabase/config.toml:26` |
+| `bitrix-api` | E | — sem chamador no repositório — |
+| `chatbot-engine` | C | `supabase/migrations/20261209130000_l04_motor_de_fluxos_chatbot.sql:136` · `supabase/config.toml:190` |
 | `chatbot-l1` | A | `src/components/settings/ChatbotL1Config.tsx:248` · `supabase/functions/_shared/evolution-webhook-messages.ts:653` |
 | `classify-audio-meme` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:59` · `src/hooks/communication/useAudioMemes.ts:250` |
 | `classify-emoji` | A | `src/hooks/integrations/useCustomEmojis.ts:142` |
-| `classify-sticker` | A | `src/components/inbox/chat/MessageBubble.tsx:341` · `src/hooks/sticker-picker/useStickerPicker.ts:148` · `supabase/functions/_shared/evolution-webhook-messages.ts:1689` |
+| `classify-sticker` | A | `src/components/inbox/chat/MessageBubble.tsx:341` · `src/hooks/sticker-picker/useStickerPicker.ts:148` · `supabase/functions/_shared/evolution-webhook-messages.ts:1709` |
 | `cleanup-rate-limit-logs` | A | `src/hooks/security/useLimpezaSeguranca.ts:67` |
+| `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:130` |
 | `connection-health-check` | A | `src/components/connections/ConnectionsView.tsx:136` · `src/components/diagnostics/ConnectionHealthPanel.tsx:116` · `src/components/monitoring/hooks/useMonitoringActions.ts:18` · `supabase/migrations/20260924100800_schedule_connection_health_check_cron.sql:16` · `supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:56` · `supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:87` · `supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:116` · `supabase/config.toml:23` |
 | `copilot-live` | E | — sem chamador no repositório — |
 | `create-user` | A | `src/components/admin/useAdminData.ts:496` |
@@ -89,6 +93,7 @@ partir do código e falha quando:
 | `external-send-message` | D | `supabase/config.toml:59` |
 | `fetch-link-preview` | B | `supabase/functions/_shared/evolution-webhook-messages.ts:312` |
 | `file-security-scanner` | A | `src/services/fileSecurityScanner.service.ts:45` · `supabase/config.toml:144` |
+| `followup-dispatch` | D | `supabase/config.toml:186` |
 | `get-call-recording` | A | `src/hooks/calls/useCallRecording.ts:35` · `supabase/config.toml:89` |
 | `get-mapbox-token` | A | `src/lib/mapboxToken.ts:87` |
 | `get-sip-password` | A | `src/lib/calls/sipProvisioning.ts:98` |
@@ -98,6 +103,8 @@ partir do código e falha quando:
 | `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:135` · `src/hooks/integrations/useGmailLabels.ts:183` · `src/hooks/integrations/useGmailLabels.ts:224` |
 | `gmail-webhook` | A | `src/components/admin/GmailWebhookMonitor.tsx:230` · `supabase/config.toml:14` |
 | `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
+| `import-archived-media` | D | `supabase/config.toml:178` |
+| `import-recovered-messages` | D | `supabase/config.toml:182` |
 | `integration-messages` | D | `supabase/config.toml:29` |
 | `invite-user` | A | `src/components/agents/InviteAgentDialog.tsx:48` · `supabase/config.toml:101` |
 | `message-delivery` | A | `src/lib/invokeEdge.ts:24` · `src/services/outbound-message.service.ts:479` · `supabase/config.toml:52` |
@@ -107,6 +114,7 @@ partir do código e falha quando:
 | `multiplix-dispatch` | A | `src/hooks/integrations/useMultiplixDispatches.ts:134` |
 | `multiplix-send` | A | `src/hooks/integrations/useMultiplixDispatches.ts:413` · `supabase/migrations/20260927320000_multiplix_cron_scheduler.sql:63` · `supabase/migrations/20260929610000_multiplix_cron_window_and_limits.sql:149` |
 | `multiplix-voices` | E | — sem chamador no repositório — |
+| `post-login-gate` | D | `supabase/config.toml:174` |
 | `promogifts-catalog` | A | `src/hooks/integrations/useCatalogQuickSearch.ts:12` · `src/hooks/integrations/useExternalCatalog.ts:182` · `supabase/config.toml:47` |
 | `public-api` | D | `supabase/config.toml:38` |
 | `recover-corrupted-audios` | A | `src/hooks/admin/useReparoAudios.ts:150` |
@@ -118,6 +126,7 @@ partir do código e falha quando:
 | `send-scheduled-report` | A | `src/hooks/chat/useScheduledReports.ts:150` |
 | `sentiment-alert` | A | `src/hooks/inbox/useSentimentAlerts.ts:39` |
 | `status` | A | `src/hooks/admin/useSaudeSistema.ts:96` |
+| `sync-call-records` | D | `supabase/config.toml:170` |
 | `talkx-ai` | A | `src/hooks/talkx/useTalkxAi.ts:94` |
 | `talkx-data-jobs` | C | `supabase/migrations/20261201120000_x038_agendador_job_atributos_crm.sql:70` |
 | `talkx-link` | A | `src/hooks/integrations/useTalkXLinks.ts:56` · `supabase/functions/talkx-send/index.ts:130` · `supabase/config.toml:75` |
@@ -127,15 +136,18 @@ partir do código e falha quando:
 | `talkx-storage-purge` | C | `supabase/migrations/20261005111026_talkx_storage_purge_drain.sql:189` |
 | `tarefas-api` | D | `supabase/config.toml:153` |
 | `tarefas-inbox` | D | `supabase/config.toml:138` |
+| `vigia-sistemas` | D | `supabase/config.toml:194` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:247` |
 | `voice-copilot-action` | A | `src/hooks/voice/acaoDeEscritaDeVoz.ts:115` · `src/hooks/voice/consultaDeConversa.ts:114` · `supabase/functions/_shared/voice-consulta.ts:185` |
 | `webauthn` | A | `src/hooks/auth/useWebAuthn.ts:51` · `src/hooks/auth/useWebAuthn.ts:83` · `src/hooks/auth/useWebAuthn.ts:106` · `src/hooks/auth/useWebAuthn.ts:136` |
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:96` |
+| `webhook-dispatch` | D | `supabase/config.toml:166` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
+| `zapp-notify` | D | `supabase/config.toml:162` |
 
-## Órfãs (12) — GATE B
+## Órfãs (13) — GATE B
 
 Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dispara: não há
 `invoke`/`/functions/v1` em `src/`, nem chamada de outra edge, nem agendador ext de
@@ -144,6 +156,7 @@ Edge que existe em `supabase/functions/`, mas nenhum ponto do repositório a dis
 As auditorias de migração de 2026-08 já apontavam parte destes nomes; a guarda agora
 mantém a lista honesta.
 
+- `bitrix-api`
 - `copilot-live`
 - `elevenlabs-agent-token`
 - `external-db-bridge`

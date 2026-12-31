@@ -268,3 +268,16 @@ Ou seja: uma tela de feriados hoje mostraria lista vazia. O que falta é o **pro
 código de tela. Enquanto o espelho não vier, o SLA em horas úteis trata todo dia como dia útil.
 
 **Resultado da varredura: nenhuma lacuna nova de tela entre as 32 tabelas.**
+
+### `ai-briefing-comercial` — resgatada do Bitrix24 em 30/12/2026 (PR #4705)
+
+Veio na junção de 12 funções pendentes e ainda **não tem chamador**: nenhuma tela em `src/`, nenhuma
+chamada edge→edge, nenhum `cron.job`. Não é defeito e não é edge morta — o trabalho foi interrompido
+antes da tela. Ela está registrada aqui para o `edges-sem-caller` não a confundir com descarte e para
+ninguém apagá-la achando que sobrou.
+
+- **O que faz:** recebe um pedido autenticado, passa pelos guardas de IA (`enforceAiGuards`), chama
+  `generateWithRouting` e devolve o informe comercial no envelope `BriefingComercialEnvelope`.
+- **O que falta:** a tela que a chama (informe comercial do dia do atendente). É a próxima etapa,
+  não um conserto de banco.
+- **Não apagar:** sem o registro, a regra do dono manda terminar e ligar, não descartar.

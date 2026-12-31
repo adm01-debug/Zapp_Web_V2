@@ -32,6 +32,23 @@ export function isStoredMediaUrl(url: unknown): url is string {
   return typeof url === "string" && url.includes("/storage/v1/");
 }
 
+/**
+ * O link temporário do WhatsApp (`*.whatsapp.net`) vence em semanas: é recuperável, mas não é
+ * arquivo nosso.
+ */
+export function isTemporaryWhatsAppUrl(url: unknown): url is string {
+  return typeof url === "string" && /^https?:\/\/[^/]*whatsapp\.net\//i.test(url);
+}
+
+/**
+ * Pode sobrescrever `media_url`? Só o vazio (mensagem sem mídia) e o link temporário do WhatsApp.
+ * Endereço de outra origem — `imagedelivery.net`, por exemplo — é a única cópia viva: importar por
+ * cima dele perderia a origem se o upload saísse com outro conteúdo.
+ */
+export function canReplaceMediaUrl(url: unknown): boolean {
+  return url === null || url === undefined || isTemporaryWhatsAppUrl(url);
+}
+
 /** `media_meta` sem a marca de não guardado; o resto fica como está. */
 export function withoutNotStoredMark(meta: unknown): Record<string, unknown> {
   if (!isRecord(meta)) return {};

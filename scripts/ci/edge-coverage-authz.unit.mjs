@@ -73,6 +73,9 @@ export const TESTES_AUTH_FORA_DA_MEDICAO = [
   'require-auth-profile-active.test.ts',
   'webhook-auth-gates.test.ts',
   'webhook-auth-shadow.test.ts',
+  // Gateway de integracao: coberto pelo proprio integration-auth.test.ts, com
+  // regua propria — nao entra no balde dos 5 helpers desta medicao.
+  'integration-auth.test.ts',
 ];
 
 export const SHARED_DIR_REL = 'supabase/functions/_shared';
@@ -400,11 +403,18 @@ test('N217: só os 5 testes da régua entram na medição; *auth* novo precisa d
   }
 });
 
+/** Helpers `*auth*.ts` de `_shared` com régua própria, fora da conta dos 5. */
+export const HELPERS_FORA_DA_MEDICAO = [
+  // Gateway de integracao (chave do sistema interno): medido por
+  // integration-auth.test.ts, que roda sozinho no proprio arquivo.
+  'integration-auth.ts',
+];
+
 test('N217: HELPERS cobre exatamente os *auth*.ts de _shared', () => {
   const emDisco = readdirSync(path.join(RAIZ, SHARED_DIR_REL))
     .filter((f) => /^[^.].*auth.*\.ts$/.test(f))
     .sort();
-  assert.deepEqual(emDisco, [...HELPERS].sort());
+  assert.deepEqual(emDisco, [...HELPERS, ...HELPERS_FORA_DA_MEDICAO].sort());
 });
 
 test('N217: falha do deno test mostra diagnóstico sanitizado e não roda coverage', () => {

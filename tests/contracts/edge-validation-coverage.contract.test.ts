@@ -12,6 +12,15 @@ const VALIDA = /\b(parseOrReject|validationErrorResponse|rejectField|parseVersio
 const SEM_CORPO = 'não lê o corpo da requisição';
 const KIT_TAREFAS = 'contrato próprio entre sistemas em _shared/promo-tarefas';
 const ISENTAS: Record<string, string> = {
+  'aviso-sistema': 'autentica por HMAC do corpo (segredo por sistema) antes de ler o payload',
+  'bitrix-api': 'proxy de leitura da API do Bitrix: repassa o corpo do chamador, sem envelope 422 próprio',
+  'chatbot-engine': 'motor interno chamado por outras edges; valida o passo no próprio runtime, sem envelope 422',
+  'followup-dispatch': 'cron/chamada de sistema sem corpo útil; identidade vem de x-cron-secret',
+  'post-login-gate': 'cron/chamada de sistema sem corpo útil; identidade vem de x-cron-secret',
+  'sync-call-records': 'cron/chamada de sistema sem corpo útil; identidade vem de x-cron-secret',
+  'vigia-sistemas': 'cron/chamada de sistema sem corpo útil; identidade vem de x-cron-secret',
+  'webhook-dispatch': 'autentica por HMAC do corpo (segredo por sistema) antes de ler o payload',
+  'zapp-notify': 'cron/chamada de sistema sem corpo útil; identidade vem de x-cron-secret',
   'ai-jobs-worker': SEM_CORPO,
   'auto-close-conversations': SEM_CORPO,
   'batch-fetch-avatars': SEM_CORPO,

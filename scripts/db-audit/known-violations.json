@@ -5,12 +5,23 @@
   "known": [
     "rpc:set_department_active:src/hooks/admin/useSituacaoDoDepartamento.ts",
     "rpc:soft_delete_team_message:src/hooks/team-chat/useTeamChatMutations.ts",
-    "rpc:archive_team_conversation:src/hooks/team-chat/useTeamChatMutations.ts"
+    "rpc:archive_team_conversation:src/hooks/team-chat/useTeamChatMutations.ts",
+    "rpc:enviar_aviso_sistema:supabase/functions/aviso-sistema/index.ts",
+    "rpc:get_followup_dispatch_cron_secret:supabase/functions/followup-dispatch/index.ts",
+    "rpc:list_pending_automation_sends:supabase/functions/followup-dispatch/index.ts",
+    "from:message_recovery_runs:supabase/functions/import-recovered-messages/index.ts",
+    "from:vigia_estado:supabase/functions/vigia-sistemas/index.ts",
+    "rpc:enviar_aviso_sistema:supabase/functions/vigia-sistemas/index.ts",
+    "rpc:get_vigia_sistemas_cron_secret:supabase/functions/vigia-sistemas/index.ts",
+    "rpc:webhook_claim_deliveries:supabase/functions/webhook-dispatch/index.ts",
+    "rpc:webhook_complete_delivery:supabase/functions/webhook-dispatch/index.ts",
+    "rpc:api_webhook_get_secret:supabase/functions/webhook-dispatch/index.ts"
   ],
   "_resolvido": {
     "from:department_whatsapp_configs (SL-144)": "A tabela department_whatsapp_configs nao existe no schema (ela nao esta em schema-catalog.json nem em nenhuma migration) e useSaveDepartmentWhatsApp era o unico consumidor. O acesso direto saiu em 2026-10-08: a gravacao passou para public.set_department_whatsapp_config (migration 20261006213734), que esta no catalogo — o guard nao acusa violacao e a entrada do baseline ficou obsoleta.",
     "talkx-rpcs-parcial (X010/X012)": "RPCs get_talkx_cron_secret, claim/release_talkx_campaign_worker, talkx_next_recipients (PR #1522/X010) removidos do baseline — já estão no schema-catalog.json. kick_talkx_campaign (PR #1535/X012) removido no types-sync de 2026-10-02 (run 37001256206), quando o catálogo passou a incluí-la.",
     "multiplix_confirm_dispatch": "RPC criado no banco (grant anon_execute em grants-baseline.json PR #1513). Entrada obsoleta removida em 2026-10-02.",
-    "set_default_whatsapp_connection (#174, t_720d81a9)": "RPC aprovada em t_ae0a55a6; a migration 20261006234158 entra neste empilhamento, a projecao forward-only passa a ver public.set_default_whatsapp_connection e a chave do baseline fica obsoleta — o proprio guard manda remove-la. Remocao aperta o ratchet (menos excecoes), nao afrouxa."
+    "set_default_whatsapp_connection (#174, t_720d81a9)": "RPC aprovada em t_ae0a55a6; a migration 20261006234158 entra neste empilhamento, a projecao forward-only passa a ver public.set_default_whatsapp_connection e a chave do baseline fica obsoleta — o proprio guard manda remove-la. Remocao aperta o ratchet (menos excecoes), nao afrouxa.",
+    "2026-12-30 (PR #4705) — DDL pendente das 5 edges resgatadas": "As 5 edges (aviso-sistema, followup-dispatch, import-recovered-messages, vigia-sistemas, webhook-dispatch) vieram na juncao de 29/12 (4c655c6e66a) e chamam RPCs/tabelas que so existem no banco de producao — nenhuma delas esta em supabase/migrations/ nem no schema-catalog.json. Entram no baseline para o job Contrato DB offline nao reprovar por alvo que o repositorio nao declara; a migration desses objetos e DDL (decisao do dono) e sai do baseline quando ela entrar."
   }
 }
