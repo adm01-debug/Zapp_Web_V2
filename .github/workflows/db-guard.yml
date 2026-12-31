@@ -2111,3 +2111,9 @@ jobs:
 
       - name: Provar x100_motor_whitelist
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/x100-motor-whitelist.test.sh
+
+      - name: Provar acompanhamento_pesquisa_etiqueta
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/acompanhamento-pesquisa-etiqueta.test.sh
+
+      - name: Provar volta das migrations de acompanhamento e automacao
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/volta-migrations-113000-130000.test.sh
