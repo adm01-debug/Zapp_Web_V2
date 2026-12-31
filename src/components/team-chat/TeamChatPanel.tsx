@@ -274,6 +274,7 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
             onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
           })}
           onUnarchive={() => s.unarchiveConvMutation.mutate({ conversationId: conversation.id })}
+        />
       )}
 
       {s.showTransferDialog && s.profile && (
