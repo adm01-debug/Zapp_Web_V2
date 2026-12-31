@@ -328,11 +328,14 @@ export async function persistMediaViaApi(
     // E20: rota de instância — o token da conexão vai junto, senão a GO
     // busca a mídia na instância da credencial global.
     const instanceToken = await resolveInstanceToken(supabase, instance);
+    // Sem token da conexao a falha e fechada: a key global nao baixa midia em
+    // nome de uma instancia que nao provou a credencial dela.
+    if (!instanceToken) return fail('servidor_whatsapp_sem_token_da_conexao');
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: data.key, message: data.message }, convertToMp4: false },
       (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
-      "POST", undefined, instanceToken ?? undefined);
+      "POST", undefined, instanceToken);
 
     if (!resp.ok) { console.error(`[MEDIA] getBase64 API error (${resp.status})`); return fail(`servidor_whatsapp_${resp.status}`); }
 

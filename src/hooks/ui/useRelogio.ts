@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
  * por temporizador, sem inscrever o componente (nao forca render a cada tique).
  */
 export function useRelogio(intervaloMs = 60_000): () => number {
-  const hora = useRef(Date.now());
+  const hora = useRef(0);
   useEffect(() => {
     hora.current = Date.now();
     const id = setInterval(() => {

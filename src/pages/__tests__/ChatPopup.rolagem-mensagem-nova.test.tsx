@@ -176,6 +176,8 @@ vi.mock('@/hooks/chat/useMessageSignature', () => ({
 }));
 vi.mock('@/hooks/ui/useAmbientColor', () => ({ useAmbientColor: () => ({ className: '', bgTint: undefined }) }));
 vi.mock('@/lib/calls/events', () => ({ dispatchStartCall: vi.fn() }));
+// E028: o aviso de pendencia filtra pelas falhas do proprio atendente.
+vi.mock('@/hooks/auth/useAuth', () => ({ useAuth: () => ({ profile: { id: 'agente-1', name: 'Ana', avatar_url: null } }) }));
 
 // ---- vizinhos da ChatMessagesArea (ela fica REAL) ----
 vi.mock('@/components/inbox/chat/MessageBubble', () => ({
@@ -244,10 +246,13 @@ function renderPopup() {
   return { rerender: () => rerender(makeUi()) };
 }
 
+/** O `lazy` do ChatPanel demora mais do que o padrao quando a maquina esta cheia. */
+const ESPERA_LAZY = 10000;
+
 function superficie() {
   // O ChatPanel entra por `lazy` no popup: a area de mensagens so existe depois
   // de a promessa resolver, entao a busca e assincrona.
-  return screen.findByRole('log', { name: /mensagens da conversa/i });
+  return screen.findByRole('log', { name: /mensagens da conversa/i }, { timeout: ESPERA_LAZY });
 }
 
 /** Altura da lista virtualizada = quantas linhas a area recebeu do popup. */

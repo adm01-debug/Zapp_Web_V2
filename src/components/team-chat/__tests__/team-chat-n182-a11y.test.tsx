@@ -245,6 +245,9 @@ vi.mock('../AddMembersDialog', () => ({
   AddMembersDialog: () => null,
 }));
 
+// TC-005: o painel consulta admin/supervisor; sem provider de query no teste fica false.
+vi.mock('@/hooks/crm/useCRMAdminAccess', () => ({ useCRMAdminAccess: () => false }));
+
 describe('N-182 — botões do painel', () => {
   beforeEach(() => {
     vi.clearAllMocks();
