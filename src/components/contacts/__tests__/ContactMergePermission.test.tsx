@@ -13,6 +13,9 @@ vi.mock('@/hooks/contacts/useContactsV2Flags', () => ({
   }),
 }));
 
+// Os filtros salvos leem a conta (React Query) e não fazem parte deste gate.
+vi.mock('../FilterPresets', () => ({ FilterPresets: () => null }));
+
 /**
  * O botão "Mesclar" era o ÚLTIMO ponto do módulo de Contatos sem gate: aparecia
  * para qualquer usuário com 2+ contatos selecionados e a recusa só surgia no
