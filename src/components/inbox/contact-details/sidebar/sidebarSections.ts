@@ -39,8 +39,14 @@
  * a tabela `contact_custom_fields` e o hook `useContactCustomFields` já existiam e
  * faltava a tela de edição. Valor conhecido a mais, chave de storage intacta, e FORA
  * de DEFAULT_OPEN_SECTIONS — a leitura dos campos só roda ao abrir.
+ *
+ * `knowledge` (Base de Conhecimento no detalhe do contato) entrou em 2026-12-31 pela
+ * mesma regra: `useKnowledgeBaseSearch` já estava na main e só o painel do detalhe
+ * faltava (o `KnowledgeBaseSearchPanel` solto em `inbox/` era órfão). Valor conhecido
+ * a mais, chave de storage intacta, e FORA de DEFAULT_OPEN_SECTIONS — a busca só roda
+ * quando o atendente abre a seção.
  */
-export const SIDEBAR_SECTIONS = ['professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos'] as const;
+export const SIDEBAR_SECTIONS = ['professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos', 'knowledge'] as const;
 export type SidebarSectionValue = (typeof SIDEBAR_SECTIONS)[number];
 
 export const DEFAULT_OPEN_SECTIONS: SidebarSectionValue[] = ['professional', 'personal', 'singu', 'intelligence', 'delivery'];

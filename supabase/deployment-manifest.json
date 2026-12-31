@@ -7,9 +7,9 @@
     "sha256": "f844158c18a350bf5d2be492d0eafd561d13ad709b29d8dbfc7247d16e84739b"
   },
   "summary": {
-    "function_count": 102,
-    "source_file_count": 231,
-    "verify_jwt_true": 80,
+    "function_count": 103,
+    "source_file_count": 232,
+    "verify_jwt_true": 81,
     "verify_jwt_false": 22
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
@@ -1013,6 +1013,11 @@
       "path": "supabase/functions/multiplix-dispatch/index.ts",
       "bytes": 22897,
       "sha256": "bfd9cf992025b3b29489a94870ccde161b1dffca18ed896690c674847043ea6f"
+    },
+    {
+      "path": "supabase/functions/multiplix-prepare-voice/index.ts",
+      "bytes": 15669,
+      "sha256": "02978a9fcfb8cbca613455b3461c00a7a9c07b796c64da78491f80ab7a8bc546"
     },
     {
       "path": "supabase/functions/multiplix-send/index.ts",
@@ -3058,6 +3063,28 @@
       ]
     },
     {
+      "name": "multiplix-prepare-voice",
+      "entrypoint": "supabase/functions/multiplix-prepare-voice/index.ts",
+      "verify_jwt": true,
+      "source_sha256": "6e7d3a0f2d5ac24b7e80fd4cc007972a5c5ef7dcf1a2bedf54bc2c41ba726b27",
+      "source_files": [
+        "supabase/functions/_shared/client-ip.ts",
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/evolution-control-authz.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/messaging/media.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-contracts.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/schemas.ts",
+        "supabase/functions/_shared/ssrf.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/multiplix-prepare-voice/index.ts",
+        "supabase/functions/multiplix-voices/index.ts"
+      ]
+    },
+    {
       "name": "multiplix-send",
       "entrypoint": "supabase/functions/multiplix-send/index.ts",
       "verify_jwt": true,
@@ -3724,5 +3751,5 @@
       ]
     }
   ],
-  "manifest_sha256": "9222f1cca3827c83f14221464eb4d18160175a5e92b1b1a6506e5df8dbe89459"
+  "manifest_sha256": "0317594e0ea6ee2cfbdb7b582411f0513cbdf0b11fe12fd4ef8c640f52446174"
 }

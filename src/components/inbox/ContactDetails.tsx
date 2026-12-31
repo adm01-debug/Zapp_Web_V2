@@ -16,6 +16,7 @@ import { ConversationMemorySection } from './contact-details/ConversationMemoryS
 import { AtendimentoSection } from './contact-details/AtendimentoSection';
 import { SlaTimelineSection } from './contact-details/SlaTimelineSection';
 import { ContactCustomFieldsSection } from './contact-details/ContactCustomFieldsSection';
+import { KnowledgeBaseSearchPanel } from './contact-details/KnowledgeBaseSearchPanel';
 import { useContactEnrichedData } from '@/hooks/crm/useContactEnrichedData';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useContactQuickActions } from '@/hooks/inbox/useContactQuickActions';
@@ -26,9 +27,15 @@ import { CRMSyncButton } from './CRMAutoSync';
 interface ContactDetailsProps {
   conversation: Conversation;
   onClose: () => void;
+  /**
+   * Ponte para o rascunho do compositor desta conversa. Devolve `false` quando
+   * não há compositor montado (aba Notas/arquivadas), para o painel da Base de
+   * Conhecimento avisar em vez de fingir que inseriu.
+   */
+  onInsertIntoDraft?: (text: string) => boolean | void;
 }
 
-export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
+export function ContactDetails({ conversation, onClose, onInsertIntoDraft }: ContactDetailsProps) {
   const { contact } = conversation;
   const { enrichedData } = useContactEnrichedData(contact.id);
   const { archiveContact } = useConversationActions();
@@ -173,6 +180,11 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
             {/* Campos personalizados: tabela e hook já existiam, faltava a tela de edição.
                 Recolhida por padrão: a leitura só acontece quando a seção abre. */}
             <ContactCustomFieldsSection contactId={contact.id} index={9} />
+            {/* Resgate: a busca na Base de Conhecimento (`useKnowledgeBaseSearch`) já
+                existia na main e o painel do detalhe faltava — o componente solto em
+                `inbox/KnowledgeBaseSearchPanel.tsx` era órfão. Recolhida por padrão:
+                a busca só roda quando o atendente abre a seção. */}
+            <KnowledgeBaseSearchPanel onInsertText={onInsertIntoDraft} />
           </Accordion>
         </div>
       </div>

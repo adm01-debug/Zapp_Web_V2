@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useMemo, useRef, lazy, Suspense, type
 import { useIsMobile } from '@/hooks/ui/use-mobile';
 import { usePullToRefresh } from '@/hooks/ui/usePullToRefresh';
 import { MiniChatPiP } from '@/components/mobile/MiniChatPiP';
-import { resolverAbaAtiva, type TabState } from '@/components/inbox/resolveActiveTab';
+import { useConversationTabScope } from '@/hooks/ui/useConversationTabScope';
 import { NewMessageIndicator } from './NewMessageIndicator';
 import { InboxEmptyChat } from './InboxEmptyChat';
 import { ConversationEmptyState } from '@/components/shared/ConversationEmptyState';
@@ -194,26 +194,22 @@ export function RealtimeInboxView() {
   // Aba ativa do painel central, ancorada no contato que a selecionou.
   // Ao trocar de conversa o id deixa de bater e o valor derivado volta a 'chat'
   // sem efeito nem setState em cascata — manter 'Notas' aberto ao clicar noutro
-  // contato seria desorientador.
-  const [tabState, setTabState] = useState<TabState>(
-    // Etapa 73 — a aba persistida já chega normalizada ('reminders' → 'tasks').
-    // `restaurada: true`: a preferência do localStorage vale como padrão da sessão,
-    // inclusive na primeira conversa aberta depois do reload. Sem isso ela ficava
-    // ancorada em `contactId: null` e morria no instante em que o usuário abria
-    // qualquer conversa — descartada exatamente quando importava (medido em
-    // produção em 03/10: item 6 do S41, persistia e não restaurava).
-    () => ({ contactId: null, tab: inbox.conversationTab, restaurada: true })
-  );
-  const activeTab: ConversationTab = resolverAbaAtiva(tabState, inbox.selectedContactId);
+  // contato seria desorientador. A regra (e o escopo `contato:aba` da consulta/erro)
+  // mora em `useConversationTabScope`.
+  //
+  // Etapa 73 — a aba persistida já chega normalizada ('reminders' → 'tasks').
+  // `restaurada: true`: a preferência do localStorage vale como padrão da sessão,
+  // inclusive na primeira conversa aberta depois do reload. Sem isso ela ficava
+  // ancorada em `contactId: null` e morria no instante em que o usuário abria
+  // qualquer conversa — descartada exatamente quando importava (medido em
+  // produção em 03/10: item 6 do S41, persistia e não restaurava).
   // `setConversationTab` desestruturado: chamá-lo como `inbox.setConversationTab`
   // faria o exhaustive-deps exigir o objeto `inbox` inteiro (recriado a cada render).
   const { setConversationTab } = inbox;
-  const setActiveTab = useCallback(
-    (tab: ConversationTab) => {
-      setTabState({ contactId: inbox.selectedContactId, tab, restaurada: false });
-      setConversationTab(tab);
-    },
-    [inbox.selectedContactId, setConversationTab]
+  const { activeTab, setActiveTab } = useConversationTabScope(
+    inbox.selectedContactId,
+    inbox.conversationTab,
+    setConversationTab
   );
   const { counts: tabCounts } = useConversationTabCounts(inbox.selectedContactId);
   // Badge da aba SalesView vem do CRM 360° (client-side) — a RPC get_conversation_tab_counts não muda.
@@ -253,6 +249,12 @@ export function RealtimeInboxView() {
 
   // "Usar resposta" (aba IA) — leva o texto sugerido para o input do Chat e troca de aba.
   const [pendingDraft, setPendingDraft] = useState<string | null>(null);
+  // Base de Conhecimento -> rascunho: mesma ponte `pendingDraft` que o kit rapido
+  // ja usava. Sem compositor montado (aba de notas) devolve `false` para o painel
+  // avisar em vez de dizer que inseriu.
+  const inserirNoRascunho = useCallback((texto: string) => {
+    setPendingDraft(texto);
+  }, []);
   const handleUseSuggestion = useCallback((text: string) => {
     setPendingDraft(text);
     setActiveTab('chat');
@@ -520,7 +522,7 @@ export function RealtimeInboxView() {
                     Sem este wrapper, cada toggle de showDetails crashava o Chat.
                   */}
                   <Suspense fallback={null}>
-                    <ContactDetailsResponsive key={`details-${inbox.legacyConversation.id}`} conversation={inbox.legacyConversation} onClose={() => inbox.setShowDetails(false)} />
+                    <ContactDetailsResponsive key={`details-${inbox.legacyConversation.id}`} conversation={inbox.legacyConversation} onClose={() => inbox.setShowDetails(false)} onInsertIntoDraft={inserirNoRascunho} />
                   </Suspense>
                 </SectionErrorBoundary>
               )}

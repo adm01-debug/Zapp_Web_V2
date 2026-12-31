@@ -6,6 +6,8 @@ import type { Conversation } from '@/types/chat';
 interface Props {
   conversation: Conversation;
   onClose: () => void;
+  /** Repassado a `ContactDetails`: trecho da Base de Conhecimento vai ao rascunho. */
+  onInsertIntoDraft?: (text: string) => boolean | void;
 }
 
 /**
@@ -19,7 +21,7 @@ interface Props {
  * seção não rolava. Título e descrição ficam ocultos visualmente (sr-only) para
  * o Radix Dialog anunciar o painel a leitores de tela.
  */
-export function ContactDetailsResponsive({ conversation, onClose }: Props) {
+export function ContactDetailsResponsive({ conversation, onClose, onInsertIntoDraft }: Props) {
   const isMobile = useIsMobile();
 
   if (isMobile) {
@@ -28,7 +30,7 @@ export function ContactDetailsResponsive({ conversation, onClose }: Props) {
         <SheetContent side="bottom" className="h-[85vh] p-0 rounded-t-2xl [&>button]:hidden">
           <SheetTitle className="sr-only">Detalhes do Contato</SheetTitle>
           <SheetDescription className="sr-only">Dados do contato e histórico da conversa.</SheetDescription>
-          <ContactDetails conversation={conversation} onClose={onClose} />
+          <ContactDetails conversation={conversation} onClose={onClose} onInsertIntoDraft={onInsertIntoDraft} />
         </SheetContent>
       </Sheet>
     );
@@ -36,7 +38,7 @@ export function ContactDetailsResponsive({ conversation, onClose }: Props) {
 
   return (
     <div className="h-full shrink-0 overflow-hidden">
-      <ContactDetails conversation={conversation} onClose={onClose} />
+      <ContactDetails conversation={conversation} onClose={onClose} onInsertIntoDraft={onInsertIntoDraft} />
     </div>
   );
 }

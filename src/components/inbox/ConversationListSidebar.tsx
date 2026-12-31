@@ -8,6 +8,7 @@ import { BulkActionsToolbar } from './BulkActionsToolbar';
 import { InboxFilters, type InboxSavedFiltersIntegration } from './InboxFilters';
 import { FILTER_OPTIONS } from './ContactTypeFilter';
 import { StatusChips } from './conversation-list/StatusChips';
+import { SavedFilterChips } from './SavedFilterChips';
 import { RealtimeStatusBadge } from './RealtimeStatusBadge';
 import type { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { Button } from '@/components/ui/button';
@@ -393,6 +394,10 @@ export function ConversationListSidebar({
           chipTab={inboxFilters.chipTab}
           onChipTabChange={inboxFilters.setChipTab}
         />
+        {/* Linha de chips dos filtros salvos, sempre visível: a lista vivia só
+            dentro do popover "Filtros" e quem não abria o painel nem sabia que
+            existia. Aplica pelo mesmo `onApply` do menu (mesmos setters). */}
+        {savedFilters && <SavedFilterChips onApply={savedFilters.onApply} />}
       </div>
 
       <div className="border-b border-border shrink-0">
