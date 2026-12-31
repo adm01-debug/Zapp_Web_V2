@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0f229f8d02eedc0daff5f7279a151108feb06973",
+  "sha": "bc8f11cbf6302fef883c6757e09686b6e20859dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-31 20:51 UTC",
-  "files_total": 15680,
-  "code_files": 9076,
-  "code_lines": 1368161
+  "generated_at": "2026-12-31 21:53 UTC",
+  "files_total": 15683,
+  "code_files": 9078,
+  "code_lines": 1368400
  },
  "version": "1.3.2",
- "facts_hash": "7f382f1a7864ec18",
+ "facts_hash": "b3e4666217c5fe28",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -374,7 +374,7 @@
   "languages": {
    ".sql": 3245,
    ".tsx": 2785,
-   ".ts": 2387,
+   ".ts": 2389,
    ".mjs": 526,
    ".py": 132,
    ".cjs": 19,
@@ -91483,7 +91483,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2563,
+  "components_count": 2566,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -95416,8 +95416,8 @@
   },
   {
    "module": "src/components",
-   "files": 2561,
-   "lines": 432461,
+   "files": 2563,
+   "lines": 432700,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -102994,6 +102994,9 @@
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
+   ],
+   "XLSX_FIXTURE": [
+    "src/components/talkx/suppression/__tests__/xlsxRows.test.ts"
    ],
    "ZAPP_BUILD_ID": [
     "supabase/functions/status/index.ts"
@@ -114759,6 +114762,10 @@
     "msg": " className="
    },
    {
+    "file": "src/components/talkx/suppression/xlsxRows.ts",
+    "msg": "A planilha é grande demais para importar."
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
     "msg": ">\n          <p className={NOTA}>Não foi possível carregar o resultado por variante.</p>\n          {onRetry && (\n            <button\n              type="
    },
@@ -121677,6 +121684,10 @@
    {
     "file": "src/components/talkx/suppression/SuppressionReasonsDialog.tsx",
     "text": "(a RLS e a guarda do banco aplicam a mesma regra)."
+   },
+   {
+    "file": "src/components/talkx/suppression/xlsxRows.ts",
+    "text": "Arquivo cortado ou que não é planilha estoura em leitura fora do limite."
    },
    {
     "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
@@ -141370,6 +141381,21 @@
     "value": "15"
    },
    {
+    "file": "src/components/talkx/suppression/xlsxRows.ts",
+    "name": "MAX_XML_BYTES",
+    "value": "32"
+   },
+   {
+    "file": "src/components/talkx/suppression/xlsxRows.ts",
+    "name": "ZIP_END",
+    "value": "0"
+   },
+   {
+    "file": "src/components/talkx/suppression/xlsxRows.ts",
+    "name": "ZIP_ENTRY",
+    "value": "0"
+   },
+   {
     "file": "src/components/talkx/tracking/TalkXAbTestResults.tsx",
     "name": "NOTA",
     "value": "'text-2xs text-foreground-secondary'"
@@ -153656,6 +153682,12 @@
     "file": "src/components/talkx/suppression/talkxSuppressionLedger.ts",
     "field": "status",
     "value": "removido",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/talkx/suppression/xlsxRows.ts",
+    "field": "type",
+    "value": "inlineStr",
     "kind": "compara"
    },
    {
@@ -212084,7 +212116,11 @@
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-    "name": "recusa arquivo que não é CSV nem TXT antes de qualquer gravação"
+    "name": "X183 — importa a planilha do Excel, escolhida ou arrastada, pela mesma gravação"
+   },
+   {
+    "file": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "name": "recusa formato desconhecido e planilha ilegível antes de qualquer gravação"
    },
    {
     "file": "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx",
@@ -216249,6 +216285,22 @@
    {
     "file": "src/components/talkx/suppression/__tests__/talkxSuppressionLedger.test.ts",
     "name": "usa o total que a RPC contou"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/xlsxRows.test.ts",
+    "name": "readXlsxRows (X183)"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/xlsxRows.test.ts",
+    "name": "lê a primeira aba da planilha real e alimenta as mesmas regras do CSV"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/xlsxRows.test.ts",
+    "name": "entende telefone em notação científica, célula pulada, fórmula e texto com formatação"
+   },
+   {
+    "file": "src/components/talkx/suppression/__tests__/xlsxRows.test.ts",
+    "name": "recusa com mensagem clara o que não é planilha ou está cortado"
    },
    {
     "file": "src/components/team-chat/__tests__/EnterDepartmentByCode.test.tsx",
@@ -304375,6 +304427,9 @@
      "activateGroup": [
       "compara:src/components/talkx/segments/segmentBuilderReducer.ts",
       "escreve:src/components/talkx/segments/segmentBuilderReducer.ts"
+     ],
+     "inlineStr": [
+      "compara:src/components/talkx/suppression/xlsxRows.ts"
      ],
      "group": [
       "compara:src/components/team-chat/TeamChatHeader.tsx",
@@ -405329,7 +405384,7 @@
   },
   "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx": {
    "path": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
-   "lines": 214,
+   "lines": 230,
    "is_test": true,
    "errors": [
     ").textContent).toContain("
@@ -405340,7 +405395,8 @@
     "não hã botão de exportar a lista, mesmo com can_download liberado",
     "E53 — importar lista de supressão",
     "mostra o resumo e grava só as linhas válidas, com origem lista e motivo do catálogo",
-    "recusa arquivo que não é CSV nem TXT antes de qualquer gravação"
+    "X183 — importa a planilha do Excel, escolhida ou arrastada, pela mesma gravação",
+    "recusa formato desconhecido e planilha ilegível antes de qualquer gravação"
    ]
   },
   "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx": {
@@ -408748,7 +408804,7 @@
   },
   "src/components/talkx/suppression/SuppressionImportDialog.tsx": {
    "path": "src/components/talkx/suppression/SuppressionImportDialog.tsx",
-   "lines": 277,
+   "lines": 290,
    "exports": [
     "interface SuppressionImportPayload",
     "function SuppressionImportDialog"
@@ -408790,7 +408846,7 @@
   },
   "src/components/talkx/suppression/talkxSuppressionFile.ts": {
    "path": "src/components/talkx/suppression/talkxSuppressionFile.ts",
-   "lines": 193,
+   "lines": 197,
    "exports": [
     "const SUPPRESSION_FILE_MAX_BYTES",
     "const SUPPRESSION_FILE_MAX_ROWS",
@@ -408798,6 +408854,7 @@
     "function telefoneValido",
     "function chaveDoTelefone",
     "function parseSuppressionFile",
+    "function parseSuppressionRecords",
     "function parseSuppressionTxt",
     "interface SuppressionExportRow",
     "function serializeSuppressionCsv",
@@ -408864,6 +408921,41 @@
    ],
    "doc": "talkxSuppressionLedger.ts — regras de texto e formato do \"Histórico da supressão\". A lista principal da tela (TalkXSuppression) lê `talkx_blacklist` direto e filtra `removed_at IS NULL`: quem SAIU da lista de supressão nunca aparece no painel, e não há filtro por origem, motivo, campanha ou data no …"
   },
+  "src/components/talkx/suppression/xlsxRows.ts": {
+   "path": "src/components/talkx/suppression/xlsxRows.ts",
+   "lines": 136,
+   "exports": [
+    "function readXlsxRows"
+   ],
+   "errors": [
+    "A planilha é grande demais para importar."
+   ],
+   "params": [
+    {
+     "name": "MAX_XML_BYTES",
+     "value": "32"
+    },
+    {
+     "name": "ZIP_END",
+     "value": "0"
+    },
+    {
+     "name": "ZIP_ENTRY",
+     "value": "0"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "inlineStr",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Arquivo cortado ou que não é planilha estoura em leitura fora do limite."
+   ],
+   "doc": "X183 — lê a primeira aba de um .xlsx como linhas de texto, sem biblioteca. O .xlsx é um zip com XML dentro. O navegador já sabe descompactar (`DecompressionStream`) e ler XML (`DOMParser`), então basta percorrer o índice do zip. Só o conteúdo das células interessa: fórmula entra pelo valor já calcul …"
+  },
   "src/components/talkx/suppression/__tests__/TalkXSuppressionLedgerDialog.test.tsx": {
    "path": "src/components/talkx/suppression/__tests__/TalkXSuppressionLedgerDialog.test.tsx",
    "lines": 114,
@@ -408919,6 +409011,20 @@
     "resumoDoRecorte",
     "fala de quem saiu da lista quando o recorte é removido e está vazio",
     "usa o total que a RPC contou"
+   ]
+  },
+  "src/components/talkx/suppression/__tests__/xlsxRows.test.ts": {
+   "path": "src/components/talkx/suppression/__tests__/xlsxRows.test.ts",
+   "lines": 70,
+   "is_test": true,
+   "env": [
+    "XLSX_FIXTURE"
+   ],
+   "tests": [
+    "readXlsxRows (X183)",
+    "lê a primeira aba da planilha real e alimenta as mesmas regras do CSV",
+    "entende telefone em notação científica, célula pulada, fórmula e texto com formatação",
+    "recusa com mensagem clara o que não é planilha ou está cortado"
    ]
   },
   "src/components/talkx/tracking/TalkXAbTestResults.tsx": {
@@ -501531,10 +501637,26 @@
   }
  },
  "git": {
-  "sha": "0f229f8d02eedc0daff5f7279a151108feb06973",
+  "sha": "bc8f11cbf6302fef883c6757e09686b6e20859dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bc8f11cb",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(talkx): importa a lista de supressão direto do Excel (#4732)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
+     "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+     "src/components/talkx/suppression/SuppressionImportDialog.tsx",
+     "src/components/talkx/suppression/__tests__/fixtures/opt-outs.xlsx",
+     "src/components/talkx/suppression/__tests__/xlsxRows.test.ts",
+     "src/components/talkx/suppression/talkxSuppressionFile.ts",
+     "src/components/talkx/suppression/xlsxRows.ts"
+    ]
+   },
    {
     "sha": "0f229f8d",
     "date": "2026-12-31",
@@ -502200,17 +502322,6 @@
      "supabase/functions/recover-message-media/index.ts",
      "supabase/functions/webhook-replay/index.ts"
     ]
-   },
-   {
-    "sha": "04fcf643",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): portão obrigatório reprova em rascunho sem testes e build (#4672)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/ci/README.md",
-     "scripts/ci/ci-gate.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -502229,6 +502340,18 @@
    [
     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     3
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    2
+   ],
+   [
+    "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
+    2
+   ],
+   [
+    "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    2
    ],
    [
     "playwright.config.ts",
@@ -502280,18 +502403,6 @@
    ],
    [
     "scripts/whaticket/carregar.py",
-    2
-   ],
-   [
-    "src/components/inbox/AudioMessagePlayer.tsx",
-    2
-   ],
-   [
-    "src/components/inbox/chat/HistoricoBubble.tsx",
-    2
-   ],
-   [
-    "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
     2
    ]
   ]

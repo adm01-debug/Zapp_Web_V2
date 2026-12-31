@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 3229,
+ "total": 3230,
  "por_tipo": {
   "contrato": 125,
   "e2e": 86,
   "pytest": 4,
   "qa": 10,
-  "unit": 2911
+  "unit": 2912
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2429
+   "arquivos": 2430
   },
   {
    "padrao": "outro",
@@ -15370,11 +15370,11 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
    "tipo": "unit",
-   "linhas": 214,
+   "linhas": 230,
    "testa": [
     "src/components/talkx/TalkXSuppression.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.kpis.test.tsx",
@@ -16200,6 +16200,16 @@
     "src/components/talkx/suppression/TalkXSuppressionLedgerDialog.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/talkx/suppression/__tests__/xlsxRows.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/talkx/suppression/talkxSuppressionFile.ts",
+    "src/components/talkx/suppression/xlsxRows.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/talkx/TalkXHelp.test.tsx",
@@ -30372,8 +30382,9 @@
   "src/components/talkx/segments/segmentValidation.ts": 2,
   "src/components/talkx/segments/talkxSegmentsRoute.ts": 1,
   "src/components/talkx/suppression/TalkXSuppressionLedgerDialog.tsx": 1,
-  "src/components/talkx/suppression/talkxSuppressionFile.ts": 1,
+  "src/components/talkx/suppression/talkxSuppressionFile.ts": 2,
   "src/components/talkx/suppression/talkxSuppressionLedger.ts": 1,
+  "src/components/talkx/suppression/xlsxRows.ts": 1,
   "src/components/talkx/talkxAnalyticsFilters.ts": 1,
   "src/components/talkx/talkxCampaignDraft.ts": 1,
   "src/components/talkx/talkxInteractive.ts": 2,

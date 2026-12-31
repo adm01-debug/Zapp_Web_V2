@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5177)",
+   "TypeScript (5179)",
    "Markdown (4085)",
    "SQL (3245)",
    "JSON (1947)",
@@ -1738,6 +1738,7 @@
    "VITE_DEEP_LINK_DRAFT_HOSTS",
    "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
+   "XLSX_FIXTURE",
    "ZAPP_CSS_UNDER_TEST"
   ],
   "usadas_nas_edges": [
@@ -1842,6 +1843,7 @@
    "VITE_DEEP_LINK_DRAFT_HOSTS",
    "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
+   "XLSX_FIXTURE",
    "ZAPP_CSS_UNDER_TEST"
   ],
   "secrets_em_workflows": [
@@ -2863,6 +2865,10 @@
    },
    {
     "host": "sb-testref.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "schemas.openxmlformats.org",
     "arquivos": 1
    },
    {

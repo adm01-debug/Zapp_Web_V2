@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f229f8d02` · branch `main` · 2026-12-31 20:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bc8f11cbf6` · branch `main` · 2026-12-31 21:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1534,6 +1534,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `inactive` | escreve | `src/hooks/auth/useAuth.tsx` |
 | `type` | `incoming_call` | compara, escreve | `src/hooks/communication/useIncomingCallListener.ts`<br>`supabase/functions/_shared/notification-events.ts` |
 | `type` | `info` | escreve | `src/hooks/system/useNotifications.ts` |
+| `type` | `inlineStr` | compara | `src/components/talkx/suppression/xlsxRows.ts` |
 | `type` | `input_audio` | escreve | `supabase/functions/_shared/ai-audio-input.ts`<br>`supabase/functions/ai-transcribe-audio/openrouter-stt.ts`<br>`supabase/functions/classify-audio-meme/index.ts` |
 | `type` | `integer` | escreve | `analise-prs/resgate-261115/auditoria/ferramentas/auditar-pr.js`<br>`analise-prs/resgate-261115/auditoria/ferramentas/auditar-veredito.js` |
 | `type` | `interactive` | compara | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx` |
@@ -1678,8 +1679,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `available` | compara | `supabase/functions/_shared/evolution-webhook-handlers.ts` |
 | `state` | `close` | compara | `supabase/functions/connection-health-check/index.ts`<br>`supabase/functions/evolution-api/index.ts` |
 | `state` | `closed` | compara, escreve | `src/components/monitoring/hooks/useMonitoringNotifications.ts`<br>`src/hooks/chat/useTypingPresence.ts`<br>`supabase/functions/_shared/ai-circuit.ts` |
-| `state` | `confirmed` | compara, escreve | `supabase/functions/_shared/effect-reconcile.ts` |
-| … +329 linhas — lista completa em `context.json` | | | |
+| … +330 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4253,6 +4253,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SUPPRESSION_FILE_MAX_ROWS` | `500` | `src/components/talkx/suppression/talkxSuppressionFile.ts` |
 | `SUPPRESSION_PHONE_MIN_DIGITS` | `10` | `src/components/talkx/suppression/talkxSuppressionFile.ts` |
 | `SUPPRESSION_PHONE_MAX_DIGITS` | `15` | `src/components/talkx/suppression/talkxSuppressionFile.ts` |
+| `MAX_XML_BYTES` | `32` | `src/components/talkx/suppression/xlsxRows.ts` |
+| `ZIP_END` | `0` | `src/components/talkx/suppression/xlsxRows.ts` |
+| `ZIP_ENTRY` | `0` | `src/components/talkx/suppression/xlsxRows.ts` |
 | `NOTA` | `'text-2xs text-foreground-secondary'` | `src/components/talkx/tracking/TalkXAbTestResults.tsx` |
 | `TODOS` | `'all'` | `src/components/talkx/tracking/TalkXCampaignPausedOverview.tsx` |
 | `BATCH_LIMIT` | `100` | `src/components/talkx/tracking/TalkXCrmLinkBatchCard.tsx` |
@@ -4262,10 +4265,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DATA_JOB_GRACE_CYCLES` | `2` | `src/components/talkx/tracking/talkxDataJobs.ts` |
 | `TALKX_STALL_MIN_MS` | `180` | `src/components/talkx/tracking/talkxHealth.ts` |
 | `TALKX_RATE_WINDOW_MIN` | `5` | `src/components/talkx/tracking/talkxHealth.ts` |
-| `RAIO` | `46` | `src/components/talkx/tracking/talkxProgressRing.ts` |
-| `CIRCUNFERENCIA` | `2` | `src/components/talkx/tracking/talkxProgressRing.ts` |
-| `TALKX_SCHEDULE_DEFAULT_TZ` | `'America/Sao_Paulo'` | `src/components/talkx/tracking/talkxScheduleTab.ts` |
-| … +949 linhas — lista completa em `context.json` | | |
+| … +952 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5035,7 +5035,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | diagnostic-write-failed | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | disk-full | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
 | must-not-read-service-role | `scripts/ci/e2e-isolated-provider-readiness.unit.mjs` |
-| … +2098 linhas — lista completa em `context.json` | |
+| … +2099 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5116,7 +5116,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26254 testes em 2813 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26259 testes em 2814 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5420,7 +5420,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/inbox/__tests__/QuickReplyCardList.test.tsx` | 17 | QuickReplyCardList — carregando · mostra três esqueletos de carregamento e nenhum template · QuickReplyCardList — vazio · sem favoritos avisa e não oferece criação … |
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
 | `src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx` | 17 | intercalar · põe cada mensagem na sua data, no meio das do Zapp · segura o que é anterior à página do Zapp enquanto houver página mais antiga · mantém a ordem de entrega das mensagens do mesmo instante … |
-| … +2513 linhas — lista completa em `context.json` | | |
+| … +2514 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5964,4 +5964,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não editável, sem permissão). Sem este mapa o atendente via só "Não foi possível | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | editar" e não sabia se era prazo, permissão ou mensagem apagada. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2117 linhas — lista completa em `context.json` | |
+| … +2118 linhas — lista completa em `context.json` | |

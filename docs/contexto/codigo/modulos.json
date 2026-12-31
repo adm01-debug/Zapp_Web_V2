@@ -8401,9 +8401,9 @@
   },
   {
    "modulo": "components/talkx",
-   "arquivos": 144,
-   "testes": 217,
-   "linhas": 33021,
+   "arquivos": 145,
+   "testes": 218,
+   "linhas": 33174,
    "itens_menu": [
     "Campanhas"
    ],

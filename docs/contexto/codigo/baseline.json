@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0f229f8d02eedc0daff5f7279a151108feb06973",
+  "commit": "bc8f11cbf6302fef883c6757e09686b6e20859dc",
   "branch": "main",
-  "data_commit": "2026-12-31T19:38:07Z",
+  "data_commit": "2026-12-31T19:40:45Z",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc8f11cb",
+    "data": "2026-12-31",
+    "assunto": "feat(talkx): importa a lista de supressão direto do Excel (#4732)"
+   },
    {
     "sha": "0f229f8d",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "4b3d9127",
     "data": "2026-12-29",
     "assunto": "feat(copiloto,seguranca): aviso de conversa aberta, protecao de tela e sessao do usuario (#4685)"
-   },
-   {
-    "sha": "b79f08d3",
-    "data": "2026-12-29",
-    "assunto": "feat(desempenho): leitura unica de configuracoes, ficha da conversa e URLs assinadas em lote (#4684)"
    }
   ],
-  "arquivos_mudados_7d": 887,
+  "arquivos_mudados_7d": 879,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 400
+    "mudancas": 406
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -214,15 +214,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 8
    },
    {
@@ -258,6 +258,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     "mudancas": 5
    },
@@ -278,6 +282,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
+    "mudancas": 5
+   },
+   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
    },
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "docs/DEPLOYMENT.md",
-    "mudancas": 4
-   },
-   {
-    "arquivo": "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
-    "mudancas": 4
-   },
-   {
-    "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
     "mudancas": 4
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15816,
-  "arquivos_codigo": 5859,
-  "linhas_codigo": 1072779,
+  "arquivos_total": 15819,
+  "arquivos_codigo": 5861,
+  "linhas_codigo": 1073018,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -328,7 +328,7 @@
   "tabelas": 284,
   "migrations": 1330,
   "cron_jobs": 57,
-  "testes": 3229,
+  "testes": 3230,
   "workflows": 26,
   "scripts": 492,
   "docs_md": 4085
@@ -779,8 +779,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2561,
-   "linhas": 432461
+   "arquivos": 2563,
+   "linhas": 432700
   },
   "src/config": {
    "arquivos": 3,
@@ -1478,6 +1478,7 @@
    "VITE_DEEP_LINK_DRAFT_HOSTS",
    "VITE_RADAR_MOCK",
    "VITE_SEARCHBOX_MONTHLY_SESSION_LIMIT",
+   "XLSX_FIXTURE",
    "ZAPP_CSS_UNDER_TEST"
   ],
   "ciclos_de_import": 16,

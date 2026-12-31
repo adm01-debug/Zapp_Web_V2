@@ -7922,6 +7922,7 @@
    "src/components/dashboard/overview/DashboardCard.tsx",
    "src/components/talkx/kit/dialogs.tsx",
    "src/components/talkx/suppression/talkxSuppressionFile.ts",
+   "src/components/talkx/suppression/xlsxRows.ts",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/lib/utils.ts"
