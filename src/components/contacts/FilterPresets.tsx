@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,8 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Bookmark, Plus, X, Filter, Check, Pencil, RefreshCw, Star, MoreHorizontal } from 'lucide-react';
-import { toast } from 'sonner';
-import { VALID_TAB_TYPES } from './contactTypeOrder';
+import { useContactFilterPresets } from '@/hooks/contacts/useContactFilterPresets';
 
 export interface FilterPreset {
   id: string;
@@ -28,115 +27,52 @@ interface FilterPresetsProps {
   currentFilters: FilterPreset['filters'];
 }
 
-const STORAGE_KEY = 'contact-filter-presets';
-
-function isValidPreset(p: unknown): p is FilterPreset {
-  if (!p || typeof p !== 'object' || Array.isArray(p)) return false;
-  const o = p as Record<string, unknown>;
-  if (typeof o.id !== 'string' || typeof o.name !== 'string') return false;
-  if (o.isDefault !== undefined && typeof o.isDefault !== 'boolean') return false;
-  if (!o.filters || typeof o.filters !== 'object' || Array.isArray(o.filters)) return false;
-  const f = o.filters as Record<string, unknown>;
-  const filterKeys = ['type', 'company', 'jobTitle', 'tag', 'dateRange'] as const;
-  return filterKeys.every(k => f[k] === undefined || typeof f[k] === 'string');
-}
-
-const hasValidType = (p: FilterPreset) => p.filters.type === undefined || VALID_TAB_TYPES.has(p.filters.type);
-
-/** Lê os presets salvos; `dropped` conta os malformados ou com tipo de contato extinto. */
-function readPresets(): { presets: FilterPreset[]; dropped: number } {
-  try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (!Array.isArray(parsed)) return { presets: [], dropped: 0 };
-    const presets = parsed.filter(isValidPreset).filter(hasValidType);
-    return { presets, dropped: parsed.length - presets.length };
-  } catch { return { presets: [], dropped: 0 }; }
-}
-
-function savePresets(presets: FilterPreset[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(presets));
-}
-
 export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsProps) {
-  const [initial] = useState(readPresets);
-  const [presets, setPresets] = useState<FilterPreset[]>(initial.presets);
-
-  useEffect(() => {
-    if (initial.dropped === 0) return;
-    savePresets(initial.presets);
-    toast.info(
-      initial.dropped === 1
-        ? '1 filtro salvo inválido foi removido'
-        : `${initial.dropped} filtros salvos inválidos foram removidos`,
-    );
-  }, [initial]);
+  const {
+    presets, isLoading, isError, isSaving, saveFilter, updateFilter, deleteFilter, setDefault,
+  } = useContactFilterPresets();
   const [saving, setSaving] = useState(false);
   const [newName, setNewName] = useState('');
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameName, setRenameName] = useState('');
-  const appliedDefaultRef = useRef(false);
+  const defaultCheckedRef = useRef(false);
 
   const hasActiveFilters = Object.values(currentFilters).some(v => v && v !== 'all');
 
-  const handleSave = useCallback(() => {
-    if (!newName.trim()) return;
-    const preset: FilterPreset = {
-      id: crypto.randomUUID(),
-      name: newName.trim(),
-      filters: { ...currentFilters },
-    };
-    const updated = [...presets, preset];
-    setPresets(updated);
-    savePresets(updated);
-    setNewName('');
-    setSaving(false);
-    toast.success(`Filtro "${preset.name}" salvo!`);
-  }, [newName, currentFilters, presets]);
-
-  const handleDelete = (id: string) => {
-    const updated = presets.filter(p => p.id !== id);
-    setPresets(updated);
-    savePresets(updated);
-    toast.success('Filtro removido');
+  const handleSave = () => {
+    const name = newName.trim();
+    if (!name || isSaving) return;
+    // O campo só fecha depois de gravado: se falhar, o nome digitado continua ali.
+    saveFilter({ name, filters: { ...currentFilters } }, {
+      onSuccess: () => { setNewName(''); setSaving(false); },
+    });
   };
 
   /** CT-018 — renomear mantém os filtros; só o rótulo muda. */
-  const handleRename = (id: string, name: string) => {
+  const handleRename = (preset: FilterPreset, name: string) => {
     const nome = name.trim();
     if (!nome) return;
-    const updated = presets.map(p => (p.id === id ? { ...p, name: nome } : p));
-    setPresets(updated);
-    savePresets(updated);
-    setRenamingId(null);
-    setRenameName('');
-    toast.success(`Filtro renomeado para "${nome}"`);
-  };
-
-  /** CT-018 — atualizar grava os filtros atuais por cima dos do preset. */
-  const handleUpdate = (id: string) => {
-    const updated = presets.map(p => (p.id === id ? { ...p, filters: { ...currentFilters } } : p));
-    setPresets(updated);
-    savePresets(updated);
-    const nome = presets.find(p => p.id === id)?.name ?? '';
-    toast.success(`Filtro "${nome}" atualizado com os filtros atuais`);
+    updateFilter({ id: preset.id, name: nome, filters: preset.filters }, {
+      onSuccess: () => { setRenamingId(null); setRenameName(''); },
+    });
   };
 
   /** CT-018 — só um padrão por vez; marcar o mesmo de novo o desmarca. */
-  const handleToggleDefault = (id: string) => {
-    const atual = presets.find(p => p.id === id)?.isDefault === true;
-    const updated = presets.map(p => ({ ...p, isDefault: p.id === id ? !atual : false }));
-    setPresets(updated);
-    savePresets(updated);
-    toast.success(atual ? 'Filtro padrão removido' : 'Filtro definido como padrão');
+  const handleToggleDefault = (preset: FilterPreset) => {
+    if (preset.isDefault) {
+      updateFilter({ id: preset.id, name: preset.name, filters: preset.filters, is_default: false });
+    } else {
+      setDefault(preset.id);
+    }
   };
 
+  // Padrão: uma vez por abertura, e nunca por cima de filtro que a pessoa já escolheu.
   useEffect(() => {
-    if (appliedDefaultRef.current) return;
-    const padrao = initial.presets.find(p => p.isDefault);
-    if (!padrao) return;
-    appliedDefaultRef.current = true;
-    onApplyPreset(padrao);
-  }, [initial.presets, onApplyPreset]);
+    if (isLoading || isError || defaultCheckedRef.current) return;
+    defaultCheckedRef.current = true;
+    const padrao = presets.find(p => p.isDefault);
+    if (padrao && !hasActiveFilters) onApplyPreset(padrao);
+  }, [isLoading, isError, presets, hasActiveFilters, onApplyPreset]);
 
   return (
     <Popover>
@@ -155,8 +91,12 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
         <div className="space-y-3">
           <p className="text-xs font-semibold text-foreground">Filtros Salvos</p>
 
-          {presets.length === 0 && !saving && (
-            <p className="text-xs text-muted-foreground py-2 text-center">Nenhum filtro salvo</p>
+          {isError ? (
+            <p role="alert" className="text-xs text-destructive py-2 text-center">Não foi possível carregar seus filtros</p>
+          ) : presets.length === 0 && !saving && (
+            <p className="text-xs text-muted-foreground py-2 text-center">
+              {isLoading ? 'Carregando filtros...' : 'Nenhum filtro salvo'}
+            </p>
           )}
 
           <AnimatePresence>
@@ -174,7 +114,7 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
                       value={renameName}
                       onChange={e => setRenameName(e.target.value)}
                       onKeyDown={e => {
-                        if (e.key === 'Enter') handleRename(preset.id, renameName);
+                        if (e.key === 'Enter') handleRename(preset, renameName);
                         if (e.key === 'Escape') setRenamingId(null);
                       }}
                       aria-label={`Novo nome do filtro ${preset.name}`}
@@ -182,7 +122,7 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
                       autoFocus
                     />
                     <button
-                      onClick={() => handleRename(preset.id, renameName)}
+                      onClick={() => handleRename(preset, renameName)}
                       aria-label="Confirmar novo nome"
                       className="p-1 text-primary hover:text-primary/80"
                     >
@@ -232,14 +172,14 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
                         <DropdownMenuItem
                           className="text-xs gap-1.5"
                           disabled={!hasActiveFilters}
-                          onSelect={() => handleUpdate(preset.id)}
+                          onSelect={() => updateFilter({ id: preset.id, name: preset.name, filters: { ...currentFilters } })}
                         >
                           <RefreshCw className="w-3 h-3" />
                           Atualizar com filtros atuais
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           className="text-xs gap-1.5"
-                          onSelect={() => handleToggleDefault(preset.id)}
+                          onSelect={() => handleToggleDefault(preset)}
                         >
                           <Star className="w-3 h-3" />
                           {preset.isDefault ? 'Remover padrão' : 'Definir como padrão'}
@@ -247,7 +187,7 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                           className="text-xs gap-1.5 text-destructive focus:text-destructive"
-                          onSelect={() => handleDelete(preset.id)}
+                          onSelect={() => deleteFilter(preset.id)}
                         >
                           <X className="w-3 h-3" />
                           Excluir
@@ -274,7 +214,7 @@ export function FilterPresets({ onApplyPreset, currentFilters }: FilterPresetsPr
                 className="h-7 text-xs"
                 autoFocus
               />
-              <button aria-label="Salvar filtro" onClick={handleSave} className="p-1 text-primary hover:text-primary/80">
+              <button aria-label="Salvar filtro" onClick={handleSave} disabled={isSaving} className="p-1 text-primary hover:text-primary/80">
                 <Check className="w-3.5 h-3.5" />
               </button>
               <button aria-label="Cancelar" onClick={() => setSaving(false)} className="p-1 text-muted-foreground hover:text-foreground">
