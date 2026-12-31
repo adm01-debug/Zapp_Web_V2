@@ -32,6 +32,33 @@ export function isStoredMediaUrl(url: unknown): url is string {
   return typeof url === "string" && url.includes("/storage/v1/");
 }
 
+/** O que fazer com o link que a mensagem traz. */
+export type MediaImportoGate = "recusar" | "so_se_vazio" | "livre";
+
+/** O link `mmg.whatsapp.net` carrega o vencimento em `?oe=<epoch em segundos, hex>`. */
+export function whatsappLinkExpired(url: string, now: Date): boolean {
+  const match = /[?&]oe=([0-9a-fA-F]+)/.exec(url);
+  if (!match) return false;
+  return Number.parseInt(match[1], 16) * 1000 <= now.getTime();
+}
+
+/**
+ * Decide quem pode receber arquivo por cima do link atual:
+ *   * `recusar`     - ja temos o arquivo (Storage): nunca troca;
+ *   * `so_se_vazio` - link de outro servico: so preenche quando a mensagem nao tem link nenhum;
+ *   * `livre`       - link do WhatsApp vencido ou vazio: o arquivo da copia pode entrar.
+ */
+export function gateForMediaUrl(url: unknown, now: Date): MediaImportoGate {
+  if (isStoredMediaUrl(url)) return "recusar";
+  if (typeof url !== "string") return "livre";
+  if (url.includes("whatsapp-media") || url.includes("audio-messages")) return "recusar";
+  if (url.trim() === "") return "livre";
+  if (url.includes("whatsapp.net") || url.includes("mmg.")) {
+    return whatsappLinkExpired(url, now) ? "livre" : "recusar";
+  }
+  return "so_se_vazio";
+}
+
 /** `media_meta` sem a marca de não guardado; o resto fica como está. */
 export function withoutNotStoredMark(meta: unknown): Record<string, unknown> {
   if (!isRecord(meta)) return {};
