@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import {
   RULE_FIELDS, rulesJoin, splitRules, useAudienceEstimate, type RuleField, type SegmentRule,
 } from '@/hooks/integrations/useTalkXSegments';
+import { useSegmentAudience } from '@/hooks/integrations/useSegmentAudience';
 import { IconTile, RailCard, fmtInt } from '../talkxShared';
 import { toast } from 'sonner';
 import { RuleRow } from './RuleRow';
@@ -67,6 +68,10 @@ export function TalkXSegmentBuilder({
   // antes de o usuário tentar publicar. O valor do hook cobre o mesmo cálculo,
   // a derivação local mostra o aviso imediatamente (antes do fetch resolver).
   const incompleteCount = est?.incompleteCount ?? splitRules(rules).incompleteCount;
+  // Total da base e suprimidos vêm da MESMA RPC (modo sample) e não existiam na
+  // tela: sem eles o operador não distinguia "público pequeno" de "público
+  // grande com muita supressão".
+  const audiencia = useSegmentAudience(rules as Parameters<typeof useSegmentAudience>[0], incompleteCount === 0);
   const [dragOverGroupId, setDragOverGroupId] = React.useState<string | null>(null);
   const [draggingField, setDraggingField] = React.useState<string | null>(null);
   // X107: busca no catálogo de filtros (sem acento, sem caixa), por rótulo ou chave.
@@ -425,6 +430,12 @@ export function TalkXSegmentBuilder({
           <p className="text-xs text-foreground-secondary">contatos</p>
           {incompleteCount > 0 && (
             <p className="text-2xs text-dash-amber mt-2">{incompleteCount} condição(ões) incompleta(s) fora da estimativa</p>
+          )}
+          {audiencia.count > 0 && audiencia.totalBase > 0 && (
+            <p className="text-2xs text-foreground-secondary mt-1" data-testid="talkx-audiencia-base">
+              De {fmtInt(audiencia.totalBase)} contatos na base
+              {audiencia.suppressed > 0 ? `, ${fmtInt(audiencia.suppressed)} suprimido${audiencia.suppressed === 1 ? '' : 's'}` : ''}
+            </p>
           )}
           {est?.sample && est.sample.length > 0 && !audienceTabs && (
             <div className="mt-3">
