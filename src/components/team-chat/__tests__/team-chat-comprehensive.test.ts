@@ -39,6 +39,10 @@ const f = vi.hoisted(() => {
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      f.rpcs.push({ fn, args });
+      return Promise.resolve({ data: null, error: f.banco.erro });
+    },
     from: (table: string) => {
       const no: Record<string, unknown> = {};
       no.insert = (payload: Record<string, unknown>) => {
@@ -213,6 +217,7 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
     f.inserts.length = 0;
     f.updates.length = 0;
     f.deletes.length = 0;
+    f.rpcs.length = 0;
     f.banco.erro = null;
     f.perfil = { id: 'eu', role: 'admin' };
     vi.clearAllMocks();
@@ -292,7 +297,7 @@ describe('Team Chat — persistência e invalidação das mutations', () => {
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['team-messages', 'conv-a'] });
   });
 
-  it('useDeleteTeamMessage apaga a mensagem e invalida as duas listas', async () => {
+  it('useDeleteTeamMessage guarda o original pela função, sem DELETE, e invalida as duas listas', async () => {
     const { invalidar, wrapper } = clienteDeTeste();
     const { result } = renderHook(() => useDeleteTeamMessage(), { wrapper });
 

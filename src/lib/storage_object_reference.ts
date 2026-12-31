@@ -12,6 +12,7 @@ export const PRIVATE_MEDIA_BUCKETS = [
   'audio-memes',
   'custom-emojis',
   'stickers',
+  'whaticket-historico',
 ] as const;
 
 const STORAGE_OBJECT_PATH_PREFIXES = [

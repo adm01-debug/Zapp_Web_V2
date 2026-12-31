@@ -5,34 +5,34 @@
   "vitest",
   "playwright"
  ],
- "total": 3149,
+ "total": 3219,
  "por_tipo": {
-  "contrato": 121,
-  "e2e": 81,
-  "pytest": 3,
+  "contrato": 124,
+  "e2e": 83,
+  "pytest": 4,
   "qa": 10,
-  "unit": 2841
+  "unit": 2905
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 2373
+   "arquivos": 2423
   },
   {
    "padrao": "outro",
-   "arquivos": 268
+   "arquivos": 276
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 233
+   "arquivos": 240
   },
   {
    "padrao": "tests/",
-   "arquivos": 101
+   "arquivos": 104
   },
   {
    "padrao": "e2e/",
-   "arquivos": 81
+   "arquivos": 83
   }
  ],
  "arquivos": [
@@ -150,7 +150,7 @@
   {
    "arquivo": "e2e/a11y-dashboard-abas.spec.ts",
    "tipo": "e2e",
-   "linhas": 165,
+   "linhas": 232,
    "testa": [],
    "casos": 1
   },
@@ -354,7 +354,7 @@
   {
    "arquivo": "e2e/email-navy-visual.spec.ts",
    "tipo": "e2e",
-   "linhas": 793,
+   "linhas": 794,
    "testa": [],
    "casos": 22
   },
@@ -488,6 +488,13 @@
    "casos": 0
   },
   {
+   "arquivo": "e2e/fixtures/rede-fechada.ts",
+   "tipo": "e2e",
+   "linhas": 42,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "e2e/fixtures/seed-files-tab.mjs",
    "tipo": "e2e",
    "linhas": 295,
@@ -504,7 +511,7 @@
   {
    "arquivo": "e2e/fixtures/talkx-demo.ts",
    "tipo": "e2e",
-   "linhas": 451,
+   "linhas": 454,
    "testa": [],
    "casos": 0
   },
@@ -584,7 +591,7 @@
   {
    "arquivo": "e2e/navegacao-modulos.spec.ts",
    "tipo": "e2e",
-   "linhas": 2050,
+   "linhas": 2051,
    "testa": [
     "scripts/e2e-isolated/fixture-access.mjs",
     "src/lib/productName.ts"
@@ -633,6 +640,13 @@
    "arquivo": "e2e/reactions.spec.ts",
    "tipo": "e2e",
    "linhas": 166,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "e2e/rede-fechada.spec.ts",
+   "tipo": "e2e",
+   "linhas": 55,
    "testa": [],
    "casos": 3
   },
@@ -773,6 +787,15 @@
     "src/components/ui/tabs.tsx"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "scripts/ci/a11y-focus-outline-ratchet.unit.mjs",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "scripts/ci/a11y-focus-outline-ratchet.mjs"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "scripts/ci/actions-kpi.unit.mjs",
@@ -1023,7 +1046,7 @@
   {
    "arquivo": "scripts/ci/ci-gate.unit.mjs",
    "tipo": "unit",
-   "linhas": 130,
+   "linhas": 131,
    "testa": [
     "scripts/ci/workflow-test-support.mjs"
    ],
@@ -1212,9 +1235,9 @@
   {
    "arquivo": "scripts/ci/docs-estado-registry-convention.unit.mjs",
    "tipo": "unit",
-   "linhas": 446,
+   "linhas": 462,
    "testa": [],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "scripts/ci/docs-realtime-citations.unit.mjs",
@@ -1325,7 +1348,7 @@
   {
    "arquivo": "scripts/ci/e2e-isolated-fixtures.unit.mjs",
    "tipo": "unit",
-   "linhas": 167,
+   "linhas": 169,
    "testa": [],
    "casos": 7
   },
@@ -1389,12 +1412,12 @@
   {
    "arquivo": "scripts/ci/e2e-isolated-migrations.unit.mjs",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 149,
    "testa": [
     "scripts/e2e-isolated/migrations.mjs",
     "scripts/e2e-isolated/runtime-contract.mjs"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "scripts/ci/e2e-isolated-network-contexts.unit.mjs",
@@ -1630,6 +1653,13 @@
    "casos": 3
   },
   {
+   "arquivo": "scripts/ci/e2e-rede-fechada.unit.mjs",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [],
+   "casos": 8
+  },
+  {
    "arquivo": "scripts/ci/e2e-tarefas-project.unit.mjs",
    "tipo": "unit",
    "linhas": 63,
@@ -1637,6 +1667,13 @@
     "scripts/ci/workflow-test-support.mjs"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "scripts/ci/e2e-teardown.unit.mjs",
+   "tipo": "unit",
+   "linhas": 132,
+   "testa": [],
+   "casos": 8
   },
   {
    "arquivo": "scripts/ci/edge-coverage-authz.unit.mjs",
@@ -1651,6 +1688,13 @@
    "linhas": 537,
    "testa": [],
    "casos": 15
+  },
+  {
+   "arquivo": "scripts/ci/edges-sem-caller.unit.mjs",
+   "tipo": "unit",
+   "linhas": 289,
+   "testa": [],
+   "casos": 14
   },
   {
    "arquivo": "scripts/ci/email-en088-medicao-docs.unit.mjs",
@@ -1678,11 +1722,20 @@
   {
    "arquivo": "scripts/ci/fila-merge.unit.mjs",
    "tipo": "unit",
-   "linhas": 213,
+   "linhas": 297,
    "testa": [
     "scripts/ci/fila-merge.mjs"
    ],
-   "casos": 21
+   "casos": 28
+  },
+  {
+   "arquivo": "scripts/ci/freio-atualizacoes.unit.mjs",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "scripts/ci/freio-atualizacoes.mjs"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "scripts/ci/front-release-targets.unit.mjs",
@@ -1712,11 +1765,11 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
    "tipo": "unit",
-   "linhas": 452,
+   "linhas": 530,
    "testa": [
     "scripts/ci/github-settings-guard.mjs"
    ],
-   "casos": 24
+   "casos": 28
   },
   {
    "arquivo": "scripts/ci/gitleaks-config.unit.mjs",
@@ -2271,7 +2324,7 @@
   {
    "arquivo": "scripts/ci/vercel-config.unit.mjs",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 94,
    "testa": [],
    "casos": 12
   },
@@ -2320,6 +2373,15 @@
     "scripts/vercel/verify-release-targets.mjs"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "scripts/ci/verify-release-targets-pausado.unit.mjs",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "scripts/vercel/verify-release-targets.mjs"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "scripts/ci/verify-release-targets-sucessor.unit.mjs",
@@ -2392,6 +2454,13 @@
    "linhas": 342,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "scripts/db-audit/ce35-ops-alertas-backup-reincidencia.test.mjs",
+   "tipo": "unit",
+   "linhas": 179,
+   "testa": [],
+   "casos": 9
   },
   {
    "arquivo": "scripts/db-audit/check-catalog-fresh.test.mjs",
@@ -2491,6 +2560,13 @@
    "linhas": 147,
    "testa": [],
    "casos": 11
+  },
+  {
+   "arquivo": "scripts/db-audit/dashboard-leaderboard-resolvidas.test.mjs",
+   "tipo": "unit",
+   "linhas": 206,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "scripts/db-audit/database-identity.test.mjs",
@@ -2926,7 +3002,7 @@
   {
    "arquivo": "scripts/edge-deploy/manifest.unit.mjs",
    "tipo": "unit",
-   "linhas": 303,
+   "linhas": 308,
    "testa": [
     "scripts/edge-deploy/manifest-lib.mjs"
    ],
@@ -3145,7 +3221,7 @@
   {
    "arquivo": "scripts/supabase_snapshot/test_snapshot.py",
    "tipo": "pytest",
-   "linhas": 901,
+   "linhas": 997,
    "testa": [],
    "casos": 0
   },
@@ -3170,11 +3246,11 @@
   {
    "arquivo": "scripts/talkx/v4-status.unit.mjs",
    "tipo": "unit",
-   "linhas": 290,
+   "linhas": 358,
    "testa": [
     "scripts/talkx/v4-status.mjs"
    ],
-   "casos": 22
+   "casos": 27
   },
   {
    "arquivo": "scripts/tarefas/seed-local-imagens.unit.mjs",
@@ -3214,9 +3290,16 @@
   {
    "arquivo": "scripts/vercel/ignore-build.unit.mjs",
    "tipo": "unit",
-   "linhas": 117,
+   "linhas": 90,
    "testa": [],
-   "casos": 8
+   "casos": 9
+  },
+  {
+   "arquivo": "scripts/whaticket/test_mapear.py",
+   "tipo": "pytest",
+   "linhas": 167,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "src/__tests__/a11y/icon-button-names.test.ts",
@@ -3718,11 +3801,11 @@
   {
    "arquivo": "src/components/admin/__tests__/DepartamentosTab.test.tsx",
    "tipo": "unit",
-   "linhas": 135,
+   "linhas": 185,
    "testa": [
     "src/components/admin/DepartamentosTab.tsx"
    ],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "src/components/admin/__tests__/ForceLogoutButton.test.tsx",
@@ -3748,6 +3831,15 @@
    "linhas": 156,
    "testa": [
     "src/components/admin/IdentidadesTab.tsx"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/LinkPreviewCacheMetricsCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/components/admin/LinkPreviewCacheMetricsCard.tsx"
    ],
    "casos": 7
   },
@@ -3915,12 +4007,12 @@
   {
    "arquivo": "src/components/admin/__tests__/useAdminDataCreateUser.test.ts",
    "tipo": "unit",
-   "linhas": 249,
+   "linhas": 263,
    "testa": [
     "src/components/admin/useAdminData.ts",
     "src/lib/invokeEdge.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/admin/__tests__/useAdminDataRamal.test.ts",
@@ -4025,13 +4117,13 @@
   {
    "arquivo": "src/components/agents/__tests__/InviteAgentDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 241,
    "testa": [
     "src/components/agents/InviteAgentDialog.tsx",
     "src/components/agents/inviteErrors.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/components/ai/__tests__/AutoTicketClassifier.test.tsx",
@@ -4242,9 +4334,27 @@
    "casos": 15
   },
   {
+   "arquivo": "src/components/automations/__tests__/AutomationExecutionsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 140,
+   "testa": [
+    "src/components/automations/AutomationExecutionsPanel.tsx"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/components/automations/__tests__/AutomationsManager.confirmacaoExclusao.test.tsx",
    "tipo": "unit",
    "linhas": 66,
+   "testa": [
+    "src/components/automations/AutomationsManager.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/automations/__tests__/AutomationsManager.historico.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
    "testa": [
     "src/components/automations/AutomationsManager.tsx"
    ],
@@ -4259,6 +4369,16 @@
     "src/components/automations/useAutomations.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/automations/__tests__/useAutomations.motivoEncerramento.test.tsx",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "src/components/automations/automationConstants.ts",
+    "src/components/automations/useAutomations.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/calls/__tests__/ActiveCallBar.test.tsx",
@@ -5589,6 +5709,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/contacts/__tests__/ContactCard.encaminhamento-externo.test.tsx",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/components/contacts/ContactCard.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/contacts/__tests__/ContactCardInfo.test.tsx",
    "tipo": "unit",
    "linhas": 108,
@@ -6249,16 +6378,25 @@
   {
    "arquivo": "src/components/copilot/__tests__/RadarLearningPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 66,
    "testa": [
     "src/components/copilot/RadarLearningPanel.tsx"
    ],
-   "casos": 6
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.analysis.test.tsx",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/components/copilot/RadarPhase8to15Panel.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.battle-stall-speed.test.tsx",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 107,
    "testa": [
     "src/components/copilot/RadarPhase8to15Panel.tsx"
    ],
@@ -6267,7 +6405,7 @@
   {
    "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.cv105.test.tsx",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 104,
    "testa": [
     "src/components/copilot/RadarPhase8to15Panel.tsx"
    ],
@@ -6276,7 +6414,26 @@
   {
    "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.followup.test.tsx",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 63,
+   "testa": [
+    "src/components/copilot/RadarPhase8to15Panel.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.logistics.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/components/copilot/RadarPhase8to15Panel.tsx",
+    "src/hooks/crm/useContactCrmAttributes.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/copilot/__tests__/RadarPhase8to15Panel.negotiation.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
    "testa": [
     "src/components/copilot/RadarPhase8to15Panel.tsx"
    ],
@@ -6714,11 +6871,11 @@
   {
    "arquivo": "src/components/dashboard/__tests__/ProgressiveDisclosureDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 98,
    "testa": [
     "src/components/dashboard/ProgressiveDisclosureDashboard.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/components/dashboard/__tests__/QueueHealthTable.test.tsx",
@@ -7014,11 +7171,11 @@
   {
    "arquivo": "src/components/diagnostics/__tests__/ConnectionHealthPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 152,
    "testa": [
     "src/components/diagnostics/ConnectionHealthPanel.tsx"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/components/diagnostics/__tests__/DiagnosticsView.health.test.tsx",
@@ -7434,6 +7591,15 @@
    "casos": 30
   },
   {
+   "arquivo": "src/components/gmail/__tests__/EmailRichTextEditor.link.test.tsx",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/components/gmail/EmailRichTextEditor.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/gmail/__tests__/EmailThreadView.test.tsx",
    "tipo": "unit",
    "linhas": 344,
@@ -7464,6 +7630,17 @@
     "src/hooks/integrations/useGmail.ts"
    ],
    "casos": 27
+  },
+  {
+   "arquivo": "src/components/gmail/__tests__/GmailLabelsDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 152,
+   "testa": [
+    "src/components/gmail/GmailLabelSidebar.tsx",
+    "src/hooks/gmail/gmailApi.ts",
+    "src/hooks/integrations/useGmail.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/components/gmail/__tests__/GmailLabelSidebar.test.tsx",
@@ -7611,6 +7788,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/inbox/__tests__/AISuggestions.ia060.test.tsx",
+   "tipo": "unit",
+   "linhas": 181,
+   "testa": [
+    "src/components/inbox/AISuggestions.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/inbox/__tests__/AISuggestions.ia074.test.tsx",
    "tipo": "unit",
    "linhas": 93,
@@ -7658,21 +7844,21 @@
   {
    "arquivo": "src/components/inbox/__tests__/AudioMessagePlayer.a11y-buttons.test.tsx",
    "tipo": "unit",
-   "linhas": 97,
+   "linhas": 114,
    "testa": [
     "src/components/inbox/AudioMessagePlayer.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 100,
    "testa": [
     "src/components/inbox/AudioMessagePlayer.tsx",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/inbox/__tests__/AudioMessagePlayer.transcricao-acessivel.test.tsx",
@@ -7726,7 +7912,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/ChatPanel.atalhos-busca.test.tsx",
    "tipo": "unit",
-   "linhas": 234,
+   "linhas": 237,
    "testa": [
     "src/components/inbox/ChatPanel.tsx",
     "src/components/ui/tooltip.tsx",
@@ -7748,7 +7934,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/ChatPanel.ghost-text.test.tsx",
    "tipo": "unit",
-   "linhas": 217,
+   "linhas": 220,
    "testa": [
     "src/components/inbox/ChatPanel.tsx",
     "src/components/ui/tooltip.tsx",
@@ -7768,12 +7954,12 @@
   {
    "arquivo": "src/components/inbox/__tests__/ChatPanel.scheduled-media.test.tsx",
    "tipo": "unit",
-   "linhas": 297,
+   "linhas": 324,
    "testa": [
     "src/components/inbox/ChatPanel.tsx",
     "src/types/chat.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/components/inbox/__tests__/ChatPanel.typing-presence.test.tsx",
@@ -8036,6 +8222,18 @@
    "casos": 8
   },
   {
+   "arquivo": "src/components/inbox/__tests__/FileUploader.erro-visivel.test.tsx",
+   "tipo": "unit",
+   "linhas": 169,
+   "testa": [
+    "src/components/inbox/FileUploader.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/services/fileSecurityScanner.service.ts",
+    "src/utils/whatsappFileTypes.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/inbox/__tests__/FileUploader.n-039.test.tsx",
    "tipo": "unit",
    "linhas": 185,
@@ -8059,7 +8257,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/FileUploader.retry-envio.test.tsx",
    "tipo": "unit",
-   "linhas": 267,
+   "linhas": 272,
    "testa": [
     "src/components/inbox/FileUploader.tsx",
     "src/components/ui/tooltip.tsx"
@@ -8984,25 +9182,26 @@
   {
    "arquivo": "src/components/inbox/__tests__/useChatMediaSending.resolve-e-autosave.test.ts",
    "tipo": "unit",
-   "linhas": 169,
+   "linhas": 180,
    "testa": [
     "src/components/inbox/useChatMediaSending.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/inbox/__tests__/useFileUploadLogic.test.tsx",
    "tipo": "unit",
-   "linhas": 316,
+   "linhas": 398,
    "testa": [
-    "src/components/inbox/useFileUploadLogic.ts"
+    "src/components/inbox/useFileUploadLogic.ts",
+    "src/services/fileSecurityScanner.service.ts"
    ],
-   "casos": 11
+   "casos": 15
   },
   {
    "arquivo": "src/components/inbox/__tests__/useFileUploadLogic.u7.test.tsx",
    "tipo": "unit",
-   "linhas": 217,
+   "linhas": 222,
    "testa": [
     "src/components/inbox/useFileUploadLogic.ts"
    ],
@@ -9020,7 +9219,7 @@
   {
    "arquivo": "src/components/inbox/__tests__/useGlobalSearchData.eventos.test.tsx",
    "tipo": "unit",
-   "linhas": 232,
+   "linhas": 233,
    "testa": [
     "src/components/inbox/GlobalSearch.tsx",
     "src/components/inbox/useGlobalSearchData.ts"
@@ -9409,7 +9608,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatInputArea.limite-enter.test.tsx",
    "tipo": "unit",
-   "linhas": 481,
+   "linhas": 484,
    "testa": [
     "src/components/inbox/FileUploader.tsx",
     "src/components/inbox/chat/ChatInputArea.tsx",
@@ -9424,7 +9623,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatInputArea.radar-fases8a15.test.tsx",
    "tipo": "unit",
-   "linhas": 227,
+   "linhas": 243,
    "testa": [
     "src/components/inbox/FileUploader.tsx",
     "src/components/inbox/chat/ChatInputArea.tsx",
@@ -9432,7 +9631,7 @@
     "src/components/ui/tooltip.tsx",
     "src/types/chat.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatInputArea.trava-manutencao-e02.test.tsx",
@@ -9504,6 +9703,16 @@
     "src/types/chat.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/inbox/chat/__tests__/ChatMessagesArea.navegacao-teclado.test.tsx",
+   "tipo": "unit",
+   "linhas": 182,
+   "testa": [
+    "src/components/inbox/chat/ChatMessagesArea.tsx",
+    "src/types/chat.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/ChatMessagesArea.pagination.test.tsx",
@@ -9737,7 +9946,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/forwardChatTransport.test.tsx",
    "tipo": "unit",
-   "linhas": 286,
+   "linhas": 287,
    "testa": [
     "src/components/inbox/chat/useChatPanelHandlers.ts",
     "src/hooks/chat/useForwardMedia.ts",
@@ -9773,6 +9982,30 @@
     "src/components/inbox/chat/HighlightedText.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/inbox/chat/__tests__/historicoBuscaGaleria.test.tsx",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "src/hooks/chat/useContactMedia.ts",
+    "src/hooks/chat/useContactMediaCounts.ts",
+    "src/hooks/chat/useFilesActions.ts",
+    "src/lib/historicoArquivos.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+   "tipo": "unit",
+   "linhas": 151,
+   "testa": [
+    "src/components/inbox/chat/HistoricoBubble.tsx",
+    "src/hooks/chat/useConversaComHistorico.ts",
+    "src/lib/historicoWhaticket.ts",
+    "src/types/chat.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/LinkPreviewCard.imagem-proxy.test.tsx",
@@ -9857,7 +10090,7 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/MessageBubble.saveReceivedSticker.test.tsx",
    "tipo": "unit",
-   "linhas": 400,
+   "linhas": 405,
    "testa": [
     "src/components/inbox/chat/MessageBubble.tsx",
     "src/config/supabase.ts",
@@ -9981,6 +10214,16 @@
     "src/lib/inboxDraftSession.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/inbox/chat/__tests__/useChatInputLogic.trava-recarga.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/components/inbox/chat/useChatInputLogic.ts",
+    "src/lib/reload-blockers.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/useChatPanelHandlers.assinatura-retry.test.tsx",
@@ -10983,7 +11226,7 @@
   {
    "arquivo": "src/components/inbox/tabs/__tests__/FilesTab.chips-apos-exclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 177,
+   "linhas": 178,
    "testa": [
     "src/components/inbox/tabs/FilesTab.tsx",
     "src/hooks/chat/useContactMedia.ts",
@@ -11331,15 +11574,6 @@
     "src/hooks/ui/use-toast.ts"
    ],
    "casos": 7
-  },
-  {
-   "arquivo": "src/components/integrations/__tests__/BitrixIntegrationView.test.tsx",
-   "tipo": "unit",
-   "linhas": 78,
-   "testa": [
-    "src/components/integrations/BitrixIntegrationView.tsx"
-   ],
-   "casos": 5
   },
   {
    "arquivo": "src/components/integrations/__tests__/corCruaTokens.test.tsx",
@@ -12112,11 +12346,12 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixSavedAudiences.test.tsx",
    "tipo": "unit",
-   "linhas": 120,
+   "linhas": 190,
    "testa": [
-    "src/components/multiplix/MultiplixSavedAudiences.tsx"
+    "src/components/multiplix/MultiplixSavedAudiences.tsx",
+    "src/hooks/integrations/useMultiplixSavedAudiences.ts"
    ],
-   "casos": 6
+   "casos": 10
   },
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.composicao-validacao.test.tsx",
@@ -12148,11 +12383,11 @@
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.f78-autosave.test.tsx",
    "tipo": "unit",
-   "linhas": 207,
+   "linhas": 225,
    "testa": [
     "src/components/multiplix/MultiplixView.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/multiplix/__tests__/MultiplixView.f79-revisao.test.tsx",
@@ -12514,6 +12749,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/payments/__tests__/PaymentLinksView.test.tsx",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "src/components/payments/PaymentLinksView.tsx",
+    "src/hooks/payments/usePaymentLinks.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/performance/__tests__/HotRoutePrefetcher.test.tsx",
    "tipo": "unit",
    "linhas": 147,
@@ -12572,7 +12817,7 @@
   {
    "arquivo": "src/components/queues/__tests__/PeriodSelector.test.tsx",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 106,
    "testa": [
     "src/components/queues/PeriodSelector.tsx"
    ],
@@ -13015,6 +13260,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/security/__tests__/MessageReportsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 183,
+   "testa": [
+    "src/components/security/MessageReportsPanel.tsx"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/components/security/__tests__/MfaAdminNudge.test.tsx",
    "tipo": "unit",
    "linhas": 81,
@@ -13163,7 +13417,7 @@
   {
    "arquivo": "src/components/security/__tests__/SecurityView.a11y.test.tsx",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 82,
    "testa": [
     "src/components/security/SecurityView.tsx"
    ],
@@ -13172,11 +13426,11 @@
   {
    "arquivo": "src/components/security/__tests__/SecurityView.supervisor.test.tsx",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 83,
    "testa": [
     "src/components/security/SecurityView.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/components/settings/__tests__/AIProvidersManager.papeis.test.tsx",
@@ -13190,7 +13444,7 @@
   {
    "arquivo": "src/components/settings/__tests__/AppearanceSettings.a11y.test.tsx",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 63,
    "testa": [
     "src/components/settings/AppearanceSettings.tsx"
    ],
@@ -13199,7 +13453,7 @@
   {
    "arquivo": "src/components/settings/__tests__/AppearanceSettings.tema-idioma.test.tsx",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 144,
    "testa": [
     "src/components/settings/AppearanceSettings.tsx"
    ],
@@ -13253,12 +13507,12 @@
   {
    "arquivo": "src/components/settings/__tests__/CSATAutoConfig.test.tsx",
    "tipo": "unit",
-   "linhas": 192,
+   "linhas": 212,
    "testa": [
     "src/components/settings/CSATAutoConfig.tsx",
     "src/hooks/ui/use-toast.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/components/settings/__tests__/EmailSignaturesSettings.test.tsx",
@@ -13269,6 +13523,15 @@
     "src/hooks/integrations/useEmailSignatures.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/components/settings/__tests__/FollowUpExecutionsHistory.test.tsx",
+   "tipo": "unit",
+   "linhas": 136,
+   "testa": [
+    "src/components/settings/FollowUpExecutionsHistory.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/settings/__tests__/FollowUpSequences.a11y.test.tsx",
@@ -13372,6 +13635,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/settings/__tests__/ProfileDataSettings.test.tsx",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/components/settings/ProfileDataSettings.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/settings/__tests__/ProfileSettings.test.tsx",
    "tipo": "unit",
    "linhas": 118,
@@ -13392,11 +13664,11 @@
   {
    "arquivo": "src/components/settings/__tests__/SettingsView.test.tsx",
    "tipo": "unit",
-   "linhas": 275,
+   "linhas": 288,
    "testa": [
     "src/components/settings/SettingsView.tsx"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "src/components/settings/__tests__/SkillBasedRoutingSettings.skills-assign.test.tsx",
@@ -13461,6 +13733,16 @@
     "src/components/settings/TarefasConfigSettings.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/settings/__tests__/TarefaTimesDpPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 167,
+   "testa": [
+    "src/components/settings/TarefaTimesDpPanel.tsx",
+    "src/hooks/admin/useTarefaTimesDp.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "src/components/settings/__tests__/ThemeCustomizer.a11y.test.tsx",
@@ -13699,12 +13981,12 @@
   {
    "arquivo": "src/components/sla/__tests__/SLAEscalationPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 152,
+   "linhas": 165,
    "testa": [
     "src/components/sla/SLAEscalationPanel.tsx",
     "src/hooks/sla/useSlaViolations.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "src/components/sla/__tests__/SLAHistoryDashboard.sem-dados-erro.test.tsx",
@@ -13718,13 +14000,14 @@
   {
    "arquivo": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 159,
    "testa": [
     "src/components/system/EntradaDeepLinkZapp.tsx",
     "src/lib/broadcastPendente.ts",
-    "src/lib/openContactChat.ts"
+    "src/lib/openContactChat.ts",
+    "src/lib/rascunhoDeepLink.ts"
    ],
-   "casos": 5
+   "casos": 9
   },
   {
    "arquivo": "src/components/talkx/__dev__/__tests__/TalkXKit.test.tsx",
@@ -13982,6 +14265,16 @@
     "src/components/talkx/tracking/talkxCampaignRules.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/talkx/__tests__/talkxCampaignDraft.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/components/talkx/talkxCampaignDraft.ts",
+    "src/hooks/integrations/useTalkX.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/talkx/__tests__/TalkXCampaignLogsCard.test.tsx",
@@ -15292,12 +15585,12 @@
   {
    "arquivo": "src/components/talkx/__tests__/TalkXTestSendCard.test.tsx",
    "tipo": "unit",
-   "linhas": 131,
+   "linhas": 136,
    "testa": [
     "src/components/talkx/tracking/TalkXTestSendCard.tsx",
     "src/components/talkx/tracking/talkxTestSend.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/components/talkx/__tests__/talkxTimelineCopy.test.ts",
@@ -15837,11 +16130,11 @@
   {
    "arquivo": "src/components/talkx/suppression/__tests__/talkxSuppressionFile.test.ts",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 127,
    "testa": [
     "src/components/talkx/suppression/talkxSuppressionFile.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "src/components/talkx/suppression/__tests__/talkxSuppressionLedger.test.ts",
@@ -15914,7 +16207,7 @@
   {
    "arquivo": "src/components/team-chat/__tests__/team-chat-comprehensive.test.ts",
    "tipo": "unit",
-   "linhas": 509,
+   "linhas": 516,
    "testa": [
     "src/components/team-chat/TeamConversationList.tsx",
     "src/components/team-chat/TeamMessageItem.tsx",
@@ -15985,12 +16278,12 @@
   {
    "arquivo": "src/components/team-chat/__tests__/TeamChatPanel.acoes-f66.test.tsx",
    "tipo": "unit",
-   "linhas": 124,
+   "linhas": 137,
    "testa": [
     "src/components/team-chat/TeamChatPanel.tsx",
     "src/hooks/chat/useTeamChat.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/team-chat/__tests__/TeamChatPanel.digitando-f85.test.tsx",
@@ -16143,6 +16436,15 @@
     "src/hooks/chat/useTeamChat.ts",
     "src/hooks/crm/useAgentPresence.ts",
     "src/hooks/team-chat/useTeamMemberDetails.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 135,
+   "testa": [
+    "src/components/team-chat/TeamMentionsDialog.tsx"
    ],
    "casos": 6
   },
@@ -16780,6 +17082,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/voice/__tests__/VoiceWriteConfirm.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/voice/VoiceWriteConfirm.tsx",
+    "src/hooks/voice/acaoDeEscritaDeVoz.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/wallet/__tests__/ClientWalletView.test.tsx",
    "tipo": "unit",
    "linhas": 141,
@@ -17075,15 +17387,6 @@
     "src/hooks/inbox/useAutoCloseConversations.ts"
    ],
    "casos": 4
-  },
-  {
-   "arquivo": "src/hooks/__tests__/useBitrixApi.test.ts",
-   "tipo": "unit",
-   "linhas": 170,
-   "testa": [
-    "src/hooks/integrations/useBitrixApi.ts"
-   ],
-   "casos": 23
   },
   {
    "arquivo": "src/hooks/__tests__/useBulkActions.removido.test.ts",
@@ -17529,7 +17832,7 @@
   {
    "arquivo": "src/hooks/__tests__/useMessages.test.tsx",
    "tipo": "unit",
-   "linhas": 290,
+   "linhas": 291,
    "testa": [
     "src/hooks/chat/useMessages.ts"
    ],
@@ -17694,16 +17997,16 @@
   {
    "arquivo": "src/hooks/__tests__/useQueues.test.tsx",
    "tipo": "unit",
-   "linhas": 137,
+   "linhas": 178,
    "testa": [
     "src/hooks/business/useQueues.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useQueuesComparison.race.test.tsx",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 159,
    "testa": [
     "src/hooks/business/useQueuesComparison.ts"
    ],
@@ -17712,7 +18015,7 @@
   {
    "arquivo": "src/hooks/__tests__/useQueuesComparison.test.tsx",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 117,
    "testa": [
     "src/hooks/business/useQueuesComparison.ts"
    ],
@@ -17802,11 +18105,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSavedFilters.test.tsx",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 211,
    "testa": [
     "src/hooks/chat/useSavedFilters.ts"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "src/hooks/__tests__/useScheduledMessages.test.tsx",
@@ -18202,11 +18505,11 @@
   {
    "arquivo": "src/hooks/__tests__/useWarRoomAlerts.test.tsx",
    "tipo": "unit",
-   "linhas": 447,
+   "linhas": 478,
    "testa": [
     "src/hooks/business/useWarRoomAlerts.ts"
    ],
-   "casos": 14
+   "casos": 16
   },
   {
    "arquivo": "src/hooks/__tests__/useWarRoomAlertsMute.behavior.test.tsx",
@@ -18316,6 +18619,15 @@
     "src/hooks/admin/useSupervisorQueueActions.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/admin/__tests__/useUtilidadeIa.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/hooks/admin/useUtilidadeIa.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/admin/__tests__/useVisaoGeralDeDepartamentos.test.ts",
@@ -18885,11 +19197,21 @@
   {
    "arquivo": "src/hooks/chat/__tests__/buscas-silenciosas-aviso.test.tsx",
    "tipo": "unit",
-   "linhas": 158,
+   "linhas": 159,
    "testa": [
     "src/hooks/chat/useForwardMessage.ts",
     "src/hooks/chat/useMessageTemplates.ts",
     "src/hooks/chat/useScheduledReports.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/chat/__tests__/exclusao-template-alheio.test.tsx",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "src/hooks/chat/useMessageTemplates.ts",
+    "src/hooks/chat/useQuickReplies.ts"
    ],
    "casos": 4
   },
@@ -18948,9 +19270,18 @@
    "casos": 17
   },
   {
+   "arquivo": "src/hooks/chat/__tests__/useChatKeyboardNavigation.test.tsx",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/hooks/chat/useChatKeyboardNavigation.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/chat/__tests__/useContactMedia.sticker.test.tsx",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 134,
    "testa": [
     "src/hooks/chat/useContactMedia.ts"
    ],
@@ -18959,7 +19290,7 @@
   {
    "arquivo": "src/hooks/chat/__tests__/useContactMedia.stickers.test.tsx",
    "tipo": "unit",
-   "linhas": 386,
+   "linhas": 387,
    "testa": [
     "src/components/inbox/tabs/fileDisplay.ts",
     "src/components/inbox/tabs/filesSort.ts",
@@ -18971,7 +19302,7 @@
   {
    "arquivo": "src/hooks/chat/__tests__/useContactMedia.test.tsx",
    "tipo": "unit",
-   "linhas": 372,
+   "linhas": 373,
    "testa": [
     "src/hooks/chat/useContactMedia.ts"
    ],
@@ -18980,7 +19311,7 @@
   {
    "arquivo": "src/hooks/chat/__tests__/useContactMediaCounts.test.tsx",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 103,
    "testa": [
     "src/hooks/chat/useContactMediaCounts.ts"
    ],
@@ -19144,12 +19475,12 @@
   {
    "arquivo": "src/hooks/chat/__tests__/useForwardMessage.test.ts",
    "tipo": "unit",
-   "linhas": 723,
+   "linhas": 741,
    "testa": [
     "src/hooks/chat/useForwardMedia.ts",
     "src/hooks/chat/useForwardMessage.ts"
    ],
-   "casos": 33
+   "casos": 34
   },
   {
    "arquivo": "src/hooks/chat/__tests__/useLatestAnalysis.test.tsx",
@@ -19260,11 +19591,11 @@
   {
    "arquivo": "src/hooks/chat/__tests__/useNewConversation.test.tsx",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 161,
    "testa": [
     "src/hooks/chat/useNewConversation.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/chat/__tests__/useNextBestAction.test.tsx",
@@ -19692,6 +20023,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/copilot/__tests__/useAvisarConversaAberta.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/hooks/copilot/useAvisarConversaAberta.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/copilot/__tests__/useContinuousImprovement.test.ts",
    "tipo": "unit",
    "linhas": 26,
@@ -19857,11 +20197,29 @@
    "casos": 9
   },
   {
+   "arquivo": "src/hooks/crm/__tests__/useAdvancedContactSearch.error.test.tsx",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/hooks/crm/useAdvancedContactSearch.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/crm/__tests__/useAdvancedContactSearch.filters.test.ts",
    "tipo": "unit",
    "linhas": 16,
    "testa": [
     "src/hooks/crm/useAdvancedContactSearch.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/crm/__tests__/useAdvanceDealStage.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/hooks/crm/useContactCrm360.ts"
    ],
    "casos": 2
   },
@@ -20324,12 +20682,12 @@
   {
    "arquivo": "src/hooks/groups/__tests__/actions.test.ts",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 242,
    "testa": [
     "src/hooks/groups/actions.ts",
     "src/hooks/groups/types.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/inbox/__tests__/chipCounts.test.ts",
@@ -21814,11 +22172,11 @@
   {
    "arquivo": "src/hooks/sla/__tests__/useSlaViolations.test.tsx",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 109,
    "testa": [
     "src/hooks/sla/useSlaViolations.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/sticker-picker/__tests__/useStickerPicker.exclusao.test.tsx",
@@ -21985,11 +22343,11 @@
   {
    "arquivo": "src/hooks/system/__tests__/useGeoBlocking.test.ts",
    "tipo": "unit",
-   "linhas": 600,
+   "linhas": 598,
    "testa": [
     "src/hooks/system/useGeoBlocking.ts"
    ],
-   "casos": 22
+   "casos": 23
   },
   {
    "arquivo": "src/hooks/system/__tests__/useNavigationHistory.legacyRedirect.test.tsx",
@@ -22123,17 +22481,17 @@
   {
    "arquivo": "src/hooks/talkx/__tests__/useTalkxAi.test.ts",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 134,
    "testa": [
     "src/hooks/talkx/useTalkxAi.ts",
     "src/lib/invokeEdge.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/contratosModulo.test.ts",
    "tipo": "unit",
-   "linhas": 214,
+   "linhas": 218,
    "testa": [
     "src/hooks/team-chat/queryKeys.ts",
     "src/hooks/team-chat/teamChatTypes.ts"
@@ -22190,6 +22548,15 @@
     "src/hooks/team-chat/useDepartmentManagement.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/team-chat/__tests__/useDeleteConversation.arquiva.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/hooks/team-chat/useTeamChatMutations.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/team-chat/__tests__/useDepartmentManagement.auditoria-rpc.test.tsx",
@@ -22534,6 +22901,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/ui/__tests__/useKeyboardNavigation.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/components/ui/dialog.tsx",
+    "src/hooks/ui/useKeyboardNavigation.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/ui/__tests__/useMediaQuery.test.ts",
    "tipo": "unit",
    "linhas": 60,
@@ -22596,6 +22973,26 @@
     "src/hooks/ui/useVolumeRocker.ts"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "src/hooks/voice/__tests__/acaoDeEscritaDeVoz.test.ts",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "src/hooks/voice/acaoDeEscritaDeVoz.ts",
+    "src/lib/conversaEmFoco.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/hooks/voice/__tests__/consultaDeConversa.test.ts",
+   "tipo": "unit",
+   "linhas": 174,
+   "testa": [
+    "src/hooks/voice/consultaDeConversa.ts",
+    "src/lib/conversaEmFoco.ts"
+   ],
+   "casos": 20
   },
   {
    "arquivo": "src/hooks/voice/__tests__/logVoiceCommand.test.ts",
@@ -22664,6 +23061,13 @@
     "src/integrations/supabase/externalClient.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/lib/__mocks__/historicoArquivos.ts",
+   "tipo": "unit",
+   "linhas": 7,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "src/lib/__tests__/accessError.test.ts",
@@ -22775,6 +23179,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/__tests__/configuracoesDoUsuario.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/hooks/system/useAppBootstrap.ts",
+    "src/lib/configuracoesDoUsuario.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/__tests__/contactHealth.test.ts",
    "tipo": "unit",
    "linhas": 152,
@@ -22831,11 +23245,11 @@
   {
    "arquivo": "src/lib/__tests__/deepLinkZapp.test.ts",
    "tipo": "unit",
-   "linhas": 99,
+   "linhas": 134,
    "testa": [
     "src/lib/deepLinkZapp.ts"
    ],
-   "casos": 9
+   "casos": 13
   },
   {
    "arquivo": "src/lib/__tests__/deployment-update.test.ts",
@@ -23020,6 +23434,17 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/__tests__/fichaDaConversa.test.ts",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "src/lib/escritasRecentes.ts",
+    "src/lib/fichaDaConversa.ts",
+    "src/lib/queryClient.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/__tests__/fileSenderIdentity.test.ts",
    "tipo": "unit",
    "linhas": 154,
@@ -23126,12 +23551,12 @@
   {
    "arquivo": "src/lib/__tests__/invokeEdge.erro.test.ts",
    "tipo": "unit",
-   "linhas": 135,
+   "linhas": 145,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/lib/invokeEdge.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/invokeEdge.test.ts",
@@ -23462,16 +23887,26 @@
    "casos": 13
   },
   {
+   "arquivo": "src/lib/__tests__/rascunhoDeepLink.test.ts",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/lib/rascunhoDeepLink.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/__tests__/realtimeTopic.canais-fixos.test.tsx",
    "tipo": "unit",
-   "linhas": 215,
+   "linhas": 234,
    "testa": [
     "src/components/inbox/AudioMessagePlayer.tsx",
     "src/components/inbox/WhisperMode.tsx",
     "src/hooks/chat/useMessageReactions.ts",
+    "src/hooks/copilot/useLiveSuggestions.ts",
     "src/lib/realtimeTopic.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/redactPII.test.ts",
@@ -23614,6 +24049,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/__tests__/sentryTransport.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/lib/sentryTransport.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/__tests__/serverLogin.test.ts",
    "tipo": "unit",
    "linhas": 261,
@@ -23677,6 +24121,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/__tests__/storageSignedUrlBatch.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "src/lib/storageSignedUrlBatch.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/__tests__/supervisorPriority.test.ts",
    "tipo": "unit",
    "linhas": 242,
@@ -23688,11 +24141,11 @@
   {
    "arquivo": "src/lib/__tests__/tag-colors.test.ts",
    "tipo": "unit",
-   "linhas": 26,
+   "linhas": 54,
    "testa": [
     "src/lib/tag-colors.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/tags.test.ts",
@@ -24141,6 +24594,24 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/security/__tests__/externalHandoff.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "src/lib/security/externalHandoff.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/lib/security/__tests__/screenProtection.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/lib/security/screenProtection.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/tasks/__tests__/promiseTaskKey.test.ts",
    "tipo": "unit",
    "linhas": 36,
@@ -24540,6 +25011,16 @@
    "casos": 8
   },
   {
+   "arquivo": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "src/hooks/system/useSearchboxUsage.ts",
+    "src/pages/admin-telemetria/SearchboxUsagePanel.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/pages/admin-telemetria/__tests__/SystemHealthPanel.test.tsx",
    "tipo": "unit",
    "linhas": 125,
@@ -24556,6 +25037,15 @@
     "src/pages/admin-telemetria/telemetryUtils.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/pages/admin-telemetria/__tests__/UtilidadeIaPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "src/pages/admin-telemetria/UtilidadeIaPanel.tsx"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/pages/admin/__tests__/loadRolesWithProfiles.test.ts",
@@ -24747,6 +25237,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/routes/__tests__/AppRoutes.papeis.test.tsx",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "src/routes/AppRoutes.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/segments/__tests__/segmentRules.test.ts",
    "tipo": "unit",
    "linhas": 145,
@@ -24862,6 +25361,15 @@
     "src/services/crm/external-crm.service.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/services/__tests__/fileSecurityScanner.service.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/services/fileSecurityScanner.service.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/services/__tests__/inbox.service.test.ts",
@@ -25363,6 +25871,15 @@
    "casos": 11
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/client-ip.test.ts",
+   "tipo": "unit",
+   "linhas": 20,
+   "testa": [
+    "supabase/functions/_shared/client-ip.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/client-wallet-inbound.test.ts",
    "tipo": "unit",
    "linhas": 263,
@@ -25519,14 +26036,14 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/evolution-go-group-routing.test.ts",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 126,
    "testa": [
     "supabase/functions/_shared/evolution-go-adapter.ts",
     "supabase/functions/_shared/evolution-helpers.ts",
     "supabase/functions/_shared/evolution-types.ts",
     "supabase/functions/_shared/evolution-webhook-messages.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/evolution-go-routes.test.ts",
@@ -25546,6 +26063,17 @@
     "supabase/functions/_shared/validation.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/evolution-media.documento.test.ts",
+   "tipo": "unit",
+   "linhas": 206,
+   "testa": [
+    "supabase/functions/_shared/evolution-media.ts",
+    "supabase/functions/_shared/evolution-types.ts",
+    "supabase/functions/_shared/media-not-stored.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/evolution-media.interactive-reply.test.ts",
@@ -25712,6 +26240,30 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/evolution-webhook.aviso-repetido.test.ts",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "supabase/functions/_shared/evolution-types.ts",
+    "supabase/functions/_shared/evolution-webhook-messages.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/evolution-webhook.mensagem-nao-some.test.ts",
+   "tipo": "unit",
+   "linhas": 263,
+   "testa": [
+    "supabase/functions/_shared/evolution-go-adapter.ts",
+    "supabase/functions/_shared/evolution-types.ts",
+    "supabase/functions/_shared/evolution-webhook-messages.ts",
+    "supabase/functions/_shared/large-webhook-body.ts",
+    "supabase/functions/_shared/lid-held-messages.ts",
+    "supabase/functions/_shared/unread-message-kinds.ts"
+   ],
+   "casos": 18
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/f58-item-receipts.test.ts",
    "tipo": "unit",
    "linhas": 142,
@@ -25825,6 +26377,15 @@
    "casos": 12
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/large-webhook-body.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "supabase/functions/_shared/large-webhook-body.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/media-egress.test.ts",
    "tipo": "unit",
    "linhas": 337,
@@ -25863,6 +26424,13 @@
     "supabase/functions/_shared/multiplix-eligibility.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/pedido-formalizado-talkx-db.test.ts",
+   "tipo": "unit",
+   "linhas": 385,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/pode-fechar.test.ts",
@@ -26068,6 +26636,15 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/voice-consulta.test.ts",
+   "tipo": "unit",
+   "linhas": 242,
+   "testa": [
+    "supabase/functions/_shared/voice-consulta.ts"
+   ],
+   "casos": 22
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/voice-copilot-authz.test.ts",
    "tipo": "unit",
    "linhas": 134,
@@ -26121,15 +26698,14 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/webhook-rate-limit.test.ts",
    "tipo": "unit",
-   "linhas": 261,
+   "linhas": 191,
    "testa": [
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/elevenlabs-webhook/index.ts",
     "supabase/functions/gmail-webhook/index.ts",
-    "supabase/functions/sync-call-records/index.ts",
     "supabase/functions/whatsapp-webhook/index.ts"
    ],
-   "casos": 12
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/webhook-signature-ambiguity.test.ts",
@@ -26236,6 +26812,16 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/endereco-anexo.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "supabase/functions/_shared/endereco-anexo.casos.json",
+    "supabase/functions/_shared/endereco-anexo.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/evolution-webhook-messages.test.ts",
    "tipo": "unit",
    "linhas": 537,
@@ -26255,6 +26841,15 @@
     "supabase/functions/_shared/instance_pause.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/kb-search.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "supabase/functions/_shared/kb-search.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/messaging/__tests__/eligibility.test.ts",
@@ -26415,6 +27010,24 @@
     "supabase/functions/_shared/validation.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/sentry-transport.test.ts",
+   "tipo": "unit",
+   "linhas": 111,
+   "testa": [
+    "supabase/functions/_shared/sentry-transport.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/servico-fora.test.ts",
+   "tipo": "unit",
+   "linhas": 112,
+   "testa": [
+    "supabase/functions/_shared/servico-fora.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/validation.cors.test.ts",
@@ -26639,7 +27252,7 @@
   {
    "arquivo": "supabase/functions/ai-suggest-reply/index.test.ts",
    "tipo": "unit",
-   "linhas": 673,
+   "linhas": 679,
    "testa": [
     "supabase/functions/_shared/ai-generate.ts",
     "supabase/functions/ai-suggest-reply/index.ts"
@@ -26658,13 +27271,24 @@
    "casos": 8
   },
   {
-   "arquivo": "supabase/functions/ai-transcribe-audio/index.test.ts",
+   "arquivo": "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
    "tipo": "unit",
-   "linhas": 1141,
+   "linhas": 154,
    "testa": [
+    "supabase/functions/ai-transcribe-audio/deepseek-stt.ts",
     "supabase/functions/ai-transcribe-audio/index.ts"
    ],
-   "casos": 32
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/ai-transcribe-audio/index.test.ts",
+   "tipo": "unit",
+   "linhas": 1251,
+   "testa": [
+    "supabase/functions/_shared/servico-fora.ts",
+    "supabase/functions/ai-transcribe-audio/index.ts"
+   ],
+   "casos": 38
   },
   {
    "arquivo": "supabase/functions/ai-transcribe-audio/openrouter-stt.test.ts",
@@ -26676,14 +27300,23 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/ai-transcribe-audio/retomada.test.ts",
+   "tipo": "unit",
+   "linhas": 229,
+   "testa": [
+    "supabase/functions/ai-transcribe-audio/retomada.ts"
+   ],
+   "casos": 16
+  },
+  {
    "arquivo": "supabase/functions/ai-usage-outbox-drain/index.test.ts",
    "tipo": "unit",
-   "linhas": 265,
+   "linhas": 350,
    "testa": [
     "supabase/functions/_shared/ai-usage.ts",
     "supabase/functions/ai-usage-outbox-drain/index.ts"
    ],
-   "casos": 9
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/approve-password-reset/index.test.ts",
@@ -26742,15 +27375,6 @@
    "casos": 7
   },
   {
-   "arquivo": "supabase/functions/bitrix-api/index.test.ts",
-   "tipo": "unit",
-   "linhas": 60,
-   "testa": [
-    "supabase/functions/bitrix-api/index.ts"
-   ],
-   "casos": 3
-  },
-  {
    "arquivo": "supabase/functions/chatbot-l1/index.test.ts",
    "tipo": "unit",
    "linhas": 878,
@@ -26802,8 +27426,9 @@
   {
    "arquivo": "supabase/functions/cliente-respondeu-despachar/index.test.ts",
    "tipo": "unit",
-   "linhas": 217,
+   "linhas": 213,
    "testa": [
+    "supabase/functions/_shared/request-contracts.ts",
     "supabase/functions/cliente-respondeu-despachar/index.ts"
    ],
    "casos": 12
@@ -26811,7 +27436,7 @@
   {
    "arquivo": "supabase/functions/connection-health-check/index.test.ts",
    "tipo": "unit",
-   "linhas": 1188,
+   "linhas": 1197,
    "testa": [
     "supabase/functions/connection-health-check/index.ts"
    ],
@@ -26830,7 +27455,7 @@
   {
    "arquivo": "supabase/functions/create-user/index.test.ts",
    "tipo": "unit",
-   "linhas": 427,
+   "linhas": 423,
    "testa": [
     "supabase/functions/create-user/index.ts"
    ],
@@ -27012,12 +27637,12 @@
   {
    "arquivo": "supabase/functions/evolution-sync/index.test.ts",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 155,
    "testa": [
     "supabase/functions/_shared/evolution-types.ts",
     "supabase/functions/evolution-sync/index.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/evolution-webhook/index.test.ts",
@@ -27059,11 +27684,11 @@
   {
    "arquivo": "supabase/functions/external-send-message/index.test.ts",
    "tipo": "unit",
-   "linhas": 411,
+   "linhas": 526,
    "testa": [
     "supabase/functions/external-send-message/index.ts"
    ],
-   "casos": 29
+   "casos": 34
   },
   {
    "arquivo": "supabase/functions/fetch-link-preview/__tests__/image-proxy.test.ts",
@@ -27082,6 +27707,16 @@
     "supabase/functions/fetch-link-preview/index.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/file-security-scanner/index.test.ts",
+   "tipo": "unit",
+   "linhas": 348,
+   "testa": [
+    "supabase/functions/_shared/validation.ts",
+    "supabase/functions/file-security-scanner/index.ts"
+   ],
+   "casos": 19
   },
   {
    "arquivo": "supabase/functions/get-call-recording/index.test.ts",
@@ -27104,11 +27739,11 @@
   {
    "arquivo": "supabase/functions/get-sip-password/index.test.ts",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 240,
    "testa": [
     "supabase/functions/get-sip-password/index.ts"
    ],
-   "casos": 10
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/gmail-cron-sync/reauth-e-backoff.test.ts",
@@ -27194,11 +27829,11 @@
   {
    "arquivo": "supabase/functions/gmail-webhook/history-404-cas.test.ts",
    "tipo": "unit",
-   "linhas": 259,
+   "linhas": 289,
    "testa": [
     "supabase/functions/gmail-webhook/index.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/gmail-webhook/history-pagination-cas.test.ts",
@@ -27221,11 +27856,11 @@
   {
    "arquivo": "supabase/functions/integration-messages/index.test.ts",
    "tipo": "unit",
-   "linhas": 376,
+   "linhas": 400,
    "testa": [
     "supabase/functions/integration-messages/index.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/invite-user/index.test.ts",
@@ -27239,12 +27874,12 @@
   {
    "arquivo": "supabase/functions/message-delivery/index.test.ts",
    "tipo": "unit",
-   "linhas": 1007,
+   "linhas": 1074,
    "testa": [
     "supabase/functions/_shared/evolution-instance-token.ts",
     "supabase/functions/message-delivery/index.ts"
    ],
-   "casos": 55
+   "casos": 59
   },
   {
    "arquivo": "supabase/functions/metrics/index.test.ts",
@@ -27258,12 +27893,12 @@
   {
    "arquivo": "supabase/functions/migrate-media-storage/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 252,
+   "linhas": 269,
    "testa": [
     "supabase/functions/_shared/media-egress.ts",
     "supabase/functions/migrate-media-storage/index.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/multiplix-audience/__tests__/502-codigo-do-singu.test.ts",
@@ -27314,7 +27949,7 @@
   {
    "arquivo": "supabase/functions/multiplix-dispatch/actions/__tests__/blocks.test.ts",
    "tipo": "unit",
-   "linhas": 477,
+   "linhas": 479,
    "testa": [
     "supabase/functions/multiplix-dispatch/actions/blocks.ts",
     "supabase/functions/multiplix-dispatch/index.ts"
@@ -27423,11 +28058,11 @@
   {
    "arquivo": "supabase/functions/recover-corrupted-audios/index.test.ts",
    "tipo": "unit",
-   "linhas": 305,
+   "linhas": 319,
    "testa": [
     "supabase/functions/recover-corrupted-audios/index.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/recover-message-media/index.test.ts",
@@ -27505,15 +28140,6 @@
    "casos": 3
   },
   {
-   "arquivo": "supabase/functions/sync-call-records/index.test.ts",
-   "tipo": "unit",
-   "linhas": 154,
-   "testa": [
-    "supabase/functions/sync-call-records/index.ts"
-   ],
-   "casos": 13
-  },
-  {
    "arquivo": "supabase/functions/talkx-ai/index.test.ts",
    "tipo": "unit",
    "linhas": 570,
@@ -27534,12 +28160,12 @@
   {
    "arquivo": "supabase/functions/talkx-link/index.test.ts",
    "tipo": "unit",
-   "linhas": 809,
+   "linhas": 842,
    "testa": [
     "supabase/functions/_shared/talkx-tracking-token.ts",
     "supabase/functions/talkx-link/index.ts"
    ],
-   "casos": 37
+   "casos": 38
   },
   {
    "arquivo": "supabase/functions/talkx-report/index.test.ts",
@@ -27827,11 +28453,11 @@
   {
    "arquivo": "supabase/functions/whatsapp-webhook/index.test.ts",
    "tipo": "unit",
-   "linhas": 671,
+   "linhas": 702,
    "testa": [
     "supabase/functions/whatsapp-webhook/index.ts"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "tests/contracts/_adv_edge_legacy_producers.test.ts",
@@ -28174,11 +28800,11 @@
   {
    "arquivo": "tests/contracts/cors-origins.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 111,
+   "linhas": 126,
    "testa": [
     "supabase/functions/_shared/cors-origins.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "tests/contracts/crm-sentiment-boundary.contract.test.ts",
@@ -28218,6 +28844,13 @@
    "linhas": 68,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/contracts/edge-validation-coverage.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 65,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "tests/contracts/email-sender-domains.contract.test.ts",
@@ -28503,11 +29136,31 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/contracts/payload-cases.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 180,
+   "testa": [
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/contracts/pdfjs-sob-demanda.contract.test.ts",
    "tipo": "contrato",
    "linhas": 326,
    "testa": [],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/contracts/request-contracts.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 270,
+   "testa": [
+    "supabase/functions/_shared/contract-kit.ts",
+    "supabase/functions/_shared/request-contracts.ts",
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "tests/contracts/requireauth-network-policy.contract.test.ts",
@@ -28528,7 +29181,7 @@
   {
    "arquivo": "tests/contracts/schemas.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 315,
+   "linhas": 327,
    "testa": [
     "supabase/functions/_shared/schemas.ts"
    ],
@@ -28574,7 +29227,7 @@
   {
    "arquivo": "tests/contracts/telefonia-contrato-docs.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 222,
+   "linhas": 232,
    "testa": [],
    "casos": 7
   },
@@ -28630,12 +29283,12 @@
   {
    "arquivo": "tests/contracts/webhooks-versioning.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 83,
+   "linhas": 88,
    "testa": [
     "supabase/functions/_shared/contracts.ts",
     "supabase/functions/_shared/schemas.ts"
    ],
-   "casos": 10
+   "casos": 11
   }
  ],
  "sql": [
@@ -28739,6 +29392,7 @@
   "performance-budget.json": 2,
   "scripts/automation.mjs": 1,
   "scripts/check-promo-tarefas.mjs": 1,
+  "scripts/ci/a11y-focus-outline-ratchet.mjs": 1,
   "scripts/ci/actions-kpi.mjs": 1,
   "scripts/ci/aplicar-perimetro.mjs": 1,
   "scripts/ci/audit-prod.mjs": 1,
@@ -28758,6 +29412,7 @@
   "scripts/ci/ci-local-lib.mjs": 1,
   "scripts/ci/commit-msg-lint.mjs": 1,
   "scripts/ci/fila-merge.mjs": 1,
+  "scripts/ci/freio-atualizacoes.mjs": 1,
   "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
   "scripts/ci/github-settings-guard.mjs": 1,
   "scripts/ci/issue-rotativa.mjs": 1,
@@ -28853,7 +29508,7 @@
   "scripts/talkx/v4-status.mjs": 1,
   "scripts/ui-audit/width-check.mjs": 1,
   "scripts/ui-audit/width-regression.mjs": 1,
-  "scripts/vercel/verify-release-targets.mjs": 5,
+  "scripts/vercel/verify-release-targets.mjs": 6,
   "src/App.tsx": 4,
   "src/adapters/evolutionAdapter.ts": 2,
   "src/adapters/inboxAdapter.ts": 2,
@@ -28876,6 +29531,7 @@
   "src/components/admin/ForceLogoutButton.tsx": 1,
   "src/components/admin/GmailWebhookMonitor.tsx": 1,
   "src/components/admin/IdentidadesTab.tsx": 1,
+  "src/components/admin/LinkPreviewCacheMetricsCard.tsx": 1,
   "src/components/admin/LinkPreviewCachePanel.tsx": 1,
   "src/components/admin/MediaMigrationTool.tsx": 3,
   "src/components/admin/ObjectionCatalogReview.tsx": 1,
@@ -28910,8 +29566,10 @@
   "src/components/auth/SocialProof.tsx": 1,
   "src/components/automations/AutomationCard.tsx": 2,
   "src/components/automations/AutomationEditorDialog.tsx": 1,
-  "src/components/automations/AutomationsManager.tsx": 2,
-  "src/components/automations/useAutomations.ts": 4,
+  "src/components/automations/AutomationExecutionsPanel.tsx": 1,
+  "src/components/automations/AutomationsManager.tsx": 3,
+  "src/components/automations/automationConstants.ts": 1,
+  "src/components/automations/useAutomations.ts": 5,
   "src/components/calls/ActiveCallBar.tsx": 1,
   "src/components/calls/ActiveCallPanel.tsx": 3,
   "src/components/calls/CallChannelBadge.tsx": 3,
@@ -28989,7 +29647,7 @@
   "src/components/contacts/ContactAnalyticsDashboard.tsx": 2,
   "src/components/contacts/ContactBaseSeriesPanel.tsx": 1,
   "src/components/contacts/ContactBulkTagDialog.tsx": 1,
-  "src/components/contacts/ContactCard.tsx": 8,
+  "src/components/contacts/ContactCard.tsx": 9,
   "src/components/contacts/ContactCompareDialog.tsx": 1,
   "src/components/contacts/ContactConsentPanel.tsx": 1,
   "src/components/contacts/ContactContentArea.tsx": 1,
@@ -29036,7 +29694,7 @@
   "src/components/copilot/ProductRecommendationCard.tsx": 1,
   "src/components/copilot/QuoteDraftCard.tsx": 1,
   "src/components/copilot/RadarLearningPanel.tsx": 1,
-  "src/components/copilot/RadarPhase8to15Panel.tsx": 3,
+  "src/components/copilot/RadarPhase8to15Panel.tsx": 6,
   "src/components/copilot/RadarPhase9Panel.tsx": 1,
   "src/components/crm360/CRM360ExplorerView.tsx": 3,
   "src/components/crm360/CRM360StatsCards.tsx": 1,
@@ -29125,15 +29783,16 @@
   "src/components/gamification/TrainingMiniGames.tsx": 3,
   "src/components/gamification/miniGamesData.ts": 4,
   "src/components/gmail/EmailComposer.tsx": 2,
+  "src/components/gmail/EmailRichTextEditor.tsx": 1,
   "src/components/gmail/EmailThreadView.tsx": 1,
   "src/components/gmail/GmailInboxView.tsx": 3,
-  "src/components/gmail/GmailLabelSidebar.tsx": 1,
+  "src/components/gmail/GmailLabelSidebar.tsx": 2,
   "src/components/gmail/ThreadListItem.tsx": 1,
   "src/components/groups/GroupEvolutionDialogs.tsx": 1,
   "src/components/groups/GroupsView.tsx": 4,
   "src/components/groups/groupEvolutionOptions.ts": 1,
   "src/components/inbox/AIConversationAssistant.tsx": 2,
-  "src/components/inbox/AISuggestions.tsx": 6,
+  "src/components/inbox/AISuggestions.tsx": 7,
   "src/components/inbox/AdvancedMessageMenu.tsx": 2,
   "src/components/inbox/AgentReassignmentPanel.tsx": 3,
   "src/components/inbox/AudioMemePicker.tsx": 1,
@@ -29150,7 +29809,7 @@
   "src/components/inbox/ConversationSummary.tsx": 4,
   "src/components/inbox/CustomEmojiPicker.tsx": 1,
   "src/components/inbox/DeletedMessagePlaceholder.tsx": 1,
-  "src/components/inbox/FileUploader.tsx": 8,
+  "src/components/inbox/FileUploader.tsx": 9,
   "src/components/inbox/ForwardMessageDialog.tsx": 1,
   "src/components/inbox/GlobalSearch.tsx": 5,
   "src/components/inbox/ImagePreview.tsx": 6,
@@ -29213,7 +29872,7 @@
   "src/components/inbox/chat/ChatInputArea.tsx": 3,
   "src/components/inbox/chat/ChatInputToolbars.tsx": 1,
   "src/components/inbox/chat/ChatMessageInput.tsx": 2,
-  "src/components/inbox/chat/ChatMessagesArea.tsx": 5,
+  "src/components/inbox/chat/ChatMessagesArea.tsx": 6,
   "src/components/inbox/chat/ChatPanelHeader.tsx": 7,
   "src/components/inbox/chat/ChatQuickRepliesPopover.tsx": 1,
   "src/components/inbox/chat/ChatSearchBar.tsx": 3,
@@ -29226,6 +29885,7 @@
   "src/components/inbox/chat/CrmBadges.tsx": 1,
   "src/components/inbox/chat/EmailUnreadChip.tsx": 2,
   "src/components/inbox/chat/HighlightedText.tsx": 1,
+  "src/components/inbox/chat/HistoricoBubble.tsx": 1,
   "src/components/inbox/chat/LinkPreviewCard.tsx": 1,
   "src/components/inbox/chat/MarkdownPreview.tsx": 1,
   "src/components/inbox/chat/MentionAutocomplete.tsx": 2,
@@ -29239,7 +29899,7 @@
   "src/components/inbox/chat/mentions.ts": 2,
   "src/components/inbox/chat/messageSendTimeline.ts": 2,
   "src/components/inbox/chat/motion/index.ts": 2,
-  "src/components/inbox/chat/useChatInputLogic.ts": 2,
+  "src/components/inbox/chat/useChatInputLogic.ts": 3,
   "src/components/inbox/chat/useChatPanelHandlers.ts": 14,
   "src/components/inbox/collaboration/HandoffDialog.tsx": 2,
   "src/components/inbox/collaboration/InternalNotesPanel.tsx": 3,
@@ -29352,7 +30012,6 @@
   "src/components/inbox/useChatMediaSending.ts": 3,
   "src/components/inbox/useFileUploadLogic.ts": 4,
   "src/components/inbox/useGlobalSearchData.ts": 4,
-  "src/components/integrations/BitrixIntegrationView.tsx": 1,
   "src/components/integrations/GmailIntegrationCard.tsx": 3,
   "src/components/integrations/GoogleCalendarIntegration.tsx": 2,
   "src/components/integrations/IntegrationsHub.tsx": 2,
@@ -29425,6 +30084,7 @@
   "src/components/onboarding/OnboardingTour.tsx": 3,
   "src/components/onboarding/WelcomeModal.tsx": 4,
   "src/components/operacao/OperacaoView.tsx": 1,
+  "src/components/payments/PaymentLinksView.tsx": 1,
   "src/components/performance/HotRoutePrefetcher.tsx": 1,
   "src/components/performance/LazyRoutes.tsx": 1,
   "src/components/performance/PerformanceMonitor.tsx": 2,
@@ -29466,6 +30126,7 @@
   "src/components/security/GeoBlockingPanel.tsx": 2,
   "src/components/security/IPWhitelistPanel.tsx": 4,
   "src/components/security/LoginBlockedLogPanel.tsx": 1,
+  "src/components/security/MessageReportsPanel.tsx": 1,
   "src/components/security/MfaAdminNudge.tsx": 1,
   "src/components/security/PasskeysPanel.tsx": 1,
   "src/components/security/PasswordResetRequestsPanel.tsx": 3,
@@ -29485,6 +30146,7 @@
   "src/components/settings/ChatbotL1Config.tsx": 1,
   "src/components/settings/ConnectionAlertPreferences.tsx": 1,
   "src/components/settings/EmailSignaturesSettings.tsx": 1,
+  "src/components/settings/FollowUpExecutionsHistory.tsx": 1,
   "src/components/settings/FollowUpSequences.tsx": 1,
   "src/components/settings/GlobalSettingsSection.tsx": 1,
   "src/components/settings/IntegrationKeysSection.tsx": 1,
@@ -29492,6 +30154,7 @@
   "src/components/settings/LanguageSelector.tsx": 1,
   "src/components/settings/MediaLibraryAdmin.tsx": 5,
   "src/components/settings/MessagesSettings.tsx": 1,
+  "src/components/settings/ProfileDataSettings.tsx": 1,
   "src/components/settings/ProfileSettings.tsx": 1,
   "src/components/settings/SLAConfigurationManager.tsx": 1,
   "src/components/settings/SLARulesManager.tsx": 1,
@@ -29500,6 +30163,7 @@
   "src/components/settings/SkillBasedRoutingSettings.tsx": 2,
   "src/components/settings/SoundCategoryCard.tsx": 1,
   "src/components/settings/SoundCustomizationPanel.tsx": 1,
+  "src/components/settings/TarefaTimesDpPanel.tsx": 1,
   "src/components/settings/TarefasConfigSettings.tsx": 1,
   "src/components/settings/ThemeCustomizer.tsx": 3,
   "src/components/settings/ai-providers/AIProviderCard.tsx": 1,
@@ -29598,6 +30262,7 @@
   "src/components/talkx/suppression/talkxSuppressionFile.ts": 1,
   "src/components/talkx/suppression/talkxSuppressionLedger.ts": 1,
   "src/components/talkx/talkxAnalyticsFilters.ts": 1,
+  "src/components/talkx/talkxCampaignDraft.ts": 1,
   "src/components/talkx/talkxInteractive.ts": 2,
   "src/components/talkx/talkxLimits.ts": 1,
   "src/components/talkx/talkxMessageSnapshot.ts": 1,
@@ -29662,6 +30327,7 @@
   "src/components/team-chat/TeamFilesPanel.tsx": 1,
   "src/components/team-chat/TeamMemberDetails.tsx": 2,
   "src/components/team-chat/TeamMemberProfileHeader.tsx": 1,
+  "src/components/team-chat/TeamMentionsDialog.tsx": 1,
   "src/components/team-chat/TeamMessageItem.tsx": 2,
   "src/components/team-chat/TeamPerformancePanel.tsx": 2,
   "src/components/team-chat/department-management/DepartmentInvitesView.tsx": 1,
@@ -29694,7 +30360,7 @@
   "src/components/ui/chart.tsx": 2,
   "src/components/ui/checkbox.tsx": 1,
   "src/components/ui/command-palette.tsx": 6,
-  "src/components/ui/dialog.tsx": 5,
+  "src/components/ui/dialog.tsx": 6,
   "src/components/ui/emoji-picker.tsx": 1,
   "src/components/ui/empty-state-illustrations.tsx": 2,
   "src/components/ui/error-boundary-retry.tsx": 1,
@@ -29724,12 +30390,13 @@
   "src/components/ui/tabs.tsx": 2,
   "src/components/ui/toast.tsx": 1,
   "src/components/ui/toggle-group.tsx": 1,
-  "src/components/ui/tooltip.tsx": 95,
+  "src/components/ui/tooltip.tsx": 96,
   "src/components/ui/visually-hidden.tsx": 1,
   "src/components/voice/ElevenLabsDialogue.tsx": 1,
   "src/components/voice/ElevenLabsVoiceDesign.tsx": 1,
   "src/components/voice/VoiceSearchOverlay.tsx": 1,
   "src/components/voice/VoiceSearchOverlayConnected.tsx": 1,
+  "src/components/voice/VoiceWriteConfirm.tsx": 1,
   "src/components/wallet/ClientWalletView.tsx": 2,
   "src/components/whatsapp-flows/WhatsAppFlowsBuilder.tsx": 3,
   "src/config/supabase.ts": 19,
@@ -29753,6 +30420,8 @@
   "src/hooks/admin/useSearchInsights.ts": 1,
   "src/hooks/admin/useSupervisorQueue.ts": 1,
   "src/hooks/admin/useSupervisorQueueActions.ts": 1,
+  "src/hooks/admin/useTarefaTimesDp.ts": 1,
+  "src/hooks/admin/useUtilidadeIa.ts": 1,
   "src/hooks/admin/useVisaoGeralDeDepartamentos.ts": 1,
   "src/hooks/agents/useAgentWorkload.ts": 1,
   "src/hooks/analytics/useAIBudgetSummary.ts": 1,
@@ -29811,17 +30480,18 @@
   "src/hooks/chat/snoozeDurations.ts": 1,
   "src/hooks/chat/typingPresenceStore.ts": 2,
   "src/hooks/chat/useAutomationSuggestions.ts": 1,
-  "src/hooks/chat/useChatKeyboardNavigation.ts": 1,
+  "src/hooks/chat/useChatKeyboardNavigation.ts": 2,
   "src/hooks/chat/useChatSearch.ts": 2,
-  "src/hooks/chat/useContactMedia.ts": 31,
-  "src/hooks/chat/useContactMediaCounts.ts": 11,
+  "src/hooks/chat/useContactMedia.ts": 32,
+  "src/hooks/chat/useContactMediaCounts.ts": 12,
+  "src/hooks/chat/useConversaComHistorico.ts": 1,
   "src/hooks/chat/useConversationActions.ts": 4,
   "src/hooks/chat/useConversationAnalyses.ts": 1,
   "src/hooks/chat/useConversationHistoryTimeline.ts": 5,
   "src/hooks/chat/useConversationPanelInvalidation.ts": 1,
   "src/hooks/chat/useConversationTabCounts.ts": 12,
   "src/hooks/chat/useExclusiveAudio.ts": 5,
-  "src/hooks/chat/useFilesActions.ts": 1,
+  "src/hooks/chat/useFilesActions.ts": 2,
   "src/hooks/chat/useFilesContainerColumns.ts": 4,
   "src/hooks/chat/useFilesInfiniteScroll.ts": 1,
   "src/hooks/chat/useFilesSelection.ts": 1,
@@ -29835,12 +30505,12 @@
   "src/hooks/chat/useMessageReactions.ts": 4,
   "src/hooks/chat/useMessageSignature.ts": 2,
   "src/hooks/chat/useMessageStatus.ts": 1,
-  "src/hooks/chat/useMessageTemplates.ts": 1,
+  "src/hooks/chat/useMessageTemplates.ts": 2,
   "src/hooks/chat/useMessages.ts": 6,
   "src/hooks/chat/useNewConversation.ts": 2,
   "src/hooks/chat/useNextBestAction.ts": 1,
   "src/hooks/chat/usePdfThumbnail.ts": 2,
-  "src/hooks/chat/useQuickReplies.ts": 5,
+  "src/hooks/chat/useQuickReplies.ts": 6,
   "src/hooks/chat/useRealtimeMessages.ts": 21,
   "src/hooks/chat/useRecommendedProducts.ts": 1,
   "src/hooks/chat/useRemindMessage.ts": 1,
@@ -29878,6 +30548,7 @@
   "src/hooks/copilot/radarMockData.ts": 1,
   "src/hooks/copilot/useABTest.ts": 1,
   "src/hooks/copilot/useAttachmentSuggestion.ts": 1,
+  "src/hooks/copilot/useAvisarConversaAberta.ts": 1,
   "src/hooks/copilot/useContinuousImprovement.ts": 1,
   "src/hooks/copilot/useConversationScore.ts": 2,
   "src/hooks/copilot/useConversationScoreRecord.ts": 1,
@@ -29892,7 +30563,7 @@
   "src/hooks/copilot/useDeadlineCalculator.ts": 1,
   "src/hooks/copilot/useGhostText.ts": 1,
   "src/hooks/copilot/useLearningMoments.ts": 2,
-  "src/hooks/copilot/useLiveSuggestions.ts": 2,
+  "src/hooks/copilot/useLiveSuggestions.ts": 3,
   "src/hooks/copilot/useLossRiskDetector.ts": 2,
   "src/hooks/copilot/useMinQuantityAlternative.ts": 1,
   "src/hooks/copilot/useObjectionCatalog.ts": 2,
@@ -29907,14 +30578,14 @@
   "src/hooks/copilot/useTrainingMode.ts": 1,
   "src/hooks/copilot/useUpsellSuggestion.ts": 1,
   "src/hooks/crm/contactsAggregates.ts": 1,
-  "src/hooks/crm/useAdvancedContactSearch.ts": 1,
+  "src/hooks/crm/useAdvancedContactSearch.ts": 2,
   "src/hooks/crm/useAgentPresence.ts": 3,
   "src/hooks/crm/useAgentReassignment.ts": 1,
   "src/hooks/crm/useAgents.ts": 3,
   "src/hooks/crm/useAgentsLite.ts": 8,
   "src/hooks/crm/useContactConsentHistory.ts": 1,
-  "src/hooks/crm/useContactCrm360.ts": 3,
-  "src/hooks/crm/useContactCrmAttributes.ts": 2,
+  "src/hooks/crm/useContactCrm360.ts": 4,
+  "src/hooks/crm/useContactCrmAttributes.ts": 3,
   "src/hooks/crm/useContactCustomFields.ts": 2,
   "src/hooks/crm/useContactEnrichedData.ts": 2,
   "src/hooks/crm/useContactIntelligence.ts": 1,
@@ -29950,7 +30621,7 @@
   "src/hooks/gamification/useAgentCelebrations.ts": 1,
   "src/hooks/gamification/useAgentGamification.ts": 3,
   "src/hooks/gamification/useLeaderboard.ts": 4,
-  "src/hooks/gmail/gmailApi.ts": 8,
+  "src/hooks/gmail/gmailApi.ts": 9,
   "src/hooks/gmail/gmailTypes.ts": 2,
   "src/hooks/gmail/useContactUnreadEmails.ts": 2,
   "src/hooks/gmail/useUnreadEmailCount.ts": 1,
@@ -29982,7 +30653,6 @@
   "src/hooks/integrations/evolutionApi.types.ts": 2,
   "src/hooks/integrations/multiplixActionErrors.ts": 1,
   "src/hooks/integrations/multiplixResume.ts": 1,
-  "src/hooks/integrations/useBitrixApi.ts": 1,
   "src/hooks/integrations/useCatalogContactSearch.ts": 3,
   "src/hooks/integrations/useCatalogRecentSends.ts": 5,
   "src/hooks/integrations/useCatalogSendCounts.ts": 1,
@@ -29996,7 +30666,7 @@
   "src/hooks/integrations/useEvolutionContactProfile.ts": 1,
   "src/hooks/integrations/useExternalCatalog.ts": 38,
   "src/hooks/integrations/useExternalDB.ts": 1,
-  "src/hooks/integrations/useGmail.ts": 30,
+  "src/hooks/integrations/useGmail.ts": 31,
   "src/hooks/integrations/useGmailDataPurge.ts": 1,
   "src/hooks/integrations/useGmailLabels.ts": 1,
   "src/hooks/integrations/useGmailOAuth.ts": 1,
@@ -30009,10 +30679,11 @@
   "src/hooks/integrations/useMultiplixPressao.ts": 2,
   "src/hooks/integrations/useMultiplixReplies.ts": 1,
   "src/hooks/integrations/useMultiplixReview.ts": 1,
+  "src/hooks/integrations/useMultiplixSavedAudiences.ts": 1,
   "src/hooks/integrations/useMultiplixSendConnections.ts": 1,
   "src/hooks/integrations/usePersonalStickers.ts": 3,
   "src/hooks/integrations/useQuarantineMedia.ts": 4,
-  "src/hooks/integrations/useTalkX.ts": 31,
+  "src/hooks/integrations/useTalkX.ts": 32,
   "src/hooks/integrations/useTalkXAbStats.ts": 1,
   "src/hooks/integrations/useTalkXAnalytics.ts": 3,
   "src/hooks/integrations/useTalkXCampaignHeatmap.ts": 1,
@@ -30054,6 +30725,7 @@
   "src/hooks/integrations/useTalkXTemplatesConversion.ts": 1,
   "src/hooks/integrations/useWhatsAppStatus.ts": 2,
   "src/hooks/integrations/useWhatsAppTemplates.ts": 4,
+  "src/hooks/payments/usePaymentLinks.ts": 1,
   "src/hooks/queues/useInboxWaitSummary.ts": 2,
   "src/hooks/queues/useQueueDetails.ts": 1,
   "src/hooks/reactions/useBatchReactions.ts": 1,
@@ -30094,7 +30766,7 @@
   "src/hooks/sticker-picker/useStickerPicker.ts": 5,
   "src/hooks/storage/useResolvedStorageUrl.ts": 2,
   "src/hooks/system/index.ts": 1,
-  "src/hooks/system/useAppBootstrap.ts": 1,
+  "src/hooks/system/useAppBootstrap.ts": 2,
   "src/hooks/system/useCRMIntegrationEnabled.ts": 1,
   "src/hooks/system/useCRUD.ts": 1,
   "src/hooks/system/useClientErrors.ts": 1,
@@ -30124,6 +30796,7 @@
   "src/hooks/system/useResourcePrefetch.ts": 1,
   "src/hooks/system/useSearch.ts": 1,
   "src/hooks/system/useSearchHistory.ts": 2,
+  "src/hooks/system/useSearchboxUsage.ts": 1,
   "src/hooks/system/useSecurityPushNotifications.ts": 1,
   "src/hooks/system/useSendMetrics.ts": 2,
   "src/hooks/system/useServiceWorker.ts": 1,
@@ -30144,7 +30817,7 @@
   "src/hooks/team-chat/useRedeemDepartmentInvite.ts": 1,
   "src/hooks/team-chat/useRequestDepartmentAccess.ts": 1,
   "src/hooks/team-chat/useTeamChatMembers.ts": 1,
-  "src/hooks/team-chat/useTeamChatMutations.ts": 7,
+  "src/hooks/team-chat/useTeamChatMutations.ts": 8,
   "src/hooks/team-chat/useTeamConversations.ts": 3,
   "src/hooks/team-chat/useTeamFiles.ts": 1,
   "src/hooks/team-chat/useTeamMemberDetails.ts": 3,
@@ -30168,6 +30841,7 @@
   "src/hooks/ui/useGlobalKeyboardShortcuts.ts": 7,
   "src/hooks/ui/useGlobalSearchShortcut.ts": 2,
   "src/hooks/ui/useKeyboardHeight.ts": 1,
+  "src/hooks/ui/useKeyboardNavigation.ts": 1,
   "src/hooks/ui/useKeyboardShortcuts.ts": 1,
   "src/hooks/ui/useLoadingState.ts": 1,
   "src/hooks/ui/useMediaQuery.ts": 1,
@@ -30183,6 +30857,8 @@
   "src/hooks/ui/useUniversityHelp.ts": 1,
   "src/hooks/ui/useViewTransition.ts": 1,
   "src/hooks/ui/useVolumeRocker.ts": 2,
+  "src/hooks/voice/acaoDeEscritaDeVoz.ts": 2,
+  "src/hooks/voice/consultaDeConversa.ts": 1,
   "src/hooks/voice/logVoiceCommand.ts": 2,
   "src/hooks/voice/playTtsAudio.ts": 1,
   "src/hooks/voice/processTranscript.ts": 2,
@@ -30243,7 +30919,9 @@
   "src/lib/chunkReload.ts": 3,
   "src/lib/clipboard.ts": 2,
   "src/lib/cnpjUtils.ts": 1,
+  "src/lib/configuracoesDoUsuario.ts": 1,
   "src/lib/contactHealth.ts": 1,
+  "src/lib/conversaEmFoco.ts": 2,
   "src/lib/crmIntegration.ts": 1,
   "src/lib/crossTabDrainLock.ts": 2,
   "src/lib/crossTabSendDedupe.ts": 3,
@@ -30268,8 +30946,10 @@
   "src/lib/emailThreadQuery.ts": 6,
   "src/lib/engagementScore.ts": 1,
   "src/lib/errorReporter.ts": 1,
+  "src/lib/escritasRecentes.ts": 1,
   "src/lib/externalProxy.ts": 1,
   "src/lib/fetchAllRows.ts": 1,
+  "src/lib/fichaDaConversa.ts": 1,
   "src/lib/fileSenderIdentity.ts": 6,
   "src/lib/filesPeriod.ts": 3,
   "src/lib/formatDuration.ts": 1,
@@ -30277,6 +30957,8 @@
   "src/lib/forward-limits.ts": 1,
   "src/lib/gmailOAuth.ts": 3,
   "src/lib/helloWeb.ts": 1,
+  "src/lib/historicoArquivos.ts": 1,
+  "src/lib/historicoWhaticket.ts": 1,
   "src/lib/inbox/transferConversation.ts": 1,
   "src/lib/inboxDraftSession.ts": 4,
   "src/lib/instancePauseSeries.ts": 1,
@@ -30316,27 +30998,32 @@
   "src/lib/postgrestFilters.ts": 1,
   "src/lib/productName.ts": 5,
   "src/lib/quarantineStore.ts": 3,
-  "src/lib/queryClient.ts": 2,
+  "src/lib/queryClient.ts": 3,
   "src/lib/queryRetry.ts": 1,
+  "src/lib/rascunhoDeepLink.ts": 2,
   "src/lib/rascunhoExterno.ts": 2,
   "src/lib/realtimeTopic.ts": 1,
   "src/lib/redactPII.ts": 1,
-  "src/lib/reload-blockers.ts": 4,
+  "src/lib/reload-blockers.ts": 5,
   "src/lib/retry.ts": 1,
   "src/lib/rlsError.ts": 8,
   "src/lib/runGuard.ts": 1,
   "src/lib/scheduledReportSchedule.ts": 1,
   "src/lib/scheduledReportValidation.ts": 1,
   "src/lib/secureRandom.ts": 5,
+  "src/lib/security/externalHandoff.ts": 1,
+  "src/lib/security/screenProtection.ts": 1,
   "src/lib/sendThrottle.ts": 3,
   "src/lib/sentiment-classes.ts": 2,
   "src/lib/sentiment-level.ts": 1,
+  "src/lib/sentryTransport.ts": 1,
   "src/lib/serverLogin.ts": 2,
   "src/lib/singuLabels.ts": 1,
   "src/lib/slaIncidentKey.ts": 1,
   "src/lib/slaTimeline.ts": 2,
   "src/lib/speed-insights.ts": 1,
   "src/lib/stickerImage.ts": 1,
+  "src/lib/storageSignedUrlBatch.ts": 1,
   "src/lib/storage_object_reference.ts": 3,
   "src/lib/storage_object_upload.ts": 1,
   "src/lib/supabaseHelpers.ts": 3,
@@ -30385,8 +31072,10 @@
   "src/pages/admin-telemetria/ExternalChannelRoutingPanel.tsx": 1,
   "src/pages/admin-telemetria/ExternalEcosystemPanel.tsx": 1,
   "src/pages/admin-telemetria/OperationsMetricsPanel.tsx": 1,
+  "src/pages/admin-telemetria/SearchboxUsagePanel.tsx": 1,
   "src/pages/admin-telemetria/SystemHealthPanel.tsx": 1,
   "src/pages/admin-telemetria/TelemetryTable.tsx": 1,
+  "src/pages/admin-telemetria/UtilidadeIaPanel.tsx": 1,
   "src/pages/admin-telemetria/telemetryUtils.tsx": 2,
   "src/pages/admin/RateLimitDashboard.tsx": 2,
   "src/pages/admin/RolesPage.tsx": 2,
@@ -30399,7 +31088,7 @@
   "src/providers/AppProviders.tsx": 2,
   "src/providers/CallSessionProvider.tsx": 5,
   "src/providers/QuarantineMonitorProvider.tsx": 1,
-  "src/routes/AppRoutes.tsx": 2,
+  "src/routes/AppRoutes.tsx": 3,
   "src/segments/segmentRules.ts": 1,
   "src/services/auth.service.ts": 6,
   "src/services/chat.service.ts": 1,
@@ -30411,13 +31100,14 @@
   "src/services/crm/singu-adapter.mock.ts": 1,
   "src/services/crm/singu-adapter.ts": 1,
   "src/services/evolution.service.ts": 1,
+  "src/services/fileSecurityScanner.service.ts": 3,
   "src/services/inbox.service.ts": 1,
   "src/services/instance-pauses.service.ts": 1,
   "src/services/navigation.service.ts": 13,
   "src/services/outbound-message.service.ts": 1,
   "src/services/realtime.service.ts": 1,
   "src/services/role.service.ts": 1,
-  "src/types/chat.ts": 79,
+  "src/types/chat.ts": 81,
   "src/types/contact.ts": 1,
   "src/types/contact360.ts": 2,
   "src/types/contactSearch.ts": 3,
@@ -30432,7 +31122,7 @@
   "src/utils/notificationSounds.ts": 4,
   "src/utils/securityAlertSound.ts": 2,
   "src/utils/soundConfigs.ts": 2,
-  "src/utils/whatsappFileTypes.ts": 3,
+  "src/utils/whatsappFileTypes.ts": 4,
   "supabase/functions/_shared/ai-attachment-guard.ts": 1,
   "supabase/functions/_shared/ai-audio-authz.ts": 2,
   "supabase/functions/_shared/ai-audio-input.ts": 1,
@@ -30460,35 +31150,42 @@
   "supabase/functions/_shared/ai-vocabulary.ts": 7,
   "supabase/functions/_shared/assistant-gateway.ts": 2,
   "supabase/functions/_shared/assistant-playbook.ts": 1,
+  "supabase/functions/_shared/client-ip.ts": 1,
   "supabase/functions/_shared/conteudo-para-ia.ts": 1,
-  "supabase/functions/_shared/contract-kit.ts": 1,
+  "supabase/functions/_shared/contract-kit.ts": 2,
   "supabase/functions/_shared/contracts.ts": 1,
   "supabase/functions/_shared/copilot-tick.ts": 2,
   "supabase/functions/_shared/cors-origins.ts": 2,
   "supabase/functions/_shared/crm-integration-contract.ts": 4,
   "supabase/functions/_shared/edge-boot.ts": 1,
   "supabase/functions/_shared/effect-reconcile.ts": 1,
+  "supabase/functions/_shared/endereco-anexo.casos.json": 1,
+  "supabase/functions/_shared/endereco-anexo.ts": 1,
   "supabase/functions/_shared/evolution-api-proxy.ts": 4,
   "supabase/functions/_shared/evolution-control-authz.ts": 1,
-  "supabase/functions/_shared/evolution-go-adapter.ts": 8,
+  "supabase/functions/_shared/evolution-go-adapter.ts": 9,
   "supabase/functions/_shared/evolution-go-routes.ts": 2,
   "supabase/functions/_shared/evolution-go-token-sync.ts": 1,
   "supabase/functions/_shared/evolution-helpers.ts": 17,
   "supabase/functions/_shared/evolution-instance-token.ts": 7,
-  "supabase/functions/_shared/evolution-media.ts": 3,
+  "supabase/functions/_shared/evolution-media.ts": 4,
   "supabase/functions/_shared/evolution-send.ts": 4,
   "supabase/functions/_shared/evolution-session-routes.ts": 1,
   "supabase/functions/_shared/evolution-sync-actions.ts": 2,
-  "supabase/functions/_shared/evolution-types.ts": 28,
+  "supabase/functions/_shared/evolution-types.ts": 31,
   "supabase/functions/_shared/evolution-webhook-handlers.ts": 12,
-  "supabase/functions/_shared/evolution-webhook-messages.ts": 11,
+  "supabase/functions/_shared/evolution-webhook-messages.ts": 13,
   "supabase/functions/_shared/evolution-webhook-msg-handlers.ts": 7,
   "supabase/functions/_shared/gmail-helpers.ts": 6,
   "supabase/functions/_shared/gmail-mime.ts": 1,
   "supabase/functions/_shared/hmac-validation.ts": 3,
   "supabase/functions/_shared/instance-pause-actions.ts": 1,
   "supabase/functions/_shared/instance_pause.ts": 1,
+  "supabase/functions/_shared/kb-search.ts": 1,
+  "supabase/functions/_shared/large-webhook-body.ts": 2,
+  "supabase/functions/_shared/lid-held-messages.ts": 1,
   "supabase/functions/_shared/media-egress.ts": 3,
+  "supabase/functions/_shared/media-not-stored.ts": 1,
   "supabase/functions/_shared/messaging/eligibility.ts": 1,
   "supabase/functions/_shared/messaging/errors.ts": 3,
   "supabase/functions/_shared/messaging/evolution-go.ts": 4,
@@ -30521,9 +31218,12 @@
   "supabase/functions/_shared/qr-attempts.ts": 1,
   "supabase/functions/_shared/rate-limit-log.ts": 1,
   "supabase/functions/_shared/redact-pii.ts": 1,
+  "supabase/functions/_shared/request-contracts.ts": 2,
   "supabase/functions/_shared/request-policy.ts": 3,
-  "supabase/functions/_shared/schemas.ts": 14,
+  "supabase/functions/_shared/schemas.ts": 16,
   "supabase/functions/_shared/secure-egress.ts": 1,
+  "supabase/functions/_shared/sentry-transport.ts": 1,
+  "supabase/functions/_shared/servico-fora.ts": 2,
   "supabase/functions/_shared/ssrf.ts": 1,
   "supabase/functions/_shared/sts-upload.ts": 2,
   "supabase/functions/_shared/talkx-delivery-connection.ts": 1,
@@ -30532,7 +31232,9 @@
   "supabase/functions/_shared/talkx-resume-policy.ts": 2,
   "supabase/functions/_shared/talkx-tracking-token.ts": 1,
   "supabase/functions/_shared/talkx-window.ts": 2,
-  "supabase/functions/_shared/validation.ts": 23,
+  "supabase/functions/_shared/unread-message-kinds.ts": 1,
+  "supabase/functions/_shared/validation.ts": 24,
+  "supabase/functions/_shared/voice-consulta.ts": 1,
   "supabase/functions/_shared/voice-copilot-authz.ts": 1,
   "supabase/functions/_shared/webhook-dead-letter.ts": 1,
   "supabase/functions/_shared/webhook-signature.ts": 2,
@@ -30552,8 +31254,10 @@
   "supabase/functions/ai-product-recommendation/index.ts": 1,
   "supabase/functions/ai-proxy/index.ts": 1,
   "supabase/functions/ai-suggest-reply/index.ts": 1,
-  "supabase/functions/ai-transcribe-audio/index.ts": 2,
+  "supabase/functions/ai-transcribe-audio/deepseek-stt.ts": 1,
+  "supabase/functions/ai-transcribe-audio/index.ts": 3,
   "supabase/functions/ai-transcribe-audio/openrouter-stt.ts": 2,
+  "supabase/functions/ai-transcribe-audio/retomada.ts": 1,
   "supabase/functions/ai-usage-outbox-drain/index.ts": 1,
   "supabase/functions/approve-password-reset/index.ts": 1,
   "supabase/functions/assistant-gateway/index.ts": 1,
@@ -30561,7 +31265,6 @@
   "supabase/functions/auto-close-conversations/index.ts": 1,
   "supabase/functions/automation-suggest-reply/index.ts": 1,
   "supabase/functions/batch-fetch-avatars/index.ts": 2,
-  "supabase/functions/bitrix-api/index.ts": 1,
   "supabase/functions/chatbot-l1/index.ts": 1,
   "supabase/functions/classify-audio-meme/index.ts": 2,
   "supabase/functions/classify-emoji/index.ts": 2,
@@ -30588,6 +31291,7 @@
   "supabase/functions/external-db-proxy/index.ts": 1,
   "supabase/functions/external-send-message/index.ts": 1,
   "supabase/functions/fetch-link-preview/index.ts": 2,
+  "supabase/functions/file-security-scanner/index.ts": 1,
   "supabase/functions/get-call-recording/index.ts": 1,
   "supabase/functions/get-mapbox-token/index.ts": 1,
   "supabase/functions/get-sip-password/index.ts": 1,
@@ -30622,7 +31326,6 @@
   "supabase/functions/send-scheduled-report/index.ts": 1,
   "supabase/functions/sentiment-alert/index.ts": 1,
   "supabase/functions/status/index.ts": 1,
-  "supabase/functions/sync-call-records/index.ts": 2,
   "supabase/functions/talkx-ai/index.ts": 1,
   "supabase/functions/talkx-data-jobs/index.ts": 1,
   "supabase/functions/talkx-link/index.ts": 1,
@@ -30653,6 +31356,7 @@
    "src/components/a11y/a11yHooks.tsx",
    "src/components/a11y/KeyboardNavigation.tsx",
    "src/components/admin/useBloqueiosDeLogin.ts",
+   "src/components/admin/useLinkPreviewCacheMetrics.ts",
    "src/components/admin/useRetencaoLgpd.ts",
    "src/components/cognitive/ProgressiveDisclosure.tsx",
    "src/components/effects/EasterEggs.tsx",
@@ -30671,6 +31375,9 @@
    "src/components/voice/usePhaseColors.ts",
    "src/hooks/admin/useAiKillSwitch.ts",
    "src/hooks/admin/useMatrizDeIdentidades.ts",
+   "src/hooks/admin/useSituacaoDoDepartamento.ts",
+   "src/hooks/agents/useAgentPendingCounts.ts",
+   "src/hooks/agents/useAgentRecentSends.ts",
    "src/hooks/analytics/useActiveAIProvider.ts",
    "src/hooks/analytics/useAIAnomalias.ts",
    "src/hooks/assistant/useAssistantGateway.ts",
@@ -30679,6 +31386,7 @@
    "src/hooks/assistant/useDailyBrief.ts",
    "src/hooks/assistant/useReminderOffer.ts",
    "src/hooks/auth/useBackupCodes.ts",
+   "src/hooks/automations/useAutomationExecutions.ts",
    "src/hooks/calls/useFotoDoContato.ts",
    "src/hooks/chat/useGroupsManager.ts",
    "src/hooks/communication/useMicrophoneGuard.ts",
@@ -30750,8 +31458,8 @@
    "src/hooks/integrations/useCatalogContactPreset.ts",
    "src/hooks/integrations/useCatalogQuickSearch.ts",
    "src/hooks/integrations/useExternalEvolution.ts",
+   "src/hooks/integrations/useGmailLabelsList.ts",
    "src/hooks/integrations/useMetaCAPIData.ts",
-   "src/hooks/integrations/useMultiplixSavedAudiences.ts",
    "src/hooks/integrations/useQuarantineForMessage.ts",
    "src/hooks/integrations/useSyncToCRM.ts",
    "src/hooks/integrations/useTalkXCampaignReplyStats.ts",
@@ -30770,6 +31478,7 @@
    "src/hooks/performance/useTimingHooks.ts",
    "src/hooks/security/useAuditLogDashboard.ts",
    "src/hooks/security/useCityWhitelist.ts",
+   "src/hooks/security/useMessageReports.ts",
    "src/hooks/security/usePasswordResetRequests.ts",
    "src/hooks/settings/useAIProviderCredentialAlert.ts",
    "src/hooks/settings/useTarefasConfigAdmin.ts",
@@ -30782,9 +31491,9 @@
    "src/hooks/system/useSkillBasedAssign.ts",
    "src/hooks/system/useSupabaseMutation.ts",
    "src/hooks/team-chat/useParticipantStats.ts",
+   "src/hooks/team-chat/useTeamMentions.ts",
    "src/hooks/team-chat/useTeamMessageSearch.ts",
    "src/hooks/ui/useDensity.ts",
-   "src/hooks/ui/useKeyboardNavigation.ts",
    "src/hooks/ui/usePrefetchOnHover.ts",
    "src/hooks/ui/usePullToRefresh.ts",
    "src/hooks/ui/useSwipeGesture.ts",

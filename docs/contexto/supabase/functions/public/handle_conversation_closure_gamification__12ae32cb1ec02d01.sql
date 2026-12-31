@@ -38,7 +38,7 @@ BEGIN
           'resolution_milestone',
           v_resolved || ' Conversas Encerradas',
           'Você encerrou ' || v_resolved || ' conversas!',
-          LEAST(100, v_resolved)
+          LEAST(100, v_resolved)::integer
         );
       EXCEPTION WHEN OTHERS THEN
         RAISE WARNING 'gamification achievement error in closure (closure_id=%): % [%]',

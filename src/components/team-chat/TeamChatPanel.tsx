@@ -273,7 +273,11 @@ export function TeamChatPanel({ conversation, onBack, onToggleDetails, showDetai
           onArchive={() => s.archiveConvMutation.mutate({ conversationId: conversation.id }, {
             onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
           })}
-          onUnarchive={() => s.unarchiveConvMutation.mutate({ conversationId: conversation.id })} />
+          onUnarchive={() => s.unarchiveConvMutation.mutate({ conversationId: conversation.id })}
+          isDeletePending={s.deleteConvMutation.isPending}
+          onDelete={() => s.deleteConvMutation.mutate({ conversationId: conversation.id }, {
+            onSuccess: () => { s.setShowGroupManagement(false); onBack(); },
+          })} />
       )}
 
       {s.showTransferDialog && s.profile && (

@@ -51,6 +51,8 @@ export function edgesDoRepositorio(raiz = RAIZ) {
   }
   return itens
     .filter((nome) => !nome.startsWith('_') && !nome.startsWith('.'))
+    // `node_modules` é dependência instalada (`functions/node_modules`), não edge.
+    .filter((nome) => nome !== 'node_modules')
     .filter((nome) => {
       try {
         return statSync(path.join(dir, nome)).isDirectory();
@@ -115,6 +117,50 @@ export function corpusDeChamadores(raiz = RAIZ) {
  *   - `src/components/docs/`: é a tela de documentação do produto, onde o nome da
  *     edge aparece entre aspas como texto de lista.
  */
+/**
+ * Configuração do deploy (`supabase/config.toml`): `[functions.<nome>]`.
+ *
+ * Edge exposta sem JWT (`verify_jwt = false`) é porta pública — webhook da Meta,
+ * receptor de CSP, destino do pg_cron. Quem chama é o mundo, não o repositório:
+ * a URL é cadastrada no painel de cada emissor, então citação literal em `src/`
+ * nunca vai existir. O contrato aceita a configuração como prova de chamador.
+ */
+export function edgesPublicasNoConfig(texto) {
+  const nomes = new Set();
+  let atual = null;
+  let semJwt = false;
+  const fechar = () => { if (atual && semJwt) nomes.add(atual); };
+  for (const linha of texto.split(/\r?\n/u)) {
+    const cabecalho = /^\[functions\.([a-z0-9][a-z0-9-]*)\]\s*$/u.exec(linha);
+    if (cabecalho) {
+      fechar();
+      atual = cabecalho[1];
+      semJwt = false;
+      continue;
+    }
+    if (/^\[/u.test(linha)) { fechar(); atual = null; semJwt = false; continue; }
+    if (/^\s*verify_jwt\s*=\s*false\s*$/u.test(linha)) semJwt = true;
+  }
+  fechar();
+  return nomes;
+}
+
+/**
+ * Edge chamada por URL vinda do Vault: o `net.http_post` do pg_cron lê o endereço
+ * de `vault.decrypted_secrets` (`promo_eventos_despachante_url`), então o nome da
+ * edge não aparece literal na migration. O sufixo `_url` do segredo é a única
+ * pista — o nome é comparado com os hífens convertidos em `_`.
+ */
+export function edgesPorSegredoVault(nome, corpus) {
+  const segredo = `'${nome.replace(/-/gu, '_')}_url'`;
+  for (const [rel, conteudo] of corpus) {
+    if (rel.startsWith(`supabase/functions/${nome}/`)) continue;
+    if (ARQUIVO_NAO_CHAMADOR(rel)) continue;
+    if (conteudo.includes(segredo)) return true;
+  }
+  return false;
+}
+
 export function citacoesDeEdge(nome, corpus) {
   const propria = `supabase/functions/${nome}/`;
   const escapado = nome.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
@@ -144,10 +190,12 @@ export function edgesCitadasNoDoc(texto) {
  * Edge registrada que GANHA chamador depois não vira violação — o registro passa a
  * ser histórico, e tirar a linha é decisão de quem mexer no documento.
  */
-export function violacoesDasEdges({ edges, corpus, documentadas }) {
+export function violacoesDasEdges({ edges, corpus, documentadas, publicas = new Set() }) {
   const violacoes = [];
   for (const nome of edges) {
     if (citacoesDeEdge(nome, corpus).length > 0) continue;
+    if (publicas.has(nome)) continue;
+    if (edgesPorSegredoVault(nome, corpus)) continue;
     if (documentadas.has(nome)) continue;
     violacoes.push(`edge "${nome}" nao tem chamador em ${DIRS_CHAMADORES.join(', ')} nem linha em ${DOC}`);
   }
@@ -171,7 +219,8 @@ test('o repositório real não tem edge órfã sem registro', () => {
   assert.ok(edges.length > 50, `esperava mais de 50 edges, veio ${edges.length}`);
   const corpus = corpusDeChamadores();
   const documentadas = edgesCitadasNoDoc(readFileSync(path.join(RAIZ, DOC), 'utf8'));
-  assert.deepEqual(violacoesDasEdges({ edges, corpus, documentadas }), []);
+  const publicas = edgesPublicasNoConfig(readFileSync(path.join(RAIZ, 'supabase', 'config.toml'), 'utf8'));
+  assert.deepEqual(violacoesDasEdges({ edges, corpus, documentadas, publicas }), []);
 });
 
 test('edge chamada pelo front passa', () => {
