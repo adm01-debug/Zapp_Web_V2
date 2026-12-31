@@ -7,12 +7,12 @@
    "src/pages (23)"
   ],
   "componentes": [
-   "src/components (958)",
+   "src/components (959)",
    "src/pages (41)",
    "src/features (2)"
   ],
   "hooks": [
-   "src/hooks (545)",
+   "src/hooks (546)",
    "src/components (75)",
    "src/contexts (2)"
   ],
@@ -22,7 +22,7 @@
    "src/utils (9)"
   ],
   "testes": [
-   "co-localizado (__tests__) (2423)",
+   "co-localizado (__tests__) (2424)",
    "outro (276)",
    "co-localizado (*.test) (240)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 80,
  "extensao_componentes": [
-  ".tsx (1008)"
+  ".tsx (1009)"
  ],
  "alias_imports": {
   "analise-prs/resgate-261115/auditoria/bruto/diarios-sessao/": {
@@ -66,11 +66,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(grupos): histórico do WhaTicket sem contato ganha tela (#4721)",
    "fix(docs): traz o resíduo de oito branches e registra a auditoria de branches de 31/12 (#4722)",
    "chore(contexto): main recebe o snapshot gerado (automatico) (#4714)",
    "feat(anexo): confere o formato do endereco antes de guardar (migration 111500) (#4716)",
-   "feat(whaticket): histórico completo por contato em tabela própria (#4712)",
-   "feat(anexos): formato exato do endereco de midia recebida (#4708)"
+   "feat(whaticket): histórico completo por contato em tabela própria (#4712)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

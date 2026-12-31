@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 259,
+ "total": 260,
  "por_camada": {
   "adapters": 2,
   "config": 2,
@@ -10,7 +10,7 @@
   "integrations": 4,
   "lib": 190,
   "providers": 1,
-  "python": 20,
+  "python": 21,
   "segments": 1,
   "services": 23,
   "utils": 9
@@ -586,7 +586,7 @@
     "Banco",
     "Copia"
    ],
-   "linhas": 181,
+   "linhas": 223,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -678,6 +678,27 @@
     "threading",
     "time",
     "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/enviar_extensoes.py",
+   "camada": "python",
+   "exports": [],
+   "linhas": 16,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "collections",
+    "enviar_arquivos",
+    "mapear",
+    "pathlib"
    ],
    "rotas_http": 0,
    "usado_por": 0,
@@ -3901,10 +3922,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/inbox",
-    "hooks/chat"
+    "hooks/chat",
+    "hooks/groups"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -3934,9 +3956,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "hooks/chat",
+    "hooks/groups",
     "lib",
     "types"
    ],
@@ -6689,7 +6712,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 499,
+   "usado_por": 500,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -6713,6 +6736,7 @@
     "components/email",
     "components/gamification",
     "components/gmail",
+    "components/groups",
     "components/inbox",
     "components/keyboard",
     "components/layout",

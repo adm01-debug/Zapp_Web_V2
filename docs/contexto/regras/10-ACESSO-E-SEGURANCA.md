@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `466b2f035f` · branch `main` · 2026-12-31 13:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc0a5a9833` · branch `main` · 2026-12-31 14:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -681,6 +681,7 @@
 - `historico_contar_arquivos`
 - `historico_contato_nao_anonimiza`
 - `historico_da_conversa`
+- `historico_da_conversa_sem_contato`
 - `historico_pode_abrir_arquivo`
 - `hold_conversation`
 - `hold_conversation_from_device`

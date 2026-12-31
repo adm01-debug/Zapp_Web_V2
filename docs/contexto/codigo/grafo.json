@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2719,
- "arestas": 9609,
+ "nos": 2722,
+ "arestas": 9620,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 501
+   "importado_por": 502
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 480
+   "importado_por": 481
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -29,12 +29,12 @@
    "importado_por": 240
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/ui/input.tsx",
    "importado_por": 195
   },
   {
-   "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 194
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 195
   },
   {
    "arquivo": "src/hooks/auth/useAuth.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 114
+   "importado_por": 115
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/hooks/system/useUserRole.ts",
-   "importado_por": 65
+   "importado_por": 66
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -581,12 +581,12 @@
   {
    "modulo": "components/inbox",
    "depende_de": 49,
-   "importado_por": 14
+   "importado_por": 15
   },
   {
    "modulo": "hooks/system",
    "depende_de": 13,
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "modulo": "hooks/integrations",

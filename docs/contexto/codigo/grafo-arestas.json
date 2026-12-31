@@ -3186,6 +3186,7 @@
    "src/components/dashboard/FloatingParticles.tsx",
    "src/components/effects/AuroraBorealis.tsx",
    "src/components/groups/GroupEvolutionDialogs.tsx",
+   "src/components/groups/HistoricoSemContatoDialog.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
@@ -3201,7 +3202,17 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/chat/useGroupsManager.ts",
    "src/hooks/evolution/useUnsupportedActions.ts",
+   "src/hooks/system/useUserRole.ts",
    "src/lib/broadcastPendente.ts"
+  ],
+  "src/components/groups/HistoricoSemContatoDialog.tsx": [
+   "src/components/inbox/chat/HistoricoBubble.tsx",
+   "src/components/inbox/chat/messageUtils.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/groups/useHistoricoSemContato.ts",
+   "src/lib/utils.ts"
   ],
   "src/components/inbox/AIConversationAssistant.tsx": [
    "src/components/inbox/ai-tools/AnalysisTabs.tsx",
@@ -10289,6 +10300,10 @@
   "src/hooks/groups/index.ts": [
    "src/hooks/groups/actions.ts",
    "src/hooks/groups/types.ts"
+  ],
+  "src/hooks/groups/useHistoricoSemContato.ts": [
+   "src/lib/historicoArquivos.ts",
+   "src/lib/historicoWhaticket.ts"
   ],
   "src/hooks/inbox/chipCounts.ts": [
    "src/components/inbox/ContactTypeFilter.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "466b2f035ff48c3c4e07d9f4cc0340af721af45e",
+  "sha": "fc0a5a9833eb3f941e5ecc4e3de9d65427a50171",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2026-12-31 13:14 UTC",
-  "files_total": 15656,
-  "code_files": 9056,
-  "code_lines": 1364296
+  "generated_at": "2026-12-31 14:43 UTC",
+  "files_total": 15662,
+  "code_files": 9062,
+  "code_lines": 1364614
  },
  "version": "1.3.2",
- "facts_hash": "4e7d898ef8b3ca95",
+ "facts_hash": "89eda2b241bf8515",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,11 +372,11 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3239,
-   ".tsx": 2781,
-   ".ts": 2378,
+   ".sql": 3241,
+   ".tsx": 2783,
+   ".ts": 2379,
    ".mjs": 526,
-   ".py": 131,
+   ".py": 132,
    ".cjs": 19,
    ".js": 9,
    ".go": 2
@@ -44952,6 +44952,23 @@
      "mensagens_historico"
     ]
    },
+   "historico_da_conversa_sem_contato": {
+    "args": "p_conversa_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50",
+    "returns": "TABLE (id uuid, criada_em timestamptz, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text,\n  conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean,\n  apagada boolean, possivel_repetida boolean, dados jsonb)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231120000_historico_sem_contato.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida, m.dados FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id LEFT JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.id = p_conversa_id AND h.contact_id IS NULL AND (p_antes_de IS NULL OR (m.criada_em, m.ordem, m …",
+    "raises": [
+     "só administrador ou supervisor"
+    ],
+    "tables": [
+     "historico_arquivos",
+     "historico_conversas",
+     "mensagens_historico"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -59556,6 +59573,7 @@
    "supabase/migrations/20261229110000_lote_oito_consertos.sql",
    "supabase/migrations/20261229111500_endereco_de_anexo_formato_exato.sql",
    "supabase/migrations/20261230200000_historico_whaticket.sql",
+   "supabase/migrations/20261231120000_historico_sem_contato.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -59653,6 +59671,7 @@
    "supabase/tests/whisper_mark_read_policy_rls.sql",
    "supabase/tests/whisper_mark_read_rls.sql",
    "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
+   "supabase/voltas/volta-20261231120000_historico_sem_contato.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -86600,6 +86619,16 @@
     "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
    },
    {
+    "function": "historico_sem_contato",
+    "msg": "só administrador ou supervisor",
+    "src": "supabase/migrations/20261231120000_historico_sem_contato.sql"
+   },
+   {
+    "function": "historico_da_conversa_sem_contato",
+    "msg": "só administrador ou supervisor",
+    "src": "supabase/migrations/20261231120000_historico_sem_contato.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -91187,7 +91216,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 2560,
+  "components_count": 2562,
   "hooks": [
    {
     "name": "useMotionSeguro",
@@ -92776,6 +92805,14 @@
    {
     "name": "useGroupActions",
     "file": "src/hooks/groups/actions.ts"
+   },
+   {
+    "name": "useConversasSemContato",
+    "file": "src/hooks/groups/useHistoricoSemContato.ts"
+   },
+   {
+    "name": "useMensagensSemContato",
+    "file": "src/hooks/groups/useHistoricoSemContato.ts"
    },
    {
     "name": "useAutoCloseConversations",
@@ -94764,8 +94801,8 @@
   },
   {
    "module": "scripts",
-   "files": 544,
-   "lines": 114095,
+   "files": 545,
+   "lines": 114153,
    "tables": [
     "a",
     "alem_do_limite",
@@ -95102,8 +95139,8 @@
   },
   {
    "module": "src/components",
-   "files": 2558,
-   "lines": 432011,
+   "files": 2560,
+   "lines": 432173,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -95453,8 +95490,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 1240,
-   "lines": 195265,
+   "files": 1241,
+   "lines": 195305,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -96839,8 +96876,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1327,
-   "lines": 146193,
+   "files": 1328,
+   "lines": 146246,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -97043,15 +97080,16 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 1,
-   "lines": 204,
+   "files": 2,
+   "lines": 209,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
+    "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
+    "supabase/voltas/volta-20261231120000_historico_sem_contato.sql"
    ]
   },
   {
@@ -186266,6 +186304,22 @@
    {
     "file": "src/components/groups/__tests__/GroupsView.test.tsx",
     "name": "depois do notSupported o item some da lista"
+   },
+   {
+    "file": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+    "name": "histórico do WhaTicket sem contato"
+   },
+   {
+    "file": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+    "name": "lista grupos e conversas sem número, e filtra"
+   },
+   {
+    "file": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+    "name": "abre em ordem cronológica e busca as anteriores a partir da mais antiga"
+   },
+   {
+    "file": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+    "name": "falha ao listar não passa por lista vazia"
    },
    {
     "file": "src/components/inbox/__tests__/AIConversationAssistant.ia048.test.tsx",
@@ -294439,6 +294493,23 @@
      "mensagens_historico"
     ]
    },
+   "historico_da_conversa_sem_contato": {
+    "args": "p_conversa_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50",
+    "returns": "TABLE (id uuid, criada_em timestamptz, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text,\n  conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean,\n  apagada boolean, possivel_repetida boolean, dados jsonb)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231120000_historico_sem_contato.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida, m.dados FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id LEFT JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.id = p_conversa_id AND h.contact_id IS NULL AND (p_antes_de IS NULL OR (m.criada_em, m.ordem, m …",
+    "raises": [
+     "só administrador ou supervisor"
+    ],
+    "tables": [
+     "historico_arquivos",
+     "historico_conversas",
+     "mensagens_historico"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -300946,6 +301017,16 @@
     "function": "historico_contar_arquivos",
     "msg": "sem acesso a este contato",
     "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "historico_sem_contato",
+    "msg": "só administrador ou supervisor",
+    "src": "supabase/migrations/20261231120000_historico_sem_contato.sql"
+   },
+   {
+    "function": "historico_da_conversa_sem_contato",
+    "msg": "só administrador ou supervisor",
+    "src": "supabase/migrations/20261231120000_historico_sem_contato.sql"
    },
    {
     "function": "eventos_publicar",
@@ -311632,6 +311713,7 @@
    "historico_contar_arquivos",
    "historico_contato_nao_anonimiza",
    "historico_da_conversa",
+   "historico_da_conversa_sem_contato",
    "historico_pode_abrir_arquivo",
    "hold_conversation",
    "hold_conversation_from_device",
@@ -360328,7 +360410,7 @@
   },
   "scripts/whaticket/carregar.py": {
    "path": "scripts/whaticket/carregar.py",
-   "lines": 181,
+   "lines": 223,
    "exports": [
     "class Copia",
     "class Banco",
@@ -360339,8 +360421,8 @@
    "doc": "!/usr/bin/env python3",
    "temporal": [
     "capture_output=True, text=True, timeout=300)",
-    "self.enviados = {s for (s,) in sqlite3.connect(f\"file:{envio}?mode=ro\", uri=True, timeout=60).execute(\"select sha256 from enviados\")} if envio.exists() else set …",
-    "self.midia = sqlite3.connect(f\"file:{raiz}/estado/midia.sqlite?mode=ro\", uri=True, timeout=30)"
+    "self.enviados = {s for (s,) in sqlite3.connect(f\"file:{envio}?mode=ro\", uri=True, timeout=30).execute(\"select sha256 from enviados\")}",
+    "self.midia = sqlite3.connect(f\"file:{raiz}/estado/midia.sqlite?mode=ro\", uri=True, timeout=600)"
    ],
    "uses_service_role": true
   },
@@ -360377,6 +360459,11 @@
     "c = local.c = http.client.HTTPSConnection(host, timeout=180)",
     "ix = sqlite3.connect(f\"file:{a.raiz}/estado/midia.sqlite?mode=ro\", uri=True, timeout=30)"
    ]
+  },
+  "scripts/whaticket/enviar_extensoes.py": {
+   "path": "scripts/whaticket/enviar_extensoes.py",
+   "lines": 16,
+   "doc": "Mesmo conteúdo recebido com extensões diferentes (.cdr/.zip): sobe um objeto por extensão, para todo caminho existir."
   },
   "scripts/whaticket/mapear.py": {
    "path": "scripts/whaticket/mapear.py",
@@ -361074,7 +361161,7 @@
   },
   "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx": {
    "path": "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
-   "lines": 203,
+   "lines": 204,
    "is_test": true,
    "tests": [
     "InboxEmptyChat — sem movimento contínuo",
@@ -376437,12 +376524,19 @@
   },
   "src/components/groups/GroupsView.tsx": {
    "path": "src/components/groups/GroupsView.tsx",
-   "lines": 392,
+   "lines": 400,
    "exports": [
     "function GroupsView"
    ],
    "errors": [
     "Os grupos do link nao estao mais disponiveis."
+   ]
+  },
+  "src/components/groups/HistoricoSemContatoDialog.tsx": {
+   "path": "src/components/groups/HistoricoSemContatoDialog.tsx",
+   "lines": 88,
+   "exports": [
+    "function HistoricoSemContatoDialog"
    ]
   },
   "src/components/groups/groupEvolutionOptions.ts": {
@@ -376486,7 +376580,7 @@
   },
   "src/components/groups/__tests__/GroupsView.a11y.test.tsx": {
    "path": "src/components/groups/__tests__/GroupsView.a11y.test.tsx",
-   "lines": 185,
+   "lines": 186,
    "is_test": true,
    "tests": [
     "GroupsView — card de grupo selecionável por teclado (t_90dcdcc8)",
@@ -376500,7 +376594,7 @@
   },
   "src/components/groups/__tests__/GroupsView.broadcast.test.tsx": {
    "path": "src/components/groups/__tests__/GroupsView.broadcast.test.tsx",
-   "lines": 264,
+   "lines": 265,
    "is_test": true,
    "params": [
     {
@@ -376521,7 +376615,7 @@
   },
   "src/components/groups/__tests__/GroupsView.test.tsx": {
    "path": "src/components/groups/__tests__/GroupsView.test.tsx",
-   "lines": 297,
+   "lines": 298,
    "is_test": true,
    "tests": [
     "GroupsView",
@@ -376545,6 +376639,17 @@
     "GroupsView — ",
     "grupo admin mostra o item enquanto a Edge não respondeu notSupported",
     "depois do notSupported o item some da lista"
+   ]
+  },
+  "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx": {
+   "path": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "histórico do WhaTicket sem contato",
+    "lista grupos e conversas sem número, e filtra",
+    "abre em ordem cronológica e busca as anteriores a partir da mais antiga",
+    "falha ao listar não passa por lista vazia"
    ]
   },
   "src/components/inbox/AIConversationAssistant.tsx": {
@@ -376730,7 +376835,7 @@
   },
   "src/components/inbox/AudioMessagePlayer.tsx": {
    "path": "src/components/inbox/AudioMessagePlayer.tsx",
-   "lines": 246,
+   "lines": 248,
    "exports": [
     "function AudioMessagePlayer"
    ],
@@ -431764,6 +431869,19 @@
      "name": "GROUP_CATEGORIES",
      "values": "{ value: 'orcamentos', label: 'Orçamentos | Fornecedores', color: 'text-info', icon: '📋' }, { value: 'aprovacao', label: 'Aprovação | Fornecedores', color: 'text-success', icon: '✅' }, { value: 'os', label: 'O.S. | Fornecedores', color: 'text-warning', icon: '🔧' }, { value: 'acerto', label: 'Acerto …"
     }
+   ]
+  },
+  "src/hooks/groups/useHistoricoSemContato.ts": {
+   "path": "src/hooks/groups/useHistoricoSemContato.ts",
+   "lines": 40,
+   "exports": [
+    "interface ConversaSemContato",
+    "function useConversasSemContato",
+    "function useMensagensSemContato"
+   ],
+   "hooks": [
+    "useConversasSemContato",
+    "useMensagensSemContato"
    ]
   },
   "src/hooks/groups/__tests__/actions.test.ts": {
@@ -496358,6 +496476,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261231120000_historico_sem_contato.sql": {
+   "path": "supabase/migrations/20261231120000_historico_sem_contato.sql",
+   "lines": 53
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -497264,6 +497386,10 @@
     "AND message.created_at < v_now - interval '90 days'"
    ],
    "uses_service_role": true
+  },
+  "supabase/voltas/volta-20261231120000_historico_sem_contato.sql": {
+   "path": "supabase/voltas/volta-20261231120000_historico_sem_contato.sql",
+   "lines": 5
   },
   "supabase-export/BLOCO_01_schema_completo.sql": {
    "path": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -500548,10 +500674,34 @@
   }
  },
  "git": {
-  "sha": "466b2f035ff48c3c4e07d9f4cc0340af721af45e",
+  "sha": "fc0a5a9833eb3f941e5ecc4e3de9d65427a50171",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "fc0a5a98",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(grupos): histórico do WhaTicket sem contato ganha tela (#4721)",
+    "files": [
+     "ESTADO.md",
+     "scripts/automation.config.json",
+     "scripts/whaticket/carregar.py",
+     "scripts/whaticket/enviar_extensoes.py",
+     "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
+     "src/components/groups/GroupsView.tsx",
+     "src/components/groups/HistoricoSemContatoDialog.tsx",
+     "src/components/groups/__tests__/GroupsView.a11y.test.tsx",
+     "src/components/groups/__tests__/GroupsView.broadcast.test.tsx",
+     "src/components/groups/__tests__/GroupsView.test.tsx",
+     "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+     "src/components/inbox/AudioMessagePlayer.tsx",
+     "src/components/inbox/chat/HistoricoBubble.tsx",
+     "src/hooks/groups/useHistoricoSemContato.ts",
+     "supabase/migrations/20261231120000_historico_sem_contato.sql",
+     "supabase/voltas/volta-20261231120000_historico_sem_contato.sql"
+    ]
+   },
    {
     "sha": "466b2f03",
     "date": "2026-12-31",
@@ -501123,39 +501273,36 @@
      "src/components/contacts/ContactsTitleBar.tsx",
      "src/components/queues/SLADashboard.tsx"
     ]
-   },
-   {
-    "sha": "f3ef9df3",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(celular): botões do topo deixam de sair da tela (#4594)",
-    "files": [
-     "src/components/admin/GmailWebhookMonitor.tsx",
-     "src/components/admin/SearchInsightsView.tsx",
-     "src/components/ai/AutoTicketClassifier.tsx",
-     "src/components/docs/SystemFeaturesView.tsx",
-     "src/components/layout/AppShell.tsx",
-     "src/components/layout/PageHeader.tsx",
-     "src/components/mobile/MobileShell.tsx",
-     "src/components/onboarding/OnboardingChecklist.tsx",
-     "src/components/performance/PerformanceMonitor.tsx",
-     "src/components/schedule/ScheduleCalendarView.tsx",
-     "src/components/transcriptions/TranscriptionsHistoryView.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    6
+    7
    ],
    [
     "supabase/deployment-manifest.json",
     5
    ],
    [
+    "ESTADO.md",
+    3
+   ],
+   [
     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     3
+   ],
+   [
+    "scripts/whaticket/carregar.py",
+    2
+   ],
+   [
+    "src/components/inbox/AudioMessagePlayer.tsx",
+    2
+   ],
+   [
+    "src/components/inbox/chat/HistoricoBubble.tsx",
+    2
    ],
    [
     "scripts/db-audit/copiloto-so-conversa-aberta.test.sh",
@@ -501186,10 +501333,6 @@
     2
    ],
    [
-    "ESTADO.md",
-    2
-   ],
-   [
     "scripts/ci/verify-release-targets-pausado.unit.mjs",
     2
    ],
@@ -501202,27 +501345,15 @@
     2
    ],
    [
-    "docs/DEPLOYMENT.md",
+    "scripts/whaticket/enviar_extensoes.py",
     1
    ],
    [
-    "docs/auditoria-branches-261231.md",
+    "src/components/__tests__/reduzirMovimentoInboxCrmConexoes.test.tsx",
     1
    ],
    [
-    "docs/audits/RESGATE-DOCS-AUDITORIA-2026-12-22.md",
-    1
-   ],
-   [
-    "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
-    1
-   ],
-   [
-    "src/components/docs/__tests__/featuresSectionsData.test.ts",
-    1
-   ],
-   [
-    "src/components/docs/featuresSectionsData.ts",
+    "src/components/groups/GroupsView.tsx",
     1
    ]
   ]

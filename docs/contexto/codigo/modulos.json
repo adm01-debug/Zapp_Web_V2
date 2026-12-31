@@ -2915,9 +2915,9 @@
   },
   {
    "modulo": "components/groups",
-   "arquivos": 3,
-   "testes": 4,
-   "linhas": 616,
+   "arquivos": 4,
+   "testes": 5,
+   "linhas": 712,
    "itens_menu": [
     "Grupos"
    ],
@@ -2925,44 +2925,87 @@
     "groups"
    ],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useActionFeedback",
+    "useAppBootstrap",
+    "useAudioPlayer",
+    "useAuth",
+    "useConversasSemContato",
+    "useDownloadPermission",
     "useEvolutionApi",
     "useEvolutionApiCore",
     "useEvolutionGroups",
     "useEvolutionInstance",
     "useEvolutionMessaging",
+    "useExclusiveAudio",
     "useGroupActions",
     "useGroupsManager",
     "useIsUnsupported",
     "useLayoutContext",
+    "useMediaElementVolume",
+    "useMediaVolume",
+    "useMensagensSemContato",
+    "useMessageUpdateBatcher",
+    "useNotificationSettings",
+    "useOfflineCache",
+    "usePublishIncomingAlertIdentity",
+    "useRealtimeMessages",
+    "useRealtimeNotifications",
+    "useRealtimeReconnectingNotice",
+    "useRealtimeStatus",
+    "useRecuperarMidia",
     "useReducedMotion",
     "useResolvedStorageUrl",
-    "useToast"
+    "useTeamAlertsPreference",
+    "useToast",
+    "useUserRole",
+    "useVolumeRocker"
    ],
    "hooks_definidos": [],
    "edges": [
-    "evolution-api"
+    "ai-transcribe-audio",
+    "auth-login",
+    "detect-new-device",
+    "evolution-api",
+    "get-mapbox-token"
    ],
    "tabelas": [
     "contacts",
+    "messages",
+    "profiles",
+    "user_roles",
+    "user_settings",
     "whatsapp_connections",
     "whatsapp_groups"
    ],
    "rpcs": [
-    "enqueue_group_outbound_message"
+    "app_bootstrap",
+    "enqueue_group_outbound_message",
+    "enqueue_outbound_message",
+    "enqueue_rich_outbound_message",
+    "get_inbox_contact_summaries",
+    "log_audit_event",
+    "user_has_permission"
    ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "DEV"
+    "DEV",
+    "PROD"
    ],
    "flags": [],
    "papeis": [
+    "admin",
+    "alert",
+    "button",
+    "dialog",
     "link",
     "note",
-    "presentation"
+    "presentation",
+    "slider",
+    "status",
+    "supervisor"
    ],
    "diretos": {
     "edges": [],
@@ -2976,14 +3019,18 @@
    "depende_de_modulos": [
     "components/dashboard",
     "components/effects",
+    "components/inbox",
     "components/layout",
     "components/ui",
     "hooks/chat",
     "hooks/evolution",
+    "hooks/groups",
     "hooks/integrations",
+    "hooks/system",
     "lib"
    ],
    "pacotes_externos": [
+    "date-fns",
     "framer-motion",
     "lucide-react",
     "sonner"
@@ -2993,7 +3040,7 @@
    "modulo": "components/inbox",
    "arquivos": 283,
    "testes": 383,
-   "linhas": 50347,
+   "linhas": 50349,
    "itens_menu": [
     "Chat"
    ],
@@ -3551,6 +3598,7 @@
    "importado_por_outros_modulos": [
     "components/contacts",
     "components/dashboard",
+    "components/groups",
     "components/layout",
     "components/omnichannel",
     "components/performance",
@@ -4077,6 +4125,7 @@
     "useContainerColumns",
     "useContinuousImprovement",
     "useConversaComHistorico",
+    "useConversasSemContato",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -4254,6 +4303,7 @@
     "useMediaUpload",
     "useMediaVolume",
     "useMensagemBloqueadaPorManutencao",
+    "useMensagensSemContato",
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",
@@ -6652,6 +6702,7 @@
     "useContainerColumns",
     "useContinuousImprovement",
     "useConversaComHistorico",
+    "useConversasSemContato",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -6799,6 +6850,7 @@
     "useMediaUpload",
     "useMediaVolume",
     "useMensagemBloqueadaPorManutencao",
+    "useMensagensSemContato",
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",
@@ -12368,20 +12420,24 @@
   },
   {
    "modulo": "hooks/groups",
-   "arquivos": 3,
+   "arquivos": 4,
    "testes": 1,
-   "linhas": 270,
+   "linhas": 310,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
     "useActionFeedback",
+    "useConversasSemContato",
     "useGroupActions",
+    "useMensagensSemContato",
     "useToast"
    ],
    "hooks_definidos": [
-    "useGroupActions"
+    "useGroupActions",
+    "useConversasSemContato",
+    "useMensagensSemContato"
    ],
    "edges": [
     "evolution-api"
@@ -12413,6 +12469,7 @@
     ]
    },
    "importado_por_outros_modulos": [
+    "components/groups",
     "components/talkx",
     "hooks/chat",
     "hooks/integrations"
@@ -12424,6 +12481,7 @@
     "lib/whatsapp"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "sonner"
    ]
   },
@@ -14311,6 +14369,7 @@
     "useContainerColumns",
     "useContinuousImprovement",
     "useConversaComHistorico",
+    "useConversasSemContato",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -14499,6 +14558,7 @@
     "useMediaUpload",
     "useMediaVolume",
     "useMensagemBloqueadaPorManutencao",
+    "useMensagensSemContato",
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",
@@ -15454,6 +15514,7 @@
     "components/dashboard",
     "components/diagnostics",
     "components/email",
+    "components/groups",
     "components/inbox",
     "components/integrations",
     "components/layout",
@@ -17368,6 +17429,7 @@
     "useContainerColumns",
     "useContinuousImprovement",
     "useConversaComHistorico",
+    "useConversasSemContato",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -17552,6 +17614,7 @@
     "useMediaUpload",
     "useMediaVolume",
     "useMensagemBloqueadaPorManutencao",
+    "useMensagensSemContato",
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",
@@ -19051,6 +19114,7 @@
     "useContainerColumns",
     "useContinuousImprovement",
     "useConversaComHistorico",
+    "useConversasSemContato",
     "useConversationActions",
     "useConversationAnalyses",
     "useConversationHold",
@@ -19236,6 +19300,7 @@
     "useMediaUpload",
     "useMediaVolume",
     "useMensagemBloqueadaPorManutencao",
+    "useMensagensSemContato",
     "useMentionableProfileNames",
     "useMentionableProfiles",
     "useMentions",

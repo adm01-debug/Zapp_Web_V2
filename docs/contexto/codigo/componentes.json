@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1008,
+ "total": 1009,
  "orfaos": 18,
  "nomes_duplicados": {
   "AchievementBadge": [
@@ -5312,16 +5312,34 @@
     "GroupsView"
    ],
    "export_default": null,
-   "linhas": 392,
+   "linhas": 400,
    "dominio": "components/groups",
    "hooks_locais": [
     "useGroupsManager",
     "useIsUnsupported",
-    "useReducedMotion"
+    "useReducedMotion",
+    "useUserRole"
    ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/groups/HistoricoSemContatoDialog.tsx",
+   "exports": [
+    "HistoricoSemContatoDialog"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "dominio": "components/groups",
+   "hooks_locais": [
+    "useConversasSemContato",
+    "useMensagensSemContato"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -5614,7 +5632,7 @@
     "AudioMessagePlayer"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 248,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAudioPlayer"
@@ -6103,7 +6121,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6300,7 +6318,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -14689,7 +14707,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 476,
+   "usado_por": 477,
    "orfao": false
   },
   {
@@ -14864,7 +14882,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 108,
+   "usado_por": 109,
    "orfao": false
   },
   {
@@ -15155,7 +15173,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 194,
+   "usado_por": 195,
    "orfao": false
   },
   {

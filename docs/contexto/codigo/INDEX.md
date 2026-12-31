@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `466b2f035ff48c3c4e07d9f4cc0340af721af45e` (2026-12-31T12:57:14Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc0a5a9833eb3f941e5ecc4e3de9d65427a50171` (2026-12-31T10:32:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5164), Markdown (4083), SQL (3239), JSON (1947), JavaScript (554), Shell (275), Python (131), YAML (46)
+- linguagens: TypeScript (5167), Markdown (4083), SQL (3241), JSON (1947), JavaScript (554), Shell (275), Python (132), YAML (46)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15792 |
-| arquivos_codigo | 5845 |
-| linhas_codigo | 1070636 |
+| arquivos_total | 15798 |
+| arquivos_codigo | 5849 |
+| linhas_codigo | 1070896 |
 | rotas | 21 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 57 |
 | itens_menu | 63 |
 | modulos | 158 |
-| componentes | 1008 |
-| hooks | 633 |
+| componentes | 1009 |
+| hooks | 634 |
 | edge_functions | 102 |
 | tabelas | 283 |
-| migrations | 1327 |
+| migrations | 1328 |
 | cron_jobs | 57 |
-| testes | 3219 |
+| testes | 3220 |
 | workflows | 26 |
-| scripts | 489 |
+| scripts | 490 |
 | docs_md | 4083 |
 
 ## Onde ficam as coisas
 - telas: src/components (54), src/pages (23)
-- componentes: src/components (958), src/pages (41), src/features (2)
-- hooks: src/hooks (545), src/components (75), src/contexts (2)
+- componentes: src/components (959), src/pages (41), src/features (2)
+- hooks: src/hooks (546), src/components (75), src/contexts (2)
 - servicos_logica: src/lib (190), src/services (23), src/utils (9)
-- testes: co-localizado (__tests__) (2423), outro (276), co-localizado (*.test) (240)
+- testes: co-localizado (__tests__) (2424), outro (276), co-localizado (*.test) (240)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-audit (327), scripts/ci (46), scripts/e2e-isolated (41)
@@ -89,11 +89,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/email | 1 | 1 | 8 | 29 | 3 | 16 |
 | components/gamification | 1 | 1 | 10 | 16 | 2 | 6 |
 | components/gmail | 1 | 1 | 7 | 18 | 2 | 9 |
-| components/groups | 1 | 1 | 3 | 13 | 1 | 3 |
+| components/groups | 1 | 1 | 4 | 34 | 5 | 7 |
 | components/inbox | 1 | 1 | 283 | 285 | 25 | 58 |
 | components/integrations | 2 | 2 | 5 | 19 | 2 | 9 |
 | components/knowledge | 1 | 1 | 1 | 4 | 1 | 2 |
-| components/layout | 0 | 0 | 18 | 645 | 59 | 158 |
+| components/layout | 0 | 0 | 18 | 647 | 59 | 158 |
 | components/meta-capi | 1 | 1 | 1 | 2 | 0 | 2 |
 | components/mobile | 0 | 0 | 9 | 23 | 2 | 11 |
 | components/monitoring | 1 | 1 | 26 | 28 | 7 | 8 |
@@ -103,7 +103,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/omnichannel | 2 | 2 | 4 | 215 | 23 | 59 |
 | components/onboarding | 0 | 0 | 6 | 12 | 2 | 6 |
 | components/operacao | 1 | 1 | 1 | 14 | 2 | 5 |
-| components/performance | 1 | 1 | 8 | 468 | 38 | 119 |
+| components/performance | 1 | 1 | 8 | 470 | 38 | 119 |
 | components/queues | 2 | 2 | 17 | 19 | 0 | 9 |
 | components/reports | 1 | 1 | 10 | 19 | 3 | 9 |
 | components/schedule | 1 | 1 | 1 | 17 | 2 | 7 |
@@ -141,14 +141,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/realtime | 0 | 0 | 12 | 17 | 2 | 5 |
 | hooks/security | 0 | 0 | 7 | 22 | 4 | 10 |
 | hooks/sla | 0 | 0 | 19 | 28 | 2 | 18 |
-| hooks/system | 0 | 0 | 47 | 684 | 60 | 165 |
+| hooks/system | 0 | 0 | 47 | 686 | 60 | 165 |
 | hooks/team-chat | 0 | 0 | 24 | 53 | 2 | 13 |
 | hooks/ui | 0 | 0 | 35 | 51 | 4 | 7 |
 | hooks/voice | 0 | 0 | 11 | 1 | 3 | 0 |
 | lib | 0 | 0 | 146 | 19 | 6 | 19 |
 | lib/calls | 0 | 0 | 22 | 2 | 1 | 0 |
 | lib/journey | 0 | 0 | 6 | 13 | 2 | 9 |
-| pages | 2 | 17 | 18 | 669 | 60 | 161 |
+| pages | 2 | 17 | 18 | 671 | 60 | 161 |
 | pages/admin | 1 | 6 | 11 | 27 | 2 | 15 |
 | pages/admin-telemetria | 0 | 0 | 16 | 12 | 4 | 5 |
 | services | 0 | 0 | 20 | 11 | 6 | 17 |
@@ -443,15 +443,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 107351 nós · 184838 arestas · 9136 comunidades · grafo do commit `466b2f03`
-- comunidades maiores: Communities (9183 total, 3627 thin omitted) (5540), react (1703), vitest (1679), lucide-react (1531), cn (1400), TalkXSuppression.tsx (1090), ref_node_fs (734), ExternalProductManagement.tsx (721), DashboardView.tsx (632), validation.ts (527), useGmail.ts (435), e2e-isolated-runtime.unit.mjs (425)
+- 107375 nós · 184916 arestas · 9209 comunidades · grafo do commit `fc0a5a98`
+- comunidades maiores: Communities (9183 total, 3627 thin omitted) (5539), TalkXSuppression.tsx (1695), react (1311), vitest (1219), cn (851), chat.ts (708), validation.ts (702), ref_node_fs (688), DashboardView.tsx (658), @tanstack/react-query (638), client.ts (630), tooltip.tsx (594)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/deployment-manifest.json (34)
-- ESTADO.md (27)
-- scripts/automation.config.json (16)
+- ESTADO.md (28)
+- scripts/automation.config.json (17)
 - docs/DB-INVENTORY.md (12)
 - supabase/config.toml (9)
 - .github/workflows/db-guard.yml (7)
@@ -590,6 +590,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `fc0a5a98` feat(grupos): histórico do WhaTicket sem contato ganha tela (#4721)
 - 2026-12-31 `466b2f03` fix(docs): traz o resíduo de oito branches e registra a auditoria de branches de 31/12 (#4722)
 - 2026-12-31 `735e44b5` chore(contexto): main recebe o snapshot gerado (automatico) (#4714)
 - 2026-12-31 `fee322c2` feat(anexo): confere o formato do endereco antes de guardar (migration 111500) (#4716)
@@ -604,7 +605,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `114896bf` fix(dashboard): carimbo de atualização não redesenha a tela no meio de outro desenho (#4699)
 - 2026-12-29 `d93a745a` fix(ia): transcrição que falha sai da ordem, e alerta de caixa muda volta a sair (#4695)
 - 2026-12-29 `d5237f82` chore(ci): vigia aceita o ramo em dia desligado até 15/01/2027 (#4696)
-- 2026-12-29 `4a28e049` fix(db): envio deixa de recusar anexo de nome comum (#4693)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

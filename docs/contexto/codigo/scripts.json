@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 489,
+ "total": 490,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -5243,7 +5243,7 @@
   {
    "arquivo": "scripts/whaticket/carregar.py",
    "descricao": "Carrega a cópia local do WhaTicket no histórico do Zapp (migration 20261230200000).",
-   "linhas": 181,
+   "linhas": 223,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -5262,6 +5262,15 @@
    "arquivo": "scripts/whaticket/enviar_arquivos.py",
    "descricao": "Envia os anexos do WhaTicket para o bucket privado `whaticket-historico`, um por conteúdo (SHA-256).",
    "linhas": 187,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/enviar_extensoes.py",
+   "descricao": "Mesmo conteúdo recebido com extensões diferentes (.cdr/.zip): sobe um objeto por extensão, para todo caminho existir.\"\"\"",
+   "linhas": 16,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

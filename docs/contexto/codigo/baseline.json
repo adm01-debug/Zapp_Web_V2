@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "466b2f035ff48c3c4e07d9f4cc0340af721af45e",
+  "commit": "fc0a5a9833eb3f941e5ecc4e3de9d65427a50171",
   "branch": "main",
-  "data_commit": "2026-12-31T12:57:14Z",
+  "data_commit": "2026-12-31T10:32:17-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "fc0a5a98",
+    "data": "2026-12-31",
+    "assunto": "feat(grupos): histórico do WhaTicket sem contato ganha tela (#4721)"
+   },
    {
     "sha": "466b2f03",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "73f6d3f0",
     "data": "2026-12-27",
     "assunto": "fix(ci): endereço da V3 retirado de propósito não é falha (#4670)"
-   },
-   {
-    "sha": "3b2f5510",
-    "data": "2026-12-27",
-    "assunto": "chore(db): arquivos das 9 versões que já estão no banco e regra única de aplicação (#4653)"
    }
   ],
-  "arquivos_mudados_7d": 785,
+  "arquivos_mudados_7d": 794,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 777
+    "mudancas": 779
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/DB-INVENTORY.md",
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15792,
-  "arquivos_codigo": 5845,
-  "linhas_codigo": 1070636,
+  "arquivos_total": 15798,
+  "arquivos_codigo": 5849,
+  "linhas_codigo": 1070896,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
   "itens_menu": 63,
   "modulos": 158,
-  "componentes": 1008,
-  "hooks": 633,
+  "componentes": 1009,
+  "hooks": 634,
   "edge_functions": 102,
   "tabelas": 283,
-  "migrations": 1327,
+  "migrations": 1328,
   "cron_jobs": 57,
-  "testes": 3219,
+  "testes": 3220,
   "workflows": 26,
-  "scripts": 489,
+  "scripts": 490,
   "docs_md": 4083
  },
  "por_pasta": {
@@ -759,8 +759,8 @@
    "linhas": 384
   },
   "scripts/whaticket": {
-   "arquivos": 6,
-   "linhas": 857
+   "arquivos": 7,
+   "linhas": 915
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -775,8 +775,8 @@
    "linhas": 647
   },
   "src/components": {
-   "arquivos": 2558,
-   "linhas": 432011
+   "arquivos": 2560,
+   "linhas": 432173
   },
   "src/config": {
    "arquivos": 3,
@@ -795,8 +795,8 @@
    "linhas": 3293
   },
   "src/hooks": {
-   "arquivos": 1240,
-   "linhas": 195265
+   "arquivos": 1241,
+   "linhas": 195305
   },
   "src/i18n": {
    "arquivos": 2,

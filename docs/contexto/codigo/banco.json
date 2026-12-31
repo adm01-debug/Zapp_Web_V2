@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1327,
+ "migrations": 1328,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -402,11 +402,13 @@
   "historico_contar_arquivos",
   "historico_contato_nao_anonimiza",
   "historico_da_conversa",
+  "historico_da_conversa_sem_contato",
   "historico_distribui_ao_voltar",
   "historico_gravar_lote",
   "historico_ligar_conversas",
   "historico_nao_se_apaga",
   "historico_pode_abrir_arquivo",
+  "historico_sem_contato",
   "hold_conversation",
   "hold_conversation_from_device",
   "inbox_unread_total",
