@@ -8,7 +8,7 @@
   },
   "summary": {
     "function_count": 102,
-    "source_file_count": 231,
+    "source_file_count": 232,
     "verify_jwt_true": 80,
     "verify_jwt_false": 22
   },
@@ -73,6 +73,11 @@
       "path": "supabase/functions/_shared/ai-feature-flags.ts",
       "bytes": 15358,
       "sha256": "21c3d1d3741e49599f31c202d1086eab716f1009ed9b53e777d1325f48463e08"
+    },
+    {
+      "path": "supabase/functions/_shared/ai-fonte-catalogo.ts",
+      "bytes": 3769,
+      "sha256": "1f98836c866c0d6f7056649864931f64cdb4d00e4c19daa69d2e641e38db1497"
     },
     {
       "path": "supabase/functions/_shared/ai-generate.ts",
@@ -681,8 +686,8 @@
     },
     {
       "path": "supabase/functions/ai-suggest-reply/index.ts",
-      "bytes": 15544,
-      "sha256": "40bab58dadccbbd71346ea0643cd851e008e01970036bc3768413d1a94984bca"
+      "bytes": 16626,
+      "sha256": "c71608e8dc7372214dbd84036afca2a7c918bbe7b18b97959fb790d3574f42eb"
     },
     {
       "path": "supabase/functions/ai-transcribe-audio/deepseek-stt.ts",
@@ -1680,13 +1685,14 @@
       "name": "ai-suggest-reply",
       "entrypoint": "supabase/functions/ai-suggest-reply/index.ts",
       "verify_jwt": true,
-      "source_sha256": "508258189acb19b36ead00ed36f8ff8561331a8b9aa62319588171054c02317f",
+      "source_sha256": "1269e5afc8eeca019d468142555003439d61d4f26b54011144d6a1256bd8f5b8",
       "source_files": [
         "supabase/functions/_shared/ai-budget.ts",
         "supabase/functions/_shared/ai-capabilities.ts",
         "supabase/functions/_shared/ai-circuit.ts",
         "supabase/functions/_shared/ai-contexto-contato.ts",
         "supabase/functions/_shared/ai-feature-flags.ts",
+        "supabase/functions/_shared/ai-fonte-catalogo.ts",
         "supabase/functions/_shared/ai-generate.ts",
         "supabase/functions/_shared/ai-guards.ts",
         "supabase/functions/_shared/ai-provider-egress.ts",
@@ -3724,5 +3730,5 @@
       ]
     }
   ],
-  "manifest_sha256": "9222f1cca3827c83f14221464eb4d18160175a5e92b1b1a6506e5df8dbe89459"
+  "manifest_sha256": "964b2e341c138517693f95a8907dbfb293fbd802c5e5723f3574448d29a27a95"
 }

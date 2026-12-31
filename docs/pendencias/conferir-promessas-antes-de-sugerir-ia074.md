@@ -1,7 +1,6 @@
 # IA-074 — Conferir promessas antes de sugerir
 
-- **Estado**: PARCIAL (reverificado 12/12/2026)
-- **Estado**: IMPLEMENTADO (12/12/2026 — verificador de promessas ligado na Edge e aviso na inbox)
+- **Estado**: IMPLEMENTADO (31/12/2026 — o aviso passa a trazer o dado do Catálogo do produto citado)
 - **Prioridade**: P1
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -23,6 +22,21 @@ Conferir promessas antes de sugerir.
   `search_knowledge_base` é texto livre — não serve para confirmar um fato operacional.
   Conclusão: o verificador tem de ser **fail-closed** hoje; fica pronto para quando
   existir fonte autorizada.
+
+## Implementado (31/12/2026)
+
+A conclusão acima ("não há fonte de estoque") estava errada: a Edge `promogifts-catalog`
+já expõe estoque, prazo de produção e preço de tabela por código de produto.
+
+- `supabase/functions/_shared/ai-fonte-catalogo.ts` (novo): extrai o código citado na sugestão
+  ou na conversa e consulta o Catálogo com o JWT do próprio atendente. Só aceita produto com
+  aquele código exato; falha do Catálogo não derruba a sugestão.
+- `ai-suggest-reply` devolve `catalog`; `AISuggestions.tsx` mostra, dentro do aviso, só o que
+  interessa à promessa feita (estoque, produção ou preço).
+- O aviso **continua**: o número não garante cor, quantidade pedida nem frete, e desconto não
+  tem fonte. `FONTES_QUE_CONFIRMAM` segue vazio de propósito.
+- Limite conhecido: sem código de produto na conversa, fica só o aviso. Códigos internos com
+  `@`/`$` não são reconhecidos (cobertura medida: 7.185 de 8.150 produtos ativos).
 
 ## Implementado (12/12/2026)
 
@@ -70,7 +84,7 @@ A importação de promessas foi entregue por outra rodada (IA-093):
 - `src/hooks/crm/useSincronizarPromessas.ts:26` → RPC `sincronizar_promessas_da_memoria`; cada item vira `contact_notes` de categoria `promise`, e a promessa de origem humana nasce `confirmada` enquanto a de IA nasce sem confirmação (`:6-7`).
 - Migration `supabase/migrations/20261209031600_ia093_sincronizar_promessas_para_atendente.sql`.
 
-**Falta (escopo real)**: o verificador que confere estoque, prazo e desconto no catálogo *antes* de a IA sugerir a promessa. Hoje a promessa de IA entra no registro sem confirmação e o humano confirma — o que já impede promessa de IA virar fato consumado, mas não impede a sugestão em si.
+**Faltava em 12/12 (entregue em 31/12/2026)**: o verificador que confere estoque, prazo e desconto no catálogo *antes* de a IA sugerir a promessa. Hoje a promessa de IA entra no registro sem confirmação e o humano confirma — o que já impede promessa de IA virar fato consumado, mas não impede a sugestão em si.
 
 <!-- Uniao sem perda: linhas abaixo existem em versoes de outras branches/PRs e nao podiam ser descartadas. -->
 <!-- origem 3844 --> - **Estado**: NÃO IMPLEMENTADO

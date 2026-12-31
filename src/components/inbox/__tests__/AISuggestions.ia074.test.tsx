@@ -89,4 +89,26 @@ describe('AISuggestions — promessa não confirmada é avisada antes do envio (
     expect(await screen.findByText(/tenho em estoque e entrego amanhã/)).toBeInTheDocument();
     expect(screen.queryByTestId('ia074-aviso-promessa')).not.toBeInTheDocument();
   });
+
+  it('mostra o dado do catálogo do produto citado junto do aviso, só do que foi prometido', async () => {
+    const garrafa = { sku: '18737F', name: 'Garrafa', stock: 1200, out_of_stock: false, lead_time_days: 5, price: 12.5 };
+    await gerar({
+      suggestions: TRES,
+      promises: [
+        { tipo: 'direct', trecho: TRES[0].text, promessas: [], unverified: ['estoque', 'entrega'] },
+        { tipo: 'empathetic', trecho: TRES[1].text, promessas: [], unverified: [] },
+        { tipo: 'followup', trecho: TRES[2].text, promessas: [], unverified: ['desconto'] },
+      ],
+      catalog: [garrafa, { ...garrafa, sku: '03377', name: 'Caneta', stock: 0, out_of_stock: true, lead_time_days: null, price: null }],
+    });
+
+    const textos = (await screen.findAllByTestId('ia074-dado-catalogo')).map((n) => n.textContent?.replace(/\u00a0/g, ' '));
+    expect(textos).toEqual([
+      'No catálogo: 18737F Garrafa: 1.200 em estoque · produção em 5 dias, sem o frete',
+      'No catálogo: 03377 Caneta: sem estoque · prazo de produção não informado',
+      'No catálogo: 18737F Garrafa: preço de tabela R$ 12,50',
+      'No catálogo: 03377 Caneta: preço não informado',
+    ]);
+    expect(screen.getAllByTestId('ia074-aviso-promessa')).toHaveLength(2);
+  });
 });
