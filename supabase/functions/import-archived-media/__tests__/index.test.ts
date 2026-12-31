@@ -75,8 +75,10 @@ Deno.test("rodar de novo não duplica nem troca nada", async () => {
   assertEquals((await chama(pedido("prepare"))).status, "ja_enviado"); // caiu depois do envio: continua daqui
   await chama(pedido("confirm"));
   for (const acao of ["prepare", "confirm"]) assertEquals((await chama(pedido(acao))).status, "ja_guardado");
-  assertEquals((await chama({ action: "record", message_id: ID, source: "whaticket", result: "erro" })).status, "ja_guardado");
-  assertEquals([estado.gravacoes, arquivos.size], [1, 1]);
+  // o registro do resultado sem arquivo nao envia nada: so anota, sem tocar no arquivo ja guardado
+  assertEquals((await chama({ action: "record", message_id: ID, source: "whaticket", result: "erro" })).status, "registrado");
+  assertEquals(estado.row.media_url!.includes("/storage/v1/"), true);
+  assertEquals([estado.gravacoes, arquivos.size], [2, 1]);
 });
 
 Deno.test("arquivo trocado, cortado, cifrado ou com outro tipo não é ligado à mensagem", async () => {
