@@ -56,8 +56,8 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | voice_command_logs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| voice_command_logs_response_length_check | CHECK | `CHECK (response IS NULL OR char_length(response) <= 2000) NOT VALID` |  |  | não |
-| voice_command_logs_transcript_length_check | CHECK | `CHECK (char_length(transcript) <= 2000) NOT VALID` |  |  | não |
+| voice_command_logs_response_length_check | CHECK | `CHECK (response IS NULL OR char_length(response) <= 2000)` |  |  | sim |
+| voice_command_logs_transcript_length_check | CHECK | `CHECK (char_length(transcript) <= 2000)` |  |  | sim |
 | voice_command_logs_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 

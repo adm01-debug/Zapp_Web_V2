@@ -1,18 +1,18 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 239,
+ "total": 259,
  "por_camada": {
   "adapters": 2,
   "config": 2,
   "contexts": 2,
   "data": 5,
   "integrations": 4,
-  "lib": 176,
+  "lib": 190,
   "providers": 1,
-  "python": 15,
+  "python": 20,
   "segments": 1,
-  "services": 22,
+  "services": 23,
   "utils": 9
  },
  "arquivos": [
@@ -432,6 +432,7 @@
     "build_function_callers",
     "callers_status_table",
     "code",
+    "cron_leitura_restrita",
     "diff_fingerprints",
     "dumps",
     "env_int",
@@ -501,7 +502,7 @@
     "valid_previous_snapshot",
     "write"
    ],
-   "linhas": 1802,
+   "linhas": 1837,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -534,6 +535,183 @@
     "sys",
     "typing",
     "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/autoria.py",
+   "camada": "python",
+   "exports": [
+    "_ler",
+    "chave",
+    "main",
+    "montar",
+    "Autoria"
+   ],
+   "linhas": 123,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "bisect",
+    "collections",
+    "json",
+    "mapear",
+    "multiprocessing",
+    "os",
+    "pathlib",
+    "re",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/carregar.py",
+   "camada": "python",
+   "exports": [
+    "lista",
+    "literal",
+    "main",
+    "Banco",
+    "Copia"
+   ],
+   "linhas": 181,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "autoria",
+    "collections",
+    "csv",
+    "fcntl",
+    "gzip",
+    "json",
+    "mapear",
+    "pathlib",
+    "shlex",
+    "shutil",
+    "sqlite3",
+    "subprocess",
+    "sys",
+    "time",
+    "uuid"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/conferir.py",
+   "camada": "python",
+   "exports": [
+    "main"
+   ],
+   "linhas": 58,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "carregar",
+    "collections",
+    "json",
+    "mapear",
+    "pathlib",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/enviar_arquivos.py",
+   "camada": "python",
+   "exports": [
+    "confere_etag",
+    "enviar",
+    "enviar_grande",
+    "main",
+    "pedir"
+   ],
+   "linhas": 187,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "SUPABASE_SECRET_KEY",
+    "SUPABASE_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "base64",
+    "concurrent",
+    "fcntl",
+    "hashlib",
+    "http",
+    "json",
+    "mapear",
+    "os",
+    "pathlib",
+    "sqlite3",
+    "sys",
+    "threading",
+    "time",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/mapear.py",
+   "camada": "python",
+   "exports": [
+    "caminho_do_arquivo",
+    "canonico",
+    "codigo",
+    "conciliar",
+    "digitos",
+    "mapear",
+    "nome_na_assinatura",
+    "ordenar",
+    "resumo",
+    "segundos",
+    "tipo_zapp"
+   ],
+   "linhas": 141,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "datetime",
+    "hashlib",
+    "re"
    ],
    "rotas_http": 0,
    "usado_por": 0,
@@ -642,7 +820,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/inbox",
     "components/team-chat",
@@ -919,7 +1097,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 473,
+   "usado_por": 492,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -933,7 +1111,6 @@
     "components/dashboard",
     "components/diagnostics",
     "components/inbox",
-    "components/integrations",
     "components/monitoring",
     "components/multiplix",
     "components/omnichannel",
@@ -953,6 +1130,7 @@
     "hooks/analytics",
     "hooks/assistant",
     "hooks/auth",
+    "hooks/automations",
     "hooks/business",
     "hooks/calls",
     "hooks/chat",
@@ -988,6 +1166,7 @@
     "lib/assistant",
     "lib/calls",
     "lib/inbox",
+    "lib/security",
     "pages",
     "pages/admin",
     "services"
@@ -1035,7 +1214,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 19696,
+   "linhas": 19859,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1044,7 +1223,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 37,
+   "usado_por": 41,
    "usado_por_modulos": [
     "components/admin",
     "components/automations",
@@ -1055,6 +1234,7 @@
     "components/whatsapp-flows",
     "hooks/admin",
     "hooks/analytics",
+    "hooks/automations",
     "hooks/business",
     "hooks/calls",
     "hooks/chat",
@@ -1065,6 +1245,7 @@
     "hooks/system",
     "hooks/team-chat",
     "integrations/supabase",
+    "lib",
     "pages",
     "pages/queue-details",
     "services",
@@ -1239,6 +1420,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/aiSuggestionOutcome.ts",
+   "camada": "lib",
+   "exports": [
+    "AiSuggestionDiscardReason",
+    "AiSuggestionEvent",
+    "AiSuggestionOutcomeInput",
+    "AiSuggestionType",
+    "montarEvento",
+    "registrarDesfechoDaSugestao"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "tabelas": [
+    "ai_suggestion_outcomes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/appRole.ts",
    "camada": "lib",
    "exports": [
@@ -1273,7 +1484,7 @@
     "askGateway"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 93,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -1469,7 +1680,7 @@
     "logAudit"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 55,
    "tabelas": [],
    "rpcs": [
     "log_audit_event"
@@ -1480,13 +1691,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/auth",
     "components/calls",
     "components/inbox",
     "hooks/admin",
     "lib",
+    "lib/security",
     "pages"
    ],
    "coberto_por_testes": 6,
@@ -2502,6 +2714,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/configuracoesDoUsuario.ts",
+   "camada": "lib",
+   "exports": [
+    "LinhaDeConfiguracoes",
+    "configuracoesQuery",
+    "esquecerConfiguracoes"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "tabelas": [
+    "user_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@tanstack/react-query"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks/system"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/contactHealth.ts",
    "camada": "lib",
    "exports": [
@@ -2532,6 +2773,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/conversaEmFoco.ts",
+   "camada": "lib",
+   "exports": [
+    "ConversaEmFoco",
+    "getConversaEmFoco",
+    "setConversaEmFoco"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks/voice"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/crmIntegration.ts",
    "camada": "lib",
    "exports": [
@@ -2540,7 +2806,7 @@
     "callCRMIntegration"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 43,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -2737,17 +3003,20 @@
    "camada": "lib",
    "exports": [
     "DEEP_LINK_GRUPOS_MAX",
+    "DEEP_LINK_RASCUNHO_TIMEOUT_MS",
+    "DEEP_LINK_RASCUNHO_URL_MAX",
     "DEEP_LINK_TEXTO_MAX",
     "DestinoDeepLinkZapp",
     "lerDestinoDeepLink",
     "normalizarGruposDeepLink",
+    "normalizarRascunhoUrlDeepLink",
     "normalizarTelefoneDeepLink",
     "normalizarTextoDeepLink",
     "temDestinoDeepLink",
     "urlSemDestinoDeepLink"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 124,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2756,9 +3025,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/system",
+    "lib",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -3222,7 +3492,7 @@
     "shouldReport"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 97,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3237,6 +3507,30 @@
    "usado_por_modulos": [
     "components/errors",
     "components/ui",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/escritasRecentes.ts",
+   "camada": "lib",
+   "exports": [
+    "fetchQueAnotaGravacoes",
+    "gravouDesde"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
     "lib"
    ],
    "coberto_por_testes": 1,
@@ -3314,12 +3608,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/reports",
     "components/settings",
     "components/talkx",
     "components/transcriptions",
+    "hooks/agents",
     "hooks/analytics",
     "hooks/business",
     "hooks/chat",
@@ -3336,6 +3631,35 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/fichaDaConversa.ts",
+   "camada": "lib",
+   "exports": [
+    "Ficha",
+    "LIMITE_POR_LISTA",
+    "abrirFicha",
+    "daFicha",
+    "listaInteira"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "tabelas": [
+    "contacts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@tanstack/react-query"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/fileSenderIdentity.ts",
@@ -3456,8 +3780,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_modulos": [
+    "components/automations",
     "components/calls",
     "components/inbox",
     "components/performance",
@@ -3548,6 +3873,72 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/inbox"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/historicoArquivos.ts",
+   "camada": "lib",
+   "exports": [
+    "ArquivoHistoricoRow",
+    "BuscaHistoricoRow",
+    "ContagemHistorico",
+    "TipoArquivoHistorico",
+    "buscarArquivosHistorico",
+    "buscarNoHistorico",
+    "contarArquivosHistorico",
+    "nomeArquivoHistorico",
+    "rpcHistorico"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/inbox",
+    "hooks/chat"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/historicoWhaticket.ts",
+   "camada": "lib",
+   "exports": [
+    "EQUIPE_SEM_NOME",
+    "HISTORICO_BUCKET",
+    "HISTORICO_PAGINA",
+    "HistoricoInfo",
+    "HistoricoRow",
+    "faltaCobrir",
+    "intercalar",
+    "mapHistoricoRow",
+    "nomeDoDocumento",
+    "urlDoHistorico"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks/chat",
+    "lib",
+    "types"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -3653,6 +4044,7 @@
     "ParsedEdgeError",
     "REQUEST_ID_HEADER",
     "buildEdgeTraceHeaders",
+    "edgeErrorText",
     "invokeEdge",
     "makeTraceparent",
     "parseEdgeError",
@@ -3660,7 +4052,7 @@
     "readEdgeErrorBody"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 278,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3671,17 +4063,20 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 30,
    "usado_por_modulos": [
     "components/admin",
+    "components/agents",
     "components/inbox",
-    "components/integrations",
     "components/security",
+    "components/talkx",
     "hooks/copilot",
     "hooks/dashboard",
     "hooks/integrations",
     "hooks/security",
     "hooks/talkx",
+    "lib",
+    "lib/assistant",
     "services"
    ],
    "coberto_por_testes": 4,
@@ -3712,6 +4107,28 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/janelaDeManutencao.ts",
+   "camada": "lib",
+   "exports": [
+    "RespostaDeManutencao",
+    "lerJanelaDeManutencao"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/journey/health.ts",
@@ -4048,13 +4465,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "usado_por_modulos": [
     "components/alerts",
     "components/contacts",
     "components/dashboard",
     "components/inbox",
     "components/reports",
+    "components/settings",
     "hooks/analytics",
     "hooks/business",
     "hooks/chat",
@@ -4094,7 +4512,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 236,
+   "usado_por": 240,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4689,10 +5107,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/admin",
     "components/catalog",
+    "components/security",
     "components/system",
     "components/talkx",
     "hooks/system",
@@ -4935,15 +5354,17 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 10,
    "usado_por_modulos": [
     "hooks/auth",
+    "hooks/gamification",
     "hooks/inbox",
     "hooks/integrations",
+    "hooks/system",
     "lib",
     "providers"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -4963,11 +5384,39 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "lib"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/rascunhoDeepLink.ts",
+   "camada": "lib",
+   "exports": [
+    "PedidoRascunhoDeepLink",
+    "buscarRascunhoDeepLink",
+    "buscarRascunhoDoLink",
+    "hostDoRascunhoPermitido"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_DEEP_LINK_DRAFT_HOSTS"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/system"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -5012,19 +5461,25 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 22,
+   "usado_por": 32,
    "usado_por_modulos": [
     "components/inbox",
+    "components/multiplix",
+    "components/talkx",
     "hooks/analytics",
     "hooks/business",
+    "hooks/calls",
     "hooks/chat",
     "hooks/communication",
+    "hooks/copilot",
+    "hooks/crm",
     "hooks/gamification",
     "hooks/gmail",
     "hooks/inbox",
     "hooks/integrations",
     "hooks/sla",
-    "hooks/team-chat"
+    "hooks/team-chat",
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5049,7 +5504,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "lib"
    ],
@@ -5075,13 +5530,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/inbox",
     "lib",
     "providers"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -5127,7 +5582,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 25,
+   "usado_por": 28,
    "usado_por_modulos": [
     "components/admin",
     "components/agents",
@@ -5189,7 +5644,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components",
     "components/mobile",
@@ -5198,7 +5653,8 @@
     "components/ui",
     "hooks/chat",
     "hooks/ui",
-    "lib"
+    "lib",
+    "lib/security"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -5326,6 +5782,61 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/security/externalHandoff.ts",
+   "camada": "lib",
+   "exports": [
+    "EXTERNAL_HANDOFF_ACTION",
+    "ExternalHandoffChannel",
+    "canalDeHandoff",
+    "registrarHandoffExterno"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [
+    "audit_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/contacts"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/security/screenProtection.ts",
+   "camada": "lib",
+   "exports": [
+    "SCREEN_PROTECTION_ACTION",
+    "SCREEN_PROTECTION_CHANGE_EVENT",
+    "SCREEN_PROTECTION_STORAGE_KEY",
+    "alternarProtecaoDeTela",
+    "gravarProtecaoDeTela",
+    "lerProtecaoDeTela",
+    "registrarMudancaDeProtecao"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/securityAlerts.ts",
    "camada": "lib",
    "exports": [
@@ -5435,6 +5946,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/sentryTransport.ts",
+   "camada": "lib",
+   "exports": [
+    "DepsEnvioSentry",
+    "DsnSentry",
+    "EventoSentry",
+    "NivelSentry",
+    "enviarEventoSentry",
+    "parseDsn"
+   ],
+   "export_default": null,
+   "linhas": 118,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "PROD"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/serverLogin.ts",
    "camada": "lib",
    "exports": [
@@ -5467,6 +6008,27 @@
    ],
    "coberto_por_testes": 2,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sessaoDoUsuario.ts",
+   "camada": "lib",
+   "exports": [
+    "perfilDaSessaoQuery"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/singuLabels.ts",
@@ -5662,7 +6224,7 @@
     "toSupabaseStorageObjectLocator"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 109,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5716,6 +6278,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/storageSignedUrlBatch.ts",
+   "camada": "lib",
+   "exports": [
+    "limparUrlsAssinadas",
+    "obterUrlAssinada"
+   ],
+   "export_default": null,
+   "linhas": 129,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/supabaseHelpers.ts",
    "camada": "lib",
    "exports": [
@@ -5733,7 +6317,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "usado_por_modulos": [
     "components/admin",
     "components/security",
@@ -5781,10 +6365,11 @@
    "arquivo": "src/lib/tag-colors.ts",
    "camada": "lib",
    "exports": [
+    "TAG_PALETA",
     "getTagColor"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 38,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6104,7 +6689,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 495,
+   "usado_por": 499,
    "usado_por_modulos": [
     "components",
     "components/a11y",
@@ -6137,6 +6722,7 @@
     "components/notifications",
     "components/omnichannel",
     "components/onboarding",
+    "components/payments",
     "components/performance",
     "components/queues",
     "components/reports",
@@ -6489,12 +7075,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/auth",
     "components/inbox",
     "hooks/auth",
     "hooks/crm",
+    "lib",
     "services"
    ],
    "coberto_por_testes": 6,
@@ -6836,6 +7423,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/fileSecurityScanner.service.ts",
+   "camada": "services",
+   "exports": [
+    "FILE_SECURITY_CONTRACT",
+    "FileSecurityError",
+    "FileSecurityResult",
+    "FileSecurityVerdict",
+    "scanFileForSecurity"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "file-security-scanner"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/inbox"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/inbox.service.ts",
    "camada": "services",
    "exports": [
@@ -7091,7 +7707,7 @@
     "RealtimeService"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 228,
    "tabelas": [
     "contacts",
     "messages"
@@ -7412,7 +8028,7 @@
     "hooks/integrations",
     "lib/journey"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   }
  ]

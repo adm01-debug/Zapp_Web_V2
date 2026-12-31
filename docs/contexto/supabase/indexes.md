@@ -45,6 +45,7 @@ Uso e tamanho em `stats.md`.
 | public.ai_conversation_tags | idx_ai_conversation_tags_contact_id | btree | contact_id | não | sim |  |
 | public.ai_jobs | ai_jobs_idempotency_key_key | btree | idempotency_key | sim | sim |  |
 | public.ai_jobs | ai_jobs_pkey | btree | id | sim | sim |  |
+| public.ai_jobs | idx_ai_jobs_lease_reaper | btree | lease_expires_at | não | sim | `((status = ANY (ARRAY['running'::text, 'partial'::text])) AND (lease_expires_at IS NOT NULL))` |
 | public.ai_jobs | idx_ai_jobs_queued_priority | btree | priority, available_at | não | sim | `(status = 'queued'::text)` |
 | public.ai_jobs | idx_ai_jobs_running_lease | btree | lease_expires_at | não | sim | `(status = 'running'::text)` |
 | public.ai_jobs | idx_ai_jobs_status_expires | btree | status, expires_at | não | sim | `(expires_at IS NOT NULL)` |
@@ -54,6 +55,8 @@ Uso e tamanho em `stats.md`.
 | public.ai_model_prices | uq_ai_model_prices_vigencia | btree | model, unit, valid_from, source | sim | sim |  |
 | public.ai_providers | ai_providers_pkey | btree | id | sim | sim |  |
 | public.ai_providers | idx_ai_providers_created_by | btree | created_by | não | sim |  |
+| public.ai_suggestion_outcomes | ai_suggestion_outcomes_created_at_idx | btree | created_at | não | sim |  |
+| public.ai_suggestion_outcomes | ai_suggestion_outcomes_pkey | btree | id | sim | sim |  |
 | public.ai_usage_incidents | ai_usage_incidents_identidade_key | btree | escopo, alvo_id, sinal, janela | sim | sim |  |
 | public.ai_usage_incidents | ai_usage_incidents_pkey | btree | id | sim | sim |  |
 | public.ai_usage_incidents | idx_ai_usage_incidents_abertos | btree | janela | não | sim | `(status <> 'resolvido'::text)` |
@@ -724,6 +727,9 @@ Uso e tamanho em `stats.md`.
 | public.talkx_campaigns | idx_talkx_campaigns_worker_lease | btree | worker_lease_expires_at | não | sim | `(worker_id IS NOT NULL)` |
 | public.talkx_campaigns | talkx_campaigns_creator_draft_creation_key_uidx | btree | created_by, draft_creation_key | sim | sim | `(draft_creation_key IS NOT NULL)` |
 | public.talkx_campaigns | talkx_campaigns_pkey | btree | id | sim | sim |  |
+| public.talkx_compra_evento | talkx_compra_evento_contato_idx | btree | zapp_contact_id | não | sim |  |
+| public.talkx_compra_evento | talkx_compra_evento_pkey | btree | champions_pedido_id | sim | sim |  |
+| public.talkx_compra_evento | talkx_compra_evento_status_idx | btree | status, criado_em | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_company_idx | btree | company | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_last_purchase_idx | btree | last_purchase_at | não | sim |  |
 | public.talkx_contact_attributes | talkx_contact_attributes_owner_idx | btree | owner_id | não | sim |  |

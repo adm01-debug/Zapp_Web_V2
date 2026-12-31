@@ -1,0 +1,87 @@
+import { Fragment, useState } from 'react';
+import { isSameDay } from 'date-fns';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { HistoricoBubble } from '@/components/inbox/chat/HistoricoBubble';
+import { formatDateSeparator } from '@/components/inbox/chat/messageUtils';
+import { useConversasSemContato, useMensagensSemContato, type ConversaSemContato } from '@/hooks/groups/useHistoricoSemContato';
+import { cn } from '@/lib/utils';
+
+const titulo = (c: ConversaSemContato) => c.nome?.trim() || c.telefone || 'Sem nome';
+const semRef = () => undefined;
+
+function Conversa({ conversa }: { conversa: ConversaSemContato }) {
+  const { data: mensagens = [], isLoading, isError, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } = useMensagensSemContato(conversa.id);
+  if (isLoading) return <p className="p-4 text-sm text-muted-foreground">Carregando mensagens...</p>;
+  if (isError && mensagens.length === 0) {
+    return <div className="p-4 text-sm">Não foi possível carregar. <Button variant="link" onClick={() => void refetch()}>Tentar de novo</Button></div>;
+  }
+  if (mensagens.length === 0) return <p className="p-4 text-sm text-muted-foreground">Nenhuma mensagem nesta conversa.</p>;
+  return (
+    <div className="space-y-2 p-3">
+      {hasNextPage && (
+        <div className="text-center">
+          <Button variant="outline" size="sm" disabled={isFetchingNextPage} onClick={() => void fetchNextPage()}>
+            {isFetchingNextPage ? 'Carregando...' : 'Mensagens anteriores'}
+          </Button>
+        </div>
+      )}
+      {mensagens.map((m, i) => (
+        <Fragment key={m.id}>
+          {(i === 0 || !isSameDay(m.timestamp, mensagens[i - 1].timestamp)) && (
+            <p className="py-1 text-center text-xs text-muted-foreground">{formatDateSeparator(m.timestamp)}</p>
+          )}
+          <HistoricoBubble message={m} mostrarNome contactName={conversa.grupo ? 'Participante do grupo' : titulo(conversa)} registerRef={semRef} />
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+/** Histórico do WhaTicket que não pertence a nenhum contato: sem isto ficaria guardado e invisível. */
+export function HistoricoSemContatoDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const { data: conversas = [], isLoading, isError, refetch } = useConversasSemContato(open);
+  const [filtro, setFiltro] = useState('');
+  const [aberta, setAberta] = useState<ConversaSemContato | null>(null);
+  const termo = filtro.trim().toLowerCase();
+  const visiveis = termo ? conversas.filter((c) => `${titulo(c)} ${c.telefone}`.toLowerCase().includes(termo)) : conversas;
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-5xl">
+        <DialogHeader>
+          <DialogTitle>Histórico do WhaTicket sem contato</DialogTitle>
+          <DialogDescription>Grupos e conversas sem número válido. Só leitura. O WhaTicket não informa qual participante do grupo escreveu.</DialogDescription>
+        </DialogHeader>
+        <div className="grid h-[65vh] gap-3 sm:grid-cols-[18rem_1fr]">
+          <div className="flex min-h-0 flex-col gap-2">
+            <Input aria-label="Filtrar conversas" placeholder="Filtrar por nome ou número" value={filtro} onChange={(e) => setFiltro(e.target.value)} />
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {isLoading && <p className="p-2 text-sm text-muted-foreground">Carregando...</p>}
+              {isError && <Button variant="link" onClick={() => void refetch()}>Não carregou. Tentar de novo</Button>}
+              {!isLoading && !isError && visiveis.length === 0 && <p className="p-2 text-sm text-muted-foreground">Nenhuma conversa.</p>}
+              {visiveis.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={aberta?.id === c.id}
+                  onClick={() => setAberta(c)}
+                  className={cn('w-full rounded-md px-2 py-1.5 text-left hover:bg-muted', aberta?.id === c.id && 'bg-muted')}
+                >
+                  <span className="block truncate text-sm font-medium">{titulo(c)}</span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {c.grupo ? 'Grupo' : c.motivo} · {c.mensagens} mensagens{c.ultima ? ` · ${new Date(c.ultima).toLocaleDateString('pt-BR')}` : ''}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="min-h-0 overflow-y-auto rounded-md border">
+            {aberta ? <Conversa key={aberta.id} conversa={aberta} /> : <p className="p-4 text-sm text-muted-foreground">Escolha uma conversa.</p>}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

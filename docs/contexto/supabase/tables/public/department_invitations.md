@@ -72,9 +72,9 @@ department_invitations_write_admin [command=ALL; roles=authenticated; PERMISSIVE
 | department_invitations_expires_after_created | CHECK | `CHECK (expires_at IS NULL OR expires_at > created_at)` |  |  | sim |
 | department_invitations_max_uses_positive | CHECK | `CHECK (max_uses >= 1)` |  |  | sim |
 | department_invitations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| department_invitations_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'accepted'::text, 'expired'::text, 'revoked'::text])) NOT VALID` |  |  | não |
+| department_invitations_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'accepted'::text, 'expired'::text, 'revoked'::text]))` |  |  | sim |
 | department_invitations_use_count_nonneg | CHECK | `CHECK (use_count >= 0)` |  |  | sim |
-| department_invitations_use_count_within_max | CHECK | `CHECK (use_count <= max_uses) NOT VALID` |  |  | não |
+| department_invitations_use_count_within_max | CHECK | `CHECK (use_count <= max_uses)` |  |  | sim |
 | department_invitations_used_by_fkey | FOREIGN KEY | `FOREIGN KEY (used_by) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 

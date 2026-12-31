@@ -91,6 +91,8 @@ vendor_own_sessions [command=ALL; roles=PUBLIC; PERMISSIVE]
 | 27 | `intent` | `text` | sim |  |  |  |
 | 28 | `sentiment` | `text` | sim |  |  |  |
 | 29 | `last_contact_message_at` | `timestamp with time zone` | sim |  |  |  |
+| 30 | `aberta_por` | `uuid` | sim |  |  | auth.users.id de quem abriu a conversa por ultimo: dono das analises pedidas. |
+| 31 | `aberta_em` | `timestamp with time zone` | sim |  |  | Ultima abertura da conversa por uma pessoa. Sem abertura no dia, mensagem nova nao gera analise. |
 
 
 ## Constraints
@@ -160,6 +162,7 @@ vendor_own_sessions [command=ALL; roles=PUBLIC; PERMISSIVE]
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| copilot_sessions_protege_dono_trig | BEFORE | INSERT OR UPDATE | ROW | enabled | public.copilot_sessions_protege_dono |
 | trg_copilot_sessions_updated_at | BEFORE | UPDATE | ROW | enabled | public.copilot_sessions_updated_at |
 
 

@@ -1,16 +1,16 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `856db184b2` · branch `main` · 2026-12-21 01:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7419a37db9` · branch `main` · 2026-12-30 21:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `agent`, `anon`, `boolean`, `bwp`, `customer`, `customers_own`, `denied`, `granted`, `intermediary`, `leader`, `next`, `owner`, `postgres`, `role`, `service_role`, `special_agent`, `string`, `supervisor`, `unknown`, `value`, `vendor`
+`admin`, `agent`, `anon`, `boolean`, `bwp`, `customer`, `customers_own`, `denied`, `granted`, `intermediary`, `leader`, `next`, `owner`, `postgres`, `role`, `rp`, `service_role`, `special_agent`, `string`, `supervisor`, `unknown`, `value`, `vendor`
 
 - Tabelas de perfil/permissão: `user_roles`, `queue_members`, `permissions`, `role_permissions`, `team_conversation_members`, `multiplix_audience_members`
 - Colunas de perfil: `profiles.role` (text DEFAULT 'agent'), `user_roles.role` (app_role NOT NULL), `whatsapp_groups.is_admin` (boolean | null), `role_permissions.role` (Database["public"]["Enums"]["app_role"] not null), `department_invitations.role` (text NOT NULL DEFAULT 'agent'), `acesso_papeis.papel` (text not null check (length(btrim(papel)) between 1 and 120)), `tarefa_papeis_vagos.papel` (text not null)
 - Claims do JWT usados em políticas/funções: `email`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `can_access_realtime_topic`, `can_edit_contact`, `can_insert_team_conversation_member`, `can_manage_contacts`, `current_profile_id`, `foldername`, `get_profile_id_for_user`, `get_visible_agent_ids`, `has_role`, `is_admin`, `is_admin_or_supervisor`, `is_contact_visible_to_user`, `is_last_team_conversation_owner`, `is_privileged_contact_caller`, `is_team_conversation_member`, `talkx_current_profile_id`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `uid`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `can_access_realtime_topic`, `can_edit_contact`, `can_insert_team_conversation_member`, `can_manage_contacts`, `current_profile_id`, `foldername`, `get_profile_id_for_user`, `get_visible_agent_ids`, `has_role`, `is_admin`, `is_admin_or_supervisor`, `is_canonical_outbound_media_locator`, `is_contact_visible_to_user`, `is_last_team_conversation_owner`, `is_privileged_contact_caller`, `is_team_conversation_member`, `perfil_mantem_campos_protegidos`, `talkx_current_profile_id`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `uid`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -35,6 +35,7 @@
 | `ai_jobs` | enabled | — | — | — | — |
 | `ai_model_prices` | enabled | authenticated: true | — | — | — |
 | `ai_providers` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) |
+| `ai_suggestion_outcomes` | enabled | — | authenticated: created_by = (select auth.uid()) | — | — |
 | `ai_usage_incidents` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid()) | — | — | — |
 | `ai_usage_logs` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: user_id = auth.uid() | service_role: true | — | — |
 | `ai_usage_outbox` | enabled | service_role: true | service_role: true | service_role: true | service_role: true |
@@ -140,6 +141,9 @@
 | `gmail_oauth_states` | enabled | — | — | — | — |
 | `goals_configuration_history` | enabled | public: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR queue_id IN ( SELECT qm.queue_id FROM queue_members qm JOIN pr | — | — | — |
 | `goals_configurations` | enabled | authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid())<br>authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()) | authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()) | authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()) | authenticated: profile_id IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()) |
+| `historico_arquivos` | enabled | — | — | — | — |
+| `historico_cargas` | enabled | — | — | — | — |
+| `historico_conversas` | enabled | — | — | — | — |
 | `instance_pauses` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid()) | — | — | — |
 | `ip_whitelist` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `knowledge_base_articles` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: is_published = true OR public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
@@ -184,12 +188,12 @@
 | `playbooks` | enabled | authenticated: true | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `pode_fechar_sinais` | enabled | — | — | — | — |
 | `products` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
-| `profiles` | enabled | authenticated: is_admin_or_supervisor(auth.uid())<br>authenticated: user_id = auth.uid() | authenticated: auth.uid() = user_id AND (role IS NULL OR role = 'agent') AND (access_level IS NULL OR access_level = 'basic') AND (permissio | authenticated: is_admin_or_supervisor(auth.uid())<br>authenticated: auth.uid() = user_id<br>authenticated: is_admin_or_supervisor(auth.uid()) OR ( role = (SELECT p.role FROM profiles p WHERE p.user_id = auth.uid()) AND access_level  | — |
+| `profiles` | enabled | authenticated: is_admin_or_supervisor(auth.uid())<br>authenticated: user_id = auth.uid() | authenticated: auth.uid() = user_id AND (role IS NULL OR role = 'agent') AND (access_level IS NULL OR access_level = 'basic') AND (permissio | authenticated: is_admin_or_supervisor(auth.uid())<br>authenticated: auth.uid() = user_id<br>authenticated: public.is_admin_or_supervisor((SELECT auth.uid())) OR public.perfil_mantem_campos_protegidos(role, access_level, permissions, | — |
 | `prova_anterior` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `prova_hz503_asserts` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `qr_attempts` | enabled | authenticated: exists ( select 1 from public.whatsapp_connections c where c.id = qr_attempts.connection_id ) | — | — | — |
 | `query_telemetry` | enabled | — | authenticated: user_id = auth.uid() | — | authenticated: public.is_admin_or_supervisor(auth.uid()) |
-| `queue_alert_dismissals` | enabled | — | — | — | — |
+| `queue_alert_dismissals` | enabled | authenticated: profile_id = (select auth.uid()) | authenticated: profile_id = (select auth.uid()) and ( public.is_admin_or_supervisor((select auth.uid())) or exists ( select 1 from public.qu | — | — |
 | `queue_goals` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `queue_members` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: public.is_admin_or_supervisor(auth.uid()) OR profile_id = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `queue_positions` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: contact_id IN (SELECT c.id FROM contacts c WHERE c.assigned_to IN (SELECT p.id FROM profiles p WHERE p.user_id = auth.uid())) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
@@ -221,7 +225,7 @@
 | `sla_violations` | enabled | — | — | — | — |
 | `stickers` | enabled | authenticated: true | authenticated: uploaded_by = auth.uid()::text OR is_admin_or_supervisor(auth.uid()) | authenticated: uploaded_by = auth.uid()::text OR is_admin_or_supervisor(auth.uid()) | authenticated: uploaded_by = auth.uid()::text OR is_admin_or_supervisor(auth.uid()) |
 | `storage.buckets` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
-| `storage.objects` | não encontrado | authenticated: (bucket_id = 'stickers'::text)<br>authenticated: (bucket_id = 'audio-memes'::text)<br>authenticated: (bucket_id = 'custom-emojis'::text)<br>authenticated: bucket_id = 'avatars'<br>authenticated: bucket_id = 'whatsapp-media' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(name))[1] IN ( SELECT c.id::text<br>authenticated: bucket_id = 'audio-messages' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(name))[1] IN ( SELECT c.id::text<br>authenticated: objects.bucket_id = 'team-chat-files' AND ( public.is_admin_or_supervisor(auth.uid()) OR (storage.foldername(objects.name))[1<br>authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(<br>authenticated: bucket_id = 'audio-messages' and exists ( select 1 from public.whisper_messages as w where w.audio_path = storage.objects.nam<br>authenticated: objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND EXISTS ( SELECT 1 FROM public.messages m <br>authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text | authenticated: ((bucket_id = 'custom-emojis'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())<br>authenticated: ((bucket_id = 'stickers'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())::tex<br>authenticated: ((bucket_id = 'audio-messages'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (<br>authenticated: ((bucket_id = 'whatsapp-media'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (<br>authenticated: bucket_id = 'team-chat-files' AND (storage.foldername(name))[1] = (public.current_profile_id())::text<br>authenticated: bucket_id = 'avatars' AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_admin(auth.uid()))<br>authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te<br>authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(<br>authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text | authenticated: ((bucket_id = 'audio-messages'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (<br>authenticated: ((bucket_id = 'custom-emojis'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())<br>authenticated: ((bucket_id = 'stickers'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())::tex<br>authenticated: bucket_id = 'avatars' AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_admin(auth.uid()))<br>authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te<br>authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(<br>authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text | authenticated: ((bucket_id = 'team-chat-files'::text) AND is_admin_or_supervisor(auth.uid()))<br>authenticated: ((bucket_id = 'audio-messages'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))<br>authenticated: ((bucket_id = 'custom-emojis'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))<br>authenticated: ((bucket_id = 'stickers'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))<br>authenticated: ((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))<br>authenticated: ((bucket_id = 'whatsapp-media'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (<br>authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te<br>authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(<br>authenticated: bucket_id = 'audio-memes' AND public.is_admin_or_supervisor((SELECT auth.uid()))<br>authenticated: bucket_id = 'team-chat-files' AND (storage.foldername(name))[1] = (public.current_profile_id())::text<br>authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text |
+| `storage.objects` | não encontrado | authenticated: (bucket_id = 'stickers'::text)<br>authenticated: (bucket_id = 'audio-memes'::text)<br>authenticated: (bucket_id = 'custom-emojis'::text)<br>authenticated: bucket_id = 'avatars'<br>authenticated: objects.bucket_id = 'team-chat-files' AND ( public.is_admin_or_supervisor(auth.uid()) OR (storage.foldername(objects.name))[1<br>authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(<br>authenticated: bucket_id = 'audio-messages' and exists ( select 1 from public.whisper_messages as w where w.audio_path = storage.objects.nam<br>authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text<br>authenticated: bucket_id = 'whatsapp-media' AND ( is_admin_or_supervisor(auth.uid()) OR ( public.is_canonical_outbound_media_locator(objects<br>authenticated: bucket_id = 'audio-messages' AND ( is_admin_or_supervisor(auth.uid()) OR (storage.foldername(objects.name))[1] = auth.uid()::<br>authenticated: objects.bucket_id = ANY (ARRAY['whatsapp-media'::text, 'audio-messages'::text]) AND ( ( public.is_canonical_outbound_media_lo | authenticated: ((bucket_id = 'custom-emojis'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())<br>authenticated: ((bucket_id = 'stickers'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())::tex<br>authenticated: ((bucket_id = 'audio-messages'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (<br>authenticated: ((bucket_id = 'whatsapp-media'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (<br>authenticated: bucket_id = 'team-chat-files' AND (storage.foldername(name))[1] = (public.current_profile_id())::text<br>authenticated: bucket_id = 'avatars' AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_admin(auth.uid()))<br>authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te<br>authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(<br>authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text | authenticated: ((bucket_id = 'audio-messages'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (<br>authenticated: ((bucket_id = 'custom-emojis'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())<br>authenticated: ((bucket_id = 'stickers'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] = (auth.uid())::tex<br>authenticated: bucket_id = 'avatars' AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_admin(auth.uid()))<br>authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te<br>authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(<br>authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text | authenticated: ((bucket_id = 'team-chat-files'::text) AND is_admin_or_supervisor(auth.uid()))<br>authenticated: ((bucket_id = 'audio-messages'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))<br>authenticated: ((bucket_id = 'custom-emojis'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))<br>authenticated: ((bucket_id = 'stickers'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))<br>authenticated: ((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))<br>authenticated: ((bucket_id = 'whatsapp-media'::text) AND (is_admin_or_supervisor(auth.uid()) OR ((storage.foldername(name))[1] IN ( SELECT (<br>authenticated: bucket_id = 'audio-memes' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid())::te<br>authenticated: bucket_id = 'voice-changer-tmp' and ( public.is_admin_or_supervisor(auth.uid()) or (storage.foldername(name))[1] = (auth.uid(<br>authenticated: bucket_id = 'audio-memes' AND public.is_admin_or_supervisor((SELECT auth.uid()))<br>authenticated: bucket_id = 'team-chat-files' AND (storage.foldername(name))[1] = (public.current_profile_id())::text<br>authenticated: bucket_id = 'talkx-media' and (storage.foldername(name))[1] = public.talkx_current_profile_id()::text |
 | `supabase_migrations.version_reservations` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `tags` | enabled | authenticated: true<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: created_by IS NULL OR created_by IN (SELECT id FROM profiles WHERE user_id = auth.uid()) OR public.is_admin_or_supervisor(aut | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `talkx_ai_requests` | enabled | authenticated: COALESCE(public.is_admin_or_supervisor(auth.uid()), false) | — | — | — |
@@ -230,6 +234,7 @@
 | `talkx_campaign_events` | enabled | authenticated: EXISTS (SELECT 1 FROM public.talkx_campaigns tc WHERE tc.id = talkx_campaign_events.campaign_id AND (tc.created_by = (SELECT  | authenticated: event_type IN ('note', 'checklist', 'segments_reviewed') AND ( EXISTS (SELECT 1 FROM public.talkx_campaigns tc WHERE tc.id =  | — | — |
 | `talkx_campaign_segments` | enabled | public: public.is_admin_or_supervisor(auth.uid())<br>public: exists ( select 1 from public.talkx_campaigns c where c.id = campaign_id and c.created_by = (select p.id from public.profiles p wher | public: public.is_admin_or_supervisor(auth.uid()) and exists ( select 1 from public.talkx_campaigns c where c.id = campaign_id and c.created | public: exists ( select 1 from public.talkx_campaigns c where c.id = campaign_id and c.created_by = (select p.id from public.profiles p wher | public: exists ( select 1 from public.talkx_campaigns c where c.id = campaign_id and c.created_by = (select p.id from public.profiles p wher |
 | `talkx_campaigns` | enabled | authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1)<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) AND public.is_admin_or_supervisor(auth.uid() | authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) AND public.is_admin_or_supervisor(auth.uid() | authenticated: created_by = (SELECT id FROM public.profiles WHERE user_id = auth.uid() LIMIT 1) AND public.is_admin_or_supervisor(auth.uid() |
+| `talkx_compra_evento` | enabled | — | — | — | — |
 | `talkx_contact_attributes` | enabled | authenticated: public.can_manage_contacts(auth.uid()) OR public.is_contact_visible_to_user(contact_id, auth.uid()) | — | — | — |
 | `talkx_conversions` | enabled | authenticated: campaign_id IN ( SELECT tc.id FROM public.talkx_campaigns tc WHERE tc.created_by = (SELECT p.id FROM public.profiles p WHERE  | — | — | — |
 | `talkx_crm_link_issues` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'supervisor'::public.app_role) | — | — | — |
@@ -272,7 +277,7 @@
 | `tarefa_robo_versoes` | enabled | authenticated: exists (select 1 from public.tarefa_robos r where r.id = robo_id) | — | — | — |
 | `tarefa_robos` | enabled | authenticated: quadro_id is not null and public.tarefas_pode_ver_quadro(quadro_id) | — | — | — |
 | `tarefa_rodizio_posicao` | enabled | — | — | — | — |
-| `tarefa_times_dp` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
+| `tarefa_times_dp` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `tarefas` | enabled | authenticated: public.tarefas_pode('ler', responsavel_id, criado_por_id, time_id) | authenticated: criado_por_id = public.tarefas_meu_colaborador_id() and regra_id is null and conclusao = 'manual' and (chave_idempotencia is  | authenticated: public.tarefas_pode('editar', responsavel_id, criado_por_id, time_id) | — |
 | `team_chat_media_acl_r2_db_020_rb` | enabled | — | — | — | — |
 | `team_conversation_members` | enabled | authenticated: public.is_team_conversation_member(auth.uid(), team_conversation_members.conversation_id) | authenticated: public.can_insert_team_conversation_member( team_conversation_members.conversation_id, team_conversation_members.profile_id,  | authenticated: profile_id = public.current_profile_id() | authenticated: ( profile_id = public.current_profile_id() OR public.is_admin_or_supervisor(auth.uid()) ) AND NOT public.is_last_team_convers |
@@ -303,7 +308,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 1341 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 1366 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
@@ -455,13 +460,14 @@
 - `docs/contexto/supabase/migrations/20260319210228_f33bb285-7797-4bfe-93c6-94f4096b83a6.sql`
 - `docs/contexto/supabase/migrations/20260320133103_90061855-3227-445f-a47a-a15c38ac5cf2.sql`
 - `docs/contexto/supabase/migrations/20260401002519_b7df7d1f-2caf-48c2-a23b-62df9f4fc772.sql`
-- … +1191 (lista completa em `context.json`)
+- … +1216 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
 - `accept_department_invite`
 - `add_agent_xp`
 - `add_contact_tag`
+- `add_department_member`
 - `add_wa_tag_if_not_exists`
 - `admin_inbox_silence`
 - `admin_list_cron_jobs`
@@ -484,7 +490,9 @@
 - `ai_usage_incident_register`
 - `ai_usage_incident_resolve`
 - `ai_usage_snapshot`
+- `ai_utility_health`
 - `app_bootstrap`
+- `apply_chatbot_engine_cron`
 - `apply_client_wallet`
 - `apply_pg_cron_escalonamento`
 - `apply_zapp_cron_secrets_l5`
@@ -502,6 +510,7 @@
 - `automation_trigger_matches`
 - `backfill_reminders_to_conversation_tasks`
 - `backoff_scheduled_report`
+- `bump_chatbot_flow_execution`
 - `bump_conversation_updated_at`
 - `cadastrar_cliente_respondeu_destino`
 - `can_access_realtime_topic`
@@ -537,6 +546,7 @@
 - `complete_outbound_message`
 - `complete_talkx_campaign_if_drained`
 - `complete_talkx_recipient`
+- `confere_endereco_de_anexo`
 - `confirm_talkx_campaign_launch`
 - `consume_gmail_oauth_state`
 - `consume_login_gate`
@@ -546,7 +556,9 @@
 - `conversation_event_assign_performed_by`
 - `conversation_events_default_performed_by`
 - `conversation_owner`
+- `copilot_conversa_aberta`
 - `copilot_has_presence`
+- `copilot_sessao_segue_atendente`
 - `count_multiplix_dead_letters`
 - `count_searchbox_sessions_this_month`
 - `create_department_invite`
@@ -561,6 +573,7 @@
 - `delete_contact`
 - `delete_contacts`
 - `delete_department`
+- `delete_department_invite`
 - `delete_talkx_campaign`
 - `delete_talkx_template`
 - `delivery_stats`
@@ -586,10 +599,13 @@
 - `entity_versions_snapshot`
 - `evaluate_feature_flags`
 - `evento_inbox_efeito_colaborador`
+- `evento_inbox_efeito_pedido_formalizado`
 - `eventos_aplicar_efeito_colaborador`
+- `eventos_aplicar_efeito_pedido_formalizado`
 - `eventos_finalizar`
 - `eventos_publicar`
 - `eventos_reaplicar_colaboradores`
+- `eventos_reaplicar_pedidos`
 - `eventos_receber`
 - `eventos_reenfileirar`
 - `eventos_reenviar_janela`
@@ -616,6 +632,7 @@
 - `get_avatars_refresh_cron_secret`
 - `get_channel_credentials`
 - `get_channel_credentials_safe`
+- `get_chatbot_engine_cron_secret`
 - `get_cliente_respondeu_outbox_drain_cron_secret`
 - `get_cliente_respondeu_secret`
 - `get_connection_health_check_cron_secret`
@@ -660,7 +677,13 @@
 - `has_role`
 - `heartbeat_ai_job`
 - `heartbeat_multiplix_item`
+- `historico_buscar`
+- `historico_contar_arquivos`
+- `historico_contato_nao_anonimiza`
+- `historico_da_conversa`
+- `historico_pode_abrir_arquivo`
 - `hold_conversation`
+- `hold_conversation_from_device`
 - `inbox_unread_total`
 - `inbox_wait_summary`
 - `increment_agent_messages`
@@ -709,6 +732,7 @@
 - `merge_contacts_atomic`
 - `message_pins_force_contact_id`
 - `message_sender_atual`
+- `messages_pausa_bot_quando_humano_responde`
 - `messages_sla_first_response_trigger`
 - `mfa_backup_restantes`
 - `mfa_consumir_codigo_backup`
@@ -732,6 +756,7 @@
 - `ops_health_snapshot`
 - `ops_metrics`
 - `pause_dispatches_for_connection`
+- `perfil_mantem_campos_protegidos`
 - `persist_multiplix_item_message_snapshot`
 - `persist_multiplix_recipient_message_snapshot`
 - `persist_sentiment_alert`
@@ -787,6 +812,7 @@
 - `release_talkx_recipient_claim`
 - `remind_me_about_message`
 - `remove_contact_tag`
+- `remove_department_member`
 - `remove_team_member`
 - `remove_wa_label_from_all_contacts`
 - `remove_wa_tag_by_prefix`
@@ -893,6 +919,7 @@
 - `talkx_compile_segment_rules`
 - `talkx_connection_send_budget`
 - `talkx_connection_send_budget_internal`
+- `talkx_contato_do_singu`
 - `talkx_crm360_contact_count`
 - `talkx_crm360_contact_eligible`
 - `talkx_crm360_contact_ids`
@@ -912,6 +939,7 @@
 - `talkx_recompute_purchase_metrics`
 - `talkx_record_crm_link_batch_result`
 - `talkx_refresh_local_attributes`
+- `talkx_registrar_venda_pedido`
 - `talkx_resolve_audience`
 - `talkx_resolve_speed_pace`
 - `talkx_run_crm_link_batch`
@@ -1057,12 +1085,12 @@
 - `talkx-link`
 - `searchbox-budget-alert`
 - `send-scheduled-report`
-- `sync-call-records`
 - `ai-usage-outbox-drain`
 - `eventos-despachante`
 - `eventos-inbox`
 - `cliente-respondeu-despachar`
 - `tarefas-inbox`
+- `tarefas-api`
 
 ## Rotas protegidas no front
 
@@ -1103,10 +1131,10 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated, service_role | all | `talkx_settings` |
 | grant | anon, authenticated, service_role | execute | `multiplix_audiences_validate_shared_roles`, `multiplix_audiences_validate_shared_roles`, `auth.uid`, `auth.uid` |
 | grant | authenticated | delete | `multiplix_recipients` |
-| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `dashboard_kpi`, `dashboard_hourly_volume`, `dashboard_contact_counts`, `dashboard_hourly_volume` … +242 |
-| grant | authenticated | insert | `search_events` |
+| grant | authenticated | execute | `e2e_fixture_message`, `log_search_event`, `resolve_unconfirmed_message`, `get_team_profiles`, `fn_list_audio_memes_for_user`, `fn_toggle_user_meme_favorite`, `fn_list_audio_meme_categories`, `fn_send_audio_meme`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `dashboard_kpi`, `dashboard_hourly_volume`, `dashboard_contact_counts`, `dashboard_hourly_volume` … +245 |
+| grant | authenticated | insert | `search_events`, `ai_suggestion_outcomes` |
 | grant | authenticated | insert, select | `t3_errs` |
-| grant | authenticated | insert, update, delete | `feature_flags` |
+| grant | authenticated | insert, update, delete | `feature_flags`, `tarefa_times_dp` |
 | grant | authenticated | select | `profiles_public`, `password_reset_requests_safe`, `password_reset_requests_safe`, `profiles_public`, `whatsapp_connections_public`, `whatsapp_connections_public`, `login_attempts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `whatsapp_connections_agent`, `channel_connections_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `gmail_accounts_safe`, `gmail_accounts_safe` … +97 |
 | grant | authenticated | select, insert | `catalog_send_events`, `talkx_help_views`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `audit_logs` |
 | grant | authenticated | select, insert, delete | `message_favorites` |
@@ -1116,36 +1144,37 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, anon, service_role | execute | `pg_temp.assert_permitido`, `pg_temp.assert_negado`, `is_contact_visible_to_user`, `get_visible_agent_ids`, `get_profile_id_for_user`, `is_admin_or_supervisor` |
 | grant | authenticated, anon, service_role | insert | `prova_hz503_asserts` |
 | grant | authenticated, anon, service_role | select, insert, update, delete | `password_reset_requests`, `conversation_analyses` |
-| grant | authenticated, service_role | execute | `get_department_whatsapp_credentials`, `dashboard_leaderboard`, `search_contacts`, `ai_usage_cost_summary`, `merge_contacts_atomic`, `get_department_whatsapp_credentials`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `close_conversation_atomic`, `is_valid_talkx_schedule_timezone`, `is_valid_talkx_schedule_timezone` … +222 |
+| grant | authenticated, service_role | execute | `get_department_whatsapp_credentials`, `dashboard_leaderboard`, `search_contacts`, `ai_usage_cost_summary`, `merge_contacts_atomic`, `get_department_whatsapp_credentials`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user`, `close_conversation_atomic`, `is_valid_talkx_schedule_timezone`, `is_valid_talkx_schedule_timezone` … +228 |
 | grant | authenticated, service_role | select | `talkx_campaign_optouts`, `talkx_engine_health`, `talkx_engine_health`, `talkx_ddd_regions`, `security_acl_alerts`, `talkx_campaign_optouts`, `profiles`, `user_roles`, `t88_ids`, `profiles`, `profiles` |
 | grant | authenticated, service_role | select, insert, update | `messages` |
 | grant | authenticated, service_role | select, insert, update, delete | `contact_notes`, `contact_protection_policy` |
 | grant | postgres | execute | `set_conversation_status`, `set_conversation_status`, `set_conversation_status`, `set_conversation_status`, `set_conversation_status`, `set_conversation_status` |
 | grant | service_role | all | `audio_meme_favorites`, `link_preview_cache`, `link_preview_cache_metrics`, `audio_meme_favorites`, `link_preview_cache`, `link_preview_cache_metrics`, `talkx_links`, `talkx_link_clicks`, `talkx_conversions`, `talkx_settings`, `multiplix_delivery_items`, `ai_budget_reservations`, `ai_jobs`, `talkx_test_send_claims`, `talkx_optout_keywords` … +40 |
-| grant | service_role | execute | `mark_outbound_post_started`, `claim_outbound_message`, `run_copilot_retention`, `cleanup_link_preview_cache`, `get_identity_matrix`, `set_conversation_status`, `purge_talkx_expired_data`, `retry_talkx_recipient`, `get_team_profiles`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `get_identity_matrix` … +353 |
-| grant | service_role | select | `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `searchbox_budget_alert_cron`, `sla_alert_events`, `slo_inbound_latency_daily`, `ops_alert_thresholds`, `evento_fila_saude`, `pode_fechar_sinais_pendentes`, `vw_chaves_sem_dono` … +1 |
+| grant | service_role | execute | `mark_outbound_post_started`, `claim_outbound_message`, `run_copilot_retention`, `cleanup_link_preview_cache`, `get_identity_matrix`, `set_conversation_status`, `purge_talkx_expired_data`, `retry_talkx_recipient`, `get_team_profiles`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens`, `store_gmail_tokens`, `get_identity_matrix` … +363 |
+| grant | service_role | insert, update | `talkx_compra_evento` |
+| grant | service_role | select | `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `gmail_accounts_safe`, `gmail_accounts_safe`, `password_reset_requests_safe`, `profiles_public`, `searchbox_budget_alert_cron`, `sla_alert_events`, `slo_inbound_latency_daily`, `ops_alert_thresholds`, `evento_fila_saude`, `pode_fechar_sinais_pendentes`, `talkx_compra_evento` … +2 |
 | grant | service_role | select, insert | `contact_deletion_audit`, `audit_logs`, `contact_block_audit` |
 | grant | service_role | select, insert, update | `multiplix_events`, `searchbox_budget_alert_emails`, `talkx_segment_library_history`, `talkx_contact_attributes`, `public` |
 | grant | service_role | select, insert, update, delete | `webhook_failures`, `talkx_template_variants`, `talkx_template_versions`, `talkx_campaign_segments`, `talkx_segment_versions`, `sla_alert_preferences`, `instance_pauses`, `qr_attempts`, `webhook_failures`, `scheduled_report_attempts`, `talkx_segment_count_history`, `password_reset_requests` |
-| grant | service_role | select, insert, update, delete, truncate, references, trigger | `queue_alert_dismissals` |
+| grant | service_role | select, insert, update, delete, truncate, references, trigger | `queue_alert_dismissals`, `ai_suggestion_outcomes` |
 | grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq` |
 | grant | service_role | usage, select | `public` |
 | grant | service_role, authenticated | execute | `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks`, `talkx_benchmarks`, `talkx_campaign_pace`, `catalog_rate_limit_hit`, `catalog_rate_limit_hit`, `catalog_rate_limit_hit`, `talkx_benchmarks`, `talkx_insights`, `talkx_campaign_pace`, `resumo_orcamento_ia` |
 | grant | service_role, authenticated, postgres | execute | `search_contacts` |
 | grant | service_role, postgres | execute | `mcp_exec`, `mcp_exec_many` |
-| revoke | PUBLIC | all | `run_copilot_retention`, `get_identity_matrix`, `dashboard_leaderboard`, `get_identity_matrix`, `enqueue_crm_sync_from_closure`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `is_valid_talkx_schedule_timezone`, `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks` … +68 |
+| revoke | PUBLIC | all | `run_copilot_retention`, `get_identity_matrix`, `dashboard_leaderboard`, `get_identity_matrix`, `enqueue_crm_sync_from_closure`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `enforce_talkx_campaign_mutability`, `is_valid_talkx_schedule_timezone`, `talkx_overview_stats`, `talkx_campaign_report`, `talkx_segment_tags`, `talkx_benchmarks` … +73 |
 | revoke | PUBLIC | execute | `dashboard_kpi`, `dashboard_contact_counts`, `dashboard_hourly_volume`, `set_conversation_status`, `record_failed_login`, `messages_sla_first_response_trigger`, `calculate_level`, `normalize_contact_phone`, `dashboard_kpi`, `dashboard_contact_counts`, `dashboard_hourly_volume`, `grant_agent_achievement`, `grant_agent_achievement`, `add_agent_xp`, `update_agent_streak` … +31 |
 | revoke | PUBLIC | insert, update, delete | `sla_violations` |
-| revoke | PUBLIC, anon | all | `resolve_unconfirmed_message`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `count_searchbox_sessions_this_month`, `merge_contacts_atomic`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user` … +165 |
+| revoke | PUBLIC, anon | all | `resolve_unconfirmed_message`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `count_searchbox_sessions_this_month`, `merge_contacts_atomic`, `mark_first_response`, `mark_first_response`, `mark_first_response`, `get_crm_sync_health`, `get_crm_sync_health`, `merge_contacts_atomic`, `get_profile_id_for_user`, `get_visible_agent_ids`, `is_contact_visible_to_user` … +167 |
 | revoke | PUBLIC, anon | execute | `get_department_whatsapp_credentials`, `get_identity_matrix`, `get_own_lockout_status`, `effective_role`, `is_admin`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_allowed`, `is_country_blocked`, `audit_role_permissions_changes`, `sync_profile_role_from_user_roles`, `sync_thread_last_sender`, `update_device_last_seen`, `update_global_settings_updated_at`, `update_updated_at_column` … +96 |
-| revoke | PUBLIC, anon, authenticated | all | `enqueue_copilot_tick_on_contact_message`, `mark_outbound_post_started`, `claim_outbound_message`, `register_first_response_internal`, `register_first_response_internal`, `notify_due_reminders`, `guard_message_provenance_fields`, `backfill_reminders_to_conversation_tasks`, `purge_talkx_expired_data`, `guard_contact_note_identity`, `retry_talkx_recipient`, `grant_agent_achievement_internal`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens` … +289 |
+| revoke | PUBLIC, anon, authenticated | all | `enqueue_copilot_tick_on_contact_message`, `mark_outbound_post_started`, `claim_outbound_message`, `register_first_response_internal`, `register_first_response_internal`, `notify_due_reminders`, `guard_message_provenance_fields`, `backfill_reminders_to_conversation_tasks`, `purge_talkx_expired_data`, `guard_contact_note_identity`, `retry_talkx_recipient`, `grant_agent_achievement_internal`, `encrypt_gmail_token`, `decrypt_gmail_token`, `get_gmail_tokens` … +302 |
 | revoke | PUBLIC, anon, authenticated | all privileges | `webhook_failures` |
 | revoke | PUBLIC, anon, authenticated | execute | `multiplix_audiences_validate_shared_roles`, `consume_rate_limit`, `phone_variants`, `ingest_inbound_message`, `reschedule_talkx_recipient`, `transition_talkx_campaign`, `expire_stale_agent_presence`, `handle_message_gamification`, `handle_conversation_closure_gamification`, `get_department_whatsapp_credentials`, `get_department_whatsapp_api_key`, `record_incoming_call_event`, `sanitize_reset_request`, `team_receipts_fill_conversation_id`, `team_reactions_force_conversation_id` … +28 |
 | revoke | PUBLIC, anon, authenticated | truncate, references, trigger | `public` |
 | revoke | PUBLIC, anon, authenticated ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public REVOKE TRUNCATE, REFERENCES, TRIGGER ON TABLES FROM PUBLIC, anon, authenticated | truncate, references, trigger | `public` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `talkx_campaign_resume_precheck`, `talkx_template_variants`, `talkx_template_versions`, `enforce_talkx_campaign_mutability`, `enforce_talkx_recipient_snapshot_mutability`, `supabase_migrations.version_reservations`, `supabase_migrations.reserve_migration_version`, `contact_deletion_audit`, `apply_zapp_cron_secrets_l5`, `apply_zapp_cron_secrets_l5`, `resolve_contact_guard_actor`, `prevent_contact_queue_hijack`, `prevent_contact_assignee_hijack`, `increment_talkx_template_use`, `multiplix_events` … +11 |
 | revoke | PUBLIC, anon, authenticated, service_role | execute | `audit_contact_deletion_change`, `audit_contact_address_change`, `audit_role_changes`, `audit_role_permissions_changes`, `department_audit_logs_fill_profile_name`, `record_talkx_campaign_lifecycle_event`, `set_talkx_recipient_status_changed_at`, `conversation_task_rearm_on_remind_change`, `audit_contact_block_change`, `sanitize_reset_request`, `rate_limit_reset_requests` |
-| revoke | PUBLIC, anon, service_role | all | `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `replace_talkx_draft_recipients`, `save_talkx_campaign_draft`, `enqueue_outbound_message`, `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `enqueue_outbound_message`, `log_unauthorized_inbox_scope`, `enqueue_group_outbound_message`, `admin_list_cron_jobs`, `admin_toggle_cron_job`, `set_contact_blocked`, `crisis_room_snapshot`, `talkx_block_recipient` … +3 |
+| revoke | PUBLIC, anon, service_role | all | `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `replace_talkx_draft_recipients`, `save_talkx_campaign_draft`, `enqueue_outbound_message`, `enqueue_outbound_message`, `enqueue_rich_outbound_message`, `enqueue_outbound_message`, `log_unauthorized_inbox_scope`, `enqueue_group_outbound_message`, `admin_list_cron_jobs`, `admin_toggle_cron_job`, `set_contact_blocked`, `crisis_room_snapshot`, `talkx_block_recipient` … +4 |
 | revoke | PUBLIC, authenticated | execute | `run_copilot_retention` |
 | revoke | anon | all | `feature_flags`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `team_conversations`, `team_conversation_members`, `team_messages`, `team_message_reactions`, `team_message_receipts`, `departments`, `department_invitations`, `department_invites`, `department_audit_logs`, `multiplix_dispatches` … +44 |
 | revoke | anon | all privileges | `contact_notes` |
@@ -1172,7 +1201,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | all | `persist_conversation_analysis`, `replace_ai_conversation_tags`, `persist_conversation_analysis`, `agent_mini_game_xp_daily`, `ai_usage_outbox`, `outbox_events`, `log_login_block`, `connection_alert_preferences`, `whisper_messages_somente_is_read`, `link_preview_cache`, `talkx_crm_link_issues` |
 | revoke | authenticated | all privileges | `audit_logs` |
 | revoke | authenticated | delete | `team_message_receipts`, `departments` |
-| revoke | authenticated | execute | `encrypt_gmail_token`, `decrypt_gmail_token`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `decrypt_gmail_token`, `encrypt_gmail_token`, `get_channel_credentials`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `is_account_locked`, `record_failed_login`, `set_conversation_status`, `get_own_lockout_status` … +2 |
+| revoke | authenticated | execute | `encrypt_gmail_token`, `decrypt_gmail_token`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `encrypt_gmail_token`, `decrypt_gmail_token`, `decrypt_gmail_token`, `encrypt_gmail_token`, `get_channel_credentials`, `cleanup_expired_challenges`, `cleanup_link_preview_cache`, `is_account_locked`, `record_failed_login`, `set_conversation_status`, `get_own_lockout_status` … +4 |
 | revoke | authenticated | insert | `search_events`, `search_events` |
 | revoke | authenticated | insert, update | `multiplix_recipients`, `departments`, `multiplix_dispatches` |
 | revoke | authenticated | insert, update, delete | `department_audit_logs`, `talkx_campaign_optouts`, `scheduled_report_attempts`, `contact_consent_history` |
@@ -1187,9 +1216,9 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, service_role | truncate, references, trigger, maintain | `contact_notes` |
 | revoke | authenticated, service_role | update, delete, truncate | `audit_logs`, `department_audit_logs` |
 | revoke | public | all | `e2e_fixture_message`, `cleanup_link_preview_cache`, `cleanup_link_preview_cache`, `search_my_calls`, `my_calls_kpi`, `upsert_my_call`, `set_call_agent_notes`, `persist_conversation_analysis`, `replace_ai_conversation_tags`, `enqueue_crm_sync_from_closure`, `persist_conversation_analysis`, `ai_usage_outbox`, `outbox_events`, `e2e_cleanup_conversation_closures`, `talkx_benchmarks` … +32 |
-| revoke | public, anon | all | `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights` … +56 |
+| revoke | public, anon | all | `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `ai_usage_summary`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `transfer_conversation`, `ai_usage_cost_summary`, `catalog_rate_limit_hit`, `talkx_resolve_audience`, `can_access_realtime_topic`, `reopen_conversation`, `set_voip_profile_credentials`, `agent_workload`, `transfer_conversation`, `search_insights` … +57 |
 | revoke | public, anon | execute | `save_talkx_segment_draft`, `publish_talkx_segment`, `discard_talkx_segment_draft`, `archive_talkx_segment`, `restore_talkx_segment` |
-| revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +142 |
+| revoke | public, anon, authenticated | all | `log_search_event`, `talkx_suppress_contact`, `talkx_suppress_contact`, `ai_rate_limit_hit`, `ai_rate_limit_purge`, `ai_budget_reservations`, `ai_budget_reserve`, `ai_budget_settle`, `ai_budget_release`, `ai_budget_reconcile`, `ai_jobs`, `get_ai_jobs_cron_secret`, `enqueue_ai_job`, `claim_ai_jobs`, `heartbeat_ai_job` … +150 |
 | revoke | public, anon, authenticated | execute | `talkx_segment_versions_trim`, `talkx_segment_block_in_use`, `whisper_messages_valida_audio_path`, `whisper_messages_valida_audio_path` |
 | revoke | public, anon, authenticated, service_role | all | `set_default_whatsapp_connection`, `voip_profile_credentials` |
 | revoke | public, anon, service_role | all | `ai_sentiment_summary`, `app_bootstrap`, `admin_list_cron_jobs` |
@@ -1468,6 +1497,7 @@ Middleware matcher (Next.js): nenhum
 | `knowledge_base_chunks` | `created_at` |
 | `ops_alert_thresholds` | `updated_at` |
 | `mfa_backup_codes` | `created_at` |
+| `queue_alert_dismissals` | `created_at` |
 | `team_message_mentions` | `created_at` |
 | `external_collaborators` | `created_at`, `updated_at` |
 | `external_groups` | `created_at`, `updated_at` |
@@ -1498,7 +1528,8 @@ Middleware matcher (Next.js): nenhum
 | `evento_destinos` | `criado_em` |
 | `evento_publicacao_falha` | `criado_em` |
 | `pode_fechar_sinais` | `criado_em` |
-| `queue_alert_dismissals` | `created_at` |
+| `talkx_compra_evento` | `atualizado_em`, `criado_em` |
+| `ai_suggestion_outcomes` | `created_at`, `created_by` |
 | `chave_mestra_registro` | `criado_em` |
 | `chave_mestra_alvo` | `criado_em` |
 | `_rb_message_reactions_one_per_agent_20261107121000` | `created_at` |
@@ -1534,6 +1565,7 @@ Middleware matcher (Next.js): nenhum
 | `external_collaborators` | `email` |
 | `acesso_usuario` | `email` |
 | `pode_fechar_sinais` | `telefone` |
+| `historico_conversas` | `telefone` |
 
 ## Colunas de dinheiro (tipo importa: numeric ✅ / float ❌)
 
@@ -1560,3 +1592,4 @@ Middleware matcher (Next.js): nenhum
 | `scheduled_report_attempts` | `total` | `integer` |
 | `ai_usage_incidents` | `valor` | `numeric` |
 | `tarefa_config` | `valor` | `jsonb` |
+| `talkx_compra_evento` | `valor` | `numeric(12,2)` |

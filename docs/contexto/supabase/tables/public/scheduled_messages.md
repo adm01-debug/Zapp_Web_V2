@@ -70,9 +70,9 @@ Políticas RLS (nome, operação, papéis e modo; as expressões permanecem no c
 |---|---|---|---|---|---|
 | scheduled_messages_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | scheduled_messages_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES profiles(id)` | NO ACTION | NO ACTION | sim |
-| scheduled_messages_message_type_valid_check | CHECK | `CHECK (message_type = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'poll'::text, 'contact'::text])) NOT VALID` |  |  | não |
+| scheduled_messages_message_type_valid_check | CHECK | `CHECK (message_type = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'poll'::text, 'contact'::text]))` |  |  | sim |
 | scheduled_messages_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| scheduled_messages_status_valid_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'failed'::text, 'cancelled'::text, 'expired'::text])) NOT VALID` |  |  | não |
+| scheduled_messages_status_valid_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'failed'::text, 'cancelled'::text, 'expired'::text]))` |  |  | sim |
 | scheduled_messages_whatsapp_connection_id_fkey | FOREIGN KEY | `FOREIGN KEY (whatsapp_connection_id) REFERENCES whatsapp_connections(id)` | NO ACTION | NO ACTION | sim |
 
 
