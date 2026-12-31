@@ -200,10 +200,7 @@ jobs:
           MISSING_VERSION=$(sed -n '1p' /tmp/missing-versions)
           ATOMIC_DELIVERY_BUNDLE=$'20260909250000\n20260909260000\n20260909270000'
           TALKX_RECOVERY_BUNDLE=$'20260911130000\n20260911140000\n20260911150000\n20260911160000\n20260911170000\n20260911180000\n20260911190000\n20260911200000\n20260912110000\n20260912120000\n20260912130000'
-          if [ "$MISSING_COUNT" = "1" ] && [ "$MISSING_VERSION" = "$TARGET_VERSION" ]; then
-            NEEDS_APPLY=true
-            APPLY_BUNDLE=false
-          elif [ "$TARGET_VERSION" = "20260909270000" ] \
+          if [ "$TARGET_VERSION" = "20260909270000" ] \
             && [ "$MISSING_COUNT" = "3" ] \
             && diff -u <(printf '%s\n' "$ATOMIC_DELIVERY_BUNDLE") /tmp/missing-versions; then
             NEEDS_APPLY=true
@@ -216,6 +213,18 @@ jobs:
           elif [ "$MISSING_COUNT" = "0" ] && grep -Fxq "$TARGET_VERSION" /tmp/remote-versions; then
             NEEDS_APPLY=false
             APPLY_BUNDLE=false
+          elif [ "$MISSING_COUNT" -ge 1 ] && [ "$MISSING_VERSION" = "$TARGET_VERSION" ]; then
+            # O alvo pode ser aplicado quando e a AUSENTE MAIS ANTIGA (a lista
+            # missing-versions sai ordenada por version). As mais novas ficam
+            # para depois e sao anunciadas para nao passarem em silencio.
+            NEEDS_APPLY=true
+            APPLY_BUNDLE=false
+            LATER_COUNT=$((MISSING_COUNT - 1))
+            LATER_VERSIONS=$(tail -n +2 /tmp/missing-versions | paste -sd, -)
+            if [ "$LATER_COUNT" -gt 0 ]; then
+              echo "aviso: alvo $TARGET_VERSION e a ausente mais antiga; ficam para depois ($LATER_COUNT): $LATER_VERSIONS"
+              tail -n +2 /tmp/missing-versions | sed 's/^/  - /'
+            fi
           else
             echo "::error::O conjunto de versions ausentes nao corresponde exatamente ao alvo informado."
             echo "missing_count=$MISSING_COUNT"
@@ -237,8 +246,67 @@ jobs:
           fi
           echo "needs_apply=$NEEDS_APPLY" >> "$GITHUB_OUTPUT"
           echo "apply_bundle=$APPLY_BUNDLE" >> "$GITHUB_OUTPUT"
+          if [ "$NEEDS_APPLY" != "true" ] || [ "$APPLY_BUNDLE" != "false" ]; then
+            LATER_VERSIONS=""
+          fi
+          echo "later_versions=${LATER_VERSIONS:-}" >> "$GITHUB_OUTPUT"
           echo "target_name=$TARGET_NAME" >> "$GITHUB_OUTPUT"
           echo "OK: estado da migration alvo confirmado: version=$TARGET_VERSION needs_apply=$NEEDS_APPLY"
+
+      - name: Isolar o alvo no checkout (tirar as versions posteriores de supabase/migrations)
+        if: steps.preflight.outputs.needs_apply == 'true' && steps.preflight.outputs.apply_bundle == 'false'
+        env:
+          ALVO_VERSION: ${{ inputs.migration_version }}
+          LATER_VERSIONS: ${{ steps.preflight.outputs.later_versions }}
+        run: |
+          # Só no checkout do executor: o CLI com --include-all enxerga todos os
+          # arquivos de supabase/migrations, então uma única aprovação aplicaria
+          # também as ausentes mais novas. As versions de later_versions saem da
+          # pasta com git mv depois de conferidas contra o ledger; nada é
+          # apagado. ALVO_VERSION vira TARGET_VERSION so depois de validado.
+          ROOT="checkout-do-executor-versions-posteriores"
+          TARGET_VERSION="$(printf '%s' "$ALVO_VERSION" | tr -d '\r\n')"
+          case "$TARGET_VERSION" in ''|*[!0-9]*) echo "::error::Alvo invalido."; exit 1;; esac
+          [ "${#TARGET_VERSION}" -eq 14 ] || { echo "::error::Alvo invalido."; exit 1; }
+          if [ -n "$LATER_VERSIONS" ]; then
+            IFS=',' read -r -a LATER <<< "$LATER_VERSIONS"
+          else
+            LATER=()
+          fi
+          if [ "${#LATER[@]}" -eq 0 ]; then
+            echo "Nenhuma version posterior nas version ausentes; nada a mover."
+            exit 0
+          fi
+          : > /tmp/versions-posteriores-movidas
+          for V in "${LATER[@]}"; do
+            case "$V" in ''|*[!0-9]*) echo "::error::Version posterior invalida: $V"; exit 1;; esac
+            [ "${#V}" -eq 14 ] || { echo "::error::Version posterior invalida: $V"; exit 1; }
+            [ "$V" != "$TARGET_VERSION" ] || { echo "::error::A version posterior e o proprio alvo."; exit 1; }
+            [ "$((10#$V))" -gt "$((10#$TARGET_VERSION))" ] || { echo "::error::Version posterior $V nao e posterior ao alvo."; exit 1; }
+            mapfile -t ARQS < <(find supabase/migrations -maxdepth 1 -type f -name "${V}_*.sql" -printf '%f\n')
+            if [ "${#ARQS[@]}" -ne 1 ]; then
+              echo "::error::A version posterior $V nao mapeia para exatamente um arquivo."
+              exit 1
+            fi
+            mkdir -p "$ROOT"
+            git mv "supabase/migrations/${ARQS[0]}" "$ROOT/${ARQS[0]}"
+            printf '%s\n' "$V" >> /tmp/versions-posteriores-movidas
+            echo "movida para $ROOT: ${ARQS[0]}"
+          done
+          sort /tmp/versions-posteriores-movidas -o /tmp/versions-posteriores-movidas
+          # O CLI passa a enxergar so' o alvo: exatamente um arquivo de version ausente.
+          find supabase/migrations -maxdepth 1 -type f -name "${TARGET_VERSION}_*.sql" -printf '%f\n' | grep -q . || {
+            echo "::error::O arquivo do alvo sumiu do checkout."
+            exit 1
+          }
+          comm -23 <(find supabase/migrations -maxdepth 1 -type f -name '*.sql' -printf '%f\n' | cut -c1-14 | sort -u) /tmp/remote-versions > /tmp/missing-apos-isolar
+          COUNT_APOS=$(wc -l < /tmp/missing-apos-isolar | tr -d ' ')
+          if [ "$COUNT_APOS" != "1" ] || [ "$(cat /tmp/missing-apos-isolar)" != "$TARGET_VERSION" ]; then
+            echo "::error::Apos isolar, o CLI enxergaria $COUNT_APOS version(oes) ausente(s); esperado so o alvo."
+            cat /tmp/missing-apos-isolar
+            exit 1
+          fi
+          echo "OK: so o alvo $TARGET_VERSION fica ausente para o CLI; ${#LATER[@]} version(oes) posterior(es) guardada(s) em $ROOT."
 
       - name: Provar paridade integral quando a versao ja existe
         if: steps.preflight.outputs.needs_apply == 'false'
@@ -1490,4 +1558,43 @@ jobs:
 
       - name: Provar paridade integral apos aplicacao
         if: inputs.apply == true
-        run: node scripts/db-audit/check-migration-drift.mjs
+        env:
+          ALVO_VERSION: ${{ inputs.migration_version }}
+          LATER_VERSIONS: ${{ steps.preflight.outputs.later_versions }}
+        run: |
+          # Aplica so' o alvo. As versions ausentes que o preflight mandou para
+          # depois estao fora de supabase/migrations, no checkout do executor; o
+          # drift compara supabase/migrations com o ledger. Para nao acusar de
+          # novo as versoes deliberadamente adiadas, a conferencia roda numa
+          # copia das migrations SEM somente os arquivos listados em
+          # later_versions (conferidos no preflight). Qualquer outra ausencia
+          # continua sendo falha: a lista nao e' fixa nem adivinha nada.
+          set -euo pipefail
+          TARGET_VERSION="$(printf '%s' "$ALVO_VERSION" | tr -d '\r\n')"
+          case "$TARGET_VERSION" in ''|*[!0-9]*) echo "::error::Alvo invalido."; exit 1;; esac
+          [ "${#TARGET_VERSION}" -eq 14 ] || { echo "::error::Alvo invalido."; exit 1; }
+          root=/tmp/paridade-migrations
+          rm -rf "$root"; mkdir -p "$root/supabase"
+          cp -a supabase/migrations "$root/supabase/migrations"
+          if [ -n "$LATER_VERSIONS" ]; then
+            IFS=',' read -r -a LATER <<< "$LATER_VERSIONS"
+          else
+            LATER=()
+          fi
+          for V in "${LATER[@]}"; do
+            case "$V" in ''|*[!0-9]*) echo "::error::Version posterior invalida em later_versions."; exit 1;; esac
+            [ "${#V}" -eq 14 ] || { echo "::error::Version posterior invalida em later_versions."; exit 1; }
+            [ "$V" != "$TARGET_VERSION" ] || { echo "::error::later_versions nao pode conter o alvo."; exit 1; }
+            [ "$((10#$V))" -gt "$((10#$TARGET_VERSION))" ] || { echo "::error::later_versions so aceita versions posteriores ao alvo."; exit 1; }
+            # As versions de later_versions ja foram movidas de supabase/migrations
+            # no isolamento; aqui some so o que ainda estiver na copia.
+            for arq in "$root/supabase/migrations/${V}_"*.sql; do
+              [ -e "$arq" ] || continue
+              rm -f -- "$arq"
+            done
+          done
+          if ! ls "$root/supabase/migrations/${TARGET_VERSION}_"*.sql >/dev/null 2>&1; then
+            echo "::error::O alvo nao esta na copia da conferencia."
+            exit 1
+          fi
+          MIGRATIONS_DIR="$root/supabase/migrations" node scripts/db-audit/check-migration-drift.mjs
