@@ -109,6 +109,9 @@ export interface FilaDeSaida {
   finalizar(evento_id: string, destino: string, ok: boolean, erro: string | null): Promise<string | null>;
 }
 
+/** Segredo de destino pelo NOME (evento_destinos.segredo_env): env var ou Vault. */
+export type SegredoDe = (nomeEnv: string) => string | undefined | Promise<string | undefined>;
+
 export interface ResumoDespacho {
   entregues: number;
   falhas: number;
@@ -120,9 +123,6 @@ export interface ResumoDespacho {
  * Entrega um lote: POST assinado do envelope para a URL de cada destino.
  * 2xx = entregue; qualquer outra coisa (inclusive rede/timeout) volta para a fila.
  */
-/** Segredo de destino pelo NOME (evento_destinos.segredo_env): env var ou Vault. */
-export type SegredoDe = (nomeEnv: string) => string | undefined | Promise<string | undefined>;
-
 export async function despacharLote(opts: {
   fila: FilaDeSaida;
   segredoDe: SegredoDe;
@@ -191,14 +191,16 @@ export async function despacharLote(opts: {
 }
 
 /**
- * Handler do despachante (chamado pelo cron com `x-cron-secret`).
- * O segredo do cron vale se bater com `segredoCron` (env var da edge) OU se
- * `validarCron` disser que vale — o banco confere no Vault
- * (`eventos_cron_valido`), e o segredo fica num lugar só, o mesmo que o job do
- * pg_cron lê. Sem nenhum dos dois configurado: 500 `sem_segredo`.
+ * Handler do despachante (chamado pelo cron com `x-cron-secret`). O segredo vale se
+ * bater com `segredoCron` OU se `validarCron` disser que vale (o banco confere no
+ * Vault, mesma fonte do job do pg_cron). Sem nenhum dos dois: 500 `sem_segredo`.
  */
 export function criarHandlerDespachante(opts: {
-  segredoCron: string | undefined;
+  /**
+   * Aceita `Promise` porque a resolução pode ser assíncrona (segredo vindo do banco).
+   * O kit já entrega o valor resolvido; o `await` abaixo é inócuo para ele.
+   */
+  segredoCron: string | undefined | Promise<string | undefined>;
   validarCron?: (token: string) => Promise<boolean>;
   fila: FilaDeSaida;
   segredoDe: SegredoDe;
@@ -207,11 +209,12 @@ export function criarHandlerDespachante(opts: {
 }): (req: Request) => Promise<Response> {
   return async (req) => {
     if (req.method !== 'POST') return json({ erro: 'metodo_nao_permitido' }, 405);
-    if (!opts.segredoCron && !opts.validarCron) return json({ erro: 'sem_segredo' }, 500);
+    const segredoCron = await opts.segredoCron;
+    if (!segredoCron && !opts.validarCron) return json({ erro: 'sem_segredo' }, 500);
     const token = req.headers.get('x-cron-secret') ?? '';
-    const valeNaEnv = !!opts.segredoCron && timingSafeStringEqual(token, opts.segredoCron);
-    // 	oken e o valor do cabecalho: vazio nao chega nem ao banco. A guarda usa
-    // length para nao confundir a checagem de vazio com comparacao de segredo.
+    const valeNaEnv = !!segredoCron && timingSafeStringEqual(token, segredoCron);
+    // O x-cron-secret é o valor do cabeçalho: vazio não chega nem ao banco. A guarda
+    // usa length para não confundir checagem de vazio com comparação de segredo.
     const valeNoBanco = !valeNaEnv && token.length > 0 && !!opts.validarCron &&
       (await opts.validarCron(token).catch(() => false));
     if (!valeNaEnv && !valeNoBanco) return json({ erro: 'nao_autorizado' }, 401);
@@ -301,6 +304,7 @@ export function criarHandlerRecebedor(opts: {
 // Sobre o supabase-js do sistema (service_role, só na edge)
 // -----------------------------------------------------------------------------
 export interface ClienteRpcEventos {
+  // deno-lint-ignore no-explicit-any
   rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: unknown }>;
 }
 
