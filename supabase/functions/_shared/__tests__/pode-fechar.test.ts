@@ -198,6 +198,8 @@ Deno.test("excecao no transporte tambem vira falhou", async () => {
 // ---------------------------------------------------------------------------
 const AGORA = Date.parse("2026-12-31T12:00:00.000Z");
 
+type Banco = Parameters<typeof sinalizarPodeFechar>[0];
+
 function bancoFalso(opcoes: {
   mensagem?: Record<string, unknown> | null;
   publicar?: { data: unknown; error: { message: string } | null };
@@ -243,7 +245,7 @@ function bancoFalso(opcoes: {
       );
     },
   };
-  return { db, chamadas, publicacoes, trilha };
+  return { db: db as unknown as Banco, chamadas, publicacoes, trilha };
 }
 
 Deno.test("evolution: publica com os ids internos da mensagem gravada e grava a trilha", async () => {
@@ -295,7 +297,7 @@ Deno.test("evolution: falha do kit fica na trilha e nunca derruba o webhook", as
   const resultado = await sinalizarPodeFechar(recusado.db, "3EB0FALHA", "pode fechar", AGORA);
   assertEquals(resultado?.status, "falhou");
   assertEquals(recusado.trilha[0].linha.motivo, "kit fora");
-  const quebrado = { from: () => { throw new Error("banco fora"); }, rpc: () => Promise.resolve({}) };
+  const quebrado = { from: () => { throw new Error("banco fora"); }, rpc: () => Promise.resolve({ data: null, error: null }) };
   assertEquals((await sinalizarPodeFechar(quebrado, "3EB0QUEDA", "pode fechar", AGORA))?.status, "falhou");
 });
 

@@ -19,6 +19,7 @@
  * Ver docs/integracoes/pode-fechar-formalizacao.md.
  */
 
+import type { EvolutionDbClient } from "./evolution-types.ts";
 import { validarContrato } from "./promo-tarefas/contrato.ts";
 
 export const TIPO_EVENTO = "cliente.sinalizou_fechamento";
@@ -240,8 +241,14 @@ export async function publicarSinalPodeFechar(
 export const IDADE_MAXIMA_MS = 3 * 24 * 60 * 60 * 1000;
 
 /** Subconjunto do cliente do Supabase usado aqui. */
-// deno-lint-ignore no-explicit-any
-type BancoPodeFechar = { from: (tabela: string) => any; rpc: (nome: string, args: any) => any };
+type BancoPodeFechar = Pick<EvolutionDbClient, "from" | "rpc">;
+
+interface MensagemGravada {
+  id: string;
+  contact_id: string | null;
+  whatsapp_connection_id: string | null;
+  created_at: string;
+}
 
 /**
  * Mensagem recebida pela Evolution -> sinal "pode fechar". A mensagem ja esta
@@ -261,10 +268,11 @@ export async function sinalizarPodeFechar(
   const gatilho = detectarPodeFechar(texto);
   if (!gatilho) return null;
   try {
-    const { data: mensagem, error: mensagemErro } = await db.from("messages")
+    const { data: linha, error: mensagemErro } = await db.from("messages")
       .select("id, contact_id, whatsapp_connection_id, created_at")
       .eq("external_id", externalId).eq("sender", "contact").maybeSingle();
     if (mensagemErro) throw new Error(mensagemErro.message);
+    const mensagem = linha as MensagemGravada | null;
     if (!mensagem?.contact_id || !mensagem.whatsapp_connection_id) return null;
     if (agoraMs - Date.parse(mensagem.created_at) > IDADE_MAXIMA_MS) return null;
 
@@ -282,7 +290,7 @@ export async function sinalizarPodeFechar(
       },
       gatilho,
       async (parametros) => {
-        const { data, error } = await db.rpc("eventos_publicar", parametros);
+        const { data, error } = await db.rpc("eventos_publicar", { ...parametros });
         return { data, error };
       },
     );
