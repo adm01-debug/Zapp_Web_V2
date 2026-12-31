@@ -11612,7 +11612,8 @@
       "id": "whaticket-historico-envio",
       "kind": "legacy",
       "files": [
-        "scripts/whaticket/enviar_arquivos.py"
+        "scripts/whaticket/enviar_arquivos.py",
+        "scripts/whaticket/enviar_extensoes.py"
       ],
       "manual": [
         "python3",
