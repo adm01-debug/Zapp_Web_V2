@@ -17,7 +17,7 @@ DROP POLICY IF EXISTS custom_emojis_delete_service_only ON public.custom_emojis;
 DROP POLICY IF EXISTS "Authenticated users can delete stickers" ON public.stickers;
 CREATE POLICY "Authenticated users can delete stickers"
   ON public.stickers FOR DELETE TO authenticated
-  USING (uploaded_by = auth.uid() OR public.is_admin_or_supervisor(auth.uid()));
+  USING (uploaded_by = auth.uid()::text OR public.is_admin_or_supervisor(auth.uid()));
 
 DROP POLICY IF EXISTS "Users can delete own audio memes" ON public.audio_memes;
 CREATE POLICY "Users can delete own audio memes"
