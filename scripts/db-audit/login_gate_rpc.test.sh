@@ -100,8 +100,8 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # (20251231132448_8f744f22-eacc-43e9-be5b-8b194737c75d.sql).
 # ---------------------------------------------------------------------------
 cat > "$tmp_dir/pre.sql" <<'SQL'
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 CREATE TABLE public.edge_rate_limits (

@@ -89,7 +89,7 @@ for _ in $(seq 1 90); do
 done
 (( ready >= 2 )) || fail 'PostgreSQL descartavel nao ficou pronto de forma estavel'
 
-psql_sql 'do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$; do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$; CREATE ROLE service_role NOLOGIN BYPASSRLS;' >/dev/null
+psql_sql 'do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$; do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$; CREATE ROLE service_role NOLOGIN BYPASSRLS;' >/dev/null
 
 cat > "$tmp_dir/pre.sql" <<'SQL'
 CREATE SCHEMA auth;

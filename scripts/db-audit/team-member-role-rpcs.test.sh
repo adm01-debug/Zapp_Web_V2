@@ -129,8 +129,8 @@ trap 'rm -rf "$tmp_dir"; cleanup' EXIT INT TERM
 # As tabelas sao stubs com as colunas que as RPCs usam — e, de proposito, team_conversation_members
 # NAO tem a coluna `role` (o contrato do banco e so `member_role`).
 cat > "$tmp_dir/pre.sql" <<'SQL'
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end $guard$;
-do $guard$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end $guard$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon NOLOGIN; end if; end \$guard\$;
+do \$guard\$ begin if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated NOLOGIN; end if; end \$guard\$;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 
 CREATE SCHEMA auth;
