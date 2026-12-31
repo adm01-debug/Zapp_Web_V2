@@ -10,11 +10,11 @@ export function useCatalogQuickSearch() {
     if (query.length < 2) return [];
     try {
       const { data, error } = await supabase.functions.invoke('promogifts-catalog', {
-        body: { action: 'list_products', search: query, limit: 8, compact: true },
+        body: { action: 'list_products', params: { search: query, limit: 8, compact: true } },
       });
-      if (error || !data?.products) return [];
+      if (error || !Array.isArray(data?.data)) return [];
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return (data.products as any[]).map((p: any) => ({
+      return (data.data as any[]).map((p: any) => ({
         id: 'catalog-' + String(p.id),
         title: String(p.name),
         description: [

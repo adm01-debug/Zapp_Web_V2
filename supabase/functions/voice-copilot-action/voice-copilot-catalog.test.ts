@@ -116,7 +116,7 @@ Deno.test("search_catalog_products envia à edge do catálogo os mesmos parâmet
     assertEquals(calls[0].init.method, "POST", "método");
     assertEqualsJson(
       JSON.parse(String(calls[0].init.body)),
-      { action: "list_products", search: "caneta", limit: 8, compact: true },
+      { action: "list_products", params: { search: "caneta", limit: 8, compact: true } },
       "corpo enviado ao catálogo",
     );
 
@@ -195,7 +195,7 @@ Deno.test("searchCatalogProducts limita o tamanho da busca", async () => {
       authHeader: "Bearer jwt-do-chamador",
       fetchImpl: fakeFetch(calls, jsonResponse({ data: [], meta: { total: 0 } })),
     });
-    const enviado = JSON.parse(String(calls[0].init.body)) as { search: string };
-    assertEquals(enviado.search.length, 200, "busca truncada em 200 chars");
+    const enviado = JSON.parse(String(calls[0].init.body)) as { params: { search: string } };
+    assertEquals(enviado.params.search.length, 200, "busca truncada em 200 chars");
   });
 });

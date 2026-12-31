@@ -57,9 +57,7 @@ export async function searchCatalogProducts(
     },
     body: JSON.stringify({
       action: "list_products",
-      search,
-      limit: CATALOG_SEARCH_LIMIT,
-      compact: true,
+      params: { search, limit: CATALOG_SEARCH_LIMIT, compact: true },
     }),
   });
 

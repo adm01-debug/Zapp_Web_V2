@@ -1142,7 +1142,7 @@
     {
       "path": "supabase/functions/voice-copilot-action/index.ts",
       "bytes": 19497,
-      "sha256": "39b0475e1f58322cde46a3300ec24382e79631918236b46ee55570ce2a004413"
+      "sha256": "4bba4582fe0c7a55366de661d3ebfc44de1d6831b8c2306bf1f622f83ddf2c60"
     },
     {
       "path": "supabase/functions/webauthn/index.ts",
@@ -3601,7 +3601,7 @@
       "name": "voice-copilot-action",
       "entrypoint": "supabase/functions/voice-copilot-action/index.ts",
       "verify_jwt": true,
-      "source_sha256": "4cbc7504a0813a1ee35c05a042ea9b25d57e78b2fa07172afbebc08ff8c5664a",
+      "source_sha256": "4ba568a6d88120826145ccb89311f11cbc5284365acc4ba20a2ec261e0a86bd0",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3724,5 +3724,5 @@
       ]
     }
   ],
-  "manifest_sha256": "9222f1cca3827c83f14221464eb4d18160175a5e92b1b1a6506e5df8dbe89459"
+  "manifest_sha256": "57f3bcdad4f604c5b34b363b289a9291c1451e7bf99ad965073b274230e6a2d6"
 }
