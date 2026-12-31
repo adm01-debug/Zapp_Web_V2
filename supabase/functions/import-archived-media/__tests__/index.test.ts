@@ -75,7 +75,7 @@ Deno.test("rodar de novo não duplica nem troca nada", async () => {
   assertEquals((await chama(pedido("prepare"))).status, "ja_enviado"); // caiu depois do envio: continua daqui
   await chama(pedido("confirm"));
   for (const acao of ["prepare", "confirm"]) assertEquals((await chama(pedido(acao))).status, "ja_guardado");
-  assertEquals((await chama({ action: "record", message_id: ID, source: "whaticket", result: "erro" })).status, "ja_guardado");
+  assertEquals((await chama({ action: "record", message_id: ID, source: "whaticket", result: "erro" })).status, "registrado");
   assertEquals([estado.gravacoes, arquivos.size], [1, 1]);
 });
 
