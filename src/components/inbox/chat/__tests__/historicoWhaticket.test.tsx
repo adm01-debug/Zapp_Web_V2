@@ -182,6 +182,12 @@ describe('o que veio de outras fontes', () => {
     expect(screen.getByText('Mídia de visualização única')).toBeInTheDocument();
   });
 
+  it('em grupo, diz quem falou', () => {
+    render(<HistoricoBubble message={hist('m', 0, { dados: { fonte: 'zappweb', participante: 'Bruno' } })} mostrarNome contactName="Grupo Logística" registerRef={() => {}} />);
+    expect(screen.getByText('Bruno')).toBeInTheDocument();
+    expect(screen.queryByText('Grupo Logística')).toBeNull();
+  });
+
   it('sem complemento, nada muda', () => {
     abrir({});
     expect(screen.queryByTestId('historico-citada')).toBeNull();

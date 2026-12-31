@@ -49,7 +49,7 @@ export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery
       <div className="max-w-[68%] space-y-0.5">
         {mostrarNome && (
           <span className={cn('mx-1 block text-2xs font-semibold text-muted-foreground', isSent && 'text-right')}>
-            {isSent ? h.atendente : contactName || 'Contato'}
+            {isSent ? h.atendente : h.participante ?? (contactName || 'Contato')}
           </span>
         )}
         <div

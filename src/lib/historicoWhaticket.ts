@@ -40,6 +40,8 @@ export interface HistoricoInfo {
   /** Mensagem que esta respondia, recuperada de outra fonte. */
   citada: { id: string | null; texto: string; daEquipe: boolean } | null;
   reacoes: Array<{ emoji: string; daEquipe: boolean }>;
+  /** Em grupo, quem falou: nome ou telefone. */
+  participante: string | null;
   /** Sistema de onde a mensagem veio, para o rótulo. */
   origem: string;
 }
@@ -88,7 +90,7 @@ export function mapHistoricoRow(row: HistoricoRow, contactId: string): Message {
   const local = row.tipo === 'location' && typeof latitude === 'number' && typeof longitude === 'number' ? { latitude, longitude } : null;
   const extra = (row.dados?.complemento ?? {}) as Complemento;
   const digitado = contatosCompartilhados(row.dados) ?? (MARCADOR.test(row.conteudo) ? null : row.conteudo);
-  const recuperada = !!extra.texto || (row.tipo === 'indisponivel' && !!row.arquivo_caminho);
+  const recuperada = !!extra.texto || (!!row.aviso && !!row.arquivo_caminho);
   const faltaEnviar = !!row.arquivo_mimetype && !row.arquivo_caminho;
   return {
     id: row.id,
@@ -112,6 +114,7 @@ export function mapHistoricoRow(row: HistoricoRow, contactId: string): Message {
       bytes: row.arquivo_bytes,
       citada: extra.citada_texto ? { id: extra.citada_id ?? null, texto: extra.citada_texto, daEquipe: extra.citada_autor === 'atendente' } : null,
       reacoes: (extra.reacoes ?? []).map((r) => ({ emoji: r.emoji, daEquipe: r.equipe })),
+      participante: typeof row.dados?.participante === 'string' ? row.dados.participante : null,
       origem: ORIGEM[String(row.dados?.fonte)] ?? 'WhaTicket',
     },
   };
