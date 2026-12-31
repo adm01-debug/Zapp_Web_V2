@@ -16,6 +16,7 @@ import {
   type MediaEgressPolicy,
 } from "../_shared/media-egress.ts";
 import { evoFetch, extractBase64Media } from "../_shared/evolution-send.ts";
+import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { documentContentType, isValidMediaBytes } from "../_shared/evolution-media.ts";
 
 /**
@@ -313,10 +314,13 @@ async function getBase64Fallback(
 ): Promise<string | null> {
   try {
     const baseUrl = evolutionUrl.replace(/\/+$/, "");
+    // E20: rota de instância — sem o token da conexão a GO erra a instância.
+    const instanceToken = await resolveInstanceToken(supabase, instance);
     const resp = await evoFetch(baseUrl, evolutionKey,
       `/chat/getBase64FromMediaMessage/${instance}`,
       { message: { key: { id: externalId } }, convertToMp4: false },
-      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }));
+      (u, o) => fetch(u, { ...o, signal: AbortSignal.timeout(15000) }),
+      "POST", undefined, instanceToken ?? undefined);
 
     if (!resp.ok) {
       log.warn(`getBase64 API error for ${messageId}`, { status: resp.status });
