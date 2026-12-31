@@ -346,8 +346,8 @@
     },
     {
       "path": "supabase/functions/_shared/media-not-stored.ts",
-      "bytes": 7649,
-      "sha256": "6b5fb039dc2a70fb9a1e8492bc23253903b9382c9082272727d1d191d18e2e62"
+      "bytes": 8855,
+      "sha256": "8c2556b377651c747658571bedf9049d17cb5c91d4a8cf546180e4c6a021f24e"
     },
     {
       "path": "supabase/functions/_shared/messaging/eligibility.ts",
@@ -951,8 +951,8 @@
     },
     {
       "path": "supabase/functions/import-archived-media/index.ts",
-      "bytes": 11062,
-      "sha256": "0c68b75ab8635d28fd95ec3687804f30222e48409a0cd53da4b715df6f306a3e"
+      "bytes": 11609,
+      "sha256": "2da4c9d0aa58d97306dd540a157386bbd025347bda79979c865b66f531315f97"
     },
     {
       "path": "supabase/functions/integration-messages/index.ts",
@@ -2540,7 +2540,7 @@
       "name": "evolution-webhook",
       "entrypoint": "supabase/functions/evolution-webhook/index.ts",
       "verify_jwt": false,
-      "source_sha256": "17e1e43b22fe58e225c67e08dc8476b8b43ed1c241ad826f6389b85b9a2707e1",
+      "source_sha256": "b9ec5d0fb9218fc1c3f936ea85be345ff9c91d0638cdbcfdb0fc3b79c6943ec9",
       "source_files": [
         "supabase/functions/_shared/ai-feature-flags.ts",
         "supabase/functions/_shared/ai-jobs.ts",
@@ -2879,7 +2879,7 @@
       "name": "import-archived-media",
       "entrypoint": "supabase/functions/import-archived-media/index.ts",
       "verify_jwt": false,
-      "source_sha256": "82344a5d4eef91b275b225877c9749ee49bbc2da45d927515bb04fc92717fb7a",
+      "source_sha256": "e0e726a2303330397563fc9dbb3d41f761245458a3b58ff90a26408fe52e5059",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3220,7 +3220,7 @@
       "name": "recover-message-media",
       "entrypoint": "supabase/functions/recover-message-media/index.ts",
       "verify_jwt": true,
-      "source_sha256": "0e3d6b7b00819f62eebecd7a30477e444c3e611c521dbf1d4cc65790f39367cb",
+      "source_sha256": "7df7dc73deab669c38ce4cc9bbf3676cdb9f2f8703fda619f7a5012cbd388c61",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3759,5 +3759,5 @@
       ]
     }
   ],
-  "manifest_sha256": "d0910429b77501e0274eb0101c0dea2d86c736470a346ebd1e92e23f84525675"
+  "manifest_sha256": "55959f5ed8a92660dc2d49c3ccc7cedf60ae544d5b39ef9c7bba58998cc33c26"
 }
