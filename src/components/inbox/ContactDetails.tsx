@@ -16,6 +16,7 @@ import { ConversationMemorySection } from './contact-details/ConversationMemoryS
 import { AtendimentoSection } from './contact-details/AtendimentoSection';
 import { SlaTimelineSection } from './contact-details/SlaTimelineSection';
 import { ContactCustomFieldsSection } from './contact-details/ContactCustomFieldsSection';
+import { KnowledgeBaseSearchPanel } from './contact-details/KnowledgeBaseSearchPanel';
 import { useContactEnrichedData } from '@/hooks/crm/useContactEnrichedData';
 import { useConversationActions } from '@/hooks/chat/useConversationActions';
 import { useContactQuickActions } from '@/hooks/inbox/useContactQuickActions';
@@ -173,6 +174,9 @@ export function ContactDetails({ conversation, onClose }: ContactDetailsProps) {
             {/* Campos personalizados: tabela e hook já existiam, faltava a tela de edição.
                 Recolhida por padrão: a leitura só acontece quando a seção abre. */}
             <ContactCustomFieldsSection contactId={contact.id} index={9} />
+            {/* Base de Conhecimento no painel do contato (backup Hermes, issue #299 peça 7):
+                recolhida por padrão; "Inserir no texto" entrega o artigo ao rascunho do compositor. */}
+            <KnowledgeBaseSearchPanel contactId={contact.id} />
           </Accordion>
         </div>
       </div>

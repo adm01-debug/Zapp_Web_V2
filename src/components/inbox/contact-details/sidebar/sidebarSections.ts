@@ -39,8 +39,13 @@
  * a tabela `contact_custom_fields` e o hook `useContactCustomFields` já existiam e
  * faltava a tela de edição. Valor conhecido a mais, chave de storage intacta, e FORA
  * de DEFAULT_OPEN_SECTIONS — a leitura dos campos só roda ao abrir.
+ *
+ * `knowledge` (Base de Conhecimento no painel do contato, backup Hermes de 30/12,
+ * issue #299): consulta os artigos publicados pela mesma RPC da aba IA e leva o
+ * trecho ao rascunho do compositor. Valor conhecido a mais, chave de storage
+ * intacta, e FORA de DEFAULT_OPEN_SECTIONS — a busca só roda ao abrir.
  */
-export const SIDEBAR_SECTIONS = ['professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos'] as const;
+export const SIDEBAR_SECTIONS = ['professional', 'personal', 'singu', 'intelligence', 'delivery', 'memoria', 'atendimento', 'crm360', 'sla-timeline', 'campos', 'knowledge'] as const;
 export type SidebarSectionValue = (typeof SIDEBAR_SECTIONS)[number];
 
 export const DEFAULT_OPEN_SECTIONS: SidebarSectionValue[] = ['professional', 'personal', 'singu', 'intelligence', 'delivery'];

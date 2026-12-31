@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, lazy, Suspense, useReducer, useCallback, useMemo, startTransition } from 'react';
+import { assinarInsercaoComposer, consumirInsercaoComposer } from '@/lib/composerInsert';
 import { log } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { lerPerfilDaSessao } from '@/lib/sessaoDoUsuario';
@@ -332,6 +333,19 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
     handlers.inputRef.current?.focus();
     onDraftConsumed?.();
   }, [pendingDraft, onDraftConsumed, handlers, substituirRascunho]);
+
+  // "Inserir no texto" da Base de Conhecimento (painel do contato): o pedido
+  // chega pela ponte composerInsert e vale só para o contato desta conversa.
+  useEffect(() => {
+    const aplicar = () => {
+      const texto = consumirInsercaoComposer(conversation.contact.id);
+      if (!texto) return;
+      substituirRascunho(texto);
+      handlers.inputRef.current?.focus();
+    };
+    aplicar();
+    return assinarInsercaoComposer(aplicar);
+  }, [conversation.contact.id, substituirRascunho, handlers.inputRef]);
 
   const canGenerateSummary = messages.length >= 10;
 
