@@ -30,6 +30,10 @@ const h = vi.hoisted(() => ({
   /** Linhas devolvidas pelo DELETE ... select('id') — vazio = nada foi apagado. */
   deleteRows: [] as Array<{ id: string }>,
   deleteCalls: [] as string[],
+  /** Linhas devolvidas pelo UPDATE (arquivamento) — vazio = nada foi arquivado. */
+  updateRows: [] as Array<{ id: string }>,
+  updateCalls: [] as string[],
+  patches: [] as Array<Record<string, unknown>>,
   /** Simula o banco mudando entre o DELETE e o refetch seguinte. */
   onDelete: null as (() => void) | null,
 }));
@@ -48,6 +52,12 @@ vi.mock('@/integrations/supabase/client', () => {
       q._op = 'delete';
       return q;
     });
+    // Excluir virou ARQUIVAR: o UPDATE em deleted_at devolve as linhas afetadas.
+    q.update = vi.fn((patch: Record<string, unknown>) => {
+      q._op = 'update';
+      h.patches.push(patch);
+      return q;
+    });
     q.eq = vi.fn((col: string, val: unknown) => {
       (q._filters as Record<string, unknown>)[col] = val;
       return q;
@@ -56,11 +66,16 @@ vi.mock('@/integrations/supabase/client', () => {
     q.limit = vi.fn(() => q);
     q.range = vi.fn(() => q);
     q.in = vi.fn(() => q);
+    q.is = vi.fn(() => q);
     q.insert = vi.fn(() => q);
     // A consulta é "thenable": o componente faz `await supabase.from(...)....`.
     q.then = (onOk: (v: unknown) => unknown, onErr?: (e: unknown) => unknown) => {
       let result: unknown;
-      if (q._op === 'delete') {
+      if (q._op === 'update') {
+        h.updateCalls.push(String((q._filters as Record<string, unknown>).id));
+        result = { data: h.updateRows, error: null };
+        h.onDelete?.();
+      } else if (q._op === 'delete') {
         h.deleteCalls.push(String((q._filters as Record<string, unknown>).id));
         result = { data: h.deleteRows, error: null };
         h.onDelete?.();
@@ -122,6 +137,9 @@ beforeEach(() => {
   ];
   h.deleteRows = [];
   h.deleteCalls = [];
+  h.updateRows = [];
+  h.updateCalls = [];
+  h.patches = [];
   h.onDelete = null;
 });
 
@@ -148,22 +166,22 @@ describe('ContactNotes · excluir nota (R2-AUTH-026)', () => {
   });
 
   it('nota própria: confirma a linha apagada antes de tirar da lista e anuncia sucesso', async () => {
-    h.deleteRows = [{ id: 'nota-minha' }];
+    h.updateRows = [{ id: 'nota-minha' }];
     await abrir();
 
     fireEvent.click(within(cartao('Minha nota')).getByRole('button', { name: 'Excluir nota' }));
 
     await waitFor(() => expect(screen.queryByText('Minha nota')).not.toBeInTheDocument());
-    expect(h.deleteCalls).toEqual(['nota-minha']);
+    expect(h.updateCalls).toEqual(['nota-minha']);
     expect(toastSuccess).toHaveBeenCalledWith('Nota excluída');
     expect(toastError).not.toHaveBeenCalled();
     // A nota do colega continua na lista.
     expect(screen.getByText('Nota do colega')).toBeInTheDocument();
   });
 
-  it('DELETE sem linha apagada (RLS preserva a nota): a nota NÃO some da tela e o erro é explícito', async () => {
-    // RLS filtra a linha: o DELETE volta sem erro e sem representação.
-    h.deleteRows = [];
+  it('UPDATE sem linha arquivada (RLS preserva a nota): a nota NÃO some da tela e o erro é explícito', async () => {
+    // RLS filtra a linha: o UPDATE volta sem erro e sem representação.
+    h.updateRows = [];
     await abrir();
 
     fireEvent.click(within(cartao('Minha nota')).getByRole('button', { name: 'Excluir nota' }));
@@ -176,7 +194,7 @@ describe('ContactNotes · excluir nota (R2-AUTH-026)', () => {
   });
 
   it('nota que já não existe: sai da lista pela releitura do banco, não por conta própria, e o erro é anunciado', async () => {
-    h.deleteRows = [];
+    h.updateRows = [];
     // Entre o clique e a releitura a nota some do banco (excluída em outra sessão).
     h.onDelete = () => {
       h.notes = [NOTA_COLEGA];

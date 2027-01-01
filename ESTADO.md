@@ -41,7 +41,7 @@ partir do código e falha quando:
 | `ai-deadline-calculator` | A | `src/hooks/copilot/useDeadlineCalculator.ts:86` |
 | `ai-enhance-message` | A | `src/components/inbox/chat/AIEnhanceButton.tsx:63` · `src/components/inbox/chat/AIRewriteButton.tsx:56` · `supabase/functions/assistant-gateway/index.ts:49` |
 | `ai-jobs-worker` | C | `supabase/migrations/20261002371230_ia045_ia046_ai_jobs_durabilidade_e_estados.sql:533` |
-| `ai-kb-ingest` | A | `src/hooks/integrations/useKnowledgeBase.ts:150` · `src/hooks/integrations/useKnowledgeBase.ts:232` |
+| `ai-kb-ingest` | A | `src/hooks/integrations/useKnowledgeBase.ts:124` · `src/hooks/integrations/useKnowledgeBase.ts:217` |
 | `ai-lead-temperature` | A | `src/hooks/copilot/useLeadThermometer.ts:65` |
 | `ai-loss-risk` | A | `src/hooks/copilot/useLossRiskDetector.ts:98` |
 | `ai-multimodal-analysis` | A | `src/hooks/copilot/useImageAnalysis.ts:47` |
@@ -60,7 +60,7 @@ partir do código e falha quando:
 | `batch-fetch-avatars` | A | `src/hooks/chat/useNewConversation.ts:159` · `src/hooks/chat/useNewConversation.ts:167` · `src/hooks/inbox/useInboxBulkActions.ts:323` · `supabase/migrations/20260828200100_cron_avatars_refresh_hourly.sql:11` · `supabase/migrations/20260902000200_fix_cron_avatars_refresh_key.sql:10` · `supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:74` · `supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:130` · `supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:161` · `supabase/config.toml:26` |
 | `chatbot-l1` | A | `src/components/settings/ChatbotL1Config.tsx:248` · `supabase/functions/_shared/evolution-webhook-messages.ts:653` |
 | `classify-audio-meme` | A | `src/components/settings/media-library/AIGenerateDialog.tsx:59` · `src/hooks/communication/useAudioMemes.ts:250` |
-| `classify-emoji` | A | `src/hooks/integrations/useCustomEmojis.ts:142` |
+| `classify-emoji` | A | `src/hooks/integrations/useCustomEmojis.ts:146` |
 | `classify-sticker` | A | `src/components/inbox/chat/MessageBubble.tsx:341` · `src/hooks/sticker-picker/useStickerPicker.ts:148` · `supabase/functions/_shared/evolution-webhook-messages.ts:1693` |
 | `cleanup-rate-limit-logs` | A | `src/hooks/security/useLimpezaSeguranca.ts:67` |
 | `connection-health-check` | A | `src/components/connections/ConnectionsView.tsx:136` · `src/components/diagnostics/ConnectionHealthPanel.tsx:116` · `src/components/monitoring/hooks/useMonitoringActions.ts:18` · `supabase/migrations/20260924100800_schedule_connection_health_check_cron.sql:16` · `supabase/migrations/20260930250000_reschedule_cron_secrets_l5.sql:56` · `supabase/migrations/20260930390000_endurece_l5_contrato_e_jobs.sql:87` · `supabase/migrations/20260930430000_cron_sem_dml_direto_v2.sql:116` · `supabase/config.toml:23` |
@@ -95,7 +95,7 @@ partir do código e falha quando:
 | `gmail-cron-sync` | C | `supabase/migrations/20260829110000_gmail_incremental_sync_cron.sql:18` · `supabase/config.toml:17` |
 | `gmail-oauth` | A | `src/hooks/integrations/useGmailOAuth.ts:79` |
 | `gmail-send` | A | `src/hooks/integrations/useGmail.ts:496` · `src/hooks/integrations/useGmail.ts:505` · `src/hooks/integrations/useGmail.ts:514` |
-| `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:135` · `src/hooks/integrations/useGmailLabels.ts:183` · `src/hooks/integrations/useGmailLabels.ts:224` |
+| `gmail-sync` | A | `src/hooks/integrations/useGmailLabels.ts:127` · `src/hooks/integrations/useGmailLabels.ts:175` · `src/hooks/integrations/useGmailLabels.ts:216` |
 | `gmail-webhook` | A | `src/components/admin/GmailWebhookMonitor.tsx:230` · `supabase/config.toml:14` |
 | `health` | A | `src/hooks/admin/useSaudeSistema.ts:122` |
 | `integration-messages` | D | `supabase/config.toml:29` |
