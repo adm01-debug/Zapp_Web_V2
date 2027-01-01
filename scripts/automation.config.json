@@ -11683,6 +11683,36 @@
         "manual"
       ],
       "reason": "compara o histórico gravado com a cópia local, mensagem por mensagem; só leitura, sob demanda"
+    },
+    {
+      "id": "aviso-sistema-chat-interno",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/aviso-sistema-chat-interno.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-excluir-vira-arquivar",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/excluir-vira-arquivar.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

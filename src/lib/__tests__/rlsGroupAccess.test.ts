@@ -113,7 +113,7 @@ describe('RLS real: whatsapp_connections (schema resolvido das migrations)', () 
     }
   });
 
-  it('INSERT/UPDATE exigem admin ou supervisor; DELETE nao existe mais', () => {
+  it('INSERT/UPDATE exigem admin ou supervisor; DELETE nao existe para ninguem', () => {
     // FOR ALL cobre os quatro comandos: cada comando de escrita precisa de
     // ao menos uma policy cobridora, toda ela com predicado de admin.
     for (const comando of ['INSERT', 'UPDATE'] as ComandoRls[]) {
@@ -122,11 +122,12 @@ describe('RLS real: whatsapp_connections (schema resolvido das migrations)', () 
         `${comando} sem cobertura admin/supervisor`,
       ).toBe(true);
     }
-    // ZAPP-15: a conexao deixou de ser apagada. Desativar e arquivar
-    // (`removed_at`). As policies de DELETE ficam so com `USING (false)` e o
-    // privilegio e revogado: nenhum DELETE passa.
-    const deletes = policies.filter((p) => cobreComando(p, 'DELETE'));
-    for (const p of deletes) {
+    // Audit ZAPP-15: excluir a conexao virou DESATIVAR (`removed_at`). O DELETE
+    // fisico e fechado para todo mundo — inclusive admin — pelo privilegio
+    // revogado e pelas policies recriadas com `USING (false)`.
+    const deletePolicies = policies.filter((p) => cobreComando(p, 'DELETE'));
+    expect(deletePolicies.length, 'DELETE sem policy: o privilegio ficaria so com o GRANT').toBeGreaterThan(0);
+    for (const p of deletePolicies) {
       expect(p.roles.includes('authenticated'), `DELETE de ${p.name}`).toBe(true);
       expect((p.using ?? '').replace(/[\s()]/g, ''),
         `DELETE de ${p.name} deixa passar`).toBe('false');

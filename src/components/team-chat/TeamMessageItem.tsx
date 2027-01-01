@@ -13,6 +13,8 @@ import { MarkdownPreview } from '@/components/inbox/chat/MarkdownPreview';
 import { TeamMessage, TeamConversationType } from '@/hooks/team-chat/teamChatTypes';
 import { formatTime, formatDateSep, MediaContent, MediaTypeIcon } from './teamChatParts';
 import { TeamReactionBar, TeamQuickReactionBarWrapper } from './TeamMessageReactionsWrapper';
+import { TeamSystemNoticeItem } from './TeamSystemNoticeItem';
+import { isSystemNotice } from '@/hooks/team-chat/systemNotice';
 import type { ReactionGroup } from '@/components/ui/message-reactions';
 import { MessageStatus } from '@/components/inbox/MessageStatus';
 import { normalizeTeamMessageStatus } from '@/hooks/team-chat/teamMessageStatus';
@@ -77,6 +79,8 @@ export const TeamMessageItem = memo(function TeamMessageItem({
     : displayStatus
       ? TICK_LABEL[displayStatus]
       : null;
+
+  if (isSystemNotice(msg)) return <TeamSystemNoticeItem msg={msg} showDate={showDate} />;
 
   return (
     <>
@@ -273,7 +277,7 @@ export const TeamMessageItem = memo(function TeamMessageItem({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir mensagem?</AlertDialogTitle>
             <AlertDialogDescription>
-              No lugar dela aparece "Mensagem apagada" para todos. O original fica guardado e só o administrador vê.
+              Esta ação não pode ser desfeita. A mensagem será removida permanentemente.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
