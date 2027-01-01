@@ -598,10 +598,7 @@ BEGIN
         CONTINUE;
       END IF;
 
-      SELECT EXISTS (
-        SELECT 1 FROM information_schema.columns
-         WHERE table_schema = 'public' AND table_name = v_row.tabela AND column_name = 'id'
-      ) INTO v_has_id;
+      v_has_id := v_row.tabela IN ('copilot_feedback', 'copilot_sessions');
 
       IF v_has_id THEN
         BEGIN
@@ -929,7 +926,7 @@ BEGIN
       FOR v_linha IN
         EXECUTE format(
           CASE WHEN v_relation.has_id
-            THEN 'SELECT to_jsonb(t) FROM public.%I t WHERE t.%I = ANY($1)'
+            THEN 'SELECT jsonb_build_object(''tid'', t.id::text, ''dados'', to_jsonb(t)) FROM public.%I t WHERE t.%I = ANY($1)'
             ELSE 'SELECT jsonb_build_object(''tid'', t.ctid::text, ''dados'', to_jsonb(t)) FROM public.%I t WHERE t.%I = ANY($1)'
           END,
           v_relation.table_name, v_relation.column_name
@@ -939,9 +936,9 @@ BEGIN
           INSERT INTO public.contact_archival_manifest
             (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
           VALUES (p_primary_id, 'mesclagem',
-                  (v_linha ->> v_relation.column_name)::uuid,
-                  v_relation.table_name, v_linha ->> 'id', v_relation.column_name,
-                  'reatribuido_para', v_linha);
+                  (v_linha -> 'dados' ->> v_relation.column_name)::uuid,
+                  v_relation.table_name, v_linha ->> 'tid', v_relation.column_name,
+                  'reatribuido_para', v_linha -> 'dados');
         ELSE
           -- Tabela sem coluna id propria (PK composta): a linha e identificada
           -- pelas demais colunas da chave primaria, guardadas em linha_ref.
