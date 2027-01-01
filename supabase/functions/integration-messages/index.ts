@@ -10,7 +10,7 @@
  * Regra de negocio (dono, 14/12/2026): mensagens aos colaboradores da Promo
  * Brindes saem pelo Zapp, tanto para o contato individual quanto para grupo de
  * trabalho. Por isso `number` aceita telefone (E.164 sem `+`) OU o JID de grupo
- * do WhatsApp `<digitos>@g.us` - a Evolution entrega no grupo sem conversao.
+ * do WhatsApp `<digitos>[at]g.us` - a Evolution entrega no grupo sem conversao.
  *
  * Caminhos servidos (sufixo do path, o resto e do Supabase):
  *   POST /messages/send-text
@@ -34,11 +34,9 @@
  * Autenticacao: Authorization Bearer da chave do consumidor ou da chave estatica,
  * comparadas em tempo constante. Sem o secret a edge responde 401 - nunca abre por
  * falta de configuracao.
- *
+ */
 
 import { createHash, timingSafeEqual } from "node:crypto";
-import { createClient } from "npm:@supabase/supabase-js@2.87.1";
-import { createHash } from "node:crypto";
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { parseOrReject, withContractHeaders } from "../_shared/contract-kit.ts";
 import { getContractVersion } from "../_shared/contracts.ts";
@@ -48,7 +46,7 @@ import {
 } from "../_shared/request-contracts.ts";
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
-import { requireEnv } from "../_shared/validation.ts";
+import { handleCors, jsonResponse, requireEnv } from "../_shared/validation.ts";
 
 
 /** Codigos estaveis do contrato - o cliente mapeia codigo -> acao. */
@@ -146,13 +144,13 @@ function bearerFrom(req: Request): string {
   return match ? match[1].trim() : "";
 }
 
+export type DestinationKind = "contact" | "group";
+
 /**
  * Aceita telefone (10-15 digitos, como a Evolution) ou JID de grupo do
  * WhatsApp. Grupo e o caso das mensagens para a equipe: o JID e entregue
- * direto, sem normalizar para digitos - normalizar destruiria o `@g.us`.
+ * direto, sem normalizar para digitos - normalizar destruiria o sufixo de grupo.
  */
-export type DestinationKind = "contact" | "group";
-
 export function parseDestination(
   raw: unknown,
 ): { kind: DestinationKind; to: string } | null {
@@ -166,13 +164,12 @@ export function parseDestination(
   return { kind: "contact", to: digits };
 }
 
-
 function fail(
   code: IntegrationErrorCode,
   status: number,
   req: Request,
 ): Response {
-  return responder(
+  return jsonResponse(
     {
       error: {
         code,
@@ -182,19 +179,6 @@ function fail(
     status,
     req,
   );
-}
-
-function responder(
-  body: unknown,
-  status: number,
-  req: Request,
-): Response {
-  const headers = new Headers({
-    "content-type": "application/json",
-    "cache-control": "no-store",
-  });
-  for (const [k, v] of withContractHeaders(req).entries()) headers.set(k, v);
-  return new Response(JSON.stringify(body), { status, headers });
 }
 
 /** Vencimento: o cliente manda `expires_at`; alerta vencido nao se entrega. */
@@ -298,13 +282,10 @@ export interface Consumidor {
  */
 /** Chave do consumidor conferida em sha256, em tempo constante. */
 function mesmaChave(row: ProjectKeyRow, recebida: string): boolean {
-  const enviada = sha256(recebida);
-  return sameSecret(enviada, row.api_key_hash.toLowerCase());
-}
-
-function sha256(valor: string): string {
-  const hash = createHash("sha256").update(valor, "utf8").digest("hex");
-  return hash;
+  const enviada = createHash("sha256").update(recebida, "utf8").digest();
+  const guardada = Buffer.from(row.api_key_hash.toLowerCase(), "hex");
+  if (guardada.length !== enviada.length) return false;
+  return timingSafeEqual(enviada, guardada);
 }
 
 export function identificarConsumidor(
@@ -448,7 +429,7 @@ async function handleSendText(
   if (consumidor.project && requestId) {
     const anterior = await consultarEnvio(deps, consumidor.project, requestId);
     if (anterior) {
-      return responder(
+      return jsonResponse(
         {
           message_id: anterior.provider_message_id ?? anterior.message_id ?? "",
           status: "queued",
@@ -498,7 +479,7 @@ async function handleSendText(
       provider_message_id: messageId ?? null,
     });
   }
-  return responder(
+  return jsonResponse(
     { message_id: messageId ?? "", status: "queued", idempotent: false },
     202,
     req,
@@ -537,7 +518,7 @@ async function handleSendMedia(
   if (consumidor.project && requestId) {
     const anterior = await consultarEnvio(deps, consumidor.project, requestId);
     if (anterior) {
-      return responder(
+      return jsonResponse(
         {
           message_id: anterior.provider_message_id ?? anterior.message_id ?? "",
           status: "queued",
@@ -590,7 +571,7 @@ async function handleSendMedia(
       provider_message_id: messageId ?? null,
     });
   }
-  return responder(
+  return jsonResponse(
     { message_id: messageId ?? "", status: "queued", idempotent: false },
     202,
     req,
@@ -650,7 +631,7 @@ async function handleStatus(
   }
   const linhas = (Array.isArray(data) ? data : (data ? [data] : [])) as StatusLinha[];
   if (linhas.length === 0) return fail("not_found", 404, req);
-  return responder(
+  return jsonResponse(
     { mensagens: linhas, consumidor: consumidor.project },
     200,
     req,
@@ -666,7 +647,7 @@ async function handleHealth(req: Request, deps: EdgeDeps): Promise<Response> {
     : connection?.status
     ? "connecting"
     : "disconnected";
-  return responder(
+  return jsonResponse(
     { connection: state, pending: 0, provider: "evolution" },
     200,
     req,
@@ -677,17 +658,8 @@ export async function handleIntegrationMessagesRequest(
   req: Request,
   deps: EdgeDeps,
 ): Promise<Response> {
-  if (req.method === "OPTIONS") {
-    return new Response(null, {
-      status: 204,
-      headers: {
-        "access-control-allow-origin": "*",
-        "access-control-allow-headers":
-          "authorization, content-type, x-client-info, apikey",
-        "access-control-allow-methods": "GET, POST, OPTIONS",
-      },
-    });
-  }
+  const cors = handleCors(req);
+  if (cors) return cors;
 
   const received = bearerFrom(req);
   if (!received) return fail("unauthorized", 401, req);
@@ -710,7 +682,7 @@ export async function handleIntegrationMessagesRequest(
     return await handleStatus(req, deps, consumidor);
   }
 
-  return responder(
+  return jsonResponse(
     { error: { code: "not_found", message: "Rota nao encontrada." } },
     404,
     req,
@@ -737,7 +709,7 @@ if (import.meta.main) {
   Deno.serve(async (req) => {
     const deps = depsFromEnv(req);
     if (!deps.evolutionUrl || !deps.evolutionKey) {
-      return responder(
+      return jsonResponse(
         {
           error: {
             code: "instance_unavailable",
