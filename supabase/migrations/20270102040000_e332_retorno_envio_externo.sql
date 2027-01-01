@@ -38,6 +38,8 @@ create table if not exists public.integration_message_log (
   destination_kind    text not null,
   message_kind        text not null default 'text',
   connection_ref      text,
+  -- `whatsapp_connections.id` (nao vai para lugar nenhum: so correlaciona com messages).
+  connection_id       uuid,
   instance_id         text,
   message_id          uuid,
   provider_message_id text,
@@ -151,8 +153,13 @@ begin
     from public.integration_message_log l
    where l.provider_message_id = new.external_id
      and l.project is not null
-     and (l.instance_id is null or new.whatsapp_connection_id::text is null
-          or l.instance_id = new.whatsapp_connection_id::text)
+     and (l.instance_id is null
+          or new.whatsapp_connection_id is null
+          or exists (
+            select 1 from public.whatsapp_connections c
+             where c.id = new.whatsapp_connection_id
+               and c.instance_id = l.instance_id
+          ))
    order by l.created_at desc
    limit 1;
 

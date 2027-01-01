@@ -83,6 +83,7 @@ const MAX_CAPTION = 1024;
 const GROUP_JID = /^\d{10,25}@g\.us$/;
 
 export interface ConnectionRow {
+  id?: string | null;
   instance_id: string | null;
   status: string | null;
 }
@@ -217,7 +218,7 @@ async function resolveConnection(
   requested: unknown,
 ): Promise<ConnectionRow | null> {
   const query = client.from("whatsapp_connections").select(
-    "instance_id, status",
+    "id, instance_id, status",
   );
   try {
     if (typeof requested === "string" && requested.trim()) {
@@ -304,9 +305,11 @@ export function identificarConsumidor(
 export function chavesDeConsumidor(rows: unknown): ProjectKeyRow[] {
   if (!Array.isArray(rows)) return [];
   const saida: ProjectKeyRow[] = [];
-  for (const r of rows as Record<string, unknown>[]) {
-    const project = typeof r.project === "string" ? r.project.trim().toLowerCase() : "";
-    const hash = typeof r.api_key_hash === "string" ? r.api_key_hash.trim() : "";
+  for (const r of rows as unknown[]) {
+    if (r === null || typeof r !== "object") continue;
+    const linha = r as Record<string, unknown>;
+    const project = typeof linha.project === "string" ? linha.project.trim().toLowerCase() : "";
+    const hash = typeof linha.api_key_hash === "string" ? linha.api_key_hash.trim() : "";
     if (/^[a-z0-9][a-z0-9_-]{1,39}$/.test(project) && /^[0-9a-f]{64}$/i.test(hash)) {
       saida.push({ project, api_key_hash: hash });
     }
@@ -371,6 +374,7 @@ async function registrarPedido(
     destination_kind: DestinationKind;
     message_kind: "text" | "media";
     connection_ref: string;
+    connection_id?: string | null;
     instance_id: string | null;
     provider_message_id: string | null;
   },
@@ -382,19 +386,39 @@ async function registrarPedido(
           maybeSingle: () => PromiseLike<{ data: unknown; error: { code?: string } | null }>;
         };
       };
+      update: (r: Record<string, unknown>) => {
+        eq: (column: string, value: string) => {
+          eq: (column: string, value: string) => {
+            select: (c: string) => {
+              maybeSingle: () => PromiseLike<{ data: unknown; error: { code?: string } | null }>;
+            };
+          };
+        };
+      };
     };
   };
   try {
-    await c.from("integration_message_log").insert({
+    const linha = {
       project: consumidor.project,
       request_id: pedido.request_id,
       destination_kind: pedido.destination_kind,
       message_kind: pedido.message_kind,
       connection_ref: pedido.connection_ref,
+      connection_id: pedido.connection_id ?? null,
       instance_id: pedido.instance_id,
       provider_message_id: pedido.provider_message_id,
       status: "accepted",
-    }).select("id").maybeSingle();
+    };
+    const { error } = await c.from("integration_message_log").insert(linha).select("id").maybeSingle();
+    // Corrida de retry (dois envios com o mesmo request_id): a primeira linha fica
+    // com o estado; a segunda so completa o id do provedor se ele ainda faltar.
+    if (error && error.code === "23505" && pedido.provider_message_id && consumidor.project) {
+      await c.from("integration_message_log")
+        .update({ provider_message_id: pedido.provider_message_id })
+        .eq("project", consumidor.project ?? "")
+        .eq("request_id", pedido.request_id)
+        .select("id").maybeSingle();
+    }
   } catch {
     // registro e auditoria/consulta: o envio ja aconteceu e a resposta nao muda
   }
@@ -475,6 +499,7 @@ async function handleSendText(
       destination_kind: destination.kind,
       message_kind: "text",
       connection_ref: connection.instance_id,
+      connection_id: connection.id ?? null,
       instance_id: connection.instance_id,
       provider_message_id: messageId ?? null,
     });
@@ -567,6 +592,7 @@ async function handleSendMedia(
       destination_kind: destination.kind,
       message_kind: "media",
       connection_ref: connection.instance_id,
+      connection_id: connection.id ?? null,
       instance_id: connection.instance_id,
       provider_message_id: messageId ?? null,
     });
@@ -689,7 +715,25 @@ export async function handleIntegrationMessagesRequest(
   );
 }
 
-export function depsFromEnv(_req: Request): EdgeDeps {
+async function carregarChavesDeConsumidor(client: EdgeClient): Promise<ProjectKeyRow[]> {
+  try {
+    const c = client as unknown as {
+      from: (t: string) => {
+        select: (cols: string) => {
+          eq: (col: string, v: unknown) => PromiseLike<{ data: unknown; error: unknown }>;
+        };
+      };
+    };
+    const { data, error } = await c.from("external_project_keys")
+      .select("project, api_key_hash")
+      .eq("active", true);
+    return error ? [] : chavesDeConsumidor(data);
+  } catch {
+    return [];
+  }
+}
+
+export async function depsFromEnv(_req: Request): Promise<EdgeDeps> {
   const client = createClient(
     requireEnv("SUPABASE_URL"),
     requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
@@ -697,6 +741,7 @@ export function depsFromEnv(_req: Request): EdgeDeps {
   ) as unknown as EdgeClient;
   return {
     client,
+    projectKeys: await carregarChavesDeConsumidor(client),
     fetcher: (url, init) => fetch(url, init),
     evolutionUrl: Deno.env.get("EVOLUTION_API_URL") ?? null,
     evolutionKey: Deno.env.get("EVOLUTION_API_KEY") ?? null,
@@ -707,7 +752,7 @@ export function depsFromEnv(_req: Request): EdgeDeps {
 
 if (import.meta.main) {
   Deno.serve(async (req) => {
-    const deps = depsFromEnv(req);
+    const deps = await depsFromEnv(req);
     if (!deps.evolutionUrl || !deps.evolutionKey) {
       return jsonResponse(
         {
