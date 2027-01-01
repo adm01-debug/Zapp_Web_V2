@@ -60,7 +60,7 @@ function ExternalContact360PanelInner({ contactId }: ExternalContact360PanelProp
       </div>
 
       {data.contact && <div className="space-y-1.5"><SectionTitle icon={User}>Contato</SectionTitle><ContactDetailCard contact={data.contact} /></div>}
-      {(data.contact_phones?.length > 0 || data.contact_emails?.length > 0) && <div className="space-y-1.5"><SectionTitle icon={Phone}>Canais do Contato</SectionTitle><ContactChannels phones={data.contact_phones} emails={data.contact_emails} /></div>}
+      {(data.contact_phones?.length > 0 || data.contact_emails?.length > 0) && <div className="space-y-1.5"><SectionTitle icon={Phone}>Canais do Contato</SectionTitle><ContactChannels phones={data.contact_phones} emails={data.contact_emails} contactId={data.contact_id ?? null} /></div>}
       {data.company && <div className="space-y-1.5"><SectionTitle icon={Building}>Empresa</SectionTitle><CompanyCard company={data.company} /></div>}
       {data.customer && <div className="space-y-1.5"><SectionTitle icon={Target}>Perfil Comercial</SectionTitle><CustomerProfile customer={data.customer} /></div>}
       {data.stakeholder && <div className="space-y-1.5"><SectionTitle icon={Star}>Stakeholder</SectionTitle><StakeholderCard stakeholder={data.stakeholder} /></div>}
