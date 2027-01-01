@@ -6,12 +6,10 @@ BEGIN;
 DROP TRIGGER IF EXISTS trg_zapp_envio_eventos ON public.messages;
 
 DO $$
-DECLARE v_id integer;
 BEGIN
-  FOR v_id IN SELECT jobid FROM cron.job WHERE jobname = 'zapp-envio-eventos-despachar' LOOP
-    PERFORM cron.unschedule(v_id);
-    DELETE FROM cron.job WHERE jobid = v_id;
-  END LOOP;
+  IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'zapp-envio-eventos-despachar') THEN
+    PERFORM cron.unschedule('zapp-envio-eventos-despachar');
+  END IF;
 END
 $$;
 
