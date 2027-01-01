@@ -47,7 +47,6 @@ import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { handleCors, jsonResponse, requireEnv } from "../_shared/validation.ts";
 import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
-import { sha256Hex } from "../_shared/messaging/index.ts";
 
 /** Codigos estaveis do contrato - o cliente mapeia codigo -> acao. */
 export type IntegrationErrorCode =
@@ -62,13 +61,6 @@ export type IntegrationErrorCode =
   | "not_found"
   | "invalid_request";
 
-/** Mensagem amigavel para os codigos novos (os antigos seguem no mapa fixo). */
-const EXTRA_MESSAGES: Record<string, string> = {
-  forbidden: "A credencial nao identifica um consumidor.",
-  not_found: "Envio nao encontrado.",
-  invalid_request: "Informe request_id ou provider_message_id.",
-};
-
 /** Texto fixo por codigo: nunca carrega corpo do provedor nem destinatario. */
 export const ERROR_MESSAGES: Record<IntegrationErrorCode, string> = {
   invalid_number: "Numero invalido ou sem WhatsApp.",
@@ -79,6 +71,9 @@ export const ERROR_MESSAGES: Record<IntegrationErrorCode, string> = {
   expired: "A mensagem chegou depois do prazo de entrega.",
   rate_limited: "A conexao esta limitada no momento. Tente de novo.",
   provider_rejected: "O provedor recusou o envio da mensagem.",
+  forbidden: "A credencial nao identifica um consumidor.",
+  not_found: "Envio nao encontrado.",
+  invalid_request: "Informe request_id ou provider_message_id.",
 };
 
 const MAX_BODY_BYTES = 12 * 1024 * 1024; // 12 MB: print de trajeto cabe
@@ -177,7 +172,7 @@ function fail(
     {
       error: {
         code,
-        message: EXTRA_MESSAGES[code] ?? ERROR_MESSAGES[code],
+        message: ERROR_MESSAGES[code],
       },
     },
     status,
@@ -282,14 +277,25 @@ export interface Consumidor {
 
 /**
  * Identidade do consumidor pela chave enviada (Bearer). A chave e guardada em
- * sha256; a comparacao e em tempo constante. Nao reconhecida = `null` (a chave
- * estatica valida) ou `sem_identidade` (chave por consumidor desconhecida).
+ * sha256; a comparacao e em tempo constante. Nao reconhecida = `null`.
  */
+async function sha256Hex(valor: string): Promise<string> {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(valor));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export async function identificarConsumidor(
   recebida: string,
   deps: EdgeDeps,
-): Promise<Consumidor | "sem_identidade" | "an_anonima_ou_errada"> {
-  const chaves = deps.projectKeys ? await deps.projectKeys() : [];
+): Promise<Consumidor | null> {
+  let chaves: ProjectKeyRow[] = [];
+  if (deps.projectKeys) {
+    try {
+      chaves = await deps.projectKeys();
+    } catch {
+      chaves = [];
+    }
+  }
   const hash = await sha256Hex(recebida);
   for (const row of chaves) {
     if (timingSafeStringEqual(hash, row.api_key_hash.toLowerCase())) {
@@ -299,7 +305,7 @@ export async function identificarConsumidor(
   if (deps.integrationKey && sameSecret(recebida, deps.integrationKey)) {
     return { project: null };
   }
-  return "an_anonima_ou_errada";
+  return null;
 }
 
 async function lerProjectKeys(client: EdgeClient): Promise<ProjectKeyRow[]> {
@@ -673,16 +679,8 @@ export async function handleIntegrationMessagesRequest(
 
   const received = bearerFrom(req);
   if (!received) return fail("unauthorized", 401, req);
-  const ident = await identificarConsumidor(received, deps);
-  if (ident === "an_anonima_ou_errada") return fail("unauthorized", 401, req);
-  // Chave por consumidor desconhecida (inativa/removida) nao e anonima: 401 tambem,
-  // mas nunca vira chave estatica nem identidade de outro.
-  const consumidor: Consumidor = typeof ident === "string"
-    ? { project: null }
-    : ident;
-  if (typeof ident === "string" && !deps.integrationKey) {
-    return fail("unauthorized", 401, req);
-  }
+  const consumidor = await identificarConsumidor(received, deps);
+  if (!consumidor) return fail("unauthorized", 401, req);
 
   const path = new URL(req.url).pathname.replace(/\/+$/, "");
   const method = req.method.toUpperCase();
