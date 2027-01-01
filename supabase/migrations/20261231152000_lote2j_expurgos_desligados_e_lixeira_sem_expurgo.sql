@@ -112,16 +112,39 @@ BEGIN
 END
 $comenta$;
 
--- 2) lixeira de contatos sem expurgo (AUD-ZAPP-04): purge_contacts e contact_trash_purge_after saem --
--- AUD-ZAPP-04: remove de vez a RPC de expurgo da lixeira de contatos.
+-- 2) lixeira de contatos sem expurgo (AUD-ZAPP-04): o expurgo vira recusa ------
+-- AUD-ZAPP-04: o expurgo da lixeira de contatos nao acontece mais.
 --
 -- A migration 20261219120000 desligou o expurgo (purge_contacts passou a recusar
--- sempre), mas a funcao continuava existindo e podendo ser recriada/executada.
--- A lixeira e historico: contato excluido fica soft-deletado para sempre e so pode
--- voltar por restore_contacts(). Nenhuma outra funcao chama purge_contacts().
-DROP FUNCTION IF EXISTS public.purge_contacts(uuid[]);
+-- sempre). Aqui a recusa vira definitiva, mas a funcao CONTINUA no banco: a tela
+-- publicada ainda a chama enquanto o front novo nao esta no ar, e sem a funcao o
+-- PostgREST devolve 404 "could not find the function" em vez de recusar com
+-- codigo conhecido. A lixeira e historico: contato excluido fica soft-deletado
+-- para sempre e so pode voltar por restore_contacts().
+CREATE OR REPLACE FUNCTION public.purge_contacts(p_ids uuid[])
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $purge_contacts$
+BEGIN
+  -- Recusa sempre, como em 20261219120000. NAO apaga nada: a lixeira e historico.
+  RAISE EXCEPTION
+    'purge_disabled: a lixeira de contatos nao tem expurgo (AUD-ZAPP-04). Use restore_contacts() para devolver.'
+    USING ERRCODE = '0A000';
+END;
+$purge_contacts$;
 
-DROP FUNCTION IF EXISTS public.contact_trash_purge_after(timestamptz);
+COMMENT ON FUNCTION public.purge_contacts(uuid[]) IS
+  'AUD-ZAPP-04: expurgo da lixeira DESLIGADO. Recusa sempre com feature_not_supported (0A000); a funcao fica so para a tela antiga receber codigo conhecido.';
+
+REVOKE ALL ON FUNCTION public.purge_contacts(uuid[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.purge_contacts(uuid[]) TO authenticated, service_role;
+
+-- `contact_trash_purge_after` NAO e dropada: `contacts_trash` (funcao de
+-- producao, que esta entrega nao altera) continua chamando-a, e o DROP faria a
+-- lixeira parar de listar. Ela ja devolve NULL desde 20261219120000 -- nao ha
+-- prazo de expurgo -- entao nada a mudar no corpo.
 
 -- A coluna purge_after/prazo da listagem continua existindo (contacts_trash ja devolve
 -- NULL); nada aqui apaga dado de contato.

@@ -36,6 +36,39 @@ SET LOCAL statement_timeout = '180s';
 -- linha de gmail_accounts ainda leva o corpo junto. O caminho de tela para isso
 -- e `disconnect` (is_active=false), que NAO apaga.
 
+-- 0) A RPC de purga continua existindo, agora recusando -----------------------
+-- Ela sai do caminho junto com o DELETE, mas nao pode sumir do banco: a tela
+-- publicada ainda chama `purge_gmail_account_data` e `purge_contacts` enquanto o
+-- front novo nao esta no ar. Sem a funcao, o PostgREST devolve 404 "could not
+-- find the function" e o cartao da conta quebra em vez de recusar com codigo
+-- conhecido. Mesmo padrao da 2j: a funcao fica, a operacao e que nao acontece.
+CREATE OR REPLACE FUNCTION public.purge_gmail_account_data(p_account_id uuid, p_confirm text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $purge_gmail$
+DECLARE
+  v_uid uuid := auth.uid();
+BEGIN
+  -- Barreira de verdade. A tela esconde o botao; isto aqui recusa mesmo se ela
+  -- chamar direto.
+  IF v_uid IS NULL OR NOT public.is_admin(v_uid) THEN
+    RAISE EXCEPTION 'admin_required' USING ERRCODE = '42501';
+  END IF;
+
+  RAISE EXCEPTION
+    'purge_disabled: o corpo de e-mail nao e mais apagado -- a conta desativada fica ARQUIVADA (archived_at). Use a desativacao de Gmail.'
+    USING ERRCODE = '0A000';
+END;
+$purge_gmail$;
+
+COMMENT ON FUNCTION public.purge_gmail_account_data(uuid, text) IS
+  'ZAPP-05: a purga do corpo de e-mail esta DESLIGADA. Chamavel so por admin; recusa sempre com feature_not_supported (0A000). O conteudo fica arquivado via archived_at.';
+
+REVOKE ALL ON FUNCTION public.purge_gmail_account_data(uuid, text) FROM PUBLIC, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.purge_gmail_account_data(uuid, text) TO authenticated;
+
 -- 1) Marcas de arquivamento ---------------------------------------------------
 ALTER TABLE public.email_threads
   ADD COLUMN IF NOT EXISTS archived_at timestamptz,
@@ -59,9 +92,10 @@ COMMENT ON COLUMN public.email_messages.archived_at IS
 COMMENT ON COLUMN public.email_attachments.archived_at IS
   'ZAPP-05: quando o anexo saiu da tela ativa. NULL = ativo. O anexo nunca e apagado.';
 
--- 2) A RPC de purga deixa de existir ------------------------------------------
-DROP FUNCTION IF EXISTS public.purge_gmail_account_data(uuid, text);
--- Wrapper legado: so existia para o retorno jsonb da RPC acima.
+-- 2) O wrapper interno deixa de existir ---------------------------------------
+-- `purge_gmail_account_data_inner` so existia para o retorno jsonb da RPC de
+-- purga. A RPC virou recusa (passo 0), entao o wrapper perde a razao de ser e
+-- nenhum caller o chama.
 DROP FUNCTION IF EXISTS public.purge_gmail_account_data_inner(uuid);
 
 COMMENT ON TABLE public.gmail_accounts IS
