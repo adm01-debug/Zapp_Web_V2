@@ -3,7 +3,7 @@ import { render, waitFor } from '@testing-library/react';
 import { EntradaDeepLinkZapp } from '@/components/system/EntradaDeepLinkZapp';
 import { consumirBroadcastPendente, limparBroadcastPendente } from '@/lib/broadcastPendente';
 import { openContactChat } from '@/lib/openContactChat';
-import { buscarRascunhoDoLink, buscarRascunhoDoZapp } from '@/lib/rascunhoDeepLink';
+import { buscarRascunhoDoLink, buscarRascunhoDoZappComResultado } from '@/lib/rascunhoDeepLink';
 
 /**
  * Consumo do link externo (Promo Finance → Zapp).
@@ -29,7 +29,7 @@ vi.mock('@/integrations/supabase/client', () => {
 
 vi.mock('@/lib/rascunhoDeepLink', () => ({
   buscarRascunhoDoLink: vi.fn(),
-  buscarRascunhoDoZapp: vi.fn(),
+  buscarRascunhoDoZappComResultado: vi.fn(),
 }));
 
 vi.mock('@/lib/openContactChat', () => ({ openContactChat: vi.fn() }));
@@ -167,31 +167,53 @@ describe('EntradaDeepLinkZapp', () => {
 
     it('busca pela referência na edge do Zapp, não pela URL externa', async () => {
       linhas = [{ id: CONTATO, phone: '5564999991234' }];
-      vi.mocked(buscarRascunhoDoZapp).mockResolvedValue('Mensagem da referência');
+      vi.mocked(buscarRascunhoDoZappComResultado).mockResolvedValue({ estado: 'ok', texto: 'Mensagem da referência' });
       irPara(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(URL_ZAPP)}&origem=finance&ref=42`);
       render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
 
       await waitFor(() =>
         expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: 'Mensagem da referência' }),
       );
-      expect(buscarRascunhoDoZapp).toHaveBeenCalledWith(URL_ZAPP);
+      expect(buscarRascunhoDoZappComResultado).toHaveBeenCalledWith(URL_ZAPP);
       expect(buscarRascunhoDoLink).not.toHaveBeenCalled();
       expect(window.location.search).not.toContain('draft');
       expect(window.location.search).not.toContain(REF);
-    });
-
-    it('referência inválida, vencida ou de outro usuário abre a conversa vazia sem erro', async () => {
-      linhas = [{ id: CONTATO, phone: '5564999991234' }];
-      vi.mocked(buscarRascunhoDoZapp).mockResolvedValue(null);
-      irPara(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(URL_ZAPP)}`);
-      render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
-
-      await waitFor(() => expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: null }));
+      expect(window.location.search).not.toContain('draft_url');
       expect(toastErro).not.toHaveBeenCalled();
     });
 
+    it('referência inválida, vencida, consumida ou de outro usuário abre a conversa vazia com a mesma recusa genérica', async () => {
+      linhas = [{ id: CONTATO, phone: '5564999991234' }];
+      vi.mocked(buscarRascunhoDoZappComResultado).mockResolvedValue({ estado: 'recusado', motivo: 'indisponivel' });
+      irPara(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(URL_ZAPP)}&origem=finance`);
+      render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
+
+      await waitFor(() => expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: null }));
+      await waitFor(() => expect(toastErro).toHaveBeenCalledTimes(1));
+      const [titulo, opcoes] = toastErro.mock.calls[0] as [string, { description?: string }];
+      expect(titulo).toBe('Não foi possível abrir o rascunho do link');
+      // A mesma mensagem para os três motivos: não revela qual deles recusou.
+      expect(opcoes.description).toBe(
+        'O rascunho veio de finance e não está mais disponível. A conversa abriu sem o texto.',
+      );
+      expect(`${titulo} ${opcoes.description}`.toLowerCase()).not.toMatch(/vencid|outro usu|consumid|inexistente/);
+    });
+
+    it('falha de rede avisa e orienta tentar de novo, sem abrir a conversa com texto parcial', async () => {
+      linhas = [{ id: CONTATO, phone: '5564999991234' }];
+      vi.mocked(buscarRascunhoDoZappComResultado).mockResolvedValue({ estado: 'falha', motivo: 'rede' });
+      irPara(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(URL_ZAPP)}&origem=finance`);
+      render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
+
+      await waitFor(() => expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: null }));
+      await waitFor(() => expect(toastErro).toHaveBeenCalledTimes(1));
+      const [titulo, opcoes] = toastErro.mock.calls[0] as [string, { description?: string }];
+      expect(titulo).toBe('Não foi possível buscar o rascunho do link agora');
+      expect(opcoes.description).toMatch(/tente de novo/);
+    });
+
     it('leva o rascunho da referência para o broadcast dos grupos', async () => {
-      vi.mocked(buscarRascunhoDoZapp).mockResolvedValue('Aviso por referência');
+      vi.mocked(buscarRascunhoDoZappComResultado).mockResolvedValue({ estado: 'ok', texto: 'Aviso por referência' });
       irPara(`?view=groups&grupos=${GRUPO}&draft_url=${encodeURIComponent(URL_ZAPP)}&origem=zapp`);
       const onNavigate = vi.fn();
       render(<EntradaDeepLinkZapp onNavigate={onNavigate} />);

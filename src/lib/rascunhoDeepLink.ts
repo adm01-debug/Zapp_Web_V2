@@ -145,6 +145,7 @@ export async function buscarRascunhoDeepLink(
     clearTimeout(timer);
   }
 }
+
 /** Resultado da busca de rascunho: o texto, a recusa ou a falha de rede. */
 export type ResultadoRascunho =
   | { estado: 'ok'; texto: string }

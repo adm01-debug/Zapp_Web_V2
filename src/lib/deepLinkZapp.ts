@@ -144,7 +144,7 @@ export function temDestinoDeepLink(search: string): boolean {
  */
 export function urlSemDestinoDeepLink(href: string): string {
   const url = new URL(href);
-  for (const chave of ['telefone', 'grupos', 'texto', 'draft_url', 'rascunho_url', 'origem', 'ref']) {
+  for (const chave of ['telefone', 'grupos', 'texto', 'draft_url', 'rascunho_url', 'draft', 'origem', 'ref']) {
     url.searchParams.delete(chave);
   }
   return url.toString();

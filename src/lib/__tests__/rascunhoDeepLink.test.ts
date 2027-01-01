@@ -1,5 +1,17 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { buscarRascunhoDeepLink, hostDoRascunhoPermitido } from '@/lib/rascunhoDeepLink';
+import {
+  buscarRascunhoDeepLink,
+  buscarRascunhoDoZapp,
+  buscarRascunhoDoZappComResultado,
+  hostDoRascunhoPermitido,
+} from '@/lib/rascunhoDeepLink';
+import { supabase } from '@/integrations/supabase/client';
+
+vi.mock('@/integrations/supabase/client', () => ({
+  SUPABASE_ANON_KEY: 'anon',
+  SUPABASE_URL: 'https://zapp.example',
+  supabase: { auth: { getSession: vi.fn() } },
+}));
 
 /**
  * Caso que este teste protege: o `draft_url` vem de dentro de um link que qualquer
@@ -104,5 +116,99 @@ describe('buscarRascunhoDeepLink', () => {
       }),
     ).resolves.toBeNull();
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('buscarRascunhoDoZappComResultado (rascunho por referência, E339)', () => {
+  const REF = '0123456789abcdef0123456789abcdef';
+  const URL_ZAPP = `https://zapp.example/?view=inbox&draft=${REF}`;
+  const sessao = (token: string | null) =>
+    vi.mocked(supabase.auth.getSession).mockResolvedValue({
+      data: { session: token ? { access_token: token } : null },
+    } as never);
+  const resposta = (status: number, corpo: unknown): Response =>
+    ({ ok: status >= 200 && status < 300, status, json: () => Promise.resolve(corpo) }) as unknown as Response;
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+  });
+
+  it('devolve o texto da referência como ok', async () => {
+    sessao('jwt');
+    const fetchMock = vi.fn().mockResolvedValue(resposta(200, { texto: '  Olá\r\nquebra  ' }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(buscarRascunhoDoZappComResultado(URL_ZAPP)).resolves.toEqual({
+      estado: 'ok',
+      texto: 'Olá\r\nquebra',
+    });
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('https://zapp.example/functions/v1/deep-link-draft');
+    expect(JSON.parse(String(init.body))).toEqual({ draft: REF });
+  });
+
+  it('404 rascunho_indisponivel é recusa, não falha de rede', async () => {
+    sessao('jwt');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(resposta(404, { erro: 'rascunho_indisponivel' })));
+    await expect(buscarRascunhoDoZappComResultado(URL_ZAPP)).resolves.toEqual({
+      estado: 'recusado',
+      motivo: 'indisponivel',
+    });
+  });
+
+  it('referência ausente ou malformada é recusa sem chamar a rede', async () => {
+    sessao('jwt');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(buscarRascunhoDoZappComResultado('https://zapp.example/?view=inbox')).resolves.toEqual({
+      estado: 'recusado',
+      motivo: 'sem_referencia',
+    });
+    await expect(buscarRascunhoDoZappComResultado('https://zapp.example/?draft=xyz')).resolves.toEqual({
+      estado: 'recusado',
+      motivo: 'sem_referencia',
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('rede fora, 5xx, 401, corpo sem texto ou exceção viram falha (dá para tentar de novo)', async () => {
+    sessao('jwt');
+    for (const r of [
+      resposta(500, { erro: 'x' }),
+      resposta(401, { erro: 'nao autorizado' }),
+      resposta(404, { erro: 'outra_coisa' }),
+      resposta(200, { outros: 1 }),
+    ]) {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue(r));
+      await expect(buscarRascunhoDoZappComResultado(URL_ZAPP)).resolves.toEqual({
+        estado: 'falha',
+        motivo: 'rede',
+      });
+    }
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    await expect(buscarRascunhoDoZappComResultado(URL_ZAPP)).resolves.toEqual({
+      estado: 'falha',
+      motivo: 'rede',
+    });
+  });
+
+  it('sem sessão é falha sem_sessao, sem chamar a rede', async () => {
+    sessao(null);
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(buscarRascunhoDoZappComResultado(URL_ZAPP)).resolves.toEqual({
+      estado: 'falha',
+      motivo: 'sem_sessao',
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('buscarRascunhoDoZapp continua devolvendo só o texto ou null', async () => {
+    sessao('jwt');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(resposta(200, { texto: 'Oi' })));
+    await expect(buscarRascunhoDoZapp(URL_ZAPP)).resolves.toBe('Oi');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(resposta(404, { erro: 'rascunho_indisponivel' })));
+    await expect(buscarRascunhoDoZapp(URL_ZAPP)).resolves.toBeNull();
   });
 });
