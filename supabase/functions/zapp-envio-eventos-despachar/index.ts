@@ -271,7 +271,8 @@ export function normalizarLimite(bruto: unknown): number {
 
 async function limiteDaRequisicao(req: Request): Promise<number> {
   try {
-    const corpo = (await req.json()) as unknown;
+    const texto = await req.text();
+    const corpo = JSON.parse(texto) as unknown;
     if (corpo !== null && typeof corpo === "object") {
       const bruto = (corpo as Record<string, unknown>).limite;
       return normalizarLimite(bruto === undefined ? LIMITE_PADRAO : bruto);
@@ -283,7 +284,8 @@ async function limiteDaRequisicao(req: Request): Promise<number> {
 }
 
 async function segredoDoCron(deps: ZappEnvioDeps): Promise<string> {
-  if (deps.cronSecret !== undefined) return deps.cronSecret;
+  const injetado = deps.cronSecret;
+  if (injetado !== undefined) return injetado;
   return await rpcTexto("get_zapp_envio_drain_cron_secret", {});
 }
 
