@@ -57,6 +57,7 @@ vi.mock('@/integrations/supabase/client', () => {
       from,
       auth: {
         getUser: () => Promise.resolve({ data: { user: { id: 'u1' } } }),
+        getSession: () => Promise.resolve({ data: { session: { user: { id: 'u1' } } }, error: null }),
         onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => undefined } } }),
       },
     },
