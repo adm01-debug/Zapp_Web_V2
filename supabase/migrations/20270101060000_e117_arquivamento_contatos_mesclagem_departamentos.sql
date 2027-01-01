@@ -586,7 +586,7 @@ BEGIN
     FOR v_row IN
       SELECT * FROM public.contact_archival_manifest
        WHERE contact_id = v_primary AND operacao = 'mesclagem' AND origem_contato_id = v_id
-         AND coluna <> 'phone'
+         AND coluna NOT IN ('phone','campos_do_primario')
          AND desfeito_em IS NULL
        ORDER BY id DESC
     LOOP
@@ -704,6 +704,82 @@ BEGIN
       END IF;
     END LOOP;
     END;
+    -- Devolve ao primario os campos que a mesclagem sobrescreveu (name, email,
+    -- company, tags, ...): so quando o valor atual ainda e o gravado como 'novo'
+    -- (IS NOT DISTINCT FROM), para nao desfazer edicao posterior. O telefone so volta
+    -- se estiver livre. O que nao voltar fica em nao_devolvidos.
+    DECLARE
+      v_campo record;
+      v_valor jsonb;
+      v_livre boolean;
+      v_json_anterior jsonb;
+      v_json_novo jsonb;
+      v_chaves text[];
+      v_chave text;
+    BEGIN
+      FOR v_campo IN
+        SELECT id, (dados -> 'anterior') AS anterior, (dados -> 'novo') AS novo
+          FROM public.contact_archival_manifest
+         WHERE contact_id = v_primary AND operacao = 'mesclagem'
+           AND origem_contato_id = v_id AND coluna = 'campos_do_primario'
+           AND acao = 'desligado' AND desfeito_em IS NULL
+         ORDER BY id
+      LOOP
+        v_json_anterior := v_campo.anterior;
+        v_json_novo := v_campo.novo;
+        v_chaves := ARRAY(SELECT jsonb_object_keys(COALESCE(v_json_anterior, '{}'::jsonb)));
+        FOREACH v_chave IN ARRAY v_chaves LOOP
+          v_valor := v_json_anterior -> v_chave;
+          IF NOT (v_json_novo ? v_chave) THEN
+            CONTINUE;
+          END IF;
+          IF v_chave = 'phone' THEN
+            -- telefone: so volta se o numero estiver livre e o atual for o 'novo'
+            SELECT c.phone INTO v_plain_phone FROM public.contacts c WHERE c.id = v_primary;
+            IF v_plain_phone IS DISTINCT FROM (v_json_novo ->> 'phone') THEN
+              v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object(
+                'tabela', 'contacts', 'coluna', 'phone', 'id', v_primary,
+                'valor_atual', v_plain_phone, 'valor_anterior', v_valor));
+              CONTINUE;
+            END IF;
+            SELECT NOT EXISTS (SELECT 1 FROM public.contacts c
+                                WHERE c.phone = v_valor #>> '{}' AND c.id <> v_primary)
+              INTO v_livre;
+            IF NOT v_livre THEN
+              v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object(
+                'tabela', 'contacts', 'coluna', 'phone', 'id', v_primary,
+                'valor_anterior', v_valor, 'motivo', 'phone_in_use'));
+              CONTINUE;
+            END IF;
+            BEGIN
+              EXECUTE format('UPDATE public.contacts SET phone = $1 WHERE id = $2 AND phone IS NOT DISTINCT FROM $3')
+                USING v_valor #>> '{}', v_primary, (v_json_novo ->> 'phone')::text;
+            EXCEPTION WHEN unique_violation THEN
+              v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object(
+                'tabela', 'contacts', 'coluna', 'phone', 'id', v_primary,
+                'valor_anterior', v_valor, 'motivo', 'phone_in_use'));
+            END;
+            CONTINUE;
+          END IF;
+          -- Campos regulares (nao telefone): compara JSON (IS NOT DISTINCT FROM)
+          BEGIN
+            EXECUTE format(
+              'UPDATE public.contacts SET %I = (jsonb_populate_record(NULL::public.contacts, jsonb_build_object(%L, $1))).%I WHERE id = $2 AND to_jsonb(%I) IS NOT DISTINCT FROM $3',
+              v_chave, v_chave, v_chave, v_chave)
+              USING v_valor, v_primary, (v_json_novo -> v_chave);
+            GET DIAGNOSTICS v_moved = ROW_COUNT;
+          EXCEPTION WHEN OTHERS THEN
+            v_moved := 0;
+          END;
+          IF v_moved = 0 THEN
+            v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object(
+              'tabela', 'contacts', 'coluna', v_chave, 'id', v_primary,
+              'valor_anterior', v_valor, 'valor_atual', (SELECT to_jsonb(t) -> v_chave FROM public.contacts t WHERE t.id = v_primary)));
+          END IF;
+        END LOOP;
+      END LOOP;
+    END;
+
     -- esta origem ja foi desfeita: o manifesto dela nao volta a ser lido num desfazer futuro.
     UPDATE public.contact_archival_manifest
        SET desfeito_em = now()
@@ -760,6 +836,9 @@ DECLARE
   v_row record;
   v_old_phone text;
   v_novo_phone text;
+  v_campos_antigo jsonb := '{}'::jsonb;
+  v_campos_novo jsonb := '{}'::jsonb;
+  v_sobrescreveu boolean := false;
 BEGIN
   IF COALESCE(auth.role(), '') <> 'service_role'
      AND COALESCE(public.is_admin_or_supervisor(auth.uid()), false) IS NOT TRUE THEN
@@ -831,6 +910,16 @@ BEGIN
   -- 1) Campos escolhidos no primario ANTES de mover vinculos: o telefone do secundario
   --    so fica livre quando a origem deixa de usa-lo (abaixo). contacts_phone_key e
   --    UNIQUE NOT DEFERRABLE.
+  -- Guarda os valores anteriores dos campos do primario que p_merged_fields
+  -- sobrescreve (name, email, company, tags, ...): o desfazer devolve os valores.
+  IF p_merged_fields IS NOT NULL AND p_merged_fields <> '{}'::jsonb THEN
+    SELECT COALESCE(jsonb_object_agg(k, to_jsonb(t) -> k), '{}'::jsonb)
+      INTO v_campos_antigo
+      FROM jsonb_object_keys(p_merged_fields) AS k, public.contacts t
+     WHERE t.id = p_primary_id
+       AND k IN ('name','surname','nickname','phone','email','company','job_title','contact_type','avatar_url','tags');
+  END IF;
+
   UPDATE public.contacts
   SET
     name = CASE WHEN p_merged_fields ? 'name' THEN NULLIF(p_merged_fields->>'name', '') ELSE name END,
@@ -881,7 +970,30 @@ BEGIN
       UPDATE public.contacts SET phone = v_novo_phone WHERE id = p_primary_id;
     ELSE
       UPDATE public.contacts SET phone = v_novo_phone WHERE id = p_primary_id;
+      v_sobrescreveu := true;
     END IF;
+  END IF;
+
+  -- Copia do que o primario passou a ter (valores novos, relidos da tabela) e do que
+  -- tinha antes. So as chaves de p_merged_fields; phone so no ramo ELSE (sem origem
+  -- que cedeu o numero). Uma linha por origem, para o desfazer devolver a cada uma.
+  IF p_merged_fields IS NOT NULL AND p_merged_fields <> '{}'::jsonb THEN
+    IF v_sobrescreveu THEN
+      v_campos_antigo := v_campos_antigo || jsonb_build_object('phone', v_old_phone);
+    END IF;
+    SELECT COALESCE(jsonb_object_agg(k, to_jsonb(t) -> k), '{}'::jsonb)
+      INTO v_campos_novo
+      FROM jsonb_object_keys(p_merged_fields) AS k, public.contacts t
+     WHERE t.id = p_primary_id
+       AND k IN ('name','surname','nickname','phone','email','company','job_title','contact_type','avatar_url','tags')
+       AND (k <> 'phone' OR v_sobrescreveu);
+    FOR v_sec IN SELECT DISTINCT unnest(v_secondary_ids) AS origem LOOP
+      INSERT INTO public.contact_archival_manifest
+        (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
+      VALUES (p_primary_id, 'mesclagem', v_sec.origem, 'contacts', p_primary_id::text,
+              'campos_do_primario', 'desligado',
+              jsonb_build_object('anterior', v_campos_antigo, 'novo', v_campos_novo));
+    END LOOP;
   END IF;
 
   IF v_secondary_link.id IS NOT NULL THEN
