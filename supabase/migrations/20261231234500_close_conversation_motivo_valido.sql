@@ -18,23 +18,24 @@
 --     automacoes existentes): normalizado para 'other'. Nada quebra, e nenhuma
 --     automacao precisa ser editada a mao.
 --   * Motivo da lista: passa como esta.
---   O resto do corpo fica igual ao que esta na producao (ACL, restricao a
---   service_role, notificacoes, historico).
+--   O resto do corpo fica igual ao que esta na producao, inclusive a assinatura
+--   de 7 argumentos com p_desde (20261229130000_automacao_uma_vez_por_conversa),
+--   o ON CONFLICT DO NOTHING do historico e o idempotentes. Corpo base:
+--   pg_get_functiondef de run_automations(text,uuid,text,text,uuid,uuid,timestamptz)
+--   lido da producao em 31/12/2026.
 --
 -- O QUE NAO MUDA
 --   close_conversation_atomic continua recusando motivo invalido -- a lista de
 --   motivos e a mesma. Nada e retroativo: automation_executions antigas com
---   actions_skipped nao sao reescritas.
+--   actions_skipped nao sao reescritas. Permissoes: so service_role executa.
 --
--- Corpo base: pg_get_functiondef de run_automations (6 argumentos) lido da
--- producao em 31/12/2026 -- a mesma versao que esta na main, sem contact_conversation_key.
--- Idempotente.
+-- Depende de 20261229130000. Idempotente.
 -- Desfazer: supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql
 BEGIN;
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '120s';
 
-CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid)
+CREATE OR REPLACE FUNCTION public.run_automations(p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid, p_desde timestamp with time zone DEFAULT NULL::timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -50,6 +51,7 @@ DECLARE
   v_matched text;
   v_keywords text[];
   v_total integer := 0;
+  v_idem integer;
   -- Mesma lista de close_conversation_atomic (20260909220000). Motivo fora dela
   -- faria a RPC recusar e a conversa nao encerrar.
   v_motivos_validos constant text[] := ARRAY[
@@ -77,6 +79,12 @@ BEGIN
       v_automation.trigger_type, v_automation.trigger_config, p_content,
       p_contact_id, p_connection_id, now()
     );
+    -- Fato ja tratado por esta automacao: nada e reaplicado. O registro no fim so evitava a linha repetida; as
+    -- acoes ja tinham rodado, e o cliente recebia a mensagem de novo.
+    CONTINUE WHEN EXISTS (
+      SELECT 1 FROM public.automation_executions x
+       WHERE x.automation_id = v_automation.id AND x.event_key = p_event_key
+    );
 
     -- Marca a palavra que casou (auditoria legível no histórico da UI).
     v_matched := NULL;
@@ -96,6 +104,7 @@ BEGIN
 
     v_applied := '{}';
     v_skipped := '{}';
+    v_idem := 0;
 
     FOR v_action IN SELECT jsonb_array_elements(COALESCE(v_automation.actions, '[]'::jsonb))
     LOOP
@@ -171,14 +180,17 @@ BEGIN
                    jsonb_build_object('source', 'automation', 'automation_id', v_automation.id,
                                       'contact_id', p_contact_id),
                    'automation:' || v_automation.id || ':' || p_contact_id || ':' || v_automation.trigger_type
+                     || ':' || public.contact_conversation_key(p_contact_id, p_desde)
               FROM (
-                SELECT assigned_to AS destino FROM public.contacts WHERE id = p_contact_id AND assigned_to IS NOT NULL
+                -- assigned_to e o perfil; a notificacao vai para o login dele.
+                SELECT p.user_id AS destino FROM public.contacts c JOIN public.profiles p ON p.id = c.assigned_to
+                 WHERE c.id = p_contact_id AND p.user_id IS NOT NULL
                 UNION
                 SELECT ur.user_id AS destino FROM public.user_roles ur
                  WHERE ur.role IN ('admin', 'supervisor')
                    AND NOT EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = p_contact_id AND c.assigned_to IS NOT NULL)
               ) alvo
-            ON CONFLICT (dedupe_key) DO NOTHING;
+            ON CONFLICT DO NOTHING;
             v_applied := array_append(v_applied, 'send_notification');
 
           WHEN 'close_conversation' THEN
@@ -202,8 +214,10 @@ BEGIN
         END CASE;
       EXCEPTION
         WHEN unique_violation THEN
-          -- Já aplicado neste mesmo fato: repetir não é erro, é idempotência.
+          -- "Ja aplicado" e repeticao do mesmo fato, nao falha: fica no historico, mas nao
+          -- faz a fila avisar quem pos a etiqueta. So o que quebrou de verdade gera aviso.
           v_skipped := array_append(v_skipped, COALESCE(v_action->>'type', '?') || ': ja aplicado');
+          v_idem := v_idem + 1;
         WHEN OTHERS THEN
           -- Uma ação quebrada não impede as outras: registra e segue.
           v_skipped := array_append(v_skipped, COALESCE(v_action->>'type', '?') || ': ' || SQLERRM);
@@ -214,15 +228,29 @@ BEGIN
     -- que esta automação já tratou este fato: nada é reaplicado.
     INSERT INTO public.automation_executions (
       automation_id, contact_id, trigger_type, event_key, matched_keyword,
-      actions_planned, actions_applied, actions_skipped
+      actions_planned, actions_applied, actions_skipped, idempotentes
     ) VALUES (
       v_automation.id, p_contact_id, v_automation.trigger_type,
       COALESCE(p_event_key, v_automation.id::text || ':' || p_contact_id::text || ':' || clock_timestamp()::text),
       v_matched, COALESCE(v_automation.actions, '[]'::jsonb),
-      to_jsonb(v_applied), to_jsonb(v_skipped)
+      to_jsonb(v_applied), to_jsonb(v_skipped), v_idem
     )
-    ON CONFLICT (automation_id, event_key) DO NOTHING
+    -- Sem alvo: o historico tem dois unicos (automation_id+event_key e
+    -- user_id+dedupe_key no aviso, ambos parciais). Alvo fixo em um deles nao
+    -- protege o outro. Com DO NOTHING o RETURNING fica vazio quando a linha ja
+    -- existia -- e ai nada e reaplicado.
+    ON CONFLICT DO NOTHING
     RETURNING id INTO v_execution_id;
+
+    -- A repeticao pode ter caido no aviso (unique_violation) e mesmo assim ter
+    -- gravado o historico: ai RETURNING devolve id vazio. Gravar o contador
+    -- antes de sair, senao a fila le idempotentes=0 e avisa quem pos a
+    -- etiqueta de uma repeticao inofensiva.
+    IF v_idem > 0 THEN
+      UPDATE public.automation_executions x SET idempotentes = v_idem
+       WHERE x.automation_id = v_automation.id
+         AND x.event_key = COALESCE(p_event_key, v_automation.id::text || ':' || p_contact_id::text || ':' || clock_timestamp()::text);
+    END IF;
 
     CONTINUE WHEN v_execution_id IS NULL;
 
@@ -240,7 +268,7 @@ $function$;
 
 
 -- Mesma ACL de producao: so service_role executa.
-REVOKE ALL ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid) TO service_role;
+REVOKE ALL ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid, timestamptz) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.run_automations(text, uuid, text, text, uuid, uuid, timestamptz) TO service_role;
 
 COMMIT;
