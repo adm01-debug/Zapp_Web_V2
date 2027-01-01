@@ -54,13 +54,17 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
 
       try {
         let texto = destino.texto;
-        if (!texto && destino.rascunhoUrl) {
+        const referenciaZapp = destino.rascunhoUrl ? referenciaDoRascunho(destino.rascunhoUrl) : null;
+        if (!texto && referenciaZapp) {
           // O próprio Zapp emite rascunho por referência (`?draft=`): esse abre
-          // pela nossa edge, não pela URL externa (o host dela é o Zapp).
-          const ehDoZapp = Boolean(referenciaDoRascunho(destino.rascunhoUrl));
-          texto = ehDoZapp
-            ? await buscarRascunhoDoZapp(destino.rascunhoUrl)
-            : await buscarRascunhoDoLink(destino.rascunhoUrl, destino.origem, destino.ref);
+          // pela nossa edge com a sessão de quem clicou; o texto vem no corpo.
+          texto = await buscarRascunhoDoZapp(destino.rascunhoUrl ?? '');
+          if (!ativo) return;
+          if (!texto) {
+            log.warn('Deep link: rascunho por referencia indisponivel', { ref: destino.ref });
+          }
+        } else if (!texto && destino.rascunhoUrl) {
+          texto = await buscarRascunhoDoLink(destino.rascunhoUrl, destino.origem, destino.ref);
           if (!ativo) return;
           if (!texto) {
             // Não é erro para quem clicou: a conversa abre vazia e ele escreve.

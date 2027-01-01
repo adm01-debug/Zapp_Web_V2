@@ -3,7 +3,7 @@ import { render, waitFor } from '@testing-library/react';
 import { EntradaDeepLinkZapp } from '@/components/system/EntradaDeepLinkZapp';
 import { consumirBroadcastPendente, limparBroadcastPendente } from '@/lib/broadcastPendente';
 import { openContactChat } from '@/lib/openContactChat';
-import { buscarRascunhoDoLink } from '@/lib/rascunhoDeepLink';
+import { buscarRascunhoDoLink, buscarRascunhoDoZapp } from '@/lib/rascunhoDeepLink';
 
 /**
  * Consumo do link externo (Promo Finance → Zapp).
@@ -27,7 +27,10 @@ vi.mock('@/integrations/supabase/client', () => {
   return { supabase: { from: () => chain } };
 });
 
-vi.mock('@/lib/rascunhoDeepLink', () => ({ buscarRascunhoDoLink: vi.fn() }));
+vi.mock('@/lib/rascunhoDeepLink', () => ({
+  buscarRascunhoDoLink: vi.fn(),
+  buscarRascunhoDoZapp: vi.fn(),
+}));
 
 vi.mock('@/lib/openContactChat', () => ({ openContactChat: vi.fn() }));
 
@@ -154,5 +157,51 @@ describe('EntradaDeepLinkZapp', () => {
     await Promise.resolve();
     expect(openContactChat).not.toHaveBeenCalled();
     expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  // E339 / #4086: link emitido pelo próprio Zapp (`?draft=<32 hex>`). O texto sai
+  // pela edge com a sessão de quem clicou, nunca pela URL.
+  describe('rascunho por referência do Zapp', () => {
+    const REF = '0123456789abcdef0123456789abcdef';
+    const URL_ZAPP = `https://zapp.example/?view=inbox&telefone=64999991234&draft=${REF}`;
+
+    it('busca pela referência na edge do Zapp, não pela URL externa', async () => {
+      linhas = [{ id: CONTATO, phone: '5564999991234' }];
+      vi.mocked(buscarRascunhoDoZapp).mockResolvedValue('Mensagem da referência');
+      irPara(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(URL_ZAPP)}&origem=finance&ref=42`);
+      render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
+
+      await waitFor(() =>
+        expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: 'Mensagem da referência' }),
+      );
+      expect(buscarRascunhoDoZapp).toHaveBeenCalledWith(URL_ZAPP);
+      expect(buscarRascunhoDoLink).not.toHaveBeenCalled();
+      expect(window.location.search).not.toContain('draft');
+      expect(window.location.search).not.toContain(REF);
+    });
+
+    it('referência inválida, vencida ou de outro usuário abre a conversa vazia sem erro', async () => {
+      linhas = [{ id: CONTATO, phone: '5564999991234' }];
+      vi.mocked(buscarRascunhoDoZapp).mockResolvedValue(null);
+      irPara(`?view=inbox&telefone=64999991234&draft_url=${encodeURIComponent(URL_ZAPP)}`);
+      render(<EntradaDeepLinkZapp onNavigate={vi.fn()} />);
+
+      await waitFor(() => expect(openContactChat).toHaveBeenCalledWith(CONTATO, { rascunho: null }));
+      expect(toastErro).not.toHaveBeenCalled();
+    });
+
+    it('leva o rascunho da referência para o broadcast dos grupos', async () => {
+      vi.mocked(buscarRascunhoDoZapp).mockResolvedValue('Aviso por referência');
+      irPara(`?view=groups&grupos=${GRUPO}&draft_url=${encodeURIComponent(URL_ZAPP)}&origem=zapp`);
+      const onNavigate = vi.fn();
+      render(<EntradaDeepLinkZapp onNavigate={onNavigate} />);
+
+      await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('groups'));
+      expect(consumirBroadcastPendente()).toEqual({
+        grupos: [GRUPO],
+        texto: 'Aviso por referência',
+        meta: { origem: 'zapp', ref: null },
+      });
+    });
   });
 });

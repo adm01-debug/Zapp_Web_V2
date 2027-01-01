@@ -1,28 +1,31 @@
 -- E339 / issue #4086: rascunho de mensagem entregue por referência.
--- O emissor cria o rascunho autenticado (edge `deep-link-draft`, POST) e recebe
--- só a referência; quem abre é o destinatário, logado no Zapp, e o texto sai
--- uma única vez no corpo da resposta da edge. Nada existente muda.
+--
+-- Lado emissor (sistemas Promo): a edge `deep-link-draft` autentica o usuário
+-- e chama `criar_rascunho_deep_link`, que guarda o texto e devolve SOMENTE a
+-- referência (32 hex). O texto nunca entra no link, no histórico nem no log.
+-- Lado Zapp: quem abre o link está logado; a edge chama
+-- `abrir_rascunho_deep_link` e o texto sai uma vez, no corpo da resposta.
+--
+-- Prazo e tamanho num ponto só: 24 h de validade e 2000 caracteres (mesmo teto
+-- do texto na URL, `DEEP_LINK_TEXTO_MAX`). Escolha de mecanismo declarada na
+-- PR — a ordem não fixa valor de negócio.
 SET lock_timeout = '3s';
 
 CREATE TABLE public.rascunhos_deep_link (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  -- identidade do emissor (JWT) que criou o rascunho: só ela lê de volta
   criador_id uuid NOT NULL DEFAULT auth.uid(),
-  destinatario text NOT NULL,
+  destinatario text NOT NULL CHECK (destinatario ~ '^[0-9]{8,15}$'),
   origem text,
   ref text,
   texto text NOT NULL CHECK (char_length(texto) BETWEEN 1 AND 2000),
-  -- 32 hex = 128 bits; a referência viaja no link, nunca o texto
   referencia text NOT NULL UNIQUE CHECK (referencia ~ '^[0-9a-f]{32}$'),
   criado_em timestamptz NOT NULL DEFAULT now(),
-  -- janela de uso, num único lugar: a edge e a função de abertura leem daqui
   valido_ate timestamptz NOT NULL DEFAULT (now() + interval '24 hours'),
-  consumido_em timestamptz,
-  CHECK (destinatario ~ '^[0-9]{8,15}$')
+  consumido_em timestamptz
 );
 
 CREATE INDEX rascunhos_deep_link_criador_idx ON public.rascunhos_deep_link (criador_id);
-CREATE INDEX rascunhos_deep_link_vencendo_idx ON public.rascunhos_deep_link (valido_ate)
+CREATE INDEX rascunhos_deep_link_validade_idx ON public.rascunhos_deep_link (valido_ate)
   WHERE consumido_em IS NULL;
 
 ALTER TABLE public.rascunhos_deep_link ENABLE ROW LEVEL SECURITY;
@@ -30,8 +33,7 @@ REVOKE ALL ON TABLE public.rascunhos_deep_link FROM PUBLIC, anon;
 GRANT SELECT, INSERT, DELETE ON TABLE public.rascunhos_deep_link TO authenticated;
 GRANT ALL ON TABLE public.rascunhos_deep_link TO service_role;
 
--- Cada usuário só enxerga os próprios rascunhos (os que criou). O destinatário
--- abre pelo caminho da edge (service_role); o atendente não lista rascunho alheio.
+-- Cada usuário só enxerga e apaga os próprios rascunhos (os que criou).
 CREATE POLICY "rascunhos_deep_link_do_criador" ON public.rascunhos_deep_link
   FOR SELECT TO authenticated USING (criador_id = auth.uid());
 CREATE POLICY "rascunhos_deep_link_criar_do_criador" ON public.rascunhos_deep_link
@@ -39,8 +41,8 @@ CREATE POLICY "rascunhos_deep_link_criar_do_criador" ON public.rascunhos_deep_li
 CREATE POLICY "rascunhos_deep_link_apagar_do_criador" ON public.rascunhos_deep_link
   FOR DELETE TO authenticated USING (criador_id = auth.uid());
 
--- Cria o rascunho e devolve SOMENTE a referência (nunca o texto).
--- Quem chama é a edge autenticada, com service_role; o criador chega por p_autor.
+-- Emissão: grava e devolve só a referência. Chamada pela edge (service_role)
+-- com o usuário autenticado em p_autor.
 CREATE FUNCTION public.criar_rascunho_deep_link(
   p_autor uuid,
   p_destinatario text,
@@ -69,9 +71,8 @@ BEGIN
 END;
 $function$;
 
--- Abre o rascunho para o destinatário logado. Uso único: a primeira leitura
--- marca consumido_em e devolve o texto; a segunda (ou vencida, ou inválida, ou
--- de outro destinatário) devolve NULL, sem dizer o motivo.
+-- Abertura: uso único, para o destinatário logado, antes do prazo.
+-- inválida, vencida, usada ou de outro destinatário → NULL (recusa genérica).
 CREATE FUNCTION public.abrir_rascunho_deep_link(p_referencia text)
 RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $function$
@@ -93,8 +94,7 @@ BEGIN
     RETURN NULL;
   END IF;
   -- destinatário = telefone do usuário logado no perfil (profiles.user_id =
-  -- auth.uid(), profiles.phone normalizado como no deep link); quem não tem
-  -- telefone no perfil não abre.
+  -- auth.uid(), profiles.phone normalizado como no deep link).
   IF NOT EXISTS (
     SELECT 1 FROM public.profiles p
     WHERE p.user_id = v_usuario
@@ -110,5 +110,6 @@ $function$;
 REVOKE ALL ON FUNCTION public.criar_rascunho_deep_link(uuid, text, text, text, text),
   public.abrir_rascunho_deep_link(text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.criar_rascunho_deep_link(uuid, text, text, text, text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.abrir_rascunho_deep_link(text) TO service_role;
 
 RESET lock_timeout;
