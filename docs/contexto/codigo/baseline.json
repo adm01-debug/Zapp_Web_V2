@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4089c521b1b934af60b177adff70c4b48a9070c9",
+  "commit": "07b3f695352c963a0a6625afaa4567af7cfacd3b",
   "branch": "main",
-  "data_commit": "2027-01-01T03:16:41-03:00",
+  "data_commit": "2027-01-01T03:51:55-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "07b3f695",
+    "data": "2027-01-01",
+    "assunto": "feat(historico): ajusta o que aparece no histórico (#4755)"
+   },
    {
     "sha": "4089c521",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "51ead1b3",
     "data": "2026-12-29",
     "assunto": "chore(ci): resgata guard de outline de foco, limpeza do E2E sem service role e contrato de edge órfã (#4687)"
-   },
-   {
-    "sha": "114896bf",
-    "data": "2026-12-29",
-    "assunto": "fix(dashboard): carimbo de atualização não redesenha a tela no meio de outro desenho (#4699)"
    }
   ],
-  "arquivos_mudados_7d": 874,
+  "arquivos_mudados_7d": 876,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 793
+    "mudancas": 795
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 406
+    "mudancas": 404
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15822,
+  "arquivos_total": 15824,
   "arquivos_codigo": 5862,
-  "linhas_codigo": 1073480,
+  "linhas_codigo": 1073497,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -325,8 +325,8 @@
   "componentes": 1009,
   "hooks": 635,
   "edge_functions": 102,
-  "tabelas": 286,
-  "migrations": 1331,
+  "tabelas": 287,
+  "migrations": 1332,
   "cron_jobs": 57,
   "testes": 3231,
   "workflows": 26,
@@ -780,7 +780,7 @@
   },
   "src/components": {
    "arquivos": 2563,
-   "linhas": 432764
+   "linhas": 432776
   },
   "src/config": {
    "arquivos": 3,
@@ -812,7 +812,7 @@
   },
   "src/lib": {
    "arquivos": 361,
-   "linhas": 45660
+   "linhas": 45665
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4089c521b1` · branch `main` · 2027-01-01 06:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07b3f69535` · branch `main` · 2027-01-01 06:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -133,6 +133,7 @@
 | `gmail_oauth_states` | [RLS-sem-policy: intencional] Estados temporários do fluxo OAuth do Gmail (PKCE/state). Criados e consumidos pela edge function gmail-oauth (service_role). Expiração automática. | 6 colunas | migration |
 | `goals_configuration_history` | DASH-056 — histórico imutável das metas: cada mudança fecha a versão anterior (valid_to) e abre a nova (valid_from). | 12 colunas | migration |
 | `goals_configurations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `historico_ajustes` | Correções sobre mensagens do histórico. A mensagem original nunca muda; retirar a linha desfaz o ajuste. | 6 colunas | migration |
 | `historico_arquivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `historico_cargas` | Cada execução da carga do histórico; permite conferir e localizar o que entrou em cada uma. | 6 colunas | migration |
 | `historico_conversas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -306,8 +307,7 @@
 | `multiplix_recipient_status` (enum) | pending, sending, sent, delivered, read, failed, skipped, cancelled, outcome_unknown |  | banco |
 | `multiplix_item_status` (enum) | pending, sending, sent, delivered, read, failed, failed_transient, skipped, cancelled, outcome_unknown |  | banco |
 | `multiplix_block_type` (enum) | text, voice_ai, audio_recorded, file |  | banco |
-| `multiplix_eligibility` (enum) | eligible, no_destination, suppressed, out_of_scope, media_pending, connection_unavailable, requires_template |  | banco |
-| … +552 linhas — lista completa em `context.json` | | | |
+| … +553 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -619,7 +619,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 193/291 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 193/292 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
