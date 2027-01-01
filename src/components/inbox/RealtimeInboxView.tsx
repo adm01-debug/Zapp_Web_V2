@@ -264,6 +264,9 @@ export function RealtimeInboxView() {
   const consumirRascunhoDoLink = useCallback(() => {
     const rascunho = consumirRascunhoExterno(inbox.pendingContactId);
     if (!rascunho) return;
+    // Duas abas abertas: o evento `open-contact-chat` dispara nas duas, mas a
+    // referência só abre uma vez. Se a outra aba já consumiu, a conversa abre
+    // vazia (não é erro); a própria aba reusa o rascunho pendente que guardou.
     setPendingDraft(rascunho);
     setActiveTab('chat');
   }, [inbox.pendingContactId, setActiveTab]);
