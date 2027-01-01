@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b88e0e15a4` · branch `main` · 2026-12-31 23:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `103514759f` · branch `main` · 2027-01-01 01:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1899 linhas — lista completa em `context.json` | | |
+| … +1906 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1499,7 +1499,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `description` | compara, escreve | `src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `type` | `detail` | escreve | `src/lib/journey/mappers.ts` |
 | `type` | `direct` | compara, escreve | `src/components/inbox/AISuggestions.tsx`<br>`src/components/team-chat/TeamConversationList.tsx`<br>`src/components/team-chat/TeamMemberDetails.tsx`<br>`src/hooks/team-chat/useTeamChatMutations.ts`<br>`src/hooks/team-chat/useTeamConversations.ts`<br>… +1 |
-| `type` | `document` | compara, escreve | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/MediaPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>`src/components/inbox/chat/useChatPanelHandlers.ts`<br>… +7 |
+| `type` | `document` | compara, escreve | `src/components/inbox/ForwardMessageDialog.tsx`<br>`src/components/inbox/MediaPreview.tsx`<br>`src/components/inbox/ReplyQuote.tsx`<br>`src/components/inbox/chat/HistoricoBubble.tsx`<br>`src/components/inbox/chat/MessageBubble.tsx`<br>… +8 |
 | `type` | `duplicateGroup` | compara, escreve | `src/components/talkx/segments/TalkXSegmentBuilder.tsx`<br>`src/components/talkx/segments/segmentBuilderReducer.ts` |
 | `type` | `email` | escreve | `src/hooks/copilot/useDataMasking.ts`<br>`src/hooks/copilot/usePIIDetector.ts`<br>`src/lib/journey/mappers.ts` |
 | `type` | `email_change` | compara | `src/pages/VerifyEmail.tsx` |
@@ -1679,7 +1679,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `available` | compara | `supabase/functions/_shared/evolution-webhook-handlers.ts` |
 | `state` | `close` | compara | `supabase/functions/connection-health-check/index.ts`<br>`supabase/functions/evolution-api/index.ts` |
 | `state` | `closed` | compara, escreve | `src/components/monitoring/hooks/useMonitoringNotifications.ts`<br>`src/hooks/chat/useTypingPresence.ts`<br>`supabase/functions/_shared/ai-circuit.ts` |
-| … +330 linhas — lista completa em `context.json` | | | |
+| … +331 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5116,7 +5116,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26259 testes em 2814 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26266 testes em 2814 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5272,6 +5272,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `e2e/navegacao-modulos.spec.ts` | 24 | Navegação por todos os módulos (desktop) · abre as 42 entradas mapeadas, o modo Quadro de Tarefas e a busca global sem erro de console nem requisição falha · Navegação por todos os módulos (celular 390x844) · abre as 42 entradas mapeadas pelo menu móvel, o modo Quadro de Tarefas e a busca do cabeçalho sem erro de console nem requisição falha … |
 | `src/components/inbox/__tests__/ConversationTabs.test.tsx` | 24 | etapa 75 — ConversationTabs (8 abas da fusão) · renderiza as 8 abas e nenhuma aba removida · badge de Tarefas mostra tasksOpen · não renderiza badge quando o contador é zero … |
 | `src/components/inbox/chat/__tests__/ChatSearchBar.test.tsx` | 24 | ChatSearchBar · renders nothing when closed · renders input and filters when open · finds messages by text content … |
+| `src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx` | 24 | intercalar · põe cada mensagem na sua data, no meio das do Zapp · segura o que é anterior à página do Zapp enquanto houver página mais antiga · mantém a ordem de entrega das mensagens do mesmo instante … |
 | `src/hooks/evolution/__tests__/useEvolutionMessaging.test.ts` | 24 | mapeamento ação -> payload da edge function · $name envia $action com o corpo do roteador · envia a mensagem pelo caminho da edge function, nunca direto para a Evolution · expõe exatamente as funções do contrato (nada a mais, nada a menos) … |
 | `src/hooks/system/__tests__/useSecurityPushNotifications.test.ts` | 24 | useSecurityPushNotifications — envio do alerta · com push disponível envia notificação com IP, urgência e vibração longa · severidade baixa não exige interação e usa vibração curta · descrição ausente cai no texto padrão … |
 | `src/lib/__tests__/e2e-messaging-fixture.test.ts` | 24 | e2e/messaging.spec.ts — o spec real (R2-INF-007) · com conversa alheia em PRIMEIRO lugar envia para a fixture e nunca para ela · com a fixture no topo segue enviando (caminho feliz preservado) · sem a fixture visivel aborta sem clicar, digitar ou enviar … |
@@ -5419,7 +5420,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/gmail/__tests__/ThreadListItem.test.tsx` | 17 | ThreadListItem · renderiza como button clicável · displayName prioridade 1: contact.name sobrepõe last_from_name · displayName prioridade 2: last_from_name quando sem contact.name … |
 | `src/components/inbox/__tests__/QuickReplyCardList.test.tsx` | 17 | QuickReplyCardList — carregando · mostra três esqueletos de carregamento e nenhum template · QuickReplyCardList — vazio · sem favoritos avisa e não oferece criação … |
 | `src/components/inbox/__tests__/inboxA11yLoteReacoes.test.tsx` | 17 | BulkActionsToolbar — barra do lote · faz a animação de saída: a barra some DEPOIS do AnimatePresence, não de uma vez · expõe a barra como toolbar nomeada e anuncia a contagem · não tem violação de axe com a barra aberta … |
-| `src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx` | 17 | intercalar · põe cada mensagem na sua data, no meio das do Zapp · segura o que é anterior à página do Zapp enquanto houver página mais antiga · mantém a ordem de entrega das mensagens do mesmo instante … |
 | … +2514 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

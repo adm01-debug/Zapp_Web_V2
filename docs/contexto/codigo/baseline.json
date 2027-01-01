@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b88e0e15a49d3e897f169255e3650910861e6c05",
+  "commit": "103514759f7113824057f871972072e05140668a",
   "branch": "main",
-  "data_commit": "2026-12-31T20:38:42-03:00",
+  "data_commit": "2026-12-31T22:35:30-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "10351475",
+    "data": "2026-12-31",
+    "assunto": "feat(historico): soma Poli, ZappWeb e Evolution ao histórico do WhaTicket (#4745)"
+   },
    {
     "sha": "b88e0e15",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "d5237f82",
     "data": "2026-12-29",
     "assunto": "chore(ci): vigia aceita o ramo em dia desligado até 15/01/2027 (#4696)"
-   },
-   {
-    "sha": "4a28e049",
-    "data": "2026-12-29",
-    "assunto": "fix(db): envio deixa de recusar anexo de nome comum (#4693)"
    }
   ],
-  "arquivos_mudados_7d": 881,
+  "arquivos_mudados_7d": 880,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 791
+    "mudancas": 793
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15820,
+  "arquivos_total": 15822,
   "arquivos_codigo": 5862,
-  "linhas_codigo": 1073380,
+  "linhas_codigo": 1073474,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -325,8 +325,8 @@
   "componentes": 1009,
   "hooks": 635,
   "edge_functions": 102,
-  "tabelas": 284,
-  "migrations": 1330,
+  "tabelas": 286,
+  "migrations": 1331,
   "cron_jobs": 57,
   "testes": 3231,
   "workflows": 26,
@@ -780,7 +780,7 @@
   },
   "src/components": {
    "arquivos": 2563,
-   "linhas": 432701
+   "linhas": 432764
   },
   "src/config": {
    "arquivos": 3,
@@ -812,7 +812,7 @@
   },
   "src/lib": {
    "arquivos": 361,
-   "linhas": 45629
+   "linhas": 45660
   },
   "src/main.tsx": {
    "arquivos": 1,

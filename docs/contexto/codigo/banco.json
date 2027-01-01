@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1330,
+ "migrations": 1331,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -18185,6 +18185,105 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "historico_complementos": {
+   "colunas": {
+    "arquivo_sha256": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "historico_arquivos"
+    },
+    "carga_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "historico_cargas"
+    },
+    "citada_autor": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "citada_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "citada_texto": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fonte": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "mensagem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "mensagens_historico"
+    },
+    "metodo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome_arquivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "texto_recuperado": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "historico_complementos_arquivo_idx",
+     "colunas": "arquivo_sha256",
+     "unico": false
+    },
+    {
+     "nome": "historico_complementos_carga_idx",
+     "colunas": "carga_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "arquivo_sha256->historico_arquivos",
+    "carga_id->historico_cargas",
+    "mensagem_id->mensagens_historico"
+   ],
+   "criada_em": "20261231233000_historico_outras_fontes.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "historico_conversas": {
    "colunas": {
     "carga_id": {
@@ -18288,6 +18387,71 @@
    "triggers": [
     "historico_conversas_protegida"
    ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "historico_reacoes": {
+   "colunas": {
+    "carga_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "historico_cargas"
+    },
+    "da_equipe": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "emoji": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fonte": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "mensagem_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "mensagens_historico"
+    },
+    "reagiu_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "historico_reacoes_carga_idx",
+     "colunas": "carga_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "carga_id->historico_cargas",
+    "mensagem_id->mensagens_historico"
+   ],
+   "criada_em": "20261231233000_historico_outras_fontes.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": true
   },

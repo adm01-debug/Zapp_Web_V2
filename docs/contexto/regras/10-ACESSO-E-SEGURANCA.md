@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b88e0e15a4` · branch `main` · 2026-12-31 23:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `103514759f` · branch `main` · 2027-01-01 01:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -145,6 +145,7 @@
 | `historico_arquivos` | enabled | — | — | — | — |
 | `historico_cargas` | enabled | — | — | — | — |
 | `historico_conversas` | enabled | — | — | — | — |
+| `historico_reacoes` | enabled | — | — | — | — |
 | `instance_pauses` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid()) | — | — | — |
 | `ip_whitelist` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
 | `knowledge_base_articles` | enabled | authenticated: public.is_admin_or_supervisor(auth.uid())<br>authenticated: is_published = true OR public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) | authenticated: public.is_admin_or_supervisor(auth.uid()) |
@@ -309,7 +310,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 1368 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 1369 arquivo(s)
 
 - `analise-prs/resgate-261118-lote2/scripts/db-audit/validate-post-apply.mjs`
 - `analise-prs/resgate-261118-lote2/supabase/migrations/20261016193300_copilot_tick_trigger.sql`
@@ -461,7 +462,7 @@
 - `docs/contexto/supabase/migrations/20260401002519_b7df7d1f-2caf-48c2-a23b-62df9f4fc772.sql`
 - `docs/contexto/supabase/migrations/20260404172100_80264f31-7ed6-41f1-928d-d21a4bf1769b.sql`
 - `docs/contexto/supabase/migrations/20260404172835_960de24d-84a2-47a1-8230-06b59f089113.sql`
-- … +1218 (lista completa em `context.json`)
+- … +1219 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

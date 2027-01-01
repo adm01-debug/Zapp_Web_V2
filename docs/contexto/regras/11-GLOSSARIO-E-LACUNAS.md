@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b88e0e15a4` · branch `main` · 2026-12-31 23:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `103514759f` · branch `main` · 2027-01-01 01:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -136,6 +136,7 @@
 | `historico_arquivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `historico_cargas` | Cada execução da carga do histórico; permite conferir e localizar o que entrou em cada uma. | 6 colunas | migration |
 | `historico_conversas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `historico_reacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `instance_pauses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `ip_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `knowledge_base_articles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -306,8 +307,7 @@
 | `multiplix_item_status` (enum) | pending, sending, sent, delivered, read, failed, failed_transient, skipped, cancelled, outcome_unknown |  | banco |
 | `multiplix_block_type` (enum) | text, voice_ai, audio_recorded, file |  | banco |
 | `multiplix_eligibility` (enum) | eligible, no_destination, suppressed, out_of_scope, media_pending, connection_unavailable, requires_template |  | banco |
-| `talkx_blacklist_reason` (enum) | opt_out, bounce, spam, manual, other |  | banco |
-| … +551 linhas — lista completa em `context.json` | | | |
+| … +552 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -619,7 +619,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 192/290 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 193/291 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
