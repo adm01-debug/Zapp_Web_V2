@@ -670,22 +670,21 @@ BEGIN
             DECLARE
               v_where text;
             BEGIN
+              -- Comparacao jsonb x jsonb (to_jsonb da linha contra o dados do manifesto):
+              -- texto de jsonb e texto de coluna usam formatos diferentes para data,
+              -- timestamptz e array.
               IF v_row.linha_ref IS NOT NULL AND v_row.linha_ref <> '' THEN
-                SELECT coalesce(string_agg(format('%I::text = ($3 ->> %L)', split_part(x, '=', 1), split_part(x, '=', 1)), ' AND '), '')
+                SELECT coalesce(string_agg(format('(to_jsonb(t) ->> %L) = ($3 ->> %L)', split_part(x, '=', 1), split_part(x, '=', 1)), ' AND '), '')
                   INTO v_where
                   FROM unnest(string_to_array(v_row.linha_ref, '|')) x;
-                EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %I = $2 AND %s',
+                EXECUTE format('UPDATE public.%I t SET %I = $1 WHERE t.%I = $2 AND %s',
                                v_row.tabela, v_row.coluna, v_row.coluna, v_where)
                   USING v_id, v_primary, v_row.dados;
               ELSE
-                -- manifesto antigo sem linha_ref: casa pelos dados gravados (linha fiel).
-                SELECT string_agg(format('%I::text IS NOT DISTINCT FROM ($3 ->> %L)', a.attname, a.attname), ' AND ')
-                  INTO v_where
-                  FROM pg_attribute a
-                 WHERE a.attrelid = format('public.%I', v_row.tabela)::regclass AND a.attnum > 0
-                   AND NOT a.attisdropped AND a.attname <> v_row.coluna;
-                EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %I = $2 AND %s',
-                               v_row.tabela, v_row.coluna, v_row.coluna, coalesce(v_where, 'true'))
+                -- Sem linha_ref (tabela com PK(contact_id), que a montagem exclui) ou
+                -- manifesto antigo: casa pela linha inteira, em jsonb.
+                EXECUTE format('UPDATE public.%I t SET %I = $1 WHERE t.%I = $2 AND (to_jsonb(t) - %L - ''updated_at'') = ($3 - %L - ''updated_at'')',
+                               v_row.tabela, v_row.coluna, v_row.coluna, v_row.coluna, v_row.coluna)
                   USING v_id, v_primary, v_row.dados;
               END IF;
             END;
@@ -754,6 +753,7 @@ DECLARE
   v_relation record;
   v_moved bigint := 0;
   v_affected bigint;
+  v_manifesto_inicio bigint;
   v_secondary_link public.crm_contact_links%ROWTYPE;
   v_sec record;
   v_link record;
@@ -905,6 +905,10 @@ BEGIN
   --    a migracao e feita linha a linha: a que colidir fica so no manifesto (dados
   --    preservados; restore_contact_merge() reinsere). Linhas que nao colidem sao movidas.
   PERFORM set_config('app.contact_merge_identity', 'on', true);
+  -- So o manifesto desta mesclagem pode ser marcado como desligado nas colisoes
+  -- (linha_id e ctid, que o Postgres reaproveita; mesclagem anterior fica intacta).
+  SELECT coalesce(max(id), 0) INTO v_manifesto_inicio
+    FROM public.contact_archival_manifest WHERE contact_id = p_primary_id;
   FOR v_relation IN
     SELECT ns.nspname AS schema_name, rel.relname AS table_name, att.attname AS column_name,
            rel.oid AS reloid,
@@ -1001,7 +1005,8 @@ BEGIN
               UPDATE public.contact_archival_manifest
                  SET acao = 'desligado'
                WHERE contact_id = p_primary_id AND operacao = 'mesclagem' AND tabela = v_relation.table_name
-                 AND linha_id = v_linha_id AND coluna = v_relation.column_name AND acao = 'reatribuido_para';
+                 AND linha_id = v_linha_id AND coluna = v_relation.column_name AND acao = 'reatribuido_para'
+                 AND id > v_manifesto_inicio AND desfeito_em IS NULL AND origem_contato_id = ANY(v_secondary_ids);
               EXECUTE format('DELETE FROM public.%I WHERE id::text = $1', v_relation.table_name) USING v_linha_id;
             END;
           END LOOP;
@@ -1025,7 +1030,8 @@ BEGIN
               UPDATE public.contact_archival_manifest
                  SET acao = 'desligado'
                WHERE contact_id = p_primary_id AND operacao = 'mesclagem' AND tabela = v_relation.table_name
-                 AND linha_id = v_linha ->> 'tid' AND coluna = v_relation.column_name AND acao = 'reatribuido_para';
+                 AND linha_id = v_linha ->> 'tid' AND coluna = v_relation.column_name AND acao = 'reatribuido_para'
+                 AND id > v_manifesto_inicio AND desfeito_em IS NULL AND origem_contato_id = ANY(v_secondary_ids);
               EXECUTE format(
                 'DELETE FROM public.%I t WHERE t.ctid::text = $1 AND t.%I = ANY($2)',
                 v_relation.table_name, v_relation.column_name
@@ -1351,7 +1357,8 @@ BEGIN
 
   SELECT d.name, d.archived_at, d.is_active INTO v_department_name, v_archived_at, v_is_active_anterior
   FROM public.departments d
-  WHERE d.id = p_department_id;
+  WHERE d.id = p_department_id
+  FOR UPDATE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'department_not_found' USING ERRCODE = 'P0002';
   END IF;
