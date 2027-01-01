@@ -764,7 +764,7 @@ BEGIN
           -- Campos regulares (nao telefone): compara JSON (IS NOT DISTINCT FROM)
           BEGIN
             EXECUTE format(
-              'UPDATE public.contacts SET %I = (jsonb_populate_record(NULL::public.contacts, jsonb_build_object(%L, $1))).%I WHERE id = $2 AND to_jsonb(%I) IS NOT DISTINCT FROM $3',
+              'UPDATE public.contacts SET %I = (jsonb_populate_record(NULL::public.contacts, jsonb_build_object(%L, $1))).%I WHERE id = $2 AND coalesce(to_jsonb(%I), ''null''::jsonb) IS NOT DISTINCT FROM coalesce($3, ''null''::jsonb)',
               v_chave, v_chave, v_chave, v_chave)
               USING v_valor, v_primary, (v_json_novo -> v_chave);
             GET DIAGNOSTICS v_moved = ROW_COUNT;
@@ -1636,7 +1636,7 @@ BEGIN
    LIMIT 1;
 
   IF v_move_to IS NOT NULL THEN
-    IF EXISTS (SELECT 1 FROM public.departments d WHERE d.id = v_move_to AND d.archived_at IS NULL) THEN
+    IF EXISTS (SELECT 1 FROM public.departments d WHERE d.id = v_move_to) THEN
       -- So volta quem foi movido por este arquivamento E ainda esta no destino.
       IF v_move_members_json IS NOT NULL THEN
         SELECT coalesce(array_agg(x::text), '{}') INTO v_move_members_ids
@@ -1677,7 +1677,8 @@ BEGIN
     NULL;
   END;
 
-  RETURN jsonb_build_object('ok', true, 'department_id', p_department_id, 'restored', true);
+  RETURN jsonb_build_object('ok', true, 'department_id', p_department_id, 'restored', true,
+                             'back_members', v_back_members, 'back_conversations', v_back_conversations);
 END;
 $function$;
 
