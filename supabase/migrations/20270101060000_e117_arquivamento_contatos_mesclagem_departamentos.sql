@@ -449,6 +449,8 @@ DECLARE
   dec integer := 1;
   v_livre boolean;
   v_usou_sentinela boolean := false;
+  v_nao_devolvidos jsonb := '[]'::jsonb;
+  v_id_ordem uuid[];
 BEGIN
   IF coalesce(auth.role(), '') <> 'service_role'
      AND coalesce(public.is_admin_or_supervisor(auth.uid()), false) IS NOT TRUE THEN
@@ -465,7 +467,15 @@ BEGIN
   -- postgres/service_role. O mesmo sinal da mesclagem abre a insercao fiel da volta.
   PERFORM set_config('app.contact_merge_restore', 'on', true);
 
-  FOR v_id IN SELECT DISTINCT unnest(p_merged_ids) LOOP
+  -- Da mesclagem mais recente para a mais antiga: quem recebeu por ultimo o telefone
+  -- libera o numero antes de quem o recebeu primeiro (evita telefones trocados).
+  SELECT coalesce(array_agg(x.id ORDER BY (SELECT max(m.id) FROM public.contact_archival_manifest m
+                                             WHERE m.origem_contato_id = x.id AND m.operacao = 'mesclagem'
+                                               AND m.desfeito_em IS NULL) DESC NULLS LAST, x.id), '{}')
+    INTO v_id_ordem
+    FROM (SELECT DISTINCT unnest(p_merged_ids) AS id) x;
+  FOR v_id IN SELECT u.id FROM unnest(v_id_ordem) WITH ORDINALITY AS u(id, ord) ORDER BY u.ord LOOP
+    v_usou_sentinela := false;
     SELECT c.merged_into_contact_id INTO v_primary
       FROM public.contacts c WHERE c.id = v_id FOR UPDATE;
     IF v_primary IS NULL THEN
@@ -480,15 +490,6 @@ BEGIN
     -- para desfazer quando o primario estiver de volta como contato ativo.
     IF EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = v_primary AND c.merged_into_contact_id IS NOT NULL) THEN
       RAISE EXCEPTION 'contact_merge_primary_archived' USING ERRCODE = '55000';
-    END IF;
-    IF EXISTS (SELECT 1 FROM public.contact_archival_audit a
-                WHERE a.entidade = 'contato' AND a.entidade_id = v_id
-                  AND a.operacao = 'desfazer_mesclagem')
-       AND NOT EXISTS (SELECT 1 FROM public.contact_archival_manifest m
-                        WHERE m.contact_id = v_primary AND m.operacao = 'mesclagem'
-                          AND m.origem_contato_id = v_id AND m.desfeito_em IS NULL) THEN
-      -- ja foi desfeita antes: nao reprocessa o manifesto.
-      CONTINUE;
     END IF;
 
     -- 1) Telefone. O primario e as origens voltam para numeros que existiam antes
@@ -530,8 +531,8 @@ BEGIN
         BEGIN
           UPDATE public.contacts SET phone = v_row.dados ->> 'phone' WHERE id = v_id;
         EXCEPTION WHEN unique_violation THEN
-          -- numero ainda ocupado por outro contato: fica em sentinela
-          NULL;
+          -- numero ainda ocupado por outro contato: aborta sem fechar o manifesto.
+          RAISE EXCEPTION 'contact_merge_phone_in_use' USING ERRCODE = '55000';
         END;
       END IF;
     END LOOP;
@@ -586,6 +587,7 @@ BEGIN
       SELECT * FROM public.contact_archival_manifest
        WHERE contact_id = v_primary AND operacao = 'mesclagem' AND origem_contato_id = v_id
          AND coluna <> 'phone'
+         AND desfeito_em IS NULL
        ORDER BY id DESC
     LOOP
       IF v_row.tabela = 'crm_contact_links' THEN
@@ -594,7 +596,9 @@ BEGIN
            SET zapp_contact_id = v_id, verified_at = now()
          WHERE id::text = v_row.linha_id AND zapp_contact_id = v_primary;
         GET DIAGNOSTICS v_moved = ROW_COUNT;
-        v_moved := v_moved;
+        IF v_moved = 0 THEN
+          v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object('tabela', v_row.tabela, 'linha_ref', v_row.linha_ref, 'linha_id', v_row.linha_id));
+        END IF;
         CONTINUE;
       END IF;
 
@@ -667,7 +671,7 @@ BEGIN
               v_where text;
             BEGIN
               IF v_row.linha_ref IS NOT NULL AND v_row.linha_ref <> '' THEN
-                SELECT coalesce(string_agg(format('%I = ($3 ->> %L)', split_part(x, '=', 1)), ' AND '), '')
+                SELECT coalesce(string_agg(format('%I::text = ($3 ->> %L)', split_part(x, '=', 1), split_part(x, '=', 1)), ' AND '), '')
                   INTO v_where
                   FROM unnest(string_to_array(v_row.linha_ref, '|')) x;
                 EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %I = $2 AND %s',
@@ -693,8 +697,9 @@ BEGIN
           END;
           PERFORM set_config('app.contact_merge_restore', 'off', true);
           IF v_moved = 0 THEN
-            RAISE EXCEPTION 'contact_merge_restore_failed: linha nao encontrada % %', v_row.tabela, v_row.linha_id
-              USING ERRCODE = 'P0001';
+            -- linha apagada/alterada no primario depois da mesclagem: nao trava o desfazer,
+            -- so registra o que nao pode ser devolvido.
+            v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object('tabela', v_row.tabela, 'linha_ref', v_row.linha_ref, 'linha_id', v_row.linha_id));
           END IF;
         END IF;
       END IF;
@@ -709,13 +714,13 @@ BEGIN
     INSERT INTO public.contact_archival_audit (entidade, entidade_id, operacao, autor, autor_profile, detalhes)
     VALUES ('contato', v_id, 'desfazer_mesclagem', auth.uid(),
             (SELECT p.id FROM public.profiles p WHERE p.user_id = auth.uid() LIMIT 1),
-            jsonb_build_object('primario', v_primary));
+            jsonb_build_object('primario', v_primary, 'nao_devolvidos', v_nao_devolvidos));
     v_restored := v_restored + 1;
   END LOOP;
 
   PERFORM set_config('app.contact_merge_restore', 'off', true);
   PERFORM set_config('app.contact_merge_identity', 'off', true);
-  RETURN jsonb_build_object('restored', v_restored);
+  RETURN jsonb_build_object('restored', v_restored, 'nao_devolvidos', v_nao_devolvidos);
 END;
 $function$;
 
@@ -1325,6 +1330,7 @@ DECLARE
   v_uid uuid := auth.uid();
   v_department_name text;
   v_archived_at timestamptz;
+  v_is_active_anterior boolean;
   v_members integer := 0;
   v_conversations integer := 0;
   v_invites integer := 0;
@@ -1343,7 +1349,7 @@ BEGIN
     RAISE EXCEPTION 'not_authorized' USING ERRCODE = '42501';
   END IF;
 
-  SELECT d.name, d.archived_at INTO v_department_name, v_archived_at
+  SELECT d.name, d.archived_at, d.is_active INTO v_department_name, v_archived_at, v_is_active_anterior
   FROM public.departments d
   WHERE d.id = p_department_id;
   IF NOT FOUND THEN
@@ -1420,6 +1426,7 @@ BEGIN
     public.current_profile_id(),
     jsonb_build_object(
       'name', v_department_name,
+      'is_active_anterior', v_is_active_anterior,
       'members', v_members,
       'conversations', v_conversations,
       'invites', v_invites,
@@ -1467,6 +1474,7 @@ DECLARE
   v_uid uuid := auth.uid();
   v_name text;
   v_archived_at timestamptz;
+  v_is_active_anterior boolean;
   v_move_to uuid;
   v_moved_members integer;
   v_moved_conversations integer;
@@ -1500,8 +1508,9 @@ BEGIN
          NULLIF(a.detalhes ->> 'moved_members', '')::integer,
          NULLIF(a.detalhes ->> 'moved_conversations', '')::integer,
          a.detalhes -> 'moved_members_ids',
-         a.detalhes -> 'moved_conversations_ids'
-    INTO v_move_to, v_moved_members, v_moved_conversations, v_move_members_json, v_move_conv_json
+         a.detalhes -> 'moved_conversations_ids',
+         (a.detalhes ->> 'is_active_anterior')::boolean
+    INTO v_move_to, v_moved_members, v_moved_conversations, v_move_members_json, v_move_conv_json, v_is_active_anterior
     FROM public.contact_archival_audit a
    WHERE a.entidade = 'departamento' AND a.entidade_id = p_department_id AND a.operacao = 'arquivamento'
    ORDER BY a.criado_em DESC, a.id DESC
@@ -1534,7 +1543,7 @@ BEGIN
   END IF;
 
   UPDATE public.departments
-     SET archived_at = NULL, archived_by = NULL, is_active = true, updated_at = now()
+     SET archived_at = NULL, archived_by = NULL, is_active = coalesce(v_is_active_anterior, true), updated_at = now()
    WHERE id = p_department_id;
 
   INSERT INTO public.contact_archival_audit (entidade, entidade_id, operacao, autor, autor_profile, detalhes)
