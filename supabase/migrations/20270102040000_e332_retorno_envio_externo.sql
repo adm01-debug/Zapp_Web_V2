@@ -54,6 +54,9 @@ create table if not exists public.integration_message_log (
     check (status in ('accepted', 'sending', 'sent', 'delivered', 'read', 'failed'))
 );
 
+-- Reaplicacao sobre uma tabela que ja existia sem a coluna (create table if not exists nao altera).
+alter table public.integration_message_log add column if not exists connection_id uuid;
+
 comment on table public.integration_message_log is
   'Pedido de envio feito por outro sistema pela edge integration-messages (E332). '
   'Dono do envio para efeito de consulta/aviso: so o `project` da linha ve o estado. '

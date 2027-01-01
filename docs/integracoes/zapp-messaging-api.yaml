@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zapp Web - API de mensageria para sistemas internos da Promo
-  version: 1.0.0
+  version: 1.1.0
   description: |
     Canal oficial de WhatsApp do ecossistema Promo Brindes. Qualquer sistema
     interno (Lalamove V2, Promo Gifts, automacoes) envia mensagem a colaborador
@@ -16,13 +16,31 @@ info:
     Implementacao: `supabase/functions/integration-messages/index.ts`.
     Contrato executavel: `supabase/functions/integration-messages/index.test.ts`.
 
-    Autenticacao por `Authorization: Bearer <ZAPP_INTEGRATION_API_KEY>`,
-    comparada em tempo constante. Sem o secret configurado a edge responde 401 -
-    nunca abre por falta de configuracao.
+    Autenticacao por `Authorization: Bearer <chave>`, comparada em tempo constante.
+    A chave e a do consumidor em `external_project_keys` (hash sha256, ativa) - ela
+    identifica o sistema dono do envio. A chave estatica antiga (`ZAPP_INTEGRATION_API_KEY`)
+    continua enviando, mas nao tem identidade: consulta de estado responde 403 e o
+    envio nao gera aviso de retorno. Chave ausente ou desconhecida = 401.
 
-    Sem ledger nesta versao: `client_message_id` e correlacionado nos logs, mas a
-    deduplicacao persistente exige tabela propria e fica para a proxima entrega.
-    Um retry do chamador pode duplicar a mensagem.
+    Idempotencia (E332): `client_message_id` vira `request_id` do envio. Repetir o
+    envio com o mesmo `client_message_id` e o mesmo consumidor devolve `202` com
+    `idempotent: true` e o `message_id` original, sem chamar o provedor de novo.
+
+    Retorno de entrega (E332): `GET /messages/status?request_id=...` ou
+    `?provider_message_id=...` (ate 100 ids por chamada, separados por virgula)
+    devolve o estado de cada envio do consumidor autenticado: `accepted`, `sent`,
+    `delivered`, `read` ou `failed`, com `enviado_em`, `entregue_em`, `lido_em`,
+    `falhou_em`. So o dono da chave ve o envio; mensagem de outro consumidor e
+    inexistente dao o MESMO 404 (`not_found`). `project` nunca vem da query.
+
+    Aviso ativo (E332): cada mudanca de estado (enviado, entregue, lido, falhou)
+    vira UM aviso assinado para o destino cadastrado do consumidor
+    (`ZAPP_ENVIO_DESTINOS`), com header `x-internal-secret` = segredo do consumidor
+    no Vault (`zapp_envio_<project>_secret`). Corpo: `evento: zapp.envio_atualizado`,
+    `versao: "1"`, `sistema`, `chave: envio:<envio_id>:<estado>` (deduplicar por ela),
+    `ocorrido_em` e `dados: {envio_id, estado, status_zapp, ocorrido_em}`. Nunca
+    carrega texto, telefone, nome ou JID. Sem destino ou segredo cadastrado o aviso
+    fica pendente, sem perder nem queimar tentativa (ate 5 tentativas por HTTP).
 
     Codigos de erro estao estaveis: o cliente mapeia codigo -> acao
     (`invalid_number`/`instance_unavailable` -> fallback imediato,
@@ -164,6 +182,67 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /messages/status:
+    get:
+      tags: [mensagens]
+      summary: Estado de entrega, leitura ou falha dos envios do consumidor
+      description: >
+        Devolve o estado atual (fonte unica: a propria mensagem no Zapp) dos envios
+        feitos pelo consumidor autenticado. Filtra sempre pelo consumidor da chave.
+        Sem identificador na query = 400 `invalid_request`. Envio inexistente ou de
+        outro consumidor = o mesmo 404 `not_found`. Chave estatica antiga = 403
+        `forbidden`.
+      operationId: messageStatus
+      parameters:
+        - name: request_id
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Um ou mais `client_message_id` separados por virgula (ate 100).
+        - name: provider_message_id
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Um ou mais ids do provedor separados por virgula (ate 100).
+      responses:
+        '200':
+          description: Estados encontrados dos envios do consumidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusResponse'
+        '400':
+          description: Sem `request_id` nem `provider_message_id` (`invalid_request`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial ausente ou invalida (`unauthorized`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: A credencial nao identifica um consumidor, ex. chave estatica antiga (`forbidden`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Nenhum envio do consumidor com esse identificador, ou envio de outro consumidor (`not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Consulta temporariamente indisponivel (`provider_rejected`); tente de novo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /health:
     get:
       tags: [saude]
@@ -252,7 +331,50 @@ components:
           const: queued
         idempotent:
           type: boolean
-          description: Sempre `false` nesta versao (sem ledger).
+          description: '`true` quando o `client_message_id` ja tinha sido enviado por este consumidor: nada foi reenviado e `message_id` e o original.'
+    StatusResponse:
+      type: object
+      required: [mensagens, consumidor]
+      properties:
+        consumidor:
+          type: string
+          description: Slug do consumidor dono da chave.
+        mensagens:
+          type: array
+          items:
+            type: object
+            required: [request_id, destination_kind, message_kind, enviado_em, status]
+            properties:
+              request_id:
+                type: string
+                description: O `client_message_id` informado no envio.
+              provider_message_id:
+                type: [string, 'null']
+                description: Id da mensagem no provedor (quando conhecido).
+              destination_kind:
+                type: string
+                enum: [contact, group]
+              message_kind:
+                type: string
+                enum: [text, media]
+              enviado_em:
+                type: string
+                format: date-time
+              status:
+                type: string
+                enum: [accepted, sending, sent, delivered, read, failed]
+              entregue_em:
+                type: [string, 'null']
+                format: date-time
+              lido_em:
+                type: [string, 'null']
+                format: date-time
+              falhou_em:
+                type: [string, 'null']
+                format: date-time
+              erro:
+                type: [string, 'null']
+                description: So preenchido quando falhou.
     Health:
       type: object
       required: [connection, pending, provider]
@@ -285,6 +407,8 @@ components:
                 - rate_limited
                 - provider_rejected
                 - not_found
+                - forbidden
+                - invalid_request
             message:
               type: string
               description: Texto fixo do contrato. Nunca carrega corpo do provedor nem destinatario.

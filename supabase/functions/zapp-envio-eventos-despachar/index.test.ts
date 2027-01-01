@@ -138,6 +138,7 @@ Deno.test("limite normalizado fica entre 1 e MAX e drenar respeita o teto", asyn
   const { d, feitos } = deps({}, pends);
   const r = await drenar(d, 2);
   assertEquals(r.lidos, 5);
+  assertEquals(feitos.posts.length, 5);
   assertEquals(feitos.entregues.length, 5);
 });
 
