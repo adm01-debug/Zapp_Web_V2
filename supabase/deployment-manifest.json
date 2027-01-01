@@ -7,9 +7,9 @@
     "sha256": "f844158c18a350bf5d2be492d0eafd561d13ad709b29d8dbfc7247d16e84739b"
   },
   "summary": {
-    "function_count": 102,
-    "source_file_count": 231,
-    "verify_jwt_true": 80,
+    "function_count": 103,
+    "source_file_count": 232,
+    "verify_jwt_true": 81,
     "verify_jwt_false": 22
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
@@ -798,6 +798,11 @@
       "path": "supabase/functions/csp-report/index.ts",
       "bytes": 4842,
       "sha256": "7dc86eabe19a15e9e70b4cb834aac374d82c83e2954a54d76e614cbf39d2fc03"
+    },
+    {
+      "path": "supabase/functions/deep-link-draft/index.ts",
+      "bytes": 5980,
+      "sha256": "041e2345b7a805ee8b68ec901f93cb783fe3488db375f2999d7d89604e67788a"
     },
     {
       "path": "supabase/functions/detect-new-device/index.ts",
@@ -2227,6 +2232,22 @@
         "supabase/functions/_shared/schemas.ts",
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/csp-report/index.ts"
+      ]
+    },
+    {
+      "name": "deep-link-draft",
+      "entrypoint": "supabase/functions/deep-link-draft/index.ts",
+      "verify_jwt": true,
+      "source_sha256": "552ffae13bdfd21fecdeea606fd4d641b2766cb60017ae7f960c4b448ae1d554",
+      "source_files": [
+        "supabase/functions/_shared/client-ip.ts",
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/deep-link-draft/index.ts"
       ]
     },
     {
@@ -3729,5 +3750,5 @@
       ]
     }
   ],
-  "manifest_sha256": "ae8b0f356d2549dc6a26e85e895ffbba3a5bf38a039cedcbbbb4a4d092ff86f9"
+  "manifest_sha256": "df6ebcee2337dada0c49e667fa31edeadf9ae3702ccd75f78ea520814adcd0a2"
 }
