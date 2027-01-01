@@ -11,6 +11,14 @@
 /** Teto do texto que o emissor codifica na URL. */
 export const DEEP_LINK_TEXTO_MAX = 2000;
 
+/**
+ * Teto do rascunho guardado por referência: o mesmo do texto na URL.
+ *
+ * O emissor não é obrigado a conhecer o teto — a gravação recusa acima dele em
+ * vez de cortar, e quem chamou recebe o erro em vez de um texto pela metade.
+ */
+export const DEEP_LINK_RASCUNHO_TEXTO_MAX = DEEP_LINK_TEXTO_MAX;
+
 /** Teto do endereço que entrega o rascunho (`draft_url`). */
 export const DEEP_LINK_RASCUNHO_URL_MAX = 2000;
 
@@ -85,7 +93,27 @@ export function normalizarRascunhoUrlDeepLink(bruto: string | null | undefined):
   } catch {
     return null;
   }
-  return url.protocol === 'https:' ? url.toString() : null;
+  if (url.protocol !== 'https:') return null;
+  // A referência é o último caminho de um endereço emitido pelo Zapp
+  // (`POST /functions/v1/deep-link-draft` devolve a URL inteira). Link que traz
+  // `?draft=` está no formato do próprio Zapp.
+  const referencia = url.searchParams.get('draft');
+  if (referencia && !REFERENCIA_DEEP_LINK.test(referencia.toLowerCase())) return null;
+  return url.toString();
+}
+
+/** Formato da referência: 32 hex (128 bits), sem o hífen para caber no endereço. */
+export const REFERENCIA_DEEP_LINK = /^[0-9a-f]{32}$/;
+
+/** `draft=<referência>` de um endereço do Zapp (e só isso: não confunde com outro link). */
+export function referenciaDoRascunho(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    const referencia = new URL(url).searchParams.get('draft')?.toLowerCase() ?? '';
+    return REFERENCIA_DEEP_LINK.test(referencia) ? referencia : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Destino completo a partir da query (`window.location.search` ou só `?a=b`). */

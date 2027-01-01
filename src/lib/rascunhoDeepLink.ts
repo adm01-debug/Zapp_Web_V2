@@ -14,11 +14,12 @@
  * - timeout curto e descarte em qualquer erro: o link abre a conversa vazia em
  *   vez de falhar, e o rascunho é consumido uma vez só.
  */
-import { supabase } from '@/integrations/supabase/client';
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from '@/integrations/supabase/client';
 import {
   DEEP_LINK_RASCUNHO_TIMEOUT_MS,
   normalizarRascunhoUrlDeepLink,
   normalizarTextoDeepLink,
+  referenciaDoRascunho,
 } from './deepLinkZapp';
 
 async function tokenDaSessao(): Promise<string | null> {
@@ -144,6 +145,50 @@ export async function buscarRascunhoDeepLink(
     clearTimeout(timer);
   }
 }
+/**
+ * Rascunho emitido pelo próprio Zapp (`POST /functions/v1/deep-link-draft`).
+ *
+ * O texto vem no corpo da resposta, nunca na URL; a chamada leva a sessão de
+ * quem abriu o link. Recusa (inválida, vencida, de outro usuário, rede) e
+ * timeout viram `null`: a conversa abre vazia, como manda o contrato do link.
+ */
+export async function buscarRascunhoDoZapp(
+  url: string,
+  timeoutMs: number = DEEP_LINK_RASCUNHO_TIMEOUT_MS,
+): Promise<string | null> {
+  const referencia = referenciaDoRascunho(url);
+  if (!referencia) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const token = await tokenDaSessao();
+    if (!token) return null;
+    const resposta = await fetch(`${SUPABASE_URL}/functions/v1/deep-link-draft`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        accept: 'application/json',
+        authorization: `Bearer ${token}`,
+        apikey: SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ draft: referencia }),
+      signal: controller.signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+    if (!resposta.ok) return null;
+    const corpo: unknown = await resposta.json();
+    if (!corpo || typeof corpo !== 'object') return null;
+    const texto = (corpo as { texto?: unknown }).texto;
+    if (typeof texto !== 'string') return null;
+    return normalizarTextoDeepLink(texto);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Caminho usado pela tela: pega o token da sessão do Zapp e busca o rascunho.
  * Nunca lança; devolve `null` quando não há o que aplicar.
