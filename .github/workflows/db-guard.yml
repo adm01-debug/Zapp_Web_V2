@@ -571,6 +571,16 @@ jobs:
         env:
           TASKS_REARM_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/tasks-rearm-on-remind-change.test.sh
+
+      - name: Simular aviso de sistema no chat interno
+        env:
+          AVISO_SISTEMA_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/aviso-sistema-chat-interno.test.sh
+
+      - name: Simular exclusao que vira arquivamento
+        env:
+          ARQUIVAR_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/excluir-vira-arquivar.test.sh
       # Item 72 (R2-AUTH-006): pedido anônimo de reset resolve a identidade no
       # servidor (auth.users), conta inexistente não grava nem revela, e o rate
       # limit anônimo responde igual ao caminho sem limite (silencioso).
