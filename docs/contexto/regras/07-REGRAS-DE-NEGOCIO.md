@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `28efc369b1` · branch `main` · 2027-01-01 09:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbe334217d` · branch `main` · 2027-01-01 10:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -423,7 +423,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `connection_health_logs` | Admins can delete health logs | DELETE | authenticated | permissive | `is_admin(auth.uid())` |  |
 | `rate_limit_configs` | Admins can manage rate limit configs | ALL | authenticated | permissive | `is_admin(auth.uid())` | `is_admin(auth.uid())` |
 | `webhook_rate_limits` | Admins can insert rate limits | INSERT | authenticated | permissive |  | `is_admin(auth.uid())` |
-| … +354 linhas — lista completa em `context.json` | | | | | | |
+| … +357 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1236,7 +1236,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `revoke_auth_sessions` | scope local exige actor_user_id e target_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `revoke_auth_sessions` | scope others exige actor_user_id e preserve_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `set_team_member_role` | invalid role: % | `supabase/migrations/20261004185228_team_membership_bootstrap_owner_grants.sql` |
-| … +903 linhas — lista completa em `context.json` | | |
+| … +906 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4265,7 +4265,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DATA_JOB_GRACE_CYCLES` | `2` | `src/components/talkx/tracking/talkxDataJobs.ts` |
 | `TALKX_STALL_MIN_MS` | `180` | `src/components/talkx/tracking/talkxHealth.ts` |
 | `TALKX_RATE_WINDOW_MIN` | `5` | `src/components/talkx/tracking/talkxHealth.ts` |
-| … +952 linhas — lista completa em `context.json` | | |
+| … +954 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4571,7 +4571,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `-- where a.last_activity_at < now() - interval '15 minutes'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
 | `-- where r.updated_at >= now() - interval '15 minutes'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
 | `AND r.status_changed_at >= now() - interval '24 hours'` | `supabase/migrations/20261006193547_talkx_purge_nao_falsa_falha_recente.sql` |
-| … +178 linhas — lista completa em `context.json` | |
+| … +180 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5116,7 +5116,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26268 testes em 2814 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26272 testes em 2814 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5964,4 +5964,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | não editável, sem permissão). Sem este mapa o atendente via só "Não foi possível | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | editar" e não sabia se era prazo, permissão ou mensagem apagada. | `src/components/inbox/chat/useChatPanelHandlers.ts` |
 | * R2-INB-016 (item 312) — limite de caracteres do editor. O botão Enviar já era | `src/components/inbox/chat/useChatPanelHandlers.ts` |
-| … +2119 linhas — lista completa em `context.json` | |
+| … +2120 linhas — lista completa em `context.json` | |

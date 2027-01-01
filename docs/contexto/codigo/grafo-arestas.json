@@ -13253,6 +13253,11 @@
    "supabase/functions/_shared/request-contracts.ts",
    "supabase/functions/_shared/validation.ts"
   ],
+  "supabase/functions/deep-link-draft/index.ts": [
+   "supabase/functions/_shared/contract-kit.ts",
+   "supabase/functions/_shared/request-contracts.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/detect-new-device/index.ts": [
    "supabase/functions/_shared/email-font-stack.ts",
    "supabase/functions/_shared/notification-events.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "28efc369b1e45c70128c5a5c99e7bde7a6353433",
+  "commit": "bbe334217d9a0b88af782168dc173b0ea09f9c79",
   "branch": "main",
-  "data_commit": "2027-01-01T06:58:40-03:00",
+  "data_commit": "2027-01-01T07:41:38-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "bbe33421",
+    "data": "2027-01-01",
+    "assunto": "feat(inbox): rascunho de mensagem por referencia do proprio Zapp (E339 #4086) (#4752)"
+   },
    {
     "sha": "28efc369",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "e840be83",
     "data": "2026-12-29",
     "assunto": "feat(team-chat): nada se apaga - grupo arquivado, mensagem soft delete e departamento desativado (#4692)"
-   },
-   {
-    "sha": "762e03c0",
-    "data": "2026-12-29",
-    "assunto": "feat(inbox): bloqueio de contato no menu da mensagem (acao orfa do resgate) (#4689)"
    }
   ],
-  "arquivos_mudados_7d": 852,
+  "arquivos_mudados_7d": 855,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 795
+    "mudancas": 797
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/talkx",
-    "mudancas": 404
+    "mudancas": 401
    },
    {
     "pasta": "analise-prs/resgate-261115/dossies",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 306
+    "mudancas": 307
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "ESTADO.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -218,15 +218,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/inbox/ChatPanel.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/db-guard.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/inbox/ChatPanel.tsx",
     "mudancas": 8
    },
    {
@@ -254,10 +254,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/pendencias/mena-a-es-com-notificaa-a-o-tc79.md",
     "mudancas": 5
    },
@@ -271,10 +267,6 @@
    },
    {
     "arquivo": "src/components/copilot/RadarPhase8to15Panel.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/talkx/__tests__/TalkXSuppression.importExport.test.tsx",
     "mudancas": 5
    },
    {
@@ -296,6 +288,14 @@
    {
     "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
     "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
+    "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/contabilizar-streaming-e-cancelamentos-ia053.md",
+    "mudancas": 4
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15826,
-  "arquivos_codigo": 5862,
-  "linhas_codigo": 1073497,
+  "arquivos_total": 15829,
+  "arquivos_codigo": 5863,
+  "linhas_codigo": 1073826,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -324,9 +324,9 @@
   "modulos": 158,
   "componentes": 1009,
   "hooks": 635,
-  "edge_functions": 102,
-  "tabelas": 287,
-  "migrations": 1333,
+  "edge_functions": 103,
+  "tabelas": 288,
+  "migrations": 1334,
   "cron_jobs": 57,
   "testes": 3231,
   "workflows": 26,
@@ -780,7 +780,7 @@
   },
   "src/components": {
    "arquivos": 2563,
-   "linhas": 432776
+   "linhas": 432857
   },
   "src/config": {
    "arquivos": 3,
@@ -812,7 +812,7 @@
   },
   "src/lib": {
    "arquivos": 361,
-   "linhas": 45665
+   "linhas": 45738
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -855,8 +855,8 @@
    "linhas": 1866
   },
   "supabase/functions": {
-   "arquivos": 534,
-   "linhas": 157713
+   "arquivos": 535,
+   "linhas": 157881
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -864,7 +864,7 @@
   },
   "tests/contracts": {
    "arquivos": 105,
-   "linhas": 22749
+   "linhas": 22756
   },
   "vite.config.ts": {
    "arquivos": 1,

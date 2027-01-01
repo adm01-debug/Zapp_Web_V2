@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "28efc369b1e45c70128c5a5c99e7bde7a6353433",
+  "sha": "bbe334217d9a0b88af782168dc173b0ea09f9c79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2027-01-01 09:59 UTC",
-  "files_total": 15690,
-  "code_files": 9085,
-  "code_lines": 1369982
+  "generated_at": "2027-01-01 10:42 UTC",
+  "files_total": 15693,
+  "code_files": 9088,
+  "code_lines": 1370451
  },
  "version": "1.3.2",
- "facts_hash": "977679a790bf755b",
+ "facts_hash": "0c571baa6a51b1f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,9 +372,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3251,
+   ".sql": 3253,
    ".tsx": 2785,
-   ".ts": 2389,
+   ".ts": 2390,
    ".mjs": 527,
    ".py": 132,
    ".cjs": 19,
@@ -30285,6 +30285,36 @@
     "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
    },
    {
+    "name": "rascunhos_deep_link_do_criador",
+    "table": "rascunhos_deep_link",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "criador_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "name": "rascunhos_deep_link_criar_do_criador",
+    "table": "rascunhos_deep_link",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "criador_id = auth.uid()",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "name": "rascunhos_deep_link_apagar_do_criador",
+    "table": "rascunhos_deep_link",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "criador_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -56558,6 +56588,22 @@
     "src": "supabase/migrations/20261231233000_historico_outras_fontes.sql"
    },
    {
+    "name": "rascunhos_deep_link_criador_idx",
+    "table": "rascunhos_deep_link",
+    "columns": "criador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "name": "rascunhos_deep_link_validade_idx",
+    "table": "rascunhos_deep_link",
+    "columns": "valido_ate",
+    "unique": false,
+    "where": "WHERE consumido_em IS NULL",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -59839,6 +59885,7 @@
    "supabase/migrations/20261231120000_historico_sem_contato.sql",
    "supabase/migrations/20261231233000_historico_outras_fontes.sql",
    "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+   "supabase/migrations/20261231235900_rascunho_deep_link.sql",
    "supabase/migrations/20270101030000_historico_ajustes.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -59942,6 +59989,7 @@
    "supabase/voltas/volta-20261231120000_historico_sem_contato.sql",
    "supabase/voltas/volta-20261231233000_historico_outras_fontes.sql",
    "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
+   "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
    "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -60231,6 +60279,7 @@
    "mensagens_historico": "enabled",
    "historico_complementos": "enabled",
    "historico_reacoes": "enabled",
+   "rascunhos_deep_link": "enabled",
    "historico_ajustes": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
@@ -79777,6 +79826,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "rascunhos_deep_link",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "rascunhos_deep_link",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "rascunhos_deep_link",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "criar_rascunho_deep_link",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "abrir_rascunho_deep_link",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "historico_ajustes",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -87106,6 +87195,21 @@
     "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
    },
    {
+    "function": "criar_rascunho_deep_link",
+    "msg": "rascunho_deep_link_sem_autor",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "function": "criar_rascunho_deep_link",
+    "msg": "rascunho_deep_link_texto_invalido",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "function": "criar_rascunho_deep_link",
+    "msg": "rascunho_deep_link_destinatario_invalido",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -89191,6 +89295,27 @@
      "profiles"
     ],
     "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "deep-link-draft",
+    "file": "supabase/functions/deep-link-draft/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "profiles"
+    ],
+    "env": [
+     "ZAPP_PUBLIC_URL"
+    ],
     "external": [],
     "invokes": [],
     "doc": "",
@@ -95665,7 +95790,7 @@
   {
    "module": "src/components",
    "files": 2563,
-   "lines": 432776,
+   "lines": 432857,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -96379,7 +96504,7 @@
   {
    "module": "src/lib",
    "files": 361,
-   "lines": 45665,
+   "lines": 45738,
    "tables": [
     "ai_suggestion_outcomes",
     "audit_logs",
@@ -96421,7 +96546,7 @@
     "dashboard-kpi-dictionary.ts: KpiUnit, KpiDefinition, KpiGroup, KPI_DICTIONARY, KPI_DEFINITIONS, findKpiGroup",
     "debounce.ts: debounce, useDebouncedCallback",
     "deepLinkContato.ts: ResultadoCriacaoContato, nomeDoContatoNovo, criarContatoDoDeepLink",
-    "deepLinkZapp.ts: DEEP_LINK_TEXTO_MAX, DEEP_LINK_RASCUNHO_URL_MAX, DEEP_LINK_RASCUNHO_TIMEOUT_MS, DEEP_LINK_GRUPOS_MAX, DestinoDeepLinkZapp, normalizarTelefoneDeepLink",
+    "deepLinkZapp.ts: DEEP_LINK_TEXTO_MAX, DEEP_LINK_RASCUNHO_TEXTO_MAX, DEEP_LINK_RASCUNHO_URL_MAX, DEEP_LINK_RASCUNHO_TIMEOUT_MS, DEEP_LINK_GRUPOS_MAX, DestinoDeepLinkZapp",
     "deployment-update.ts: AcaoNaAtualizacao, decidirAcaoNaAtualizacao, startDeploymentUpdateMonitor, APP_BUILD_ID",
     "downloadFile.ts: DownloadFileOptions, notifyDownloadBlocked, downloadFileWithPermission",
     "edgeAuthHeaders.ts: edgeAuthHeaders",
@@ -97146,8 +97271,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 534,
-   "lines": 157713,
+   "files": 535,
+   "lines": 157881,
    "tables": [
     "ai_conversation_tags",
     "ai_jobs",
@@ -97401,8 +97526,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1333,
-   "lines": 147714,
+   "files": 1334,
+   "lines": 147833,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -97619,8 +97744,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 5,
-   "lines": 702,
+   "files": 6,
+   "lines": 723,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -97631,13 +97756,14 @@
     "supabase/voltas/volta-20261231120000_historico_sem_contato.sql",
     "supabase/voltas/volta-20261231233000_historico_outras_fontes.sql",
     "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
+    "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
     "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
    ]
   },
   {
    "module": "tests",
    "files": 105,
-   "lines": 22749,
+   "lines": 22756,
    "tables": [
     "audit_logs",
     "conversation_analyses",
@@ -99630,6 +99756,7 @@
      "supabase/functions/connection-health-check/index.ts",
      "supabase/functions/copilot-live/index.ts",
      "supabase/functions/crm-integration/index.ts",
+     "supabase/functions/deep-link-draft/index.ts",
      "supabase/functions/evolution-api/index.ts",
      "supabase/functions/get-sip-password/index.ts",
      "supabase/functions/message-delivery/index.ts",
@@ -103296,11 +103423,17 @@
     "scripts/e2e-isolated/network-contexts.mjs",
     "scripts/e2e-isolated/network-proof.mjs"
    ],
+   "ZAPP_PUBLIC_URL": [
+    "supabase/functions/deep-link-draft/index.ts"
+   ],
    "ZAPP_TEST_PG_PASSWORD": [
     "scripts/db-audit/psql-environment.integration.mjs"
    ]
   },
   "rpc": {
+   "abrir_rascunho_deep_link": [
+    "supabase/functions/deep-link-draft/index.ts"
+   ],
    "accept_department_invite": [
     "src/hooks/team-chat/useRedeemDepartmentInvite.ts"
    ],
@@ -103503,6 +103636,9 @@
    ],
    "create_team_group_conversation": [
     "src/hooks/team-chat/useTeamChatMutations.ts"
+   ],
+   "criar_rascunho_deep_link": [
+    "supabase/functions/deep-link-draft/index.ts"
    ],
    "current_profile_id": [
     "src/hooks/crm/useSalvarConversationMemory.ts"
@@ -127959,6 +128095,10 @@
     "text": "Le no maximo MAX_BODY bytes; acima disso cancela o stream em vez de bufferizar tudo."
    },
    {
+    "file": "supabase/functions/deep-link-draft/index.ts",
+    "text": "abertura, uma única vez, para o destinatário logado, antes do prazo;"
+   },
+   {
     "file": "supabase/functions/detect-new-device/index.ts",
     "text": "Rate limit por USUÁRIO (sem IP): o limite governa só o envio do e-mail de"
    },
@@ -145840,6 +145980,16 @@
     "file": "supabase/functions/csp-report/index.ts",
     "name": "MAX_REPORTS",
     "value": "10"
+   },
+   {
+    "file": "supabase/functions/deep-link-draft/index.ts",
+    "name": "TEXTO_MAX",
+    "value": "2000"
+   },
+   {
+    "file": "supabase/functions/deep-link-draft/index.ts",
+    "name": "RECUSA",
+    "value": "\"rascunho_indisponivel\""
    },
    {
     "file": "supabase/functions/elevenlabs-dialogue/index.ts",
@@ -167596,6 +167746,14 @@
    {
     "file": "supabase/migrations/20261230200000_historico_whaticket.sql",
     "line": "AND message.created_at < v_now - interval '90 days'"
+   },
+   {
+    "file": "supabase/migrations/20261231235900_rascunho_deep_link.sql",
+    "line": "now() + interval '24 hours');"
+   },
+   {
+    "file": "supabase/migrations/20261231235900_rascunho_deep_link.sql",
+    "line": "valido_ate timestamptz NOT NULL DEFAULT (now() + interval '24 hours'),"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -208656,6 +208814,22 @@
    {
     "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
     "name": "ignora link sem destinatário"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "rascunho por referência do Zapp"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "busca pela referência na edge do Zapp, não pela URL externa"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "referência inválida, vencida ou de outro usuário abre a conversa vazia sem erro"
+   },
+   {
+    "file": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+    "name": "leva o rascunho da referência para o broadcast dos grupos"
    },
    {
     "file": "src/components/talkx/TalkXHelp.test.tsx",
@@ -280588,6 +280762,36 @@
     "src": "supabase/migrations/20261229110000_lote_oito_consertos.sql"
    },
    {
+    "name": "rascunhos_deep_link_do_criador",
+    "table": "rascunhos_deep_link",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "criador_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "name": "rascunhos_deep_link_criar_do_criador",
+    "table": "rascunhos_deep_link",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "criador_id = auth.uid()",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "name": "rascunhos_deep_link_apagar_do_criador",
+    "table": "rascunhos_deep_link",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "criador_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -301974,6 +302178,21 @@
     "src": "supabase/migrations/20261230200000_historico_whaticket.sql"
    },
    {
+    "function": "criar_rascunho_deep_link",
+    "msg": "rascunho_deep_link_sem_autor",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "function": "criar_rascunho_deep_link",
+    "msg": "rascunho_deep_link_texto_invalido",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "function": "criar_rascunho_deep_link",
+    "msg": "rascunho_deep_link_destinatario_invalido",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -311773,6 +311992,7 @@
    "supabase/functions/crm-integration/index.ts",
    "supabase/functions/csat-dispatch/index.ts",
    "supabase/functions/csp-report/index.test.ts",
+   "supabase/functions/deep-link-draft/index.ts",
    "supabase/functions/detect-new-device/index.test.ts",
    "supabase/functions/detect-new-device/index.ts",
    "supabase/functions/elevenlabs-agent-token/index.test.ts",
@@ -312407,6 +312627,7 @@
    "supabase/migrations/20261230200000_historico_whaticket.sql",
    "supabase/migrations/20261231233000_historico_outras_fontes.sql",
    "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+   "supabase/migrations/20261231235900_rascunho_deep_link.sql",
    "supabase/migrations/20270101030000_historico_ajustes.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -332684,6 +332905,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "rascunhos_deep_link",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "rascunhos_deep_link",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "rascunhos_deep_link",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "criar_rascunho_deep_link",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "abrir_rascunho_deep_link",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "historico_ajustes",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -337046,6 +337307,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `abrir_rascunho_deep_link` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/deep-link-draft/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `anon` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/tests/admin_unlock_login_autorizacao.sql"
@@ -337056,6 +337324,13 @@
     "msg": "RPC `authenticated` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/tests/admin_unlock_login_autorizacao.sql"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `criar_rascunho_deep_link` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/deep-link-draft/index.ts"
     ]
    },
    {
@@ -378288,7 +378563,7 @@
   },
   "src/components/inbox/ChatPanel.tsx": {
    "path": "src/components/inbox/ChatPanel.tsx",
-   "lines": 610,
+   "lines": 629,
    "exports": [
     "function ChatPanel"
    ],
@@ -379267,7 +379542,7 @@
   },
   "src/components/inbox/RealtimeInboxView.tsx": {
    "path": "src/components/inbox/RealtimeInboxView.tsx",
-   "lines": 587,
+   "lines": 590,
    "exports": [
     "function RealtimeInboxView"
    ],
@@ -401736,7 +402011,7 @@
   },
   "src/components/system/EntradaDeepLinkZapp.tsx": {
    "path": "src/components/system/EntradaDeepLinkZapp.tsx",
-   "lines": 105,
+   "lines": 115,
    "exports": [
     "function EntradaDeepLinkZapp"
    ],
@@ -401746,7 +402021,7 @@
   },
   "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx": {
    "path": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
-   "lines": 159,
+   "lines": 208,
    "is_test": true,
    "params": [
     {
@@ -401756,6 +402031,10 @@
     {
      "name": "CONTATO",
      "value": "'contato-1'"
+    },
+    {
+     "name": "REF",
+     "value": "'0123456789abcdef0123456789abcdef'"
     }
    ],
    "tests": [
@@ -401768,7 +402047,11 @@
     "nao busca o rascunho quando o texto ja veio na URL",
     "abre a conversa vazia, sem erro na tela, quando o rascunho falha",
     "leva o rascunho buscado para o broadcast dos grupos",
-    "ignora link sem destinatário"
+    "ignora link sem destinatário",
+    "rascunho por referência do Zapp",
+    "busca pela referência na edge do Zapp, não pela URL externa",
+    "referência inválida, vencida ou de outro usuário abre a conversa vazia sem erro",
+    "leva o rascunho da referência para o broadcast dos grupos"
    ]
   },
   "src/components/talkx/TalkXAnalytics.tsx": {
@@ -450730,9 +451013,10 @@
   },
   "src/lib/deepLinkZapp.ts": {
    "path": "src/lib/deepLinkZapp.ts",
-   "lines": 124,
+   "lines": 152,
    "exports": [
     "const DEEP_LINK_TEXTO_MAX",
+    "const DEEP_LINK_RASCUNHO_TEXTO_MAX",
     "const DEEP_LINK_RASCUNHO_URL_MAX",
     "const DEEP_LINK_RASCUNHO_TIMEOUT_MS",
     "const DEEP_LINK_GRUPOS_MAX",
@@ -450741,6 +451025,8 @@
     "function normalizarGruposDeepLink",
     "function normalizarTextoDeepLink",
     "function normalizarRascunhoUrlDeepLink",
+    "const REFERENCIA_DEEP_LINK",
+    "function referenciaDoRascunho",
     "function lerDestinoDeepLink",
     "function temDestinoDeepLink",
     "function urlSemDestinoDeepLink"
@@ -452281,11 +452567,12 @@
   },
   "src/lib/rascunhoDeepLink.ts": {
    "path": "src/lib/rascunhoDeepLink.ts",
-   "lines": 163,
+   "lines": 208,
    "exports": [
     "interface PedidoRascunhoDeepLink",
     "function hostDoRascunhoPermitido",
     "function buscarRascunhoDeepLink",
+    "function buscarRascunhoDoZapp",
     "function buscarRascunhoDoLink"
    ],
    "env": [
@@ -470687,7 +470974,7 @@
   },
   "supabase/functions/_shared/request-contracts.ts": {
    "path": "supabase/functions/_shared/request-contracts.ts",
-   "lines": 440,
+   "lines": 461,
    "exports": [
     "function rejectField",
     "function readJsonBody",
@@ -470727,7 +471014,8 @@
     "const CrmEnqueueSyncSchema",
     "const WhatsAppWebhookV1Schema",
     "const WhatsAppWebhookV2Schema",
-    "const ExternalSendMessageV2Schema"
+    "const ExternalSendMessageV2Schema",
+    "const DeepLinkDraftSchema"
    ],
    "zod": [
     {
@@ -480809,6 +481097,46 @@
    "rule_comments": [
     "Le no maximo MAX_BODY bytes; acima disso cancela o stream em vez de bufferizar tudo."
    ]
+  },
+  "supabase/functions/deep-link-draft/index.ts": {
+   "path": "supabase/functions/deep-link-draft/index.ts",
+   "lines": 147,
+   "exports": [
+    "function handleRequest"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "is_active",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "abrir_rascunho_deep_link",
+    "criar_rascunho_deep_link"
+   ],
+   "env": [
+    "ZAPP_PUBLIC_URL"
+   ],
+   "params": [
+    {
+     "name": "TEXTO_MAX",
+     "value": "2000"
+    },
+    {
+     "name": "RECUSA",
+     "value": "\"rascunho_indisponivel\""
+    }
+   ],
+   "rule_comments": [
+    "abertura, uma única vez, para o destinatário logado, antes do prazo;"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/detect-new-device/index.test.ts": {
    "path": "supabase/functions/detect-new-device/index.test.ts",
@@ -497989,6 +498317,15 @@
    "lines": 275,
    "uses_service_role": true
   },
+  "supabase/migrations/20261231235900_rascunho_deep_link.sql": {
+   "path": "supabase/migrations/20261231235900_rascunho_deep_link.sql",
+   "lines": 119,
+   "temporal": [
+    "now() + interval '24 hours');",
+    "valido_ate timestamptz NOT NULL DEFAULT (now() + interval '24 hours'),"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20270101030000_historico_ajustes.sql": {
    "path": "supabase/migrations/20270101030000_historico_ajustes.sql",
    "lines": 203,
@@ -498923,6 +499260,10 @@
    "path": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
    "lines": 241,
    "uses_service_role": true
+  },
+  "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql": {
+   "path": "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
+   "lines": 21
   },
   "supabase/voltas/volta-20270101030000_historico_ajustes.sql": {
    "path": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
@@ -501771,7 +502112,7 @@
   },
   "tests/contracts/request-contracts.contract.test.ts": {
    "path": "tests/contracts/request-contracts.contract.test.ts",
-   "lines": 270,
+   "lines": 277,
    "is_test": true,
    "errors": [
     "payload deveria ser recusado: ${JSON.stringify(payload)}"
@@ -502220,10 +502561,31 @@
   }
  },
  "git": {
-  "sha": "28efc369b1e45c70128c5a5c99e7bde7a6353433",
+  "sha": "bbe334217d9a0b88af782168dc173b0ea09f9c79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "bbe33421",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(inbox): rascunho de mensagem por referencia do proprio Zapp (E339 #4086) (#4752)",
+    "files": [
+     "ESTADO.md",
+     "src/components/inbox/ChatPanel.tsx",
+     "src/components/inbox/RealtimeInboxView.tsx",
+     "src/components/system/EntradaDeepLinkZapp.tsx",
+     "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
+     "src/lib/deepLinkZapp.ts",
+     "src/lib/rascunhoDeepLink.ts",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/request-contracts.ts",
+     "supabase/functions/deep-link-draft/index.ts",
+     "supabase/migrations/20261231235900_rascunho_deep_link.sql",
+     "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
+     "tests/contracts/request-contracts.contract.test.ts"
+    ]
+   },
    {
     "sha": "28efc369",
     "date": "2027-01-01",
@@ -502808,30 +503170,28 @@
      "scripts/ci/github-settings-guard.mjs",
      "scripts/ci/github-settings-guard.unit.mjs"
     ]
-   },
-   {
-    "sha": "4a28e049",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(db): envio deixa de recusar anexo de nome comum (#4693)",
-    "files": [
-     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
-     "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/deployment-manifest.json",
+    6
+   ],
    [
     "scripts/automation.config.json",
     6
    ],
    [
-    "supabase/deployment-manifest.json",
-    5
-   ],
-   [
     "src/components/inbox/chat/HistoricoBubble.tsx",
     4
+   ],
+   [
+    "ESTADO.md",
+    3
+   ],
+   [
+    "src/components/inbox/ChatPanel.tsx",
+    3
    ],
    [
     "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
@@ -502839,10 +503199,6 @@
    ],
    [
     "src/lib/historicoWhaticket.ts",
-    3
-   ],
-   [
-    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     3
    ],
    [
@@ -502866,15 +503222,7 @@
     2
    ],
    [
-    "src/components/inbox/ChatPanel.tsx",
-    2
-   ],
-   [
     "src/hooks/chat/useMessages.ts",
-    2
-   ],
-   [
-    "ESTADO.md",
     2
    ],
    [
@@ -502890,15 +503238,19 @@
     2
    ],
    [
-    "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
+    2
+   ],
+   [
+    "src/components/inbox/RealtimeInboxView.tsx",
     1
    ],
    [
-    "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
+    "src/components/system/EntradaDeepLinkZapp.tsx",
     1
    ],
    [
-    "supabase/migrations/20270101030000_historico_ajustes.sql",
+    "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
     1
    ]
   ]

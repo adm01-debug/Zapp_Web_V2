@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `28efc369b1` · branch `main` · 2027-01-01 09:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbe334217d` · branch `main` · 2027-01-01 10:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -479,8 +479,10 @@
 | edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `abrir_rascunho_deep_link` chamada mas não definida nas migrations/types | `supabase/functions/deep-link-draft/index.ts` |
 | rpc | RPC `anon` chamada mas não definida nas migrations/types | `supabase/tests/admin_unlock_login_autorizacao.sql` |
 | rpc | RPC `authenticated` chamada mas não definida nas migrations/types | `supabase/tests/admin_unlock_login_autorizacao.sql` |
+| rpc | RPC `criar_rascunho_deep_link` chamada mas não definida nas migrations/types | `supabase/functions/deep-link-draft/index.ts` |
 | rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `f` chamada mas não definida nas migrations/types | `scripts/ci/supabase-usage-guard-forward-projection.unit.mjs` |

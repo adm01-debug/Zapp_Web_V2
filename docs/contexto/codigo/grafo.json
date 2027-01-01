@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2724,
- "arestas": 9670,
+ "nos": 2725,
+ "arestas": 9673,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 139
+   "importado_por": 140
   },
   {
    "arquivo": "src/types/chat.ts",
@@ -145,11 +145,11 @@
    "importado_por": 44
   },
   {
-   "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 42
+   "arquivo": "supabase/functions/_shared/request-contracts.ts",
+   "importado_por": 43
   },
   {
-   "arquivo": "supabase/functions/_shared/request-contracts.ts",
+   "arquivo": "src/components/ui/popover.tsx",
    "importado_por": 42
   },
   {

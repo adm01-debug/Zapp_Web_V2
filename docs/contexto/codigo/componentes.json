@@ -6552,7 +6552,7 @@
     "ChatPanel"
    ],
    "export_default": null,
-   "linhas": 610,
+   "linhas": 629,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useAmbientColor",
@@ -8086,7 +8086,7 @@
     "RealtimeInboxView"
    ],
    "export_default": null,
-   "linhas": 587,
+   "linhas": 590,
    "dominio": "components/inbox",
    "hooks_locais": [
     "useContactCrm360",

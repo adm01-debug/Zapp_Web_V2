@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (5179)",
+   "TypeScript (5180)",
    "Markdown (4085)",
-   "SQL (3251)",
+   "SQL (3253)",
    "JSON (1947)",
    "JavaScript (555)",
    "Shell (277)",
@@ -1306,7 +1306,7 @@
   {
    "arquivo": "ESTADO.md",
    "titulo": "ESTADO.md — o que está ligado e quem chama",
-   "linhas": 153
+   "linhas": 154
   },
   {
    "arquivo": "FEATURE_REGISTRY.md",
@@ -1803,7 +1803,8 @@
    "WHATSAPP_APP_SECRET",
    "WHATSAPP_VERIFY_TOKEN",
    "ZAPP_BUILD_ID",
-   "ZAPP_INTEGRATION_API_KEY"
+   "ZAPP_INTEGRATION_API_KEY",
+   "ZAPP_PUBLIC_URL"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -2028,6 +2029,10 @@
     "arquivos": 10
    },
    {
+    "host": "zapp.example",
+    "arquivos": 10
+   },
+   {
     "host": "accounts.google.com",
     "arquivos": 9
    },
@@ -2037,10 +2042,6 @@
    },
    {
     "host": "projeto-teste.supabase.co",
-    "arquivos": 9
-   },
-   {
-    "host": "zapp.example",
     "arquivos": 9
    },
    {

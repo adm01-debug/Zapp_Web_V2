@@ -1768,6 +1768,7 @@
     "cleanup-rate-limit-logs",
     "connection-health-check",
     "crm-integration",
+    "deep-link-draft",
     "detect-new-device",
     "elevenlabs-dialogue",
     "elevenlabs-scribe-token",

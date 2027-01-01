@@ -3026,20 +3026,23 @@
    "camada": "lib",
    "exports": [
     "DEEP_LINK_GRUPOS_MAX",
+    "DEEP_LINK_RASCUNHO_TEXTO_MAX",
     "DEEP_LINK_RASCUNHO_TIMEOUT_MS",
     "DEEP_LINK_RASCUNHO_URL_MAX",
     "DEEP_LINK_TEXTO_MAX",
     "DestinoDeepLinkZapp",
+    "REFERENCIA_DEEP_LINK",
     "lerDestinoDeepLink",
     "normalizarGruposDeepLink",
     "normalizarRascunhoUrlDeepLink",
     "normalizarTelefoneDeepLink",
     "normalizarTextoDeepLink",
+    "referenciaDoRascunho",
     "temDestinoDeepLink",
     "urlSemDestinoDeepLink"
    ],
    "export_default": null,
-   "linhas": 124,
+   "linhas": 152,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5436,13 +5439,16 @@
     "PedidoRascunhoDeepLink",
     "buscarRascunhoDeepLink",
     "buscarRascunhoDoLink",
+    "buscarRascunhoDoZapp",
     "hostDoRascunhoPermitido"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 208,
    "tabelas": [],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "deep-link-draft"
+   ],
    "env": [
     "VITE_DEEP_LINK_DRAFT_HOSTS"
    ],

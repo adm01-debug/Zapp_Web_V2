@@ -14056,14 +14056,14 @@
   {
    "arquivo": "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
    "tipo": "unit",
-   "linhas": 159,
+   "linhas": 208,
    "testa": [
     "src/components/system/EntradaDeepLinkZapp.tsx",
     "src/lib/broadcastPendente.ts",
     "src/lib/openContactChat.ts",
     "src/lib/rascunhoDeepLink.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "src/components/talkx/__dev__/__tests__/TalkXKit.test.tsx",
@@ -29285,7 +29285,7 @@
   {
    "arquivo": "tests/contracts/request-contracts.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 270,
+   "linhas": 277,
    "testa": [
     "supabase/functions/_shared/contract-kit.ts",
     "supabase/functions/_shared/request-contracts.ts",

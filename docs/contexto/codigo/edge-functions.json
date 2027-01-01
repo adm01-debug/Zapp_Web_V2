@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 102,
+ "total": 103,
  "verify_jwt_false": [
   "ai-usage-outbox-drain",
   "auth-login",
@@ -1594,6 +1594,41 @@
     "validation.ts"
    ],
    "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "deep-link-draft",
+   "entrada": "supabase/functions/deep-link-draft/index.ts",
+   "arquivos": 1,
+   "linhas": 147,
+   "verify_jwt": true,
+   "metodos": [
+    "POST"
+   ],
+   "tabelas": [
+    "profiles"
+   ],
+   "rpcs": [
+    "abrir_rascunho_deep_link",
+    "criar_rascunho_deep_link"
+   ],
+   "env": [
+    "ZAPP_PUBLIC_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract-kit.ts",
+    "request-contracts.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/lib/rascunhoDeepLink.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

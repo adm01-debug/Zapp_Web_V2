@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1333,
+ "migrations": 1334,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -130,6 +130,7 @@
   "whatsapp_connections_safe"
  ],
  "funcoes": [
+  "abrir_rascunho_deep_link",
   "accept_department_invite",
   "add_agent_xp",
   "add_contact_tag",
@@ -254,6 +255,7 @@
   "create_department_invite",
   "create_team_group_conversation",
   "credit_agent_mini_game_xp",
+  "criar_rascunho_deep_link",
   "crisis_room_snapshot",
   "crm_sync_outbox_cron_enabled",
   "current_profile_id",
@@ -25055,6 +25057,7 @@
     "copilot-live",
     "create-user",
     "crm-integration",
+    "deep-link-draft",
     "evolution-api",
     "get-sip-password",
     "message-delivery",
@@ -26018,6 +26021,120 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "rascunhos_deep_link": {
+   "colunas": {
+    "consumido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criador_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "destinatario": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "referencia": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "texto": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valido_ate": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "(now() + interval '24 hours')",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "rascunhos_deep_link_apagar_do_criador",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "rascunhos_deep_link_criar_do_criador",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "rascunhos_deep_link_do_criador",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "rascunhos_deep_link_criador_idx",
+     "colunas": "criador_id",
+     "unico": false
+    },
+    {
+     "nome": "rascunhos_deep_link_validade_idx",
+     "colunas": "valido_ate",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261231235900_rascunho_deep_link.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "rate_limit_configs": {
    "colunas": {
@@ -40613,6 +40730,11 @@
  ],
  "rpcs_usadas_no_codigo": [
   {
+   "nome": "abrir_rascunho_deep_link",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "accept_department_invite",
    "definida": true,
    "usada_em": 1
@@ -40904,6 +41026,11 @@
   },
   {
    "nome": "create_team_group_conversation",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "criar_rascunho_deep_link",
    "definida": true,
    "usada_em": 1
   },
