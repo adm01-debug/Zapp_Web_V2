@@ -180,8 +180,12 @@ CREATE TABLE IF NOT EXISTS public.contact_archival_manifest (
   coluna text NOT NULL,
   acao text NOT NULL CHECK (acao IN ('reatribuido_para', 'desligado')),
   dados jsonb NOT NULL,
-  criado_em timestamptz NOT NULL DEFAULT now()
+  criado_em timestamptz NOT NULL DEFAULT now(),
+  desfeito_em timestamptz,
+  linha_ref text
 );
+ALTER TABLE public.contact_archival_manifest ADD COLUMN IF NOT EXISTS desfeito_em timestamptz;
+ALTER TABLE public.contact_archival_manifest ADD COLUMN IF NOT EXISTS linha_ref text;
 
 CREATE INDEX IF NOT EXISTS idx_contact_archival_manifest_contact
   ON public.contact_archival_manifest (contact_id, operacao);
@@ -444,6 +448,7 @@ DECLARE
   v_try_phone text[];
   dec integer := 1;
   v_livre boolean;
+  v_usou_sentinela boolean := false;
 BEGIN
   IF coalesce(auth.role(), '') <> 'service_role'
      AND coalesce(public.is_admin_or_supervisor(auth.uid()), false) IS NOT TRUE THEN
@@ -476,6 +481,15 @@ BEGIN
     IF EXISTS (SELECT 1 FROM public.contacts c WHERE c.id = v_primary AND c.merged_into_contact_id IS NOT NULL) THEN
       RAISE EXCEPTION 'contact_merge_primary_archived' USING ERRCODE = '55000';
     END IF;
+    IF EXISTS (SELECT 1 FROM public.contact_archival_audit a
+                WHERE a.entidade = 'contato' AND a.entidade_id = v_id
+                  AND a.operacao = 'desfazer_mesclagem')
+       AND NOT EXISTS (SELECT 1 FROM public.contact_archival_manifest m
+                        WHERE m.contact_id = v_primary AND m.operacao = 'mesclagem'
+                          AND m.origem_contato_id = v_id AND m.desfeito_em IS NULL) THEN
+      -- ja foi desfeita antes: nao reprocessa o manifesto.
+      CONTINUE;
+    END IF;
 
     -- 1) Telefone. O primario e as origens voltam para numeros que existiam antes
     --    (phone e NOT NULL/UNIQUE; a normalizacao do trigger so aceita digitos).
@@ -485,11 +499,11 @@ BEGIN
     SELECT count(*) INTO v_phone_trocas
       FROM public.contact_archival_manifest m
      WHERE m.contact_id = v_primary AND m.operacao = 'mesclagem' AND m.origem_contato_id = v_id
-       AND m.coluna = 'phone' AND m.acao = 'desligado';
+       AND m.desfeito_em IS NULL AND m.coluna = 'phone' AND m.acao = 'desligado';
     IF v_phone_trocas > 0 AND EXISTS (
       SELECT 1 FROM public.contact_archival_manifest m
        WHERE m.contact_id = v_primary AND m.operacao = 'mesclagem' AND m.origem_contato_id = v_id
-         AND m.coluna = 'phone' AND m.acao = 'desligado'
+         AND m.desfeito_em IS NULL AND m.coluna = 'phone' AND m.acao = 'desligado'
          AND m.dados ->> 'novo_phone_do_primario' IS NOT NULL
          AND m.dados ->> 'novo_phone_do_primario' = (SELECT c.phone FROM public.contacts c WHERE c.id = v_primary)
     ) THEN
@@ -500,6 +514,7 @@ BEGIN
           INTO v_livre;
         IF v_livre THEN
           UPDATE public.contacts SET phone = v_cand_phone WHERE id = v_primary;
+          v_usou_sentinela := true;
           EXIT;
         END IF;
         dec := dec + 1;
@@ -508,7 +523,7 @@ BEGIN
     FOR v_row IN
       SELECT * FROM public.contact_archival_manifest
        WHERE contact_id = v_primary AND operacao = 'mesclagem' AND origem_contato_id = v_id
-         AND coluna = 'phone' AND acao = 'desligado'
+         AND desfeito_em IS NULL AND coluna = 'phone' AND acao = 'desligado'
        ORDER BY id
     LOOP
       IF v_row.dados ->> 'phone' IS NOT NULL THEN
@@ -522,23 +537,21 @@ BEGIN
     END LOOP;
     BEGIN
       SELECT c.phone INTO v_plain_phone FROM public.contacts c WHERE c.id = v_primary;
-      IF v_phone_trocas > 0 AND v_plain_phone IS NOT NULL AND left(v_plain_phone, 2) <> '99' AND length(v_plain_phone) = 13 THEN
-        NULL; -- telefone do primario nao foi trocado por esta origem: nao mexer
-      ELSIF v_plain_phone IS NULL OR left(v_plain_phone, 2) = '99' OR length(v_plain_phone) <> 13 THEN
+      IF v_usou_sentinela THEN
         SELECT coalesce(array_agg(x.cand ORDER BY x.ord), '{}')
           INTO v_try_phone
           FROM (
             SELECT dados ->> 'phone_anterior_do_primario' AS cand, min(id) AS ord
               FROM public.contact_archival_manifest
              WHERE contact_id = v_primary AND operacao = 'mesclagem' AND origem_contato_id = v_id
-               AND coluna = 'phone' AND acao = 'desligado'
+               AND desfeito_em IS NULL AND coluna = 'phone' AND acao = 'desligado'
                AND coalesce(dados ->> 'phone_anterior_do_primario','') <> ''
              GROUP BY 1
             UNION ALL
             SELECT dados ->> 'phone', 1000000 + min(id)
               FROM public.contact_archival_manifest
              WHERE contact_id = v_primary AND operacao = 'mesclagem' AND origem_contato_id = v_id
-               AND coluna = 'phone' AND acao = 'desligado'
+               AND desfeito_em IS NULL AND coluna = 'phone' AND acao = 'desligado'
                AND coalesce(dados ->> 'phone','') <> ''
              GROUP BY 1
           ) x;
@@ -568,7 +581,6 @@ BEGIN
     --    proprio escopo e o record volta ao inicio sem disparar "is not assigned yet".
     DECLARE
       v_row record;
-      v_unico text;
     BEGIN
     FOR v_row IN
       SELECT * FROM public.contact_archival_manifest
@@ -586,14 +598,11 @@ BEGIN
         CONTINUE;
       END IF;
 
-      SELECT EXISTS (
-        SELECT 1 FROM information_schema.columns
-         WHERE table_schema = 'public' AND table_name = v_row.tabela AND column_name = 'id'
-      ) INTO v_has_id;
+      v_has_id := v_row.tabela IN ('copilot_feedback', 'copilot_sessions');
 
       IF v_has_id THEN
         BEGIN
-          IF v_row.acao = 'desligado' THEN
+            IF v_row.acao = 'desligado' THEN
             -- a linha foi apagada na colisao (o primario ja tinha a sua): volta como estava.
             BEGIN
               EXECUTE format(
@@ -604,55 +613,21 @@ BEGIN
               NULL;
             END;
           ELSE
-            -- id muda (ou some) na colisao; casa pelas demais colunas gravadas.
-            -- A linha pode ter sido descartada, ou mudado de dono depois.
-            -- id muda (ou some) na colisao; casa o restante pelas colunas do manifesto
-            -- (fiel a linha original, ao contrario de chutar linhas por updated_at em massa).
-            -- colunas UNIQUE que a linha original carrega: identificam a linha certa
-            -- depois que a colisao mudou o id.
-            SELECT string_agg(format('%I = $3::jsonb ->> %L', a.attname, a.attname), ' AND ')
-              INTO v_unico
-              FROM pg_index i
-              JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
-             WHERE i.indrelid = format('public.%I', v_row.tabela)::regclass
-               AND i.indisunique AND NOT i.indisprimary AND i.indnkeyatts = i.indnatts
-               AND a.attname <> 'id';
-            IF v_unico IS NOT NULL THEN
-              v_unico := v_unico || format(' AND %I = $2', v_row.coluna);
-            END IF;
-            -- 1) pelo id original; 2) id mudou na colisao: as colunas UNIQUE da linha
-            --    original (ex.: favorito do mesmo usuario) acham a linha que ficou;
-            -- 3) sem casar, volta do manifesto.
-            --    O gatilho de mensagem so aceita a volta com a marca de restauracao ligada.
+            -- Volta so a linha que continua no primario com a coluna igual a ele.
+            -- Nunca alcanca a linha propria do primario (a coluna dele aponta para ele mesmo);
+            -- se a linha original nao existe mais, ela volta do manifesto abaixo.
             PERFORM set_config('app.contact_merge_restore', 'on', true);
             BEGIN
               EXECUTE format('UPDATE public.%I SET %I = $1 WHERE id::text = $2 AND %I = $3',
                              v_row.tabela, v_row.coluna, v_row.coluna)
                 USING v_id, v_row.linha_id, v_primary;
               GET DIAGNOSTICS v_moved = ROW_COUNT;
-              IF v_moved = 0 AND v_unico IS NOT NULL THEN
-                EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %s AND %I = $2',
-                               v_row.tabela, v_row.coluna, v_unico, v_row.coluna)
-                  USING v_id, v_primary, v_row.dados;
-                GET DIAGNOSTICS v_moved = ROW_COUNT;
-              END IF;
             EXCEPTION WHEN OTHERS THEN
               PERFORM set_config('app.contact_merge_restore', 'off', true);
               RAISE EXCEPTION 'contact_merge_restore_failed: % % (%)', v_row.tabela, v_row.linha_id, SQLERRM
                 USING ERRCODE = 'P0001';
             END;
             PERFORM set_config('app.contact_merge_restore', 'off', true);
-            IF v_moved = 0 THEN
-              BEGIN
-                EXECUTE format(
-                  'INSERT INTO public.%I SELECT * FROM jsonb_populate_record(NULL::public.%I, $1)',
-                  v_row.tabela, v_row.tabela
-                ) USING v_row.dados;
-              EXCEPTION WHEN unique_violation THEN
-                NULL;
-              END;
-            END IF;
-            GET DIAGNOSTICS v_moved = ROW_COUNT;
             IF v_moved = 0 THEN
               BEGIN
                 EXECUTE format(
@@ -682,29 +657,54 @@ BEGIN
             NULL;
           END;
         ELSE
-          -- reatribuido_para: devolve a linha ao primario original casando as demais
-          -- colunas da chave primaria (todas menos a coluna do contato).
-          DECLARE
-            v_where text;
+          -- reatribuido_para: devolve a linha ao primario original pelo id do manifesto
+          -- (quando a tabela o tem) e pela coluna igual ao primario.
+          PERFORM set_config('app.contact_merge_restore', 'on', true);
           BEGIN
-            SELECT coalesce(string_agg(format('%I = ($3 ->> %L)::%s', a.attname, a.attname, format_type(a.atttypid, a.atttypmod)), ' AND '), 'true')
-              INTO v_where
-              FROM pg_index i
-              JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
-             WHERE i.indrelid = format('public.%I', v_row.tabela)::regclass
-               AND i.indisprimary AND a.attname <> v_row.coluna;
+            -- So a linha que ficou com a coluna igual ao primario E cuja chave
+            -- primaria (linha_ref) e a da linha original. Nunca a linha do primario.
+            DECLARE
+              v_where text;
             BEGIN
-              EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %s AND %I::text = $2',
-                             v_row.tabela, v_row.coluna, v_where, v_row.coluna)
-                USING v_id, v_row.dados ->> v_row.coluna, v_row.dados;
-            EXCEPTION WHEN unique_violation THEN
-              NULL;
+              IF v_row.linha_ref IS NOT NULL AND v_row.linha_ref <> '' THEN
+                SELECT coalesce(string_agg(format('%I::text = ($3 ->> %L)', split_part(x, '=', 1), split_part(x, '=', 1)), ' AND '), '')
+                  INTO v_where
+                  FROM unnest(string_to_array(v_row.linha_ref, '|')) x;
+                EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %I = $2 AND %s',
+                               v_row.tabela, v_row.coluna, v_row.coluna, v_where)
+                  USING v_id, v_primary, v_row.dados;
+              ELSE
+                -- manifesto antigo sem linha_ref: casa pelos dados gravados (linha fiel).
+                SELECT string_agg(format('%I::text IS NOT DISTINCT FROM ($3 ->> %L)', a.attname, a.attname), ' AND ')
+                  INTO v_where
+                  FROM pg_attribute a
+                 WHERE a.attrelid = format('public.%I', v_row.tabela)::regclass AND a.attnum > 0
+                   AND NOT a.attisdropped AND a.attname <> v_row.coluna;
+                EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %I = $2 AND %s',
+                               v_row.tabela, v_row.coluna, v_row.coluna, coalesce(v_where, 'true'))
+                  USING v_id, v_primary, v_row.dados;
+              END IF;
             END;
+            GET DIAGNOSTICS v_moved = ROW_COUNT;
+          EXCEPTION WHEN OTHERS THEN
+            PERFORM set_config('app.contact_merge_restore', 'off', true);
+            RAISE EXCEPTION 'contact_merge_restore_failed: % % (%)', v_row.tabela, v_row.linha_id, SQLERRM
+              USING ERRCODE = 'P0001';
           END;
+          PERFORM set_config('app.contact_merge_restore', 'off', true);
+          IF v_moved = 0 THEN
+            RAISE EXCEPTION 'contact_merge_restore_failed: linha nao encontrada % %', v_row.tabela, v_row.linha_id
+              USING ERRCODE = 'P0001';
+          END IF;
         END IF;
       END IF;
     END LOOP;
     END;
+    -- esta origem ja foi desfeita: o manifesto dela nao volta a ser lido num desfazer futuro.
+    UPDATE public.contact_archival_manifest
+       SET desfeito_em = now()
+     WHERE contact_id = v_primary AND operacao = 'mesclagem' AND origem_contato_id = v_id
+       AND desfeito_em IS NULL;
 
     INSERT INTO public.contact_archival_audit (entidade, entidade_id, operacao, autor, autor_profile, detalhes)
     VALUES ('contato', v_id, 'desfazer_mesclagem', auth.uid(),
@@ -903,10 +903,9 @@ BEGIN
   FOR v_relation IN
     SELECT ns.nspname AS schema_name, rel.relname AS table_name, att.attname AS column_name,
            rel.oid AS reloid,
-           EXISTS (
-             SELECT 1 FROM pg_attribute pk
-              WHERE pk.attrelid = rel.oid AND pk.attname = 'id' AND pk.attnum > 0 AND NOT pk.attisdropped
-           ) AS has_id
+           ((rel.oid::regclass)::text = ANY(ARRAY[
+             'public.copilot_feedback', 'public.copilot_sessions'
+           ])) AS has_id
     FROM pg_constraint con
     JOIN pg_class rel ON rel.oid = con.conrelid
     JOIN pg_namespace ns ON ns.oid = rel.relnamespace
@@ -927,7 +926,7 @@ BEGIN
       FOR v_linha IN
         EXECUTE format(
           CASE WHEN v_relation.has_id
-            THEN 'SELECT to_jsonb(t) FROM public.%I t WHERE t.%I = ANY($1)'
+            THEN 'SELECT jsonb_build_object(''tid'', t.id::text, ''dados'', to_jsonb(t)) FROM public.%I t WHERE t.%I = ANY($1)'
             ELSE 'SELECT jsonb_build_object(''tid'', t.ctid::text, ''dados'', to_jsonb(t)) FROM public.%I t WHERE t.%I = ANY($1)'
           END,
           v_relation.table_name, v_relation.column_name
@@ -937,16 +936,28 @@ BEGIN
           INSERT INTO public.contact_archival_manifest
             (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
           VALUES (p_primary_id, 'mesclagem',
-                  (v_linha ->> v_relation.column_name)::uuid,
-                  v_relation.table_name, v_linha ->> 'id', v_relation.column_name,
-                  'reatribuido_para', v_linha);
-        ELSE
-          INSERT INTO public.contact_archival_manifest
-            (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
-          VALUES (p_primary_id, 'mesclagem',
                   (v_linha -> 'dados' ->> v_relation.column_name)::uuid,
                   v_relation.table_name, v_linha ->> 'tid', v_relation.column_name,
                   'reatribuido_para', v_linha -> 'dados');
+        ELSE
+          -- Tabela sem coluna id propria (PK composta): a linha e identificada
+          -- pelas demais colunas da chave primaria, guardadas em linha_ref.
+          DECLARE
+            v_ref text;
+          BEGIN
+            SELECT string_agg(format('%s=%s', a.attname, (v_linha -> 'dados' ->> a.attname)), '|')
+              INTO v_ref
+              FROM pg_index i
+              JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
+             WHERE i.indrelid = format('public.%I', v_relation.table_name)::regclass
+               AND i.indisprimary AND a.attname <> v_relation.column_name;
+            INSERT INTO public.contact_archival_manifest
+              (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados, linha_ref)
+            VALUES (p_primary_id, 'mesclagem',
+                    (v_linha -> 'dados' ->> v_relation.column_name)::uuid,
+                    v_relation.table_name, v_linha ->> 'tid', v_relation.column_name,
+                    'reatribuido_para', v_linha -> 'dados', v_ref);
+          END;
         END IF;
       END LOOP;
     END;
@@ -1024,15 +1035,15 @@ BEGIN
   -- Tabelas copilot (sem FK): reatribui contact_id quando existe e nao apaga.
   -- Reatribui pelo manifesto, para restore_contact_merge() devolver cada linha.
   IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='copilot_feedback' AND column_name='contact_id') THEN
-    INSERT INTO public.contact_archival_manifest (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
-    SELECT p_primary_id, 'mesclagem', t.contact_id, 'copilot_feedback', t.id::text, 'contact_id', 'reatribuido_para', to_jsonb(t)
+    INSERT INTO public.contact_archival_manifest (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados, linha_ref)
+    SELECT p_primary_id, 'mesclagem', t.contact_id, 'copilot_feedback', t.id::text, 'contact_id', 'reatribuido_para', to_jsonb(t), t.id::text
       FROM public.copilot_feedback t WHERE t.contact_id = ANY(v_secondary_ids);
     UPDATE public.copilot_feedback SET contact_id = p_primary_id WHERE contact_id = ANY(v_secondary_ids);
     GET DIAGNOSTICS v_affected = ROW_COUNT; v_moved := v_moved + v_affected;
   END IF;
   IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='copilot_sessions' AND column_name='contact_id') THEN
-    INSERT INTO public.contact_archival_manifest (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
-    SELECT p_primary_id, 'mesclagem', t.contact_id, 'copilot_sessions', t.id::text, 'contact_id', 'reatribuido_para', to_jsonb(t)
+    INSERT INTO public.contact_archival_manifest (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados, linha_ref)
+    SELECT p_primary_id, 'mesclagem', t.contact_id, 'copilot_sessions', t.id::text, 'contact_id', 'reatribuido_para', to_jsonb(t), t.id::text
       FROM public.copilot_sessions t WHERE t.contact_id = ANY(v_secondary_ids);
     UPDATE public.copilot_sessions SET contact_id = p_primary_id WHERE contact_id = ANY(v_secondary_ids);
     GET DIAGNOSTICS v_affected = ROW_COUNT; v_moved := v_moved + v_affected;
@@ -1048,6 +1059,7 @@ BEGIN
          archived_by = auth.uid(),
          archived_reason = 'mesclado',
          merged_into_contact_id = p_primary_id,
+         deleted_at = now(),
          updated_at = now()
    WHERE id = ANY(v_secondary_ids)
      AND archived_at IS NULL;
@@ -1320,6 +1332,8 @@ DECLARE
   v_audit_logs integer := 0;
   v_moved_members integer := 0;
   v_moved_conversations integer := 0;
+  v_moved_member_ids uuid[];
+  v_moved_conv_ids uuid[];
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501';
@@ -1373,17 +1387,21 @@ BEGIN
   PERFORM set_config('app.department_archive', 'on', true);
 
   IF p_move_to IS NOT NULL THEN
-    -- mesmo tratamento do original: gatilho de updated_at desligado durante a
-    -- movimentacao de vinculo (nao e mudanca de conteudo do perfil).
+    -- Prova de quem SAIU deste departamento (e nao de quem ja era do destino):
+    -- a lista e lida antes de mover, com as linhas travadas.
     ALTER TABLE public.profiles DISABLE TRIGGER update_profiles_updated_at;
-    UPDATE public.profiles SET department_id = p_move_to WHERE department_id = p_department_id;
-    GET DIAGNOSTICS v_moved_members = ROW_COUNT;
+    SELECT coalesce(array_agg(x.id), '{}') INTO v_moved_member_ids
+      FROM (SELECT p.id FROM public.profiles p WHERE p.department_id = p_department_id FOR UPDATE) x;
+    v_moved_members := coalesce(array_length(v_moved_member_ids, 1), 0);
+    UPDATE public.profiles SET department_id = p_move_to WHERE id = ANY(v_moved_member_ids);
     SET CONSTRAINTS ALL IMMEDIATE;
     ALTER TABLE public.profiles ENABLE TRIGGER update_profiles_updated_at;
 
     ALTER TABLE public.team_conversations DISABLE TRIGGER update_team_conversations_updated_at;
-    UPDATE public.team_conversations SET department_id = p_move_to WHERE department_id = p_department_id;
-    GET DIAGNOSTICS v_moved_conversations = ROW_COUNT;
+    SELECT coalesce(array_agg(x.id), '{}') INTO v_moved_conv_ids
+      FROM (SELECT tc.id FROM public.team_conversations tc WHERE tc.department_id = p_department_id FOR UPDATE) x;
+    v_moved_conversations := coalesce(array_length(v_moved_conv_ids, 1), 0);
+    UPDATE public.team_conversations SET department_id = p_move_to WHERE id = ANY(v_moved_conv_ids);
     SET CONSTRAINTS ALL IMMEDIATE;
     ALTER TABLE public.team_conversations ENABLE TRIGGER update_team_conversations_updated_at;
   END IF;
@@ -1410,8 +1428,8 @@ BEGIN
       'move_to', p_move_to,
       'moved_members', v_moved_members,
       'moved_conversations', v_moved_conversations,
-      'moved_members_ids', coalesce((SELECT jsonb_agg(p.id) FROM public.profiles p WHERE p.department_id = p_move_to), '[]'::jsonb),
-      'moved_conversations_ids', coalesce((SELECT jsonb_agg(tc.id) FROM public.team_conversations tc WHERE tc.department_id = p_move_to), '[]'::jsonb)
+      'moved_members_ids', CASE WHEN p_move_to IS NULL THEN '[]'::jsonb ELSE coalesce((SELECT jsonb_agg(x) FROM unnest(v_moved_member_ids) x), '[]'::jsonb) END,
+      'moved_conversations_ids', CASE WHEN p_move_to IS NULL THEN '[]'::jsonb ELSE coalesce((SELECT jsonb_agg(x) FROM unnest(v_moved_conv_ids) x), '[]'::jsonb) END
     )
   );
 
