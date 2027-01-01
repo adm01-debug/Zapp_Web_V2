@@ -29,6 +29,7 @@
 | 9 | `actions_skipped` | `jsonb` | não | `'[]'::jsonb` |  |  |
 | 10 | `error` | `text` | sim |  |  |  |
 | 11 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `idempotentes` | `integer` | não | `0` |  |  |
 
 
 ## Constraints

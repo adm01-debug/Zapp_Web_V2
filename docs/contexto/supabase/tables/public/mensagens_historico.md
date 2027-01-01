@@ -51,6 +51,14 @@
 | mensagens_historico_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'document'::text, 'sticker'::text, 'location'::text, 'contact'::text, 'indisponivel'::text]))` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.historico_complementos | historico_complementos_mensagem_id_fkey | mensagem_id | RESTRICT |
+| public.historico_reacoes | historico_reacoes_mensagem_id_fkey | mensagem_id | RESTRICT |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |

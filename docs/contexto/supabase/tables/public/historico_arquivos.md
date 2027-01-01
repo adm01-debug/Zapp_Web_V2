@@ -37,6 +37,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.historico_complementos | historico_complementos_arquivo_sha256_fkey | arquivo_sha256 | RESTRICT |
 | public.mensagens_historico | mensagens_historico_arquivo_sha256_fkey | arquivo_sha256 | RESTRICT |
 
 

@@ -1,0 +1,19 @@
+CREATE OR REPLACE FUNCTION public.historico_sem_contato()
+ RETURNS TABLE(id uuid, nome text, telefone text, grupo boolean, motivo text, mensagens bigint, ultima timestamp with time zone)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+#variable_conflict use_column
+BEGIN
+  IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN
+    RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501';
+  END IF;
+  RETURN QUERY
+  SELECT h.id, h.nome, h.telefone, h.grupo, h.motivo, r.n, r.ultima
+  FROM public.historico_conversas h
+  CROSS JOIN LATERAL (SELECT count(*) AS n, max(m.criada_em) AS ultima FROM public.mensagens_historico m WHERE m.conversa_id = h.id) r
+  WHERE h.contact_id IS NULL
+  ORDER BY r.ultima DESC NULLS LAST, h.id;
+END;
+$function$

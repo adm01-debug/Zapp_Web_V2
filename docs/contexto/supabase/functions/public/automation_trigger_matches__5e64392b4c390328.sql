@@ -45,9 +45,10 @@ BEGIN
       RETURN COALESCE((p_trigger_config->>'minutes')::integer > 0, false);
 
     WHEN 'tag_added' THEN
-      -- O chamador é o caminho que adicionou a tag; o executor confere a tag
-      -- contra o contato no momento do disparo.
-      RETURN COALESCE(btrim(p_trigger_config->>'tag_id'), '') <> '';
+      -- p_content traz a etiqueta posta; a tela guarda o texto dela em tag_id. Mesma comparacao de
+      -- add_contact_tag: sem diferenciar maiusculas.
+      RETURN COALESCE(btrim(p_trigger_config->>'tag_id'), '') <> ''
+         AND COALESCE(lower(btrim(p_content)) = lower(btrim(p_trigger_config->>'tag_id')), false);
 
     WHEN 'business_hours' THEN
       IF p_connection_id IS NULL THEN

@@ -30,7 +30,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| historico_cargas_origem_check | CHECK | `CHECK (origem = 'whaticket'::text)` |  |  | sim |
+| historico_cargas_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text]))` |  |  | sim |
 | historico_cargas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
@@ -38,7 +38,9 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.historico_complementos | historico_complementos_carga_id_fkey | carga_id | NO ACTION |
 | public.historico_conversas | historico_conversas_carga_id_fkey | carga_id | NO ACTION |
+| public.historico_reacoes | historico_reacoes_carga_id_fkey | carga_id | NO ACTION |
 | public.mensagens_historico | mensagens_historico_carga_id_fkey | carga_id | NO ACTION |
 
 

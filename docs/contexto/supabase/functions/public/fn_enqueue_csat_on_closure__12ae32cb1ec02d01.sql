@@ -18,6 +18,11 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- So pessoa que resolveu gera pesquisa. Rotina e automacao encerram como servidor e ficam sem autor.
+  IF NEW.closed_by IS NULL THEN
+    RETURN NEW;
+  END IF;
+
   SELECT * INTO v_cfg
   FROM public.csat_auto_config
   ORDER BY updated_at DESC NULLS LAST, created_at DESC NULLS LAST

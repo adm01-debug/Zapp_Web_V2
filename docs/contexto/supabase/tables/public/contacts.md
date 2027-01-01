@@ -167,6 +167,7 @@ contacts_select_policy [command=SELECT; roles=authenticated; PERMISSIVE]
 |---|---|---|---|
 | public.ai_conversation_tags | ai_conversation_tags_contact_id_fkey | contact_id | NO ACTION |
 | public.automation_executions | automation_executions_contact_id_fkey | contact_id | CASCADE |
+| public.automation_tag_events | automation_tag_events_contact_id_fkey | contact_id | CASCADE |
 | public.away_message_log | away_message_log_contact_id_fkey | contact_id | CASCADE |
 | public.calls | calls_contact_id_fkey | contact_id | SET NULL |
 | public.campaign_contacts | campaign_contacts_contact_id_fkey | contact_id | CASCADE |

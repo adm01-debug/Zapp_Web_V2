@@ -7,6 +7,7 @@ AS $function$
   SELECT EXISTS (
     SELECT 1 FROM public.historico_arquivos a
     JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256
+      OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256)
     JOIN public.historico_conversas h ON h.id = m.conversa_id
     WHERE a.caminho = p_caminho AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid())
       ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);

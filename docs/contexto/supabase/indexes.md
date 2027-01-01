@@ -94,6 +94,10 @@ Uso e tamanho em `stats.md`.
 | public.automation_executions | automation_executions_pkey | btree | id | sim | sim |  |
 | public.automation_executions | idx_automation_executions_automation_created | btree | automation_id, created_at | não | sim |  |
 | public.automation_executions | idx_automation_executions_contact_created | btree | contact_id, created_at | não | sim |  |
+| public.automation_tag_events | automation_tag_events_contact_id_idx | btree | contact_id | não | sim |  |
+| public.automation_tag_events | automation_tag_events_pendentes_idx | btree | created_at | não | sim | `(processed_at IS NULL)` |
+| public.automation_tag_events | automation_tag_events_pkey | btree | id | sim | sim |  |
+| public.automation_tag_events | automation_tag_events_requested_by_idx | btree | requested_by | não | sim |  |
 | public.automations | automations_pkey | btree | id | sim | sim |  |
 | public.automations | idx_automations_created_by | btree | created_by | não | sim |  |
 | public.away_message_log | away_message_log_pkey | btree | id | sim | sim |  |
@@ -418,10 +422,15 @@ Uso e tamanho em `stats.md`.
 | public.historico_arquivos | historico_arquivos_caminho_key | btree | caminho | sim | sim |  |
 | public.historico_arquivos | historico_arquivos_pkey | btree | sha256 | sim | sim |  |
 | public.historico_cargas | historico_cargas_pkey | btree | id | sim | sim |  |
+| public.historico_complementos | historico_complementos_arquivo_idx | btree | arquivo_sha256 | não | sim | `(arquivo_sha256 IS NOT NULL)` |
+| public.historico_complementos | historico_complementos_carga_idx | btree | carga_id | não | sim |  |
+| public.historico_complementos | historico_complementos_pkey | btree | mensagem_id | sim | sim |  |
 | public.historico_conversas | historico_conversas_carga_idx | btree | carga_id | não | sim |  |
 | public.historico_conversas | historico_conversas_contato_idx | btree | contact_id | não | sim |  |
 | public.historico_conversas | historico_conversas_grupo_idx | btree | whatsapp_group_id | não | sim | `(whatsapp_group_id IS NOT NULL)` |
 | public.historico_conversas | historico_conversas_pkey | btree | id | sim | sim |  |
+| public.historico_reacoes | historico_reacoes_carga_idx | btree | carga_id | não | sim |  |
+| public.historico_reacoes | historico_reacoes_pkey | btree | mensagem_id, da_equipe | sim | sim |  |
 | public.instance_pauses | idx_instance_pauses_investigated_by | btree | investigated_by | não | sim |  |
 | public.instance_pauses | idx_instance_pauses_paused_by | btree | paused_by | não | sim |  |
 | public.instance_pauses | idx_instance_pauses_resumed_by | btree | resumed_by | não | sim |  |

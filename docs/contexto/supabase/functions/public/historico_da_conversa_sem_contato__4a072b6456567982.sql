@@ -1,0 +1,31 @@
+CREATE OR REPLACE FUNCTION public.historico_da_conversa_sem_contato(p_conversa_id uuid, p_antes_de timestamp with time zone DEFAULT NULL::timestamp with time zone, p_antes_ordem integer DEFAULT NULL::integer, p_antes_id uuid DEFAULT NULL::uuid, p_limite integer DEFAULT 50)
+ RETURNS TABLE(id uuid, criada_em timestamp with time zone, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text, conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean, apagada boolean, possivel_repetida boolean, dados jsonb)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+#variable_conflict use_column
+BEGIN
+  IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN
+    RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501';
+  END IF;
+  RETURN QUERY
+  SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo,
+    CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida,
+    CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL THEN m.dados
+      ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object(
+        'citada_id', x.citada_id, 'citada_texto', x.citada_texto, 'citada_autor', x.citada_autor, 'nome_arquivo', x.nome_arquivo,
+        'texto', x.texto_recuperado, 'reacoes', r.reacoes))) END
+  FROM public.historico_conversas h
+  JOIN public.mensagens_historico m ON m.conversa_id = h.id
+  LEFT JOIN public.historico_complementos x ON x.mensagem_id = m.id
+  LEFT JOIN public.historico_arquivos a ON a.sha256 = coalesce(m.arquivo_sha256, x.arquivo_sha256)
+  LEFT JOIN LATERAL (SELECT jsonb_agg(jsonb_build_object('emoji', e.emoji, 'equipe', e.da_equipe) ORDER BY e.reagiu_em, e.da_equipe) AS reacoes
+    FROM public.historico_reacoes e WHERE e.mensagem_id = m.id) r ON true
+  WHERE h.id = p_conversa_id AND h.contact_id IS NULL
+    AND (p_antes_de IS NULL OR (m.criada_em, m.ordem, m.id) <
+      (p_antes_de, coalesce(p_antes_ordem, 0), coalesce(p_antes_id, '00000000-0000-0000-0000-000000000000'::uuid)))
+  ORDER BY m.criada_em DESC, m.ordem DESC, m.id DESC
+  LIMIT least(greatest(coalesce(p_limite, 50), 1), 200);
+END;
+$function$

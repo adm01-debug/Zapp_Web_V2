@@ -6351,6 +6351,110 @@
       },
       {
         "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "idempotentes",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "automation_executions",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tag",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "requested_by",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "processed_at",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -19004,6 +19108,136 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "mensagem_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "citada_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "citada_texto",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "citada_autor",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_arquivo",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "texto_recuperado",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_sha256",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metodo",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "carga_id",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "id",
         "nullable": false,
         "position": 1,
@@ -19126,6 +19360,84 @@
         "position": 10,
         "schema": "public",
         "table": "historico_conversas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mensagem_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "da_equipe",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "emoji",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reagiu_em",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "carga_id",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "historico_reacoes",
         "type": "uuid"
       },
       {
@@ -44788,6 +45100,61 @@
       },
       {
         "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
+        "name": "automation_tag_events_contact_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "automation_tag_events_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "requested_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "automation_tag_events_requested_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "automation_tag_events",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "created_by"
         ],
         "deferrable": false,
@@ -51018,7 +51385,7 @@
           "origem"
         ],
         "deferrable": false,
-        "definition": "CHECK (origem = 'whaticket'::text)",
+        "definition": "CHECK (origem = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text]))",
         "name": "historico_cargas_origem_check",
         "on_delete": null,
         "on_update": null,
@@ -51044,6 +51411,153 @@
         "ref_table": null,
         "schema": "public",
         "table": "historico_cargas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "arquivo_sha256"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (arquivo_sha256) REFERENCES historico_arquivos(sha256) ON DELETE RESTRICT",
+        "name": "historico_complementos_arquivo_sha256_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "sha256"
+        ],
+        "ref_schema": "public",
+        "ref_table": "historico_arquivos",
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "carga_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (carga_id) REFERENCES historico_cargas(id)",
+        "name": "historico_complementos_carga_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "historico_cargas",
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "citada_id",
+          "mensagem_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (citada_id IS NULL OR citada_id <> mensagem_id)",
+        "name": "historico_complementos_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "citada_id",
+          "citada_texto",
+          "nome_arquivo",
+          "texto_recuperado",
+          "arquivo_sha256"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (num_nonnulls(citada_id, citada_texto, nome_arquivo, texto_recuperado, arquivo_sha256) > 0)",
+        "name": "historico_complementos_check1",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "citada_autor"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (citada_autor = ANY (ARRAY['cliente'::text, 'atendente'::text]))",
+        "name": "historico_complementos_citada_autor_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fonte"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fonte = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text]))",
+        "name": "historico_complementos_fonte_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mensagem_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (mensagem_id) REFERENCES mensagens_historico(id) ON DELETE RESTRICT",
+        "name": "historico_complementos_mensagem_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "mensagens_historico",
+        "schema": "public",
+        "table": "historico_complementos",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mensagem_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (mensagem_id)",
+        "name": "historico_complementos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_complementos",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -51190,6 +51704,96 @@
         "schema": "public",
         "table": "historico_conversas",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "carga_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (carga_id) REFERENCES historico_cargas(id)",
+        "name": "historico_reacoes_carga_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "historico_cargas",
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "emoji"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(emoji) >= 1 AND length(emoji) <= 32)",
+        "name": "historico_reacoes_emoji_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fonte"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fonte = ANY (ARRAY['zappweb'::text, 'evolution'::text]))",
+        "name": "historico_reacoes_fonte_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mensagem_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (mensagem_id) REFERENCES mensagens_historico(id) ON DELETE RESTRICT",
+        "name": "historico_reacoes_mensagem_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "mensagens_historico",
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mensagem_id",
+          "da_equipe"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (mensagem_id, da_equipe)",
+        "name": "historico_reacoes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_reacoes",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -65199,7 +65803,8 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
-            "public.run_automations"
+            "public.run_automations",
+            "public.trg_run_automations_on_tag_added"
           ],
           "triggers": [],
           "views": []
@@ -65209,7 +65814,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "533c8caa515d6835",
+        "definition_sha": "4a42ba3fd3bdf67d",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67325,6 +67930,45 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_contact_id uuid, p_depois_de timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.run_automation_tag_events",
+            "public.run_automations",
+            "public.trg_run_automations_on_tag_added"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Conversa atual do contato, pelo encerramento que veio antes dela; p_depois_de descarta o encerramento da conversa nova.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "88012b5af95f8294",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "contact_conversation_key",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_deleted_at timestamp with time zone",
@@ -70147,7 +70791,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "00713fe76094c207",
+        "definition_sha": "5310ed2d2626f5db",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -71196,7 +71840,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "7b6425b34ac46609",
+        "definition_sha": "576e2d3d48404fc0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -74679,7 +75323,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "335d5cd61ba9b9e0",
+        "definition_sha": "703de4914d245c7e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -74687,6 +75331,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "historico_da_conversa",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, criada_em timestamp with time zone, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text, conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean, apagada boolean, possivel_repetida boolean, dados jsonb)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_conversa_id uuid, p_antes_de timestamp with time zone, p_antes_ordem integer, p_antes_id uuid, p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2b778e1cd1eaa52b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_da_conversa_sem_contato",
         "owner": "postgres",
         "returns": "TABLE(id uuid, criada_em timestamp with time zone, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text, conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean, apagada boolean, possivel_repetida boolean, dados jsonb)",
         "schema": "public",
@@ -74861,7 +75535,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "3c1208553ade468e",
+        "definition_sha": "e47cfb16046964e4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -74871,6 +75545,36 @@
         "name": "historico_pode_abrir_arquivo",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e5f56622c6020859",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "historico_sem_contato",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, nome text, telefone text, grupo boolean, motivo text, mensagens bigint, ultima timestamp with time zone)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -75613,7 +76317,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 487,
+          "code_total_files": 488,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -75673,7 +76377,9 @@
             "public.get_send_metrics",
             "public.grant_agent_achievement",
             "public.historico_buscar",
+            "public.historico_da_conversa_sem_contato",
             "public.historico_pode_abrir_arquivo",
+            "public.historico_sem_contato",
             "public.inbox_unread_total",
             "public.increment_agent_messages",
             "public.increment_agent_resolutions",
@@ -75962,7 +76668,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 76,
+          "code_total_files": 77,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -75975,6 +76681,7 @@
             "public.enforce_scheduled_message_state",
             "public.enqueue_outbound_message",
             "public.enqueue_rich_outbound_message",
+            "public.enroll_followup_sequence",
             "public.get_conversation_tab_counts",
             "public.get_inbox_contact_summaries",
             "public.get_last_message_dates",
@@ -83145,6 +83852,43 @@
         "volatility": "stable"
       },
       {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.run_automation_time_inactive_tick"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "83bbace240db0483",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "run_automation_tag_events",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -83210,7 +83954,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "a363f374e4ceb4a1",
+        "definition_sha": "931c4c9e04d11445",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -83226,7 +83970,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_event text, p_contact_id uuid, p_content text, p_event_key text, p_connection_id uuid, p_agent_id uuid",
+        "args": "p_event text, p_contact_id uuid, p_content text, p_event_key text, p_connection_id uuid, p_agent_id uuid, p_desde timestamp with time zone",
         "callers": {
           "code": [
             {
@@ -83249,6 +83993,7 @@
           "code_total_files": 4,
           "cron": [],
           "db": [
+            "public.run_automation_tag_events",
             "public.run_automation_time_inactive",
             "public.trg_run_automations_on_inbound",
             "public.trg_run_automations_on_tag_added"
@@ -83261,7 +84006,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "3d4a62dc8b23eb03",
+        "definition_sha": "8ebba7ab5f1546c1",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -92582,7 +93327,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c69bcdae83f52807",
+        "definition_sha": "d913a95934a0149c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -92693,7 +93438,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "17dbbb991f43ec20",
+        "definition_sha": "a8af4b4b3c427695",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -95974,6 +96719,62 @@
         "predicate": null,
         "schema": "public",
         "table": "automation_executions"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE INDEX automation_tag_events_contact_id_idx ON public.automation_tag_events USING btree (contact_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "automation_tag_events_contact_id_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "automation_tag_events"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX automation_tag_events_pendentes_idx ON public.automation_tag_events USING btree (created_at) WHERE (processed_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "automation_tag_events_pendentes_idx",
+        "predicate": "(processed_at IS NULL)",
+        "schema": "public",
+        "table": "automation_tag_events"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX automation_tag_events_pkey ON public.automation_tag_events USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "automation_tag_events_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "automation_tag_events"
+      },
+      {
+        "columns": [
+          "requested_by"
+        ],
+        "definition": "CREATE INDEX automation_tag_events_requested_by_idx ON public.automation_tag_events USING btree (requested_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "automation_tag_events_requested_by_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "automation_tag_events"
       },
       {
         "columns": [
@@ -100591,6 +101392,48 @@
       },
       {
         "columns": [
+          "arquivo_sha256"
+        ],
+        "definition": "CREATE INDEX historico_complementos_arquivo_idx ON public.historico_complementos USING btree (arquivo_sha256) WHERE (arquivo_sha256 IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_complementos_arquivo_idx",
+        "predicate": "(arquivo_sha256 IS NOT NULL)",
+        "schema": "public",
+        "table": "historico_complementos"
+      },
+      {
+        "columns": [
+          "carga_id"
+        ],
+        "definition": "CREATE INDEX historico_complementos_carga_idx ON public.historico_complementos USING btree (carga_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_complementos_carga_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_complementos"
+      },
+      {
+        "columns": [
+          "mensagem_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX historico_complementos_pkey ON public.historico_complementos USING btree (mensagem_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_complementos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_complementos"
+      },
+      {
+        "columns": [
           "carga_id"
         ],
         "definition": "CREATE INDEX historico_conversas_carga_idx ON public.historico_conversas USING btree (carga_id)",
@@ -100644,6 +101487,35 @@
         "predicate": null,
         "schema": "public",
         "table": "historico_conversas"
+      },
+      {
+        "columns": [
+          "carga_id"
+        ],
+        "definition": "CREATE INDEX historico_reacoes_carga_idx ON public.historico_reacoes USING btree (carga_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_reacoes_carga_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_reacoes"
+      },
+      {
+        "columns": [
+          "mensagem_id",
+          "da_equipe"
+        ],
+        "definition": "CREATE UNIQUE INDEX historico_reacoes_pkey ON public.historico_reacoes USING btree (mensagem_id, da_equipe)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_reacoes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_reacoes"
       },
       {
         "columns": [
@@ -108574,7 +109446,19 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.historico_complementos",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.historico_conversas",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.historico_reacoes",
         "severity": "MÉDIA"
       },
       {
@@ -117183,10 +118067,34 @@
         "version": "20261229111500"
       },
       {
+        "name": "acompanhamento_pesquisa_e_automacao_por_etiqueta",
+        "statements": 21,
+        "statements_sha": "91f8d9af122ddbcd",
+        "version": "20261229113000"
+      },
+      {
+        "name": "automacao_uma_vez_por_conversa",
+        "statements": 12,
+        "statements_sha": "819538f3cc51b3eb",
+        "version": "20261229130000"
+      },
+      {
         "name": "historico_whaticket",
         "statements": 50,
         "statements_sha": "e80a25708a655a3d",
         "version": "20261230200000"
+      },
+      {
+        "name": "historico_sem_contato",
+        "statements": 6,
+        "statements_sha": "e1e6285e2fd15903",
+        "version": "20261231120000"
+      },
+      {
+        "name": "historico_outras_fontes",
+        "statements": 18,
+        "statements_sha": "02ac74fff7655f86",
+        "version": "20261231233000"
       }
     ],
     "policies": [
@@ -117826,6 +118734,19 @@
         "table": "automation_executions",
         "using": "is_admin_or_supervisor(auth.uid())",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "automation_tag_events_deny_clientes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "automation_tag_events",
+        "using": "false",
+        "with_check": "false"
       },
       {
         "cmd": "INSERT",
@@ -126040,6 +126961,21 @@
         "schema": "public"
       },
       {
+        "comment": "[RLS-sem-policy: intencional] Etiqueta posta por pessoa a espera da automacao. So o gatilho de contacts e run_automation_tag_events.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "automation_tag_events",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Descrição funcional não estava registrada no catálogo; o conteúdo abaixo documenta a estrutura observável, sem inferir regras de negócio não declaradas.\n\n[CATALOGUE SEMÂNTICO DO PROJETO]\nObjeto: public.automations (tabela). RLS habilitada: t; RLS forçada: f.\nColunas (ordem, tipo e nulabilidade):\n1 id uuid NOT NULL [DEFAULT/EXPRESSION DEFINED]\n2 name text NOT NULL\n3 description text NULLABLE [DEFAULT/EXPRESSION DEFINED]\n4 is_active boolean NOT NULL [DEFAULT/EXPRESSION DEFINED]\n5 trigger_type text NOT NULL [DEFAULT/EXPRESSION DEFINED]\n6 trigger_config jsonb NOT NULL [DEFAULT/EXPRESSION DEFINED]\n7 actions jsonb NOT NULL [DEFAULT/EXPRESSION DEFINED]\n8 created_by uuid NULLABLE\n9 last_triggered_at timestamp with time zone NULLABLE\n10 trigger_count integer NOT NULL [DEFAULT/EXPRESSION DEFINED]\n11 created_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\n12 updated_at timestamp with time zone NOT NULL [DEFAULT/EXPRESSION DEFINED]\nConstraints:\nautomations_created_by_fkey: FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE SET NULL\nautomations_pkey: PRIMARY KEY (id)\nPolíticas RLS (nome, operação, papéis e modo; as expressões permanecem no catálogo):\n\"Admin/supervisor can create automations\" [command=INSERT; roles=authenticated; PERMISSIVE]\n\"Admin/supervisor can delete automations\" [command=DELETE; roles=authenticated; PERMISSIVE]\n\"Admin/supervisor can update automations\" [command=UPDATE; roles=authenticated; PERMISSIVE]\n\"Automations visible to admins only\" [command=SELECT; roles=authenticated; PERMISSIVE]",
         "from_extension": false,
         "is_partition": false,
@@ -127405,11 +128341,41 @@
         "schema": "public"
       },
       {
+        "comment": "O que outras fontes sabem de uma mensagem do histórico. Derivado: pode ser refeito por carga sem tocar na mensagem.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "historico_complementos",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
         "name": "historico_conversas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "historico_reacoes",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

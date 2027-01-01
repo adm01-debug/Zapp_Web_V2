@@ -9,8 +9,12 @@ DECLARE
   v_primeiro record;
   v_inscritos integer := 0;
 BEGIN
-  IF COALESCE(auth.role(), '') <> 'service_role' THEN
-    RAISE EXCEPTION 'enroll_followup_sequence: acesso restrito ao service_role' USING ERRCODE = '42501';
+  -- Servidor, rotina do banco (sem pessoa logada) ou a pessoa que atende o contato. Ninguem logado chama
+  -- esta funcao direto: ela segue sem EXECUTE para authenticated e so roda pelo gatilho do encerramento.
+  IF COALESCE(auth.role(), '') = 'anon'
+     OR (COALESCE(auth.role(), '') = 'authenticated'
+         AND public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE) THEN
+    RAISE EXCEPTION 'enroll_followup_sequence: contato fora do atendimento de quem pede' USING ERRCODE = '42501';
   END IF;
 
   IF p_contact_id IS NULL OR p_trigger_event IS NULL THEN

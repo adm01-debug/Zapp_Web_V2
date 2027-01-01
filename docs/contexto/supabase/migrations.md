@@ -1330,4 +1330,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261227062000 | [midia_abre_pela_pasta_do_contato](migrations/20261227062000_midia_abre_pela_pasta_do_contato.sql) | 13 |
 | 20261229110000 | [lote_oito_consertos](migrations/20261229110000_lote_oito_consertos.sql) | 37 |
 | 20261229111500 | [endereco_de_anexo_formato_exato](migrations/20261229111500_endereco_de_anexo_formato_exato.sql) | 11 |
+| 20261229113000 | [acompanhamento_pesquisa_e_automacao_por_etiqueta](migrations/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.sql) | 21 |
+| 20261229130000 | [automacao_uma_vez_por_conversa](migrations/20261229130000_automacao_uma_vez_por_conversa.sql) | 12 |
 | 20261230200000 | [historico_whaticket](migrations/20261230200000_historico_whaticket.sql) | 50 |
+| 20261231120000 | [historico_sem_contato](migrations/20261231120000_historico_sem_contato.sql) | 6 |
+| 20261231233000 | [historico_outras_fontes](migrations/20261231233000_historico_outras_fontes.sql) | 18 |

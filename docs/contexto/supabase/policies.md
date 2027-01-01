@@ -58,6 +58,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.auto_close_config | Admins can manage auto-close config | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
 | public.auto_close_config | Authenticated users can view auto-close config | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.automation_executions | Authenticated can view automation executions | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(auth.uid())` |  |
+| public.automation_tag_events | automation_tag_events_deny_clientes | ALL | PERMISSIVE | anon, authenticated | `false` | `false` |
 | public.automations | Admin/supervisor can create automations | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
 | public.automations | Admin/supervisor can delete automations | DELETE | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.automations | Admin/supervisor can update automations | UPDATE | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |

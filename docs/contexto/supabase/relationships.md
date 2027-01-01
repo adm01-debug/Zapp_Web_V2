@@ -31,6 +31,8 @@
 | public.auto_close_config | updated_by | public.profiles | id | SET NULL | NO ACTION |
 | public.automation_executions | automation_id | public.automations | id | CASCADE | NO ACTION |
 | public.automation_executions | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.automation_tag_events | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.automation_tag_events | requested_by | auth.users | id | SET NULL | NO ACTION |
 | public.automations | created_by | public.profiles | id | SET NULL | NO ACTION |
 | public.away_message_log | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.away_message_log | whatsapp_connection_id | public.whatsapp_connections | id | CASCADE | NO ACTION |
@@ -148,9 +150,14 @@
 | public.goals_configuration_history | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.goals_configurations | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.goals_configurations | queue_id | public.queues | id | CASCADE | NO ACTION |
+| public.historico_complementos | arquivo_sha256 | public.historico_arquivos | sha256 | RESTRICT | NO ACTION |
+| public.historico_complementos | carga_id | public.historico_cargas | id | NO ACTION | NO ACTION |
+| public.historico_complementos | mensagem_id | public.mensagens_historico | id | RESTRICT | NO ACTION |
 | public.historico_conversas | carga_id | public.historico_cargas | id | NO ACTION | NO ACTION |
 | public.historico_conversas | contact_id | public.contacts | id | RESTRICT | NO ACTION |
 | public.historico_conversas | whatsapp_group_id | public.whatsapp_groups | id | RESTRICT | NO ACTION |
+| public.historico_reacoes | carga_id | public.historico_cargas | id | NO ACTION | NO ACTION |
+| public.historico_reacoes | mensagem_id | public.mensagens_historico | id | RESTRICT | NO ACTION |
 | public.instance_pauses | investigated_by | public.profiles | id | SET NULL | NO ACTION |
 | public.instance_pauses | paused_by | public.profiles | id | SET NULL | NO ACTION |
 | public.instance_pauses | resumed_by | public.profiles | id | SET NULL | NO ACTION |
