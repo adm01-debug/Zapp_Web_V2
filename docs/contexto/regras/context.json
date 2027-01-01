@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b130c4bf7930c5b14c8c896128bd028c263d8faa",
+  "sha": "4089c521b1b934af60b177adff70c4b48a9070c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2027-01-01 06:01 UTC",
+  "generated_at": "2027-01-01 06:18 UTC",
   "files_total": 15686,
   "code_files": 9081,
   "code_lines": 1369066
@@ -501858,10 +501858,21 @@
   }
  },
  "git": {
-  "sha": "b130c4bf7930c5b14c8c896128bd028c263d8faa",
+  "sha": "4089c521b1b934af60b177adff70c4b48a9070c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "4089c521",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(edge): copilot-tick importa zod pelo npm e solta o lock do esm.sh (#4756)",
+    "files": [
+     "scripts/ci/deno.lock",
+     "supabase/deployment-manifest.json",
+     "supabase/functions/_shared/copilot-tick.ts"
+    ]
+   },
    {
     "sha": "b130c4bf",
     "date": "2027-01-01",
@@ -502458,24 +502469,6 @@
      "src/lib/security/screenProtection.ts",
      "src/lib/sessaoDoUsuario.ts"
     ]
-   },
-   {
-    "sha": "b79f08d3",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(desempenho): leitura unica de configuracoes, ficha da conversa e URLs assinadas em lote (#4684)",
-    "files": [
-     "src/hooks/gamification/lerAgentStats.ts",
-     "src/hooks/system/useAppBootstrap.ts",
-     "src/lib/__tests__/configuracoesDoUsuario.test.ts",
-     "src/lib/__tests__/fichaDaConversa.test.ts",
-     "src/lib/__tests__/storageSignedUrlBatch.test.ts",
-     "src/lib/configuracoesDoUsuario.ts",
-     "src/lib/escritasRecentes.ts",
-     "src/lib/fichaDaConversa.ts",
-     "src/lib/janelaDeManutencao.ts",
-     "src/lib/storageSignedUrlBatch.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -502485,7 +502478,7 @@
    ],
    [
     "supabase/deployment-manifest.json",
-    4
+    5
    ],
    [
     "src/components/inbox/chat/HistoricoBubble.tsx",
@@ -502494,6 +502487,10 @@
    [
     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     3
+   ],
+   [
+    "supabase/functions/_shared/copilot-tick.ts",
+    2
    ],
    [
     "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
@@ -502532,15 +502529,7 @@
     2
    ],
    [
-    "src/lib/configuracoesDoUsuario.ts",
-    2
-   ],
-   [
     "src/lib/sessaoDoUsuario.ts",
-    2
-   ],
-   [
-    "src/lib/storageSignedUrlBatch.ts",
     2
    ],
    [
@@ -502557,6 +502546,10 @@
    ],
    [
     "scripts/whaticket/carregar.py",
+    2
+   ],
+   [
+    "src/components/inbox/AudioMessagePlayer.tsx",
     2
    ]
   ]

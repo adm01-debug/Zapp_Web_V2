@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b130c4bf7930c5b14c8c896128bd028c263d8faa",
+  "commit": "4089c521b1b934af60b177adff70c4b48a9070c9",
   "branch": "main",
-  "data_commit": "2027-01-01T03:00:05-03:00",
+  "data_commit": "2027-01-01T03:16:41-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "4089c521",
+    "data": "2027-01-01",
+    "assunto": "fix(edge): copilot-tick importa zod pelo npm e solta o lock do esm.sh (#4756)"
+   },
    {
     "sha": "b130c4bf",
     "data": "2027-01-01",
@@ -126,11 +131,6 @@
     "sha": "114896bf",
     "data": "2026-12-29",
     "assunto": "fix(dashboard): carimbo de atualização não redesenha a tela no meio de outro desenho (#4699)"
-   },
-   {
-    "sha": "d93a745a",
-    "data": "2026-12-29",
-    "assunto": "fix(ia): transcrição que falha sai da ordem, e alerta de caixa muda volta a sair (#4695)"
    }
   ],
   "arquivos_mudados_7d": 874,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 305
+    "mudancas": 306
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "ESTADO.md",
