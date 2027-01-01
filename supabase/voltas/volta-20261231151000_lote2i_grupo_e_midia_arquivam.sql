@@ -14,10 +14,14 @@ DROP POLICY IF EXISTS stickers_delete_service_only ON public.stickers;
 DROP POLICY IF EXISTS audio_memes_delete_service_only ON public.audio_memes;
 DROP POLICY IF EXISTS custom_emojis_delete_service_only ON public.custom_emojis;
 
+-- A regra do DELETE de sticker no ar e "Sticker delete with ownership"
+-- (dono do sticker ou admin/supervisor, comparando uploaded_by::text). A regra
+-- "Authenticated users can delete stickers" NAO existe na producao: nao se cria.
 DROP POLICY IF EXISTS "Authenticated users can delete stickers" ON public.stickers;
-CREATE POLICY "Authenticated users can delete stickers"
+DROP POLICY IF EXISTS "Sticker delete with ownership" ON public.stickers;
+CREATE POLICY "Sticker delete with ownership"
   ON public.stickers FOR DELETE TO authenticated
-  USING (uploaded_by = auth.uid()::text OR public.is_admin_or_supervisor(auth.uid()));
+  USING ((uploaded_by = (SELECT auth.uid())::text) OR public.is_admin_or_supervisor(auth.uid()));
 
 DROP POLICY IF EXISTS "Users can delete own audio memes" ON public.audio_memes;
 CREATE POLICY "Users can delete own audio memes"
