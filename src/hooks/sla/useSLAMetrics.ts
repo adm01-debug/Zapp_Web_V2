@@ -100,7 +100,8 @@ async function fetchSLAMetrics(period: PeriodFilter): Promise<SLADashboardData> 
   const startIso = start ? start.toISOString() : null;
 
   const [metricsResult, profilesResult] = await Promise.all([
-    supabase.rpc('sla_first_response_metrics', { p_since: startIso ?? undefined }),
+    // E440: conta cada conversa uma vez (pendente = conversa aguardando agora).
+    supabase.rpc('sla_first_response_metrics_v2', { p_since: startIso ?? undefined }),
     supabase.from('profiles').select('id, name, avatar_url'),
   ]);
 

@@ -18604,6 +18604,27 @@ export type Database = {
         }[]
       }
       sla_first_response_metrics: { Args: { p_since?: string }; Returns: Json }
+      sla_first_response_metrics_v2: { Args: { p_since?: string }; Returns: Json }
+      sla_first_response_pendencias: {
+        Args: { p_since?: string }
+        Returns: {
+          contact_id: string
+          queue_id: string
+          waiting_since: string
+        }[]
+      }
+      sla_conversas_aguardando: {
+        Args: { p_queue_id?: string; p_since?: string }
+        Returns: {
+          assigned_to: string
+          contact_id: string
+          contact_name: string
+          queue_id: string
+          sla_id: string
+          waiting_seconds: number
+          waiting_since: string
+        }[]
+      }
       sla_hex32: { Args: { p_valor: number }; Returns: string }
       sla_incident_key: { Args: { p_ids: string[] }; Returns: string }
       sla_mon_resolve_answered: { Args: never; Returns: number }

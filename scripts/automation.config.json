@@ -11699,6 +11699,22 @@
         "manual"
       ],
       "reason": "compara o histórico gravado com a cópia local, mensagem por mensagem; só leitura, sob demanda"
+    },
+    {
+      "id": "legacy-sla-e440-conversas-aguardando",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/sla-e440-conversas-aguardando.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/db-audit/sla-e440-conversas-aguardando.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste de banco descartavel (docker run proprio), registrado como legado: roda manualmente. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
