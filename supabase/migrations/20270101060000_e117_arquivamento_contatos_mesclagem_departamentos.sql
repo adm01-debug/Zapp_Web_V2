@@ -712,6 +712,10 @@ BEGIN
       v_campo record;
       v_valor jsonb;
       v_livre boolean;
+      v_json_anterior jsonb;
+      v_json_novo jsonb;
+      v_chaves text[];
+      v_chave text;
     BEGIN
       FOR v_campo IN
         SELECT id, (dados -> 'anterior') AS anterior, (dados -> 'novo') AS novo
@@ -721,52 +725,56 @@ BEGIN
            AND acao = 'desligado' AND desfeito_em IS NULL
          ORDER BY id
       LOOP
-        FOR v_valor IN SELECT * FROM jsonb_each(v_campo.anterior) LOOP
-          IF NOT (v_campo.novo ? v_valor.key) THEN
+        v_json_anterior := v_campo.anterior;
+        v_json_novo := v_campo.novo;
+        v_chaves := ARRAY(SELECT jsonb_object_keys(COALESCE(v_json_anterior, '{}'::jsonb)));
+        FOREACH v_chave IN ARRAY v_chaves LOOP
+          v_valor := v_json_anterior -> v_chave;
+          IF NOT (v_json_novo ? v_chave) THEN
             CONTINUE;
           END IF;
-          IF v_valor.key = 'phone' THEN
+          IF v_chave = 'phone' THEN
             -- telefone: so volta se o numero estiver livre e o atual for o 'novo'
             SELECT c.phone INTO v_plain_phone FROM public.contacts c WHERE c.id = v_primary;
-            IF v_plain_phone IS DISTINCT FROM (v_campo.novo ->> 'phone') THEN
+            IF v_plain_phone IS DISTINCT FROM (v_json_novo ->> 'phone') THEN
               v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object(
-                'tabela', 'contacts', 'coluna', 'phone', 'id', p_primary_id,
-                'valor_atual', v_plain_phone, 'valor_anterior', v_valor.value));
+                'tabela', 'contacts', 'coluna', 'phone', 'id', v_primary,
+                'valor_atual', v_plain_phone, 'valor_anterior', v_valor));
               CONTINUE;
             END IF;
             SELECT NOT EXISTS (SELECT 1 FROM public.contacts c
-                                WHERE c.phone = v_valor.value #>> '{}' AND c.id <> p_primary_id)
+                                WHERE c.phone = v_valor #>> '{}' AND c.id <> v_primary)
               INTO v_livre;
             IF NOT v_livre THEN
               v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object(
-                'tabela', 'contacts', 'coluna', 'phone', 'id', p_primary_id,
-                'valor_anterior', v_valor.value, 'motivo', 'phone_in_use'));
+                'tabela', 'contacts', 'coluna', 'phone', 'id', v_primary,
+                'valor_anterior', v_valor, 'motivo', 'phone_in_use'));
               CONTINUE;
             END IF;
             BEGIN
               EXECUTE format('UPDATE public.contacts SET phone = $1 WHERE id = $2 AND phone IS NOT DISTINCT FROM $3')
-                USING v_valor.value #>> '{}', p_primary_id, (v_campo.novo ->> 'phone')::text;
+                USING v_valor #>> '{}', v_primary, (v_json_novo ->> 'phone')::text;
             EXCEPTION WHEN unique_violation THEN
               v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object(
-                'tabela', 'contacts', 'coluna', 'phone', 'id', p_primary_id,
-                'valor_anterior', v_valor.value, 'motivo', 'phone_in_use'));
+                'tabela', 'contacts', 'coluna', 'phone', 'id', v_primary,
+                'valor_anterior', v_valor, 'motivo', 'phone_in_use'));
             END;
             CONTINUE;
           END IF;
           -- Campos regulares (nao telefone): compara JSON (IS NOT DISTINCT FROM)
           BEGIN
             EXECUTE format(
-              'UPDATE public.contacts SET %I = $1 WHERE id = $2 AND to_jsonb(%I) IS NOT DISTINCT FROM $3',
-              v_valor.key, v_valor.key)
-              USING v_valor.value, p_primary_id, (v_campo.novo -> v_valor.key);
+              'UPDATE public.contacts SET %I = (jsonb_populate_record(NULL::public.contacts, jsonb_build_object(%L, $1))).%I WHERE id = $2 AND to_jsonb(%I) IS NOT DISTINCT FROM $3',
+              v_chave, v_chave, v_chave, v_chave)
+              USING v_valor, v_primary, (v_json_novo -> v_chave);
             GET DIAGNOSTICS v_moved = ROW_COUNT;
           EXCEPTION WHEN OTHERS THEN
             v_moved := 0;
           END;
           IF v_moved = 0 THEN
             v_nao_devolvidos := v_nao_devolvidos || jsonb_build_array(jsonb_build_object(
-              'tabela', 'contacts', 'coluna', v_valor.key, 'id', p_primary_id,
-              'valor_anterior', v_valor.value, 'valor_atual', (SELECT to_jsonb(t) -> v_valor.key FROM public.contacts t WHERE t.id = p_primary_id)));
+              'tabela', 'contacts', 'coluna', v_chave, 'id', v_primary,
+              'valor_anterior', v_valor, 'valor_atual', (SELECT to_jsonb(t) -> v_chave FROM public.contacts t WHERE t.id = v_primary)));
           END IF;
         END LOOP;
       END LOOP;
