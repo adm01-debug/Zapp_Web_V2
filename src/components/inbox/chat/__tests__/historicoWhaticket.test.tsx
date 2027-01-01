@@ -170,6 +170,12 @@ describe('o que veio de outras fontes', () => {
     expect(screen.queryByTestId('imagem')).toBeNull();
   });
 
+  it('documento que não foi recuperado ainda diz o nome que tinha', () => {
+    abrir({ tipo: 'document', conteudo: '[Documento]', aviso: 'Arquivo não encontrado', dados: { complemento: { nome_arquivo: 'LAYOUT CANECA.pdf' } } });
+    expect(screen.getByText('LAYOUT CANECA.pdf')).toBeInTheDocument();
+    expect(screen.getByText('Arquivo não encontrado')).toBeInTheDocument();
+  });
+
   it('texto recuperado toma o lugar do aviso de não entregue', () => {
     abrir({ tipo: 'indisponivel', conteudo: '', aviso: 'Mensagem não entregue', dados: { complemento: { texto: 'bom dia' } } });
     expect(screen.getByText('bom dia')).toBeInTheDocument();
@@ -180,6 +186,12 @@ describe('o que veio de outras fontes', () => {
     abrir({ tipo: 'indisponivel', conteudo: '', aviso: 'Mídia de visualização única', arquivo_caminho: 'a/b.jpg', arquivo_mimetype: 'image/jpeg' });
     expect(screen.getByTestId('imagem')).toBeInTheDocument();
     expect(screen.getByText('Mídia de visualização única')).toBeInTheDocument();
+  });
+
+  it('não atribui a ninguém quando a fonte não diz quem enviou', () => {
+    abrir({ autor: 'atendente', atendente_nome: 'Ana', tipo: 'indisponivel', conteudo: '', aviso: 'Sem conteúdo', dados: { fonte: 'poli', complemento: { sem_remetente: true } } });
+    expect(screen.getByText('Remetente não informado')).toBeInTheDocument();
+    expect(screen.queryByText('Ana')).toBeNull();
   });
 
   it('em grupo, diz quem falou', () => {
