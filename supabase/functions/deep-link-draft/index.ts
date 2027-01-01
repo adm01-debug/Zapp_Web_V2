@@ -22,6 +22,8 @@
  *   - o texto nunca é logado nem devolvido no erro.
  */
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
+import { parseOrReject } from "../_shared/contract-kit.ts";
+import { DeepLinkDraftSchema, readJsonBody, rejectField } from "../_shared/request-contracts.ts";
 import {
   checkRateLimit,
   errorResponse,
@@ -95,16 +97,9 @@ export async function handleRequest(req: Request): Promise<Response> {
     const usuario = await usuarioAutenticado(req, log);
     if (!usuario) return errorResponse("nao autorizado", 401, req);
 
-    let corpo: Record<string, unknown>;
-    try {
-      const lido: unknown = await req.json();
-      if (!lido || typeof lido !== "object" || Array.isArray(lido)) {
-        return errorResponse("corpo invalido", 400, req);
-      }
-      corpo = lido as Record<string, unknown>;
-    } catch {
-      return errorResponse("JSON invalido", 400, req);
-    }
+    const parsed = parseOrReject(req, await readJsonBody(req), DeepLinkDraftSchema);
+    if (!parsed.ok) return parsed.response;
+    const corpo = parsed.data as Record<string, unknown>;
 
     const admin = createClient(requireEnv("SUPABASE_URL"), requireEnv("SUPABASE_SERVICE_ROLE_KEY"), {
       auth: { persistSession: false },
@@ -127,9 +122,9 @@ export async function handleRequest(req: Request): Promise<Response> {
     // Emissão: o texto completo vai para o banco; o emissor recebe só a referência.
     const telefone = normalizarTelefone(corpo.telefone ?? corpo.destinatario);
     const texto = comoTexto(corpo.texto);
-    if (!telefone) return errorResponse("destinatario invalido", 400, req);
-    if (texto === null || texto.trim().length === 0) return errorResponse("texto obrigatorio", 400, req);
-    if (texto.length > TEXTO_MAX) return errorResponse(`texto acima de ${TEXTO_MAX} caracteres`, 400, req);
+    if (!telefone || texto === null || texto.trim().length === 0 || texto.length > TEXTO_MAX) {
+      return rejectField(req, "telefone", texto === null || texto.trim().length === 0 ? "texto obrigatorio" : "destinatario invalido");
+    }
 
     const { data, error } = await admin.rpc("criar_rascunho_deep_link", {
       p_autor: usuario.id,
