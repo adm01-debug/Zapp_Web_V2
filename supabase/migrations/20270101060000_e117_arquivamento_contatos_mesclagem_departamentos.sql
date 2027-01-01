@@ -559,6 +559,11 @@ BEGIN
      WHERE id = v_id;
 
     -- 2) Desfaz cada vinculo registrado no manifesto, de tras para frente.
+    --    O cursor e um record declarado dentro do bloco: cada LOOP e um EXECUTE fecham o
+    --    proprio escopo e o record volta ao inicio sem disparar "is not assigned yet".
+    DECLARE
+      v_row record;
+    BEGIN
     FOR v_row IN
       SELECT * FROM public.contact_archival_manifest
        WHERE contact_id = v_primary AND operacao = 'mesclagem' AND origem_contato_id = v_id
@@ -615,6 +620,7 @@ BEGIN
         END;
       END IF;
     END LOOP;
+    END;
 
     INSERT INTO public.contact_archival_audit (entidade, entidade_id, operacao, autor, autor_profile, detalhes)
     VALUES ('contato', v_id, 'desfazer_mesclagem', auth.uid(),
@@ -662,6 +668,7 @@ DECLARE
   v_secondary_link public.crm_contact_links%ROWTYPE;
   v_sec record;
   v_link record;
+  v_row record;
   v_old_phone text;
   v_novo_phone text;
 BEGIN
@@ -828,20 +835,26 @@ BEGIN
       AND rel.relname <> 'crm_contact_links'
   LOOP
     -- Guarda cada linha da origem no manifesto (dados completos em jsonb) quando ha id.
+    -- Cada cursor e um record local (ver comentario abaixo sobre "is not assigned yet").
+    -- (record do LOOP anterior nao serve aqui: o plpgsql reabre com "not assigned yet".)
     IF v_relation.has_id THEN
-      FOR v_link IN
-        EXECUTE format(
-          'SELECT id::text AS rid, to_jsonb(t) AS dados FROM public.%I t WHERE t.%I = ANY($1)',
-          v_relation.table_name, v_relation.column_name
-        ) USING v_secondary_ids
-      LOOP
-        INSERT INTO public.contact_archival_manifest
-          (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
-        VALUES (p_primary_id, 'mesclagem',
-                (v_link.dados ->> v_relation.column_name)::uuid,
-                v_relation.table_name, v_link.rid, v_relation.column_name,
-                'reatribuido_para', v_link.dados);
-      END LOOP;
+      DECLARE
+        v_linha jsonb;
+      BEGIN
+        FOR v_linha IN
+          EXECUTE format(
+            'SELECT to_jsonb(t) FROM public.%I t WHERE t.%I = ANY($1)',
+            v_relation.table_name, v_relation.column_name
+          ) USING v_secondary_ids
+        LOOP
+          INSERT INTO public.contact_archival_manifest
+            (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
+          VALUES (p_primary_id, 'mesclagem',
+                  (v_linha ->> v_relation.column_name)::uuid,
+                  v_relation.table_name, v_linha ->> 'id', v_relation.column_name,
+                  'reatribuido_para', v_linha);
+        END LOOP;
+      END;
     END IF;
 
     BEGIN
@@ -857,12 +870,13 @@ BEGIN
       -- reatribui linha a linha; a que colidir com a do primario fica preservada apenas
       -- no manifesto (sem apagar dado) e restore_contact_merge() a reinsere.
       DECLARE
-        v_row record;
+        v_linha jsonb;
       BEGIN
         IF v_relation.has_id THEN
-          FOR v_row IN
+          -- v_linha jsonb (nao record): o cursor do bloco de guarda acima ja morreu.
+          FOR v_linha IN
             EXECUTE format(
-              'SELECT t.id::text AS rid FROM public.%I t WHERE t.%I = ANY($1) ORDER BY 1',
+              'SELECT id::text FROM public.%I t WHERE t.%I = ANY($1) ORDER BY 1',
               v_relation.table_name, v_relation.column_name
             ) USING v_secondary_ids
           LOOP
@@ -870,7 +884,7 @@ BEGIN
               EXECUTE format(
                 'UPDATE public.%I SET %I = $1 WHERE id::text = $2',
                 v_relation.table_name, v_relation.column_name
-              ) USING p_primary_id, v_row.rid;
+              ) USING p_primary_id, v_linha;
               v_moved := v_moved + 1;
             EXCEPTION WHEN unique_violation THEN
               NULL;
@@ -878,23 +892,24 @@ BEGIN
           END LOOP;
         ELSE
           -- Tabela sem id: guarda o que houver no manifesto e tenta a linha a linha por ctid.
-          FOR v_row IN
+          -- v_linha jsonb (nao record): cursor nao sobrevive a reabertura do bloco.
+          FOR v_linha IN
             EXECUTE format(
-              'SELECT t.ctid::text AS tid, to_jsonb(t) AS dados FROM public.%I t WHERE t.%I = ANY($1)',
+              'SELECT jsonb_build_object(''tid'', t.ctid::text, ''dados'', to_jsonb(t)) FROM public.%I t WHERE t.%I = ANY($1)',
               v_relation.table_name, v_relation.column_name
             ) USING v_secondary_ids
           LOOP
             INSERT INTO public.contact_archival_manifest
               (contact_id, operacao, origem_contato_id, tabela, linha_id, coluna, acao, dados)
             VALUES (p_primary_id, 'mesclagem',
-                    (v_row.dados ->> v_relation.column_name)::uuid,
-                    v_relation.table_name, v_row.tid, v_relation.column_name,
-                    'reatribuido_para', v_row.dados);
+                    (v_linha -> 'dados' ->> v_relation.column_name)::uuid,
+                    v_relation.table_name, v_linha ->> 'tid', v_relation.column_name,
+                    'reatribuido_para', v_linha -> 'dados');
             BEGIN
               EXECUTE format(
                 'UPDATE public.%I t SET %I = $1 WHERE t.ctid::text = $2 AND t.%I = ANY($3)',
                 v_relation.table_name, v_relation.column_name, v_relation.column_name
-              ) USING p_primary_id, v_row.tid, v_secondary_ids;
+              ) USING p_primary_id, v_linha ->> 'tid', v_secondary_ids;
               GET DIAGNOSTICS v_affected = ROW_COUNT;
               v_moved := v_moved + v_affected;
             EXCEPTION WHEN unique_violation THEN
@@ -902,7 +917,7 @@ BEGIN
               EXECUTE format(
                 'DELETE FROM public.%I t WHERE t.ctid::text = $1 AND t.%I = ANY($2)',
                 v_relation.table_name, v_relation.column_name
-              ) USING v_row.tid, v_secondary_ids;
+              ) USING v_linha ->> 'tid', v_secondary_ids;
             END;
           END LOOP;
         END IF;
@@ -1116,6 +1131,67 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
+
+-- ───────────────── Conferencia das funcoes escritas antes de seguir ─────────────────
+-- plpgsql so valida o corpo de uma funcao na primeira execucao: uma rotina quebrada so
+-- aparece quando o usuario clica. A conferencia abaixo testa cada funcao publica contra
+-- a sua tabela (os gatilhos contra a tabela onde estao pendurados). Roda a parte que
+-- nao depende de extensao sempre; a analise completa so quando plpgsql_check existe
+-- (nao vem instalado por padrao e a plataforma nao aceita CREATE EXTENSION aqui).
+DO $do$
+DECLARE
+  v_fn record;
+  v_erro text[] := ARRAY[]::text[];
+  v_rel oid;
+  v_tem_check boolean := EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'plpgsql_check');
+BEGIN
+  -- So as funcoes que ESTA entrega cria ou altera sao barreira. O restante do catalogo
+  -- e conferido, mas nao derruba a migration: o que ja nasceu quebrado na main e da
+  -- conferencia (nao e papel desta entrega consertar nem travar por causa disso).
+  FOR v_fn IN
+    SELECT p.oid, p.oid::regprocedure::text AS assinatura,
+           p.prorettype = 'pg_catalog.trigger'::regtype AS eh_gatilho,
+           (p.proname IN ('delete_contact','delete_contacts','restore_contacts','restore_contact_merge',
+                          'merge_contacts_atomic','delete_department','restore_department',
+                          'audit_contact_archival_change','contacts_trash','departments_archived','departments_overview'))
+             AS da_entrega
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+      AND p.prolang = (SELECT oid FROM pg_language WHERE lanname = 'plpgsql')
+  LOOP
+    BEGIN
+      -- Sem extensao, confere o corpo contra o catalogo (erro de compilacao).
+      PERFORM pg_get_functiondef(v_fn.oid);
+      IF v_tem_check THEN
+        IF v_fn.eh_gatilho THEN
+          SELECT tgrelid INTO v_rel FROM pg_trigger WHERE tgfoid = v_fn.oid LIMIT 1;
+          IF v_rel IS NOT NULL THEN
+            PERFORM 1 FROM plpgsql_check_function_tb(v_fn.oid::regprocedure, v_rel)
+             WHERE level = 'error';
+            IF FOUND AND v_fn.da_entrega THEN
+              v_erro := v_erro || v_fn.assinatura;
+            END IF;
+          END IF;
+        ELSE
+          PERFORM 1 FROM plpgsql_check_function_tb(v_fn.oid::regprocedure) WHERE level = 'error';
+          IF FOUND AND v_fn.da_entrega THEN
+            v_erro := v_erro || v_fn.assinatura;
+          END IF;
+        END IF;
+      END IF;
+    EXCEPTION WHEN OTHERS THEN
+      IF v_fn.da_entrega THEN
+        v_erro := v_erro || (v_fn.assinatura || ': ' || SQLERRM);
+      END IF;
+    END;
+  END LOOP;
+
+  IF array_length(v_erro, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'e117_funcoes_quebradas: %', array_to_string(v_erro, ' | ');
+  END IF;
+END
+$do$;
 
 -- ───────────────────────────── 7. Arquivar departamento ─────────────────────────────
 -- O botao "excluir departamento" (delete_department) passa a ARQUIVAR: a linha fica em
