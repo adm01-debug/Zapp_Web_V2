@@ -152,7 +152,7 @@ CREATE POLICY external_message_events_admin_read ON public.external_message_even
 -- ─────────────────────────────────────────────────────────────────────────────
 CREATE OR REPLACE FUNCTION public.external_message_record_receipt(
   p_provider_message_id text,
-  p_connection_id       uuid,
+  p_connection_id       text,
   p_event               text
 ) RETURNS boolean
 LANGUAGE plpgsql
@@ -171,7 +171,8 @@ BEGIN
   IF COALESCE(auth.role(), '') <> 'service_role' THEN
     RAISE EXCEPTION 'service_role_required' USING ERRCODE = '42501';
   END IF;
-  IF v_provider IS NULL OR length(v_provider) > 512 OR p_connection_id IS NULL THEN
+  IF v_provider IS NULL OR length(v_provider) > 512
+     OR nullif(btrim(coalesce(p_connection_id, '')), '') IS NULL THEN
     RAISE EXCEPTION 'invalid_external_message_receipt' USING ERRCODE = '22023';
   END IF;
   IF p_event NOT IN ('delivered', 'read', 'failed') THEN
@@ -179,9 +180,7 @@ BEGIN
   END IF;
 
   -- A instancia do webhook e a conexao do Zapp: o envio externo vive por instance_id.
-  SELECT wc.instance_id INTO v_instance
-    FROM public.whatsapp_connections wc
-   WHERE wc.id = p_connection_id;
+  v_instance := btrim(p_connection_id);
   IF v_instance IS NULL THEN
     RETURN false;
   END IF;
@@ -236,12 +235,12 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.external_message_record_receipt(text, uuid, text)
+REVOKE ALL ON FUNCTION public.external_message_record_receipt(text, text, text)
   FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.external_message_record_receipt(text, uuid, text)
+GRANT EXECUTE ON FUNCTION public.external_message_record_receipt(text, text, text)
   TO service_role;
 
-COMMENT ON FUNCTION public.external_message_record_receipt(text, uuid, text) IS
+COMMENT ON FUNCTION public.external_message_record_receipt(text, text, text) IS
   'E332: recibo do WhatsApp (delivered|read|failed) no envio externo, casado por provider_message_id + instancia. Idempotente e monotonicamente crescente: devolve true so quando aceitou a transicao; false quando nao casa com envio externo ou quando o evento e repetido/atrasado.';
 
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -328,7 +327,7 @@ BEGIN
   FOR v_row IN
     SELECT id, project FROM public.external_message_log
      WHERE status = 'sending'
-       AND delivery_status IN ('pending', 'sent')
+       AND delivery_status = 'pending'
        AND created_at < v_corte
      FOR UPDATE SKIP LOCKED
   LOOP
@@ -385,7 +384,7 @@ BEGIN
   END IF;
 
   -- Sem o kit instalado/ativo nao ha como avisar: a consulta continua valendo.
-  IF to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') IS NULL
+  IF to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,int)') IS NULL
      OR NOT EXISTS (SELECT 1 FROM public.evento_destinos d WHERE d.nome = v_dest AND d.ativo) THEN
     RETURN NEW;
   END IF;
