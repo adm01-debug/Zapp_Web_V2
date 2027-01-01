@@ -138,14 +138,14 @@ describe('ProfessionalSection (etapas 52–60)', () => {
     expect(screen.queryByTestId('sidebar-section-subtitle')).not.toBeInTheDocument();
   });
 
-  it('e-mail: rótulo "E-mail" e cópia mantida', () => {
+  it('e-mail: rótulo "E-mail" e cópia mantida', async () => {
     renderSection();
     const row = screen.getByTestId('sidebar-row-email');
     expect(within(row).getByText('E-mail')).toBeInTheDocument();
     expect(within(row).queryByText('E-mail corporativo')).not.toBeInTheDocument();
     fireEvent.click(within(row).getByRole('button', { name: 'Copiar E-mail' }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith('joao@empresa.com'));
-    await waitFor(() => expect(policyRpc).toHaveBeenCalledWith('log_audit_event', expect.objectContaining({ p_action: 'contact_data_copied', p_entity_id: 'crm-1', p_details: { kind: 'email' } })));
+    await waitFor(() => expect(policyRpc).toHaveBeenCalledWith('log_audit_event', expect.objectContaining({ p_action: 'contact_data_copied', p_entity_id: 'contact-1', p_details: { kind: 'email' } })));
   });
 
   it('e-mail: política bloqueada não copia e não grava trilha', async () => {
