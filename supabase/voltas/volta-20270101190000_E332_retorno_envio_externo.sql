@@ -8,7 +8,7 @@ DROP TRIGGER IF EXISTS external_message_events_notificar_trg ON public.external_
 DROP FUNCTION IF EXISTS public.external_message_events_notificar();
 DROP FUNCTION IF EXISTS public.external_message_marcar_falhas_pendentes(int);
 DROP FUNCTION IF EXISTS public.external_message_status(text, text, text);
-DROP FUNCTION IF EXISTS public.external_message_record_receipt(text, uuid, text);
+DROP FUNCTION IF EXISTS public.external_message_record_receipt(text, text, text);
 
 DROP TABLE IF EXISTS public.external_message_events;
 DROP TABLE IF EXISTS public.external_message_consumidores;

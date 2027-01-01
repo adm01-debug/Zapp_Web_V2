@@ -40,38 +40,100 @@ do $$ begin
   if not exists (select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin; end if;
   if not exists (select 1 from pg_roles where rolname='service_role') then create role service_role nologin bypassrls; end if;
 end $$;
-create table public.external_projects (slug text primary key, nome text, ativo boolean not null default true);
-create table public.whatsapp_connections (id uuid primary key, name text, phone_number text, instance_id text, status text);
+create table public.external_projects (
+  slug text primary key, nome text, ativo boolean not null default true, criado_em timestamptz not null default now()
+);
+-- esquema real da 20261214120000: instance_id e texto (o id da instancia na Evolution)
 create table public.external_message_log (
-  id uuid primary key default gen_random_uuid(), request_id text not null, project text not null,
-  audience text, channel text, recipient_ref text not null, instance_id uuid, status text not null,
-  provider_message_id text, error_code text, metadata jsonb, created_at timestamptz not null default now(), completed_at timestamptz,
+  id uuid primary key default gen_random_uuid(),
+  request_id text not null,
+  project text not null check (project in ('promo_gifts', 'promo_champions', 'promo_zapp',
+                         'promo_supply', 'departamento_pessoal', 'fator_x',
+                         'singu', 'lalamove', 'promo_finance', 'loggi_flow')),
+  audience text not null check (audience in ('collaborator', 'group')),
+  channel text not null default 'whatsapp',
+  recipient_ref text not null,
+  instance_id text,
+  status text not null check (status in ('sending', 'sent', 'failed')),
+  provider_message_id text,
+  error_code text,
+  metadata jsonb,
+  created_at timestamptz not null default now(),
+  completed_at timestamptz,
   constraint external_message_log_request_recipient_key unique (request_id, recipient_ref)
 );
--- stubs dos objetos que a migration chama
-create table public.evento_destinos (id uuid primary key default gen_random_uuid(), dono text, tipo text, segredo_env text, ativo boolean not null default true);
-create table public.outbox (id uuid primary key default gen_random_uuid(), topico text, chave_unica text unique, payload jsonb, evento_id uuid, criado_em timestamptz not null default now());
-create table public.outbox_entregas (id uuid primary key default gen_random_uuid(), outbox_id uuid, destino_id uuid);
-create table public.evento_publicacao_falha (id uuid primary key default gen_random_uuid(), topico text, chave_unica text, erro text);
+-- stubs do kit de eventos (public.evento_destinos/outbox/outbox_entregas/...)
+create table public.evento_destinos (
+  nome text primary key,
+  url text,
+  tipos text[] not null default '{}',
+  segredo_env text not null check (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$'),
+  nome_chave text not null default 'ativa',
+  ativo boolean not null default true,
+  max_tentativas int not null default 7,
+  criado_em timestamptz not null default now()
+);
+create table public.outbox (
+  evento_id uuid primary key default gen_random_uuid(),
+  tipo text not null check (tipo ~ '^[a-z0-9_]+(\.[a-z0-9_]+)+$'),
+  versao int not null default 1,
+  origem text not null,
+  ocorrido_em timestamptz not null default now(),
+  ids jsonb not null default '{}'::jsonb,
+  dados jsonb not null default '{}'::jsonb,
+  chave_unica text not null,
+  unique (tipo, chave_unica)
+);
+create table public.outbox_entregas (
+  evento_id uuid not null references public.outbox(evento_id),
+  destino text not null references public.evento_destinos(nome),
+  status text not null default 'pendente',
+  primary key (evento_id, destino)
+);
+create table public.evento_publicacao_falha (id bigserial primary key, tipo text not null, chave_negocio text, motivo text not null);
 create or replace function public.is_admin_or_supervisor(p_uid uuid default null) returns boolean language sql stable as $$ select false $$;
-create or replace function public.eventos_publicar(p_topico text, p_payload jsonb, p_chave_unica text, p_prioridade int default 5)
-returns uuid language plpgsql as $$
+create or replace function public.eventos_publicar(
+  p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb,
+  p_chave_unica text default null, p_versao int default 1
+) returns uuid language plpgsql as $$
 declare v_id uuid;
 begin
-  insert into public.outbox (topico, chave_unica, payload, evento_id) values (p_topico, p_chave_unica, p_payload, gen_random_uuid()) returning id into v_id;
+  if p_chave_unica is null then
+    raise exception 'chave_negocio_obrigatoria: %', p_tipo using errcode = '22023';
+  end if;
+  if not exists (select 1 from public.evento_destinos d where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos))) then
+    insert into public.evento_publicacao_falha (tipo, chave_negocio, motivo) values (p_tipo, p_chave_unica, 'sem_destino');
+    return null;
+  end if;
+  insert into public.outbox (tipo, versao, origem, dados, ids, chave_unica)
+    values (p_tipo, p_versao, p_origem, p_dados, p_ids, p_chave_unica)
+    on conflict (tipo, chave_unica) do nothing
+    returning evento_id into v_id;
+  if v_id is null then
+    select o.evento_id into v_id from public.outbox o where o.tipo = p_tipo and o.chave_unica = p_chave_unica;
+    return v_id;
+  end if;
+  insert into public.outbox_entregas (evento_id, destino)
+    select v_id, d.nome from public.evento_destinos d where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos));
   return v_id;
 end $$;
-insert into public.external_projects (slug, nome) values ('promo_gifts','Promo Gifts'), ('outro_sistema','Outro');
-insert into public.whatsapp_connections (id, name, phone_number, instance_id, status)
-  values ('11111111-1111-1111-1111-111111111111','principal','5511900000000','inst-1','open');
-insert into public.evento_destinos (dono, tipo, segredo_env, ativo)
-  values ('outro_sistema','mensagem.externa.*','PROMO_EVENTOS_OUTRO',true);
+insert into public.external_projects (slug, nome) values ('promo_gifts','Promo Gifts'), ('promo_supply','Promo Supply');
+insert into public.evento_destinos (nome, tipos, segredo_env, ativo)
+  values ('promo-supply', array['mensagem.externa.delivered','mensagem.externa.read','mensagem.externa.failed'],
+          'PROMO_EVENTOS_PROMO_SUPPLY', true);
 insert into public.external_message_log (request_id, project, audience, channel, recipient_ref, instance_id, status, provider_message_id, completed_at)
-  values ('ped-1','promo_gifts','contato','whatsapp','5511999999999','11111111-1111-1111-1111-111111111111','sent','wamid-1', now());
+  values ('ped-1','promo_gifts','collaborator','whatsapp','5511999999999','inst-1','sent','wamid-1', now());
 SQL
 
 docker exec -i "$container_name" psql -X -q -U postgres -d postgres -v ON_ERROR_STOP=1 < "$mig" >/dev/null || { echo "migration nao aplicou" >&2; exit 1; }
 pass "migration aplicou"
+
+# O consumidor e cadastrado DEPOIS da migration: a tabela e dela.
+insert_row() {
+  docker exec "$container_name" psql -X -q -U postgres -d postgres -v ON_ERROR_STOP=1 -c "$1" >/dev/null
+}
+insert_row "insert into public.external_message_consumidores (project, destino_eventos) values ('promo_gifts','promo-supply')"
+pass "consumidor cadastrado"
 
 # helper: chama uma RPC como service_role e imprime o json
 rpc() {
@@ -80,62 +142,67 @@ rpc() {
 }
 
 # 1. entregue (delivered) grava estado, data e publica na outbox
-out="$(rpc "external_message_record_receipt('ped-1','22222222-2222-2222-2222-222222222222','delivered')")"
+out="$(rpc "external_message_record_receipt('wamid-1','inst-1','delivered')")"
 eq "$(psql_q "select delivery_status from public.external_message_log where request_id='ped-1'")" "delivered" "1. delivered grava o estado"
-eq "$(psql_q "select count(*) from public.outbox where topico='mensagem.externa.delivered'")" "1" "1. delivered publica na outbox"
+eq "$(psql_q "select count(*) from public.outbox where tipo='mensagem.externa.delivered'")" "1" "1. delivered publica na outbox"
 
 # 2. lido (read) eleva
-rpc "external_message_record_receipt('ped-1','22222222-2222-2222-2222-222222222222','read')" >/dev/null
+rpc "external_message_record_receipt('wamid-1','inst-1','read')" >/dev/null
 eq "$(psql_q "select delivery_status from public.external_message_log where request_id='ped-1'")" "read" "2. read eleva o estado"
-eq "$(psql_q "select count(*) from public.outbox where topico='mensagem.externa.read'")" "1" "2. read publica na outbox"
+eq "$(psql_q "select count(*) from public.outbox where tipo='mensagem.externa.read'")" "1" "2. read publica na outbox"
 
 # 3. consulta de status devolve o estado atual
 out="$(rpc "external_message_status('promo_gifts','ped-1',null)")"
 echo "$out" | grep -q '"delivery_status": *"read"' && pass "3. consulta devolve read" || fail "3. consulta nao devolveu read: $out"
 
 # 4. outro projeto nao enxerga a mensagem
-out="$(rpc "external_message_status('outro_sistema','ped-1',null)")"
-echo "$out" | grep -qiE 'nao_encontrada|nao encontrada|not_found' && pass "4. outro projeto recebe nao encontrada" || fail "4. outro projeto viu a mensagem: $out"
+if out="$(rpc "external_message_status('promo_supply','ped-1',null)")"; then
+  fail "4. outro projeto viu a mensagem: $out"
+elif echo "$out" | grep -q 'mensagem_nao_encontrada'; then
+  pass "4. outro projeto recebe mensagem_nao_encontrada"
+else
+  fail "4. erro diferente do esperado: $out"
+fi
 
 # 5. repetir o mesmo recibo nao duplica nem republica (idempotente)
 before_outbox="$(psql_q "select count(*) from public.outbox")"
-rpc "external_message_record_receipt('ped-1','22222222-2222-2222-2222-222222222222','read')" >/dev/null
+rpc "external_message_record_receipt('wamid-1','inst-1','read')" >/dev/null
 eq "$(psql_q "select count(*) from public.outbox")" "$before_outbox" "5. recibo repetido nao republica"
 
 # 6. falha DEPOIS de entregue e um fato proprio: fica registrada e publica
-rpc "external_message_record_receipt('ped-1','22222222-2222-2222-2222-222222222222','failed')" >/dev/null
+insert_row "update public.external_message_log set delivery_status='delivered', read_at=null where request_id='ped-1'"
+rpc "external_message_record_receipt('wamid-1','inst-1','failed')" >/dev/null
 eq "$(psql_q "select delivery_status from public.external_message_log where request_id='ped-1'")" "failed" "6. failed apos delivered registra a falha"
-eq "$(psql_q "select count(*) from public.outbox where topico='mensagem.externa.failed'")" "1" "6. failed publica na outbox"
+eq "$(psql_q "select count(*) from public.outbox where tipo='mensagem.externa.failed'")" "1" "6. failed publica na outbox"
 
 # 7. depois de failed, delivered/read atrasados nao apagam a falha
-rpc "external_message_record_receipt('ped-1','22222222-2222-2222-2222-222222222222','read')" >/dev/null
+rpc "external_message_record_receipt('wamid-1','inst-1','read')" >/dev/null
 eq "$(psql_q "select delivery_status from public.external_message_log where request_id='ped-1'")" "failed" "7. read atrasado nao sobrescreve failed"
 
 # 8. mensagem pendente antiga e marcada como falha pela varredura
-insert_row() {
-  docker exec "$container_name" psql -X -q -U postgres -d postgres -v ON_ERROR_STOP=1 -c "$1" >/dev/null
-}
-insert_row "insert into public.external_message_log (request_id, project, audience, channel, recipient_ref, instance_id, status, created_at) values ('ped-velho','promo_gifts','contato','whatsapp','5511988888888','11111111-1111-1111-1111-111111111111','pending', now() - interval '3 days')"
+insert_row "insert into public.external_message_log (request_id, project, audience, channel, recipient_ref, instance_id, status, created_at) values ('ped-velho','promo_gifts','collaborator','whatsapp','5511988888888','inst-1','sending', now() - interval '3 days')"
 out="$(rpc "external_message_marcar_falhas_pendentes(30)")"
 eq "$(psql_q "select delivery_status from public.external_message_log where request_id='ped-velho'")" "failed" "8. varredura marca a pendente antiga como failed"
-eq "$(psql_q "select count(*) from public.outbox where topico='mensagem.externa.failed'")" "2" "8. varredura publica failed na outbox"
+eq "$(psql_q "select count(*) from public.outbox where tipo='mensagem.externa.failed'")" "2" "8. varredura publica failed na outbox"
 
 # 9. sem consumidor ativo para o tipo, nada e publicado (so o estado muda)
-insert_row "update public.evento_destinos set ativo=false"
-insert_row "insert into public.external_message_log (request_id, project, audience, channel, recipient_ref, instance_id, status, created_at) values ('ped-2','promo_gifts','contato','whatsapp','5511977777777','11111111-1111-1111-1111-111111111111','pending', now())"
-rpc "external_message_record_receipt('ped-2','22222222-2222-2222-2222-222222222222','delivered')" >/dev/null
+insert_row "update public.evento_destinos set ativo=false where nome='promo-supply'"
+insert_row "update public.external_message_consumidores set ativo=false where project='promo_gifts'"
+insert_row "insert into public.external_message_log (request_id, project, audience, channel, recipient_ref, instance_id, status, created_at) values ('ped-2','promo_gifts','collaborator','whatsapp','5511977777777','inst-1','sending', now())"
+rpc "external_message_record_receipt('ped-2','inst-1','delivered')" >/dev/null
 eq "$(psql_q "select delivery_status from public.external_message_log where request_id='ped-2'")" "delivered" "9. sem destino o estado ainda e gravado"
-eq "$(psql_q "select count(*) from public.outbox where topico='mensagem.externa.delivered'")" "1" "9. sem destino ativo nada e publicado"
-insert_row "update public.evento_destinos set ativo=true"
+eq "$(psql_q "select count(*) from public.outbox where tipo='mensagem.externa.delivered'")" "1" "9. sem destino ativo nada e publicado"
+insert_row "update public.evento_destinos set ativo=true where nome='promo-supply'"
+insert_row "update public.external_message_consumidores set ativo=true where project='promo_gifts'"
 
 # 10. papel de usuario comum (authenticated) e recusado
 
 denied_role "select public.external_message_status('promo_gifts','ped-1',null)" \
   && pass "10. authenticated nao consulta estado" || fail "10. authenticated consultou o estado"
-if docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c "set role authenticated; select count(*) from public.external_message_events" >/dev/null 2>&1; then
-  fail "10. authenticated leu a trilha de eventos"
-fi
-pass "10. authenticated nao le a trilha de eventos"
+leu="$(docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c "set role authenticated; select count(*) from public.external_message_events" 2>/dev/null || true)"
+if [ -z "$leu" ]; then pass "10. authenticated nao le a trilha de eventos"; else fail "10. authenticated leu $leu evento(s)"; fi
+leu="$(docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c "set role authenticated; select count(*) from public.external_message_consumidores" 2>/dev/null || true)"
+if [ -z "$leu" ]; then pass "10. authenticated nao le o mapa de consumidores"; else fail "10. authenticated leu $leu consumidor(es)"; fi
 
 # ---------------------------------------------------------------- a volta
 rows_before="$(psql_q "select count(*) from public.external_message_log")"
