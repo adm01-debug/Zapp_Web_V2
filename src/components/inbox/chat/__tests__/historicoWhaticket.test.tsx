@@ -148,3 +148,50 @@ describe('HistoricoBubble', () => {
     expect(screen.getByText('Fulano · +55 11 90000-0000')).toBeInTheDocument();
   });
 });
+
+describe('o que veio de outras fontes', () => {
+  const abrir = (extra: Partial<HistoricoRow>) =>
+    render(<HistoricoBubble message={hist('m', 0, extra)} mostrarNome={false} contactName="Ana" registerRef={() => {}} />);
+
+  it('mostra a mensagem respondida, as reações e o nome original do documento', () => {
+    abrir({
+      tipo: 'document', conteudo: '[Documento]', arquivo_caminho: 'a/b.pdf', arquivo_mimetype: 'application/pdf', arquivo_bytes: 9,
+      dados: { complemento: { citada_texto: 'segue o layout?', citada_autor: 'atendente', nome_arquivo: 'LAYOUT CANECA.pdf', reacoes: [{ emoji: '👍', equipe: false }] } },
+    });
+    expect(screen.getByTestId('historico-citada')).toHaveTextContent('Equipesegue o layout?');
+    expect(screen.getByText('LAYOUT CANECA.pdf')).toBeInTheDocument();
+    expect(screen.getByTitle('Reação do contato')).toHaveTextContent('👍');
+  });
+
+  it('diz de qual sistema veio e avisa quando só restou o endereço do arquivo', () => {
+    abrir({ tipo: 'image', conteudo: '[Imagem]', aviso: 'Arquivo não disponível: a Poli guardou só o endereço, e ele foi apagado', dados: { fonte: 'poli' } });
+    expect(screen.getByText('Histórico Poli')).toBeInTheDocument();
+    expect(screen.getByText(/Arquivo não disponível/)).toBeInTheDocument();
+    expect(screen.queryByTestId('imagem')).toBeNull();
+  });
+
+  it('texto recuperado toma o lugar do aviso de não entregue', () => {
+    abrir({ tipo: 'indisponivel', conteudo: '', aviso: 'Mensagem não entregue', dados: { complemento: { texto: 'bom dia' } } });
+    expect(screen.getByText('bom dia')).toBeInTheDocument();
+    expect(screen.queryByText('Mensagem não entregue')).toBeNull();
+  });
+
+  it('visualização única recuperada aparece e mantém o aviso', () => {
+    abrir({ tipo: 'indisponivel', conteudo: '', aviso: 'Mídia de visualização única', arquivo_caminho: 'a/b.jpg', arquivo_mimetype: 'image/jpeg' });
+    expect(screen.getByTestId('imagem')).toBeInTheDocument();
+    expect(screen.getByText('Mídia de visualização única')).toBeInTheDocument();
+  });
+
+  it('em grupo, diz quem falou', () => {
+    render(<HistoricoBubble message={hist('m', 0, { dados: { fonte: 'zappweb', participante: 'Bruno' } })} mostrarNome contactName="Grupo Logística" registerRef={() => {}} />);
+    expect(screen.getByText('Bruno')).toBeInTheDocument();
+    expect(screen.queryByText('Grupo Logística')).toBeNull();
+  });
+
+  it('sem complemento, nada muda', () => {
+    abrir({});
+    expect(screen.queryByTestId('historico-citada')).toBeNull();
+    expect(screen.queryByTestId('historico-reacoes')).toBeNull();
+    expect(screen.getByText('Histórico WhaTicket')).toBeInTheDocument();
+  });
+});
