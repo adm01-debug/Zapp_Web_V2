@@ -21,25 +21,25 @@ DROP POLICY IF EXISTS "Authenticated users can delete stickers" ON public.sticke
 DROP POLICY IF EXISTS "Sticker delete with ownership" ON public.stickers;
 CREATE POLICY "Sticker delete with ownership"
   ON public.stickers FOR DELETE TO authenticated
-  USING ((uploaded_by = (SELECT auth.uid())::text) OR public.is_admin_or_supervisor(auth.uid()));
+  USING ((uploaded_by = (SELECT auth.uid())::text) OR public.is_admin_or_supervisor((SELECT auth.uid())));
 
 DROP POLICY IF EXISTS "Users can delete own audio memes" ON public.audio_memes;
 CREATE POLICY "Users can delete own audio memes"
   ON public.audio_memes FOR DELETE TO authenticated
-  USING (uploaded_by = auth.uid() OR public.is_admin_or_supervisor(auth.uid()));
+  USING (uploaded_by = (SELECT auth.uid()) OR public.is_admin_or_supervisor((SELECT auth.uid())));
 
 DROP POLICY IF EXISTS "Users can delete own or admin custom emojis" ON public.custom_emojis;
 CREATE POLICY "Users can delete own or admin custom emojis"
   ON public.custom_emojis FOR DELETE TO authenticated
-  USING ((uploaded_by = auth.uid()) OR public.is_admin_or_supervisor(auth.uid()));
+  USING ((uploaded_by = (SELECT auth.uid())) OR public.is_admin_or_supervisor((SELECT auth.uid())));
 
 -- 3) grupos: volta a policy de DELETE e sai a de service_role
 DROP POLICY IF EXISTS team_conversations_delete_service_only ON public.team_conversations;
 CREATE POLICY "Conversation creator or admin can delete" ON public.team_conversations
   FOR DELETE TO authenticated
   USING (
-    created_by = public.get_profile_id_for_user(auth.uid())
-    OR public.is_admin_or_supervisor(auth.uid())
+    (created_by = current_profile_id())
+    OR public.is_admin_or_supervisor((SELECT auth.uid()))
   );
 ALTER TABLE public.team_conversations DROP COLUMN IF EXISTS archived_at;
 ALTER TABLE public.team_conversations DROP COLUMN IF EXISTS archived_by;

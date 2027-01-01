@@ -212,9 +212,14 @@ CREATE POLICY "contact_notes_delete_policy"
   FOR DELETE
   TO authenticated
   USING (
-    author_id = public.get_profile_id_for_user(auth.uid())
-    AND public.is_contact_visible_to_user(contact_id, auth.uid())
+    author_id = public.get_profile_id_for_user((SELECT auth.uid()))
+    AND public.is_contact_visible_to_user(contact_id, (SELECT auth.uid()))
   );
+
+-- 0) gatilhos append-only saem antes da funcao (o gatilho depende dela)
+DROP TRIGGER IF EXISTS email_threads_append_only     ON public.email_threads;
+DROP TRIGGER IF EXISTS email_messages_append_only    ON public.email_messages;
+DROP TRIGGER IF EXISTS email_attachments_append_only ON public.email_attachments;
 
 -- 1) Gmail: DELETE e purga voltam
 -- A 2h derrubou a regra de DELETE de email_threads; volta com o texto medido em
