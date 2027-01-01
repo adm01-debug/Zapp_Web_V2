@@ -38,6 +38,11 @@ function checaManifest(policies: EffectivePolicy[], tabela: string): void {
 const ADMIN_OU_SUPERVISOR = /is_admin_or_supervisor\(\s*auth\.uid\(\)\s*\)/;
 
 /**
+ * Exclusao de conexao: so admin. A migration 20261126011000 fechou o DELETE em
+ * is_admin — apagar a conexao tambem apaga a instancia no provedor (acao
+ * delete-instance da Edge), sem desfazer.
+ */
+const ADMIN = /is_admin\(\s*auth\.uid\(\)\s*\)/;
 
 /** Comandos de escrita — `FOR ALL` e avaliado contra cada um deles. */
 const ESCRITA: ComandoRls[] = ['INSERT', 'UPDATE', 'DELETE'];
@@ -115,7 +120,7 @@ describe('RLS real: whatsapp_connections (schema resolvido das migrations)', () 
     }
   });
 
-  it('INSERT/UPDATE exigem admin ou supervisor; DELETE nao existe mais', () => {
+  it('INSERT/UPDATE exigem admin ou supervisor; DELETE, so admin', () => {
     // FOR ALL cobre os quatro comandos: cada comando de escrita precisa de
     // ao menos uma policy cobridora, toda ela com predicado de admin.
     for (const comando of ['INSERT', 'UPDATE'] as ComandoRls[]) {
@@ -124,15 +129,8 @@ describe('RLS real: whatsapp_connections (schema resolvido das migrations)', () 
         `${comando} sem cobertura admin/supervisor`,
       ).toBe(true);
     }
-    // ZAPP-15: a conexao deixou de ser apagada. Desativar e arquivar
-    // (`removed_at`). A migration 20261230120000 mantem as policies de DELETE
-    // apenas com `USING (false)` e revoga o privilegio: nenhum DELETE passa.
-    const deletes = policies.filter((p) => cobreComando(p, 'DELETE'));
-    for (const p of deletes) {
-      expect(p.roles.includes('authenticated'), `DELETE de ${p.name}`).toBe(true);
-      expect((p.using ?? '').replace(/[\s()]/g, ''),
-        `DELETE de ${p.name} deixa passar`).toBe('false');
-    }
+    // DELETE e destrutivo (apaga a conexao e a instancia no provedor): so admin.
+    expect(comandoProtegido(policies, 'DELETE', ADMIN), 'DELETE sem cobertura admin').toBe(true);
     const escrita = policies.filter((p) => ESCRITA.some((c) => cobreComando(p, c)));
     for (const p of escrita) {
       expect(p.roles).toContain('authenticated');
