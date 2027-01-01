@@ -398,6 +398,7 @@ begin
     raise exception 'zapp-envio-eventos-despachar: segredo dedicado ausente no Vault';
   end if;
 
+  -- cron.unschedule(jobid) faz o DELETE em cron.job por dentro (owner da extensao).
   perform cron.unschedule(jobid)
   from cron.job
   where jobname = 'zapp-envio-eventos-despachar';
