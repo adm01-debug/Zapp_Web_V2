@@ -15,6 +15,13 @@ DECLARE
   v_keywords text[];
   v_total integer := 0;
   v_idem integer;
+  -- Mesma lista de close_conversation_atomic (20260909220000). Motivo fora dela
+  -- faria a RPC recusar e a conversa nao encerrar.
+  v_motivos_validos constant text[] := ARRAY[
+    'resolved', 'no_response', 'transferred', 'spam', 'duplicate',
+    'self_resolved', 'other', 'inactivity'
+  ];
+  v_motivo text;
 BEGIN
   IF COALESCE(auth.role(), '') <> 'service_role' THEN
     RAISE EXCEPTION 'run_automations: acesso restrito ao service_role' USING ERRCODE = '42501';
@@ -150,10 +157,16 @@ BEGIN
             v_applied := array_append(v_applied, 'send_notification');
 
           WHEN 'close_conversation' THEN
+            -- 'automation' (o padrao antigo) nao esta na lista aceita pela RPC:
+            -- sem motivo, ou com motivo fora da lista, a conversa ia para 'other'.
+            v_motivo := NULLIF(btrim(COALESCE(v_action->'config'->>'reason', '')), '');
+            IF v_motivo IS NULL OR NOT (v_motivo = ANY (v_motivos_validos)) THEN
+              v_motivo := 'other';
+            END IF;
             PERFORM public.close_conversation_atomic(
               p_contact_id,
               gen_random_uuid(),
-              COALESCE(v_action->'config'->>'reason', 'automation'),
+              v_motivo,
               NULL, NULL,
               'Encerrado pela automacao ' || v_automation.name
             );

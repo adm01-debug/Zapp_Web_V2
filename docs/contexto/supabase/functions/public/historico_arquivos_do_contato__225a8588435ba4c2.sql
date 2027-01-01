@@ -15,6 +15,7 @@ BEGIN
   JOIN public.mensagens_historico m ON m.conversa_id = h.id
   JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256
   WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta)
     AND (p_antes_de IS NULL OR (m.criada_em, m.id) < (p_antes_de, coalesce(p_antes_id, '00000000-0000-0000-0000-000000000000'::uuid)))
   ORDER BY m.criada_em DESC, m.id DESC
   LIMIT least(greatest(coalesce(p_limite, 60), 1), 200);

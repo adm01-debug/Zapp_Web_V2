@@ -11,18 +11,20 @@ BEGIN
   END IF;
   RETURN QUERY
   SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo,
-    CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida,
-    CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL THEN m.dados
+    CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada OR coalesce(j.apagada, false), m.possivel_repetida,
+    CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL AND j.sem_remetente IS NOT TRUE THEN m.dados
       ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object(
         'citada_id', x.citada_id, 'citada_texto', x.citada_texto, 'citada_autor', x.citada_autor, 'nome_arquivo', x.nome_arquivo,
-        'texto', x.texto_recuperado, 'reacoes', r.reacoes))) END
+        'texto', x.texto_recuperado, 'reacoes', r.reacoes, 'sem_remetente', CASE WHEN j.sem_remetente THEN true END))) END
   FROM public.historico_conversas h
   JOIN public.mensagens_historico m ON m.conversa_id = h.id
   LEFT JOIN public.historico_complementos x ON x.mensagem_id = m.id
+  LEFT JOIN public.historico_ajustes j ON j.mensagem_id = m.id
   LEFT JOIN public.historico_arquivos a ON a.sha256 = coalesce(m.arquivo_sha256, x.arquivo_sha256)
   LEFT JOIN LATERAL (SELECT jsonb_agg(jsonb_build_object('emoji', e.emoji, 'equipe', e.da_equipe) ORDER BY e.reagiu_em, e.da_equipe) AS reacoes
     FROM public.historico_reacoes e WHERE e.mensagem_id = m.id) r ON true
   WHERE h.id = p_conversa_id AND h.contact_id IS NULL
+    AND j.oculta IS NOT TRUE
     AND (p_antes_de IS NULL OR (m.criada_em, m.ordem, m.id) <
       (p_antes_de, coalesce(p_antes_ordem, 0), coalesce(p_antes_id, '00000000-0000-0000-0000-000000000000'::uuid)))
   ORDER BY m.criada_em DESC, m.ordem DESC, m.id DESC

@@ -18965,6 +18965,84 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "mensagem_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "oculta",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "apagada",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sem_remetente",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "sha256",
         "nullable": false,
         "position": 1,
@@ -27343,6 +27421,136 @@
         "schema": "public",
         "table": "queues",
         "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criador_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destinatario",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ref",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "texto",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "referencia",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "(now() + '24:00:00'::interval)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valido_ate",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "consumido_em",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -51314,6 +51522,78 @@
       },
       {
         "columns": [
+          "oculta",
+          "apagada",
+          "sem_remetente"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (oculta OR apagada OR sem_remetente)",
+        "name": "historico_ajustes_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mensagem_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (mensagem_id) REFERENCES mensagens_historico(id) ON DELETE RESTRICT",
+        "name": "historico_ajustes_mensagem_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "mensagens_historico",
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (btrim(motivo) <> ''::text)",
+        "name": "historico_ajustes_motivo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mensagem_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (mensagem_id)",
+        "name": "historico_ajustes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "historico_ajustes",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "bytes"
         ],
         "deferrable": false,
@@ -55401,6 +55681,91 @@
         "schema": "public",
         "table": "queues",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "destinatario"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (destinatario ~ '^[0-9]{8,15}$'::text)",
+        "name": "rascunhos_deep_link_destinatario_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "rascunhos_deep_link_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "referencia"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (referencia ~ '^[0-9a-f]{32}$'::text)",
+        "name": "rascunhos_deep_link_referencia_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "referencia"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (referencia)",
+        "name": "rascunhos_deep_link_referencia_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "texto"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(texto) >= 1 AND char_length(texto) <= 2000)",
+        "name": "rascunhos_deep_link_texto_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -63520,6 +63885,41 @@
     "foreign_servers": [],
     "functions": [
       {
+        "args": "p_usuario uuid, p_referencia text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/deep-link-draft/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "4eb75286932d80f2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "abrir_rascunho_deep_link",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_code text",
         "callers": {
           "code": [
@@ -68733,6 +69133,41 @@
         "name": "credit_agent_mini_game_xp",
         "owner": "postgres",
         "returns": "json",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_autor uuid, p_destinatario text, p_texto text, p_origem text, p_ref text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/deep-link-draft/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "0f0947e012c1f0bf",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "criar_rascunho_deep_link",
+        "owner": "postgres",
+        "returns": "text",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -75207,7 +75642,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "aab38b3a5486beab",
+        "definition_sha": "4dad8ee15af492a6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75238,7 +75673,7 @@
           "plan_cache_mode=force_custom_plan"
         ],
         "definition": null,
-        "definition_sha": "b7a585697eb263af",
+        "definition_sha": "6f98b6a41c7f5c60",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75268,7 +75703,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "3601bffc9c8f9772",
+        "definition_sha": "04f77216ec856693",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75335,7 +75770,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "703de4914d245c7e",
+        "definition_sha": "625161c2cb3c85e4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75365,7 +75800,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "2b778e1cd1eaa52b",
+        "definition_sha": "be06810a9109ac57",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75547,7 +75982,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "e47cfb16046964e4",
+        "definition_sha": "a5b6c26ecd0e87cc",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75577,7 +76012,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "e5f56622c6020859",
+        "definition_sha": "277b8f6da8f20ee7",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -84022,7 +84457,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8ebba7ab5f1546c1",
+        "definition_sha": "8a1b9dd0eeb7a563",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -101366,6 +101801,20 @@
       },
       {
         "columns": [
+          "mensagem_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX historico_ajustes_pkey ON public.historico_ajustes USING btree (mensagem_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "historico_ajustes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "historico_ajustes"
+      },
+      {
+        "columns": [
           "caminho"
         ],
         "definition": "CREATE UNIQUE INDEX historico_arquivos_caminho_key ON public.historico_arquivos USING btree (caminho)",
@@ -104267,6 +104716,62 @@
         "predicate": null,
         "schema": "public",
         "table": "queues"
+      },
+      {
+        "columns": [
+          "criador_id"
+        ],
+        "definition": "CREATE INDEX rascunhos_deep_link_criador_idx ON public.rascunhos_deep_link USING btree (criador_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "rascunhos_deep_link_criador_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "rascunhos_deep_link"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX rascunhos_deep_link_pkey ON public.rascunhos_deep_link USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "rascunhos_deep_link_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "rascunhos_deep_link"
+      },
+      {
+        "columns": [
+          "referencia"
+        ],
+        "definition": "CREATE UNIQUE INDEX rascunhos_deep_link_referencia_key ON public.rascunhos_deep_link USING btree (referencia)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "rascunhos_deep_link_referencia_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "rascunhos_deep_link"
+      },
+      {
+        "columns": [
+          "valido_ate"
+        ],
+        "definition": "CREATE INDEX rascunhos_deep_link_validade_idx ON public.rascunhos_deep_link USING btree (valido_ate) WHERE (consumido_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "rascunhos_deep_link_validade_idx",
+        "predicate": "(consumido_em IS NULL)",
+        "schema": "public",
+        "table": "rascunhos_deep_link"
       },
       {
         "columns": [
@@ -109450,6 +109955,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.historico_ajustes",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.historico_arquivos",
         "severity": "MÉDIA"
       },
@@ -109949,6 +110460,24 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.products.Admins can insert products",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.rascunhos_deep_link.rascunhos_deep_link_apagar_do_criador",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.rascunhos_deep_link.rascunhos_deep_link_criar_do_criador",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.rascunhos_deep_link.rascunhos_deep_link_do_criador",
         "severity": "BAIXA"
       },
       {
@@ -118111,6 +118640,24 @@
         "statements": 18,
         "statements_sha": "02ac74fff7655f86",
         "version": "20261231233000"
+      },
+      {
+        "name": "close_conversation_motivo_valido",
+        "statements": 7,
+        "statements_sha": "1f33212247511847",
+        "version": "20261231234500"
+      },
+      {
+        "name": "rascunho_deep_link",
+        "statements": 17,
+        "statements_sha": "224c0936980a39dd",
+        "version": "20261231235900"
+      },
+      {
+        "name": "historico_ajustes",
+        "statements": 15,
+        "statements_sha": "dd0ef150cdee8bbd",
+        "version": "20270101030000"
       }
     ],
     "policies": [
@@ -122626,6 +123173,42 @@
         "schema": "public",
         "table": "queues",
         "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "rascunhos_deep_link_apagar_do_criador",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "using": "(criador_id = auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "rascunhos_deep_link_criar_do_criador",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "using": null,
+        "with_check": "(criador_id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "rascunhos_deep_link_do_criador",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "rascunhos_deep_link",
+        "using": "(criador_id = auth.uid())",
         "with_check": null
       },
       {
@@ -128327,6 +128910,21 @@
         "schema": "public"
       },
       {
+        "comment": "Correções sobre mensagens do histórico. A mensagem original nunca muda; retirar a linha desfaz o ajuste.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "historico_ajustes",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -129177,6 +129775,21 @@
         "partition_bound": null,
         "partition_key": null,
         "replica_identity": "full",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "rascunhos_deep_link",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "public"

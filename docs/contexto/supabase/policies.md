@@ -381,6 +381,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.queue_skill_requirements | Authenticated can view queue skills | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.queues | Admins can manage queues | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |
 | public.queues | Authenticated users can view queues | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.rascunhos_deep_link | rascunhos_deep_link_apagar_do_criador | DELETE | PERMISSIVE | authenticated | `(criador_id = auth.uid())` |  |
+| public.rascunhos_deep_link | rascunhos_deep_link_criar_do_criador | INSERT | PERMISSIVE | authenticated |  | `(criador_id = auth.uid())` |
+| public.rascunhos_deep_link | rascunhos_deep_link_do_criador | SELECT | PERMISSIVE | authenticated | `(criador_id = auth.uid())` |  |
 | public.rate_limit_configs | Admins can manage rate limit configs | ALL | PERMISSIVE | authenticated | `is_admin(( SELECT auth.uid() AS uid))` | `is_admin(( SELECT auth.uid() AS uid))` |
 | public.rate_limit_configs | Admins can read rate limit configs | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |  |
 | public.rate_limit_logs | Admins can insert rate limit logs | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor(( SELECT auth.uid() AS uid))` |

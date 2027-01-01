@@ -1335,3 +1335,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261230200000 | [historico_whaticket](migrations/20261230200000_historico_whaticket.sql) | 50 |
 | 20261231120000 | [historico_sem_contato](migrations/20261231120000_historico_sem_contato.sql) | 6 |
 | 20261231233000 | [historico_outras_fontes](migrations/20261231233000_historico_outras_fontes.sql) | 18 |
+| 20261231234500 | [close_conversation_motivo_valido](migrations/20261231234500_close_conversation_motivo_valido.sql) | 7 |
+| 20261231235900 | [rascunho_deep_link](migrations/20261231235900_rascunho_deep_link.sql) | 17 |
+| 20270101030000 | [historico_ajustes](migrations/20270101030000_historico_ajustes.sql) | 15 |

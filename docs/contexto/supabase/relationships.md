@@ -150,6 +150,7 @@
 | public.goals_configuration_history | queue_id | public.queues | id | CASCADE | NO ACTION |
 | public.goals_configurations | profile_id | public.profiles | id | CASCADE | NO ACTION |
 | public.goals_configurations | queue_id | public.queues | id | CASCADE | NO ACTION |
+| public.historico_ajustes | mensagem_id | public.mensagens_historico | id | RESTRICT | NO ACTION |
 | public.historico_complementos | arquivo_sha256 | public.historico_arquivos | sha256 | RESTRICT | NO ACTION |
 | public.historico_complementos | carga_id | public.historico_cargas | id | NO ACTION | NO ACTION |
 | public.historico_complementos | mensagem_id | public.mensagens_historico | id | RESTRICT | NO ACTION |

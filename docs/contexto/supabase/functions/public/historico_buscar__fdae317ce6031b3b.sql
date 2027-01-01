@@ -24,6 +24,7 @@ BEGIN
   JOIN public.historico_conversas h ON h.id = m.conversa_id
   JOIN public.contacts c ON c.id = h.contact_id
   WHERE (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL))
+    AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta)
     AND (v_termo IS NULL OR m.conteudo ILIKE v_termo)
     AND (p_tipo IS NULL OR m.tipo = p_tipo)
     AND (p_so_links IS NOT TRUE OR m.conteudo ILIKE '%http://%' OR m.conteudo ILIKE '%https://%' OR m.conteudo ILIKE '%www.%')

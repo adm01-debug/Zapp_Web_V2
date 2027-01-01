@@ -419,6 +419,7 @@ Uso e tamanho em `stats.md`.
 | public.goals_configurations | goals_configurations_queue_id_goal_type_key | btree | queue_id, goal_type | sim | sim |  |
 | public.goals_configurations | idx_goals_configurations_profile_id | btree | profile_id | não | sim |  |
 | public.goals_configurations | idx_goals_configurations_queue_id | btree | queue_id | não | sim |  |
+| public.historico_ajustes | historico_ajustes_pkey | btree | mensagem_id | sim | sim |  |
 | public.historico_arquivos | historico_arquivos_caminho_key | btree | caminho | sim | sim |  |
 | public.historico_arquivos | historico_arquivos_pkey | btree | sha256 | sim | sim |  |
 | public.historico_cargas | historico_cargas_pkey | btree | id | sim | sim |  |
@@ -623,6 +624,10 @@ Uso e tamanho em `stats.md`.
 | public.queue_skill_requirements | queue_skill_requirements_queue_id_skill_name_key | btree | queue_id, skill_name | sim | sim |  |
 | public.queues | idx_queues_overflow_queue_id | btree | overflow_queue_id | não | sim |  |
 | public.queues | queues_pkey | btree | id | sim | sim |  |
+| public.rascunhos_deep_link | rascunhos_deep_link_criador_idx | btree | criador_id | não | sim |  |
+| public.rascunhos_deep_link | rascunhos_deep_link_pkey | btree | id | sim | sim |  |
+| public.rascunhos_deep_link | rascunhos_deep_link_referencia_key | btree | referencia | sim | sim |  |
+| public.rascunhos_deep_link | rascunhos_deep_link_validade_idx | btree | valido_ate | não | sim | `(consumido_em IS NULL)` |
 | public.rate_limit_configs | rate_limit_configs_pkey | btree | id | sim | sim |  |
 | public.rate_limit_logs | idx_rate_limit_logs_created | btree | created_at | não | sim |  |
 | public.rate_limit_logs | idx_rate_limit_logs_ip | btree | ip_address | não | sim |  |
