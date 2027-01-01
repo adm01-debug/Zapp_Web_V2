@@ -15,9 +15,9 @@ const linha = (i: number) => ({
   id: `m${i}`, criada_em: new Date(Date.UTC(2026, 0, 1, 12) - i * 60_000).toISOString(), ordem: 1000 - i, autor: 'cliente', atendente_nome: null, tipo: 'text', conteudo: `texto ${i}`,
   arquivo_caminho: null, arquivo_mimetype: null, arquivo_bytes: null, aviso: null, nota_interna: false, apagada: false, possivel_repetida: false, dados: null,
 });
-const abrir = () => render(
+const abrir = (lista?: 'sem-contato' | 'outro-numero') => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-    <HistoricoSemContatoDialog open onOpenChange={() => undefined} />
+    <HistoricoSemContatoDialog open lista={lista} onOpenChange={() => undefined} />
   </QueryClientProvider>,
 );
 
@@ -48,6 +48,25 @@ describe('histórico do WhaTicket sem contato', () => {
     expect(screen.getAllByTestId('historico-message')[0]).toHaveTextContent('texto 100');
     expect(rpc).toHaveBeenLastCalledWith('historico_da_conversa_sem_contato', expect.objectContaining({ p_conversa_id: 'g1', p_antes_id: 'm99' }));
     expect(screen.queryByText('Mensagens anteriores')).not.toBeInTheDocument();
+  });
+
+  it('outro WhatsApp usa só as funções dele e diz de quem é', async () => {
+    rpc.mockImplementation((nome: string) => Promise.resolve({
+      error: null,
+      data: nome === 'historico_outro_numero_lista' ? [{ ...conversas[0], motivo: 'Titular Teste' }] : [{ ...linha(0), autor: 'atendente', atendente_nome: 'Titular Teste' }],
+    }));
+    abrir('outro-numero');
+    expect(await screen.findByText('Histórico de outro WhatsApp')).toBeInTheDocument();
+    fireEvent.click(await screen.findByText('Grupo Teste'));
+    expect(await screen.findByText('WhatsApp de Titular Teste. Não é o da empresa.')).toBeInTheDocument();
+    expect(screen.getByText('Titular Teste')).toBeInTheDocument();
+    expect(new Set(rpc.mock.calls.map(([nome]) => nome))).toEqual(new Set(['historico_outro_numero_lista', 'historico_outro_numero_conversa']));
+  });
+
+  it('a lista sem contato não chama as funções do outro WhatsApp', async () => {
+    abrir();
+    await screen.findByText('Grupo Teste');
+    expect(rpc.mock.calls.some(([nome]) => String(nome).includes('outro_numero'))).toBe(false);
   });
 
   it('falha ao listar não passa por lista vazia', async () => {
