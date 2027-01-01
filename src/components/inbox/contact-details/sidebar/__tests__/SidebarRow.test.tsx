@@ -4,10 +4,27 @@ import { Mail } from 'lucide-react';
 import { SidebarRow } from '../SidebarRow';
 
 const writeText = vi.fn().mockResolvedValue(undefined);
+const policyRpc = vi.fn();
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { rpc: (...a: unknown[]) => policyRpc(...a) },
+}));
+vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+vi.mock('@/lib/logger', () => ({
+  getLogger: () => ({ error: vi.fn(), debug: vi.fn(), info: vi.fn(), warn: vi.fn() }),
+  log: { error: vi.fn(), debug: vi.fn(), info: vi.fn(), warn: vi.fn() },
+  createLogger: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), withCorrelation: vi.fn(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() })) })),
+}));
 
 beforeEach(() => {
   vi.clearAllMocks();
   Object.assign(navigator, { clipboard: { writeText } });
+  policyRpc.mockImplementation((fn: string) => {
+    if (fn === 'get_my_protection_policy') {
+      return Promise.resolve({ data: [{ bloquear_copia: false, bloquear_impressao: true, marca_dagua: true, mascarar_contato: true, limite_fichas_hora: 100, origem: 'padrao' }], error: null });
+    }
+    return Promise.resolve({ error: null });
+  });
 });
 
 describe('SidebarRow (etapa 46)', () => {
