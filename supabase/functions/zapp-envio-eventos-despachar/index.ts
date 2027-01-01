@@ -283,6 +283,7 @@ async function limiteDaRequisicao(req: Request): Promise<number> {
 }
 
 async function segredoDoCron(deps: ZappEnvioDeps): Promise<string> {
+  // E332: entrega o valor (o segredo que a requisicao traz e comparado em tempo constante em timingSafeStringEqual).
   if (deps.cronSecret !== undefined) return deps.cronSecret;
   return await rpcTexto("get_zapp_envio_drain_cron_secret", {});
 }

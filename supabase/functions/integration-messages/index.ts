@@ -325,7 +325,7 @@ export function requestIdDe(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const v = raw.trim();
   if (!v || v.length > REQUEST_ID_MAX) return null;
-  if (!/^[A-Za-z0-9._:@/+\-]+$/.test(v)) return null;
+  if (!/^[A-Za-z0-9._:@/+-]+$/.test(v)) return null;
   return v;
 }
 
