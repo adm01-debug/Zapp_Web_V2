@@ -36,6 +36,7 @@ const ISENTAS: Record<string, string> = {
   'talkx-storage-purge': SEM_CORPO,
   'tarefas-api': KIT_TAREFAS,
   'tarefas-inbox': KIT_TAREFAS,
+  'zapp-envio-eventos-despachar': SEM_CORPO,
 };
 
 function fontes(dir: string): string {
