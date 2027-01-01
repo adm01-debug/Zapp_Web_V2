@@ -15,17 +15,26 @@
  * Caminhos servidos (sufixo do path, o resto e do Supabase):
  *   POST /messages/send-text
  *   POST /messages/send-media
+ *   GET  /messages/status
  *   GET  /health
+ *
+ * E332 - retorno de entrega, leitura e falha:
+ *   - `POST /messages/send-*` grava o PEDIDO em `integration_message_log` (dono =
+ *     consumidor da chave; sem texto, sem telefone) e, quando a chave pertence a um
+ *     consumidor (`external_project_keys`, hash sha256), o mesmo `client_message_id`
+ *     + consumidor devolve o aceite anterior (`idempotent: true`) sem reenviar.
+ *   - `GET /messages/status?request_id=...&provider_message_id=...` consulta o estado
+ *     pelo RPC `zapp_envio_status`: SEMPRE escopado ao consumidor da chave. Envio de
+ *     outro consumidor e envio inexistente devolvem a MESMA resposta 404.
+ *   - o estado vem de `messages.status` (o que o webhook da Evolution ja atualiza); o
+ *     gatilho da migration 20270102040000 enfileira o aviso para o dono.
+ *   - chave estatica antiga (`ZAPP_INTEGRATION_API_KEY`) continua enviando, mas nao
+ *     tem identidade: o pedido fica de auditoria e a consulta responde 403.
  *
  * Autenticacao: `Authorization: Bearer <ZAPP_INTEGRATION_API_KEY>`, comparado em
  * tempo constante. Sem o secret a edge responde 401 - nunca abre por falta de
  * configuracao.
  *
- * Sem ledger nesta entrega: `client_message_id` e validado e correlacionado nos
- * logs, mas a deduplicacao persistente exige tabela propria (DDL), que fica
- * para a proxima PR. Ate la, um retry do chamador pode duplicar a mensagem - o
- * Lalamove ja evita reenvio cego das ambiguidades.
- */
 
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { parseOrReject, withContractHeaders } from "../_shared/contract-kit.ts";
@@ -37,6 +46,8 @@ import {
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { handleCors, jsonResponse, requireEnv } from "../_shared/validation.ts";
+import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
+import { sha256Hex } from "../_shared/messaging/index.ts";
 
 /** Codigos estaveis do contrato - o cliente mapeia codigo -> acao. */
 export type IntegrationErrorCode =
@@ -46,7 +57,17 @@ export type IntegrationErrorCode =
   | "media_invalid"
   | "expired"
   | "rate_limited"
-  | "provider_rejected";
+  | "provider_rejected"
+  | "forbidden"
+  | "not_found"
+  | "invalid_request";
+
+/** Mensagem amigavel para os codigos novos (os antigos seguem no mapa fixo). */
+const EXTRA_MESSAGES: Record<string, string> = {
+  forbidden: "A credencial nao identifica um consumidor.",
+  not_found: "Envio nao encontrado.",
+  invalid_request: "Informe request_id ou provider_message_id.",
+};
 
 /** Texto fixo por codigo: nunca carrega corpo do provedor nem destinatario. */
 export const ERROR_MESSAGES: Record<IntegrationErrorCode, string> = {
@@ -98,6 +119,8 @@ export interface EdgeDeps {
   evolutionUrl: string | null;
   evolutionKey: string | null;
   integrationKey: string | null;
+  /** Chaves por consumidor (`external_project_keys`, hash sha256). Ausente = chave estatica antiga. */
+  projectKeys?: () => Promise<ProjectKeyRow[]>;
   defaultInstance: string | null;
   instanceTokenOverride?: string | null;
   now?: () => Date;
@@ -151,7 +174,12 @@ function fail(
   req: Request,
 ): Response {
   return jsonResponse(
-    { error: { code, message: ERROR_MESSAGES[code] } },
+    {
+      error: {
+        code,
+        message: EXTRA_MESSAGES[code] ?? ERROR_MESSAGES[code],
+      },
+    },
     status,
     req,
   );
@@ -241,7 +269,152 @@ async function readMessageId(response: Response): Promise<string | undefined> {
   }
 }
 
-async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
+/** Linha de `external_project_keys` como a edge le. */
+export interface ProjectKeyRow {
+  project: string;
+  api_key_hash: string;
+}
+
+export interface Consumidor {
+  /** Slug do consumidor dono da chave; `null` = chave estatica antiga (sem identidade). */
+  project: string | null;
+}
+
+/**
+ * Identidade do consumidor pela chave enviada (Bearer). A chave e guardada em
+ * sha256; a comparacao e em tempo constante. Nao reconhecida = `null` (a chave
+ * estatica valida) ou `sem_identidade` (chave por consumidor desconhecida).
+ */
+export async function identificarConsumidor(
+  recebida: string,
+  deps: EdgeDeps,
+): Promise<Consumidor | "sem_identidade" | "an_anonima_ou_errada"> {
+  const chaves = deps.projectKeys ? await deps.projectKeys() : [];
+  const hash = await sha256Hex(recebida);
+  for (const row of chaves) {
+    if (timingSafeStringEqual(hash, row.api_key_hash.toLowerCase())) {
+      return { project: row.project };
+    }
+  }
+  if (deps.integrationKey && sameSecret(recebida, deps.integrationKey)) {
+    return { project: null };
+  }
+  return "an_anonima_ou_errada";
+}
+
+async function lerProjectKeys(client: EdgeClient): Promise<ProjectKeyRow[]> {
+  const c = client as unknown as {
+    from: (t: string) => {
+      select: (c: string) => {
+        eq: (k: string, v: unknown) => PromiseLike<{ data: unknown; error: unknown }>;
+      };
+    };
+  };
+  const { data, error } = await c.from("external_project_keys")
+    .select("project,api_key_hash").eq("active", true);
+  if (error || !Array.isArray(data)) return [];
+  const saida: ProjectKeyRow[] = [];
+  for (const r of data as Record<string, unknown>[]) {
+    const project = typeof r.project === "string" ? r.project.trim() : "";
+    const hash = typeof r.api_key_hash === "string" ? r.api_key_hash.trim() : "";
+    if (project && /^[0-9a-f]{64}$/i.test(hash)) {
+      saida.push({ project, api_key_hash: hash });
+    }
+  }
+  return saida;
+}
+
+const REQUEST_ID_MAX = 200;
+const PROVIDER_ID_MAX = 256;
+
+/** `client_message_id` do corpo vira `request_id` do pedido; invalido = null. */
+export function requestIdDe(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const v = raw.trim();
+  if (!v || v.length > REQUEST_ID_MAX) return null;
+  if (!/^[A-Za-z0-9._:@/+\-]+$/.test(v)) return null;
+  return v;
+}
+
+type LogLinha = {
+  message_id: string | null;
+  provider_message_id: string | null;
+  status: string;
+  idempotent: boolean;
+};
+
+async function consultarEnvio(
+  deps: EdgeDeps,
+  project: string,
+  requestId: string,
+): Promise<LogLinha | null> {
+  const { data, error } = await deps.client.rpc("zapp_envio_status", {
+    p_project: project,
+    p_request_ids: [requestId],
+    p_limite: 1,
+  });
+  if (error) return null;
+  const linhas = Array.isArray(data) ? data : (data ? [data] : []);
+  const linha = linhas[0] as Record<string, unknown> | undefined;
+  if (!linha) return null;
+  return {
+    message_id: typeof linha.provider_message_id === "string"
+      ? linha.provider_message_id
+      : null,
+    provider_message_id: typeof linha.provider_message_id === "string"
+      ? linha.provider_message_id
+      : null,
+    status: String(linha.status ?? "accepted"),
+    idempotent: true,
+  };
+}
+
+/**
+ * Registra o pedido do consumidor em `integration_message_log`. Nunca lanca:
+ * falha do registro nao desfaz a mensagem que ja saiu pelo provedor.
+ */
+async function registrarPedido(
+  deps: EdgeDeps,
+  consumidor: Consumidor,
+  pedido: {
+    request_id: string;
+    destination_kind: DestinationKind;
+    message_kind: "text" | "media";
+    connection_ref: string;
+    instance_id: string | null;
+    provider_message_id: string | null;
+  },
+): Promise<void> {
+  const c = deps.client as unknown as {
+    from: (t: string) => {
+      insert: (r: Record<string, unknown>) => {
+        select: (c: string) => {
+          maybeSingle: () => PromiseLike<{ data: unknown; error: { code?: string } | null }>;
+        };
+      };
+    };
+  };
+  try {
+    await c.from("integration_message_log").insert({
+      project: consumidor.project,
+      request_id: pedido.request_id,
+      destination_kind: pedido.destination_kind,
+      message_kind: pedido.message_kind,
+      connection_ref: pedido.connection_ref,
+      instance_id: pedido.instance_id,
+      provider_message_id: pedido.provider_message_id,
+      status: "accepted",
+    }).select("id").maybeSingle();
+  } catch {
+    // registro e auditoria/consulta: o envio ja aconteceu e a resposta nao muda
+  }
+}
+
+async function handleSendText(
+  req: Request,
+  deps: EdgeDeps,
+  consumidor: Consumidor,
+): Promise<Response> {
   const body = await readJson(req);
   // v2 (`x-contract-version: 2`) recusa payload no envelope 422; a v1 segue com
   // os codigos nomeados que o cliente ja mapeia.
@@ -261,6 +434,22 @@ async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
 
   const now = (deps.now ?? (() => new Date()))();
   if (isExpired(body.expires_at, now)) return fail("expired", 410, req);
+
+  const requestId = requestIdDe(body.client_message_id);
+  if (consumidor.project && requestId) {
+    const anterior = await consultarEnvio(deps, consumidor.project, requestId);
+    if (anterior) {
+      return jsonResponse(
+        {
+          message_id: anterior.provider_message_id ?? anterior.message_id ?? "",
+          status: "queued",
+          idempotent: true,
+        },
+        202,
+        req,
+      );
+    }
+  }
 
   const connection = await resolveConnection(deps.client, body.instance);
   if (!connection?.instance_id || connection.status !== "connected") {
@@ -290,6 +479,16 @@ async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
       String(body.client_message_id ?? "-")
     } id=${messageId ?? "-"}`,
   );
+  if (requestId) {
+    await registrarPedido(deps, consumidor, {
+      request_id: requestId,
+      destination_kind: destination.kind,
+      message_kind: "text",
+      connection_ref: connection.instance_id,
+      instance_id: connection.instance_id,
+      provider_message_id: messageId ?? null,
+    });
+  }
   return jsonResponse(
     { message_id: messageId ?? "", status: "queued", idempotent: false },
     202,
@@ -300,6 +499,7 @@ async function handleSendText(req: Request, deps: EdgeDeps): Promise<Response> {
 async function handleSendMedia(
   req: Request,
   deps: EdgeDeps,
+  consumidor: Consumidor,
 ): Promise<Response> {
   const body = await readJson(req);
   if (getContractVersion(req) === 2) {
@@ -323,6 +523,22 @@ async function handleSendMedia(
 
   const now = (deps.now ?? (() => new Date()))();
   if (isExpired(body.expires_at, now)) return fail("expired", 410, req);
+
+  const requestId = requestIdDe(body.client_message_id);
+  if (consumidor.project && requestId) {
+    const anterior = await consultarEnvio(deps, consumidor.project, requestId);
+    if (anterior) {
+      return jsonResponse(
+        {
+          message_id: anterior.provider_message_id ?? anterior.message_id ?? "",
+          status: "queued",
+          idempotent: true,
+        },
+        202,
+        req,
+      );
+    }
+  }
 
   const connection = await resolveConnection(deps.client, body.instance);
   if (!connection?.instance_id || connection.status !== "connected") {
@@ -355,9 +571,79 @@ async function handleSendMedia(
       String(body.client_message_id ?? "-")
     } id=${messageId ?? "-"}`,
   );
+  if (requestId) {
+    await registrarPedido(deps, consumidor, {
+      request_id: requestId,
+      destination_kind: destination.kind,
+      message_kind: "media",
+      connection_ref: connection.instance_id,
+      instance_id: connection.instance_id,
+      provider_message_id: messageId ?? null,
+    });
+  }
   return jsonResponse(
     { message_id: messageId ?? "", status: "queued", idempotent: false },
     202,
+    req,
+  );
+}
+
+export interface StatusLinha {
+  request_id: string;
+  provider_message_id: string | null;
+  destination_kind: string;
+  message_kind: string;
+  enviado_em: string;
+  status: string;
+  entregue_em: string | null;
+  lido_em: string | null;
+  falhou_em: string | null;
+  erro: string | null;
+}
+
+const MAX_IDS = 100;
+
+function idsDaQuery(url: URL, nome: string): string[] {
+  const todos = url.searchParams.getAll(nome)
+    .flatMap((v) => v.split(","))
+    .map((v) => v.trim())
+    .filter((v) => v.length > 0 && v.length <= PROVIDER_ID_MAX);
+  return [...new Set(todos)].slice(0, MAX_IDS);
+}
+
+/**
+ * `GET /messages/status?request_id=&provider_message_id=` - estado dos envios
+ * do consumidor autenticado. `project` nunca vem da query: sai da chave.
+ * Sem identidade = 403; sem identificador = 400; do outro ou inexistente = 404.
+ */
+async function handleStatus(
+  req: Request,
+  deps: EdgeDeps,
+  consumidor: Consumidor,
+): Promise<Response> {
+  if (!consumidor.project) return fail("forbidden", 403, req);
+
+  const url = new URL(req.url);
+  const requestIds = idsDaQuery(url, "request_id");
+  const providerIds = idsDaQuery(url, "provider_message_id");
+  if (requestIds.length === 0 && providerIds.length === 0) {
+    return fail("invalid_request", 400, req);
+  }
+
+  const { data, error } = await deps.client.rpc("zapp_envio_status", {
+    p_project: consumidor.project,
+    p_request_ids: requestIds,
+    p_provider_message_ids: providerIds,
+    p_limite: MAX_IDS,
+  });
+  if (error) {
+    return fail("provider_rejected", 503, req);
+  }
+  const linhas = (Array.isArray(data) ? data : (data ? [data] : [])) as StatusLinha[];
+  if (linhas.length === 0) return fail("not_found", 404, req);
+  return jsonResponse(
+    { mensagens: linhas, consumidor: consumidor.project },
+    200,
     req,
   );
 }
@@ -386,10 +672,15 @@ export async function handleIntegrationMessagesRequest(
   if (cors) return cors;
 
   const received = bearerFrom(req);
-  if (
-    !deps.integrationKey || !received ||
-    !sameSecret(received, deps.integrationKey)
-  ) {
+  if (!received) return fail("unauthorized", 401, req);
+  const ident = await identificarConsumidor(received, deps);
+  if (ident === "an_anonima_ou_errada") return fail("unauthorized", 401, req);
+  // Chave por consumidor desconhecida (inativa/removida) nao e anonima: 401 tambem,
+  // mas nunca vira chave estatica nem identidade de outro.
+  const consumidor: Consumidor = typeof ident === "string"
+    ? { project: null }
+    : ident;
+  if (typeof ident === "string" && !deps.integrationKey) {
     return fail("unauthorized", 401, req);
   }
 
@@ -400,10 +691,13 @@ export async function handleIntegrationMessagesRequest(
     return await handleHealth(req, deps);
   }
   if (path.endsWith("/messages/send-text") && method === "POST") {
-    return await handleSendText(req, deps);
+    return await handleSendText(req, deps, consumidor);
   }
   if (path.endsWith("/messages/send-media") && method === "POST") {
-    return await handleSendMedia(req, deps);
+    return await handleSendMedia(req, deps, consumidor);
+  }
+  if (path.endsWith("/messages/status") && method === "GET") {
+    return await handleStatus(req, deps, consumidor);
   }
 
   return jsonResponse(
@@ -425,9 +719,19 @@ export function depsFromEnv(_req: Request): EdgeDeps {
     evolutionUrl: Deno.env.get("EVOLUTION_API_URL") ?? null,
     evolutionKey: Deno.env.get("EVOLUTION_API_KEY") ?? null,
     integrationKey: Deno.env.get("ZAPP_INTEGRATION_API_KEY") ?? null,
+    projectKeys: () => {
+      const agora = Date.now();
+      if (chavesCache && chavesCache.expiraEm > agora) return Promise.resolve(chavesCache.chaves);
+      return lerProjectKeys(client).then((chaves) => {
+        chavesCache = { expiraEm: agora + 60_000, chaves };
+        return chaves;
+      });
+    },
     defaultInstance: Deno.env.get("EVOLUTION_INSTANCE_NAME") ?? null,
   };
 }
+
+let chavesCache: { expiraEm: number; chaves: ProjectKeyRow[] } | null = null;
 
 if (import.meta.main) {
   Deno.serve(async (req) => {
