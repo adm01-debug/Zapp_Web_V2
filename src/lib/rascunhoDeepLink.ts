@@ -22,12 +22,6 @@ import {
   referenciaDoRascunho,
 } from './deepLinkZapp';
 
-  throw new Error('rascunho_deep_link_sem_sessao');
-}
-
-/** Resposta da edge `deep-link-draft` quando o rascunho não abre. */
-const RECUSA = 'rascunho_indisponivel';
-
 async function tokenDaSessao(): Promise<string | null> {
   try {
     const { data } = await supabase.auth.getSession();
