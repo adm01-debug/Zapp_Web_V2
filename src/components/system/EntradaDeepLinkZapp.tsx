@@ -10,7 +10,7 @@ import {
   temDestinoDeepLink,
   urlSemDestinoDeepLink,
 } from '@/lib/deepLinkZapp';
-import { buscarRascunhoDoLink, buscarRascunhoDoZapp } from '@/lib/rascunhoDeepLink';
+import { buscarRascunhoDoLink, buscarRascunhoDoZappComResultado } from '@/lib/rascunhoDeepLink';
 
 /**
  * Consome o link externo que abre o Zapp com destinatário e mensagem prontos.
@@ -20,6 +20,9 @@ import { buscarRascunhoDoLink, buscarRascunhoDoZapp } from '@/lib/rascunhoDeepLi
  * caminho de qualquer outro link (`onNavigate`), então a URL e o histórico ficam
  * coerentes.
  */
+
+type Recusa = 'indisponivel' | 'malformado';
+
 export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string) => void }) {
   // O mesmo link pode ser processado por dois eventos seguidos (montagem e
   // `zapp:navigate`); a guarda evita duas buscas e dois `abrir conversa`.
@@ -27,6 +30,15 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
 
   useEffect(() => {
     let ativo = true;
+
+    // Aviso de recusa genérica do rascunho por referência (E339): inválida,
+    // vencida, consumida ou de outro usuário caem aqui do mesmo jeito, sem
+    // revelar qual foi o caso. A conversa abre vazia e o editor fica livre.
+    const avisarRecusa = (destino: ReturnType<typeof lerDestinoDeepLink>) => {
+      toast.error('Não foi possível abrir o rascunho do link', {
+        description: `O rascunho veio de ${destino.origem ?? 'outro sistema'} e não está mais disponível. A conversa abriu sem o texto.`,
+      });
+    };
 
     // O emissor (Promo_Finance_V2) pode mandar o rascunho por `draft_url` em vez
     // de `texto` na URL (issue #4086): o texto da cobrança não fica no histórico
@@ -54,14 +66,31 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
 
       try {
         let texto = destino.texto;
+        let recusa: Recusa | null = null;
         const referenciaZapp = destino.rascunhoUrl ? referenciaDoRascunho(destino.rascunhoUrl) : null;
         if (!texto && referenciaZapp) {
           // O próprio Zapp emite rascunho por referência (`?draft=`): esse abre
           // pela nossa edge com a sessão de quem clicou; o texto vem no corpo.
-          texto = await buscarRascunhoDoZapp(destino.rascunhoUrl ?? '');
+          const resultado = await buscarRascunhoDoZappComResultado(destino.rascunhoUrl ?? '');
           if (!ativo) return;
-          if (!texto) {
-            log.warn('Deep link: rascunho por referencia indisponivel', { ref: destino.ref });
+          if (resultado.estado === 'ok') {
+            texto = resultado.texto;
+          } else if (resultado.estado === 'recusado') {
+            recusa = resultado.motivo === 'sem_referencia' ? 'malformado' : 'indisponivel';
+            log.warn('Deep link: rascunho por referencia indisponivel', {
+              ref: destino.ref,
+              motivo: resultado.motivo,
+            });
+          } else {
+            // Rede ou sessão ainda carregando: o texto pode existir, então o
+            // aviso diz para tentar de novo sem gastar a referência antes.
+            toast.error('Não foi possível buscar o rascunho do link agora', {
+              description: `O rascunho veio de ${destino.origem ?? 'outro sistema'}. Verifique a conexão e tente de novo.`,
+            });
+            log.warn('Deep link: falha ao buscar rascunho por referencia', {
+              ref: destino.ref,
+              motivo: resultado.motivo,
+            });
           }
         } else if (!texto && destino.rascunhoUrl) {
           texto = await buscarRascunhoDoLink(destino.rascunhoUrl, destino.origem, destino.ref);
@@ -79,6 +108,7 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
             origem: destino.origem,
             ref: destino.ref,
           });
+          if (recusa) avisarRecusa(destino);
           onNavigate('groups');
           return;
         }
@@ -94,6 +124,7 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
           });
           return;
         }
+        if (recusa) avisarRecusa(destino);
         openContactChat(contactId, { rascunho: texto });
       } finally {
         emAndamento.current = null;

@@ -109,6 +109,19 @@ describe('rascunho por draft_url (issue #4086)', () => {
     expect(params.get('rascunho_url')).toBeNull();
     expect(params.get('view')).toBe('inbox');
   });
+
+  it('urlSemDestinoDeepLink também apaga draft, origem e ref do link do Zapp', () => {
+    const url = urlSemDestinoDeepLink(
+      'https://zapp.example/?view=inbox&telefone=64999991234&draft=0123456789abcdef0123456789abcdef&origem=finance&ref=42',
+    );
+    const params = new URL(url).searchParams;
+    expect(params.get('draft')).toBeNull();
+    expect(params.get('telefone')).toBeNull();
+    expect(params.get('origem')).toBeNull();
+    expect(params.get('ref')).toBeNull();
+    expect(params.get('view')).toBe('inbox');
+    expect(url).not.toContain('0123456789abcdef0123456789abcdef');
+  });
 });
 
 describe('temDestinoDeepLink', () => {
