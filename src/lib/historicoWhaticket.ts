@@ -40,6 +40,8 @@ export interface HistoricoInfo {
   /** Mensagem que esta respondia, recuperada de outra fonte. */
   citada: { id: string | null; texto: string; daEquipe: boolean } | null;
   reacoes: Array<{ emoji: string; daEquipe: boolean }>;
+  /** A fonte não diz quem enviou: a tela não pode atribuir a ninguém. */
+  semRemetente: boolean;
   /** Em grupo, quem falou: nome ou telefone. */
   participante: string | null;
   /** Sistema de onde a mensagem veio, para o rótulo. */
@@ -54,6 +56,8 @@ interface Complemento {
   nome_arquivo?: string;
   texto?: string;
   reacoes?: Array<{ emoji: string; equipe: boolean }>;
+  /** A fonte não registrou quem enviou (migration 20270101030000). */
+  sem_remetente?: boolean;
 }
 
 const ORIGEM: Record<string, string> = { poli: 'Poli', zappweb: 'ZappWeb', evolution: 'Evolution' };
@@ -114,6 +118,7 @@ export function mapHistoricoRow(row: HistoricoRow, contactId: string): Message {
       bytes: row.arquivo_bytes,
       citada: extra.citada_texto ? { id: extra.citada_id ?? null, texto: extra.citada_texto, daEquipe: extra.citada_autor === 'atendente' } : null,
       reacoes: (extra.reacoes ?? []).map((r) => ({ emoji: r.emoji, daEquipe: r.equipe })),
+      semRemetente: extra.sem_remetente === true,
       participante: typeof row.dados?.participante === 'string' ? row.dados.participante : null,
       origem: ORIGEM[String(row.dados?.fonte)] ?? 'WhaTicket',
     },

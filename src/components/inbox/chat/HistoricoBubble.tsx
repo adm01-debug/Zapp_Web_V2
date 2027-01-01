@@ -47,9 +47,9 @@ export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery
   return (
     <div ref={registerRef} data-testid="historico-message" className={cn('flex', isSent ? 'justify-end' : 'justify-start')}>
       <div className="max-w-[68%] space-y-0.5">
-        {mostrarNome && (
+        {(mostrarNome || h.semRemetente) && (
           <span className={cn('mx-1 block text-2xs font-semibold text-muted-foreground', isSent && 'text-right')}>
-            {isSent ? h.atendente : h.participante ?? (contactName || 'Contato')}
+            {h.semRemetente ? 'Remetente não informado' : isSent ? h.atendente : h.participante ?? (contactName || 'Contato')}
           </span>
         )}
         <div
@@ -71,7 +71,7 @@ export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery
             </div>
           )}
           <Midia message={message} isSent={isSent} />
-          {message.type !== 'document' && h.nomeArquivo && <span className="block break-all text-2xs text-muted-foreground">{h.nomeArquivo}</span>}
+          {(message.type !== 'document' || !message.mediaUrl) && h.nomeArquivo && <span className="block break-all text-2xs text-muted-foreground">{h.nomeArquivo}</span>}
           {h.aviso && (
             <span className="flex items-center gap-1.5 text-xs italic text-muted-foreground">
               <FileX2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {h.aviso}
