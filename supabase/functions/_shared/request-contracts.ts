@@ -437,3 +437,24 @@ export const ExternalSendMessageV2Schema = z.preprocess(
     }
   }),
 );
+
+/** deep-link-draft: abertura `{ draft }` ou emissão `{ telefone|destinatario, texto }`. */
+export const DeepLinkDraftSchema = z.object({
+  draft: texto(64).optional(),
+  telefone: z.union([z.string(), z.number(), z.null()]).optional(),
+  destinatario: z.union([z.string(), z.number(), z.null()]).optional(),
+  texto: texto(2000).optional(),
+  origem: z.unknown().optional(),
+  ref: z.unknown().optional(),
+}).passthrough().superRefine((payload, ctx) => {
+  if (payload.draft !== undefined) return;
+  if (payload.texto === undefined) {
+    ctx.addIssue({ code: 'custom', path: ['texto'], message: 'informe draft ou testo obrigatorio' });
+    return;
+  }
+  const bruto = payload.telefone ?? payload.destinatario;
+  const digitos = typeof bruto === 'string' || typeof bruto === 'number' ? String(bruto).replace(/\D/g, '') : '';
+  if (!/^[0-9]{8,15}$/.test(digitos)) {
+    ctx.addIssue({ code: 'custom', path: ['telefone'], message: 'destinatario invalido' });
+  }
+});

@@ -4,7 +4,7 @@ Mapa das Edge Functions do Zapp Web V2: **quem chama cada edge** e o que está l
 de verdade no código da ponta do dia. Complementa `docs/architecture/edge-functions.md`
 (que descreve *o que* cada edge faz); aqui a pergunta é *quem a dispara*.
 
-Base: `dia/2026-12-21`. 101 edges com `index.ts` em `supabase/functions/`.
+Base: `dia/2026-12-21`. 102 edges com `index.ts` em `supabase/functions/`.
 
 ## Como manter
 
@@ -21,12 +21,12 @@ partir do código e falha quando:
 
 | Grupo | Edges |
 |---|---|
-| A | 72 |
+| A | 73 |
 | B | 2 |
 | C | 10 |
 | D | 10 |
 | E | 7 |
-| **total** | **101** |
+| **total** | **102** |
 
 ## Tabela
 
@@ -69,6 +69,7 @@ partir do código e falha quando:
 | `crm-integration` | A | `src/lib/crmIntegration.ts:21` · `supabase/migrations/20261016011302_crm_sync_outbox_cron.sql:34` · `supabase/config.toml:65` |
 | `csat-dispatch` | C | `supabase/migrations/20261209031000_csat_enfileirar_e_despachar.sql:264` |
 | `csp-report` | D | `supabase/config.toml:68` |
+| `deep-link-draft` | A | `src/lib/rascunhoDeepLink.ts:166` |
 | `detect-new-device` | A | `src/lib/avisoDispositivo.ts:117` |
 | `elevenlabs-agent-token` | E | — sem chamador no repositório — |
 | `elevenlabs-dialogue` | A | `src/components/voice/ElevenLabsDialogue.tsx:63` |

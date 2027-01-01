@@ -19,6 +19,13 @@ const statusMeta = (value: unknown, object: unknown = 'whatsapp_business_account
 });
 
 const CASOS: Record<string, Caso> = {
+  DeepLinkDraftSchema: {
+    valido: { telefone: '5511987654321', texto: 'ola' },
+    ausente: [{ telefone: '5511987654321' }, 'texto'],
+    tipo: [{ telefone: '5511987654321', texto: 123 }, 'texto'],
+    vazio: [{ telefone: '5511987654321', texto: '   ' }, 'texto'],
+  },
+
   AiKbIngestSchema: {
     valido: { fileId: UUID }, ausente: [{}, 'fileId'], tipo: [{ fileId: 1 }, 'fileId'], vazio: [{ fileId: '' }, 'fileId'],
   },

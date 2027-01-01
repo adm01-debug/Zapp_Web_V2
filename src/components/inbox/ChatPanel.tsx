@@ -328,7 +328,26 @@ export function ChatPanel({ conversation, messages, onSendMessage, onSendAudio, 
 
   useEffect(() => {
     if (!pendingDraft) return;
-    substituirRascunho(pendingDraft);
+    // O rascunho do link externo nunca atropela o que o atendente já digitou:
+    // a troca só acontece com o campo vazio, com o próprio texto, ou depois de
+    // ele confirmar no aviso (descarte explícito do rascunho).
+    const digitado = (handlers.inputValue ?? '').trim();
+    if (!digitado || digitado === pendingDraft.trim()) {
+      substituirRascunho(pendingDraft);
+    } else {
+      toast({
+        title: 'Rascunho recebido de outro sistema',
+        description:
+          'O que você digitou foi mantido e o rascunho não foi aplicado. Para colocar o rascunho no lugar do seu texto, confirme no aviso.',
+        action: undefined,
+      });
+      if (
+        typeof window !== 'undefined' &&
+        window.confirm('Substituir o texto que você digitou pelo rascunho recebido?')
+      ) {
+        substituirRascunho(pendingDraft);
+      }
+    }
     handlers.inputRef.current?.focus();
     onDraftConsumed?.();
   }, [pendingDraft, onDraftConsumed, handlers, substituirRascunho]);
