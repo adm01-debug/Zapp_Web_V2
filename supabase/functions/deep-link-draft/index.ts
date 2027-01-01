@@ -115,7 +115,10 @@ export async function handleRequest(req: Request): Promise<Response> {
     if (draft !== null) {
       const referencia = draft.toLowerCase();
       if (!REFERENCIA.test(referencia)) return jsonResponse({ erro: RECUSA }, 404, req);
-      const { data, error } = await admin.rpc("abrir_rascunho_deep_link", { p_referencia: referencia });
+      const { data, error } = await admin.rpc("abrir_rascunho_deep_link", {
+        p_usuario: usuario.id,
+        p_referencia: referencia,
+      });
       if (error) return internalErrorResponse(error, req);
       if (typeof data !== "string" || data.length === 0) return jsonResponse({ erro: RECUSA }, 404, req);
       return jsonResponse({ texto: data }, 200, req);

@@ -801,8 +801,8 @@
     },
     {
       "path": "supabase/functions/deep-link-draft/index.ts",
-      "bytes": 5934,
-      "sha256": "853261405946d1694a81148ce9c1dcd29acb1eee5bc57c3c329ab454ee053a59"
+      "bytes": 5980,
+      "sha256": "041e2345b7a805ee8b68ec901f93cb783fe3488db375f2999d7d89604e67788a"
     },
     {
       "path": "supabase/functions/detect-new-device/index.ts",
@@ -2238,7 +2238,7 @@
       "name": "deep-link-draft",
       "entrypoint": "supabase/functions/deep-link-draft/index.ts",
       "verify_jwt": true,
-      "source_sha256": "38fddadb3e6956563f924b84a3c53576acd6630249dc827af613e409b8866774",
+      "source_sha256": "552ffae13bdfd21fecdeea606fd4d641b2766cb60017ae7f960c4b448ae1d554",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/cors-origins.ts",
@@ -3750,5 +3750,5 @@
       ]
     }
   ],
-  "manifest_sha256": "2ece9141b842d35e8fa568a7c97f271cd16a64534fa349ec8d7bc38050334ab8"
+  "manifest_sha256": "0a4a7cc951e3c4c9d1f2554b3aca41b673c0d7248e7c570e5d8df1c19d60bdde"
 }

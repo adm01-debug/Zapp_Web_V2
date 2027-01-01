@@ -73,11 +73,14 @@ $function$;
 
 -- Abertura: uso único, para o destinatário logado, antes do prazo.
 -- inválida, vencida, usada ou de outro destinatário → NULL (recusa genérica).
-CREATE FUNCTION public.abrir_rascunho_deep_link(p_referencia text)
+-- O usuário vem por parâmetro (como em criar_rascunho_deep_link): com a chave
+-- service_role o JWT não traz sub, auth.uid() é nulo e a função sairia sempre.
+-- Quem chama é a edge, com o id do JWT que ela mesma validou.
+CREATE FUNCTION public.abrir_rascunho_deep_link(p_usuario uuid, p_referencia text)
 RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $function$
 DECLARE
-  v_usuario uuid := auth.uid();
+  v_usuario uuid := p_usuario;
   v_texto text;
   v_destinatario text;
 BEGIN
@@ -93,8 +96,8 @@ BEGIN
   IF v_texto IS NULL THEN
     RETURN NULL;
   END IF;
-  -- destinatário = telefone do usuário logado no perfil (profiles.user_id =
-  -- auth.uid(), profiles.phone normalizado como no deep link).
+  -- destinatário = telefone do usuário no perfil (profiles.user_id = p_usuario,
+  -- profiles.phone normalizado como no deep link).
   IF NOT EXISTS (
     SELECT 1 FROM public.profiles p
     WHERE p.user_id = v_usuario
@@ -108,8 +111,8 @@ END;
 $function$;
 
 REVOKE ALL ON FUNCTION public.criar_rascunho_deep_link(uuid, text, text, text, text),
-  public.abrir_rascunho_deep_link(text) FROM PUBLIC, anon, authenticated;
+  public.abrir_rascunho_deep_link(uuid, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.criar_rascunho_deep_link(uuid, text, text, text, text) TO service_role;
-GRANT EXECUTE ON FUNCTION public.abrir_rascunho_deep_link(text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.abrir_rascunho_deep_link(uuid, text) TO service_role;
 
 RESET lock_timeout;
