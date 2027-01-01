@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -41,7 +41,13 @@ function montar() {
 }
 
 describe('SearchboxUsagePanel (E53)', () => {
-  beforeEach(() => from.mockReset());
+  beforeEach(() => {
+    from.mockReset();
+    // Relógio fixo no meio de dezembro/2026: DIA(1)/DIA(2) caem no mês corrente em qualquer data real.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-15T15:00:00Z'));
+  });
+  afterEach(() => vi.useRealTimers());
 
   it('mostra as sessões do mês contra o teto da Mapbox e as degradações', async () => {
     responder([
