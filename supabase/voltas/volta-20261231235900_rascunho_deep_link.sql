@@ -14,7 +14,7 @@ BEGIN
   END IF;
 END
 $$;
-DROP FUNCTION public.abrir_rascunho_deep_link(text);
+DROP FUNCTION public.abrir_rascunho_deep_link(uuid, text);
 DROP FUNCTION public.criar_rascunho_deep_link(uuid, text, text, text, text);
 DROP TABLE public.rascunhos_deep_link;
 COMMIT;
