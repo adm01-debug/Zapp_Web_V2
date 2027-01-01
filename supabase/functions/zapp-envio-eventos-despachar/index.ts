@@ -271,7 +271,8 @@ export function normalizarLimite(bruto: unknown): number {
 
 async function limiteDaRequisicao(req: Request): Promise<number> {
   try {
-    const corpo = (await req.json()) as unknown;
+    const texto = await req.text();
+    const corpo = JSON.parse(texto) as unknown;
     if (corpo !== null && typeof corpo === "object") {
       const bruto = (corpo as Record<string, unknown>).limite;
       return normalizarLimite(bruto === undefined ? LIMITE_PADRAO : bruto);

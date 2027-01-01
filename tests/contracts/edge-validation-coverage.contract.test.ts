@@ -36,7 +36,7 @@ const ISENTAS: Record<string, string> = {
   'talkx-storage-purge': SEM_CORPO,
   'tarefas-api': KIT_TAREFAS,
   'tarefas-inbox': KIT_TAREFAS,
-  'zapp-envio-eventos-despachar': SEM_CORPO,
+  'zapp-envio-eventos-despachar': 'corpo opcional {"limite": N} lido em try/catch; qualquer valor ilegivel vira o padrao (nao ha payload a rejeitar com 422)',
 };
 
 function fontes(dir: string): string {
