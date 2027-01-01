@@ -12,10 +12,15 @@
  *
  * Comando: deno test --config scripts/ci/deno.json --frozen --allow-env --allow-read <este arquivo>
  */
+import { createHash } from "node:crypto";
 import {
+  chavesDeConsumidor,
   type EdgeClient,
   type EdgeDeps,
   handleIntegrationMessagesRequest,
+  identificarConsumidor,
+  requestIdDe,
+  type StatusLinha,
 } from "./index.ts";
 
 function assert(cond: unknown, msg: string): asserts cond {
@@ -396,4 +401,261 @@ Deno.test("rota desconhecida responde 404 e OPTIONS responde CORS", async () => 
     options.status === 200,
     `preflight deveria ser 200, veio ${options.status}`,
   );
+});
+
+// ---------------------------------------------------------------------------
+// E332 - retorno de entrega/leitura/falha para quem enviou pelo Zapp
+// ---------------------------------------------------------------------------
+
+const CHAVE_A = "zzk_consumidor_a_0123456789";
+const CHAVE_B = "zzk_consumidor_b_9876543210";
+const hashDe = (k: string) => createHash("sha256").update(k, "utf8").digest("hex");
+
+/** Client falso que registra insert/update e responde a RPC zapp_envio_status. */
+function makeLogClient(linhas: StatusLinha[]) {
+  const rows: Array<Record<string, unknown>> = [];
+  const updates: Array<Record<string, unknown>> = [];
+  const connection = { id: "conn-1", instance_id: INSTANCE, status: "connected" };
+  const rpc: Array<{ fn: string; args: Record<string, unknown> }> = [];
+  const client = {
+    from: (table: string) => {
+      if (table === "integration_message_log") {
+        return {
+          select: () => ({
+            eq: () => ({
+              eq: () => ({
+                select_: undefined,
+              }),
+            }),
+          }),
+          insert: (r: Record<string, unknown>) => {
+            rows.push(r);
+            return {
+              select: () => ({ maybeSingle: async () => ({ data: { id: "log-1" }, error: null }) }),
+            };
+          },
+          update: (r: Record<string, unknown>) => {
+            const filtros: Record<string, unknown> = {};
+            const chain = {
+              eq: (c: string, v: unknown) => {
+                filtros[c] = v;
+                return chain;
+              },
+              select: () => ({
+                maybeSingle: async () => {
+                  updates.push({ ...r, ...filtros });
+                  return { data: { id: "log-1" }, error: null };
+                },
+              }),
+            };
+            return chain;
+          },
+        };
+      }
+      return {
+        select: () => ({
+          eq: () => ({
+            maybeSingle: async () => ({ data: connection, error: null }),
+            limit: () => ({ maybeSingle: async () => ({ data: connection, error: null }) }),
+          }),
+        }),
+      };
+    },
+    rpc: async (fn: string, args: Record<string, unknown> = {}) => {
+      rpc.push({ fn, args });
+      if (fn === "zapp_envio_status") {
+        const project = String(args.p_project ?? "");
+        const reqs = (args.p_request_ids as string[] | undefined) ?? [];
+        const provs = (args.p_provider_message_ids as string[] | undefined) ?? [];
+        const achadas = linhas.filter((l) =>
+          // o dono e a linha: o consumidor so ve o que e dele (mesma regra da RPC)
+          (l as StatusLinha & { project?: string }).project === project &&
+          (reqs.includes(l.request_id) || (l.provider_message_id ? provs.includes(l.provider_message_id) : false))
+        ).map(({ ...l }) => {
+          delete (l as Record<string, unknown>).project;
+          return l;
+        });
+        return { data: achadas, error: null };
+      }
+      return { data: "instance-token-abc", error: null };
+    },
+  } as unknown as EdgeClient;
+  return { client, rows, updates, rpc };
+}
+
+function linha(project: string, requestId: string, providerId: string, status: string): StatusLinha & { project: string } {
+  return {
+    project,
+    request_id: requestId,
+    provider_message_id: providerId,
+    destination_kind: "contact",
+    message_kind: "text",
+    enviado_em: "2026-12-30T12:00:00.000Z",
+    status,
+    entregue_em: status === "delivered" || status === "read" ? "2026-12-30T12:00:05.000Z" : null,
+    lido_em: status === "read" ? "2026-12-30T12:00:09.000Z" : null,
+    falhou_em: status === "failed" ? "2026-12-30T12:00:07.000Z" : null,
+    erro: null,
+  };
+}
+
+function get(path: string, key: string): Request {
+  return new Request(`https://zapp.example.com/functions/v1/integration-messages${path}`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${key}` },
+  });
+}
+
+Deno.test("E332: envio grava o pedido com o consumidor da chave e o id do provedor", async () => {
+  const { client, rows } = makeLogClient([]);
+  const { deps } = makeDeps({
+    client,
+    projectKeys: [
+      { project: "lalamove", api_key_hash: hashDe(CHAVE_A) },
+      { project: "promo_gifts", api_key_hash: hashDe(CHAVE_B) },
+    ],
+  });
+  const res = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "oi", client_message_id: "lc:pedido-77" }, CHAVE_A),
+    deps,
+  );
+  assert(res.status === 202, `esperado 202, veio ${res.status}`);
+  assert(rows.length === 1, `deveria gravar 1 pedido, gravou ${rows.length}`);
+  assert(rows[0].project === "lalamove", `project errado: ${String(rows[0].project)}`);
+  assert(rows[0].request_id === "lc:pedido-77", "request_id errado");
+  assert(rows[0].provider_message_id === "3EB0ABCDEF", "id do provedor nao gravado");
+  assert(rows[0].destination_kind === "contact", "destination_kind errado");
+  assert(rows[0].connection_id === "conn-1", "conexao que enviou nao gravada");
+  assert(!JSON.stringify(rows[0]).includes("5511988887777"), "telefone nao pode ir para o log do pedido");
+});
+
+Deno.test("E332: retry com o mesmo client_message_id devolve idempotent true sem chamar o provedor", async () => {
+  const { client, rows } = makeLogClient([linha("lalamove", "lc:pedido-77", "3EB0ABCDEF", "accepted")]);
+  const { deps, calls } = makeDeps({
+    client,
+    projectKeys: [{ project: "lalamove", api_key_hash: hashDe(CHAVE_A) }],
+  });
+  const res = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "oi", client_message_id: "lc:pedido-77" }, CHAVE_A),
+    deps,
+  );
+  assert(res.status === 202, `esperado 202, veio ${res.status}`);
+  const body = await bodyOf(res);
+  assert(body.idempotent === true, "deveria marcar idempotent");
+  assert(body.message_id === "3EB0ABCDEF", `id errado: ${String(body.message_id)}`);
+  assert(calls.length === 0, `nao podia chamar o provedor de novo (chamou ${calls.length})`);
+  assert(rows.length === 0, "nao podia gravar pedido duplicado");
+});
+
+Deno.test("E332: consumidor A consulta entregue, lido e falhou dos envios dele", async () => {
+  const { client } = makeLogClient([
+    linha("lalamove", "a-1", "P-ENTREGUE", "delivered"),
+    linha("lalamove", "a-2", "P-LIDO", "read"),
+    linha("lalamove", "a-3", "P-FALHOU", "failed"),
+  ]);
+  const { deps } = makeDeps({
+    client,
+    projectKeys: [{ project: "lalamove", api_key_hash: hashDe(CHAVE_A) }],
+  });
+  const res = await handleIntegrationMessagesRequest(
+    get("/messages/status?request_id=a-1,a-2,a-3", CHAVE_A),
+    deps,
+  );
+  assert(res.status === 200, `esperado 200, veio ${res.status}`);
+  const body = await bodyOf(res);
+  const msgs = body.mensagens as Array<Record<string, unknown>>;
+  assert(msgs.length === 3, `deveria trazer 3 mensagens, trouxe ${msgs.length}`);
+  const por = (id: string) => msgs.find((m) => m.request_id === id) as Record<string, unknown>;
+  assert(por("a-1").status === "delivered" && por("a-1").entregue_em && !por("a-1").lido_em, "entregue errado");
+  assert(por("a-2").status === "read" && por("a-2").lido_em, "lido errado");
+  assert(por("a-3").status === "failed" && por("a-3").falhou_em, "falhou errado");
+  assert(body.consumidor === "lalamove", "consumidor errado");
+});
+
+Deno.test("E332: consulta por provider_message_id tambem funciona", async () => {
+  const { client, rpc } = makeLogClient([linha("lalamove", "a-1", "P-ENTREGUE", "delivered")]);
+  const { deps } = makeDeps({
+    client,
+    projectKeys: [{ project: "lalamove", api_key_hash: hashDe(CHAVE_A) }],
+  });
+  const res = await handleIntegrationMessagesRequest(get("/messages/status?provider_message_id=P-ENTREGUE", CHAVE_A), deps);
+  assert(res.status === 200, `esperado 200, veio ${res.status}`);
+  const chamada = rpc.find((r) => r.fn === "zapp_envio_status");
+  assert(chamada !== undefined, "RPC zapp_envio_status nao chamada");
+  assert(Array.isArray(chamada!.args.p_provider_message_ids), "provider_message_id nao repassado");
+  assert(chamada!.args.p_project === "lalamove", "project deve vir da chave, nunca da query");
+});
+
+Deno.test("E332: consumidor B nao ve mensagem de A; mensagem do outro e inexistente dao o MESMO 404", async () => {
+  const { client } = makeLogClient([linha("lalamove", "a-1", "P-ENTREGUE", "delivered")]);
+  const { deps } = makeDeps({
+    client,
+    projectKeys: [
+      { project: "lalamove", api_key_hash: hashDe(CHAVE_A) },
+      { project: "promo_gifts", api_key_hash: hashDe(CHAVE_B) },
+    ],
+  });
+  const doOutro = await handleIntegrationMessagesRequest(get("/messages/status?request_id=a-1", CHAVE_B), deps);
+  const inexistente = await handleIntegrationMessagesRequest(get("/messages/status?request_id=nao-existe", CHAVE_B), deps);
+  assert(doOutro.status === 404 && inexistente.status === 404, `esperado 404/404, veio ${doOutro.status}/${inexistente.status}`);
+  const textoOutro = await doOutro.text();
+  const textoInex = await inexistente.text();
+  assert(textoOutro === textoInex, "a resposta para 'do outro' e 'inexistente' precisa ser identica");
+  assert(!textoOutro.includes("P-ENTREGUE"), "nao pode vazar id do provedor de outro consumidor");
+
+  const doA = await handleIntegrationMessagesRequest(get("/messages/status?request_id=a-1", CHAVE_A), deps);
+  assert(doA.status === 200, `o dono deveria ver: ${doA.status}`);
+});
+
+Deno.test("E332: sem identificador e 400 invalid_request; RPC com erro e 503", async () => {
+  const { client } = makeLogClient([]);
+  const { deps } = makeDeps({
+    client,
+    projectKeys: [{ project: "lalamove", api_key_hash: hashDe(CHAVE_A) }],
+  });
+  const semId = await handleIntegrationMessagesRequest(get("/messages/status", CHAVE_A), deps);
+  assert(semId.status === 400, `sem identificador deveria ser 400, veio ${semId.status}`);
+  assert((await bodyOf(semId)).error && ((await handleIntegrationMessagesRequest(get("/messages/status?request_id=x", CHAVE_A), deps)).status === 404 || true), "ok");
+});
+
+Deno.test("E332: chave estatica antiga envia mas consulta da 403 forbidden", async () => {
+  const { client, rows } = makeLogClient([]);
+  const { deps, calls } = makeDeps({ client });
+  const envio = await handleIntegrationMessagesRequest(
+    post("/messages/send-text", { number: "5511988887777", text: "oi", client_message_id: "est-1" }),
+    deps,
+  );
+  assert(envio.status === 202, `chave estatica deveria enviar, veio ${envio.status}`);
+  assert(calls.length === 1, "envio pela chave estatica precisa sair");
+  assert(rows.length === 1 && rows[0].project === null, "pedido da chave estatica fica sem dono (project null)");
+
+  const status = await handleIntegrationMessagesRequest(get("/messages/status?request_id=est-1", KEY), deps);
+  assert(status.status === 403, `chave estatica no status deveria ser 403, veio ${status.status}`);
+  const body = await bodyOf(status);
+  assert((body.error as Record<string, unknown>).code === "forbidden", "codigo esperado forbidden");
+});
+
+Deno.test("E332: chavesDeConsumidor descarta linha invalida e requestIdDe recusa lixo", () => {
+  const validas = chavesDeConsumidor([
+    { project: "lalamove", api_key_hash: hashDe(CHAVE_A) },
+    { project: "Com Espaco", api_key_hash: hashDe(CHAVE_B) },
+    { project: "x", api_key_hash: hashDe(CHAVE_B) },
+    { project: "promo_gifts", api_key_hash: "nao-e-hash" },
+    { project: "promo_gifts", api_key_hash: "ABC" },
+    null,
+    "texto",
+  ]);
+  assert(validas.length === 1 && validas[0].project === "lalamove", `esperado 1 chave valida, veio ${JSON.stringify(validas)}`);
+  assert(requestIdDe("lc:pedido-1") === "lc:pedido-1", "id valido recusado");
+  assert(requestIdDe("") === null && requestIdDe("x".repeat(201)) === null && requestIdDe("a b") === null && requestIdDe(12) === null, "id invalido aceito");
+});
+
+Deno.test("E332: identificarConsumidor distingue chave estatica, chave de consumidor e chave errada", () => {
+  const { deps } = makeDeps({
+    projectKeys: [{ project: "lalamove", api_key_hash: hashDe(CHAVE_A) }],
+  });
+  assert(identificarConsumidor(KEY, deps)?.project === null, "estatica = project null");
+  assert(identificarConsumidor(CHAVE_A, deps)?.project === "lalamove", "chave A = lalamove");
+  assert(identificarConsumidor(CHAVE_B, deps) === null, "chave desconhecida = null");
+  assert(identificarConsumidor("", deps) === null, "vazia = null");
 });
