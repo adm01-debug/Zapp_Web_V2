@@ -145,24 +145,29 @@ export async function buscarRascunhoDeepLink(
     clearTimeout(timer);
   }
 }
+/** Resultado da busca de rascunho: o texto, a recusa ou a falha de rede. */
+export type ResultadoRascunho =
+  | { estado: 'ok'; texto: string }
+  | { estado: 'recusado'; motivo: 'sem_referencia' | 'indisponivel' }
+  | { estado: 'falha'; motivo: 'sem_sessao' | 'rede' };
+
 /**
- * Rascunho emitido pelo próprio Zapp (`POST /functions/v1/deep-link-draft`).
- *
- * O texto vem no corpo da resposta, nunca na URL; a chamada leva a sessão de
- * quem abriu o link. Recusa (inválida, vencida, de outro usuário, rede) e
- * timeout viram `null`: a conversa abre vazia, como manda o contrato do link.
+ * Mesmo resultado da busca, distinguindo recusa de falha de rede (o código
+ * `rascunho_indisponivel` da edge) para a tela poder oferecer "tentar de novo"
+ * só quando adianta: rascunho inválido, vencido ou de outro usuário é recusa
+ * genérica, sem revelar qual foi o caso.
  */
-export async function buscarRascunhoDoZapp(
+export async function buscarRascunhoDoZappComResultado(
   url: string,
   timeoutMs: number = DEEP_LINK_RASCUNHO_TIMEOUT_MS,
-): Promise<string | null> {
+): Promise<ResultadoRascunho> {
   const referencia = referenciaDoRascunho(url);
-  if (!referencia) return null;
+  if (!referencia) return { estado: 'recusado', motivo: 'sem_referencia' };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const token = await tokenDaSessao();
-    if (!token) return null;
+    if (!token) return { estado: 'falha', motivo: 'sem_sessao' };
     const resposta = await fetch(`${SUPABASE_URL}/functions/v1/deep-link-draft`, {
       method: 'POST',
       headers: {
@@ -176,17 +181,42 @@ export async function buscarRascunhoDoZapp(
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
     });
-    if (!resposta.ok) return null;
+    if (resposta.status === 404) {
+      const recusa = (await resposta.json().catch(() => null)) as { erro?: unknown } | null;
+      if (recusa?.erro === 'rascunho_indisponivel') {
+        return { estado: 'recusado', motivo: 'indisponivel' };
+      }
+      return { estado: 'falha', motivo: 'rede' };
+    }
+    if (!resposta.ok) return { estado: 'falha', motivo: 'rede' };
     const corpo: unknown = await resposta.json();
-    if (!corpo || typeof corpo !== 'object') return null;
+    if (!corpo || typeof corpo !== 'object') return { estado: 'falha', motivo: 'rede' };
     const texto = (corpo as { texto?: unknown }).texto;
-    if (typeof texto !== 'string') return null;
-    return normalizarTextoDeepLink(texto);
+    if (typeof texto !== 'string') return { estado: 'falha', motivo: 'rede' };
+    const normalizado = normalizarTextoDeepLink(texto);
+    if (!normalizado) return { estado: 'recusado', motivo: 'indisponivel' };
+    return { estado: 'ok', texto: normalizado };
   } catch {
-    return null;
+    return { estado: 'falha', motivo: 'rede' };
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Rascunho emitido pelo próprio Zapp (`POST /functions/v1/deep-link-draft`).
+ *
+ * O texto vem no corpo da resposta, nunca na URL; a chamada leva a sessão de
+ * quem abriu o link. Recusa (inválida, vencida, de outro usuário), falha de
+ * rede e timeout viram `null`: a conversa abre vazia, como manda o contrato do
+ * link.
+ */
+export async function buscarRascunhoDoZapp(
+  url: string,
+  timeoutMs: number = DEEP_LINK_RASCUNHO_TIMEOUT_MS,
+): Promise<string | null> {
+  const resultado = await buscarRascunhoDoZappComResultado(url, timeoutMs);
+  return resultado.estado === 'ok' ? resultado.texto : null;
 }
 
 /**
