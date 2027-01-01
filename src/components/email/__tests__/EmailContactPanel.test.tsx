@@ -25,6 +25,10 @@ vi.mock('@/components/ui/badge', () => ({
   Badge: ({ children }: { children: ReactNode }) => <span data-testid="badge">{children}</span>,
 }));
 
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { rpc: (...a: unknown[]) => policyRpc(...a) },
+}));
+
 vi.mock('@/hooks/crm/useContactNotes', () => ({
   useContactNotes: () => ({
     notes: [],
@@ -54,16 +58,21 @@ import { useEmailContactContext } from '@/hooks/crm/useEmailContactContext';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { toast } from 'sonner';
-import { COPIADO, FALHA_COPIA } from '@/lib/clipboard';
+import { CONTATO_COPIA_BLOQUEADA } from '@/lib/contactOutput';
 
 const contextQuery = vi.mocked(useEmailContactContext);
 const roleQuery = vi.mocked(useUserRole);
+
+const policyRpc = vi.fn();
 
 beforeEach(() => {
   contextQuery.mockReturnValue({ data: null, status: 'not_linked', isFetching: false, error: null, refetch: vi.fn() } as never);
   roleQuery.mockReturnValue({ isSupervisor: false, loading: false } as never);
   vi.mocked(navigateToView).mockClear();
+  vi.mocked(toast.success).mockClear();
+  vi.mocked(toast.error).mockClear();
 });
+
 
 const BASE_THREAD: EmailThread = {
   id: 'thread1',
@@ -354,18 +363,33 @@ describe('EmailContactPanel', () => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     const execCommand = vi.fn().mockReturnValue(false);
     Object.defineProperty(document, 'execCommand', { value: execCommand, configurable: true });
-    vi.mocked(toast.success).mockClear();
-    vi.mocked(toast.error).mockClear();
+    policyRpc.mockImplementation((fn: string) => Promise.resolve(fn === 'get_my_protection_policy'
+      ? { data: [{ bloquear_copia: false, bloquear_impressao: true, marca_dagua: true, mascarar_contato: true, limite_fichas_hora: 100, origem: 'padrao' }], error: null }
+      : { error: null }));
     render(<EmailContactPanel thread={BASE_THREAD} onClose={vi.fn()} />);
     const botao = screen.getByRole('button', { name: 'Copiar e-mail alice@example.com' });
 
     fireEvent.click(botao);
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith(COPIADO));
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Copiado!'));
     expect(writeText).toHaveBeenCalledWith('alice@example.com');
 
     fireEvent.click(botao);
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(FALHA_COPIA));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Não foi possível copiar. Selecione o texto e copie manualmente.'));
     expect(toast.success).toHaveBeenCalledTimes(1);
+  });
+
+  it('não copia e-mail quando a política de proteção de contatos bloqueia a cópia', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    policyRpc.mockImplementation((fn: string) => Promise.resolve(fn === 'get_my_protection_policy'
+      ? { data: [{ bloquear_copia: true, bloquear_impressao: true, marca_dagua: true, mascarar_contato: true, limite_fichas_hora: 100, origem: 'global' }], error: null }
+      : { error: null }));
+    render(<EmailContactPanel thread={BASE_THREAD} onClose={vi.fn()} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar e-mail alice@example.com' }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(CONTATO_COPIA_BLOQUEADA));
+    expect(writeText).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
   });
 
   // ES-30 — "Abrir no CRM": o CRM 360 é restrito a admin/supervisor. Quem enxerga

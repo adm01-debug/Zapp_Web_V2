@@ -155,6 +155,8 @@ export interface Contact360Data {
   contact: Contact360Contact | null;
   contact_phones: Contact360Phone[];
   contact_emails: Contact360Email[];
+  /** id do contato dono dos canais (coluna `contacts.id`), para a trilha da cópia */
+  contact_id?: string | null;
   contact_social: Contact360Social[];
   contact_interactions: Contact360Interaction[];
   stakeholder: Contact360Stakeholder | null;

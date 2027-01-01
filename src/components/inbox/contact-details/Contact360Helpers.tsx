@@ -287,22 +287,22 @@ export function AddressLine({ address }: { address: Contact360Data['company_addr
 }
 
 // ─── Contact Phones & Emails ─────────────────────────────────
-export function ContactChannels({ phones, emails }: { phones: Contact360Data['contact_phones']; emails: Contact360Data['contact_emails'] }) {
+export function ContactChannels({ phones, emails, contactId }: { phones: Contact360Data['contact_phones']; emails: Contact360Data['contact_emails']; contactId?: string | null }) {
   if (!phones?.length && !emails?.length) return null;
   return (
     <div className="space-y-1 text-xs">
       {phones?.map((p, i) => (
-        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void copiarDadoDeContato(p.numero_e164 || p.numero, { kind: 'telefone' }); }}>
+        <button type="button" key={i} aria-label="Copiar telefone" className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void copiarDadoDeContato(p.numero_e164 || p.numero, { kind: 'telefone', contatoId: contactId }); }}>
           <Phone className="w-3 h-3" /><span>{p.numero_e164 || p.numero}</span>
           {p.is_whatsapp && <Badge variant="outline" className="text-[9px] py-0 px-1">WA</Badge>}
           {p.is_primary && <Badge variant="outline" className="text-[9px] py-0 px-1 bg-primary/10">P</Badge>}
-        </div>
+        </button>
       ))}
       {emails?.map((e, i) => (
-        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void copiarDadoDeContato(e.email, { kind: 'email' }); }}>
+        <button type="button" key={i} aria-label="Copiar e-mail" className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void copiarDadoDeContato(e.email, { kind: 'email', contatoId: contactId }); }}>
           <Mail className="w-3 h-3" /><span className="truncate">{e.email}</span>
           {e.is_primary && <Badge variant="outline" className="text-[9px] py-0 px-1 bg-primary/10">P</Badge>}
-        </div>
+        </button>
       ))}
     </div>
   );

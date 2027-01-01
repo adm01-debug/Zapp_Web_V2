@@ -13,7 +13,7 @@ import { navigateToView } from '@/hooks/system/useNavigationHistory';
 import { useEmailContactContext } from '@/hooks/crm/useEmailContactContext';
 import { CompanyLogo } from '@/components/contacts/CompanyLogo';
 import { formatEmailFileSize } from '@/lib/emailAttachments';
-import { avisarCopia, copiarTexto } from '@/lib/clipboard';
+import { copiarDadoDeContato } from '@/lib/contactOutput';
 import { companySocialLinks, normalizeExternalUrl } from '@/lib/emailCompanyLinks';
 import { resolveEmailConversationPerson } from '@/lib/emailContactIdentity';
 import { format, isValid } from 'date-fns';
@@ -90,7 +90,7 @@ export function EmailContactPanel({
   const [accordionValue, setAccordionValue] = useState<string[]>(['info', 'participants', 'files', 'tags']);
   const copyEmail = async () => {
     if (!displayEmail) return;
-    avisarCopia(await copiarTexto(displayEmail));
+    await copiarDadoDeContato(displayEmail, { kind: 'email', contatoId: thread.contact_id });
   };
 
   return (
