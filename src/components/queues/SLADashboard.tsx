@@ -14,6 +14,7 @@ import { useSLAMetrics, PeriodFilter } from '@/hooks/sla/useSLAMetrics';
 import { useSLAHistory } from '@/hooks/sla/useSLAHistory';
 import { SLAMetricCards } from './SLAMetricCards';
 import { SLAAgentTable } from './SLAAgentTable';
+import { SLAConversasAguardandoPanel } from './SLAConversasAguardandoPanel';
 
 /**
  * O denominador da sparkline de 1ª resposta é a conversa com desfecho de 1ª resposta (avaliada),
@@ -155,6 +156,9 @@ export const SLADashboard = () => {
       />
 
       <SLAAgentTable agents={data.byAgent} />
+
+      {/* E440: quem está esperando resposta agora, medido pelo banco (sla_conversas_aguardando). */}
+      <SLAConversasAguardandoPanel period={period} periodLabel={periodLabels[period]} />
 
       {/* Base do cálculo de 1ª resposta — só o dado que os cards de métrica
           acima ainda NÃO mostram. Antes havia dois cards ("Visão Geral do SLA" e

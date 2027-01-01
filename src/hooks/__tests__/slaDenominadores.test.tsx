@@ -87,7 +87,7 @@ vi.mock('@/integrations/supabase/client', () => ({
     // (migration validada em produção): mesma elegibilidade do `slaFirstResponse.ts`, autoria pelo
     // `assigned_to` (aqui as fixtures não têm evento de transferência).
     rpc: vi.fn((fn: string) => {
-      if (fn !== 'sla_first_response_metrics') {
+      if (fn !== 'sla_first_response_metrics_v2') {
         return Promise.resolve({ data: null, error: { message: 'rpc ausente' } });
       }
       const conta = (rows: Array<Record<string, unknown>>) => {

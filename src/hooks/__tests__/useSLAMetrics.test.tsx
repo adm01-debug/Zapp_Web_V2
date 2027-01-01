@@ -6,7 +6,7 @@ import { startOfDay, startOfMonth, startOfWeek } from 'date-fns';
 
 /**
  * Dublê do cliente Supabase. DASH-031: os totais de SLA saem prontos da RPC
- * `sla_first_response_metrics`; o teste prova QUAL janela foi pedida e que a resposta
+ * `sla_first_response_metrics_v2` (E440: uma conversa conta uma vez); o teste prova QUAL janela foi pedida e que a resposta
  * da RPC é a fonte do número exibido.
  */
 const h = vi.hoisted(() => ({
@@ -65,7 +65,7 @@ function createWrapper() {
   );
 }
 
-const metricsCall = () => h.rpcCalls.filter((c) => c.fn === 'sla_first_response_metrics');
+const metricsCall = () => h.rpcCalls.filter((c) => c.fn === 'sla_first_response_metrics_v2');
 
 const resposta = (overall: Record<string, number>, byAgent: Array<Record<string, unknown>> = []) => ({
   overall,
