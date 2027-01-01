@@ -6,10 +6,11 @@ import { openContactChat } from '@/lib/openContactChat';
 import { guardarBroadcastPendente } from '@/lib/broadcastPendente';
 import {
   lerDestinoDeepLink,
+  referenciaDoRascunho,
   temDestinoDeepLink,
   urlSemDestinoDeepLink,
 } from '@/lib/deepLinkZapp';
-import { buscarRascunhoDoLink } from '@/lib/rascunhoDeepLink';
+import { buscarRascunhoDoLink, buscarRascunhoDoZapp } from '@/lib/rascunhoDeepLink';
 
 /**
  * Consome o link externo que abre o Zapp com destinatário e mensagem prontos.
@@ -54,7 +55,12 @@ export function EntradaDeepLinkZapp({ onNavigate }: { onNavigate: (view: string)
       try {
         let texto = destino.texto;
         if (!texto && destino.rascunhoUrl) {
-          texto = await buscarRascunhoDoLink(destino.rascunhoUrl, destino.origem, destino.ref);
+          // O próprio Zapp emite rascunho por referência (`?draft=`): esse abre
+          // pela nossa edge, não pela URL externa (o host dela é o Zapp).
+          const ehDoZapp = Boolean(referenciaDoRascunho(destino.rascunhoUrl));
+          texto = ehDoZapp
+            ? await buscarRascunhoDoZapp(destino.rascunhoUrl)
+            : await buscarRascunhoDoLink(destino.rascunhoUrl, destino.origem, destino.ref);
           if (!ativo) return;
           if (!texto) {
             // Não é erro para quem clicou: a conversa abre vazia e ele escreve.
