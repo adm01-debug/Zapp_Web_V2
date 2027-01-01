@@ -16,48 +16,48 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| public.mensagens_historico | ~4.7M | 2.6 GB | 1.1 GB | 1.4 GB | 0 | ~120 | ~6.8M | 2026-12-31 |
+| public.mensagens_historico | ~4.7M | 2.6 GB | 1.1 GB | 1.4 GB | 0 | ~130 | ~6.8M | 2026-12-31 |
 | public.historico_arquivos | ~607.4k | 278.4 MB | 125.7 MB | 152.6 MB | ~12.6k | ~20 | ~1.7M | 2026-12-31 |
 | public.email_attachments | ~71.5k | 138.6 MB | 61.6 MB | 76.9 MB | 0 | 5 | ~20 |  |
-| public.messages | ~104.9k | 101.2 MB | 26.7 MB | 74.4 MB | ~2.1k | ~120 | ~361.4k | 2026-12-29 |
+| public.messages | ~104.9k | 101.2 MB | 26.7 MB | 74.4 MB | ~2.1k | ~120 | ~361.6k | 2026-12-29 |
 | public.email_messages | ~3.2k | 58.4 MB | 4.2 MB | 17.9 MB | 0 | ~30 | ~130 |  |
 | public.audit_logs | ~89.1k | 38.8 MB | 25.6 MB | 13.2 MB | 3 | 6 | ~70 |  |
-| public.ai_jobs | ~41.6k | 35.1 MB | 24.8 MB | 10.3 MB | ~2.8k | ~20 | ~75.8k |  |
+| public.ai_jobs | ~41.6k | 35.1 MB | 24.8 MB | 10.3 MB | ~2.8k | ~20 | ~76.2k |  |
 | public.ai_usage_logs | ~48.1k | 34.6 MB | 26.6 MB | 7.9 MB | 0 | ~10 | ~4.1k |  |
 | public.copilot_insights | ~74.3k | 34.5 MB | 28.2 MB | 6.3 MB | 0 | ~10 | ~100 |  |
 | public.historico_complementos | ~144.1k | 28.4 MB | 22.1 MB | 6.2 MB | ~60 | ~20 | ~686.5k | 2027-01-01 |
-| public.contacts | ~34.6k | 25.1 MB | 9.4 MB | 15.7 MB | ~1.5k | ~18.4k | ~13.4M | 2027-01-01 |
+| public.contacts | ~35.3k | 25.2 MB | 9.5 MB | 15.7 MB | ~500 | ~18.4k | ~13.5M | 2027-01-01 |
 | public.historico_conversas | ~42.3k | 9.8 MB | 6.1 MB | 3.6 MB | ~550 | ~90 | ~5M | 2027-01-01 |
 | public.ai_budget_reservations | ~20.6k | 7.9 MB | 4.1 MB | 3.8 MB | ~570 | ~220 | ~1.8k |  |
 | public.talkx_contact_attributes | ~33.4k | 6.1 MB | 3.0 MB | 3.0 MB | 0 | ~50 | ~28.8k | 2026-12-31 |
-| public.historico_ajustes | ~37.5k | 4.9 MB | 3.7 MB | 1.1 MB | 0 | 6 | ~37.5k | 2027-01-01 |
-| public.talkx_recipients | ~8.2k | 3.5 MB | 1.2 MB | 2.3 MB | 0 | ~80 | ~77.6k |  |
-| public.notifications | ~3.9k | 3.0 MB | 2.2 MB | 856.0 KB | ~40 | ~10 | ~40.9k | 2027-01-01 |
+| public.historico_ajustes | ~37.5k | 4.9 MB | 3.7 MB | 1.1 MB | 0 | ~20 | ~37.6k | 2027-01-01 |
+| public.talkx_recipients | ~8.2k | 3.5 MB | 1.2 MB | 2.3 MB | 0 | ~80 | ~77.9k |  |
+| public.notifications | ~3.9k | 3.0 MB | 2.2 MB | 856.0 KB | ~40 | ~10 | ~41.1k | 2027-01-01 |
 | public.historico_reacoes | ~14.8k | 2.2 MB | 1.3 MB | 896.0 KB | 0 | ~10 | ~67.9k | 2027-01-01 |
 | public.email_threads | ~2.5k | 2.2 MB | 1.5 MB | 680.0 KB | 0 | ~40 | ~73k |  |
-| public.conversation_sla | ~4.2k | 1.7 MB | 864.0 KB | 808.0 KB | 0 | ~21.1k | ~130k |  |
+| public.conversation_sla | ~4.2k | 1.7 MB | 864.0 KB | 808.0 KB | 0 | ~21.2k | ~130.4k |  |
 | public.conversation_events | ~3.7k | 1.6 MB | 744.0 KB | 904.0 KB | 0 | ~10 | ~620 |  |
 | _bkp_261023.schema_migrations | ~920 | 1.5 MB | 1.0 MB | 0 B | 0 | 3 |  |  |
 | public.copilot_sessions | ~1.6k | 1.2 MB | 952.0 KB | 248.0 KB | ~250 | ~80 | ~4.1k | 2026-12-23 |
 | _bkp_261023.contacts | ~3.7k | 1.2 MB | 1.1 MB | 0 B | 0 | 3 |  |  |
-| public.sla_violations | ~1.6k | 1.1 MB | 768.0 KB | 360.0 KB | 0 | ~10 | ~5.4M | 2027-01-01 |
-| public.crm_sync_outbox | ~680 | 936.0 KB | 560.0 KB | 336.0 KB | 0 | ~40 | ~35.9k |  |
-| public.connection_health_logs | ~3.7k | 840.0 KB | 368.0 KB | 432.0 KB | 0 | 6 | ~3.8k | 2026-12-31 |
+| public.sla_violations | ~1.6k | 1.1 MB | 768.0 KB | 360.0 KB | ~960 | ~10 | ~5.4M | 2027-01-01 |
+| public.crm_sync_outbox | ~680 | 936.0 KB | 560.0 KB | 336.0 KB | 0 | ~40 | ~36k |  |
+| public.connection_health_logs | ~3.7k | 848.0 KB | 376.0 KB | 432.0 KB | 0 | 6 | ~3.9k | 2026-12-31 |
 | public.stickers | ~1.9k | 808.0 KB | 680.0 KB | 96.0 KB | 0 | ~60 | 3 |  |
 | _bkp_261023.functions_before | ~360 | 600.0 KB | 512.0 KB | 0 B | 0 | 3 |  |  |
-| public.sla_alert_events | ~1.6k | 592.0 KB | 200.0 KB | 352.0 KB | ~20 | ~10.1k | ~555.7k | 2026-12-29 |
-| public.warroom_alerts | ~1.5k | 584.0 KB | 376.0 KB | 168.0 KB | ~240 | ~20 | ~12.7k | 2027-01-01 |
+| public.sla_alert_events | ~1.6k | 592.0 KB | 200.0 KB | 352.0 KB | ~20 | ~10.1k | ~555.8k | 2026-12-29 |
+| public.warroom_alerts | ~1.5k | 584.0 KB | 376.0 KB | 168.0 KB | ~250 | ~20 | ~12.8k | 2027-01-01 |
 | public.talkx_blacklist | ~830 | 472.0 KB | 152.0 KB | 288.0 KB | 0 | ~10 | ~141.8k |  |
 | public.contact_deletion_audit | ~720 | 384.0 KB | 176.0 KB | 176.0 KB | 0 | 8 | 0 |  |
-| public.talkx_campaigns | ~10 | 336.0 KB | 8.0 KB | 320.0 KB | 0 | ~89.4k | ~2.9k |  |
-| public.conversation_tasks | 3 | 280.0 KB | 8.0 KB | 232.0 KB | 0 | ~14.4k | ~160 |  |
+| public.talkx_campaigns | ~10 | 336.0 KB | 8.0 KB | 320.0 KB | 0 | ~89.8k | ~2.9k |  |
+| public.conversation_tasks | 3 | 280.0 KB | 8.0 KB | 232.0 KB | 0 | ~14.5k | ~160 |  |
 | _bkp_261023.policies_before | ~460 | 264.0 KB | 256.0 KB | 0 B | 0 | 3 |  |  |
 | public.security_alerts | ~120 | 240.0 KB | 144.0 KB | 64.0 KB | 0 | 6 | ~6.3k |  |
 | public.audio_memes | ~540 | 232.0 KB | 144.0 KB | 56.0 KB | 0 | ~20 | 3 |  |
 | public.message_reactions | ~110 | 216.0 KB | 16.0 KB | 160.0 KB | 0 | ~100 | ~20 |  |
 | public.whatsapp_groups | ~190 | 216.0 KB | 120.0 KB | 64.0 KB | 0 | ~520 | ~240 |  |
 | public.conversation_closures | ~220 | 208.0 KB | 32.0 KB | 136.0 KB | 0 | ~40 | ~1.9k |  |
-| public.whatsapp_connections | 2 | 200.0 KB | 32.0 KB | 96.0 KB | ~20 | ~3k | ~119.1k |  |
+| public.whatsapp_connections | 2 | 200.0 KB | 32.0 KB | 96.0 KB | ~30 | ~3k | ~119.4k |  |
 | ops.hermes_change_log | 0 | 184.0 KB | 16.0 KB | 64.0 KB | 0 | 1 | 0 |  |
 | public.user_sessions | ~120 | 184.0 KB | 48.0 KB | 96.0 KB | 0 | ~30 | ~8M |  |
 | public.calls | ~20 | 168.0 KB | 16.0 KB | 120.0 KB | 0 | ~5.8k | ~20 |  |
@@ -73,7 +73,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.team_conversations | 2 | 112.0 KB | 8.0 KB | 96.0 KB | 0 | ~110 | 0 |  |
 | public.user_devices | ~140 | 112.0 KB | 32.0 KB | 48.0 KB | 0 | 8 | 3 |  |
 | public.agent_stats | ~10 | 104.0 KB | 24.0 KB | 48.0 KB | ~50 | ~30 | ~6k | 2026-12-30 |
-| public.multiplix_dispatches | 0 | 104.0 KB | 8.0 KB | 88.0 KB | 0 | ~20 | ~33.3k |  |
+| public.multiplix_dispatches | 0 | 104.0 KB | 8.0 KB | 88.0 KB | 0 | ~20 | ~33.4k |  |
 | public.profiles | 4 | 104.0 KB | 8.0 KB | 56.0 KB | 3 | ~10.8M | ~9.9M |  |
 | public.campaign_contacts | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | 6 | 0 |  |
 | public.catalog_send_events | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | 9 | ~20 |  |
@@ -107,8 +107,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.agent_presence | 6 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~7.6k | ~1.9k | 2027-01-01 |
 | public.ai_conversation_tags | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 8 | 0 |  |
 | public.catalog_rate_limits | 4 | 64.0 KB | 8.0 KB | 16.0 KB | 0 | 6 | 0 |  |
-| public.csat_surveys | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~20 | ~27.8k |  |
-| public.edge_rate_limits | ~10 | 64.0 KB | 8.0 KB | 16.0 KB | ~50 | ~980 | ~22.6k | 2027-01-01 |
+| public.csat_surveys | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~20 | ~27.9k |  |
+| public.edge_rate_limits | 8 | 64.0 KB | 8.0 KB | 16.0 KB | 1 | ~980 | ~22.6k | 2027-01-01 |
 | public.email_labels | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~20 | 0 |  |
 | public.performance_snapshots | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 6 | 3 |  |
 | public.reconnection_logs | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~10 | 5 |  |
@@ -142,16 +142,16 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.evento_inbox | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~60 | 1 |  |
 | public.external_collaborators | ~20 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~70 | 0 |  |
 | public.external_groups | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~10 | ~20 |  |
-| public.external_project_keys | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~510 | ~30 |  |
+| public.external_project_keys | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~520 | ~30 |  |
 | public.feature_flags | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~30 | ~11k |  |
 | public.geo_blocking_settings | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~190 | 0 |  |
-| public.global_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | ~17.6k |  |
+| public.global_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | ~17.7k |  |
 | public.knowledge_base_articles | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | 3 |  |
 | public.permissions | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~60 | ~290 |  |
 | public.products | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | 0 |  |
 | public.queues | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~720 | 0 |  |
 | public.regras_tarefa | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~30 | 3 |  |
-| public.scheduled_messages | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~14.5k | ~14.4k |  |
+| public.scheduled_messages | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~14.6k | ~14.5k |  |
 | public.scheduled_report_attempts | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 9 | 0 |  |
 | public.sla_configurations | 3 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~2.9M | 0 |  |
 | public.talkx_conversions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~60 | 0 |  |
@@ -160,7 +160,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.user_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 6 | ~90 |  |
 | public.agent_visibility_grants | 0 | 40.0 KB | 0 B | 40.0 KB | 0 | 7 | ~302.6k |  |
 | public.automation_executions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
-| public.automation_tag_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 6 | ~70 |  |
+| public.automation_tag_events | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 6 | ~80 |  |
 | public.blocked_ips | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | ~180 |  |
 | public.contact_protection_policy | 1 | 40.0 KB | 8.0 KB | 32.0 KB | 0 | 6 | 0 |  |
 | public.conversation_snoozes | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 7 | ~100 |  |
@@ -207,7 +207,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.evento_destinos | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~70 | ~20 |  |
 | public.evento_publicacao_falha | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | 3 |  |
 | public.external_projects | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~510 | ~20 |  |
-| public.followup_executions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~980 | 0 |  |
+| public.followup_executions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~990 | 0 |  |
 | public.followup_sequences | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 6 |  |
 | public.gmail_oauth_states | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 3 |  |
 | public.historico_cargas | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 2 | ~40 | ~5.1M |  |
@@ -225,7 +225,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.sales_pipeline_stages | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | 0 |  |
 | public.saved_filters | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 9 | ~10 |  |
 | public.searchbox_budget_alert_cron | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 6 | 0 |  |
-| public.talkx_alerts | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | ~17.3k |  |
+| public.talkx_alerts | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | ~17.4k |  |
 | public.talkx_campaign_segments | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 0 |  |
 | public.talkx_segment_fields | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 8 | 0 |  |
 | public.talkx_segment_versions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 3 |  |
@@ -242,7 +242,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.automations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~7.4k | 3 |  |
 | public.away_message_log | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | 6 | 0 |  |
 | public.away_messages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | ~220 |  |
-| public.business_hours | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~930 |  |
+| public.business_hours | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~940 |  |
 | public.campaign_ab_variants | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 0 |  |
 | public.city_whitelist | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 9 | 0 |  |
 | public.contact_consent_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
@@ -261,7 +261,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.multiplix_audiences | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 2 |  |
 | public.multiplix_voice_grants | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
 | public.number_reputation | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 0 |  |
-| public.outbox_entregas | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~120 | ~28.8k |  |
+| public.outbox_entregas | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~120 | ~28.9k |  |
 | public.playbooks | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 3 |  |
 | public.queue_alert_dismissals | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 9 | 3 |  |
 | public.queue_positions | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~70 | 2 |  |
@@ -315,7 +315,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | idx_ai_usage_logs_job_id | public.ai_usage_logs | 1.4 MB |
 | idx_audit_logs_details_path_ops | public.audit_logs | 200.0 KB |
 | idx_contact_deletion_audit_contact | public.contact_deletion_audit | 80.0 KB |
-| idx_contacts_anonymization_due | public.contacts | 472.0 KB |
+| idx_contacts_anonymization_due | public.contacts | 480.0 KB |
 | idx_contacts_email_trgm | public.contacts | 136.0 KB |
 | idx_contacts_phone_search_digits_trgm | public.contacts | 1.7 MB |
 | idx_contacts_tags_gin | public.contacts | 136.0 KB |
@@ -358,21 +358,21 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| snapshot_reader | ~180 | ~108.8k | 604.47 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| snapshot_reader | ~180 | ~88k | 488.99 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
-| snapshot_reader | ~180 | ~40.7k | 226.17 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| snapshot_reader | ~180 | ~28.2k | 156.67 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
-| snapshot_reader | ~180 | ~25.9k | 144.06 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
-| snapshot_reader | ~180 | ~23.2k | 128.81 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| snapshot_reader | ~180 | ~19.4k | 107.71 | `SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version` |
+| snapshot_reader | ~180 | ~109.2k | 603.58 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| snapshot_reader | ~180 | ~88.5k | 489.15 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
+| snapshot_reader | ~180 | ~41k | 226.60 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| snapshot_reader | ~180 | ~28.4k | 156.72 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
+| snapshot_reader | ~180 | ~26.1k | 144.39 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| snapshot_reader | ~180 | ~23.4k | 129.40 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| snapshot_reader | ~180 | ~19.6k | 108.24 | `SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version` |
 | snapshot_reader | ~180 | ~15.8k | 87.57 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
-| snapshot_reader | ~180 | ~12.7k | 70.54 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
-| snapshot_reader | ~180 | ~12.5k | 69.23 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c` |
-| snapshot_reader | ~180 | ~12.2k | 67.87 | `SELECT table_schema AS schema, table_name AS "table", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.role_table_grants WHERE grantee NOT IN ($2, $3, $4, $5, $6, $7, ` |
-| snapshot_reader | ~180 | ~11.3k | 62.68 | `SELECT n.nspname AS schema, c.relname AS sequence, r.rolname AS grantee, concat_ws($1, CASE WHEN has_sequence_privilege(r.oid, c.oid, $2) THEN $3 END, CASE WHEN has_sequence_privilege(r.oid, c.oid, $4) THEN $5 END, CASE ` |
-| snapshot_reader | ~180 | ~8.3k | 46.00 | `SELECT schemaname AS schema, tablename AS "table", policyname AS name, permissive, roles, cmd, qual AS "using", with_check FROM pg_policies WHERE schemaname NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,` |
-| snapshot_reader | ~180 | ~7.7k | 42.52 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE p.prosecdef AND n.nspname NOT IN ($1, $2, $3, $4, $5, $6` |
-| snapshot_reader | ~180 | ~7.4k | 40.88 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
+| snapshot_reader | ~180 | ~12.8k | 70.56 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
+| snapshot_reader | ~180 | ~12.7k | 70.28 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c` |
+| snapshot_reader | ~180 | ~12.3k | 67.84 | `SELECT table_schema AS schema, table_name AS "table", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.role_table_grants WHERE grantee NOT IN ($2, $3, $4, $5, $6, $7, ` |
+| snapshot_reader | ~180 | ~11.3k | 62.67 | `SELECT n.nspname AS schema, c.relname AS sequence, r.rolname AS grantee, concat_ws($1, CASE WHEN has_sequence_privilege(r.oid, c.oid, $2) THEN $3 END, CASE WHEN has_sequence_privilege(r.oid, c.oid, $4) THEN $5 END, CASE ` |
+| snapshot_reader | ~180 | ~8.3k | 45.99 | `SELECT schemaname AS schema, tablename AS "table", policyname AS name, permissive, roles, cmd, qual AS "using", with_check FROM pg_policies WHERE schemaname NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,` |
+| snapshot_reader | ~180 | ~7.7k | 42.50 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE p.prosecdef AND n.nspname NOT IN ($1, $2, $3, $4, $5, $6` |
+| snapshot_reader | ~180 | ~7.6k | 41.91 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
 
 
 ## Conexões
