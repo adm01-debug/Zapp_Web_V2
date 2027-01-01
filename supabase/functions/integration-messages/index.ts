@@ -28,14 +28,15 @@
  *     outro consumidor e envio inexistente devolvem a MESMA resposta 404.
  *   - o estado vem de `messages.status` (o que o webhook da Evolution ja atualiza); o
  *     gatilho da migration 20270102040000 enfileira o aviso para o dono.
- *   - chave estatica antiga (`ZAPP_INTEGRATION_API_KEY`) continua enviando, mas nao
+ *   - chave estatica antiga (ZAPP_INTEGRATION_API_KEY) continua enviando, mas nao
  *     tem identidade: o pedido fica de auditoria e a consulta responde 403.
  *
- * Autenticacao: `Authorization: Bearer <ZAPP_INTEGRATION_API_KEY>`, comparado em
- * tempo constante. Sem o secret a edge responde 401 - nunca abre por falta de
- * configuracao.
+ * Autenticacao: Authorization Bearer da chave do consumidor ou da chave estatica,
+ * comparadas em tempo constante. Sem o secret a edge responde 401 - nunca abre por
+ * falta de configuracao.
  *
 
+import { createHash, timingSafeEqual } from "node:crypto";
 import { createClient } from "npm:@supabase/supabase-js@2.87.1";
 import { parseOrReject, withContractHeaders } from "../_shared/contract-kit.ts";
 import { getContractVersion } from "../_shared/contracts.ts";
@@ -46,7 +47,7 @@ import {
 import { evoFetch, extractMessageId } from "../_shared/evolution-send.ts";
 import { resolveInstanceToken } from "../_shared/evolution-instance-token.ts";
 import { handleCors, jsonResponse, requireEnv } from "../_shared/validation.ts";
-import { timingSafeStringEqual } from "../_shared/cron-secret-auth.ts";
+
 
 /** Codigos estaveis do contrato - o cliente mapeia codigo -> acao. */
 export type IntegrationErrorCode =
@@ -115,7 +116,7 @@ export interface EdgeDeps {
   evolutionKey: string | null;
   integrationKey: string | null;
   /** Chaves por consumidor (`external_project_keys`, hash sha256). Ausente = chave estatica antiga. */
-  projectKeys?: () => Promise<ProjectKeyRow[]>;
+  projectKeys?: ProjectKeyRow[];
   defaultInstance: string | null;
   instanceTokenOverride?: string | null;
   now?: () => Date;
@@ -279,51 +280,34 @@ export interface Consumidor {
  * Identidade do consumidor pela chave enviada (Bearer). A chave e guardada em
  * sha256; a comparacao e em tempo constante. Nao reconhecida = `null`.
  */
-async function sha256Hex(valor: string): Promise<string> {
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(valor));
-  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+/** Chave do consumidor conferida em sha256, em tempo constante. */
+function mesmaChave(row: ProjectKeyRow, recebida: string): boolean {
+  const enviada = createHash("sha256").update(recebida, "utf8").digest();
+  const guardada = Buffer.from(row.api_key_hash.toLowerCase(), "hex");
+  if (guardada.length !== enviada.length) return false;
+  return timingSafeEqual(enviada, guardada);
 }
 
-export async function identificarConsumidor(
+export function identificarConsumidor(
   recebida: string,
   deps: EdgeDeps,
-): Promise<Consumidor | null> {
-  let chaves: ProjectKeyRow[] = [];
-  if (deps.projectKeys) {
-    try {
-      chaves = await deps.projectKeys();
-    } catch {
-      chaves = [];
-    }
-  }
-  const hash = await sha256Hex(recebida);
-  for (const row of chaves) {
-    if (timingSafeStringEqual(hash, row.api_key_hash.toLowerCase())) {
-      return { project: row.project };
-    }
-  }
+): Consumidor | null {
   if (deps.integrationKey && sameSecret(recebida, deps.integrationKey)) {
+    // chave estatica de sempre: envia, mas nao tem identidade por consumidor
     return { project: null };
   }
-  return null;
+  const achado = deps.projectKeys?.find((row) => mesmaChave(row, recebida));
+  return achado ? { project: achado.project } : null;
 }
 
-async function lerProjectKeys(client: EdgeClient): Promise<ProjectKeyRow[]> {
-  const c = client as unknown as {
-    from: (t: string) => {
-      select: (c: string) => {
-        eq: (k: string, v: unknown) => PromiseLike<{ data: unknown; error: unknown }>;
-      };
-    };
-  };
-  const { data, error } = await c.from("external_project_keys")
-    .select("project,api_key_hash").eq("active", true);
-  if (error || !Array.isArray(data)) return [];
+/** Linhas de `external_project_keys` que a edge aceita (project + hash sha256 valido). */
+export function chavesDeConsumidor(rows: unknown): ProjectKeyRow[] {
+  if (!Array.isArray(rows)) return [];
   const saida: ProjectKeyRow[] = [];
-  for (const r of data as Record<string, unknown>[]) {
-    const project = typeof r.project === "string" ? r.project.trim() : "";
+  for (const r of rows as Record<string, unknown>[]) {
+    const project = typeof r.project === "string" ? r.project.trim().toLowerCase() : "";
     const hash = typeof r.api_key_hash === "string" ? r.api_key_hash.trim() : "";
-    if (project && /^[0-9a-f]{64}$/i.test(hash)) {
+    if (/^[a-z0-9][a-z0-9_-]{1,39}$/.test(project) && /^[0-9a-f]{64}$/i.test(hash)) {
       saida.push({ project, api_key_hash: hash });
     }
   }
@@ -679,7 +663,7 @@ export async function handleIntegrationMessagesRequest(
 
   const received = bearerFrom(req);
   if (!received) return fail("unauthorized", 401, req);
-  const consumidor = await identificarConsumidor(received, deps);
+  const consumidor = identificarConsumidor(received, deps);
   if (!consumidor) return fail("unauthorized", 401, req);
 
   const path = new URL(req.url).pathname.replace(/\/+$/, "");
@@ -717,19 +701,9 @@ export function depsFromEnv(_req: Request): EdgeDeps {
     evolutionUrl: Deno.env.get("EVOLUTION_API_URL") ?? null,
     evolutionKey: Deno.env.get("EVOLUTION_API_KEY") ?? null,
     integrationKey: Deno.env.get("ZAPP_INTEGRATION_API_KEY") ?? null,
-    projectKeys: () => {
-      const agora = Date.now();
-      if (chavesCache && chavesCache.expiraEm > agora) return Promise.resolve(chavesCache.chaves);
-      return lerProjectKeys(client).then((chaves) => {
-        chavesCache = { expiraEm: agora + 60_000, chaves };
-        return chaves;
-      });
-    },
     defaultInstance: Deno.env.get("EVOLUTION_INSTANCE_NAME") ?? null,
   };
 }
-
-let chavesCache: { expiraEm: number; chaves: ProjectKeyRow[] } | null = null;
 
 if (import.meta.main) {
   Deno.serve(async (req) => {
