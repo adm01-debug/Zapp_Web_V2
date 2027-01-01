@@ -18,6 +18,7 @@ import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { calendarDayKey, parseDayKey } from '@/lib/localDay';
 import { isSafeHttpUrl, isSafeExternalHref } from '@/lib/urlSafety';
+import { copiarDadoDeContato } from '@/lib/contactOutput';
 import type {
   Contact360RFM, Contact360Customer, Contact360Company,
   Contact360Contact, Contact360Interaction, Contact360Stakeholder,
@@ -291,14 +292,14 @@ export function ContactChannels({ phones, emails }: { phones: Contact360Data['co
   return (
     <div className="space-y-1 text-xs">
       {phones?.map((p, i) => (
-        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void navigator.clipboard.writeText(p.numero_e164 || p.numero); toast.success('Copiado!'); }}>
+        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void copiarDadoDeContato(p.numero_e164 || p.numero, { kind: 'telefone' }); }}>
           <Phone className="w-3 h-3" /><span>{p.numero_e164 || p.numero}</span>
           {p.is_whatsapp && <Badge variant="outline" className="text-[9px] py-0 px-1">WA</Badge>}
           {p.is_primary && <Badge variant="outline" className="text-[9px] py-0 px-1 bg-primary/10">P</Badge>}
         </div>
       ))}
       {emails?.map((e, i) => (
-        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void navigator.clipboard.writeText(e.email); toast.success('Copiado!'); }}>
+        <div key={i} className="flex items-center gap-1.5 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" onClick={() => { void copiarDadoDeContato(e.email, { kind: 'email' }); }}>
           <Mail className="w-3 h-3" /><span className="truncate">{e.email}</span>
           {e.is_primary && <Badge variant="outline" className="text-[9px] py-0 px-1 bg-primary/10">P</Badge>}
         </div>

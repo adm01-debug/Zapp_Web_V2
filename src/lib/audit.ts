@@ -23,7 +23,8 @@ export type AuditAction =
   | 'searchbox_selected'
   | 'location_sent'
   | 'screen_protection_changed'
-  | 'unauthorized_access';
+  | 'unauthorized_access'
+  | 'contact_data_copied';
 
 interface AuditLogParams {
   action: AuditAction;
