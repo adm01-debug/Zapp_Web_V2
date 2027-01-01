@@ -65798,9 +65798,13 @@
             {
               "file": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.run_automations",
@@ -67303,9 +67307,13 @@
             {
               "file": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.run_automations"
@@ -67938,9 +67946,13 @@
             {
               "file": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.run_automation_tag_events",
@@ -83988,9 +84000,13 @@
             {
               "file": "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.run_automation_tag_events",

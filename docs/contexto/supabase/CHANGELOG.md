@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 10:12 UTC
+
+- **functions** alterado (4): `public.automation_trigger_matches(p_trigger_type text, p_trigger_config jsonb, p_content text, p_contact_id uuid, p_connection_id uuid, p_at timestamp with time zone)`, `public.close_conversation_atomic(p_contact_id uuid, p_client_request_id uuid, p_close_reason text, p_outcome text, p_classification text, p_notes text)`, `public.contact_conversation_key(p_contact_id uuid, p_depois_de timestamp with time zone)`, `public.run_automations(p_event text, p_contact_id uuid, p_content text, p_event_key text, p_connection_id uuid, p_agent_id uuid, p_desde timestamp with time zone)`
+
 ## 2027-01-01 07:13 UTC
 
 - **functions** alterado (4): `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`
