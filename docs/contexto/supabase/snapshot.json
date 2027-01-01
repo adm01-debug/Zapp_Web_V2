@@ -73251,7 +73251,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 94,
+          "code_total_files": 95,
           "cron": [],
           "db": [
             "public.archive_talkx_template",
@@ -73933,7 +73933,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 42,
+          "code_total_files": 43,
           "cron": [],
           "db": [
             "public.can_delete_contacts",
@@ -76317,7 +76317,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 488,
+          "code_total_files": 489,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -76668,7 +76668,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 77,
+          "code_total_files": 78,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",

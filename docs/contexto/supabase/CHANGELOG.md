@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 07:13 UTC
+
+- **functions** alterado (4): `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`
+
 ## 2027-01-01 02:17 UTC
 
 - **colunas** adicionado (24): `public.automation_executions.idempotentes`, `public.automation_tag_events.contact_id`, `public.automation_tag_events.created_at`, `public.automation_tag_events.error`, `public.automation_tag_events.id`, `public.automation_tag_events.processed_at`, `public.automation_tag_events.requested_by`, `public.automation_tag_events.tag`, `public.historico_complementos.arquivo_sha256`, `public.historico_complementos.carga_id`, `public.historico_complementos.citada_autor`, `public.historico_complementos.citada_id`, `public.historico_complementos.citada_texto`, `public.historico_complementos.fonte`, `public.historico_complementos.mensagem_id`, `public.historico_complementos.metodo`, `public.historico_complementos.nome_arquivo`, `public.historico_complementos.texto_recuperado`, `public.historico_reacoes.carga_id`, `public.historico_reacoes.da_equipe`, `public.historico_reacoes.emoji`, `public.historico_reacoes.fonte`, `public.historico_reacoes.mensagem_id`, `public.historico_reacoes.reagiu_em`
