@@ -4,7 +4,7 @@
 
 SET lock_timeout = '3s';
 
-CREATE TABLE public.historico_ajustes (
+CREATE TABLE IF NOT EXISTS public.historico_ajustes (  -- o desfazer preserva a tabela quando há ajustes
   mensagem_id uuid PRIMARY KEY REFERENCES public.mensagens_historico(id) ON DELETE RESTRICT,
   oculta boolean NOT NULL DEFAULT false,
   apagada boolean NOT NULL DEFAULT false,         -- o autor apagou no WhatsApp

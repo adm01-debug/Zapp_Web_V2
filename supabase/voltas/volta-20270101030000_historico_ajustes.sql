@@ -1,4 +1,5 @@
--- Desfaz a 20270101030000: as funções voltam à forma anterior e os ajustes saem. As mensagens ocultas voltam a aparecer.
+-- Desfaz a 20270101030000: as funções voltam à forma anterior e deixam de ler os ajustes.
+-- A tabela só sai se estiver vazia; com ajustes gravados ela fica, e reaplicar a migration volta a usá-los.
 BEGIN;
 CREATE OR REPLACE FUNCTION public.historico_da_conversa(p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL,
   p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50)
@@ -165,5 +166,14 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $
     WHERE a.caminho = p_caminho AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid())
       ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);
 $function$;
-DROP TABLE public.historico_ajustes;
+DO $$
+BEGIN
+  LOCK TABLE public.historico_ajustes IN ACCESS EXCLUSIVE MODE;
+  IF NOT EXISTS (SELECT 1 FROM public.historico_ajustes) THEN
+    DROP TABLE public.historico_ajustes;
+  ELSE
+    RAISE NOTICE 'historico_ajustes mantida: tem ajustes gravados';
+  END IF;
+END
+$$;
 COMMIT;
