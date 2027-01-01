@@ -14,6 +14,8 @@ interface HistoricoBubbleProps {
   message: Message;
   mostrarNome: boolean;
   contactName?: string;
+  /** Quem é o lado de cá na citação e na reação; em outro WhatsApp, o titular. */
+  ladoDeCa?: string;
   searchQuery?: string;
   destacada?: boolean;
   registerRef: (el: HTMLDivElement | null) => void;
@@ -40,7 +42,7 @@ function Midia({ message, isSent }: { message: Message; isSent: boolean }) {
 }
 
 /** Mensagem do histórico (WhaTicket, Poli, ZappWeb ou Evolution): só leitura, sem responder, reagir ou encaminhar. */
-export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery, destacada, registerRef }: HistoricoBubbleProps) {
+export function HistoricoBubble({ message, mostrarNome, contactName, ladoDeCa = 'Equipe', searchQuery, destacada, registerRef }: HistoricoBubbleProps) {
   const h = message.historico;
   if (!h) return null;
   const isSent = message.sender === 'agent';
@@ -66,7 +68,7 @@ export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery
           )}
           {h.citada && (
             <div data-testid="historico-citada" className="mb-1 border-l-2 border-primary/50 bg-background/50 px-2 py-1 text-xs text-muted-foreground">
-              <span className="block font-semibold">{h.citada.daEquipe ? 'Equipe' : contactName || 'Contato'}</span>
+              <span className="block font-semibold">{h.citada.daEquipe ? ladoDeCa : contactName || 'Contato'}</span>
               <span className="line-clamp-3 whitespace-pre-wrap break-words">{h.citada.texto}</span>
             </div>
           )}
@@ -95,7 +97,7 @@ export function HistoricoBubble({ message, mostrarNome, contactName, searchQuery
         {h.reacoes.length > 0 && (
           <div data-testid="historico-reacoes" className={cn('flex gap-1 px-2', isSent && 'justify-end')}>
             {h.reacoes.map((r) => (
-              <span key={String(r.daEquipe)} title={r.daEquipe ? 'Reação da equipe' : 'Reação do contato'} className="rounded-full border border-border/60 bg-background px-1.5 text-sm">
+              <span key={String(r.daEquipe)} title={r.daEquipe ? (ladoDeCa === 'Equipe' ? 'Reação da equipe' : `Reação de ${ladoDeCa}`) : 'Reação do contato'} className="rounded-full border border-border/60 bg-background px-1.5 text-sm">
                 {r.emoji}
               </span>
             ))}

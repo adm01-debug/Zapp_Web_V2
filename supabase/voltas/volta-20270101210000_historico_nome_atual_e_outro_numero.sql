@@ -104,6 +104,47 @@ BEGIN
 END;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.historico_sem_contato()
+RETURNS TABLE (id uuid, nome text, telefone text, grupo boolean, motivo text, mensagens bigint, ultima timestamptz)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $function$
+#variable_conflict use_column
+BEGIN
+  IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN
+    RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501';
+  END IF;
+  RETURN QUERY
+  SELECT h.id, h.nome, h.telefone, h.grupo, h.motivo, r.n, r.ultima
+  FROM public.historico_conversas h
+  CROSS JOIN LATERAL (SELECT count(*) AS n, max(m.criada_em) AS ultima FROM public.mensagens_historico m WHERE m.conversa_id = h.id
+    AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta)) r
+  WHERE h.contact_id IS NULL AND r.n > 0
+  ORDER BY r.ultima DESC NULLS LAST, h.id;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.historico_arquivos_do_contato(p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_id uuid DEFAULT NULL,
+  p_limite integer DEFAULT 60)
+RETURNS TABLE (id uuid, criada_em timestamptz, autor text, atendente_nome text, tipo text, conteudo text, arquivo_caminho text,
+  arquivo_mimetype text, arquivo_bytes bigint)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $function$
+#variable_conflict use_column
+BEGIN
+  IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN
+    RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501';
+  END IF;
+  RETURN QUERY
+  SELECT m.id, m.criada_em, m.autor, m.atendente_nome, m.tipo, m.conteudo, a.caminho, a.mimetype, a.bytes
+  FROM public.historico_conversas h
+  JOIN public.mensagens_historico m ON m.conversa_id = h.id
+  JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256
+  WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta)
+    AND (p_antes_de IS NULL OR (m.criada_em, m.id) < (p_antes_de, coalesce(p_antes_id, '00000000-0000-0000-0000-000000000000'::uuid)))
+  ORDER BY m.criada_em DESC, m.id DESC
+  LIMIT least(greatest(coalesce(p_limite, 60), 1), 200);
+END;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.historico_pode_abrir_arquivo(p_caminho text) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public', 'pg_temp' AS $function$
   SELECT EXISTS (
@@ -117,7 +158,7 @@ $function$;
 DROP FUNCTION IF EXISTS public.historico_outro_numero_lista();
 DROP FUNCTION IF EXISTS public.historico_outro_numero_conversa(uuid, timestamptz, integer, uuid, integer);
 DROP FUNCTION IF EXISTS public.historico_nome_atual(text);
-DROP FUNCTION IF EXISTS public.historico_assinatura_atual(text);
+DROP FUNCTION IF EXISTS public.historico_assinatura_atual(text, boolean);
 DO $$
 BEGIN
   LOCK TABLE public.historico_outro_numero IN ACCESS EXCLUSIVE MODE;

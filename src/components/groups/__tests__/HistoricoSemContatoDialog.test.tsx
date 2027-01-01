@@ -53,13 +53,15 @@ describe('histórico do WhaTicket sem contato', () => {
   it('outro WhatsApp usa só as funções dele e diz de quem é', async () => {
     rpc.mockImplementation((nome: string) => Promise.resolve({
       error: null,
-      data: nome === 'historico_outro_numero_lista' ? [{ ...conversas[0], motivo: 'Titular Teste' }] : [{ ...linha(0), autor: 'atendente', atendente_nome: 'Titular Teste' }],
+      data: nome === 'historico_outro_numero_lista' ? [{ ...conversas[0], motivo: 'Titular Teste' }] : [{ ...linha(0), autor: 'atendente', atendente_nome: 'Titular Teste', dados: { complemento: { citada_texto: 'fala citada', citada_autor: 'atendente', reacoes: [{ emoji: '👍', equipe: true }] } } }],
     }));
     abrir('outro-numero');
     expect(await screen.findByText('Histórico de outro WhatsApp')).toBeInTheDocument();
     fireEvent.click(await screen.findByText('Grupo Teste'));
     expect(await screen.findByText('WhatsApp de Titular Teste. Não é o da empresa.')).toBeInTheDocument();
-    expect(screen.getByText('Titular Teste')).toBeInTheDocument();
+    expect(screen.getAllByText('Titular Teste')).toHaveLength(2); // na mensagem e na citação
+    expect(screen.getByTitle('Reação de Titular Teste')).toBeInTheDocument();
+    expect(screen.queryByText('Equipe')).not.toBeInTheDocument();
     expect(new Set(rpc.mock.calls.map(([nome]) => nome))).toEqual(new Set(['historico_outro_numero_lista', 'historico_outro_numero_conversa']));
   });
 

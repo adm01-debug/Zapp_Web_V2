@@ -39,7 +39,7 @@ function Conversa({ conversa, lista }: { conversa: ConversaSemContato; lista: Li
           {(i === 0 || !isSameDay(m.timestamp, mensagens[i - 1].timestamp)) && (
             <p className="py-1 text-center text-xs text-muted-foreground">{formatDateSeparator(m.timestamp)}</p>
           )}
-          <HistoricoBubble message={m} mostrarNome contactName={conversa.grupo ? 'Participante do grupo' : titulo(conversa)} registerRef={semRef} />
+          <HistoricoBubble message={m} mostrarNome contactName={conversa.grupo ? 'Participante do grupo' : titulo(conversa)} ladoDeCa={lista === 'outro-numero' ? conversa.motivo ?? undefined : undefined} registerRef={semRef} />
         </Fragment>
       ))}
     </div>
