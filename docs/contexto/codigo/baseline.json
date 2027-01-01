@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "103514759f7113824057f871972072e05140668a",
+  "commit": "b130c4bf7930c5b14c8c896128bd028c263d8faa",
   "branch": "main",
-  "data_commit": "2026-12-31T22:35:30-03:00",
+  "data_commit": "2027-01-01T03:00:05-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "b130c4bf",
+    "data": "2027-01-01",
+    "assunto": "fix(test): SearchboxUsagePanel fixa o relógio em dez/2026 (virada do ano) (#4753)"
+   },
    {
     "sha": "10351475",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "d93a745a",
     "data": "2026-12-29",
     "assunto": "fix(ia): transcrição que falha sai da ordem, e alerta de caixa muda volta a sair (#4695)"
-   },
-   {
-    "sha": "d5237f82",
-    "data": "2026-12-29",
-    "assunto": "chore(ci): vigia aceita o ramo em dia desligado até 15/01/2027 (#4696)"
    }
   ],
-  "arquivos_mudados_7d": 880,
+  "arquivos_mudados_7d": 874,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -254,10 +254,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/pendencias/e2e-telefonia-no-ci-t86.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/pendencias/importar-csv-xlsx-txt-e-exportar-x183.md",
     "mudancas": 5
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/pendencias/a-cones-de-categoria-nas-abas-tarefas-notas-crm--z02.md",
     "mudancas": 4
+   },
+   {
+    "arquivo": "docs/pendencias/anexos-no-contexto-da-ana-lise-ia139.md",
+    "mudancas": 4
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 15822,
   "arquivos_codigo": 5862,
-  "linhas_codigo": 1073474,
+  "linhas_codigo": 1073480,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -820,7 +820,7 @@
   },
   "src/pages": {
    "arquivos": 104,
-   "linhas": 15791
+   "linhas": 15797
   },
   "src/providers": {
    "arquivos": 10,

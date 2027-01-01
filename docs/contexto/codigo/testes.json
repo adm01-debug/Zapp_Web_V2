@@ -25115,7 +25115,7 @@
   {
    "arquivo": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 112,
    "testa": [
     "src/hooks/system/useSearchboxUsage.ts",
     "src/pages/admin-telemetria/SearchboxUsagePanel.tsx"

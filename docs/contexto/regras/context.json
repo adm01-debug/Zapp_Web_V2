@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "103514759f7113824057f871972072e05140668a",
+  "sha": "b130c4bf7930c5b14c8c896128bd028c263d8faa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2027-01-01 01:38 UTC",
+  "generated_at": "2027-01-01 06:01 UTC",
   "files_total": 15686,
   "code_files": 9081,
-  "code_lines": 1369060
+  "code_lines": 1369066
  },
  "version": "1.3.2",
- "facts_hash": "70fb99fc767cae31",
+ "facts_hash": "26e78ccc0066bf4d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -96401,7 +96401,7 @@
   {
    "module": "src/pages",
    "files": 104,
-   "lines": 15791,
+   "lines": 15797,
    "tables": [
     "app_settings",
     "audit_logs",
@@ -461025,7 +461025,7 @@
   },
   "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx": {
    "path": "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
-   "lines": 106,
+   "lines": 112,
    "is_test": true,
    "temporal": [
     "const d = new Date(Date.now() - offset * 24 * 60 * 60 * 1000);"
@@ -501858,10 +501858,19 @@
   }
  },
  "git": {
-  "sha": "103514759f7113824057f871972072e05140668a",
+  "sha": "b130c4bf7930c5b14c8c896128bd028c263d8faa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "b130c4bf",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(test): SearchboxUsagePanel fixa o relógio em dez/2026 (virada do ano) (#4753)",
+    "files": [
+     "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx"
+    ]
+   },
    {
     "sha": "10351475",
     "date": "2026-12-31",
@@ -502467,21 +502476,6 @@
      "src/lib/janelaDeManutencao.ts",
      "src/lib/storageSignedUrlBatch.ts"
     ]
-   },
-   {
-    "sha": "be399679",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(pagamentos,agentes,talkx): resgata links de pagamento, envios dos agentes e rascunho de campanha (#4683)",
-    "files": [
-     "src/components/payments/PaymentLinksView.tsx",
-     "src/components/payments/__tests__/PaymentLinksView.test.tsx",
-     "src/components/talkx/__tests__/talkxCampaignDraft.test.ts",
-     "src/components/talkx/talkxCampaignDraft.ts",
-     "src/hooks/agents/useAgentPendingCounts.ts",
-     "src/hooks/agents/useAgentRecentSends.ts",
-     "src/hooks/payments/usePaymentLinks.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -502500,6 +502494,10 @@
    [
     "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     3
+   ],
+   [
+    "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
+    2
    ],
    [
     "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
@@ -502559,10 +502557,6 @@
    ],
    [
     "scripts/whaticket/carregar.py",
-    2
-   ],
-   [
-    "src/components/inbox/AudioMessagePlayer.tsx",
     2
    ]
   ]
