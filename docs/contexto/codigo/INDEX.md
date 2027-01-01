@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `07b3f695352c963a0a6625afaa4567af7cfacd3b` (2027-01-01T03:51:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `28efc369b1e45c70128c5a5c99e7bde7a6353433` (2027-01-01T06:58:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (5179), Markdown (4085), SQL (3249), JSON (1947), JavaScript (555), Shell (277), Python (132), YAML (46)
+- linguagens: TypeScript (5179), Markdown (4085), SQL (3251), JSON (1947), JavaScript (555), Shell (277), Python (132), YAML (46)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 15824 |
+| arquivos_total | 15826 |
 | arquivos_codigo | 5862 |
 | linhas_codigo | 1073497 |
 | rotas | 21 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 635 |
 | edge_functions | 102 |
 | tabelas | 287 |
-| migrations | 1332 |
+| migrations | 1333 |
 | cron_jobs | 57 |
 | testes | 3231 |
 | workflows | 26 |
@@ -443,8 +443,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ai-context/cenarios.mjs:102, scripts/ci/edge-coverage-authz.unit.mjs:398, scripts/ci/inventario-banco.unit.mjs:147
 
 ## Grafo de código (graphify)
-- 107631 nós · 185571 arestas · 9346 comunidades · grafo do commit `07b3f695`
-- comunidades maiores: Communities (9183 total, 3627 thin omitted) (5538), TalkXSuppression.tsx (1673), vitest (1564), lucide-react (1369), react (1317), @tanstack/react-query (918), useTeamChatPanel.ts (747), validation.ts (720), ref_node_fs (711), ExternalProductManagement.tsx (587), DashboardView.tsx (568), ref_https (547)
+- 107645 nós · 185583 arestas · 9472 comunidades · grafo do commit `28efc369`
+- comunidades maiores: Communities (9183 total, 3627 thin omitted) (5539), react (1627), TalkXSuppression.tsx (1438), lucide-react (1379), utils.ts (1115), cn (927), vitest (876), ref_node_fs (698), validation.ts (677), DashboardView.tsx (593), ref_https (569), e2e-isolated-runtime.unit.mjs (406)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/auth/useAuth.tsx), jsonResponse() (supabase/functions/_shared/validation.ts), errorResponse() (supabase/functions/_shared/validation.ts), handleCors() (supabase/functions/_shared/validation.ts), fail() (scripts/e2e-isolated/network-proof-policy.mjs), Logger (supabase/functions/_shared/validation.ts), fmtInt() (src/components/talkx/kit/format.ts), validationErrorResponse() (supabase/functions/_shared/schemas.ts), requireEnv() (supabase/functions/_shared/validation.ts), useUserRole() (src/hooks/system/useUserRole.ts), .from() (supabase/functions/_shared/evolution-types.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -591,6 +591,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `28efc369` fix: automacao encerra conversa com motivo valido (close_conversation) (#4749)
 - 2027-01-01 `07b3f695` feat(historico): ajusta o que aparece no histórico (#4755)
 - 2027-01-01 `4089c521` fix(edge): copilot-tick importa zod pelo npm e solta o lock do esm.sh (#4756)
 - 2027-01-01 `b130c4bf` fix(test): SearchboxUsagePanel fixa o relógio em dez/2026 (virada do ano) (#4753)
@@ -605,7 +606,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `fe2c78a1` docs(audits): devolve o caminho original da auditoria de módulos órfãos (#4726)
 - 2026-12-31 `533eba83` fix(atendimento): acompanhamento e pesquisa comecam quando a pessoa encerra, e a etiqueta dispara a automacao certa (#47
 - 2026-12-31 `fc0a5a98` feat(grupos): histórico do WhaTicket sem contato ganha tela (#4721)
-- 2026-12-31 `466b2f03` fix(docs): traz o resíduo de oito branches e registra a auditoria de branches de 31/12 (#4722)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

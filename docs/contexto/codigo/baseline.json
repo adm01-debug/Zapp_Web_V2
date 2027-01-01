@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "07b3f695352c963a0a6625afaa4567af7cfacd3b",
+  "commit": "28efc369b1e45c70128c5a5c99e7bde7a6353433",
   "branch": "main",
-  "data_commit": "2027-01-01T03:51:55-03:00",
+  "data_commit": "2027-01-01T06:58:40-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "28efc369",
+    "data": "2027-01-01",
+    "assunto": "fix: automacao encerra conversa com motivo valido (close_conversation) (#4749)"
+   },
    {
     "sha": "07b3f695",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "762e03c0",
     "data": "2026-12-29",
     "assunto": "feat(inbox): bloqueio de contato no menu da mensagem (acao orfa do resgate) (#4689)"
-   },
-   {
-    "sha": "51ead1b3",
-    "data": "2026-12-29",
-    "assunto": "chore(ci): resgata guard de outline de foco, limpeza do E2E sem service role e contrato de edge órfã (#4687)"
    }
   ],
-  "arquivos_mudados_7d": 876,
+  "arquivos_mudados_7d": 852,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15824,
+  "arquivos_total": 15826,
   "arquivos_codigo": 5862,
   "linhas_codigo": 1073497,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 635,
   "edge_functions": 102,
   "tabelas": 287,
-  "migrations": 1332,
+  "migrations": 1333,
   "cron_jobs": 57,
   "testes": 3231,
   "workflows": 26,

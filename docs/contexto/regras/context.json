@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "07b3f695352c963a0a6625afaa4567af7cfacd3b",
+  "sha": "28efc369b1e45c70128c5a5c99e7bde7a6353433",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2027-01-01 06:53 UTC",
-  "files_total": 15688,
-  "code_files": 9083,
-  "code_lines": 1369466
+  "generated_at": "2027-01-01 09:59 UTC",
+  "files_total": 15690,
+  "code_files": 9085,
+  "code_lines": 1369982
  },
  "version": "1.3.2",
- "facts_hash": "96e13e664aac6b9c",
+ "facts_hash": "977679a790bf755b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3249,
+   ".sql": 3251,
    ".tsx": 2785,
    ".ts": 2389,
    ".mjs": 527,
@@ -45631,6 +45631,34 @@
     ],
     "tables": []
    },
+   "run_automations": {
+    "args": "p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid, p_desde timestamp …",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_automation record; v_action jsonb; v_applied text[] := '{}'; v_skipped text[] := '{}'; v_execution_id uuid; v_message_id uuid; v_matched text; v_keywords text[]; v_total integer := 0; v_idem integer; v_motivos_validos constant text[] := ARRAY[ 'resolved', 'no_response', 'transferred', 'spam', 'duplicate', 'self_resolved', 'other', 'inactivity' ]; v_motivo text; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'run_automations: acesso restrito ao service_role' USING ERRCODE = '42501'; END IF; IF p_event IS NULL OR p_contact_id IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'p_event e p_contact_id sao obrigatorios'); END IF; FOR v_automation IN …",
+    "raises": [
+     "run_automations: acesso restrito ao service_role"
+    ],
+    "tables": [
+     "automation_executions",
+     "automations",
+     "contacts",
+     "conversation_events",
+     "jsonb_array_elements_text",
+     "messages",
+     "notifications",
+     "profiles",
+     "unnest",
+     "user_roles",
+     "v_execution_id",
+     "v_keywords",
+     "v_matched",
+     "v_message_id"
+    ]
+   },
    "historico_sem_contato": {
     "args": "",
     "returns": "TABLE (id uuid, nome text, telefone text, grupo boolean, motivo text, mensagens bigint, ultima timestamptz)",
@@ -45887,17 +45915,6 @@
     "tables": []
    },
    "resume_instance": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "run_automations": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -59821,6 +59838,7 @@
    "supabase/migrations/20261230200000_historico_whaticket.sql",
    "supabase/migrations/20261231120000_historico_sem_contato.sql",
    "supabase/migrations/20261231233000_historico_outras_fontes.sql",
+   "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
    "supabase/migrations/20270101030000_historico_ajustes.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -59923,6 +59941,7 @@
    "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
    "supabase/voltas/volta-20261231120000_historico_sem_contato.sql",
    "supabase/voltas/volta-20261231233000_historico_outras_fontes.sql",
+   "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
    "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -79742,6 +79761,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "historico_ajustes",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -81426,6 +81461,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
    }
   ],
   "raises": [
@@ -87405,11 +87456,6 @@
     "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
    },
    {
-    "function": "run_automations",
-    "msg": "run_automations: acesso restrito ao service_role",
-    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
-   },
-   {
     "function": "lgpd_purge_por_prazo",
     "msg": "service_role_required",
     "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
@@ -87418,6 +87464,11 @@
     "function": "lgpd_purge_por_prazo",
     "msg": "invalid_lgpd_purge_limit",
     "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "run_automations",
+    "msg": "run_automations: acesso restrito ao service_role",
+    "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
    },
    {
     "function": "historico_da_conversa",
@@ -97350,8 +97401,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1332,
-   "lines": 147439,
+   "files": 1333,
+   "lines": 147714,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -97568,8 +97619,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 4,
-   "lines": 461,
+   "files": 5,
+   "lines": 702,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -97579,6 +97630,7 @@
     "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
     "supabase/voltas/volta-20261231120000_historico_sem_contato.sql",
     "supabase/voltas/volta-20261231233000_historico_outras_fontes.sql",
+    "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
     "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
    ]
   },
@@ -295882,6 +295934,34 @@
     ],
     "tables": []
    },
+   "run_automations": {
+    "args": "p_event text, p_contact_id uuid, p_content text DEFAULT NULL::text, p_event_key text DEFAULT NULL::text, p_connection_id uuid DEFAULT NULL::uuid, p_agent_id uuid DEFAULT NULL::uuid, p_desde timestamp …",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_automation record; v_action jsonb; v_applied text[] := '{}'; v_skipped text[] := '{}'; v_execution_id uuid; v_message_id uuid; v_matched text; v_keywords text[]; v_total integer := 0; v_idem integer; v_motivos_validos constant text[] := ARRAY[ 'resolved', 'no_response', 'transferred', 'spam', 'duplicate', 'self_resolved', 'other', 'inactivity' ]; v_motivo text; BEGIN IF COALESCE(auth.role(), '') <> 'service_role' THEN RAISE EXCEPTION 'run_automations: acesso restrito ao service_role' USING ERRCODE = '42501'; END IF; IF p_event IS NULL OR p_contact_id IS NULL THEN RETURN jsonb_build_object('ok', false, 'error', 'p_event e p_contact_id sao obrigatorios'); END IF; FOR v_automation IN …",
+    "raises": [
+     "run_automations: acesso restrito ao service_role"
+    ],
+    "tables": [
+     "automation_executions",
+     "automations",
+     "contacts",
+     "conversation_events",
+     "jsonb_array_elements_text",
+     "messages",
+     "notifications",
+     "profiles",
+     "unnest",
+     "user_roles",
+     "v_execution_id",
+     "v_keywords",
+     "v_matched",
+     "v_message_id"
+    ]
+   },
    "historico_sem_contato": {
     "args": "",
     "returns": "TABLE (id uuid, nome text, telefone text, grupo boolean, motivo text, mensagens bigint, ultima timestamptz)",
@@ -296138,17 +296218,6 @@
     "tables": []
    },
    "resume_instance": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "run_automations": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -302255,11 +302324,6 @@
     "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
    },
    {
-    "function": "run_automations",
-    "msg": "run_automations: acesso restrito ao service_role",
-    "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
-   },
-   {
     "function": "lgpd_purge_por_prazo",
     "msg": "service_role_required",
     "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
@@ -302268,6 +302332,11 @@
     "function": "lgpd_purge_por_prazo",
     "msg": "invalid_lgpd_purge_limit",
     "src": "supabase/voltas/volta-20261230200000_historico_whaticket.sql"
+   },
+   {
+    "function": "run_automations",
+    "msg": "run_automations: acesso restrito ao service_role",
+    "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
    },
    {
     "function": "historico_da_conversa",
@@ -312337,6 +312406,7 @@
    "supabase/migrations/20261229130000_automacao_uma_vez_por_conversa.sql",
    "supabase/migrations/20261230200000_historico_whaticket.sql",
    "supabase/migrations/20261231233000_historico_outras_fontes.sql",
+   "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
    "supabase/migrations/20270101030000_historico_ajustes.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -312424,6 +312494,7 @@
    "supabase/volta/20261229113000_acompanhamento_pesquisa_e_automacao_por_etiqueta.volta.sql",
    "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql",
    "supabase/voltas/volta-20261230200000_historico_whaticket.sql",
+   "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
    "tests/contracts/admin-cron-jobs-rpc.contract.test.ts",
    "tests/contracts/ai-generate.contract.test.ts",
    "tests/contracts/ai-image-input.contract.test.ts",
@@ -312827,6 +312898,7 @@
    "revoke_auth_sessions",
    "rpc_queue_goal_metrics",
    "run_automation_time_inactive",
+   "run_automations",
    "run_copilot_retention",
    "run_crm_sync_outbox_cleanup",
    "run_followup_sequences",
@@ -332596,6 +332668,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "historico_ajustes",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -334280,6 +334368,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/volta/20261229130000_automacao_uma_vez_por_conversa.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_automations",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
    }
   ],
   "guards": [
@@ -497880,6 +497984,11 @@
    "lines": 132,
    "uses_service_role": true
   },
+  "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql": {
+   "path": "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+   "lines": 275,
+   "uses_service_role": true
+  },
   "supabase/migrations/20270101030000_historico_ajustes.sql": {
    "path": "supabase/migrations/20270101030000_historico_ajustes.sql",
    "lines": 203,
@@ -498809,6 +498918,11 @@
   "supabase/voltas/volta-20261231233000_historico_outras_fontes.sql": {
    "path": "supabase/voltas/volta-20261231233000_historico_outras_fontes.sql",
    "lines": 72
+  },
+  "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql": {
+   "path": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
+   "lines": 241,
+   "uses_service_role": true
   },
   "supabase/voltas/volta-20270101030000_historico_ajustes.sql": {
    "path": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
@@ -502106,10 +502220,20 @@
   }
  },
  "git": {
-  "sha": "07b3f695352c963a0a6625afaa4567af7cfacd3b",
+  "sha": "28efc369b1e45c70128c5a5c99e7bde7a6353433",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "28efc369",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: automacao encerra conversa com motivo valido (close_conversation) (#4749)",
+    "files": [
+     "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+     "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
+    ]
+   },
    {
     "sha": "07b3f695",
     "date": "2027-01-01",
@@ -502694,25 +502818,6 @@
      "scripts/db-audit/whatsapp-media-select-scope.test.sh",
      "supabase/migrations/20261227060000_envio_aceita_anexo_de_nome_comum.sql"
     ]
-   },
-   {
-    "sha": "d931d237",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(team-chat,telemetria): menções ao usuário logado e consumo do Search Box na tela (#4686)",
-    "files": [
-     "docs/DB-INVENTORY.md",
-     "src/components/team-chat/TeamConversationList.tsx",
-     "src/components/team-chat/TeamMentionsDialog.tsx",
-     "src/components/team-chat/__tests__/TeamMentionsDialog.test.tsx",
-     "src/hooks/system/useSearchboxUsage.ts",
-     "src/hooks/team-chat/README.md",
-     "src/hooks/team-chat/queryKeys.ts",
-     "src/hooks/team-chat/useTeamMentions.ts",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/admin-telemetria/SearchboxUsagePanel.tsx",
-     "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -502742,10 +502847,6 @@
    ],
    [
     "supabase/functions/_shared/copilot-tick.ts",
-    2
-   ],
-   [
-    "src/pages/admin-telemetria/__tests__/SearchboxUsagePanel.test.tsx",
     2
    ],
    [
@@ -502789,8 +502890,12 @@
     2
    ],
    [
-    "src/hooks/team-chat/README.md",
-    2
+    "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
+    1
+   ],
+   [
+    "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
+    1
    ],
    [
     "supabase/migrations/20270101030000_historico_ajustes.sql",
