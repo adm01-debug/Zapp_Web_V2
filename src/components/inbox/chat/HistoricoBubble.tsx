@@ -41,7 +41,7 @@ function Midia({ message, isSent }: { message: Message; isSent: boolean }) {
   }
 }
 
-/** Mensagem do histórico (WhaTicket, Poli, ZappWeb ou Evolution): só leitura, sem responder, reagir ou encaminhar. */
+/** Mensagem do histórico (WhaTicket, Poli, ZappWeb, Evolution ou Bitrix24): só leitura, sem responder, reagir ou encaminhar. */
 export function HistoricoBubble({ message, mostrarNome, contactName, ladoDeCa = 'Equipe', searchQuery, destacada, registerRef }: HistoricoBubbleProps) {
   const h = message.historico;
   if (!h) return null;

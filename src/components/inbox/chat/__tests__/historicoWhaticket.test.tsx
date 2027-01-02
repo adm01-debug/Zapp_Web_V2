@@ -163,6 +163,11 @@ describe('o que veio de outras fontes', () => {
     expect(screen.getByTitle('Reação do contato')).toHaveTextContent('👍');
   });
 
+  it('mostra Bitrix24 como origem da conversa que só ele guardou', () => {
+    abrir({ dados: { fonte: 'bitrix' } });
+    expect(screen.getByText('Histórico Bitrix24')).toBeInTheDocument();
+  });
+
   it('diz de qual sistema veio e avisa quando só restou o endereço do arquivo', () => {
     abrir({ tipo: 'image', conteudo: '[Imagem]', aviso: 'Arquivo não disponível: a Poli guardou só o endereço, e ele foi apagado', dados: { fonte: 'poli' } });
     expect(screen.getByText('Histórico Poli')).toBeInTheDocument();
