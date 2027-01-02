@@ -1,6 +1,6 @@
 # IA-084 — Melhorar busca textual
 
-- **Estado**: NÃO IMPLEMENTADO
+- **Estado**: IMPLEMENTADO (conferido em 31/12/2026)
 - **Em andamento**: PR #3887 (trata deste item; conferir o estado antes de refazer)
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
@@ -18,6 +18,9 @@ Melhorar busca textual.
 - **Existe hoje** (evidência da auditoria): search_knowledge_base inalterada
 - **Falta**: Ajuste + conjunto de consultas (reverificado 10/12/2026 — `search_knowledge_base` nunca mudou de lógica. A única melhoria (PR #3486/IA-089) foi feita FORA da RPC, só em `chatbot-l1`, não cobre siglas/SKU com hífen e não é compartilhada com `ai-suggest-reply`/`automation-suggest-reply` (mesmo bug reproduzido nos dois). `knowledge_base_articles` tem 0 linhas em produção hoje. Decisão de arquitetura: consolidar o pré-processamento de busca num lugar compartilhado (ligado a IA-081, pendência separada).)
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+- **Conferido em 31/12/2026**: `_shared/kb-search.ts` está na `main` e é usado por `chatbot-l1`, `ai-suggest-reply` e
+  `automation-suggest-reply`. A base de conhecimento segue sem artigos em produção.
 
 ## Camadas afetadas
 

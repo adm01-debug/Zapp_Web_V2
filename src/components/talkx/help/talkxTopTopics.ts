@@ -29,11 +29,6 @@ export async function fetchTalkXTopTopics(days: number): Promise<TalkXHelpTopTop
   return data ?? [];
 }
 
-/** Chave unica do ranking: a tela e o bloco de "mais vistos" leem o mesmo cache. */
-export function talkXTopTopicsQueryKey(days: number) {
-  return ['talkx-help-top-topics', days] as const;
-}
-
 /** Janela do ranking da Ajuda (etapa X191). */
 export const TALKX_TOP_TOPICS_DAYS = 90;
 

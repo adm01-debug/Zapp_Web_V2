@@ -1,6 +1,6 @@
 # CT-061 — Conversar com um toque
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (conferido em 31/12/2026)
 - **Em andamento**: PR #3949 (trata deste item; conferir o estado antes de refazer)
 - **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
@@ -24,6 +24,9 @@ Conversar com um toque.
   Ponto cego do card: **zero teste** cobria o toque na ficha ? adicionado `ContactDetailPanel.ct061.test.tsx`
   provando que um clique dispara `onOpenChat` com o id do contato. Nada a reimplementar.
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+- **Conferido em 31/12/2026**: "Conversar" está no card, na lista, na tabela e na ficha, com o teste
+  `ContactDetailPanel.ct061.test.tsx`.
 
 ## Camadas afetadas
 

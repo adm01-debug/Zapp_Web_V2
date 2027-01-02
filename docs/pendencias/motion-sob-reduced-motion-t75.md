@@ -1,6 +1,6 @@
 # T75 — Motion sob reduced-motion
 
-- **Estado**: PARCIAL
+- **Estado**: IMPLEMENTADO (conferido em 31/12/2026)
 - **Em andamento**: PR #3940 (trata deste item; conferir o estado antes de refazer)
 - **Estado**: IMPLEMENTADO
 - **Prioridade**: P3
@@ -19,6 +19,8 @@ Motion sob reduced-motion.
 - **Existe hoje** (evidência da auditoria): CallResultCell.tsx:29 usa motion-safe:animate-pulse; ActiveCallPanel.tsx:59 AnimatePresence; CallDialog.tsx:232 whileTap scale 0.9; nenhum useReducedMotion em src/components/calls
 - **Falta**: ~~Aplicar regras de motion e reduced-motion~~ ? fechado em 13/12/2026 (ver "Entrega")
 - **Verificação byte-a-byte**: conferência no código e no banco a fazer na Fase 2, antes de tocar no item (protocolo anti-regressão §7).
+
+- **Conferido em 31/12/2026**: os seis componentes de chamada com animação usam `useReducedMotion`.
 
 ## Camadas afetadas
 

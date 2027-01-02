@@ -1,6 +1,12 @@
 # IA-124 — Transcrição automática controlada
 
-- **Estado**: ENTREGUE — IMPLEMENTADO (Dedupe) · BLOQUEADO (credencial dos provedores)
+- **Estado**: IMPLEMENTADO (31/12/2026 — funcionando em produção com DeepSeek)
+
+> **Medição de 31/12/2026** (produção, só leitura): de 22/12 a 30/12, 233 de 233 áudios de
+> clientes foram transcritos (`ai_usage_logs`, `provider=deepseek`, `status=success`). O bloqueio
+> por credencial descrito abaixo é histórico. Restam cerca de 5.840 áudios antigos (4.805 `failed`
+> e 1.035 `unavailable`), recuperáveis por `ai-transcribe-audio/retomada.ts`, que está desligada:
+> depende da flag `ia.transcricao.retomada` e de decisão do dono, por ter custo (teto de US$ 4).
 - **Prioridade**: P2
 - **Anexo**: 02 · **Seção**: 3.1 Plano IA 200 etapas — itens pendentes
 
@@ -66,7 +72,7 @@ O que mudou em relação à medição de 07/12:
   `evolution-webhook-messages.ts:1637-1640` (`processing` + `.or(transcription_status.is.null,in.(pending,failed))`)
   e o teto `servicePerMinute` em `_shared/ai-auth.ts`.
 
-## Pendente para o dono
+## Pendente para o dono (situação de 13/12/2026; superada pela medição de 31/12)
 
 1. Trocar `ELEVENLABS_API_KEY` e `OPENROUTER_API_KEY` nos secrets das Edge Functions (painel do Supabase).
    Sem isso nenhuma transcrição funciona, por nenhum dos dois provedores.
