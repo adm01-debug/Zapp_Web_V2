@@ -16,7 +16,8 @@ eq() { if [ "$1" = "$2" ]; then pass "$3 ($2)"; else fail "$3 (esperado $2, veio
 cleanup() { docker rm -f -v "$container_name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
-docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=postgres postgres:17 >/dev/null
+postgres_image="${E332_TEST_POSTGRES_IMAGE:-${POSTGRES_TEST_IMAGE:-postgres:17}}"
+docker run --rm -d --name "$container_name" -e POSTGRES_PASSWORD=postgres "$postgres_image" >/dev/null
 for _ in $(seq 1 60); do
   docker exec "$container_name" pg_isready -U postgres -d postgres >/dev/null 2>&1 && break
   sleep 1

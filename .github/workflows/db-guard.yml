@@ -1790,6 +1790,16 @@ jobs:
           SKIP_DOCKER_SHIM: "1"
         run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/search_path_pg_temp_is_admin_get_own_gmail.test.sh
 
+      # E332: recibo de envio externo (entrega, leitura, falha, consulta e varredura
+      # de pendentes). Inicia container proprio e cria as roles anon/authenticated/
+      # service_role — as roles sao globais ao cluster, entao o docker-shim do E47
+      # colidiria com as do shim. A imagem e fixada por digest via env var.
+      - name: Provar recibo de envio externo (E332)
+        env:
+          E332_TEST_POSTGRES_IMAGE: ${{ env.POSTGRES_TEST_IMAGE }}
+          SKIP_DOCKER_SHIM: "1"
+        run: bash scripts/db-audit/retry-disposable-postgres-test.sh bash scripts/db-audit/e332-retorno-envio-externo.test.sh
+
       # Estes contratos mantêm containers próprios ou exercitam o shim/harness.
       # SKIP_DOCKER_SHIM garante PostgreSQL real e isolado por teste, sem tocar
       # no serviço compartilhado do job. A imagem usada pelo tag é fixada por digest.

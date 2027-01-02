@@ -268,48 +268,7 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
           console.warn(`Multiplix item delivery acknowledged: ${key.id}`);
         }
 
-        // E332: o recibo de entrega tambem resolve o ENVIO EXTERNO do mesmo id — a
-        // mensagem que outro sistema mandou pelo canal do Zapp. RPC propria e
-        // idempotente: sem envio externo com esse provider_message_id devolve false e
-        // o caminho normal do Zapp segue sem nada mudar.
-        const { data: externoDelivered, error: externoDeliveredErr } = await supabase.rpc('external_message_record_receipt', {
-          p_provider_message_id: key.id,
-          p_connection_id: connection.id,
-          p_event: 'delivered',
-        });
-        if (externoDeliveredErr) {
-          console.error(`External send delivery acknowledgement failed for ${key.id}: ${externoDeliveredErr.message}`);
-        } else if (externoDelivered === true) {
-          console.warn(`External send delivery acknowledged: ${key.id}`);
-        }
-      } else if (newStatus === 'failed' && receiptIsOurs && connection?.id) {
-        // E332: falha de envio do canal externo tambem e estado do consumidor. Antes
-        // deste ramo um ERROR do provedor nao avisava ninguem (nem o Talk X, nem o
-        // envio externo): o consumidor ficava esperando para sempre.
-        const { data: externoFailed, error: externoFailedErr } = await supabase.rpc('external_message_record_receipt', {
-          p_provider_message_id: key.id,
-          p_connection_id: connection.id,
-          p_event: 'failed',
-        });
-        if (externoFailedErr) {
-          console.error(`External send failure acknowledgement failed for ${key.id}: ${externoFailedErr.message}`);
-        } else if (externoFailed === true) {
-          console.warn(`External send failure acknowledged: ${key.id}`);
-        }
       } else if (newStatus === 'read' && receiptIsOurs && connection?.id) {
-        // E332: o recibo tambem resolve o ENVIO EXTERNO do mesmo id — mensagem que
-        // outro sistema mandou pelo canal do Zapp. RPC propria e idempotente:
-        // sem envio externo com esse provider_message_id devolve false e nada muda.
-        const { data: externoRead, error: externoReadErr } = await supabase.rpc('external_message_record_receipt', {
-          p_provider_message_id: key.id,
-          p_connection_id: connection.id,
-          p_event: 'read',
-        });
-        if (externoReadErr) {
-          console.error(`External send read acknowledgement failed for ${key.id}: ${externoReadErr.message}`);
-        } else if (externoRead === true) {
-          console.warn(`External send read acknowledged: ${key.id}`);
-        }
         // F58: o READ resolve o ITEM da fila do Multiplix — um READ do provedor nunca marcava
         // read_at no ITEM do Multiplix. Mesmo encadeamento do delivered, com o evento
         // explicito; a RPC so eleva (item ja em 'read' devolve false, sem rebaixar).
@@ -322,6 +281,25 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
           console.error(`Multiplix item read acknowledgement failed for ${key.id}: ${itemReadError.message}`);
         } else if (itemReadRecorded === true) {
           console.warn(`Multiplix item read acknowledged: ${key.id}`);
+        }
+      }
+      // E332: o recibo do provedor resolve o ENVIO EXTERNO do mesmo id — a mensagem
+      // que outro sistema mandou pelo canal do Zapp. Roda para delivered/read apenas
+      // quando o recibo e NOSSO; failed roda sempre (um ERROR do provedor pode chegar
+      // sem linha em messages e sem fromMe, e a RPC so casa envio externo existente).
+      // A conexao que identifica o envio externo e a INSTANCIA da Evolution (string),
+      // nao o uuid de whatsapp_connections.id.
+      if ((newStatus === 'delivered' || newStatus === 'read') && receiptIsOurs || newStatus === 'failed') {
+        const externoEvent = newStatus === 'delivered' ? 'delivered' : newStatus === 'read' ? 'read' : 'failed';
+        const { data: externo, error: externoErr } = await supabase.rpc('external_message_record_receipt', {
+          p_provider_message_id: key.id,
+          p_connection_id: instance,
+          p_event: externoEvent,
+        });
+        if (externoErr) {
+          console.error(`External send ${externoEvent} acknowledgement failed for ${key.id}: ${externoErr.message}`);
+        } else if (externo === true) {
+          console.warn(`External send ${externoEvent} acknowledged: ${key.id}`);
         }
       } else if (receiptIsOurs) {
         // Recibo de mensagem NOSSA que o frontend ainda nao estampou com
