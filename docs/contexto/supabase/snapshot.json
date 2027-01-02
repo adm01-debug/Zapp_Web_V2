@@ -51756,7 +51756,7 @@
           "origem"
         ],
         "deferrable": false,
-        "definition": "CHECK (origem = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text]))",
+        "definition": "CHECK (origem = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text, 'bitrix'::text]))",
         "name": "historico_cargas_origem_check",
         "on_delete": null,
         "on_update": null,
@@ -51884,7 +51884,7 @@
           "fonte"
         ],
         "deferrable": false,
-        "definition": "CHECK (fonte = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text]))",
+        "definition": "CHECK (fonte = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text, 'bitrix'::text]))",
         "name": "historico_complementos_fonte_check",
         "on_delete": null,
         "on_update": null,
@@ -119049,6 +119049,12 @@
         "statements": 1,
         "statements_sha": "d4f2a1d8e12424dd",
         "version": "20270101230000"
+      },
+      {
+        "name": "historico_fonte_bitrix",
+        "statements": 5,
+        "statements_sha": "7843c5fb7401b934",
+        "version": "20270102010000"
       }
     ],
     "policies": [

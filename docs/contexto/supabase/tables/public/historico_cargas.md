@@ -30,7 +30,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| historico_cargas_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text]))` |  |  | sim |
+| historico_cargas_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text, 'bitrix'::text]))` |  |  | sim |
 | historico_cargas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

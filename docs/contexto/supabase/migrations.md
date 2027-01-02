@@ -1340,3 +1340,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270101030000 | [historico_ajustes](migrations/20270101030000_historico_ajustes.sql) | 15 |
 | 20270101210000 | [historico_nome_atual_e_outro_numero](migrations/20270101210000_historico_nome_atual_e_outro_numero.sql) | 30 |
 | 20270101230000 | [historico_abrir_arquivo_rapido](migrations/20270101230000_historico_abrir_arquivo_rapido.sql) | 1 |
+| 20270102010000 | [historico_fonte_bitrix](migrations/20270102010000_historico_fonte_bitrix.sql) | 5 |

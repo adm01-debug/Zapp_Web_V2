@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 11:10 UTC
+
+- **constraints** alterado (2): `public.historico_cargas.historico_cargas_origem_check`, `public.historico_complementos.historico_complementos_fonte_check`
+- **migrations** adicionado (1): `20270102010000_historico_fonte_bitrix`
+
 ## 2027-01-02 02:15 UTC
 
 - **functions** alterado (3): `public.historico_pode_abrir_arquivo(p_caminho text)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`

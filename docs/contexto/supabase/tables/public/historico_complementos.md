@@ -39,7 +39,7 @@
 | historico_complementos_check | CHECK | `CHECK (citada_id IS NULL OR citada_id <> mensagem_id)` |  |  | sim |
 | historico_complementos_check1 | CHECK | `CHECK (num_nonnulls(citada_id, citada_texto, nome_arquivo, texto_recuperado, arquivo_sha256) > 0)` |  |  | sim |
 | historico_complementos_citada_autor_check | CHECK | `CHECK (citada_autor = ANY (ARRAY['cliente'::text, 'atendente'::text]))` |  |  | sim |
-| historico_complementos_fonte_check | CHECK | `CHECK (fonte = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text]))` |  |  | sim |
+| historico_complementos_fonte_check | CHECK | `CHECK (fonte = ANY (ARRAY['whaticket'::text, 'poli'::text, 'zappweb'::text, 'evolution'::text, 'bitrix'::text]))` |  |  | sim |
 | historico_complementos_mensagem_id_fkey | FOREIGN KEY | `FOREIGN KEY (mensagem_id) REFERENCES mensagens_historico(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | historico_complementos_pkey | PRIMARY KEY | `PRIMARY KEY (mensagem_id)` |  |  | sim |
 
