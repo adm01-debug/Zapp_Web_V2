@@ -32,6 +32,7 @@ import { useIsUnsupported } from '@/hooks/evolution/useUnsupportedActions';
 import { consumirBroadcastPendente, lerBroadcastPendente } from '@/lib/broadcastPendente';
 import { useUserRole } from '@/hooks/system/useUserRole';
 import { HistoricoSemContatoDialog } from './HistoricoSemContatoDialog';
+import type { ListaDoHistorico } from '@/hooks/groups/useHistoricoSemContato';
 
 export function GroupsView() {
   // Lido do link externo antes dos outros estados: define a seleção inicial dos
@@ -49,7 +50,7 @@ export function GroupsView() {
   const [broadcastMessage, setBroadcastMessage] = useState(() => pedidoDoLink?.texto ?? '');
   const [isSending, setIsSending] = useState(false);
   const [isJoinOpen, setIsJoinOpen] = useState(false);
-  const [historicoAberto, setHistoricoAberto] = useState(false);
+  const [historicoAberto, setHistoricoAberto] = useState<ListaDoHistorico | null>(null);
   const { isAdmin, isSupervisor } = useUserRole();
   const [ephemeralGroup, setEphemeralGroup] = useState<{ instanceName: string; groupJid: string; groupName: string } | null>(null);
   // A Evolution GO não tem mensagens temporárias: depois do primeiro aviso o item some.
@@ -114,7 +115,7 @@ export function GroupsView() {
 
   return (
     <MotionConfig reducedMotion="user">
-    {historicoAberto && <HistoricoSemContatoDialog open onOpenChange={setHistoricoAberto} />}
+    {historicoAberto && <HistoricoSemContatoDialog open lista={historicoAberto} onOpenChange={() => setHistoricoAberto(null)} />}
     <div className="space-y-4 sm:space-y-6 relative bg-background w-full min-w-0">
       {!reduzido && <AuroraBorealis />}
       {!reduzido && <FloatingParticles />}
@@ -131,7 +132,10 @@ export function GroupsView() {
               </Button>
             )}
             {(isAdmin || isSupervisor) && (
-              <Button variant="outline" onClick={() => setHistoricoAberto(true)}>Histórico do WhaTicket</Button>
+              <Button variant="outline" onClick={() => setHistoricoAberto('outro-numero')}>Histórico de outro WhatsApp</Button>
+            )}
+            {(isAdmin || isSupervisor) && (
+              <Button variant="outline" onClick={() => setHistoricoAberto('sem-contato')}>Histórico do WhaTicket</Button>
             )}
             <Button variant="outline" onClick={() => setIsJoinOpen(true)}>
               <LogIn className="w-4 h-4 mr-2" />Entrar por convite
