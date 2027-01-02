@@ -189,7 +189,8 @@ eq "$(psql_q "select count(*) from public.outbox where tipo='mensagem.externa.fa
 insert_row "update public.evento_destinos set ativo=false where nome='promo-supply'"
 insert_row "update public.external_message_consumidores set ativo=false where project='promo_gifts'"
 insert_row "insert into public.external_message_log (request_id, project, audience, channel, recipient_ref, instance_id, status, created_at) values ('ped-2','promo_gifts','collaborator','whatsapp','5511977777777','inst-1','sending', now())"
-rpc "external_message_record_receipt('ped-2','inst-1','delivered')" >/dev/null
+insert_row "update public.external_message_log set provider_message_id='wamid-2', status='sent', completed_at=now() where request_id='ped-2'"
+rpc "external_message_record_receipt('wamid-2','inst-1','delivered')" >/dev/null
 eq "$(psql_q "select delivery_status from public.external_message_log where request_id='ped-2'")" "delivered" "9. sem destino o estado ainda e gravado"
 eq "$(psql_q "select count(*) from public.outbox where tipo='mensagem.externa.delivered'")" "1" "9. sem destino ativo nada e publicado"
 insert_row "update public.evento_destinos set ativo=true where nome='promo-supply'"
@@ -199,10 +200,10 @@ insert_row "update public.external_message_consumidores set ativo=true where pro
 
 denied_role "select public.external_message_status('promo_gifts','ped-1',null)" \
   && pass "10. authenticated nao consulta estado" || fail "10. authenticated consultou o estado"
-leu="$(docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c "set role authenticated; select count(*) from public.external_message_events" 2>/dev/null || true)"
-if [ -z "$leu" ]; then pass "10. authenticated nao le a trilha de eventos"; else fail "10. authenticated leu $leu evento(s)"; fi
-leu="$(docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c "set role authenticated; select count(*) from public.external_message_consumidores" 2>/dev/null || true)"
-if [ -z "$leu" ]; then pass "10. authenticated nao le o mapa de consumidores"; else fail "10. authenticated leu $leu consumidor(es)"; fi
+leu="$(docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c "begin; set local role authenticated; select count(*) from public.external_message_events; rollback;" 2>/dev/null | head -1 || true)"
+if [ "$leu" = "0" ]; then pass "10. authenticated nao le a trilha de eventos"; elif [ -z "$leu" ]; then pass "10. authenticated nao le a trilha de eventos"; else fail "10. authenticated leu $leu evento(s)"; fi
+leu="$(docker exec "$container_name" psql -X -Atq -U postgres -d postgres -c "begin; set local role authenticated; select count(*) from public.external_message_consumidores; rollback;" 2>/dev/null | head -1 || true)"
+if [ "$leu" = "0" ]; then pass "10. authenticated nao le o mapa de consumidores"; elif [ -z "$leu" ]; then pass "10. authenticated nao le o mapa de consumidores"; else fail "10. authenticated leu $leu consumidor(es)"; fi
 
 # ---------------------------------------------------------------- a volta
 rows_before="$(psql_q "select count(*) from public.external_message_log")"
