@@ -67,7 +67,7 @@ export function ProfessionalSection({ index, status, data, contact, enrichedData
             />
             <SidebarRow
               icon={<Mail />} label="E-mail" field="email"
-              value={email} copyable href={email ? `mailto:${email}` : null}
+              value={email} copyable contactId={contact.id} href={email ? `mailto:${email}` : null}
               local={fallbackMode && email !== null} onAdd={fallbackMode ? add : undefined}
               valueNode={email ? (
                 <span className="flex items-center gap-1 min-w-0">
@@ -87,7 +87,7 @@ export function ProfessionalSection({ index, status, data, contact, enrichedData
             />
             <SidebarRow
               icon={<Building2 />} label="Empresa" field="company"
-              value={empresaNome} copyable
+              value={empresaNome} copyable contactId={contact.id}
               local={fallbackMode && empresaNome !== null} onAdd={fallbackMode ? add : undefined}
               valueNode={empresaNome ? (
                 <span className="flex items-center gap-1.5 min-w-0">
@@ -98,13 +98,13 @@ export function ProfessionalSection({ index, status, data, contact, enrichedData
             />
             <SidebarRow
               icon={<Users />} label="Departamento" field="department"
-              value={departamento} copyable
+              value={departamento} copyable contactId={contact.id}
               // Sem `onAdd`: `EditContactDialog` não tem campo de departamento.
               local={fallbackMode && departamento !== null}
             />
             <SidebarRow
               icon={<BadgeCheck />} label="Cargo" field="job_title"
-              value={cargo} copyable
+              value={cargo} copyable contactId={contact.id}
               local={fallbackMode && cargo !== null} onAdd={fallbackMode ? add : undefined}
             />
           </div>

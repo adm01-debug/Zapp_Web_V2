@@ -1,9 +1,9 @@
 import { type ReactNode } from 'react';
 import { Copy, ExternalLink, Info } from 'lucide-react';
-import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { isSafeHttpUrl } from '@/lib/urlSafety';
+import { copiarDadoDeContato, type ContactOutputKind } from '@/lib/contactOutput';
 import { cn } from '@/lib/utils';
 
 interface SidebarRowProps {
@@ -23,15 +23,17 @@ interface SidebarRowProps {
   local?: boolean;
   /** vazio + onAdd ⇒ valor vira link "Adicionar" (abre o editor) */
   onAdd?: () => void;
+  /** contato dono do dado (coluna `contacts.id`), para a trilha da cópia */
+  contactId?: string | null;
 }
 
-async function copyToClipboard(text: string, label: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast.success(`${label} copiado!`);
-  } catch {
-    toast.error(`Não foi possível copiar ${label.toLowerCase()}`);
-  }
+/** Campo do sidebar → tipo de dado de contato registrado na trilha. */
+function kindDoCampo(field: string): ContactOutputKind {
+  if (field === 'email') return 'email';
+  if (field === 'company' || field === 'empresa') return 'empresa';
+  if (field === 'department' || field === 'departamento') return 'departamento';
+  if (field === 'job_title' || field === 'cargo') return 'cargo';
+  return 'contato';
 }
 
 /** `mailto:` é montado pelo próprio Zapp a partir do campo e-mail — seguro. */
@@ -46,7 +48,7 @@ function isSafeHref(href: string | null | undefined): href is string {
  * truncado (title com o completo) e até 2 ações à direita (copiar +
  * external). Vazio mostra "—" sem botão — nunca inventa dado.
  */
-export function SidebarRow({ icon, label, field, value, valueNode, copyable, copyValue, href, local, onAdd }: SidebarRowProps) {
+export function SidebarRow({ icon, label, field, value, valueNode, copyable, copyValue, href, local, onAdd, contactId }: SidebarRowProps) {
   const text = value?.trim() ? value : null;
   const hasValue = text !== null || (valueNode !== undefined && valueNode !== null);
   const copy = copyable ? (copyValue ?? text) : null;
@@ -78,7 +80,7 @@ export function SidebarRow({ icon, label, field, value, valueNode, copyable, cop
       </span>
       <span className="flex items-center">
         {canCopy && (
-          <Button variant="ghost" size="icon" className="w-6 h-6 text-muted-foreground hover:text-foreground" aria-label={`Copiar ${label}`} onClick={() => copyToClipboard(copy, label)}>
+          <Button variant="ghost" size="icon" className="w-6 h-6 text-muted-foreground hover:text-foreground" aria-label={`Copiar ${label}`} onClick={() => { void copiarDadoDeContato(copy, { kind: kindDoCampo(field), contatoId: contactId }); }}>
             <Copy className="w-3.5 h-3.5" />
           </Button>
         )}

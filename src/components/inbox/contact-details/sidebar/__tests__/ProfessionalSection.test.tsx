@@ -1,14 +1,27 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import { Accordion } from '@/components/ui/accordion';
 import { ProfessionalSection } from '../ProfessionalSection';
 import type { ConversationContact as Contact } from '@/types/chat';
 import type { ContactSidebarData } from '@/types/contactSidebar';
 
 const writeText = vi.fn().mockResolvedValue(undefined);
+const policyRpc = vi.fn();
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { rpc: (...a: unknown[]) => policyRpc(...a) },
+}));
+vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 beforeEach(() => {
   writeText.mockClear();
+  policyRpc.mockClear();
+  policyRpc.mockImplementation((fn: string) => {
+    if (fn === 'get_my_protection_policy') {
+      return Promise.resolve({ data: [{ bloquear_copia: false, bloquear_impressao: true, marca_dagua: true, mascarar_contato: true, limite_fichas_hora: 100, origem: 'padrao' }], error: null });
+    }
+    return Promise.resolve({ error: null });
+  });
   Object.assign(navigator, { clipboard: { writeText } });
 });
 
@@ -125,13 +138,29 @@ describe('ProfessionalSection (etapas 52–60)', () => {
     expect(screen.queryByTestId('sidebar-section-subtitle')).not.toBeInTheDocument();
   });
 
-  it('e-mail: rótulo "E-mail" e cópia mantida', () => {
+  it('e-mail: rótulo "E-mail" e cópia mantida', async () => {
     renderSection();
     const row = screen.getByTestId('sidebar-row-email');
     expect(within(row).getByText('E-mail')).toBeInTheDocument();
     expect(within(row).queryByText('E-mail corporativo')).not.toBeInTheDocument();
     fireEvent.click(within(row).getByRole('button', { name: 'Copiar E-mail' }));
-    expect(writeText).toHaveBeenCalledWith('joao@empresa.com');
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('joao@empresa.com'));
+    await waitFor(() => expect(policyRpc).toHaveBeenCalledWith('log_audit_event', expect.objectContaining({ p_action: 'contact_data_copied', p_entity_id: 'contact-1', p_details: { kind: 'email' } })));
+  });
+
+  it('e-mail: política bloqueada não copia e não grava trilha', async () => {
+    policyRpc.mockImplementation((fn: string) => {
+      if (fn === 'get_my_protection_policy') {
+        return Promise.resolve({ data: [{ bloquear_copia: true, bloquear_impressao: true, marca_dagua: true, mascarar_contato: true, limite_fichas_hora: 100, origem: 'global' }], error: null });
+      }
+      return Promise.resolve({ error: null });
+    });
+    renderSection();
+    const row = screen.getByTestId('sidebar-row-email');
+    fireEvent.click(within(row).getByRole('button', { name: 'Copiar E-mail' }));
+    await waitFor(() => expect(policyRpc).toHaveBeenCalledWith('get_my_protection_policy'));
+    expect(writeText).not.toHaveBeenCalled();
+    expect(policyRpc).not.toHaveBeenCalledWith('log_audit_event', expect.anything());
   });
 
   it('loading mostra skeletons', () => {
