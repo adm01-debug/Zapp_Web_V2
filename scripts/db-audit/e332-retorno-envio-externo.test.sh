@@ -4,8 +4,8 @@
 # toca (stubs das tabelas existentes) e roda os casos da ordem. A volta e reaplicacao no fim.
 set -euo pipefail
 here="$(cd "$(dirname "$0")/../.." && pwd)"
-mig="$here/supabase/migrations/20270101190000_E332_retorno_envio_externo.sql"
-volta="$here/supabase/voltas/volta-20270101190000_E332_retorno_envio_externo.sql"
+mig="$here/supabase/migrations/20270101190000_e332_retorno_envio_externo.sql"
+volta="$here/supabase/voltas/volta-20270101190000_e332_retorno_envio_externo.sql"
 container_name="zapp-e332-$$"
 passed=0
 failed=0

@@ -1,4 +1,4 @@
--- 20270101190000_E332_retorno_envio_externo
+-- 20270101190000_e332_retorno_envio_externo
 -- E332 — devolver ENTREGA, LEITURA e FALHA das mensagens enviadas por outros
 -- sistemas (consumidores do canal externo do Zapp).
 --
@@ -42,7 +42,7 @@
 -- Nao toca: `messages`, `talkx_*`, `multiplix_*`, o kit de eventos, as edges de
 -- envio (`external-send-message`, `integration-messages`). Nenhum dado apagado.
 --
--- rollback: supabase/voltas/volta-20270101190000_E332_retorno_envio_externo.sql
+-- rollback: supabase/voltas/volta-20270101190000_e332_retorno_envio_externo.sql
 
 -- ─────────────────────────────────────────────────────────────────────────────
 -- 1) Estado observado da entrega
