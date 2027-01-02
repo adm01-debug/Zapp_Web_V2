@@ -50,6 +50,7 @@ function fakeSupabase(
   rpcRetorno: Record<string, unknown> = {},
   mensagens: MensagemFake[] = [],
   contatoId: string | null = null,
+  rpcErros: Record<string, { message: string }> = {},
 ): SupabaseFake {
   const updates: UpdateRegistrado[] = [];
   const upserts: Record<string, unknown>[] = [];
@@ -113,6 +114,8 @@ function fakeSupabase(
     from: (t: string) => novaQuery(t),
     rpc: async (nome: string, args: Record<string, unknown>) => {
       chamadas.push({ nome, args });
+      const erro = rpcErros[nome];
+      if (erro !== undefined) return { data: null, error: erro };
       return { data: rpcRetorno[nome] ?? false, error: null };
     },
     updates,
@@ -369,4 +372,152 @@ Deno.test("GO-RECEIPT: recibo da mensagem DO CONTATO segue inbound e nao chama o
   assertEquals(escrita?.payload.status, "delivered", "o recibo inbound continua atualizando a linha do contato");
   assertEquals(chamadas.filter((c) => c.nome === "record_multiplix_recipient_delivered").length, 0);
   assertEquals(chamadas.filter((c) => c.nome === "record_multiplix_item_delivered").length, 0);
+});
+
+// ---------------------------------------------------------------------------
+// E332 — o retorno do WhatsApp (entregue / lido / falhou) tambem resolve o
+// ENVIO EXTERNO do mesmo provider_message_id. A RPC propria e idempotente:
+// mensagem normal do Zapp nao muda de comportamento e um erro na RPC do envio
+// externo nunca derruba os recibos do Zapp.
+// ---------------------------------------------------------------------------
+
+const OUTBOUND: MensagemFake = {
+  id: "msg-1",
+  status: "sent",
+  external_id: "3EB0EXTERNO",
+  sender: "agent",
+  whatsapp_connection_id: "conn-1",
+};
+
+function externo(c: Chamada[]): Chamada[] {
+  return c.filter((x) => x.nome === "external_message_record_receipt");
+}
+
+Deno.test("E332: delivered do provedor chama external_message_record_receipt com p_event=delivered", async () => {
+  const chamadas: Chamada[] = [];
+  const traduzido = translateGoPayload(goReceipt("delivered", "3EB0EXTERNO"));
+
+  await handleMessagesUpdate(
+    fakeSupabase(chamadas, { external_message_record_receipt: true }, [OUTBOUND]),
+    INSTANCE,
+    traduzido.data,
+    {},
+  );
+
+  const ext = externo(chamadas);
+  assertEquals(ext.length, 1);
+  assertEquals(ext[0].args, {
+    p_provider_message_id: "3EB0EXTERNO",
+    p_connection_id: INSTANCE,
+    p_event: "delivered",
+  });
+});
+
+Deno.test("E332: read do provedor chama external_message_record_receipt com p_event=read", async () => {
+  const chamadas: Chamada[] = [];
+  const traduzido = translateGoPayload(goReceipt("read", "3EB0EXTERNO"));
+
+  await handleMessagesUpdate(
+    fakeSupabase(chamadas, { external_message_record_receipt: true }, [OUTBOUND]),
+    INSTANCE,
+    traduzido.data,
+    {},
+  );
+
+  const ext = externo(chamadas);
+  assertEquals(ext.length, 1);
+  assertEquals(ext[0].args.p_event, "read");
+});
+
+Deno.test("E332: falha do provedor (ERROR) chama external_message_record_receipt com p_event=failed", async () => {
+  const chamadas: Chamada[] = [];
+  const traduzido = translateGoPayload({
+    event: "messages.update",
+    instanceName: INSTANCE,
+    data: { key: { id: "3EB0EXTERNO", fromMe: true }, status: "ERROR" },
+  });
+
+  await handleMessagesUpdate(
+    fakeSupabase(chamadas, { external_message_record_receipt: true }, [OUTBOUND]),
+    INSTANCE,
+    traduzido.data,
+    {},
+  );
+
+  const ext = externo(chamadas);
+  assertEquals(ext.length, 1);
+  assertEquals(ext[0].args, {
+    p_provider_message_id: "3EB0EXTERNO",
+    p_connection_id: INSTANCE,
+    p_event: "failed",
+  });
+});
+
+Deno.test("E332: recibo de mensagem normal do Zapp chama a RPC e o false nao muda nada", async () => {
+  // Sem envio externo com esse id a RPC devolve false: o caminho normal do
+  // Talk X / Multiplix / status da mensagem segue exatamente igual.
+  const chamadas: Chamada[] = [];
+  const supabase = fakeSupabase(chamadas, {}, [OUTBOUND]);
+  const traduzido = translateGoPayload(goReceipt("delivered", "3EB0EXTERNO"));
+
+  await handleMessagesUpdate(supabase, INSTANCE, traduzido.data, {});
+
+  assertEquals(externo(chamadas).length, 1);
+  assertEquals(externo(chamadas)[0].args.p_event, "delivered");
+  assertEquals(supabase.updates.length, 1);
+  assertEquals(supabase.updates[0].payload.status, "delivered");
+});
+
+Deno.test("E332: recibo que nao e nosso (inbound) nunca chama o envio externo para delivered/read", async () => {
+  for (const status of ["DELIVERY_ACK", "READ"]) {
+    const chamadas: Chamada[] = [];
+    const inbound: MensagemFake = { ...OUTBOUND, sender: "contact" };
+    const traduzido = translateGoPayload({
+      event: "messages.update",
+      instanceName: INSTANCE,
+      data: { key: { id: "3EB0DELES", fromMe: false }, status },
+    });
+
+    await handleMessagesUpdate(fakeSupabase(chamadas, {}, [inbound]), INSTANCE, traduzido.data, {});
+
+    assertEquals(externo(chamadas).length, 0, status);
+  }
+});
+
+Deno.test("E332: falha do provedor (ERROR) resolve o envio externo sem fromMe e sem linha em messages", async () => {
+  const chamadas: Chamada[] = [];
+  const traduzido = translateGoPayload({
+    event: "messages.update",
+    instanceName: INSTANCE,
+    data: { key: { id: "3EB0EXTERNO", fromMe: false }, status: "ERROR" },
+  });
+
+  await handleMessagesUpdate(fakeSupabase(chamadas, {}), INSTANCE, traduzido.data, {});
+
+  const ext = externo(chamadas);
+  assertEquals(ext.length, 1);
+  assertEquals(ext[0].args, {
+    p_provider_message_id: "3EB0EXTERNO",
+    p_connection_id: INSTANCE,
+    p_event: "failed",
+  });
+});
+
+Deno.test("E332: erro na RPC do envio externo nao derruba o recibo do Zapp", async () => {
+  const chamadas: Chamada[] = [];
+  const supabase = fakeSupabase(
+    chamadas,
+    {},
+    [OUTBOUND],
+    null,
+    { external_message_record_receipt: { message: "falha simulada" } },
+  );
+  const traduzido = translateGoPayload(goReceipt("read", "3EB0EXTERNO"));
+
+  await handleMessagesUpdate(supabase, INSTANCE, traduzido.data, {});
+
+  // O recibo do Talk X da mesma mensagem continua sendo chamado.
+  assertEquals(chamadas.some((c) => c.nome === "record_talkx_recipient_receipt"), true);
+  assertEquals(supabase.updates.length, 1);
+  assertEquals(supabase.updates[0].payload.status, "read");
 });

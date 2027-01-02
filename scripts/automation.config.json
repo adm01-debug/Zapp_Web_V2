@@ -3909,6 +3909,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-e332-retorno-envio-externo",
+      "kind": "legacy",
+      "files": [
+        "scripts/db-audit/e332-retorno-envio-externo.test.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db-audit/e332-retorno-envio-externo.test.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "E332: sobe Postgres descartavel (docker) para provar recibo, consulta e varredura do envio externo. Roda sob demanda; nenhum workflow o executa ainda."
+    },
+    {
       "id": "legacy-3de70417a0274a19",
       "kind": "legacy",
       "files": [

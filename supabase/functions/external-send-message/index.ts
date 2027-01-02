@@ -105,7 +105,7 @@ export interface RecipientInput {
 }
 
 export interface SendPayload {
-  action?: "send" | "sync_collaborators" | "upsert_group" | "list";
+  action?: "send" | "sync_collaborators" | "upsert_group" | "list" | "upsert_project_key" | "status" | "marcar_falhas_pendentes";
   /** Espelho do DP (evento colaborador.*): action `sync_collaborators`. */
   collaborators?: MirrorInput[];
   project?: string;
@@ -116,6 +116,10 @@ export interface SendPayload {
   /** Apelido registrado em `external_groups` ou o nome exato do grupo no Zapp. */
   group_keys?: string[];
   request_id?: string;
+  /** E332: destinatario especifico na consulta de estado (opcional). */
+  ref?: string;
+  /** E332: idade em minutos para a varredura de envios presos. */
+  minutos?: number;
   metadata?: Record<string, unknown>;
 }
 
@@ -394,6 +398,15 @@ export async function handleRequest(req: Request): Promise<Response> {
   if (chaves.length === 0) {
     return errorResponse("canal nao configurado: nenhuma chave de sistema cadastrada", 503, req);
   }
+  const payload = raw as SendPayload;
+  // E332: a varredura tem porteiro proprio (segredo do cron do kit de eventos),
+  // ANTES da chave de sistema: o cron nao e um sistema consumidor e nao precisa
+  // (nem pode usar) chave de sistema.
+  const ehVarredura = payload !== null && typeof payload === "object" && !Array.isArray(payload) &&
+    asString(payload.action, 40) === "marcar_falhas_pendentes";
+  if (ehVarredura) {
+    return await marcarFalhasPendentes(payload, supabase, req);
+  }
   const identity = await identifySystem(req, chaves);
   if (identity === null) {
     // Chave ausente ou errada: o log e o unico rastro possivel dessa chamada.
@@ -407,7 +420,16 @@ export async function handleRequest(req: Request): Promise<Response> {
     const parsed = parseOrReject(req, raw, ExternalSendMessageV2Schema);
     if (parsed.ok === false) return parsed.response;
   }
-  const payload = raw as SendPayload;
+  // O cron usa o mesmo `x-cron-secret` do kit de eventos: se ele chegou aqui
+  // (sem action de varredura), e porque quer uma acao de consumidor, e para
+  // isso precisa de chave de sistema, nunca do segredo do cron.
+  if (identity.legacy) {
+    const cron = Deno.env.get("PROMO_EVENTOS_CRON_SECRET") ?? "";
+    const presented = req.headers.get("x-cron-secret") ?? "";
+    if (cron.length >= 16 && timingSafeStringEqual(presented, cron)) {
+      return errorResponse("nao autorizado", 401, req);
+    }
+  }
 
   try {
     const action = asString(payload.action, 40) ?? "send";
@@ -416,6 +438,12 @@ export async function handleRequest(req: Request): Promise<Response> {
     if (action === "list") return await listIdentities(payload, identity, supabase, req);
     if (action === "upsert_project_key") {
       return await upsertProjectKey(payload, identity, supabase, req);
+    }
+    // E332: o consumidor consulta o que enviou e ve entregue/lido/falhou. A
+    // consulta e escopada no PROPRio projeto da chave: mensagem de outro sistema
+    // responde inexistente, nunca "sem permissao" (nao revela existencia).
+    if (action === "status") {
+      return await consultarStatus(payload, identity, supabase, req);
     }
     if (action !== "send") return errorResponse(`action desconhecida: ${action}`, 400, req);
     return await handleSend(payload, {
@@ -437,6 +465,75 @@ interface SendCtx {
   evolutionKey: string;
   req: Request;
   identity: SystemIdentity;
+}
+
+/**
+ * E332: porteiro da varredura. Aceita so o `x-cron-secret` igual ao
+ * `PROMO_EVENTOS_CRON_SECRET` (o mesmo que o `eventos-despachante` usa).
+ */
+async function cronAutorizado(req: Request): Promise<boolean> {
+  const recebido = req.headers.get("x-cron-secret");
+  if (recebido === null || recebido.length === 0) return false;
+  const esperado = Deno.env.get("PROMO_EVENTOS_CRON_SECRET") ?? "";
+  // Mesmo piso do `authorize`: segredo curto/vazio nunca autoriza.
+  if (esperado.length < 16) return false;
+  return timingSafeStringEqual(recebido, esperado);
+}
+
+/**
+ * E332: consulta de estado do que o consumidor enviou. Sempre escopada no
+ * proprio projeto da chave — pedir `project` de outro sistema responde 403, e
+ * mensagem de outro sistema responde inexistente (nao revela existencia).
+ */
+async function consultarStatus(
+  payload: SendPayload,
+  identity: SystemIdentity,
+  supabase: SupabaseClient,
+  req: Request,
+): Promise<Response> {
+  const declarado = asString(payload.project, 40);
+  if (declarado !== null && declarado !== identity.project) {
+    return errorResponse("projeto nao corresponde a chave de sistema", 403, req);
+  }
+  if (identity.project === null) {
+    return errorResponse("chave sem sistema: consulta de estado exige chave por projeto", 403, req);
+  }
+  const requestId = asString(payload.request_id, 120);
+  if (requestId === null) return errorResponse("request_id obrigatorio", 400, req);
+
+  const { data, error } = await supabase.rpc("external_message_status", {
+    p_project: identity.project,
+    p_request_id: requestId,
+    p_ref: asString(payload.ref, 160),
+  });
+  if (error !== null) {
+    const message = (error as { message?: string }).message ?? "";
+    if (message.includes("mensagem_nao_encontrada")) {
+      return errorResponse("mensagem nao encontrada", 404, req);
+    }
+    if (message.includes("consulta_invalida")) return errorResponse(message, 400, req);
+    console.error("[external-send-message] consulta de estado falhou:", message);
+    return errorResponse("consulta de estado indisponivel", 500, req);
+  }
+  return jsonResponse(data, 200, req);
+}
+
+/** E332: envio preso em 'sending' vira 'failed' e o consumidor recebe o aviso. */
+async function marcarFalhasPendentes(
+  payload: SendPayload,
+  supabase: SupabaseClient,
+  req: Request,
+): Promise<Response> {
+  if (!(await cronAutorizado(req))) return errorResponse("nao autorizado", 401, req);
+  const minutos = typeof payload.minutos === "number" && Number.isFinite(payload.minutos)
+    ? Math.trunc(payload.minutos)
+    : 15;
+  const { data, error } = await supabase.rpc("external_message_marcar_falhas_pendentes", { p_minutos: minutos });
+  if (error !== null) {
+    console.error("[external-send-message] varredura de pendentes falhou:", error.message);
+    return errorResponse("varredura indisponivel", 500, req);
+  }
+  return jsonResponse({ marcados: typeof data === "number" ? data : 0 }, 200, req);
 }
 
 /** `whatsapp_connections.id -> instance_id`, pulando linha sem instancia. */

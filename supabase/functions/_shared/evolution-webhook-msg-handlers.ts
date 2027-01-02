@@ -267,6 +267,7 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
         } else if (itemRecorded === true) {
           console.warn(`Multiplix item delivery acknowledged: ${key.id}`);
         }
+
       } else if (newStatus === 'read' && receiptIsOurs && connection?.id) {
         // F58: o READ resolve o ITEM da fila do Multiplix — um READ do provedor nunca marcava
         // read_at no ITEM do Multiplix. Mesmo encadeamento do delivered, com o evento
@@ -280,6 +281,25 @@ export async function handleMessagesUpdate(supabase: EvolutionDbClient, instance
           console.error(`Multiplix item read acknowledgement failed for ${key.id}: ${itemReadError.message}`);
         } else if (itemReadRecorded === true) {
           console.warn(`Multiplix item read acknowledged: ${key.id}`);
+        }
+      }
+      // E332: o recibo do provedor resolve o ENVIO EXTERNO do mesmo id — a mensagem
+      // que outro sistema mandou pelo canal do Zapp. Roda para delivered/read apenas
+      // quando o recibo e NOSSO; failed roda sempre (um ERROR do provedor pode chegar
+      // sem linha em messages e sem fromMe, e a RPC so casa envio externo existente).
+      // A conexao que identifica o envio externo e a INSTANCIA da Evolution (string),
+      // nao o uuid de whatsapp_connections.id.
+      if ((newStatus === 'delivered' || newStatus === 'read') && receiptIsOurs || newStatus === 'failed') {
+        const externoEvent = newStatus === 'delivered' ? 'delivered' : newStatus === 'read' ? 'read' : 'failed';
+        const { data: externo, error: externoErr } = await supabase.rpc('external_message_record_receipt', {
+          p_provider_message_id: key.id,
+          p_connection_id: instance,
+          p_event: externoEvent,
+        });
+        if (externoErr) {
+          console.error(`External send ${externoEvent} acknowledgement failed for ${key.id}: ${externoErr.message}`);
+        } else if (externo === true) {
+          console.warn(`External send ${externoEvent} acknowledged: ${key.id}`);
         }
       } else if (receiptIsOurs) {
         // Recibo de mensagem NOSSA que o frontend ainda nao estampou com
