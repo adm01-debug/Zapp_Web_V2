@@ -408,7 +408,7 @@ Deno.test("E332: delivered do provedor chama external_message_record_receipt com
   assertEquals(ext.length, 1);
   assertEquals(ext[0].args, {
     p_provider_message_id: "3EB0EXTERNO",
-    p_connection_id: "conn-1",
+    p_connection_id: INSTANCE,
     p_event: "delivered",
   });
 });
@@ -448,7 +448,7 @@ Deno.test("E332: falha do provedor (ERROR) chama external_message_record_receipt
   assertEquals(ext.length, 1);
   assertEquals(ext[0].args, {
     p_provider_message_id: "3EB0EXTERNO",
-    p_connection_id: "conn-1",
+    p_connection_id: INSTANCE,
     p_event: "failed",
   });
 });
@@ -468,18 +468,39 @@ Deno.test("E332: recibo de mensagem normal do Zapp chama a RPC e o false nao mud
   assertEquals(supabase.updates[0].payload.status, "delivered");
 });
 
-Deno.test("E332: recibo que nao e nosso (inbound) nunca chama o envio externo", async () => {
+Deno.test("E332: recibo que nao e nosso (inbound) nunca chama o envio externo para delivered/read", async () => {
+  for (const status of ["DELIVERY_ACK", "READ"]) {
+    const chamadas: Chamada[] = [];
+    const inbound: MensagemFake = { ...OUTBOUND, sender: "contact" };
+    const traduzido = translateGoPayload({
+      event: "messages.update",
+      instanceName: INSTANCE,
+      data: { key: { id: "3EB0DELES", fromMe: false }, status },
+    });
+
+    await handleMessagesUpdate(fakeSupabase(chamadas, {}, [inbound]), INSTANCE, traduzido.data, {});
+
+    assertEquals(externo(chamadas).length, 0, status);
+  }
+});
+
+Deno.test("E332: falha do provedor (ERROR) resolve o envio externo sem fromMe e sem linha em messages", async () => {
   const chamadas: Chamada[] = [];
-  const inbound: MensagemFake = { ...OUTBOUND, sender: "contact" };
   const traduzido = translateGoPayload({
     event: "messages.update",
     instanceName: INSTANCE,
-    data: { key: { id: "3EB0DELES", fromMe: false }, status: "ERROR" },
+    data: { key: { id: "3EB0EXTERNO", fromMe: false }, status: "ERROR" },
   });
 
-  await handleMessagesUpdate(fakeSupabase(chamadas, {}, [inbound]), INSTANCE, traduzido.data, {});
+  await handleMessagesUpdate(fakeSupabase(chamadas, {}), INSTANCE, traduzido.data, {});
 
-  assertEquals(externo(chamadas).length, 0);
+  const ext = externo(chamadas);
+  assertEquals(ext.length, 1);
+  assertEquals(ext[0].args, {
+    p_provider_message_id: "3EB0EXTERNO",
+    p_connection_id: INSTANCE,
+    p_event: "failed",
+  });
 });
 
 Deno.test("E332: erro na RPC do envio externo nao derruba o recibo do Zapp", async () => {

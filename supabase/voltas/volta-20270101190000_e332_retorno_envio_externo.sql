@@ -1,4 +1,4 @@
--- volta-20270101190000_E332_retorno_envio_externo.sql
+-- volta-20270101190000_e332_retorno_envio_externo.sql
 -- Desfazer da 20270101190000 (E332). NAO apaga linha de envio: o que esta em
 -- `external_message_log` continua la, com `status` como sempre foi. Sai o estado
 -- observado (`delivery_status` e os carimbos), a trilha, o mapa de consumidores,
