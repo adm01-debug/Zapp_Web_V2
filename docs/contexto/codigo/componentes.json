@@ -5314,7 +5314,7 @@
     "GroupsView"
    ],
    "export_default": null,
-   "linhas": 400,
+   "linhas": 404,
    "dominio": "components/groups",
    "hooks_locais": [
     "useGroupsManager",
@@ -5333,7 +5333,7 @@
     "HistoricoSemContatoDialog"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 95,
    "dominio": "components/groups",
    "hooks_locais": [
     "useConversasSemContato",
@@ -6118,7 +6118,7 @@
     "HistoricoBubble"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 110,
    "dominio": "components/inbox",
    "hooks_locais": [],
    "tabelas": [],

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1334,
+ "migrations": 1335,
  "seeds": [
   "docs/contexto/supabase/functions/public/seed_default_goals_for_profile__12ae32cb1ec02d01.sql",
   "e2e/fixtures/seed-talk-me.sql",
@@ -401,6 +401,7 @@
   "heartbeat_ai_job",
   "heartbeat_multiplix_item",
   "historico_arquivos_do_contato",
+  "historico_assinatura_atual",
   "historico_buscar",
   "historico_contar_arquivos",
   "historico_contato_nao_anonimiza",
@@ -410,6 +411,9 @@
   "historico_gravar_lote",
   "historico_ligar_conversas",
   "historico_nao_se_apaga",
+  "historico_nome_atual",
+  "historico_outro_numero_conversa",
+  "historico_outro_numero_lista",
   "historico_pode_abrir_arquivo",
   "historico_sem_contato",
   "hold_conversation",
@@ -18447,6 +18451,85 @@
    "triggers": [
     "historico_conversas_protegida"
    ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "historico_nomes": {
+   "colunas": {
+    "antigo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "atual": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "so_equipe": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20270101210000_historico_nome_atual_e_outro_numero.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "historico_outro_numero": {
+   "colunas": {
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "mensagem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "mensagens_historico"
+    },
+    "titular": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [
+    "mensagem_id->mensagens_historico"
+   ],
+   "criada_em": "20270101210000_historico_nome_atual_e_outro_numero.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": true
   },

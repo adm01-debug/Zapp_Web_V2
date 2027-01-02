@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbe334217d` · branch `main` · 2027-01-01 10:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3722401f2d` · branch `main` · 2027-01-02 00:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -729,7 +729,7 @@ Demais dúvidas: nenhuma (entrevista concluída em 2026-11-03). Novas dúvidas: 
 | `role_permissions` | `created_at` | obrigatório |
 | `role_permissions` | `permission_id` | obrigatório |
 | `role_permissions` | `role` | obrigatório |
-| … +1913 linhas — lista completa em `context.json` | | |
+| … +1920 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1236,7 +1236,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `revoke_auth_sessions` | scope local exige actor_user_id e target_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `revoke_auth_sessions` | scope others exige actor_user_id e preserve_session_id | `supabase/migrations/20261004181921_revoke_auth_sessions.sql` |
 | `set_team_member_role` | invalid role: % | `supabase/migrations/20261004185228_team_membership_bootstrap_owner_grants.sql` |
-| … +906 linhas — lista completa em `context.json` | | |
+| … +908 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1932,6 +1932,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ContactUnreadEmailsStatus | idle \| loading \| ok \| erro | `src/hooks/gmail/useContactUnreadEmails.ts` |
 | UnreadEmailCountStatus | loading \| ok \| erro | `src/hooks/gmail/useUnreadEmailCount.ts` |
 | GROUP_CATEGORIES | { value: 'orcamentos', label: 'Orçamentos \| Fornecedores', color: 'text-info', icon: '📋' }, { value: 'aprovacao', label: 'Aprovação \| Fornecedores', color: 'text-success', icon: '✅' }, { value: 'os', label: 'O.S. \| Fornecedores', color: 'text-warning', icon: '🔧' }, { value: 'acerto', label: 'Acerto … | `src/hooks/groups/types.ts` |
+| ListaDoHistorico | sem-contato \| outro-numero | `src/hooks/groups/useHistoricoSemContato.ts` |
 | ConversationStatus | open \| waiting \| resolved \| archived | `src/hooks/inbox/conversationArchive.ts` |
 | ConnectionBannerLevel | ok \| warn \| down | `src/hooks/inbox/useConnectionHealthBanner.ts` |
 | INBOX_FILTER_PRESETS_QUERY_KEY | 'saved-filters', INBOX_FILTER_PRESET_ENTITY, | `src/hooks/inbox/useInboxFilterPresets.ts` |
@@ -1984,8 +1985,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SUPPRESSION_ACTIVITY_EVENT_TYPES | 'suppression_add', 'suppression_remove', 'suppression_update', 'suppression_import', 'suppression_export', | `src/hooks/integrations/useTalkXSuppression.ts` |
 | SuppressionReasonTone | informativo \| alerta \| crítico | `src/hooks/integrations/useTalkXSuppressionReasons.ts` |
 | SUPPRESSION_REASONS_QUERY_KEY | 'talkx-suppression-reasons' | `src/hooks/integrations/useTalkXSuppressionReasons.ts` |
-| TALKX_TEMPLATE_STATS_PERIODS | 7, 30, 90 | `src/hooks/integrations/useTalkXTemplateStats.ts` |
-| … +261 linhas — lista completa em `context.json` | | |
+| … +262 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -5116,7 +5116,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `owner` | `supabase/migrations/20260927270018_team_chat_e28_fix_find_or_create_race.sql` |
 | `anon` | `supabase/migrations/20260927340000_fix_add_agent_xp_negative_and_guard.sql` |
 
-## K. Testes como especificação (26272 testes em 2814 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (26274 testes em 2814 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

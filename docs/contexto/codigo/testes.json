@@ -7758,11 +7758,11 @@
   {
    "arquivo": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 81,
    "testa": [
     "src/components/groups/HistoricoSemContatoDialog.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/components/inbox/__tests__/AdvancedMessageMenu.menu-avancado.test.tsx",

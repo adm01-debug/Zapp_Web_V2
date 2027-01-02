@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bbe334217d9a0b88af782168dc173b0ea09f9c79",
+  "commit": "3722401f2dfccd9ed97faad93245ef8a3d99e98e",
   "branch": "main",
-  "data_commit": "2027-01-01T07:41:38-03:00",
+  "data_commit": "2027-01-01T21:38:48-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "3722401f",
+    "data": "2027-01-01",
+    "assunto": "feat(historico): nome atual e outro WhatsApp em tela própria (#4761)"
+   },
    {
     "sha": "bbe33421",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "5489c103",
     "data": "2026-12-29",
     "assunto": "fix(telas): exclusão e edição alheias, fila com histórico e Fechar conversa avisam a verdade (#4703)"
-   },
-   {
-    "sha": "e840be83",
-    "data": "2026-12-29",
-    "assunto": "feat(team-chat): nada se apaga - grupo arquivado, mensagem soft delete e departamento desativado (#4692)"
    }
   ],
-  "arquivos_mudados_7d": 855,
+  "arquivos_mudados_7d": 849,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 797
+    "mudancas": 798
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -270,6 +270,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "src/components/inbox/chat/HistoricoBubble.tsx",
+    "mudancas": 5
+   },
+   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/pendencias/autorizaa-a-o-por-is-admin-or-supervisor-r9.md",
     "mudancas": 4
-   },
-   {
-    "arquivo": "docs/pendencias/contabilizar-streaming-e-cancelamentos-ia053.md",
-    "mudancas": 4
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15829,
+  "arquivos_total": 15831,
   "arquivos_codigo": 5863,
-  "linhas_codigo": 1073826,
+  "linhas_codigo": 1073869,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -325,8 +325,8 @@
   "componentes": 1009,
   "hooks": 635,
   "edge_functions": 103,
-  "tabelas": 288,
-  "migrations": 1334,
+  "tabelas": 290,
+  "migrations": 1335,
   "cron_jobs": 57,
   "testes": 3231,
   "workflows": 26,
@@ -780,7 +780,7 @@
   },
   "src/components": {
    "arquivos": 2563,
-   "linhas": 432857
+   "linhas": 432891
   },
   "src/config": {
    "arquivos": 3,
@@ -800,7 +800,7 @@
   },
   "src/hooks": {
    "arquivos": 1244,
-   "linhas": 195938
+   "linhas": 195947
   },
   "src/i18n": {
    "arquivos": 2,

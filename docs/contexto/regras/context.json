@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bbe334217d9a0b88af782168dc173b0ea09f9c79",
+  "sha": "3722401f2dfccd9ed97faad93245ef8a3d99e98e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2027-01-01 10:42 UTC",
-  "files_total": 15693,
-  "code_files": 9088,
-  "code_lines": 1370451
+  "generated_at": "2027-01-02 00:40 UTC",
+  "files_total": 15695,
+  "code_files": 9090,
+  "code_lines": 1370956
  },
  "version": "1.3.2",
- "facts_hash": "0c571baa6a51b1f0",
+ "facts_hash": "3f4da36816ec5f45",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3253,
+   ".sql": 3255,
    ".tsx": 2785,
    ".ts": 2390,
    ".mjs": 527,
@@ -23348,6 +23348,71 @@
     "comment": "Correções sobre mensagens do histórico. A mensagem original nunca muda; retirar a linha desfaz o ajuste.",
     "origin": "migration"
    },
+   "historico_nomes": {
+    "columns": [
+     {
+      "name": "antigo",
+      "type": "text PRIMARY KEY CHECK (antigo = lower(btrim(regexp_replace(antigo, '\\s+', ' ', 'g'))) AND antigo <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+     },
+     {
+      "name": "atual",
+      "type": "text NOT NULL CHECK (btrim(atual) <> '' AND position('*' in atual) = 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+     },
+     {
+      "name": "so_equipe",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql",
+    "comment": "Assinatura ou título antigo (minúsculo, sem espaço sobrando) e a forma atual, de quem mudou de nome.",
+    "origin": "migration"
+   },
+   "historico_outro_numero": {
+    "columns": [
+     {
+      "name": "mensagem_id",
+      "type": "uuid PRIMARY KEY REFERENCES public.mensagens_historico(id) ON DELETE RESTRICT",
+      "fk": "mensagens_historico.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+     },
+     {
+      "name": "titular",
+      "type": "text NOT NULL CHECK (btrim(titular) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql",
+    "comment": "Mensagens do histórico que são do WhatsApp de outro titular. Retirar a linha tira a mensagem da tela própria.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -45061,15 +45126,16 @@
     "args": "p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50",
     "returns": "TABLE (id uuid, criada_em timestamptz, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text,\n  conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean,\n  apagada boolean, possivel_repetida boolean, dados jsonb)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida, CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL THEN m.dados ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object( 'citada_id', x.citada_id, 'citada_texto', x.citada_texto, 'citada_autor', x.citad …",
+    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada OR coalesce(j.apagada, false), m.possivel_repetida, CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL AND j.sem_remetente IS NOT TRUE THEN m.dados ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object( 'citada_id', x.cita …",
     "raises": [
      "sem acesso a este contato"
     ],
     "tables": [
      "LATERAL",
+     "historico_ajustes",
      "historico_arquivos",
      "historico_complementos",
      "historico_conversas",
@@ -45100,13 +45166,14 @@
     "args": "p_termo text, p_tipo text DEFAULT NULL, p_so_links boolean DEFAULT false, p_desde timestamptz DEFAULT NULL, p_tags text[] DEFAULT NULL, p_limite integer DEFAULT 20",
     "returns": "TABLE (id uuid, contact_id uuid, contato_nome text, tipo text, conteudo text, criada_em timestamptz)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
     "body": "#variable_conflict use_column DECLARE v_uid uuid := auth.uid(); v_ve_tudo boolean := public.is_admin_or_supervisor(auth.uid()); v_donos uuid[] := ARRAY(SELECT public.get_visible_agent_ids(auth.uid())); v_filas uuid[] := ARRAY(SELECT q.queue_id FROM public.queue_members q WHERE q.profile_id = public.get_profile_id_for_user(auth.uid()) AND q.is_active); v_termo text := '%' || replace(replace(replace(btrim(p_termo), '\\', '\\\\'), '%', '\\%'), '_', '\\_') || '%'; BEGIN IF v_uid IS NULL OR (length(btrim(coalesce(p_termo, ''))) < 2 AND p_tipo IS NULL AND p_so_links IS NOT TRUE) THEN RETURN; END IF; RETURN QUERY SELECT m.id, c.id, btrim(c.name || ' ' || coalesce(c.surname, '')), m.tipo, m.conteudo, m.c …",
     "raises": [],
     "tables": [
      "contacts",
+     "historico_ajustes",
      "historico_conversas",
      "mensagens_historico",
      "messages",
@@ -45117,12 +45184,13 @@
     "args": "p_caminho text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256) JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);",
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256) JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta) AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);",
     "raises": [],
     "tables": [
+     "historico_ajustes",
      "historico_arquivos",
      "historico_complementos",
      "historico_conversas",
@@ -45133,15 +45201,16 @@
     "args": "p_conversa_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50",
     "returns": "TABLE (id uuid, criada_em timestamptz, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text,\n  conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean,\n  apagada boolean, possivel_repetida boolean, dados jsonb)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida, CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL THEN m.dados ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object( 'citada_id', x.citada_id, 'citada_texto', x.citada_texto, 'citada_autor', x.citada_autor, 'nom …",
+    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada OR coalesce(j.apagada, false), m.possivel_repetida, CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL AND j.sem_remetente IS NOT TRUE THEN m.dados ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object( 'citada_id', x.citada_id, 'citad …",
     "raises": [
      "só administrador ou supervisor"
     ],
     "tables": [
      "LATERAL",
+     "historico_ajustes",
      "historico_arquivos",
      "historico_complementos",
      "historico_conversas",
@@ -45693,15 +45762,16 @@
     "args": "",
     "returns": "TABLE (id uuid, nome text, telefone text, grupo boolean, motivo text, mensagens bigint, ultima timestamptz)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT h.id, h.nome, h.telefone, h.grupo, h.motivo, r.n, r.ultima FROM public.historico_conversas h CROSS JOIN LATERAL (SELECT count(*) AS n, max(m.criada_em) AS ultima FROM public.mensagens_historico m WHERE m.conversa_id = h.id) r WHERE h.contact_id IS NULL ORDER BY r.ultima DESC NULLS LAST, h.id; END;",
+    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT h.id, h.nome, h.telefone, h.grupo, h.motivo, r.n, r.ultima FROM public.historico_conversas h CROSS JOIN LATERAL (SELECT count(*) AS n, max(m.criada_em) AS ultima FROM public.mensagens_historico m WHERE m.conversa_id = h.id AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta)) r WHERE h.contact_id IS NULL AND r.n > 0 ORDER BY r.ultima DESC NULLS LAST, h.id; END;",
     "raises": [
      "só administrador ou supervisor"
     ],
     "tables": [
      "LATERAL",
+     "historico_ajustes",
      "historico_conversas",
      "mensagens_historico"
     ]
@@ -45710,14 +45780,15 @@
     "args": "p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 60",
     "returns": "TABLE (id uuid, criada_em timestamptz, autor text, atendente_nome text, tipo text, conteudo text, arquivo_caminho text,\n  arquivo_mimetype text, arquivo_bytes bigint)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.autor, m.atendente_nome, m.tipo, m.conteudo, a.caminho, a.mimetype, a.bytes FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL AND (p_antes_de IS NULL OR (m.criada_em, m …",
+    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.autor, m.atendente_nome, m.tipo, m.conteudo, a.caminho, a.mimetype, a.bytes FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.histo …",
     "raises": [
      "sem acesso a este contato"
     ],
     "tables": [
+     "historico_ajustes",
      "historico_arquivos",
      "historico_conversas",
      "mensagens_historico",
@@ -59887,6 +59958,7 @@
    "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
    "supabase/migrations/20261231235900_rascunho_deep_link.sql",
    "supabase/migrations/20270101030000_historico_ajustes.sql",
+   "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -59991,6 +60063,7 @@
    "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
    "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
    "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+   "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -60281,6 +60354,8 @@
    "historico_reacoes": "enabled",
    "rascunhos_deep_link": "enabled",
    "historico_ajustes": "enabled",
+   "historico_nomes": "enabled",
+   "historico_outro_numero": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "zz_prova_sem_rls": "enabled",
@@ -79882,6 +79957,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "historico_nomes",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "historico_nomes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_nome_atual",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_assinatura_atual",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_outro_numero",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "historico_outro_numero",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_outro_numero_lista",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_outro_numero_conversa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "historico_outro_numero_lista",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "historico_outro_numero_conversa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -87210,6 +87365,16 @@
     "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
    },
    {
+    "function": "historico_outro_numero_lista",
+    "msg": "só administrador ou supervisor",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "function": "historico_outro_numero_conversa",
+    "msg": "só administrador ou supervisor",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -87575,29 +87740,29 @@
     "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
    },
    {
-    "function": "historico_da_conversa",
+    "function": "historico_contar_arquivos",
     "msg": "sem acesso a este contato",
     "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+   },
+   {
+    "function": "historico_da_conversa",
+    "msg": "sem acesso a este contato",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    },
    {
     "function": "historico_da_conversa_sem_contato",
     "msg": "só administrador ou supervisor",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    },
    {
     "function": "historico_sem_contato",
     "msg": "só administrador ou supervisor",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    },
    {
     "function": "historico_arquivos_do_contato",
     "msg": "sem acesso a este contato",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
-   },
-   {
-    "function": "historico_contar_arquivos",
-    "msg": "sem acesso a este contato",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    }
   ],
   "seed": [
@@ -87948,6 +88113,8 @@
    "column:mensagens_historico.message_id": "Preenchido quando a mensagem já estava no Zapp: a tela mostra a de public.messages e, se ela for apagada ou expurgada por prazo, volta a mostrar esta.",
    "table:historico_complementos": "O que outras fontes sabem de uma mensagem do histórico. Derivado: pode ser refeito por carga sem tocar na mensagem.",
    "table:historico_ajustes": "Correções sobre mensagens do histórico. A mensagem original nunca muda; retirar a linha desfaz o ajuste.",
+   "table:historico_nomes": "Assinatura ou título antigo (minúsculo, sem espaço sobrando) e a forma atual, de quem mudou de nome.",
+   "table:historico_outro_numero": "Mensagens do histórico que são do WhatsApp de outro titular. Retirar a linha tira a mensagem da tela própria.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -95790,7 +95957,7 @@
   {
    "module": "src/components",
    "files": 2563,
-   "lines": 432857,
+   "lines": 432891,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -96141,7 +96308,7 @@
   {
    "module": "src/hooks",
    "files": 1244,
-   "lines": 195938,
+   "lines": 195947,
    "tables": [
     "acesso_usuario",
     "agent_achievements",
@@ -97526,8 +97693,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1334,
-   "lines": 147833,
+   "files": 1335,
+   "lines": 148112,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -97744,8 +97911,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 6,
-   "lines": 723,
+   "files": 7,
+   "lines": 906,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -97757,7 +97924,8 @@
     "supabase/voltas/volta-20261231233000_historico_outras_fontes.sql",
     "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
     "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
-    "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+    "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    ]
   },
   {
@@ -105471,6 +105639,8 @@
    "historico_arquivos",
    "historico_cargas",
    "historico_conversas",
+   "historico_nomes",
+   "historico_outro_numero",
    "historico_reacoes",
    "message_attempts",
    "mfa_backup_codes",
@@ -108193,6 +108363,11 @@
     "file": "src/hooks/groups/types.ts",
     "name": "GROUP_CATEGORIES",
     "values": "{ value: 'orcamentos', label: 'Orçamentos | Fornecedores', color: 'text-info', icon: '📋' }, { value: 'aprovacao', label: 'Aprovação | Fornecedores', color: 'text-success', icon: '✅' }, { value: 'os', label: 'O.S. | Fornecedores', color: 'text-warning', icon: '🔧' }, { value: 'acerto', label: 'Acerto …"
+   },
+   {
+    "file": "src/hooks/groups/useHistoricoSemContato.ts",
+    "name": "ListaDoHistorico",
+    "values": "sem-contato | outro-numero"
    },
    {
     "file": "src/hooks/inbox/conversationArchive.ts",
@@ -140093,6 +140268,41 @@
     "table": "historico_ajustes",
     "column": "(tabela)",
     "rule": "CHECK (oculta OR apagada OR sem_remetente)"
+   },
+   {
+    "table": "historico_nomes",
+    "column": "antigo",
+    "rule": "PK"
+   },
+   {
+    "table": "historico_nomes",
+    "column": "atual",
+    "rule": "obrigatório; CHECK btrim(atual) <> '' AND position('*' in atual) = 0"
+   },
+   {
+    "table": "historico_nomes",
+    "column": "so_equipe",
+    "rule": "default false"
+   },
+   {
+    "table": "historico_nomes",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "historico_outro_numero",
+    "column": "mensagem_id",
+    "rule": "PK; FK → mensagens_historico.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "historico_outro_numero",
+    "column": "titular",
+    "rule": "obrigatório; CHECK btrim(titular) <> ''"
+   },
+   {
+    "table": "historico_outro_numero",
+    "column": "criado_em",
+    "rule": "default now()"
    },
    {
     "table": "chave_mestra_registro",
@@ -187246,6 +187456,14 @@
    {
     "file": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
     "name": "abre em ordem cronológica e busca as anteriores a partir da mais antiga"
+   },
+   {
+    "file": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+    "name": "outro WhatsApp usa só as funções dele e diz de quem é"
+   },
+   {
+    "file": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+    "name": "a lista sem contato não chama as funções do outro WhatsApp"
    },
    {
     "file": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
@@ -295538,15 +295756,16 @@
     "args": "p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50",
     "returns": "TABLE (id uuid, criada_em timestamptz, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text,\n  conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean,\n  apagada boolean, possivel_repetida boolean, dados jsonb)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida, CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL THEN m.dados ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object( 'citada_id', x.citada_id, 'citada_texto', x.citada_texto, 'citada_autor', x.citad …",
+    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada OR coalesce(j.apagada, false), m.possivel_repetida, CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL AND j.sem_remetente IS NOT TRUE THEN m.dados ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object( 'citada_id', x.cita …",
     "raises": [
      "sem acesso a este contato"
     ],
     "tables": [
      "LATERAL",
+     "historico_ajustes",
      "historico_arquivos",
      "historico_complementos",
      "historico_conversas",
@@ -295577,13 +295796,14 @@
     "args": "p_termo text, p_tipo text DEFAULT NULL, p_so_links boolean DEFAULT false, p_desde timestamptz DEFAULT NULL, p_tags text[] DEFAULT NULL, p_limite integer DEFAULT 20",
     "returns": "TABLE (id uuid, contact_id uuid, contato_nome text, tipo text, conteudo text, criada_em timestamptz)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
     "body": "#variable_conflict use_column DECLARE v_uid uuid := auth.uid(); v_ve_tudo boolean := public.is_admin_or_supervisor(auth.uid()); v_donos uuid[] := ARRAY(SELECT public.get_visible_agent_ids(auth.uid())); v_filas uuid[] := ARRAY(SELECT q.queue_id FROM public.queue_members q WHERE q.profile_id = public.get_profile_id_for_user(auth.uid()) AND q.is_active); v_termo text := '%' || replace(replace(replace(btrim(p_termo), '\\', '\\\\'), '%', '\\%'), '_', '\\_') || '%'; BEGIN IF v_uid IS NULL OR (length(btrim(coalesce(p_termo, ''))) < 2 AND p_tipo IS NULL AND p_so_links IS NOT TRUE) THEN RETURN; END IF; RETURN QUERY SELECT m.id, c.id, btrim(c.name || ' ' || coalesce(c.surname, '')), m.tipo, m.conteudo, m.c …",
     "raises": [],
     "tables": [
      "contacts",
+     "historico_ajustes",
      "historico_conversas",
      "mensagens_historico",
      "messages",
@@ -295594,12 +295814,13 @@
     "args": "p_caminho text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256) JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);",
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256) JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta) AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);",
     "raises": [],
     "tables": [
+     "historico_ajustes",
      "historico_arquivos",
      "historico_complementos",
      "historico_conversas",
@@ -295610,15 +295831,16 @@
     "args": "p_conversa_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_ordem integer DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 50",
     "returns": "TABLE (id uuid, criada_em timestamptz, ordem integer, autor text, atendente_nome text, atendente_codigo text, tipo text,\n  conteudo text, arquivo_caminho text, arquivo_mimetype text, arquivo_bytes bigint, aviso text, nota_interna boolean,\n  apagada boolean, possivel_repetida boolean, dados jsonb)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada, m.possivel_repetida, CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL THEN m.dados ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object( 'citada_id', x.citada_id, 'citada_texto', x.citada_texto, 'citada_autor', x.citada_autor, 'nom …",
+    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo, CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada OR coalesce(j.apagada, false), m.possivel_repetida, CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL AND j.sem_remetente IS NOT TRUE THEN m.dados ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object( 'citada_id', x.citada_id, 'citad …",
     "raises": [
      "só administrador ou supervisor"
     ],
     "tables": [
      "LATERAL",
+     "historico_ajustes",
      "historico_arquivos",
      "historico_complementos",
      "historico_conversas",
@@ -296170,15 +296392,16 @@
     "args": "",
     "returns": "TABLE (id uuid, nome text, telefone text, grupo boolean, motivo text, mensagens bigint, ultima timestamptz)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT h.id, h.nome, h.telefone, h.grupo, h.motivo, r.n, r.ultima FROM public.historico_conversas h CROSS JOIN LATERAL (SELECT count(*) AS n, max(m.criada_em) AS ultima FROM public.mensagens_historico m WHERE m.conversa_id = h.id) r WHERE h.contact_id IS NULL ORDER BY r.ultima DESC NULLS LAST, h.id; END;",
+    "body": "#variable_conflict use_column BEGIN IF public.is_admin_or_supervisor(auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT h.id, h.nome, h.telefone, h.grupo, h.motivo, r.n, r.ultima FROM public.historico_conversas h CROSS JOIN LATERAL (SELECT count(*) AS n, max(m.criada_em) AS ultima FROM public.mensagens_historico m WHERE m.conversa_id = h.id AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta)) r WHERE h.contact_id IS NULL AND r.n > 0 ORDER BY r.ultima DESC NULLS LAST, h.id; END;",
     "raises": [
      "só administrador ou supervisor"
     ],
     "tables": [
      "LATERAL",
+     "historico_ajustes",
      "historico_conversas",
      "mensagens_historico"
     ]
@@ -296187,14 +296410,15 @@
     "args": "p_contact_id uuid, p_antes_de timestamptz DEFAULT NULL, p_antes_id uuid DEFAULT NULL, p_limite integer DEFAULT 60",
     "returns": "TABLE (id uuid, criada_em timestamptz, autor text, atendente_nome text, tipo text, conteudo text, arquivo_caminho text,\n  arquivo_mimetype text, arquivo_bytes bigint)",
     "lang": "plpgsql",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.autor, m.atendente_nome, m.tipo, m.conteudo, a.caminho, a.mimetype, a.bytes FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL AND (p_antes_de IS NULL OR (m.criada_em, m …",
+    "body": "#variable_conflict use_column BEGIN IF public.is_contact_visible_to_user(p_contact_id, auth.uid()) IS NOT TRUE THEN RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT m.id, m.criada_em, m.autor, m.atendente_nome, m.tipo, m.conteudo, a.caminho, a.mimetype, a.bytes FROM public.historico_conversas h JOIN public.mensagens_historico m ON m.conversa_id = h.id JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256 WHERE h.contact_id = p_contact_id AND (m.message_id IS NULL OR NOT EXISTS (SELECT 1 FROM public.messages z WHERE z.id = m.message_id AND z.anonymized_at IS NULL)) AND a.enviado_em IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.histo …",
     "raises": [
      "sem acesso a este contato"
     ],
     "tables": [
+     "historico_ajustes",
      "historico_arquivos",
      "historico_conversas",
      "mensagens_historico",
@@ -302193,6 +302417,16 @@
     "src": "supabase/migrations/20261231235900_rascunho_deep_link.sql"
    },
    {
+    "function": "historico_outro_numero_lista",
+    "msg": "só administrador ou supervisor",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "function": "historico_outro_numero_conversa",
+    "msg": "só administrador ou supervisor",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -302558,29 +302792,29 @@
     "src": "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql"
    },
    {
-    "function": "historico_da_conversa",
+    "function": "historico_contar_arquivos",
     "msg": "sem acesso a este contato",
     "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+   },
+   {
+    "function": "historico_da_conversa",
+    "msg": "sem acesso a este contato",
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    },
    {
     "function": "historico_da_conversa_sem_contato",
     "msg": "só administrador ou supervisor",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    },
    {
     "function": "historico_sem_contato",
     "msg": "só administrador ou supervisor",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    },
    {
     "function": "historico_arquivos_do_contato",
     "msg": "sem acesso a este contato",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
-   },
-   {
-    "function": "historico_contar_arquivos",
-    "msg": "sem acesso a este contato",
-    "src": "supabase/voltas/volta-20270101030000_historico_ajustes.sql"
+    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
    }
   ],
   "db_generated": [
@@ -309305,6 +309539,20 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "historico_nomes": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "historico_outro_numero": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "historico_reacoes": {
     "rls": "enabled",
     "SELECT": [],
@@ -312629,6 +312877,7 @@
    "supabase/migrations/20261231234500_close_conversation_motivo_valido.sql",
    "supabase/migrations/20261231235900_rascunho_deep_link.sql",
    "supabase/migrations/20270101030000_historico_ajustes.sql",
+   "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -332961,6 +333210,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "historico_nomes",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "historico_nomes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_nome_atual",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_assinatura_atual",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_outro_numero",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "historico_outro_numero",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_outro_numero_lista",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "historico_outro_numero_conversa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "historico_outro_numero_lista",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "historico_outro_numero_conversa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -335923,6 +336252,12 @@
    "historico_ajustes": [
     "criado_em"
    ],
+   "historico_nomes": [
+    "criado_em"
+   ],
+   "historico_outro_numero": [
+    "criado_em"
+   ],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -337982,7 +338317,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "193/292 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "193/294 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -378185,7 +378520,7 @@
   },
   "src/components/groups/GroupsView.tsx": {
    "path": "src/components/groups/GroupsView.tsx",
-   "lines": 400,
+   "lines": 404,
    "exports": [
     "function GroupsView"
    ],
@@ -378195,7 +378530,7 @@
   },
   "src/components/groups/HistoricoSemContatoDialog.tsx": {
    "path": "src/components/groups/HistoricoSemContatoDialog.tsx",
-   "lines": 88,
+   "lines": 95,
    "exports": [
     "function HistoricoSemContatoDialog"
    ]
@@ -378304,12 +378639,14 @@
   },
   "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx": {
    "path": "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
-   "lines": 60,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "histórico do WhaTicket sem contato",
     "lista grupos e conversas sem número, e filtra",
     "abre em ordem cronológica e busca as anteriores a partir da mais antiga",
+    "outro WhatsApp usa só as funções dele e diz de quem é",
+    "a lista sem contato não chama as funções do outro WhatsApp",
     "falha ao listar não passa por lista vazia"
    ]
   },
@@ -384649,7 +384986,7 @@
   },
   "src/components/inbox/chat/HistoricoBubble.tsx": {
    "path": "src/components/inbox/chat/HistoricoBubble.tsx",
-   "lines": 108,
+   "lines": 110,
    "exports": [
     "function HistoricoBubble"
    ],
@@ -433605,11 +433942,18 @@
   },
   "src/hooks/groups/useHistoricoSemContato.ts": {
    "path": "src/hooks/groups/useHistoricoSemContato.ts",
-   "lines": 40,
+   "lines": 49,
    "exports": [
     "interface ConversaSemContato",
+    "type ListaDoHistorico",
     "function useConversasSemContato",
     "function useMensagensSemContato"
+   ],
+   "enums": [
+    {
+     "name": "ListaDoHistorico",
+     "values": "sem-contato | outro-numero"
+    }
    ],
    "hooks": [
     "useConversasSemContato",
@@ -498331,6 +498675,11 @@
    "lines": 203,
    "uses_service_role": true
   },
+  "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql": {
+   "path": "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql",
+   "lines": 279,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -499268,6 +499617,10 @@
   "supabase/voltas/volta-20270101030000_historico_ajustes.sql": {
    "path": "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
    "lines": 180
+  },
+  "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql": {
+   "path": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
+   "lines": 183
   },
   "supabase-export/BLOCO_01_schema_completo.sql": {
    "path": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -502561,10 +502914,25 @@
   }
  },
  "git": {
-  "sha": "bbe334217d9a0b88af782168dc173b0ea09f9c79",
+  "sha": "3722401f2dfccd9ed97faad93245ef8a3d99e98e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "3722401f",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(historico): nome atual e outro WhatsApp em tela própria (#4761)",
+    "files": [
+     "src/components/groups/GroupsView.tsx",
+     "src/components/groups/HistoricoSemContatoDialog.tsx",
+     "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+     "src/components/inbox/chat/HistoricoBubble.tsx",
+     "src/hooks/groups/useHistoricoSemContato.ts",
+     "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql",
+     "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
+    ]
+   },
    {
     "sha": "bbe33421",
     "date": "2027-01-01",
@@ -503157,19 +503525,6 @@
      "supabase/functions/connection-health-check/index.test.ts",
      "supabase/functions/connection-health-check/index.ts"
     ]
-   },
-   {
-    "sha": "d5237f82",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(ci): vigia aceita o ramo em dia desligado até 15/01/2027 (#4696)",
-    "files": [
-     "CONTRIBUTING.md",
-     "docs/agentes/github-ci.md",
-     "scripts/ci/github-settings-baseline.json",
-     "scripts/ci/github-settings-guard.mjs",
-     "scripts/ci/github-settings-guard.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -503183,7 +503538,7 @@
    ],
    [
     "src/components/inbox/chat/HistoricoBubble.tsx",
-    4
+    5
    ],
    [
     "ESTADO.md",
@@ -503200,6 +503555,22 @@
    [
     "src/lib/historicoWhaticket.ts",
     3
+   ],
+   [
+    "src/components/groups/GroupsView.tsx",
+    2
+   ],
+   [
+    "src/components/groups/HistoricoSemContatoDialog.tsx",
+    2
+   ],
+   [
+    "src/components/groups/__tests__/HistoricoSemContatoDialog.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/groups/useHistoricoSemContato.ts",
+    2
    ],
    [
     "supabase/functions/_shared/copilot-tick.ts",
@@ -503236,22 +503607,6 @@
    [
     "src/components/inbox/AudioMessagePlayer.tsx",
     2
-   ],
-   [
-    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
-    2
-   ],
-   [
-    "src/components/inbox/RealtimeInboxView.tsx",
-    1
-   ],
-   [
-    "src/components/system/EntradaDeepLinkZapp.tsx",
-    1
-   ],
-   [
-    "src/components/system/__tests__/EntradaDeepLinkZapp.test.tsx",
-    1
    ]
   ]
  }
