@@ -197,3 +197,60 @@ instancia da linha (colaborador/grupo) -> `external_channel_routing` do
 projeto/audiencia -> conexao `is_default` do Zapp -> `EVOLUTION_INSTANCE_NAME`
 (reserva). Sem nenhuma delas a edge falha fechada: mandar pela conexao errada
 entregaria mensagem da empresa por um numero que o colaborador nao reconhece.
+
+## Retorno de entrega, leitura e falha (E332)
+
+O envio externo nao morre no aceite: cada envio de `external_message_log`
+guarda o estado observado (`delivery_status`) e o consumidor pode perguntar ou
+ser avisado. A fonte e uma so — a linha do proprio envio.
+
+### Consultar o estado
+
+```json
+{ "action": "status", "request_id": "ped-1", "ref": "5511999999999" }
+```
+
+- `request_id` e obrigatorio; `ref` (destinatario) e opcional.
+- Respondde com `status` (resposta do provedor no envio: `sent`/`failed`),
+  `delivery_status` (`pending|sent|delivered|read|failed`), `delivered_at`,
+  `read_at`, `failed_at`, `error_code`.
+- `project` e o da chave que chamou; mensagem de outro projeto responde 404
+  `mensagem_nao_encontrada` (nao revela existencia).
+- So a chave do sistema consulta. O segredo de cron do canal nao serve.
+
+### Estados
+
+| `delivery_status` | Quando |
+|---|---|
+| `pending` | aceito, sem resposta do provedor |
+| `sent` | provedor confirmou o envio |
+| `delivered` | recibo de entrega do WhatsApp |
+| `read` | recibo de leitura |
+| `failed` | erro no envio, erro do provedor ou envio preso sem confirmacao |
+
+Entrega e leitura so avancam (`delivered` -> `read`). **Falha e fato proprio**:
+um `ERROR` do provedor depois de `delivered` registra `failed` e avisa, porque
+o destinatario pode nao ter recebido; depois de `read` a falha nao sobrescreve.
+Recibo repetido nao gera segundo aviso.
+
+### Aviso (outbox do kit de eventos)
+
+- Tipo `mensagem.externa.delivered`, `mensagem.externa.read`,
+  `mensagem.externa.failed`.
+- Chave de negocio `envio:<id>:<estado>` (idempotente: o mesmo fato e um evento so).
+- So sai se o sistema estiver em `external_message_consumidores` apontando para
+  um destino ativo do kit (`evento_destinos.nome`). Sem cadastro, o consumidor
+  so consulta. O segredo fica no destino do kit, nunca no banco.
+
+### Enviar de volta e varredura
+
+- `action: "marcar_falhas_pendentes"` (so com `PROMO_EVENTOS_CRON_SECRET`):
+  o que ficou em `sending` sem confirmacao por `minutos` (padrao 15) vira
+  `failed` e avisa.
+- O webhook da Evolution (`messages.update`) alimenta o estado pelo recibo do
+  provedor; `messages`/`talkx_*`/`multiplix_*` nao mudam.
+
+### Tabelas
+
+- `external_message_events` — trilha das transicoes aceitas (idempotencia do aviso)
+- `external_message_consumidores` — sistema -> destino do kit que recebe o aviso

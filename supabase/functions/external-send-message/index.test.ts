@@ -483,6 +483,8 @@ async function chamarPorta(corpo: string, headers: Record<string, string>) {
   const fetchOriginal = globalThis.fetch;
   globalThis.fetch = ((input: string | URL | Request) => {
     const url = String(input instanceof Request ? input.url : input);
+    // So a chave por sistema; o segredo legado (EXTERNAL_SEND_SECRET) fica de fora
+    // para provar que a varredura nao aceita a chave de consumidor no lugar do cron.
     const linhas = url.includes("/external_project_keys")
       ? [{ project: "promo_gifts", api_key_hash: hash, active: true }]
       : url.includes("/external_projects")
@@ -522,4 +524,141 @@ Deno.test("payload invalido: v1 segue 400 com texto; v2 responde 422 com os camp
 Deno.test("v2 com chave errada continua 401, sem revelar o contrato", async () => {
   const res = await chamarPorta("{}", { "x-cron-secret": "z".repeat(40), "x-contract-version": "2" });
   assertEquals(res.status, 401);
+});
+
+/** E332: PostgREST falso que registra a chamada a cada RPC e responde o que o teste mandar. */
+async function chamarRpc(
+  corpo: Record<string, unknown>,
+  headers: Record<string, string>,
+  rpc: (nome: string, args: Record<string, unknown>) => { status?: number; body: unknown },
+) {
+  const env: Record<string, string> = {
+    SUPABASE_URL: "https://stub.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: SERVICE,
+    EVOLUTION_API_URL: "https://evo.local",
+    EVOLUTION_API_KEY: "k",
+    PROMO_EVENTOS_CRON_SECRET: "c".repeat(32),
+  };
+  const antes = Object.keys(env).map((k) => [k, Deno.env.get(k)] as const);
+  for (const [k, v] of Object.entries(env)) Deno.env.set(k, v);
+  // O segredo legado do ambiente nao pode coincidir com a chave falsa do teste.
+  const legadoAntes = Deno.env.get("EXTERNAL_SEND_SECRET");
+  Deno.env.delete("EXTERNAL_SEND_SECRET");
+  // O CLI do Supabase pode expor CRON_SECRET; a varredura so aceita o segredo do
+  // kit de eventos. Aqui ele e "saco de teste" para provar que a chave do sistema
+  // nao passa pelo porteiro do cron.
+  Deno.env.set("CRON_SECRET", "g".repeat(40));
+  const hash = await sha256Hex("g".repeat(40));
+  const chamadas: Array<{ nome: string; args: Record<string, unknown> }> = [];
+  const fetchOriginal = globalThis.fetch;
+  globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input instanceof Request ? input.url : input);
+    if (url.includes("/rpc/")) {
+      const nome = url.split("/rpc/")[1].split("?")[0];
+      const args = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
+      chamadas.push({ nome, args });
+      const resp = rpc(nome, args);
+      return Promise.resolve(
+        new Response(JSON.stringify(resp.body), {
+          status: resp.status ?? 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+    }
+    // So a chave por sistema; o segredo legado (EXTERNAL_SEND_SECRET) fica de fora
+    // para provar que a varredura nao aceita a chave de consumidor no lugar do cron.
+    const linhas = url.includes("/external_project_keys")
+      ? [{ project: "promo_gifts", api_key_hash: hash, active: true }]
+      : url.includes("/external_projects")
+      ? [{ slug: "promo_gifts", ativo: true }]
+      : null;
+    if (linhas === null) throw new Error(`chamada inesperada: ${url}`);
+    return Promise.resolve(new Response(JSON.stringify(linhas), { headers: { "content-type": "application/json" } }));
+  }) as typeof fetch;
+  try {
+    const res = await handleRequest(
+      new Request("https://zapp.local/external-send-message", {
+        method: "POST",
+        headers,
+        body: JSON.stringify(corpo),
+      }),
+    );
+    return { status: res.status, body: await res.json(), chamadas };
+  } finally {
+    globalThis.fetch = fetchOriginal;
+    if (legadoAntes !== undefined) Deno.env.set("EXTERNAL_SEND_SECRET", legadoAntes);
+    Deno.env.delete("CRON_SECRET");
+    for (const [k, v] of antes) {
+      if (v === undefined) Deno.env.delete(k);
+      else Deno.env.set(k, v);
+    }
+  }
+}
+
+Deno.test("E332: status consulta a RPC escopada no projeto da chave", async () => {
+  const chave = { "x-cron-secret": "g".repeat(40) };
+  const res = await chamarRpc(
+    { action: "status", request_id: "ped-1", ref: "a@x.com" },
+    chave,
+    () => ({ body: { delivery_status: "delivered", delivered_at: "2027-01-01T00:00:00Z" } }),
+  );
+  assertEquals(res.status, 200);
+  assertEquals(res.body.delivery_status, "delivered");
+  assertEquals(res.chamadas, [{
+    nome: "external_message_status",
+    args: { p_project: "promo_gifts", p_request_id: "ped-1", p_ref: "a@x.com" },
+  }]);
+});
+
+Deno.test("E332: status de outro sistema e recusado sem chamar o banco", async () => {
+  const chave = { "x-cron-secret": "g".repeat(40) };
+  const res = await chamarRpc(
+    { action: "status", project: "promo_champions", request_id: "ped-1" },
+    chave,
+    () => ({ body: null }),
+  );
+  assertEquals(res.status, 403);
+  assertEquals(res.chamadas.length, 0);
+});
+
+Deno.test("E332: mensagem de outro sistema responde 404 sem revelar existencia", async () => {
+  const chave = { "x-cron-secret": "g".repeat(40) };
+  const res = await chamarRpc(
+    { action: "status", request_id: "ped-2" },
+    chave,
+    () => ({ status: 400, body: { code: "P0002", message: "mensagem_nao_encontrada" } }),
+  );
+  assertEquals(res.status, 404);
+  assertEquals(res.body.error, "mensagem nao encontrada");
+});
+
+Deno.test("E332: status sem request_id e recusado pelo contrato e nao chega ao banco", async () => {
+  const chave = { "x-cron-secret": "g".repeat(40), "x-contract-version": "2" };
+  const res = await chamarRpc({ action: "status" }, chave, () => ({ body: null }));
+  assertEquals(res.status, 422);
+  assertEquals(res.chamadas.length, 0);
+});
+
+Deno.test("E332: varredura de pendentes exige segredo de cron, nao a chave do sistema", async () => {
+  const chaveDoSistema = { "x-cron-secret": "x".repeat(40) };
+  const semAutorizacao = await chamarRpc(
+    { action: "marcar_falhas_pendentes" },
+    chaveDoSistema,
+    () => ({ body: 3 }),
+  );
+  assertEquals(semAutorizacao.status, 401);
+  assertEquals(semAutorizacao.chamadas.length, 0);
+
+  // Com o segredo do cron, a varredura roda e devolve o total.
+  const cron = await chamarRpc(
+    { action: "marcar_falhas_pendentes", minutos: 20 },
+    { "x-cron-secret": "c".repeat(32) },
+    () => ({ body: 3 }),
+  );
+  assertEquals(cron.status, 200);
+  assertEquals(cron.body.marcados, 3);
+  assertEquals(cron.chamadas, [{
+    nome: "external_message_marcar_falhas_pendentes",
+    args: { p_minutos: 20 },
+  }]);
 });

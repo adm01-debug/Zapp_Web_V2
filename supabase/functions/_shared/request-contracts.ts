@@ -421,6 +421,18 @@ const ExternalActionUnion = z.discriminatedUnion('action', [
   }).passthrough(),
   z.object({ action: z.literal('list'), ...projetoDeclarado }).passthrough(),
   z.object({ action: z.literal('upsert_project_key'), project: texto(40) }).passthrough(),
+  // E332: consulta de estado (entregue/lido/falhou) do que o sistema enviou.
+  z.object({
+    action: z.literal('status'),
+    ...projetoDeclarado,
+    request_id: texto(120),
+    ref: texto(160).optional(),
+  }).passthrough(),
+  // E332: varredura dos envios presos em 'sending' (cron).
+  z.object({
+    action: z.literal('marcar_falhas_pendentes'),
+    minutos: z.number().int().min(1).max(1440).optional(),
+  }).passthrough(),
 ]);
 
 export const ExternalSendMessageV2Schema = z.preprocess(
