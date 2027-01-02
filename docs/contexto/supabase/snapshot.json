@@ -76319,7 +76319,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "1295d8a74d1af899",
+        "definition_sha": "828f0070c8b1a60e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77101,7 +77101,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 490,
+          "code_total_files": 491,
           "cron": [],
           "db": [
             "public.add_agent_xp",
@@ -77454,7 +77454,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 79,
+          "code_total_files": 80,
           "cron": [],
           "db": [
             "public.can_access_realtime_topic",
@@ -119043,6 +119043,12 @@
         "statements": 30,
         "statements_sha": "e74cb478e6ab4cd9",
         "version": "20270101210000"
+      },
+      {
+        "name": "historico_abrir_arquivo_rapido",
+        "statements": 1,
+        "statements_sha": "d4f2a1d8e12424dd",
+        "version": "20270101230000"
       }
     ],
     "policies": [

@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 02:15 UTC
+
+- **functions** alterado (3): `public.historico_pode_abrir_arquivo(p_caminho text)`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`
+- **migrations** adicionado (1): `20270101230000_historico_abrir_arquivo_rapido`
+
 ## 2027-01-02 01:12 UTC
 
 - **colunas** adicionado (7): `public.historico_nomes.antigo`, `public.historico_nomes.atual`, `public.historico_nomes.criado_em`, `public.historico_nomes.so_equipe`, `public.historico_outro_numero.criado_em`, `public.historico_outro_numero.mensagem_id`, `public.historico_outro_numero.titular`

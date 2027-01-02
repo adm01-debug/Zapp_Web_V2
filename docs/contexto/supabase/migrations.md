@@ -1339,3 +1339,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261231235900 | [rascunho_deep_link](migrations/20261231235900_rascunho_deep_link.sql) | 17 |
 | 20270101030000 | [historico_ajustes](migrations/20270101030000_historico_ajustes.sql) | 15 |
 | 20270101210000 | [historico_nome_atual_e_outro_numero](migrations/20270101210000_historico_nome_atual_e_outro_numero.sql) | 30 |
+| 20270101230000 | [historico_abrir_arquivo_rapido](migrations/20270101230000_historico_abrir_arquivo_rapido.sql) | 1 |
