@@ -86,6 +86,8 @@ beforeEach(() => {
     select: () => {
       const builder: Record<string, (...args: unknown[]) => unknown> = {};
       builder.order = () => builder;
+      // ZAPP-14: a listagem filtra os arquivados antes de ordenar.
+      builder.is = () => builder;
       builder.range = () => Promise.resolve({ data: [emoji()], error: null });
       return builder;
     },
@@ -275,6 +277,7 @@ describe('CustomEmojiPicker — fechar com prévia pendente não deixa órfão (
       select: () => {
         const montador: Record<string, (...args: unknown[]) => unknown> = {};
         montador.order = () => montador;
+        montador.is = () => montador;
         montador.range = () => Promise.resolve({ data: [emoji()], error: null });
         return montador;
       },

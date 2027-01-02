@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
   insert: vi.fn(),
   updateEq: vi.fn(),
   deleteEq: vi.fn(),
+  archiveRpc: vi.fn(),
   storageFrom: vi.fn(),
   storageUpload: vi.fn(),
   storageRemove: vi.fn(),
@@ -37,6 +38,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: mocks.tableFrom,
+    rpc: mocks.archiveRpc,
     storage: { from: mocks.storageFrom },
     auth: { getUser: mocks.getUser },
     functions: { invoke: mocks.invoke },
@@ -85,6 +87,8 @@ beforeEach(() => {
   mocks.tableFrom.mockImplementation(() => {
     const builder: Record<string, unknown> = {};
     builder.select = () => builder;
+    // ZAPP-14: a listagem filtra os arquivados antes de ordenar.
+    builder.is = () => builder;
     builder.order = (...args: unknown[]) => { mocks.order(...args); return builder; };
     builder.range = (from: number, to: number) => mocks.range(from, to);
     builder.insert = (payload: unknown) => mocks.insert(payload);
@@ -102,6 +106,7 @@ beforeEach(() => {
   mocks.range.mockResolvedValue({ data: page(0, 2), error: null });
   mocks.updateEq.mockResolvedValue({ error: null });
   mocks.deleteEq.mockResolvedValue({ error: null });
+  mocks.archiveRpc.mockResolvedValue({ error: null });
   mocks.storageUpload.mockResolvedValue({ error: null });
   mocks.storageRemove.mockResolvedValue({ data: null, error: null });
   mocks.getPublicUrl.mockReturnValue({ data: { publicUrl: `${BASE}novo.png` } });
@@ -205,7 +210,7 @@ describe('useCustomEmojis — exclusão com confirmação', () => {
     expect(mocks.storageRemove).not.toHaveBeenCalled();
   });
 
-  it('confirmDelete remove a linha, apaga o arquivo e anuncia sucesso', async () => {
+  it('confirmDelete arquiva o emoji e anuncia sucesso, sem tocar no arquivo', async () => {
     const view = montar();
     await waitFor(() => expect(view.result.current.emojis).toHaveLength(2));
 
@@ -216,8 +221,12 @@ describe('useCustomEmojis — exclusão com confirmação', () => {
       await view.result.current.confirmDelete();
     });
 
-    expect(mocks.deleteEq).toHaveBeenCalledWith('id', 'e0');
-    expect(mocks.storageRemove).toHaveBeenCalledWith(BUCKET, ['e0.png']);
+    // ZAPP-14: nada se apaga — arquiva pela RPC e o objeto do bucket continua guardado.
+    expect(mocks.archiveRpc).toHaveBeenCalledWith('archive_media_item', {
+      p_table: 'custom_emojis',
+      p_id: 'e0',
+    });
+    expect(mocks.storageRemove).not.toHaveBeenCalled();
     expect(view.result.current.emojis.map((em) => em.id)).toEqual(['e1']);
     expect(view.result.current.pendingDelete).toBeNull();
     expect(mocks.toastSuccess).toHaveBeenCalledTimes(1);

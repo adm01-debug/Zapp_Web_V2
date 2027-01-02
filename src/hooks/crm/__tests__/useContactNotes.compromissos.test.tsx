@@ -23,6 +23,8 @@ const h = vi.hoisted(() => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const q: any = {
       select: () => q,
+      // ZAPP-18: a nota arquivada fica fora da linha do tempo (`deleted_at IS NULL`).
+      is: () => q,
       eq: () => q,
       in: () => q,
       order: () => q,
