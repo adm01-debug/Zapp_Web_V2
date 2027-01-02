@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "855598c21e22cfe246be5cc5c53c137a95d3484e",
+  "sha": "22e689d2fd85ce409e6fae789955eb887634095c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2027-01-02 01:44 UTC",
-  "files_total": 15697,
-  "code_files": 9092,
-  "code_lines": 1370995
+  "generated_at": "2027-01-02 10:39 UTC",
+  "files_total": 15699,
+  "code_files": 9094,
+  "code_lines": 1371030
  },
  "version": "1.3.2",
- "facts_hash": "8b63a4551aef5e6a",
+ "facts_hash": "27aac27107032f61",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3257,
+   ".sql": 3259,
    ".tsx": 2785,
    ".ts": 2390,
    ".mjs": 527,
@@ -23113,7 +23113,7 @@
      }
     ],
     "constraints": [
-     "constraint historico_cargas_origem_check CHECK (origem = 'whaticket')"
+     "constraint historico_cargas_origem_check CHECK (origem IN ('whaticket', 'poli', 'zappweb', 'evolution'))"
     ],
     "src": "supabase/migrations/20261230200000_historico_whaticket.sql",
     "comment": "Cada execução da carga do histórico; permite conferir e localizar o que entrou em cada uma.",
@@ -23668,6 +23668,15 @@
     "constraints": [],
     "src": "supabase/tests/talkx_cancel_em_voo_mantem_confirmacao.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "historico_complementos": {
+    "columns": [],
+    "constraints": [
+     "constraint historico_complementos_fonte_check CHECK (fonte IN ('whaticket', 'poli', 'zappweb', 'evolution'))"
+    ],
+    "src": "supabase/voltas/volta-20270102010000_historico_fonte_bitrix.sql",
+    "comment": "O que outras fontes sabem de uma mensagem do histórico. Derivado: pode ser refeito por carga sem tocar na mensagem.",
     "origin": "migration"
    },
    "_rb_message_reactions_one_per_agent_20261107121000": {
@@ -59961,6 +59970,7 @@
    "supabase/migrations/20270101030000_historico_ajustes.sql",
    "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql",
    "supabase/migrations/20270101230000_historico_abrir_arquivo_rapido.sql",
+   "supabase/migrations/20270102010000_historico_fonte_bitrix.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -60067,6 +60077,7 @@
    "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
    "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
    "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql",
+   "supabase/voltas/volta-20270102010000_historico_fonte_bitrix.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -95960,7 +95971,7 @@
   {
    "module": "src/components",
    "files": 2563,
-   "lines": 432891,
+   "lines": 432896,
    "tables": [
     "agent_skills",
     "agent_visibility_grants",
@@ -97696,8 +97707,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1336,
-   "lines": 148136,
+   "files": 1337,
+   "lines": 148149,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -97914,8 +97925,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 8,
-   "lines": 921,
+   "files": 9,
+   "lines": 938,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -97929,7 +97940,8 @@
     "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
     "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
     "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
-    "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql"
+    "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql",
+    "supabase/voltas/volta-20270102010000_historico_fonte_bitrix.sql"
    ]
   },
   {
@@ -105642,6 +105654,7 @@
    "historico_ajustes",
    "historico_arquivos",
    "historico_cargas",
+   "historico_complementos",
    "historico_conversas",
    "historico_nomes",
    "historico_outro_numero",
@@ -140136,7 +140149,7 @@
    {
     "table": "historico_cargas",
     "column": "(tabela)",
-    "rule": "constraint historico_cargas_origem_check CHECK (origem = 'whaticket')"
+    "rule": "constraint historico_cargas_origem_check CHECK (origem IN ('whaticket', 'poli', 'zappweb', 'evolution'))"
    },
    {
     "table": "historico_arquivos",
@@ -140407,6 +140420,11 @@
     "table": "prova_hz503_asserts",
     "column": "marcador",
     "rule": "obrigatório"
+   },
+   {
+    "table": "historico_complementos",
+    "column": "(tabela)",
+    "rule": "constraint historico_complementos_fonte_check CHECK (fonte IN ('whaticket', 'poli', 'zappweb', 'evolution'))"
    },
    {
     "table": "_rb_message_reactions_one_per_agent_20261107121000",
@@ -195652,6 +195670,10 @@
    {
     "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
     "name": "mostra a mensagem respondida, as reações e o nome original do documento"
+   },
+   {
+    "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    "name": "mostra Bitrix24 como origem da conversa que só ele guardou"
    },
    {
     "file": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
@@ -309537,6 +309559,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "historico_complementos": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "historico_conversas": {
     "rls": "enabled",
     "SELECT": [],
@@ -336277,6 +336306,7 @@
    "tags": [],
    "prova_hz503_asserts": [],
    "vault.decrypted_secrets": [],
+   "historico_complementos": [],
    "_rb_message_reactions_one_per_agent_20261107121000": [
     "created_at"
    ],
@@ -338322,7 +338352,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "193/294 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
+   "193/295 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -386908,7 +386938,7 @@
   },
   "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx": {
    "path": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
-   "lines": 210,
+   "lines": 215,
    "is_test": true,
    "tests": [
     "intercalar",
@@ -386930,6 +386960,7 @@
     "contato compartilhado mostra nome e telefone",
     "o que veio de outras fontes",
     "mostra a mensagem respondida, as reações e o nome original do documento",
+    "mostra Bitrix24 como origem da conversa que só ele guardou",
     "diz de qual sistema veio e avisa quando só restou o endereço do arquivo",
     "documento que não foi recuperado ainda diz o nome que tinha",
     "texto recuperado toma o lugar do aviso de não entregue",
@@ -498689,6 +498720,10 @@
    "path": "supabase/migrations/20270101230000_historico_abrir_arquivo_rapido.sql",
    "lines": 24
   },
+  "supabase/migrations/20270102010000_historico_fonte_bitrix.sql": {
+   "path": "supabase/migrations/20270102010000_historico_fonte_bitrix.sql",
+   "lines": 13
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -499634,6 +499669,10 @@
   "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql": {
    "path": "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql",
    "lines": 15
+  },
+  "supabase/voltas/volta-20270102010000_historico_fonte_bitrix.sql": {
+   "path": "supabase/voltas/volta-20270102010000_historico_fonte_bitrix.sql",
+   "lines": 17
   },
   "supabase-export/BLOCO_01_schema_completo.sql": {
    "path": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -502927,10 +502966,23 @@
   }
  },
  "git": {
-  "sha": "855598c21e22cfe246be5cc5c53c137a95d3484e",
+  "sha": "22e689d2fd85ce409e6fae789955eb887634095c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "22e689d2",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "feat(historico): aceita o Bitrix24 como fonte do histórico (#4763)",
+    "files": [
+     "src/components/inbox/chat/HistoricoBubble.tsx",
+     "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+     "src/lib/historicoWhaticket.ts",
+     "supabase/migrations/20270102010000_historico_fonte_bitrix.sql",
+     "supabase/voltas/volta-20270102010000_historico_fonte_bitrix.sql"
+    ]
+   },
    {
     "sha": "855598c2",
     "date": "2027-01-01",
@@ -503517,31 +503569,28 @@
      "scripts/ci/e2e-teardown.unit.mjs",
      "scripts/ci/edges-sem-caller.unit.mjs"
     ]
-   },
-   {
-    "sha": "114896bf",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): carimbo de atualização não redesenha a tela no meio de outro desenho (#4699)",
-    "files": [
-     "src/components/dashboard/ProgressiveDisclosureDashboard.tsx",
-     "src/components/dashboard/__tests__/ProgressiveDisclosureDashboard.test.tsx",
-     "src/hooks/team-chat/useTeamUnreadTotal.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/inbox/chat/HistoricoBubble.tsx",
+    6
+   ],
    [
     "scripts/automation.config.json",
     6
    ],
    [
-    "src/components/inbox/chat/HistoricoBubble.tsx",
+    "supabase/deployment-manifest.json",
     5
    ],
    [
-    "supabase/deployment-manifest.json",
-    5
+    "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
+    4
+   ],
+   [
+    "src/lib/historicoWhaticket.ts",
+    4
    ],
    [
     "ESTADO.md",
@@ -503549,14 +503598,6 @@
    ],
    [
     "src/components/inbox/ChatPanel.tsx",
-    3
-   ],
-   [
-    "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
-    3
-   ],
-   [
-    "src/lib/historicoWhaticket.ts",
     3
    ],
    [

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `855598c21e` · branch `main` · 2027-01-02 01:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `22e689d2fd` · branch `main` · 2027-01-02 10:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -145,6 +145,7 @@
 | `historico_ajustes` | enabled | — | — | — | — |
 | `historico_arquivos` | enabled | — | — | — | — |
 | `historico_cargas` | enabled | — | — | — | — |
+| `historico_complementos` | enabled | — | — | — | — |
 | `historico_conversas` | enabled | — | — | — | — |
 | `historico_nomes` | enabled | — | — | — | — |
 | `historico_outro_numero` | enabled | — | — | — | — |

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `855598c21e` · branch `main` · 2027-01-02 01:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `22e689d2fd` · branch `main` · 2027-01-02 10:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -136,6 +136,7 @@
 | `historico_ajustes` | Correções sobre mensagens do histórico. A mensagem original nunca muda; retirar a linha desfaz o ajuste. | 6 colunas | migration |
 | `historico_arquivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `historico_cargas` | Cada execução da carga do histórico; permite conferir e localizar o que entrou em cada uma. | 6 colunas | migration |
+| `historico_complementos` | O que outras fontes sabem de uma mensagem do histórico. Derivado: pode ser refeito por carga sem tocar na mensagem. | 0 colunas | migration |
 | `historico_conversas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `historico_nomes` | Assinatura ou título antigo (minúsculo, sem espaço sobrando) e a forma atual, de quem mudou de nome. | 4 colunas | migration |
 | `historico_outro_numero` | Mensagens do histórico que são do WhatsApp de outro titular. Retirar a linha tira a mensagem da tela própria. | 3 colunas | migration |
@@ -306,8 +307,7 @@
 | `service_account_type` (enum) | google_sheets, google_docs, google_calendar, google_drive, dropbox |  | banco |
 | `ai_provider_type` (enum) | lovable_ai, openai_compatible, google_gemini, custom_webhook, custom_agent |  | banco |
 | `multiplix_dispatch_status` (enum) | draft, scheduled, sending, paused, completed, completed_with_failures, failed, cancelled |  | banco |
-| `multiplix_recipient_status` (enum) | pending, sending, sent, delivered, read, failed, skipped, cancelled, outcome_unknown |  | banco |
-| … +556 linhas — lista completa em `context.json` | | | |
+| … +557 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -621,7 +621,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_zapp_mig133_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 193/294 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
+- 193/295 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `copilot_presence`, `copilot_sessions`, `copilot_insights`, `copilot_insight_feedback`, `client_wallet_rules`, `calls`, `whatsapp_groups`, `message_templates`, `agent_stats`, `agent_achievements`, `queue_members`, `queue_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

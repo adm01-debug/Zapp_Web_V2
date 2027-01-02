@@ -10051,14 +10051,14 @@
   {
    "arquivo": "src/components/inbox/chat/__tests__/historicoWhaticket.test.tsx",
    "tipo": "unit",
-   "linhas": 210,
+   "linhas": 215,
    "testa": [
     "src/components/inbox/chat/HistoricoBubble.tsx",
     "src/hooks/chat/useConversaComHistorico.ts",
     "src/lib/historicoWhaticket.ts",
     "src/types/chat.ts"
    ],
-   "casos": 22
+   "casos": 23
   },
   {
    "arquivo": "src/components/inbox/chat/__tests__/LinkPreviewCard.imagem-proxy.test.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "855598c21e22cfe246be5cc5c53c137a95d3484e",
+  "commit": "22e689d2fd85ce409e6fae789955eb887634095c",
   "branch": "main",
-  "data_commit": "2027-01-01T22:42:51-03:00",
+  "data_commit": "2027-01-02T07:38:04-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "22e689d2",
+    "data": "2027-01-02",
+    "assunto": "feat(historico): aceita o Bitrix24 como fonte do histórico (#4763)"
+   },
    {
     "sha": "855598c2",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "38e3e5e0",
     "data": "2026-12-29",
     "assunto": "fix(db): lote de oito consertos já conferidos, com as telas e testes deles (#4704)"
-   },
-   {
-    "sha": "f00aac1a",
-    "data": "2026-12-29",
-    "assunto": "fix(db): mídia do contato abre pela pasta do contato (#4694)"
    }
   ],
-  "arquivos_mudados_7d": 851,
+  "arquivos_mudados_7d": 831,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/inbox",
-    "mudancas": 798
+    "mudancas": 800
    },
    {
     "pasta": "docs/reconciliation/reaudit",
@@ -238,16 +238,16 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/inbox/chat/HistoricoBubble.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/AdminTelemetriaPage.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/schema-manifest.json",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/agentes/funcoes-orfas-superadas.md",
-    "mudancas": 5
    },
    {
     "arquivo": "docs/agentes/vercel-deploy.md",
@@ -270,10 +270,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/inbox/chat/HistoricoBubble.tsx",
-    "mudancas": 5
-   },
-   {
     "arquivo": "supabase/schema-catalog.json",
     "mudancas": 5
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "docs/DEPLOYMENT.md",
+    "mudancas": 4
+   },
+   {
+    "arquivo": "docs/agentes/funcoes-orfas-superadas.md",
     "mudancas": 4
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15833,
+  "arquivos_total": 15835,
   "arquivos_codigo": 5863,
-  "linhas_codigo": 1073869,
+  "linhas_codigo": 1073874,
   "rotas": 21,
   "rotas_http_backend": 11,
   "vistas_por_id": 57,
@@ -326,7 +326,7 @@
   "hooks": 635,
   "edge_functions": 103,
   "tabelas": 290,
-  "migrations": 1336,
+  "migrations": 1337,
   "cron_jobs": 57,
   "testes": 3231,
   "workflows": 26,
@@ -780,7 +780,7 @@
   },
   "src/components": {
    "arquivos": 2563,
-   "linhas": 432891
+   "linhas": 432896
   },
   "src/config": {
    "arquivos": 3,
