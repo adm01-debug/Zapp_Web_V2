@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3722401f2dfccd9ed97faad93245ef8a3d99e98e",
+  "commit": "855598c21e22cfe246be5cc5c53c137a95d3484e",
   "branch": "main",
-  "data_commit": "2027-01-01T21:38:48-03:00",
+  "data_commit": "2027-01-01T22:42:51-03:00",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "ultimos_commits": [
+   {
+    "sha": "855598c2",
+    "data": "2027-01-01",
+    "assunto": "perf(historico): abrir arquivo do histórico sem varrer as mensagens (#4762)"
+   },
    {
     "sha": "3722401f",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "f00aac1a",
     "data": "2026-12-29",
     "assunto": "fix(db): mídia do contato abre pela pasta do contato (#4694)"
-   },
-   {
-    "sha": "5489c103",
-    "data": "2026-12-29",
-    "assunto": "fix(telas): exclusão e edição alheias, fila com histórico e Fechar conversa avisam a verdade (#4703)"
    }
   ],
-  "arquivos_mudados_7d": 849,
+  "arquivos_mudados_7d": 851,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/contexto/supabase",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 307
+    "mudancas": 306
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/deployment-manifest.json",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "ESTADO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 15831,
+  "arquivos_total": 15833,
   "arquivos_codigo": 5863,
   "linhas_codigo": 1073869,
   "rotas": 21,
@@ -326,7 +326,7 @@
   "hooks": 635,
   "edge_functions": 103,
   "tabelas": 290,
-  "migrations": 1335,
+  "migrations": 1336,
   "cron_jobs": 57,
   "testes": 3231,
   "workflows": 26,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3722401f2dfccd9ed97faad93245ef8a3d99e98e",
+  "sha": "855598c21e22cfe246be5cc5c53c137a95d3484e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
-  "generated_at": "2027-01-02 00:40 UTC",
-  "files_total": 15695,
-  "code_files": 9090,
-  "code_lines": 1370956
+  "generated_at": "2027-01-02 01:44 UTC",
+  "files_total": 15697,
+  "code_files": 9092,
+  "code_lines": 1370995
  },
  "version": "1.3.2",
- "facts_hash": "3f4da36816ec5f45",
+ "facts_hash": "8b63a4551aef5e6a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -372,7 +372,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 3255,
+   ".sql": 3257,
    ".tsx": 2785,
    ".ts": 2390,
    ".mjs": 527,
@@ -45184,16 +45184,17 @@
     "args": "p_caminho text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
+    "src": "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256) JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta) AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);",
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256) JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND ((EXISTS (SELECT 1 FROM public.historico_outro_numero o WHERE o.mensagem_id = m.id) AND public.is_admin_or_supervisor(auth.uid())) OR (NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta) AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END))) …",
     "raises": [],
     "tables": [
      "historico_ajustes",
      "historico_arquivos",
      "historico_complementos",
      "historico_conversas",
+     "historico_outro_numero",
      "mensagens_historico"
     ]
    },
@@ -59959,6 +59960,7 @@
    "supabase/migrations/20261231235900_rascunho_deep_link.sql",
    "supabase/migrations/20270101030000_historico_ajustes.sql",
    "supabase/migrations/20270101210000_historico_nome_atual_e_outro_numero.sql",
+   "supabase/migrations/20270101230000_historico_abrir_arquivo_rapido.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -60064,6 +60066,7 @@
    "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
    "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
    "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
+   "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -97693,8 +97696,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1335,
-   "lines": 148112,
+   "files": 1336,
+   "lines": 148136,
    "tables": [
     "audit_logs",
     "department_invites",
@@ -97911,8 +97914,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 7,
-   "lines": 906,
+   "files": 8,
+   "lines": 921,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -97925,7 +97928,8 @@
     "supabase/voltas/volta-20261231234500_close_conversation_motivo_valido.sql",
     "supabase/voltas/volta-20261231235900_rascunho_deep_link.sql",
     "supabase/voltas/volta-20270101030000_historico_ajustes.sql",
-    "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql"
+    "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
+    "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql"
    ]
   },
   {
@@ -295814,16 +295818,17 @@
     "args": "p_caminho text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
+    "src": "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256) JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta) AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);",
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.historico_arquivos a JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256 OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256) JOIN public.historico_conversas h ON h.id = m.conversa_id WHERE a.caminho = p_caminho AND ((EXISTS (SELECT 1 FROM public.historico_outro_numero o WHERE o.mensagem_id = m.id) AND public.is_admin_or_supervisor(auth.uid())) OR (NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta) AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid()) ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END))) …",
     "raises": [],
     "tables": [
      "historico_ajustes",
      "historico_arquivos",
      "historico_complementos",
      "historico_conversas",
+     "historico_outro_numero",
      "mensagens_historico"
     ]
    },
@@ -498680,6 +498685,10 @@
    "lines": 279,
    "uses_service_role": true
   },
+  "supabase/migrations/20270101230000_historico_abrir_arquivo_rapido.sql": {
+   "path": "supabase/migrations/20270101230000_historico_abrir_arquivo_rapido.sql",
+   "lines": 24
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -499621,6 +499630,10 @@
   "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql": {
    "path": "supabase/voltas/volta-20270101210000_historico_nome_atual_e_outro_numero.sql",
    "lines": 183
+  },
+  "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql": {
+   "path": "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql",
+   "lines": 15
   },
   "supabase-export/BLOCO_01_schema_completo.sql": {
    "path": "supabase-export/BLOCO_01_schema_completo.sql",
@@ -502914,10 +502927,20 @@
   }
  },
  "git": {
-  "sha": "3722401f2dfccd9ed97faad93245ef8a3d99e98e",
+  "sha": "855598c21e22cfe246be5cc5c53c137a95d3484e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Zapp_Web_V2",
   "commits": [
+   {
+    "sha": "855598c2",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "perf(historico): abrir arquivo do histórico sem varrer as mensagens (#4762)",
+    "files": [
+     "supabase/migrations/20270101230000_historico_abrir_arquivo_rapido.sql",
+     "supabase/voltas/volta-20270101230000_historico_abrir_arquivo_rapido.sql"
+    ]
+   },
    {
     "sha": "3722401f",
     "date": "2027-01-01",
@@ -503505,39 +503528,19 @@
      "src/components/dashboard/__tests__/ProgressiveDisclosureDashboard.test.tsx",
      "src/hooks/team-chat/useTeamUnreadTotal.ts"
     ]
-   },
-   {
-    "sha": "d93a745a",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(ia): transcrição que falha sai da ordem, e alerta de caixa muda volta a sair (#4695)",
-    "files": [
-     "src/components/inbox/AudioMessagePlayer.tsx",
-     "src/components/inbox/__tests__/AudioMessagePlayer.indisponivel.test.tsx",
-     "supabase/deployment-manifest.json",
-     "supabase/functions/_shared/servico-fora.test.ts",
-     "supabase/functions/_shared/servico-fora.ts",
-     "supabase/functions/ai-transcribe-audio/deepseek-stt.test.ts",
-     "supabase/functions/ai-transcribe-audio/index.test.ts",
-     "supabase/functions/ai-transcribe-audio/index.ts",
-     "supabase/functions/ai-transcribe-audio/retomada.test.ts",
-     "supabase/functions/ai-transcribe-audio/retomada.ts",
-     "supabase/functions/connection-health-check/index.test.ts",
-     "supabase/functions/connection-health-check/index.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/deployment-manifest.json",
-    6
-   ],
    [
     "scripts/automation.config.json",
     6
    ],
    [
     "src/components/inbox/chat/HistoricoBubble.tsx",
+    5
+   ],
+   [
+    "supabase/deployment-manifest.json",
     5
    ],
    [
@@ -503605,7 +503608,7 @@
     2
    ],
    [
-    "src/components/inbox/AudioMessagePlayer.tsx",
+    "scripts/db-audit/whatsapp-media-select-scope.test.sh",
     2
    ]
   ]
