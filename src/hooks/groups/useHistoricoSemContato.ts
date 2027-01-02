@@ -13,7 +13,7 @@ export interface ConversaSemContato {
   ultima: string | null;
 }
 
-/** `outro-numero`: WhatsApp de outro titular, nunca misturado às conversas da empresa (migration 20270101190000). */
+/** `outro-numero`: WhatsApp de outro titular, nunca misturado às conversas da empresa (migration 20270101210000). */
 export type ListaDoHistorico = 'sem-contato' | 'outro-numero';
 
 const RPC: Record<ListaDoHistorico, { lista: string; conversa: string }> = {
