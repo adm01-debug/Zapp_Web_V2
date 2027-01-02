@@ -130,6 +130,11 @@ verify_jwt = false
 [functions.cliente-respondeu-despachar]
 verify_jwt = false
 
+# E332: despacha os avisos de entrega/leitura/falha dos envios feitos por outros
+# sistemas pelo Zapp. Autoriza pelo x-cron-secret dedicado do Vault (nao JWT).
+[functions.zapp-envio-eventos-despachar]
+verify_jwt = false
+
 # Recebedor de eventos do kit promo-tarefas que APLICA o evento (tarefas_processar_evento:
 # colaborador.*, calendario.feriado.*, regras de tarefa). Caller e o despachante de outro
 # SISTEMA (DP V3...), que so manda a assinatura HMAC (x-webhook-signature + x-timestamp),

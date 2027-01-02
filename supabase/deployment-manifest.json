@@ -4,13 +4,13 @@
   "legacy_unmanaged_functions": [],
   "config": {
     "path": "supabase/config.toml",
-    "sha256": "f844158c18a350bf5d2be492d0eafd561d13ad709b29d8dbfc7247d16e84739b"
+    "sha256": "68098cfaf2cddfa578d32e15a7d93cd48c0fae0bf124a0e05b647cd320e80043"
   },
   "summary": {
-    "function_count": 103,
-    "source_file_count": 232,
+    "function_count": 104,
+    "source_file_count": 233,
     "verify_jwt_true": 81,
-    "verify_jwt_false": 22
+    "verify_jwt_false": 23
   },
   "orphan_allowlist": ["bitrix-api", "sicoob-bridge", "sicoob-bridge-reply", "sync-call-records"],
   "source_files": [
@@ -956,8 +956,8 @@
     },
     {
       "path": "supabase/functions/integration-messages/index.ts",
-      "bytes": 14172,
-      "sha256": "b3ff8bd27cec8d4faf284d408fee3397437a5b84e9259ac450756b3e15878a1b"
+      "bytes": 25082,
+      "sha256": "b113a8a7dc7eee134a1afd89e1f36fcadf93b1425a60fbc2cbb20d9722ff6e62"
     },
     {
       "path": "supabase/functions/invite-user/index.ts",
@@ -1173,6 +1173,11 @@
       "path": "supabase/functions/whatsapp-webhook/index.ts",
       "bytes": 15839,
       "sha256": "0371a5a9ec0867f248c439df3d24226ba904083f717b4fe33f8f8bebba3f5ccd"
+    },
+    {
+      "path": "supabase/functions/zapp-envio-eventos-despachar/index.ts",
+      "bytes": 11123,
+      "sha256": "35f10c555e572d5d303c853f6d3ba5b77490a39a92cbe882b5971a2802e6d82d"
     }
   ],
   "functions": [
@@ -2902,7 +2907,7 @@
       "name": "integration-messages",
       "entrypoint": "supabase/functions/integration-messages/index.ts",
       "verify_jwt": false,
-      "source_sha256": "ddc3a2784104d1af5b6cd6cd4b90bb445ded1b9eaa254d535c2be0000ff2d16d",
+      "source_sha256": "aaa422262bc1e5d2aaefa97f035891f863a4df9ba31fa501be8ff8ddd5d447b4",
       "source_files": [
         "supabase/functions/_shared/client-ip.ts",
         "supabase/functions/_shared/contract-kit.ts",
@@ -3753,7 +3758,24 @@
         "supabase/functions/_shared/validation.ts",
         "supabase/functions/whatsapp-webhook/index.ts"
       ]
+    },
+    {
+      "name": "zapp-envio-eventos-despachar",
+      "entrypoint": "supabase/functions/zapp-envio-eventos-despachar/index.ts",
+      "verify_jwt": false,
+      "source_sha256": "d6c09c6755a7dd71f4ba6e4f23736c73880dd56e5b05415af1243a8b70677961",
+      "source_files": [
+        "supabase/functions/_shared/client-ip.ts",
+        "supabase/functions/_shared/cors-origins.ts",
+        "supabase/functions/_shared/cron-secret-auth.ts",
+        "supabase/functions/_shared/hmac-validation.ts",
+        "supabase/functions/_shared/rate-limit-log.ts",
+        "supabase/functions/_shared/redact-pii.ts",
+        "supabase/functions/_shared/request-policy.ts",
+        "supabase/functions/_shared/validation.ts",
+        "supabase/functions/zapp-envio-eventos-despachar/index.ts"
+      ]
     }
   ],
-  "manifest_sha256": "806690e2c00d599103f6a05806126fc3a4e104b49c14ad6ff309f2914aeb51f0"
+  "manifest_sha256": "c1b988260b2b0bf118eaab4f66eec6bb6971ac9e59b28e897a530436931e6edf"
 }

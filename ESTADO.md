@@ -53,6 +53,7 @@ partir do código e falha quando:
 | `ai-transcribe-audio` | A | `src/components/inbox/AudioMessagePlayer.tsx:73` · `supabase/functions/_shared/evolution-webhook-messages.ts:1756` |
 | `ai-usage-outbox-drain` | C | `supabase/migrations/20261103223000_ai_usage_outbox_drain_cron.sql:64` · `supabase/config.toml:108` |
 | `cliente-respondeu-despachar` | C | `supabase/migrations/20261219130000_cliente_respondeu_outbox_v1.sql:248` · `supabase/config.toml:130` |
+| `zapp-envio-eventos-despachar` | C | `supabase/migrations/20270102040000_e332_retorno_envio_externo.sql:411` · `supabase/config.toml:135` |
 | `approve-password-reset` | A | `src/components/security/PasswordResetRequestsPanel.tsx:32` · `src/components/security/PasswordResetRequestsPanel.tsx:51` · `src/hooks/security/usePasswordResetRequests.ts:51` · `src/hooks/security/usePasswordResetRequests.ts:72` |
 | `auth-login` | A | `src/lib/serverLogin.ts:129` · `supabase/config.toml:42` |
 | `auto-close-conversations` | C | `supabase/migrations/20261130150000_auto_close_conversations_cron.sql:74` |
@@ -89,7 +90,7 @@ partir do código e falha quando:
 | `external-db-proxy` | A | `src/lib/externalProxy.ts:33` |
 | `external-send-message` | D | `supabase/config.toml:59` |
 | `fetch-link-preview` | B | `supabase/functions/_shared/evolution-webhook-messages.ts:312` |
-| `file-security-scanner` | A | `src/services/fileSecurityScanner.service.ts:45` · `supabase/config.toml:144` |
+| `file-security-scanner` | A | `src/services/fileSecurityScanner.service.ts:45` · `supabase/config.toml:149` |
 | `get-call-recording` | A | `src/hooks/calls/useCallRecording.ts:35` · `supabase/config.toml:89` |
 | `get-mapbox-token` | A | `src/lib/mapboxToken.ts:87` |
 | `get-sip-password` | A | `src/lib/calls/sipProvisioning.ts:98` |
@@ -126,8 +127,8 @@ partir do código e falha quando:
 | `talkx-scheduler` | C | `supabase/migrations/20261117110000_talkx_cron_tick_lock_e_janela.sql:259` |
 | `talkx-send` | A | `src/hooks/integrations/useTalkX.ts:571` · `src/hooks/integrations/useTalkX.ts:587` · `src/hooks/integrations/useTalkX.ts:596` · `src/hooks/integrations/useTalkX.ts:605` · `src/hooks/integrations/useTalkXTemplates.ts:354` · `supabase/functions/talkx-scheduler/index.ts:346` · `supabase/migrations/20261001391230_talkx_engine_tick.sql:60` |
 | `talkx-storage-purge` | C | `supabase/migrations/20261005111026_talkx_storage_purge_drain.sql:189` |
-| `tarefas-api` | D | `supabase/config.toml:153` |
-| `tarefas-inbox` | D | `supabase/config.toml:138` |
+| `tarefas-inbox` | D | `supabase/config.toml:143` |
+| `tarefas-api` | D | `supabase/config.toml:158` |
 | `voice-agent` | A | `src/hooks/voice/processTranscript.ts:12` |
 | `voice-changer` | A | `src/components/inbox/VoiceChangerPicker.tsx:247` |
 | `voice-copilot-action` | A | `src/hooks/voice/acaoDeEscritaDeVoz.ts:115` · `src/hooks/voice/consultaDeConversa.ts:114` · `supabase/functions/_shared/voice-consulta.ts:185` |

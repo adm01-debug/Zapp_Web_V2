@@ -49,6 +49,9 @@ const REVIEWED_VAULT = {
   // cliente.respondeu v1: o segredo do consumidor entra como parametro da RPC
   // (nunca hardcoded) e a RPC so tem EXECUTE para service_role; nao le de volta.
   '20261219140000_cliente_respondeu_cadastra_destino.sql': '77ae3d99bb5b8034ebac92f2561f56ef8b9b846d',
+  // E332: segredo dedicado do cron do despachante de retorno de envio, gerado in-db
+  // (gen_random_bytes), criado so se ausente; leitura restrita a service_role.
+  '20270102040000_e332_retorno_envio_externo.sql': '7fb242111ad95a9e6faa577690e6c3334aa8b503',
 };
 const LOCAL_URL_CONFIGURATION = new Set([
   '20261001391230_talkx_engine_tick.sql',
