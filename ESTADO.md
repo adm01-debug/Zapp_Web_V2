@@ -135,6 +135,7 @@ partir do código e falha quando:
 | `webhook-diagnostic` | A | `src/components/monitoring/hooks/useMonitoringActions.ts:96` |
 | `webhook-replay` | A | `src/services/deadLetter.service.ts:58` |
 | `whatsapp-webhook` | D | `supabase/config.toml:11` |
+| `zapp-send` | D | `supabase/config.toml:159` |
 
 ## Órfãs (12) — GATE B
 
