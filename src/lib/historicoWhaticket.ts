@@ -60,7 +60,7 @@ interface Complemento {
   sem_remetente?: boolean;
 }
 
-const ORIGEM: Record<string, string> = { poli: 'Poli', zappweb: 'ZappWeb', evolution: 'Evolution' };
+const ORIGEM: Record<string, string> = { poli: 'Poli', zappweb: 'ZappWeb', evolution: 'Evolution', bitrix: 'Bitrix24' };
 
 const TIPO: Record<HistoricoRow['tipo'], Message['type']> = {
   text: 'text', image: 'image', audio: 'audio', video: 'video', document: 'document', sticker: 'sticker',
