@@ -157,6 +157,7 @@
 | public.historico_conversas | carga_id | public.historico_cargas | id | NO ACTION | NO ACTION |
 | public.historico_conversas | contact_id | public.contacts | id | RESTRICT | NO ACTION |
 | public.historico_conversas | whatsapp_group_id | public.whatsapp_groups | id | RESTRICT | NO ACTION |
+| public.historico_outro_numero | mensagem_id | public.mensagens_historico | id | RESTRICT | NO ACTION |
 | public.historico_reacoes | carga_id | public.historico_cargas | id | NO ACTION | NO ACTION |
 | public.historico_reacoes | mensagem_id | public.mensagens_historico | id | RESTRICT | NO ACTION |
 | public.instance_pauses | investigated_by | public.profiles | id | SET NULL | NO ACTION |

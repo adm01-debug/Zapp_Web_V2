@@ -430,6 +430,8 @@ Uso e tamanho em `stats.md`.
 | public.historico_conversas | historico_conversas_contato_idx | btree | contact_id | não | sim |  |
 | public.historico_conversas | historico_conversas_grupo_idx | btree | whatsapp_group_id | não | sim | `(whatsapp_group_id IS NOT NULL)` |
 | public.historico_conversas | historico_conversas_pkey | btree | id | sim | sim |  |
+| public.historico_nomes | historico_nomes_pkey | btree | antigo | sim | sim |  |
+| public.historico_outro_numero | historico_outro_numero_pkey | btree | mensagem_id | sim | sim |  |
 | public.historico_reacoes | historico_reacoes_carga_idx | btree | carga_id | não | sim |  |
 | public.historico_reacoes | historico_reacoes_pkey | btree | mensagem_id, da_equipe | sim | sim |  |
 | public.instance_pauses | idx_instance_pauses_investigated_by | btree | investigated_by | não | sim |  |

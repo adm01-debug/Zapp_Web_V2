@@ -2,6 +2,17 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 01:12 UTC
+
+- **colunas** adicionado (7): `public.historico_nomes.antigo`, `public.historico_nomes.atual`, `public.historico_nomes.criado_em`, `public.historico_nomes.so_equipe`, `public.historico_outro_numero.criado_em`, `public.historico_outro_numero.mensagem_id`, `public.historico_outro_numero.titular`
+- **constraints** adicionado (6): `public.historico_nomes.historico_nomes_antigo_check`, `public.historico_nomes.historico_nomes_atual_check`, `public.historico_nomes.historico_nomes_pkey`, `public.historico_outro_numero.historico_outro_numero_mensagem_id_fkey`, `public.historico_outro_numero.historico_outro_numero_pkey`, `public.historico_outro_numero.historico_outro_numero_titular_check`
+- **functions** adicionado (4): `public.historico_assinatura_atual(p_texto text, p_equipe boolean)`, `public.historico_nome_atual(p_nome text)`, `public.historico_outro_numero_conversa(p_conversa_id uuid, p_antes_de timestamp with time zone, p_antes_ordem integer, p_antes_id uuid, p_limite integer)`, `public.historico_outro_numero_lista()`
+- **functions** alterado (10): `public.get_profile_id_for_user(_user_id uuid)`, `public.get_visible_agent_ids(_user_id uuid)`, `public.historico_arquivos_do_contato(p_contact_id uuid, p_antes_de timestamp with time zone, p_antes_id uuid, p_limite integer)`, `public.historico_buscar(p_termo text, p_tipo text, p_so_links boolean, p_desde timestamp with time zone, p_tags text[], p_limite integer)`, `public.historico_da_conversa(p_contact_id uuid, p_antes_de timestamp with time zone, p_antes_ordem integer, p_antes_id uuid, p_limite integer)`, `public.historico_da_conversa_sem_contato(p_conversa_id uuid, p_antes_de timestamp with time zone, p_antes_ordem integer, p_antes_id uuid, p_limite integer)`, `public.historico_pode_abrir_arquivo(p_caminho text)`, `public.historico_sem_contato()`, `public.is_admin_or_supervisor(_user_id uuid)`, `public.is_contact_visible_to_user(_contact_id uuid, _user_id uuid)`
+- **indexes** adicionado (2): `public.historico_nomes_pkey`, `public.historico_outro_numero_pkey`
+- **lints** adicionado (2): `rls_no_policies:public.historico_nomes`, `rls_no_policies:public.historico_outro_numero`
+- **migrations** adicionado (1): `20270101210000_historico_nome_atual_e_outro_numero`
+- **tabelas** adicionado (2): `public.historico_nomes`, `public.historico_outro_numero`
+
 ## 2027-01-01 19:09 UTC
 
 - **colunas** adicionado (16): `public.historico_ajustes.apagada`, `public.historico_ajustes.criado_em`, `public.historico_ajustes.mensagem_id`, `public.historico_ajustes.motivo`, `public.historico_ajustes.oculta`, `public.historico_ajustes.sem_remetente`, `public.rascunhos_deep_link.consumido_em`, `public.rascunhos_deep_link.criado_em`, `public.rascunhos_deep_link.criador_id`, `public.rascunhos_deep_link.destinatario`, `public.rascunhos_deep_link.id`, `public.rascunhos_deep_link.origem`, `public.rascunhos_deep_link.ref`, `public.rascunhos_deep_link.referencia`, `public.rascunhos_deep_link.texto`, `public.rascunhos_deep_link.valido_ate`

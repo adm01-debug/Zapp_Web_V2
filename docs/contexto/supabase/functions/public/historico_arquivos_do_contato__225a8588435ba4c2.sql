@@ -10,7 +10,7 @@ BEGIN
     RAISE EXCEPTION 'sem acesso a este contato' USING ERRCODE = '42501';
   END IF;
   RETURN QUERY
-  SELECT m.id, m.criada_em, m.autor, m.atendente_nome, m.tipo, m.conteudo, a.caminho, a.mimetype, a.bytes
+  SELECT m.id, m.criada_em, m.autor, public.historico_nome_atual(m.atendente_nome), m.tipo, public.historico_assinatura_atual(m.conteudo, m.autor = 'atendente'), a.caminho, a.mimetype, a.bytes
   FROM public.historico_conversas h
   JOIN public.mensagens_historico m ON m.conversa_id = h.id
   JOIN public.historico_arquivos a ON a.sha256 = m.arquivo_sha256

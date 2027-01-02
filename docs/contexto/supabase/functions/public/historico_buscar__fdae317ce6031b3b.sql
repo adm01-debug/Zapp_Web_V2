@@ -19,7 +19,7 @@ BEGIN
     RETURN;
   END IF;
   RETURN QUERY
-  SELECT m.id, c.id, btrim(c.name || ' ' || coalesce(c.surname, '')), m.tipo, m.conteudo, m.criada_em
+  SELECT m.id, c.id, btrim(c.name || ' ' || coalesce(c.surname, '')), m.tipo, public.historico_assinatura_atual(m.conteudo, m.autor = 'atendente'), m.criada_em
   FROM public.mensagens_historico m
   JOIN public.historico_conversas h ON h.id = m.conversa_id
   JOIN public.contacts c ON c.id = h.contact_id

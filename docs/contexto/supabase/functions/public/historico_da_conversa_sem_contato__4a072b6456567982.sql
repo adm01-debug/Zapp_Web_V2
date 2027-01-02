@@ -10,12 +10,12 @@ BEGIN
     RAISE EXCEPTION 'só administrador ou supervisor' USING ERRCODE = '42501';
   END IF;
   RETURN QUERY
-  SELECT m.id, m.criada_em, m.ordem, m.autor, m.atendente_nome, m.atendente_codigo, m.tipo, m.conteudo,
+  SELECT m.id, m.criada_em, m.ordem, m.autor, public.historico_nome_atual(m.atendente_nome), m.atendente_codigo, m.tipo, public.historico_assinatura_atual(m.conteudo, m.autor = 'atendente'),
     CASE WHEN a.enviado_em IS NOT NULL THEN a.caminho END, a.mimetype, a.bytes, m.aviso, m.nota_interna, m.apagada OR coalesce(j.apagada, false), m.possivel_repetida,
     CASE WHEN x.mensagem_id IS NULL AND r.reacoes IS NULL AND j.sem_remetente IS NOT TRUE THEN m.dados
       ELSE coalesce(m.dados, '{}'::jsonb) || jsonb_build_object('complemento', jsonb_strip_nulls(jsonb_build_object(
-        'citada_id', x.citada_id, 'citada_texto', x.citada_texto, 'citada_autor', x.citada_autor, 'nome_arquivo', x.nome_arquivo,
-        'texto', x.texto_recuperado, 'reacoes', r.reacoes, 'sem_remetente', CASE WHEN j.sem_remetente THEN true END))) END
+        'citada_id', x.citada_id, 'citada_texto', public.historico_assinatura_atual(x.citada_texto, x.citada_autor = 'atendente'), 'citada_autor', x.citada_autor, 'nome_arquivo', x.nome_arquivo,
+        'texto', public.historico_assinatura_atual(x.texto_recuperado, m.autor = 'atendente'), 'reacoes', r.reacoes, 'sem_remetente', CASE WHEN j.sem_remetente THEN true END))) END
   FROM public.historico_conversas h
   JOIN public.mensagens_historico m ON m.conversa_id = h.id
   LEFT JOIN public.historico_complementos x ON x.mensagem_id = m.id

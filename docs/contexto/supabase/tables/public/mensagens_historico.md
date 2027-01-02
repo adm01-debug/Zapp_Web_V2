@@ -57,6 +57,7 @@
 |---|---|---|---|
 | public.historico_ajustes | historico_ajustes_mensagem_id_fkey | mensagem_id | RESTRICT |
 | public.historico_complementos | historico_complementos_mensagem_id_fkey | mensagem_id | RESTRICT |
+| public.historico_outro_numero | historico_outro_numero_mensagem_id_fkey | mensagem_id | RESTRICT |
 | public.historico_reacoes | historico_reacoes_mensagem_id_fkey | mensagem_id | RESTRICT |
 
 

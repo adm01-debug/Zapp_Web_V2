@@ -9,6 +9,7 @@ AS $function$
     JOIN public.mensagens_historico m ON m.arquivo_sha256 = a.sha256
       OR m.id IN (SELECT x.mensagem_id FROM public.historico_complementos x WHERE x.arquivo_sha256 = a.sha256)
     JOIN public.historico_conversas h ON h.id = m.conversa_id
-    WHERE a.caminho = p_caminho AND NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta) AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid())
-      ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END);
+    WHERE a.caminho = p_caminho AND ((EXISTS (SELECT 1 FROM public.historico_outro_numero o WHERE o.mensagem_id = m.id)
+      AND public.is_admin_or_supervisor(auth.uid())) OR (NOT EXISTS (SELECT 1 FROM public.historico_ajustes j WHERE j.mensagem_id = m.id AND j.oculta) AND CASE WHEN h.contact_id IS NULL THEN public.is_admin_or_supervisor(auth.uid())
+      ELSE public.is_contact_visible_to_user(h.contact_id, auth.uid()) END)));
 $function$
